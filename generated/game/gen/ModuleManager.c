@@ -1,0 +1,48 @@
+/* mx/modules/ModuleManager.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const char *ModuleManager_VERSION = "4.1.0.16076";
+
+const As3Class ModuleManager_class = {
+	"ModuleManager", NULL, (void *(*)(void))ModuleManager_new,
+};
+
+ModuleManager *ModuleManager_new(void)
+{
+	ModuleManager *self = as3_alloc_obj(sizeof *self);
+	self->klass = &ModuleManager_class;
+	ModuleManager_ctor(self);
+	return self;
+}
+
+void ModuleManager_ctor(ModuleManager *self)
+{
+	/* super() */ (void)0;
+}
+
+void *ModuleManager_getModule(const char *param1)
+{
+	static As3DynSite _ds1;
+	return ((void *)any_to_obj(dyn_callv_site(&_ds1, &ModuleManager_class, ModuleManager_getSingleton(), "getModule", 1, (Any[]){any_str(param1)})));
+	return NULL;
+}
+
+void *ModuleManager_getAssociatedFactory(Any param1)
+{
+	static As3DynSite _ds1;
+	return ((void *)any_to_obj(dyn_callv_site(&_ds1, &ModuleManager_class, ModuleManager_getSingleton(), "getAssociatedFactory", 1, (Any[]){param1})));
+	return NULL;
+}
+
+Any ModuleManager_getSingleton(void)
+{
+	if (!(any_to_bool((*((ModuleManagerGlobals_inited ? (void)0 : ModuleManagerGlobals_static_init()), &ModuleManagerGlobals_managerSingleton))))) {
+		(*((ModuleManagerGlobals_inited ? (void)0 : ModuleManagerGlobals_static_init()), &ModuleManagerGlobals_managerSingleton)) = any_obj(ModuleManagerImpl_new());
+	}
+	return (*((ModuleManagerGlobals_inited ? (void)0 : ModuleManagerGlobals_static_init()), &ModuleManagerGlobals_managerSingleton));
+	return ANY_NULL;
+}
+
+void ModuleManager_static_init(void)
+{
+}

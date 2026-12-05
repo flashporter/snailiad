@@ -1,0 +1,105 @@
+/* Hud.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT Hud_gvt = {
+	.FlxObject_update = (void *)Hud_update,
+	.FlxObject_render = (void *)FlxGroup_render,
+	.FlxObject_destroy = (void *)Hud_destroy,
+	.FlxObject_kill = (void *)FlxGroup_kill,
+	.FlxObject_reset = (void *)FlxGroup_reset,
+	.FlxObject_set_solid = (void *)FlxObject_set_solid,
+	.FlxObject_set_fixed = (void *)FlxObject_set_fixed,
+	.FlxObject_refreshHulls = (void *)FlxObject_refreshHulls,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
+	.FlxObject_preCollide = (void *)FlxObject_preCollide,
+	.FlxObject_hitLeft = (void *)FlxObject_hitLeft,
+	.FlxObject_hitRight = (void *)FlxObject_hitRight,
+	.FlxObject_hitSide = (void *)FlxObject_hitSide,
+	.FlxObject_hitTop = (void *)FlxObject_hitTop,
+	.FlxObject_hitBottom = (void *)FlxObject_hitBottom,
+	.FlxObject_hurt = (void *)FlxObject_hurt,
+	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
+};
+const As3Class Hud_class = {
+	"Hud", &FlxGroup_class, (void *(*)(void))Hud_new,
+	.gvt = &Hud_gvt,
+};
+
+Hud *Hud_new(void)
+{
+	if (!Hud_inited)
+		Hud_static_init();
+	Hud *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Hud_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->thrust = NAN;
+	self->maxThrust = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	Hud_ctor(self);
+	return self;
+}
+
+void Hud_ctor(Hud *self)
+{
+	SUPER(FlxGroup_ctor((FlxGroup *)self));
+	AS3_STORE_WB(HeartHud *, self->heartHud, HeartHud_new());
+	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->heartHud, false);
+	AS3_STORE_WB(BossBarHud *, self->bossBarHud, BossBarHud_new());
+	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bossBarHud, false);
+	AS3_STORE_WB(AreaName *, self->areaName, AreaName_new());
+	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->areaName, false);
+	AS3_STORE_WB(ItemName *, self->itemName, ItemName_new());
+	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->itemName, false);
+	AS3_STORE_WB(ItemRate *, self->itemRate, ItemRate_new());
+	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->itemRate, false);
+	AS3_STORE_WB(Radar *, self->radar, Radar_new());
+	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->radar, false);
+}
+
+void Hud_destroy(Hud *self)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(HeartHud *, self->heartHud, NULL);
+	AS3_STORE_WB(BossBarHud *, self->bossBarHud, NULL);
+	AS3_STORE_WB(AreaName *, self->areaName, NULL);
+	AS3_STORE_WB(ItemName *, self->itemName, NULL);
+	AS3_STORE_WB(ItemRate *, self->itemRate, NULL);
+	AS3_STORE_WB(Radar *, self->radar, NULL);
+	SUPER(FlxGroup_destroy((FlxGroup *)self));
+}
+
+void Hud_update(Hud *self)
+{
+	AS3_SELF(self);
+	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
+		AS3_NN(ItemRate *, self->itemRate)->visible = false;
+		AS3_NN(ItemName *, self->itemName)->visible = false;
+		AS3_NN(BossBarHud *, self->bossBarHud)->visible = false;
+		AS3_NN(Radar *, self->radar)->visible = false;
+		return;
+	}
+	AS3_NN(ItemRate *, self->itemRate)->visible = true;
+	AS3_NN(ItemName *, self->itemName)->visible = true;
+	AS3_NN(BossBarHud *, self->bossBarHud)->visible = true;
+	AS3_NN(Radar *, self->radar)->visible = true;
+	SUPER(FlxGroup_update((FlxGroup *)self));
+}
+
+bool Hud_inited;
+void Hud_static_init(void)
+{
+	if (Hud_inited)
+		return;
+	Hud_inited = true;
+	FlxGroup_static_init();
+}

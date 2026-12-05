@@ -1,0 +1,81 @@
+/* EndingBg.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+int32_t EndingBg_IMG_WIDTH = 600;
+int32_t EndingBg_IMG_HEIGHT = 240;
+
+static const GameVT EndingBg_gvt = {
+	.FlxObject_update = (void *)FlxSprite_update,
+	.FlxObject_render = (void *)FlxSprite_render,
+	.FlxObject_destroy = (void *)FlxSprite_destroy,
+	.FlxObject_kill = (void *)FlxObject_kill,
+	.FlxObject_reset = (void *)FlxObject_reset,
+	.FlxObject_set_solid = (void *)FlxSprite_set_solid,
+	.FlxObject_set_fixed = (void *)FlxSprite_set_fixed,
+	.FlxObject_refreshHulls = (void *)FlxObject_refreshHulls,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsPoint = (void *)FlxSprite_overlapsPoint,
+	.FlxObject_preCollide = (void *)FlxObject_preCollide,
+	.FlxObject_hitLeft = (void *)FlxObject_hitLeft,
+	.FlxObject_hitRight = (void *)FlxObject_hitRight,
+	.FlxObject_hitSide = (void *)FlxObject_hitSide,
+	.FlxObject_hitTop = (void *)FlxObject_hitTop,
+	.FlxObject_hitBottom = (void *)FlxObject_hitBottom,
+	.FlxObject_hurt = (void *)FlxObject_hurt,
+	.FlxObject_getScreenXY = (void *)FlxSprite_getScreenXY,
+	.FlxSprite_get_color = (void *)FlxSprite_get_color,
+	.FlxSprite_set_color = (void *)FlxSprite_set_color,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class EndingBg_class = {
+	"EndingBg", &FlxSprite_class, (void *(*)(void))EndingBg_new,
+	.gvt = &EndingBg_gvt,
+};
+
+EndingBg *EndingBg_new(void)
+{
+	if (!EndingBg_inited)
+		EndingBg_static_init();
+	EndingBg *self = as3_alloc_obj(sizeof *self);
+	self->klass = &EndingBg_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->thrust = NAN;
+	self->maxThrust = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->_frameTimer = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->_bakedRotation = NAN;
+	self->_alpha = NAN;
+	EndingBg_ctor(self);
+	return self;
+}
+
+void EndingBg_ctor(EndingBg *self)
+{
+	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
+	self->x = 0;
+	self->y = 0;
+	AS3_NN(FlxPoint *, self->offset)->x = 100;
+	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EndingBg_)), false, false, AS3_UINT(EndingBg_IMG_WIDTH), AS3_UINT(EndingBg_IMG_HEIGHT), false);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	FlxSprite_play((FlxSprite *)self, "normal", false);
+}
+
+bool EndingBg_inited;
+void EndingBg_static_init(void)
+{
+	if (EndingBg_inited)
+		return;
+	EndingBg_inited = true;
+	FlxSprite_static_init();
+}

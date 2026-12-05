@@ -1,0 +1,534 @@
+/* com/newgrounds/components/FlashAd.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number FlashAd__DisplayObject_get_x(void *self);
+static Number FlashAd__DisplayObject_get_y(void *self);
+static Number FlashAd__DisplayObject_get_z(void *self);
+static Number FlashAd__DisplayObject_get_rotationX(void *self);
+static Number FlashAd__DisplayObject_get_rotationY(void *self);
+static Number FlashAd__DisplayObject_get_rotationZ(void *self);
+static Number FlashAd__DisplayObject_get_scaleX(void *self);
+static Number FlashAd__DisplayObject_get_scaleY(void *self);
+static Number FlashAd__DisplayObject_get_scaleZ(void *self);
+static bool FlashAd__DisplayObject_get_visible(void *self);
+static Number FlashAd__DisplayObject_get_alpha(void *self);
+static const char *FlashAd__DisplayObject_get_blendMode(void *self);
+static bool FlashAd__InteractiveObject_get_doubleClickEnabled(void *self);
+static As3List *FlashAd__DisplayObject_get_filters(void *self);
+static Rectangle *FlashAd__DisplayObject_get_scrollRect(void *self);
+typedef struct FlashAd_loadAd_env FlashAd_loadAd_env;
+struct FlashAd_loadAd_env {
+	void *up;
+	FlashAd *self;
+};
+static void FlashAd_fn1(FlashAd_loadAd_env *_penv, Event *param1);
+static Any FlashAd_fn1_thunk(void *_penv, int argc, const Any *argv);
+
+URLRequest *FlashAd__adURL;
+const char *FlashAd_DEBUG_AD_URL = "http://www.ngads.com/adtest.php";
+uint32_t FlashAd__adResetTime = 0;
+const char *FlashAd_REMOVED_FROM_STAGE = "removedFromStage";
+
+static const GameVT FlashAd_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
+	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
+	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
+	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
+	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
+	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
+	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
+	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
+	.DisplayObjectContainer_addChildAt = (void *)DisplayObjectContainer_addChildAt,
+	.DisplayObjectContainer_removeChild = (void *)DisplayObjectContainer_removeChild,
+	.DisplayObjectContainer_removeChildAt = (void *)DisplayObjectContainer_removeChildAt,
+	.DisplayObjectContainer_getChildAt = (void *)DisplayObjectContainer_getChildAt,
+	.DisplayObjectContainer_getChildByName = (void *)DisplayObjectContainer_getChildByName,
+	.DisplayObjectContainer_getChildIndex = (void *)DisplayObjectContainer_getChildIndex,
+	.DisplayObjectContainer_setChildIndex = (void *)DisplayObjectContainer_setChildIndex,
+	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
+	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
+	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.Sprite_stopDrag = (void *)Sprite_stopDrag,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)FlashAd__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)FlashAd__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)FlashAd__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)FlashAd__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)FlashAd__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)FlashAd__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)FlashAd__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)FlashAd__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)FlashAd__DisplayObject_get_scaleZ,
+	.DisplayObject_get_visible = (void *)FlashAd__DisplayObject_get_visible,
+	.DisplayObject_get_alpha = (void *)FlashAd__DisplayObject_get_alpha,
+	.DisplayObject_get_blendMode = (void *)FlashAd__DisplayObject_get_blendMode,
+	.InteractiveObject_get_doubleClickEnabled = (void *)FlashAd__InteractiveObject_get_doubleClickEnabled,
+	.DisplayObject_get_filters = (void *)FlashAd__DisplayObject_get_filters,
+	.DisplayObject_get_scrollRect = (void *)FlashAd__DisplayObject_get_scrollRect,
+};
+const As3Class FlashAd_class = {
+	"FlashAd", &Sprite_class, NULL,
+	.gvt = &FlashAd_gvt,
+};
+
+FlashAd *FlashAd_new(bool param1)
+{
+	if (!FlashAd_inited)
+		FlashAd_static_init();
+	FlashAd *self = as3_alloc_obj(sizeof *self);
+	self->klass = &FlashAd_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	FlashAd_ctor(self, param1);
+	return self;
+}
+
+void FlashAd_ctor(FlashAd *self, bool param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	static As3DynSite _ds6;
+	SUPER(Sprite_ctor((Sprite *)self));
+	if ((V_DisplayObject_get_parent(self) != NULL) && as3_streq(any_className(any_obj(V_DisplayObject_get_parent(self))), "fl.livepreview::LivePreviewParent")) {
+		return;
+	}
+	Security_allowDomain(LIST(any_str("server.cpmstar.com")));
+	AS3_STORE_WB(Sprite *, self->_adRect, Sprite_new());
+	Graphics_beginFill((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 1);
+	Graphics_moveTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 0);
+	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 300, 0);
+	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 300, 250);
+	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 250);
+	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 0);
+	Graphics_endFill((Graphics *)(Sprite_get_graphics(self->_adRect)));
+	AS3_STORE_WB(Shape *, self->FlashAd___mask, Shape_new());
+	Graphics_beginFill((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 0, 1);
+	Graphics_moveTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 0, 0);
+	Graphics_lineTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 300, 0);
+	Graphics_lineTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 300, 250);
+	Graphics_lineTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 0, 250);
+	Graphics_lineTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 0, 0);
+	Graphics_endFill((Graphics *)(Shape_get_graphics(self->FlashAd___mask)));
+	V_DisplayObjectContainer_addChild(self, (DisplayObject *)self->_adRect);
+	V_DisplayObjectContainer_addChild(self->_adRect, (DisplayObject *)self->FlashAd___mask);
+	AS3_NN(Sprite *, self->_adRect)->visible = false;
+	self->x = Math_round(self->x);
+	self->y = Math_round(self->y);
+	self->scaleX = 1;
+	self->scaleY = 1;
+	if (self->background != NULL) {
+		if (dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "ngLinkButton")) {
+			dyn_callv_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "ngLinkButton"), "addEventListener", 2, (Any[]){any_str(MouseEvent_CLICK), any_fn(self, (void *)FlashAd_linkClickHandler)});
+		}
+		if (dyn_bool_site(&_ds4, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+			dyn_set_site(&_ds5, &FlashAd_class, dyn_get_site(&_ds6, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+		}
+	}
+	if (as3_argc = 3, ((API_inited ? (void)0 : API_static_init()), API_isFlashVersion(9, 0, 28, 0))) {
+		V_EventDispatcher_addEventListener(self, FlashAd_REMOVED_FROM_STAGE, any_fn(self, (void *)FlashAd_onRemovedFromStage), false, 0, false);
+	}
+	if ((API_inited ? (void)0 : API_static_init()), API_get_adsApproved()) {
+		FlashAd_loadAdFeed((FlashAd *)self, ((API_inited ? (void)0 : API_static_init()), API_get_adFeedURL()));
+	} else {
+		(API_inited ? (void)0 : API_static_init()), API_addEventListener(APIEvent_ADS_APPROVED, any_fn(self, (void *)FlashAd_onAdsApproved), false, 0, true);
+	}
+	FlashAd_set_showBackground(self, param1);
+	/* embedded movie _assets/assets.swf: an empty MovieClip on the console */
+}
+
+bool FlashAd_get_showBackground(FlashAd *self)
+{
+	AS3_SELF(self);
+	return self->_showBackground;
+	return false;
+}
+
+void FlashAd_set_showBackground(FlashAd *self, bool param1)
+{
+	static As3DynSite _ds1;
+	AS3_SELF(self);
+	self->_showBackground = param1;
+	if (self->background != NULL) {
+		AS3_NN(MovieClip *, self->background)->visible = param1;
+		V_DisplayObject_set_mask((DisplayObject *)self->_adRect, ((DisplayObject *)any_to_obj((param1 ? dyn_get_site(&_ds1, &FlashAd_class, any_obj(self->background), "adMask") : any_obj(NULL)))));
+	}
+}
+
+void FlashAd_removeAd(FlashAd *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	AS3_SELF(self);
+	V_EventDispatcher_removeEventListener(self, FlashAd_REMOVED_FROM_STAGE, any_fn(self, (void *)FlashAd_onRemovedFromStage), false);
+	if ((self->background != NULL) && dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+		dyn_set_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+	}
+	if (self->_adURLLoader != NULL) {
+		{
+			As3Try _try1;
+			bool _try1_pass = false;
+			as3_try_enter(&_try1);
+			if (setjmp(_try1.jb) == 0) {
+				URLLoader_close((URLLoader *)self->_adURLLoader);
+				as3_try_leave();
+			}
+			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
+				Error *e = ((Error *)any_to_obj(_try1.error));
+				(void)e;
+			}
+			else
+				_try1_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try1_pass)
+				as3_throw(_try1.error);
+		}
+	}
+	if (self->_adRect != NULL) {
+		AS3_NN(Sprite *, self->_adRect)->visible = false;
+	}
+	if (self->_ad != NULL) {
+		As3_traceOn ? as3_trace("[NewgroundsAPI] :: Ad removed") : (void)0;
+		{
+			As3Try _try2;
+			bool _try2_pass = false;
+			as3_try_enter(&_try2);
+			if (setjmp(_try2.jb) == 0) {
+				Loader_close((Loader *)self->_ad);
+				as3_try_leave();
+			}
+			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
+				Error *e = ((Error *)any_to_obj(_try2.error));
+				(void)e;
+			}
+			else
+				_try2_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try2_pass)
+				as3_throw(_try2.error);
+		}
+		{
+			As3Try _try3;
+			bool _try3_pass = false;
+			as3_try_enter(&_try3);
+			if (setjmp(_try3.jb) == 0) {
+				dyn_callv_site(&_ds4, &FlashAd_class, any_obj(self->_ad), "unloadAndStop", 1, (Any[]){any_bool(true)});
+				as3_try_leave();
+			}
+			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
+				Error *e = ((Error *)any_to_obj(_try3.error));
+				(void)e;
+				Loader_unload((Loader *)self->_ad);
+			}
+			else
+				_try3_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try3_pass)
+				as3_throw(_try3.error);
+		}
+		if (V_DisplayObject_get_parent(self->_ad) != NULL) {
+			V_DisplayObjectContainer_removeChild(V_DisplayObject_get_parent(self->_ad), (DisplayObject *)self->_ad);
+		}
+	}
+	AS3_STORE_WB(Loader *, self->_ad, NULL);
+}
+
+void FlashAd_onAdsApproved(FlashAd *self, APIEvent *param1)
+{
+	AS3_SELF(self);
+	(API_inited ? (void)0 : API_static_init()), API_removeEventListener(APIEvent_ADS_APPROVED, any_fn(self, (void *)FlashAd_onAdsApproved), false);
+	if (APIEvent_get_success(param1)) {
+		FlashAd_loadAdFeed((FlashAd *)self, ((API_inited ? (void)0 : API_static_init()), API_get_adFeedURL()));
+	} else {
+		As3_traceOn ? as3_trace("[NewgroundsAPI] :: No ad feed URL supplied to Newgrounds API ad!") : (void)0;
+	}
+}
+
+void FlashAd_loadAdFeed(FlashAd *self, const char *volatile param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	const char *volatile adFeedURL = NULL;
+	AS3_SELF(self);
+	adFeedURL = param1;
+	AS3_STORE_WB(URLLoader *, self->_adURLLoader, URLLoader_new(NULL));
+	V_EventDispatcher_addEventListener(self->_adURLLoader, Event_COMPLETE, any_fn(self, (void *)FlashAd_onAdFeedLoaded), false, 0, false);
+	V_EventDispatcher_addEventListener(self->_adURLLoader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
+	V_EventDispatcher_addEventListener(self->_adURLLoader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
+	if (!(as3_str_truthy(adFeedURL))) {
+		As3_traceOn ? as3_trace("[Newgrounds API] :: Invalid feed URL!") : (void)0;
+		return;
+	}
+	if (FlashAd_get_hasAdElapsed(self)) {
+		if (as3_str_indexOf(AS3_NN(const char *, adFeedURL), "?", 0) > (-1)) {
+			FlashAd__adURL = URLRequest_new(AS3_CAT(adFeedURL, "&random=", as3_num_str(Math_random())));
+		} else {
+			FlashAd__adURL = URLRequest_new(AS3_CAT(adFeedURL, "?random=", as3_num_str(Math_random())));
+		}
+	}
+	{
+		As3Try _try1;
+		bool _try1_pass = false;
+		as3_try_enter(&_try1);
+		if (setjmp(_try1.jb) == 0) {
+			URLLoader_load((URLLoader *)self->_adURLLoader, FlashAd__adURL);
+			as3_try_leave();
+		}
+		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
+			Error *e = ((Error *)any_to_obj(_try1.error));
+			(void)e;
+			FlashAd_onAdError((FlashAd *)self, NULL);
+		}
+		else
+			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
+		if (_try1_pass)
+			as3_throw(_try1.error);
+	}
+	if ((self->background != NULL) && dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+		dyn_set_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
+	}
+}
+
+void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	const char *volatile url = NULL;
+	URLRequest *_t2;
+	AS3_SELF(self);
+	FlashAd_loadAd_env *_env = as3_alloc_obj(sizeof *_env);
+	_env->up = NULL;
+	_env->self = self;
+	url = param1;
+	if (self->_ad != NULL) {
+		FlashAd_removeAd((FlashAd *)self);
+	}
+	AS3_STORE_WB(Loader *, self->_ad, Loader_new());
+	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_ad), Event_COMPLETE, any_fn(self, (void *)FlashAd_onAdLoaded), false, 0, false);
+	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_ad), IOErrorEvent_IO_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
+	{
+		As3Try _try1;
+		bool _try1_pass = false;
+		as3_try_enter(&_try1);
+		if (setjmp(_try1.jb) == 0) {
+			dyn_callv_site(&_ds1, &FlashAd_class, dyn_get_site(&_ds2, &FlashAd_class, any_obj(Loader_get_contentLoaderInfo(self->_ad)), "uncaughtErrorEvents"), "addEventListener", 2, (Any[]){any_str("uncaughtError"), any_fn4(_env, (void *)FlashAd_fn1, FlashAd_fn1_thunk, 1)});
+			as3_try_leave();
+		}
+		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
+			Error *error = ((Error *)any_to_obj(_try1.error));
+			(void)error;
+		}
+		else
+			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
+		if (_try1_pass)
+			as3_throw(_try1.error);
+	}
+	_t2 = URLRequest_new(url), Loader_load((Loader *)self->_ad, _t2, any_obj(LoaderContext_new(false, ApplicationDomain_new(NULL), any_obj(NULL))));
+	if ((self->background != NULL) && dyn_bool_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+		dyn_set_site(&_ds4, &FlashAd_class, dyn_get_site(&_ds5, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
+	}
+}
+
+void FlashAd_onAdFeedLoaded(FlashAd *self, Event *param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	URLLoader *_loc2_ = NULL;
+	const char *_t1;
+	AS3_SELF(self);
+	_loc2_ = ((URLLoader *)any_cast(AS3_NN(Event *, param1)->target, &URLLoader_class));
+	if (any_to_bool(AS3_NN(URLLoader *, _loc2_)->data) && !as3_streq(any_to_str(AS3_NN(URLLoader *, _loc2_)->data), "")) {
+		FlashAd_loadAd((FlashAd *)self, any_coerce_str(any_as_prim(AS3_NN(URLLoader *, _loc2_)->data, 's')));
+	} else {
+		V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = APIEvent_AD_ATTACHED, APIEvent_new(_t1, false, any_obj(APIError_new(any_str("FLASH_ADS_NOT_APPROVED"), "Unable to render ad")))));
+		if ((self->background != NULL) && dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+			dyn_set_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+		}
+	}
+}
+
+void FlashAd_onAdFeedError(FlashAd *self, Event *param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	AS3_SELF(self);
+	As3_traceOn ? as3_trace("[NewgroundsAPI] :: Unable to load ad feed!") : (void)0;
+	if ((self->background != NULL) && dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+		dyn_set_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+	}
+}
+
+void FlashAd_onAdError(FlashAd *self, Event *param1)
+{
+	const char *_t1;
+	AS3_SELF(self);
+	V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = APIEvent_AD_ATTACHED, APIEvent_new(_t1, false, any_obj(APIError_new(any_str("FLASH_ADS_NOT_APPROVED"), "Unable to render ad")))));
+	FlashAd_removeAd((FlashAd *)self);
+}
+
+void FlashAd_onAdLoaded(FlashAd *self, Event *param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	AS3_SELF(self);
+	V_DisplayObjectContainer_addChild(self->_adRect, (DisplayObject *)self->_ad);
+	V_DisplayObject_set_mask((DisplayObject *)self->_ad, (DisplayObject *)self->FlashAd___mask);
+	AS3_NN(Sprite *, self->_adRect)->visible = true;
+	if (self->background != NULL) {
+		if (self->_showBackground) {
+			V_DisplayObject_set_mask((DisplayObject *)self->_adRect, ((DisplayObject *)any_to_obj(dyn_get_site(&_ds1, &FlashAd_class, any_obj(self->background), "adMask"))));
+		}
+		if (dyn_bool_site(&_ds2, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+			dyn_set_site(&_ds3, &FlashAd_class, dyn_get_site(&_ds4, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+		}
+	}
+	As3_traceOn ? as3_trace("[NewgroundsAPI] :: Ad loaded!") : (void)0;
+	V_EventDispatcher_dispatchEvent(self, (Event *)APIEvent_new(APIEvent_AD_ATTACHED, true, ANY_UNDEF));
+}
+
+void FlashAd_onRemovedFromStage(FlashAd *self, Event *param1)
+{
+	AS3_SELF(self);
+	FlashAd_removeAd((FlashAd *)self);
+}
+
+bool FlashAd_get_hasAdElapsed(FlashAd *self)
+{
+	AS3_SELF(self);
+	if ((int64_t)(as3_getTimer()) >= (int64_t)FlashAd__adResetTime) {
+		FlashAd__adResetTime = AS3_UINT((as3_getTimer() + (((Number)1000 * 60) * 5)));
+		return true;
+	}
+	return false;
+	return false;
+}
+
+void FlashAd_linkClickHandler(FlashAd *self, MouseEvent *param1)
+{
+	AS3_SELF(self);
+	(API_inited ? (void)0 : API_static_init()), API_loadNewgrounds();
+}
+
+bool FlashAd_inited;
+void FlashAd_static_init(void)
+{
+	if (FlashAd_inited)
+		return;
+	FlashAd_inited = true;
+	Sprite_static_init();
+}
+
+static Number FlashAd__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number FlashAd__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number FlashAd__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number FlashAd__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number FlashAd__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number FlashAd__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number FlashAd__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number FlashAd__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number FlashAd__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}
+static bool FlashAd__DisplayObject_get_visible(void *self)
+{
+	return ((DisplayObject *)self)->visible;
+}
+static Number FlashAd__DisplayObject_get_alpha(void *self)
+{
+	return ((DisplayObject *)self)->alpha;
+}
+static const char *FlashAd__DisplayObject_get_blendMode(void *self)
+{
+	return ((DisplayObject *)self)->blendMode;
+}
+static bool FlashAd__InteractiveObject_get_doubleClickEnabled(void *self)
+{
+	return ((InteractiveObject *)self)->doubleClickEnabled;
+}
+static As3List *FlashAd__DisplayObject_get_filters(void *self)
+{
+	return ((DisplayObject *)self)->filters;
+}
+static Rectangle *FlashAd__DisplayObject_get_scrollRect(void *self)
+{
+	return ((DisplayObject *)self)->scrollRect;
+}
+static void FlashAd_fn1(FlashAd_loadAd_env *_penv, Event *param1)
+{
+	(void)_penv;
+	FlashAd *self = _penv->self;
+	(void)self;
+}
+
+static Any FlashAd_fn1_thunk(void *_penv, int argc, const Any *argv)
+{
+	(void)argc, (void)argv;
+	FlashAd_fn1(_penv, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+

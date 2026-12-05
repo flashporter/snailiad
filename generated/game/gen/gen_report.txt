@@ -1,0 +1,137 @@
+as2c report
+classes written: 817
+parse errors: 0
+
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 101
+  AsyncErrorEvent
+  AudioPlaybackMode
+  BevelFilter
+  BitmapDataChannel
+  BitmapFilterQuality
+  BitmapFilterType
+  BlurFilter
+  Border
+  BorderSkin
+  BusyCursor
+  CapsStyle
+  CollectionEvent
+  ColorMatrixFilter
+  ConvolutionFilter
+  DefinitionError
+  DisplacementMapFilter
+  DropShadowFilter
+  EOFError
+  ErrorSkin
+  EvalError
+  ExtensionContext
+  ExternalInterface
+  FileFilter
+  FileMode
+  FileStream
+  FilledElement
+  FlexLoader
+  FlexMouseEvent
+  FlexShape
+  FocusSkin
+  FontPosture
+  FontType
+  FontWeight
+  GlowFilter
+  HaloFocusRect
+  HighlightBitmapCaptureSkin
+  IFactory
+  IFill
+  IStroke
+  InterpolationMethod
+  InvalidSWFError
+  JointStyle
+  LineScaleMode
+  MemoryError
+  MouseCursor
+  Multitouch
+  MultitouchInputMode
+  NativeApplication
+  NativeProcess
+  NativeProcessExitEvent
+  NativeProcessStartupInfo
+  NetStatusEvent
+  NewgroundsAPIAsset_FlashAd_Container_23
+  NewgroundsAPIAsset_Load_Indicator_3
+  ObjectEncoding
+  PixelSnapping
+  ProgrammaticSkin
+  Rect
+  RectangularBorder
+  RectangularDropShadow
+  ScriptTimeoutError
+  ShaderInput
+  ShaderJob
+  ShaderParameter
+  Skin
+  SkinPartEvent
+  SkinnableComponent
+  SolidColor
+  SolidColorStroke
+  SparkSkin
+  SparkSkinForHalo
+  SpreadMethod
+  SpriteAsset
+  StackOverflowError
+  StageDisplayState
+  StageOrientation
+  StageOrientationEvent
+  StageQuality
+  StrokedElement
+  System
+  SystemIdleMode
+  ToolTipBorder
+  TouchEvent
+  TransformGestureEvent
+  URLRequestHeader
+  URLStream
+  VerifyError
+  Video
+  _main_Styles
+  _main_Styles__embed_css_Assets_swf_mx_skins_cursor_BusyCursor_2069730596
+  en_US$components_properties
+  en_US$core_properties
+  en_US$effects_properties
+  en_US$layout_properties
+  en_US$skins_properties
+  en_US$styles_properties
+  en_US$utils_properties
+  pkgfn_clearTimeout
+  pkgfn_registerClassAlias
+  pkgfn_sendToURL
+  pkgfn_setTimeout
+
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 14
+  FlxU.as:329: public static function getClass(param1:String) : Class
+  FlxU.as:331: return getDefinitionByName(param1) as Class;
+  ApplicationDomain.as:25: return getDefinitionByName(name);
+  ApplicationDomain.as:31: return getDefinitionByName(name) != null;
+  FlxNGPreloader.as:136: var _loc1_:Class = Class(getDefinitionByName(this.className));
+  Singleton.as:26: public static function getClass(param1:String) : Class
+  ISystemManager.as:48: function getDefinitionByName(param1:String) : Object;
+  SystemManager.as:897: var _loc3_:Class = Class(this.getDefinitionByName(_loc2_));
+  SystemManager.as:1087: public function getDefinitionByName(param1:String) : Object
+  SystemManager.as:1346: _loc7_ = Class(this.getDefinitionByName(_loc4_[_loc6_]));
+  SystemManager.as:1405: _loc3_ = Class(this.getDefinitionByName(_loc2_[currentLabel]));
+  IResourceManager.as:58: function getClass(param1:String, param2:String, param3:String = null) : Class;
+  ResourceManagerImpl.as:456: public function getClass(param1:String, param2:String, param3:String = null) : Class
+  DescribeTypeCache.as:51: param1 = getDefinitionByName(param1);
+
+classes that crashed the tool: 0
+
+names no source defines (ReferenceError #1065 when reached, as in Flash Player): 0
+
+untranslated places (AS2C_TODO): 0
+
+texts changed by port/texts.json "code": 2 of 2
+  "Hey, if you get stuck, just hit\nESCAPE and load your game from\ntown!  You won't lose any items!\n" -> "Hey, if you get stuck, just hit\nSTART and load your game from\ntown!  You won't lose any items!\n": SnailNpc.as:448
+  'By the way, you can switch\nweapons by pressing numbers,\nlike "1" or "2"!\n' -> 'By the way, you can switch\nweapons by pressing X!\n': SnailNpc.as:427
+
+engine functions that are called but not declared in the engine headers: 0
+
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 591
+  A ALL_TIME ALT API B BACKSLASH BACKSPACE C CAPSLOCK COLON COMMA CONTROL D DELETE DOWN E EIGHT ENTER ESCAPE F F1 FIVE FOUR G GET H HEAD HIDE I ID J K L L1 L2 LBRACKET LEFT M MINUS MOVE N NINE NORMAL NULL NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat O OFF ON ONE OPTIONS P PERIOD PLUS POST PUT Q QUOTE R R1 R2 RBRACKET RIGHT S SELECT SEMICOLON SEVEN SHIFT SHOW SIX SLASH SPACE START T TAB THREE TODAY TWO U UP V VERSION_4_0 W X Y Z ZERO _bindings _bindingsBeginWithWord _bindingsByDestination _height _mouseX _mouseY _properties _width a activate adMask ad_status ad_url add addChild addEventListener addItem adsApproved alias allowLoadBytesCodeExecution alpha alphaChanged already_voted altKey antiAliasType api_path application apply artist as_version attributes auto autoLayout automationName automationTabularData automationValue b backgroundAlpha backgroundColor backgroundImage backgroundSize baseline best_ranks best_scores bg bitmapData bitmapEffectsCount bl board bold boom borderColor bottom br bubbles bundleName buttonDown cache call callLater callee can_read can_write cancel cancelable ceil cffHinting charAt child childDescriptors clear clearStyle clipAndEnableScrolling close color colorTransform command_id compatibilityVersion compiledLocales compiledResourceBundleNames compositeDuration computedMatrix concatenatedColorTransform concatenatedMatrix connect contains content contentHeight contentWidth create createAutomationIDPart createAutomationIDPartWithRequiredProperties createTip ctrlKey current currentCursorID currentCursorXOffset currentCursorYOffset currentDomain currentToolTip cursorHolder cursorIndex cursorManager data deactivate dead debug decompose defaultTextFormat deny_host deploy deployMouseShields description destroy direction disabledColor dispatchEvent displayObject document draft durationExplicitlySet effectiveAlpha effectiveVisibility effects embedFonts end enterFrame erase error errorMessage errorStringChanged error_code error_msg event eventHandler eventType execute extra f file fileSaved file_conditions file_size file_url filename files filterFunction fixBlocks float floor focus folder fontAntiAliasType fontContext fontFamily fontGridFitType fontLookup fontSharpness fontSize fontStyle fontThickness fontWeight fonts frame frames g gameTime getAssociatedFactory getAutomationChildAt getAutomationChildren getDefinitionByName getEffectsForProperty getFirstAvail getInstance getItemAt getLineMetrics getMedals getModule getRelativeMatrix3D getStyle getVisibleApplicationRect get_contents global gridFitType group_by group_id group_name group_type h handleKeyDown handleKeyUp hasComplexContent hasFontContextChanged hasFullClear hasGoodEnding hasGravityShock hasHighJump hasSeenHelp hasSeenIsis hasTurbo hasWonBossRush hasWonGame hasWonHardMode hasWonInsaneMode height hide hideCursor hideEffect hideMiniMap hideOnEffectEnd hideTab horizontalCenter horizontalScrollPosition htmlText hurt i icon id id3 image_file_path includeReadOnly includeTransient info inheritingStyles init initThemeColor initialize initialized instance invalidateParentSizeAndDisplayList invert isError italic items kerning key_conditions key_id key_name keys kill last layout layoutDirection leading left length letterSpacing listener load loadCustomLink loadFilesByDate loadFilesByViews loadMySite loadNewgrounds loadSaveFile loadScores loaderInfo loadingClip locale localeChain localeCompare logCustomEvent lookupSaveFiles lookup_keys lookup_ratings m makeBlue max maxWidth medal medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals method min mixins mode moduleFactory mouseCatcher move movie_name movie_url movie_version mx_internal_uid name newSaveFile ngLinkButton noTopMostIndex normal notifyStyleChangeInChildren numAutomationChildren num_results num_scores number numeric_value object on onTweenEnd onTweenUpdate open overlay overwrite owner paddingLeft paddingRight page parent parentDocument percentHeight percentWidth period perspectiveProjection pixelBounds play playReversed postScore preloader priority properties property prototype publisher_id push r randomize rateSaveFile rating_conditions rating_id ratings readObject ready realWidth recompose regenerateStyleCache registerToUseBusyCursor regular remove removeAllCursors removeBusyCursor removeChild removeCursor removeEventListener render repair repairAll repeat repeatCount repeatDelay replayAutomatableEvent request_portal_url reset resolveAutomationIDPart resourceBundles resourceModule response right saveFile save_file_path save_groups save_id scale scaleX scaleY score score_boards scores screen scroll searchString secure seed sendCommand sendEvent sendSecureCommand services session_id setActualSize setBusyCursor setColorTransform setCursor setResults setStyle setTargetAlpha setVisible setup shader sharpness shiftKey shoot shortcut show showCursor showCustomCursor showEffect silent slice sm solid songName sort sort_conditions sound source specificity splice split stackTrace start startDelay status string stripUnchangedValues styleModule styleName substr subtract success systemManager tag target targetX text textAlign textDecoration textIndent thickness thumb thumbnail timer tl toFixed toJSON toLocaleLowerCase toLowerCase toUpperCase toXMLString toolTip toolTipIndex top topMostIndex tr transform transformSize triggerEvent type uid unRegisterToUseBusyCursor uncaughtErrorEvents underline unload unloadAndStop unlockMedal update updateAfterEvent uris url useCapture useSWFBridge useWeakReference user user_email user_id user_name username val value vectorEffectsCount verticalCenter verticalScrollPosition visible votes w watched width writeBytes writeObject x xml y z

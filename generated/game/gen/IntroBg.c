@@ -1,0 +1,153 @@
+/* IntroBg.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+Number IntroBg_FADE_SPEED = 0.8;
+
+static const GameVT IntroBg_gvt = {
+	.FlxObject_update = (void *)IntroBg_update,
+	.FlxObject_render = (void *)FlxGroup_render,
+	.FlxObject_destroy = (void *)IntroBg_destroy,
+	.FlxObject_kill = (void *)FlxGroup_kill,
+	.FlxObject_reset = (void *)FlxGroup_reset,
+	.FlxObject_set_solid = (void *)FlxObject_set_solid,
+	.FlxObject_set_fixed = (void *)FlxObject_set_fixed,
+	.FlxObject_refreshHulls = (void *)FlxObject_refreshHulls,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
+	.FlxObject_preCollide = (void *)FlxObject_preCollide,
+	.FlxObject_hitLeft = (void *)FlxObject_hitLeft,
+	.FlxObject_hitRight = (void *)FlxObject_hitRight,
+	.FlxObject_hitSide = (void *)FlxObject_hitSide,
+	.FlxObject_hitTop = (void *)FlxObject_hitTop,
+	.FlxObject_hitBottom = (void *)FlxObject_hitBottom,
+	.FlxObject_hurt = (void *)FlxObject_hurt,
+	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
+};
+const As3Class IntroBg_class = {
+	"IntroBg", &FlxGroup_class, (void *(*)(void))IntroBg_new,
+	.gvt = &IntroBg_gvt,
+};
+
+IntroBg *IntroBg_new(void)
+{
+	if (!IntroBg_inited)
+		IntroBg_static_init();
+	IntroBg *self = as3_alloc_obj(sizeof *self);
+	self->klass = &IntroBg_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->thrust = NAN;
+	self->maxThrust = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->_fade = 0;
+	self->_fadingIn = false;
+	self->_fadingOut = false;
+	IntroBg_ctor(self);
+	return self;
+}
+
+void IntroBg_ctor(IntroBg *self)
+{
+	static As3DynSite _ds1;
+	int32_t _loc3_ = 0;
+	int32_t _loc1_ = 0;
+	int32_t _loc2_ = 0;
+	_loc3_ = 0;
+	SUPER(FlxGroup_ctor((FlxGroup *)self));
+	AS3_STORE_WB(FlxSprite *, self->_bg, FlxSprite_new(0, 0, NULL));
+	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
+	FlxSprite_createGraphic((FlxSprite *)self->_bg, FlxG_width, FlxG_height, 4278202416u, false, NULL);
+	FlxSprite_set_alpha(self->_bg, 0);
+	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bg, false);
+	IntroBg_fadeIn((IntroBg *)self);
+	AS3_STORE_WB(As3List *, self->_spirals, List_new());
+	_loc1_ = 0;
+	while (_loc1_ < 6) {
+		_loc3_ = 0;
+		while (_loc3_ < 6) {
+			List_push(AS3_NN(As3List *, self->_spirals), any_obj(IntroSpiral_new(AS3_INT((((Number)82 * _loc3_) + (as3_mod(_loc1_, 2) * 41))), AS3_INT(((Number)56 * _loc1_)))));
+			_loc3_++;
+		}
+		_loc1_++;
+	}
+	_loc2_ = 0;
+	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_spirals)->length)) {
+		dyn_set_site(&_ds1, &IntroBg_class, List_get(self->_spirals, _loc2_), "alpha", any_num(((Number)(FlxSprite_get_alpha(self->_bg)) / 7)));
+		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->_spirals, _loc2_)), false);
+		_loc2_++;
+	}
+}
+
+void IntroBg_destroy(IntroBg *self)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(FlxSprite *, self->_bg, NULL);
+	AS3_STORE_WB(As3List *, self->_spirals, NULL);
+	SUPER(FlxGroup_destroy((FlxGroup *)self));
+}
+
+bool IntroBg_isFadingIn(IntroBg *self)
+{
+	AS3_SELF(self);
+	return self->_fadingIn;
+	return false;
+}
+
+void IntroBg_fadeIn(IntroBg *self)
+{
+	AS3_SELF(self);
+	self->_fadingIn = true;
+	self->_fade = 0;
+}
+
+void IntroBg_fadeOut(IntroBg *self)
+{
+	AS3_SELF(self);
+	self->_fadingOut = true;
+	self->_fade = 1;
+}
+
+void IntroBg_update(IntroBg *self)
+{
+	static As3DynSite _ds1;
+	int32_t _loc1_ = 0;
+	AS3_SELF(self);
+	if (self->_fadingOut) {
+		self->_fade -= (FlxG_elapsed * IntroBg_FADE_SPEED);
+		if (self->_fade < 0) {
+			self->_fade = 0;
+			self->_fadingOut = false;
+		}
+		FlxSprite_set_alpha(self->_bg, self->_fade);
+	} else if (self->_fadingIn) {
+		self->_fade += (FlxG_elapsed * IntroBg_FADE_SPEED);
+		if (self->_fade >= 1) {
+			self->_fade = 1;
+			self->_fadingIn = false;
+		}
+		FlxSprite_set_alpha(self->_bg, self->_fade);
+	}
+	_loc1_ = 0;
+	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_spirals)->length)) {
+		dyn_set_site(&_ds1, &IntroBg_class, List_get(self->_spirals, _loc1_), "alpha", any_num(((Number)(FlxSprite_get_alpha(self->_bg)) / 7)));
+		_loc1_++;
+	}
+	SUPER(FlxGroup_update((FlxGroup *)self));
+}
+
+bool IntroBg_inited;
+void IntroBg_static_init(void)
+{
+	if (IntroBg_inited)
+		return;
+	IntroBg_inited = true;
+	FlxGroup_static_init();
+}

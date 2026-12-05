@@ -1,0 +1,174 @@
+/* flash/display/InteractiveObject.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number InteractiveObject__DisplayObject_get_x(void *self);
+static Number InteractiveObject__DisplayObject_get_y(void *self);
+static Number InteractiveObject__DisplayObject_get_z(void *self);
+static Number InteractiveObject__DisplayObject_get_rotationX(void *self);
+static Number InteractiveObject__DisplayObject_get_rotationY(void *self);
+static Number InteractiveObject__DisplayObject_get_rotationZ(void *self);
+static Number InteractiveObject__DisplayObject_get_scaleX(void *self);
+static Number InteractiveObject__DisplayObject_get_scaleY(void *self);
+static Number InteractiveObject__DisplayObject_get_scaleZ(void *self);
+static bool InteractiveObject__DisplayObject_get_visible(void *self);
+static Number InteractiveObject__DisplayObject_get_alpha(void *self);
+static const char *InteractiveObject__DisplayObject_get_blendMode(void *self);
+static bool InteractiveObject__InteractiveObject_get_doubleClickEnabled(void *self);
+static As3List *InteractiveObject__DisplayObject_get_filters(void *self);
+static Rectangle *InteractiveObject__DisplayObject_get_scrollRect(void *self);
+
+static const GameVT InteractiveObject_gvt = {
+	.DisplayObject_contentRect = (void *)DisplayObject_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)DisplayObject_renderContent,
+	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
+	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
+	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
+	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
+	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
+	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
+	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
+	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)InteractiveObject__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)InteractiveObject__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)InteractiveObject__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)InteractiveObject__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)InteractiveObject__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)InteractiveObject__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)InteractiveObject__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)InteractiveObject__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)InteractiveObject__DisplayObject_get_scaleZ,
+	.DisplayObject_get_visible = (void *)InteractiveObject__DisplayObject_get_visible,
+	.DisplayObject_get_alpha = (void *)InteractiveObject__DisplayObject_get_alpha,
+	.DisplayObject_get_blendMode = (void *)InteractiveObject__DisplayObject_get_blendMode,
+	.InteractiveObject_get_doubleClickEnabled = (void *)InteractiveObject__InteractiveObject_get_doubleClickEnabled,
+	.DisplayObject_get_filters = (void *)InteractiveObject__DisplayObject_get_filters,
+	.DisplayObject_get_scrollRect = (void *)InteractiveObject__DisplayObject_get_scrollRect,
+};
+const As3Class InteractiveObject_class = {
+	"InteractiveObject", &DisplayObject_class, (void *(*)(void))InteractiveObject_new,
+	.gvt = &InteractiveObject_gvt,
+};
+
+InteractiveObject *InteractiveObject_new(void)
+{
+	if (!InteractiveObject_inited)
+		InteractiveObject_static_init();
+	InteractiveObject *self = as3_alloc_obj(sizeof *self);
+	self->klass = &InteractiveObject_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	InteractiveObject_ctor(self);
+	return self;
+}
+
+void InteractiveObject_ctor(InteractiveObject *self)
+{
+	SUPER(DisplayObject_ctor((DisplayObject *)self));
+}
+
+/* the field initialisers of a library class: run by every X_new before the constructors */
+void InteractiveObject_fields(InteractiveObject *self)
+{
+	self->mouseEnabled = true;
+	self->doubleClickEnabled = false;
+	self->tabEnabled = false;
+	self->tabIndex = (-1);
+	self->focusRect = ANY_NULL;
+	self->contextMenu = ANY_NULL;
+	self->needsSoftKeyboard = false;
+}
+
+bool InteractiveObject_inited;
+void InteractiveObject_static_init(void)
+{
+	if (InteractiveObject_inited)
+		return;
+	InteractiveObject_inited = true;
+	DisplayObject_static_init();
+}
+
+static Number InteractiveObject__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number InteractiveObject__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number InteractiveObject__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number InteractiveObject__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number InteractiveObject__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number InteractiveObject__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number InteractiveObject__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number InteractiveObject__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number InteractiveObject__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}
+static bool InteractiveObject__DisplayObject_get_visible(void *self)
+{
+	return ((DisplayObject *)self)->visible;
+}
+static Number InteractiveObject__DisplayObject_get_alpha(void *self)
+{
+	return ((DisplayObject *)self)->alpha;
+}
+static const char *InteractiveObject__DisplayObject_get_blendMode(void *self)
+{
+	return ((DisplayObject *)self)->blendMode;
+}
+static bool InteractiveObject__InteractiveObject_get_doubleClickEnabled(void *self)
+{
+	return ((InteractiveObject *)self)->doubleClickEnabled;
+}
+static As3List *InteractiveObject__DisplayObject_get_filters(void *self)
+{
+	return ((DisplayObject *)self)->filters;
+}
+static Rectangle *InteractiveObject__DisplayObject_get_scrollRect(void *self)
+{
+	return ((DisplayObject *)self)->scrollRect;
+}

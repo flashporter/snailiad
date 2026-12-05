@@ -1,0 +1,29 @@
+dump_every 100
+dump_from 200
+dump_to 1400
+200 touch 160 120
+205 touch up
+260 btn A down
+265 btn A up
+320 btn A down
+325 btn A up
+380 btn A down
+385 btn A up
+500 btn A down
+505 btn A up
+600 btn A down
+605 btn A up
+700 btn SELECT down
+760 btn SELECT up
+820 btn RIGHT down
+830 btn B down
+840 btn B up
+900 btn B down
+910 btn B up
+1000 btn B down
+1010 btn B up
+1100 btn B down
+1110 btn B up
+1200 btn B down
+1210 btn B up
+1300 btn RIGHT up

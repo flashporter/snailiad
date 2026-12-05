@@ -1,0 +1,30 @@
+/* flash/text/engine/TextElement.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const As3Class TextElement_class = {
+	"TextElement", NULL, NULL,
+};
+
+TextElement *TextElement_new(const char *text, ElementFormat *elementFormat)
+{
+	TextElement *self = as3_alloc_obj(sizeof *self);
+	self->klass = &TextElement_class;
+	TextElement_fields((TextElement *)self);
+	TextElement_ctor(self, text, elementFormat);
+	return self;
+}
+
+void TextElement_ctor(TextElement *self, const char *text, ElementFormat *elementFormat)
+{
+	AS3_STORE_WB(const char *, self->text, text);
+	AS3_STORE_WB(ElementFormat *, self->elementFormat, elementFormat);
+}
+
+/* the field initialisers of a library class: run by every X_new before the constructors */
+void TextElement_fields(TextElement *self)
+{
+}
+
+void TextElement_static_init(void)
+{
+}

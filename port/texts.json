@@ -1,0 +1,17 @@
+{
+  "why": "the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {
+      "was": "Hey, if you get stuck, just hit\nESCAPE and load your game from\ntown!  You won't lose any items!\n",
+      "now": "Hey, if you get stuck, just hit\nSTART and load your game from\ntown!  You won't lose any items!\n",
+      "in": "SnailNpc",
+      "why": "the menu is START (port.json keys)"
+    },
+    {
+      "was": "By the way, you can switch\nweapons by pressing numbers,\nlike \"1\" or \"2\"!\n",
+      "now": "By the way, you can switch\nweapons by pressing X!\n",
+      "in": "SnailNpc",
+      "why": "X changes the weapon (port.json keys)"
+    }
+  ]
+}

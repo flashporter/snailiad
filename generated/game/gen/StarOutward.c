@@ -1,0 +1,120 @@
+/* StarOutward.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+int32_t StarOutward_IMG_WIDTH = 16;
+int32_t StarOutward_IMG_HEIGHT = 16;
+
+static const GameVT StarOutward_gvt = {
+	.FlxObject_update = (void *)StarOutward_update,
+	.FlxObject_render = (void *)FlxSprite_render,
+	.FlxObject_destroy = (void *)FlxSprite_destroy,
+	.FlxObject_kill = (void *)FlxObject_kill,
+	.FlxObject_reset = (void *)FlxObject_reset,
+	.FlxObject_set_solid = (void *)FlxSprite_set_solid,
+	.FlxObject_set_fixed = (void *)FlxSprite_set_fixed,
+	.FlxObject_refreshHulls = (void *)FlxObject_refreshHulls,
+	.FlxObject_overlaps = (void *)FlxObject_overlaps,
+	.FlxObject_overlapsPoint = (void *)FlxSprite_overlapsPoint,
+	.FlxObject_preCollide = (void *)FlxObject_preCollide,
+	.FlxObject_hitLeft = (void *)FlxObject_hitLeft,
+	.FlxObject_hitRight = (void *)FlxObject_hitRight,
+	.FlxObject_hitSide = (void *)FlxObject_hitSide,
+	.FlxObject_hitTop = (void *)FlxObject_hitTop,
+	.FlxObject_hitBottom = (void *)FlxObject_hitBottom,
+	.FlxObject_hurt = (void *)FlxObject_hurt,
+	.FlxObject_getScreenXY = (void *)FlxSprite_getScreenXY,
+	.FlxSprite_get_color = (void *)FlxSprite_get_color,
+	.FlxSprite_set_color = (void *)FlxSprite_set_color,
+	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
+};
+const As3Class StarOutward_class = {
+	"StarOutward", &FlxSprite_class, (void *(*)(void))StarOutward_new,
+	.gvt = &StarOutward_gvt,
+};
+
+StarOutward *StarOutward_new(void)
+{
+	if (!StarOutward_inited)
+		StarOutward_static_init();
+	StarOutward *self = as3_alloc_obj(sizeof *self);
+	self->klass = &StarOutward_class;
+	self->x = NAN;
+	self->y = NAN;
+	self->width = NAN;
+	self->height = NAN;
+	self->angle = NAN;
+	self->angularVelocity = NAN;
+	self->angularAcceleration = NAN;
+	self->angularDrag = NAN;
+	self->maxAngular = NAN;
+	self->thrust = NAN;
+	self->maxThrust = NAN;
+	self->_flickerTimer = NAN;
+	self->health = NAN;
+	self->_frameTimer = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->_bakedRotation = NAN;
+	self->_alpha = NAN;
+	StarOutward_ctor(self);
+	return self;
+}
+
+void StarOutward_ctor(StarOutward *self)
+{
+	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
+	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Star_)), true, true, AS3_UINT(StarOutward_IMG_WIDTH), AS3_UINT(StarOutward_IMG_HEIGHT), false);
+	self->width = StarOutward_IMG_WIDTH;
+	self->height = StarOutward_IMG_HEIGHT;
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 32)))), 0, true);
+	FlxSprite_play((FlxSprite *)self, "normal", false);
+	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	StarOutward_placeRandom((StarOutward *)self);
+}
+
+void StarOutward_placeRandom(StarOutward *self)
+{
+	Number _loc1_ = NAN;
+	Number _loc2_ = NAN;
+	Number _t1;
+	Number _t2;
+	Number _t3;
+	Number _t4;
+	AS3_SELF(self);
+	_loc1_ = NAN;
+	_loc2_ = NAN;
+	self->x = (((Number)FlxG_width / 2) - ((Number)self->width / 2));
+	self->y = (((Number)FlxG_height / 2) - ((Number)self->height / 2));
+	_loc1_ = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * Math_PI) * 2);
+	_loc2_ = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 120) + 60);
+	AS3_NN(FlxPoint *, self->velocity)->x = (_t1 = _loc2_, (_t1 * cos(_loc1_)));
+	AS3_NN(FlxPoint *, self->velocity)->y = (_t2 = _loc2_, (_t2 * sin(_loc1_)));
+	self->x += (_t3 = ((Number)self->width / 2), (_t3 * cos(_loc1_)));
+	self->y += (_t4 = ((Number)self->height / 2), (_t4 * sin(_loc1_)));
+}
+
+void StarOutward_update(StarOutward *self)
+{
+	AS3_SELF(self);
+	if (self->x < (-self->width)) {
+		StarOutward_placeRandom((StarOutward *)self);
+	}
+	if (self->y < (-self->height)) {
+		StarOutward_placeRandom((StarOutward *)self);
+	}
+	if (self->x > FlxG_width) {
+		StarOutward_placeRandom((StarOutward *)self);
+	}
+	if (self->y > FlxG_height) {
+		StarOutward_placeRandom((StarOutward *)self);
+	}
+	SUPER(FlxSprite_update((FlxSprite *)self));
+}
+
+bool StarOutward_inited;
+void StarOutward_static_init(void)
+{
+	if (StarOutward_inited)
+		return;
+	StarOutward_inited = true;
+	FlxSprite_static_init();
+}

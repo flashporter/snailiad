@@ -1,0 +1,102 @@
+/* mx/effects/EffectTargetFilter.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const char *EffectTargetFilter_VERSION = "4.1.0.16076";
+
+static const GameVT EffectTargetFilter_gvt = {
+	.EffectTargetFilter_defaultFilterFunction = (void *)EffectTargetFilter_defaultFilterFunction,
+};
+const As3Class EffectTargetFilter_class = {
+	"EffectTargetFilter", NULL, (void *(*)(void))EffectTargetFilter_new,
+	.gvt = &EffectTargetFilter_gvt,
+};
+
+EffectTargetFilter *EffectTargetFilter_new(void)
+{
+	EffectTargetFilter *self = as3_alloc_obj(sizeof *self);
+	self->klass = &EffectTargetFilter_class;
+	AS3_STORE_WB_ANY(self->filterFunction, ANY_NULL);
+	AS3_STORE_WB_ANY(self->requiredSemantics, any_obj(NULL));
+	EffectTargetFilter_ctor(self);
+	return self;
+}
+
+void EffectTargetFilter_ctor(EffectTargetFilter *self)
+{
+	AS3_STORE_WB(As3List *, self->filterProperties, List_new());
+	AS3_STORE_WB(As3List *, self->filterStyles, List_new());
+	AS3_STORE_WB_ANY(self->filterFunction, any_fn(self, (void *)EffectTargetFilter_defaultFilterFunctionEx));
+	/* super() */ (void)0;
+}
+
+bool EffectTargetFilter_filterInstance(EffectTargetFilter *self, As3List *param1, void *param2, Any param3)
+{
+	static As3DynSite _ds1;
+	AS3_SELF(self);
+	if (any_eq(dyn_get_site(&_ds1, NULL, self->filterFunction, "length"), any_num(2))) {
+		return any_to_bool(any_callv(self->filterFunction, 2, (Any[]){any_obj(param1), param3}));
+	}
+	return any_to_bool(any_callv(self->filterFunction, 3, (Any[]){any_obj(param1), any_obj(param2), param3}));
+	return false;
+}
+
+bool EffectTargetFilter_defaultFilterFunctionEx(EffectTargetFilter *self, As3List *param1, void *param2, Any param3)
+{
+	const char *_loc4_ = NULL;
+	uint32_t _i1;
+	As3List *_l1;
+	AS3_SELF(self);
+	_loc4_ = NULL;
+	if (any_to_bool(self->requiredSemantics)) {
+		for (_l1 = any_keys(self->requiredSemantics), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			_loc4_ = any_coerce_str(List_get(_l1, _i1));
+			if (!(param2 != NULL)) {
+				return false;
+			}
+			if (!any_eq(V_IEffectTargetHost_getRendererSemanticValue(param2, param3, _loc4_), dyn_index_in(NULL, self->requiredSemantics, any_str(_loc4_)))) {
+				return false;
+			}
+		}
+		return true;
+	}
+	return V_EffectTargetFilter_defaultFilterFunction(self, param1, param3);
+	return false;
+}
+
+bool EffectTargetFilter_defaultFilterFunction(EffectTargetFilter *self, As3List *param1, Any param2)
+{
+	PropertyChanges *_loc5_ = NULL;
+	As3List *_loc6_ = NULL;
+	int32_t _loc7_ = 0;
+	int32_t _loc8_ = 0;
+	int32_t _loc3_ = 0;
+	int32_t _loc4_ = 0;
+	AS3_SELF(self);
+	_loc5_ = NULL;
+	_loc6_ = NULL;
+	_loc7_ = 0;
+	_loc8_ = 0;
+	_loc3_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc4_ = 0;
+	for (; _loc4_ < _loc3_; _loc4_++) {
+		_loc5_ = ((PropertyChanges *)List_getObj(param1, _loc4_));
+		if (any_eq(AS3_NN(PropertyChanges *, _loc5_)->target, param2)) {
+			_loc6_ = List_concat(AS3_NN(As3List *, self->filterProperties), any_obj(self->filterStyles));
+			_loc7_ = (int32_t)(AS3_NN(As3List *, _loc6_)->length);
+			_loc8_ = 0;
+			while (_loc8_ < _loc7_) {
+				if (!any_strict_eq(dyn_index_in(NULL, AS3_NN(PropertyChanges *, _loc5_)->start, List_get(_loc6_, _loc8_)), ANY_UNDEF) && !any_eq(dyn_index_in(NULL, AS3_NN(PropertyChanges *, _loc5_)->end, List_get(_loc6_, _loc8_)), dyn_index_in(NULL, AS3_NN(PropertyChanges *, _loc5_)->start, List_get(_loc6_, _loc8_)))) {
+					return true;
+					break;
+				}
+				_loc8_++;
+			}
+		}
+	}
+	return false;
+	return false;
+}
+
+void EffectTargetFilter_static_init(void)
+{
+}

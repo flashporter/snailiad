@@ -1,0 +1,15 @@
+package
+{
+   import mx.core.SoundAsset;
+   
+   [Embed(source="/_assets/58_Sfx_Ending1Song_Sfx_Ending1Song.mp3")]
+   public class Sfx_Ending1Song_Img extends SoundAsset
+   {
+      
+      public function Sfx_Ending1Song_Img()
+      {
+         super();
+      }
+   }
+}
+

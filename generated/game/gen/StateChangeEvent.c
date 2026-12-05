@@ -1,0 +1,41 @@
+/* mx/events/StateChangeEvent.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const char *StateChangeEvent_VERSION = "4.1.0.16076";
+const char *StateChangeEvent_CURRENT_STATE_CHANGE = "currentStateChange";
+const char *StateChangeEvent_CURRENT_STATE_CHANGING = "currentStateChanging";
+
+static const GameVT StateChangeEvent_gvt = {
+	.Event_clone = (void *)StateChangeEvent_clone,
+};
+const As3Class StateChangeEvent_class = {
+	"StateChangeEvent", &Event_class, NULL,
+	.gvt = &StateChangeEvent_gvt,
+};
+
+StateChangeEvent *StateChangeEvent_new(const char *param1, bool param2, bool param3, const char *param4, const char *param5)
+{
+	StateChangeEvent *self = as3_alloc_obj(sizeof *self);
+	self->klass = &StateChangeEvent_class;
+	Event_fields((Event *)self);
+	StateChangeEvent_ctor(self, param1, param2, param3, param4, param5);
+	return self;
+}
+
+void StateChangeEvent_ctor(StateChangeEvent *self, const char *param1, bool param2, bool param3, const char *param4, const char *param5)
+{
+	SUPER(Event_ctor((Event *)self, param1, param2, param3));
+	AS3_STORE_WB(const char *, self->oldState, param4);
+	AS3_STORE_WB(const char *, self->newState, param5);
+}
+
+Event *StateChangeEvent_clone(StateChangeEvent *self)
+{
+	AS3_SELF(self);
+	return (Event *)StateChangeEvent_new(self->type, self->bubbles, self->cancelable, self->oldState, self->newState);
+	return NULL;
+}
+
+void StateChangeEvent_static_init(void)
+{
+}

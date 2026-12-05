@@ -1,0 +1,95 @@
+# the menus and buttons of the lower screen, written by hand, from empty saves
+random 1
+400 touch 160 110
+408 touch up
+480 touch 160 130
+488 touch up
+560 touch 160 90
+568 touch up
+640 btn DOWN down
+645 btn DOWN up
+720 touch 100 40
+728 touch up
+800 btn X down
+805 btn X up
+880 touch 100 210
+888 touch up
+960 touch 250 210
+968 touch up
+1040 btn B down
+1045 btn B up
+1120 btn UP down
+1125 btn UP up
+1200 btn A down
+1205 btn A up
+1280 btn A down
+1285 btn A up
+1500 btn START down
+1510 btn START up
+1610 touch 300 40
+1616 touch up
+1640 touch 300 70
+1644 touch up
+1660 touch 300 70
+1664 touch up
+1690 touch 300 40
+1694 touch up
+1700 btn RIGHT down
+1720 btn A down
+1745 btn A up
+1760 btn B down
+1795 btn B up
+1800 btn RIGHT up
+1810 btn RIGHT down
+1830 btn A down
+1855 btn A up
+1870 btn B down
+1905 btn B up
+1910 btn RIGHT up
+1920 btn RIGHT down
+1940 btn A down
+1965 btn A up
+1980 btn B down
+2015 btn B up
+2020 btn RIGHT up
+2030 btn RIGHT down
+2050 btn A down
+2060 touch 200 120
+2064 touch 160 100
+2068 touch up
+2075 btn A up
+2080 touch 50 80
+2088 touch up
+2090 btn B down
+2125 btn B up
+2130 btn RIGHT up
+2140 btn RIGHT down
+2160 btn A down
+2185 btn A up
+2200 btn B down
+2235 btn B up
+2240 btn RIGHT up
+2250 btn RIGHT down
+2270 btn A down
+2295 btn A up
+2300 btn X down
+2305 btn X up
+2310 btn B down
+2345 btn B up
+2350 btn RIGHT up
+2360 btn RIGHT down
+2380 btn A down
+2405 btn A up
+2420 btn B down
+2455 btn B up
+2460 btn RIGHT up
+2470 btn RIGHT down
+2490 btn A down
+2515 btn A up
+2530 btn B down
+2565 btn B up
+2570 btn RIGHT up
+2580 btn START down
+2585 btn START up
+2680 btn B down
+2685 btn B up

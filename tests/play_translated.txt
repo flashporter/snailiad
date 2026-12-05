@@ -1,0 +1,5 @@
+# Snailiad translated: tap the Play button of the Newgrounds preloader (lower screen), then play
+60 touch 159 170
+64 touch up
+200 touch 159 170
+204 touch up

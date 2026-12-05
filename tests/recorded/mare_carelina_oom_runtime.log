@@ -1,0 +1,168 @@
+Snailiad (translated) (translated Flixel); built Nov 22 2026 20:23:24; new3ds=1; ndspInit 0x00000000 (0 = sound ok); autotest=0
+document Preloader, stage 800x480, 24 fps, drawing on the GPU
+startup 396 ms, free memory 98965 KB (heap 102892 KB, linear heap 16384 KB of which free 13993 KB, application region 98304 KB)
+frame 0: input
+frame: enterFrame
+frame: collect
+frame: render
+frame: done
+frame 1: input
+frame: enterFrame
+frame: collect
+frame: render
+frame: done
+GPU: a 400x240 bitmap is composed on the GPU from now on
+frames 60  flash fps 31.6 (of 120)  screen fps 55.3  game avg 3.4 ms max 78  render+upload avg 0.0 ms  gpu play avg 28.3 ms  commands 6  free 91255 KB (linear 10665 KB, lowest 10665 KB)  gc runs 0 last 0 ms
+   gpu play ms/screen frame: prepare 0.0 wait 26.2 render 1.3 present 0.8  upload 37 KB/frame  queue restarts 0  target switches 7.0/frame
+   drawing ms/frame: fill 0.7 copy 0.1 draw 0.2 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 120  flash fps 59.8 (of 120)  screen fps 59.8  game avg 1.7 ms max 2  render+upload avg 0.0 ms  gpu play avg 15.0 ms  commands 6  free 91255 KB (linear 10665 KB, lowest 10665 KB)  gc runs 0 last 0 ms
+   gpu play ms/screen frame: prepare 0.0 wait 14.4 render 0.1 present 0.5  upload 0 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.0 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 180  flash fps 59.8 (of 120)  screen fps 59.8  game avg 1.8 ms max 2  render+upload avg 0.0 ms  gpu play avg 15.0 ms  commands 6  free 90231 KB (linear 10665 KB, lowest 10665 KB)  gc runs 0 last 0 ms
+   gpu play ms/screen frame: prepare 0.0 wait 14.4 render 0.1 present 0.4  upload 0 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.0 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 1 at frame 199: longest pause 4 ms (begin 4, step 1, end 3; 40068 blocks), 7667 KB live, 1691 KB freed
+   its end: roots 3 ms, the rest of the marking 0 ms (0 K words), sweep 0 ms; that frame took 12 ms
+frames 240  flash fps 47.2 (of 120)  screen fps 47.2  game avg 9.3 ms max 235  render+upload avg 0.0 ms  gpu play avg 11.5 ms  commands 25  free 86901 KB (linear 10402 KB, lowest 10402 KB)  gc runs 1 last 4 ms
+   gpu play ms/screen frame: prepare 0.0 wait 9.8 render 1.4 present 0.3  upload 7 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 1.0 draw 0.0 colour 2.2 filter 0.0 noise 0.0 shape 0.0
+frames 300  flash fps 58.8 (of 120)  screen fps 58.8  game avg 2.6 ms max 22  render+upload avg 0.0 ms  gpu play avg 14.3 ms  commands 28  free 86900 KB (linear 10378 KB, lowest 10378 KB)  gc runs 1 last 4 ms
+   gpu play ms/screen frame: prepare 0.0 wait 13.1 render 0.8 present 0.5  upload 10 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.2 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 360  flash fps 57.9 (of 120)  screen fps 57.9  game avg 3.0 ms max 25  render+upload avg 0.0 ms  gpu play avg 14.2 ms  commands 30  free 86899 KB (linear 10362 KB, lowest 10362 KB)  gc runs 1 last 4 ms
+   gpu play ms/screen frame: prepare 0.0 wait 12.6 render 1.3 present 0.4  upload 17 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.2 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 420  flash fps 58.8 (of 120)  screen fps 58.8  game avg 3.2 ms max 25  render+upload avg 0.0 ms  gpu play avg 13.7 ms  commands 34  free 84461 KB (linear 10169 KB, lowest 10169 KB)  gc runs 1 last 4 ms
+   gpu play ms/screen frame: prepare 0.0 wait 11.6 render 1.7 present 0.4  upload 19 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.3 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 480  flash fps 58.9 (of 120)  screen fps 58.9  game avg 3.6 ms max 24  render+upload avg 0.0 ms  gpu play avg 13.4 ms  commands 34  free 82292 KB (linear 9971 KB, lowest 9971 KB)  gc runs 1 last 4 ms
+   gpu play ms/screen frame: prepare 0.0 wait 11.4 render 1.6 present 0.4  upload 13 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.3 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 2 at frame 521: longest pause 3 ms (begin 3, step 1, end 3; 73435 blocks), 8345 KB live, 7342 KB freed
+   its end: roots 3 ms, the rest of the marking 0 ms (0 K words), sweep 0 ms; that frame took 3 ms
+frames 540  flash fps 57.9 (of 120)  screen fps 57.9  game avg 3.6 ms max 25  render+upload avg 0.0 ms  gpu play avg 13.2 ms  commands 34  free 83567 KB (linear 9965 KB, lowest 9965 KB)  gc runs 2 last 3 ms
+   gpu play ms/screen frame: prepare 0.0 wait 11.3 render 1.4 present 0.6  upload 7 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.3 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 600  flash fps 46.8 (of 120)  screen fps 46.8  game avg 13.8 ms max 194  render+upload avg 0.0 ms  gpu play avg 7.6 ms  commands 66  free 82058 KB (linear 9477 KB, lowest 9477 KB)  gc runs 2 last 3 ms
+   gpu play ms/screen frame: prepare 0.0 wait 3.9 render 3.3 present 0.4  upload 16 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 2.4 draw 0.0 colour 5.2 filter 0.0 noise 0.0 shape 0.0
+   memory: big 134 blocks 10160 KB, dead waiting 0 (0 KB); pool 6144 KB in 6 superblocks: chunks used 59 (0 unswept), free chunks 2368 KB, free slots 2163 KB, 27446 small live; collector tables 312 KB, reserve held
+frames 660  flash fps 56.7 (of 120)  screen fps 56.7  game avg 7.2 ms max 26  render+upload avg 0.0 ms  gpu play avg 10.5 ms  commands 67  free 81624 KB (linear 8837 KB, lowest 8837 KB)  gc runs 2 last 3 ms
+   gpu play ms/screen frame: prepare 0.0 wait 7.3 render 2.7 present 0.5  upload 24 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.1 copy 1.6 draw 0.0 colour 3.0 filter 0.0 noise 0.0 shape 0.0
+frames 720  flash fps 58.8 (of 120)  screen fps 58.8  game avg 3.5 ms max 20  render+upload avg 0.0 ms  gpu play avg 13.4 ms  commands 74  free 81492 KB (linear 8768 KB, lowest 8768 KB)  gc runs 2 last 3 ms
+   gpu play ms/screen frame: prepare 0.0 wait 11.1 render 1.9 present 0.4  upload 25 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.2 copy 0.4 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 780  flash fps 57.9 (of 120)  screen fps 57.9  game avg 3.6 ms max 19  render+upload avg 0.0 ms  gpu play avg 13.6 ms  commands 68  free 80999 KB (linear 8768 KB, lowest 8768 KB)  gc runs 2 last 3 ms
+   gpu play ms/screen frame: prepare 0.0 wait 11.4 render 1.8 present 0.3  upload 20 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.1 copy 0.4 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 840  flash fps 57.1 (of 120)  screen fps 57.1  game avg 4.3 ms max 16  render+upload avg 0.0 ms  gpu play avg 13.2 ms  commands 69  free 80098 KB (linear 8760 KB, lowest 8760 KB)  gc runs 2 last 3 ms
+   gpu play ms/screen frame: prepare 0.0 wait 11.0 render 1.8 present 0.4  upload 13 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.6 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 4 at frame 886: longest pause 153 ms (begin 0, step 153, end 0; 922398 blocks), 40058 KB live, 19851 KB freed
+   its end: roots 0 ms, the rest of the marking 0 ms (0 K words), sweep 0 ms; that frame took 13863 ms; at once: in a frame: 24 MB made
+frames 900  flash fps 3.8 (of 120)  screen fps 3.8  game avg 256.9 ms max 13863  render+upload avg 0.0 ms  gpu play avg 7.5 ms  commands 92  free 10790 KB (linear 6746 KB, lowest 6746 KB)  gc runs 4 last 153 ms
+   gpu play ms/screen frame: prepare 0.0 wait 1.6 render 5.7 present 0.2  upload 70 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.1 copy 3.3 draw 0.0 colour 7.4 filter 0.0 noise 0.0 shape 0.0
+GPU: a 368x64 bitmap is composed on the GPU from now on
+frames 960  flash fps 43.2 (of 120)  screen fps 43.2  game avg 10.5 ms max 40  render+upload avg 0.0 ms  gpu play avg 10.1 ms  commands 104  free 6762 KB (linear 4431 KB, lowest 4431 KB)  gc runs 4 last 153 ms
+   gpu play ms/screen frame: prepare 0.0 wait 3.1 render 6.5 present 0.5  upload 170 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.7 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 1020  flash fps 37.0 (of 120)  screen fps 37.0  game avg 12.3 ms max 28  render+upload avg 0.0 ms  gpu play avg 11.7 ms  commands 101  free 2633 KB (linear 4292 KB, lowest 4292 KB)  gc runs 4 last 153 ms
+   gpu play ms/screen frame: prepare 0.0 wait 2.8 render 8.6 present 0.4  upload 228 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.6 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 5 at frame 1033: longest pause 208 ms (begin 4, step 10, end 208; 674727 blocks), 78888 KB live, 6332 KB freed
+   its end: roots 3 ms, the rest of the marking 205 ms (4541 K words), sweep 0 ms; that frame took 312 ms; at once: no room for a pool chunk
+frames 1080  flash fps 36.0 (of 120)  screen fps 36.0  game avg 15.1 ms max 312  render+upload avg 0.0 ms  gpu play avg 12.0 ms  commands 103  free 8113 KB (linear 4283 KB, lowest 4283 KB)  gc runs 5 last 208 ms
+   gpu play ms/screen frame: prepare 0.0 wait 6.0 render 5.5 present 0.5  upload 133 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.1 copy 0.6 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+GPU: a 416x256 bitmap is composed on the GPU from now on
+GPU: a 416x256 bitmap is composed on the GPU from now on
+GPU: a 416x256 bitmap is composed on the GPU from now on
+frames 1140  flash fps 36.8 (of 120)  screen fps 36.8  game avg 10.0 ms max 27  render+upload avg 0.0 ms  gpu play avg 13.2 ms  commands 102  free 4596 KB (linear 1139 KB, lowest 1139 KB)  gc runs 5 last 208 ms
+   gpu play ms/screen frame: prepare 0.0 wait 6.0 render 6.7 present 0.5  upload 160 KB/frame  queue restarts 0  target switches 6.3/frame
+   drawing ms/frame: fill 0.0 copy 0.9 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 6 at frame 1154: longest pause 155 ms (begin 3, step 12, end 155; 890834 blocks), 68933 KB live, 16325 KB freed
+   its end: roots 4 ms, the rest of the marking 151 ms (3584 K words), sweep 0 ms; that frame took 264 ms; at once: no room for a pool chunk
+GPU: a 400x55 bitmap is composed on the GPU from now on
+frames 1200  flash fps 38.5 (of 120)  screen fps 38.5  game avg 13.9 ms max 264  render+upload avg 0.0 ms  gpu play avg 9.4 ms  commands 102  free 9889 KB (linear 2305 KB, lowest 1011 KB)  gc runs 6 last 155 ms
+   gpu play ms/screen frame: prepare 0.0 wait 5.9 render 3.1 present 0.4  upload 32 KB/frame  queue restarts 0  target switches 6.6/frame
+   drawing ms/frame: fill 0.0 copy 0.7 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+   memory: big 532 blocks 45931 KB, dead waiting 0 (0 KB); pool 46400 KB in 65 superblocks: chunks used 599 (0 unswept), free chunks 8064 KB, free slots 4900 KB, 733347 small live; collector tables 521 KB, reserve given up
+frames 1260  flash fps 54.8 (of 120)  screen fps 54.8  game avg 8.2 ms max 20  render+upload avg 0.0 ms  gpu play avg 4.9 ms  commands 101  free 9848 KB (linear 2302 KB, lowest 1011 KB)  gc runs 6 last 155 ms
+   gpu play ms/screen frame: prepare 0.0 wait 2.3 render 2.1 present 0.5  upload 1 KB/frame  queue restarts 0  target switches 6.7/frame
+   drawing ms/frame: fill 0.0 copy 0.8 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 7 at frame 1315: longest pause 13 ms (begin 4, step 13, end 3; 737476 blocks), 70121 KB live, 7099 KB freed
+   its end: roots 3 ms, the rest of the marking 0 ms (0 K words), sweep 0 ms; that frame took 6 ms
+frames 1320  flash fps 50.0 (of 120)  screen fps 50.0  game avg 8.5 ms max 30  render+upload avg 0.0 ms  gpu play avg 5.7 ms  commands 100  free 12709 KB (linear 2301 KB, lowest 1011 KB)  gc runs 7 last 13 ms
+   gpu play ms/screen frame: prepare 0.0 wait 3.0 render 2.2 present 0.5  upload 1 KB/frame  queue restarts 0  target switches 6.9/frame
+   drawing ms/frame: fill 0.0 copy 0.8 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 1380  flash fps 58.2 (of 120)  screen fps 58.2  game avg 7.6 ms max 25  render+upload avg 0.0 ms  gpu play avg 8.7 ms  commands 100  free 13640 KB (linear 3000 KB, lowest 1011 KB)  gc runs 7 last 13 ms
+   gpu play ms/screen frame: prepare 0.0 wait 6.0 render 2.2 present 0.5  upload 1 KB/frame  queue restarts 0  target switches 6.8/frame
+   drawing ms/frame: fill 0.0 copy 1.0 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 1440  flash fps 49.6 (of 120)  screen fps 49.6  game avg 10.0 ms max 58  render+upload avg 0.0 ms  gpu play avg 8.3 ms  commands 100  free 12786 KB (linear 2920 KB, lowest 1011 KB)  gc runs 7 last 13 ms
+   gpu play ms/screen frame: prepare 0.0 wait 5.2 render 2.7 present 0.4  upload 10 KB/frame  queue restarts 0  target switches 6.4/frame
+   drawing ms/frame: fill 0.0 copy 1.7 draw 0.0 colour 2.2 filter 0.0 noise 0.0 shape 0.0
+collection 8 at frame 1466: longest pause 236 ms (begin 4, step 8, end 236; 861784 blocks), 75087 KB live, 9033 KB freed
+   its end: roots 4 ms, the rest of the marking 232 ms (5066 K words), sweep 0 ms; that frame took 2207 ms; at once: no room for a pool chunk
+GPU: a 400x55 bitmap is composed on the GPU from now on
+frames 1500  flash fps 16.3 (of 120)  screen fps 16.3  game avg 45.2 ms max 2207  render+upload avg 0.0 ms  gpu play avg 7.4 ms  commands 90  free 1938 KB (linear 2193 KB, lowest 1011 KB)  gc runs 8 last 236 ms
+   gpu play ms/screen frame: prepare 0.0 wait 4.2 render 2.9 present 0.3  upload 39 KB/frame  queue restarts 0  target switches 6.2/frame
+   drawing ms/frame: fill 0.0 copy 0.6 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 9 at frame 1543: longest pause 21 ms (begin 4, step 21, end 3; 666791 blocks), 69671 KB live, 15511 KB freed
+   its end: roots 3 ms, the rest of the marking 0 ms (0 K words), sweep 0 ms; that frame took 32 ms
+frames 1560  flash fps 57.4 (of 120)  screen fps 57.4  game avg 6.5 ms max 32  render+upload avg 0.0 ms  gpu play avg 7.0 ms  commands 90  free 11374 KB (linear 2257 KB, lowest 1011 KB)  gc runs 9 last 21 ms
+   gpu play ms/screen frame: prepare 0.0 wait 4.9 render 1.6 present 0.4  upload 6 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.4 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 1620  flash fps 38.7 (of 120)  screen fps 38.7  game avg 15.1 ms max 111  render+upload avg 0.0 ms  gpu play avg 9.5 ms  commands 95  free 11154 KB (linear 2251 KB, lowest 1011 KB)  gc runs 9 last 21 ms
+   gpu play ms/screen frame: prepare 0.0 wait 5.7 render 3.4 present 0.4  upload 30 KB/frame  queue restarts 0  target switches 6.9/frame
+   drawing ms/frame: fill 0.2 copy 1.9 draw 0.2 colour 2.2 filter 0.0 noise 0.0 shape 0.0
+collection 10 at frame 1671: longest pause 300 ms (begin 4, step 14, end 300; 776989 blocks), 72045 KB live, 7588 KB freed
+   its end: roots 3 ms, the rest of the marking 297 ms (6515 K words), sweep 0 ms; that frame took 404 ms; at once: no room for a pool chunk
+frames 1680  flash fps 27.3 (of 120)  screen fps 27.3  game avg 20.3 ms max 404  render+upload avg 0.0 ms  gpu play avg 11.0 ms  commands 91  free 10162 KB (linear 2901 KB, lowest 1011 KB)  gc runs 10 last 300 ms
+   gpu play ms/screen frame: prepare 0.0 wait 8.7 render 1.9 present 0.4  upload 1 KB/frame  queue restarts 0  target switches 6.5/frame
+   drawing ms/frame: fill 0.0 copy 0.8 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 11 at frame 1736: longest pause 354 ms (begin 4, step 18, end 354; 946265 blocks), 68397 KB live, 9898 KB freed
+   its end: roots 3 ms, the rest of the marking 351 ms (7908 K words), sweep 0 ms; that frame took 469 ms; at once: no room for a pool chunk
+frames 1740  flash fps 30.2 (of 120)  screen fps 30.2  game avg 21.6 ms max 469  render+upload avg 0.0 ms  gpu play avg 8.1 ms  commands 95  free 13641 KB (linear 2888 KB, lowest 1011 KB)  gc runs 11 last 354 ms
+   gpu play ms/screen frame: prepare 0.0 wait 4.8 render 2.8 present 0.4  upload 14 KB/frame  queue restarts 0  target switches 7.1/frame
+   drawing ms/frame: fill 0.1 copy 1.3 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 1800  flash fps 48.9 (of 120)  screen fps 48.9  game avg 12.1 ms max 26  render+upload avg 0.0 ms  gpu play avg 7.0 ms  commands 618  free 13598 KB (linear 2888 KB, lowest 1011 KB)  gc runs 11 last 354 ms
+   gpu play ms/screen frame: prepare 0.0 wait 4.5 render 2.0 present 0.4  upload 1 KB/frame  queue restarts 0  target switches 6.8/frame
+   drawing ms/frame: fill 0.0 copy 0.8 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+   memory: big 513 blocks 43493 KB, dead waiting 0 (0 KB); pool 45120 KB in 60 superblocks: chunks used 700 (0 unswept), free chunks 320 KB, free slots 4702 KB, 897895 small live; collector tables 523 KB, reserve given up
+collection 12 at frame 1838: longest pause 326 ms (begin 3, step 15, end 326; 853166 blocks), 71143 KB live, 7013 KB freed
+   its end: roots 4 ms, the rest of the marking 322 ms (6964 K words), sweep 0 ms; that frame took 437 ms; at once: no room for a pool chunk
+frames 1860  flash fps 28.8 (of 120)  screen fps 28.8  game avg 20.7 ms max 437  render+upload avg 0.0 ms  gpu play avg 9.7 ms  commands 91  free 9707 KB (linear 2887 KB, lowest 1011 KB)  gc runs 12 last 326 ms
+   gpu play ms/screen frame: prepare 0.0 wait 6.7 render 2.6 present 0.3  upload 1 KB/frame  queue restarts 0  target switches 8.0/frame
+   drawing ms/frame: fill 0.0 copy 1.2 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 13 at frame 1911: longest pause 337 ms (begin 4, step 18, end 337; 908786 blocks), 69435 KB live, 8823 KB freed
+   its end: roots 4 ms, the rest of the marking 332 ms (7176 K words), sweep 1 ms; that frame took 454 ms; at once: no room for a pool chunk
+frames 1920  flash fps 29.7 (of 120)  screen fps 29.7  game avg 20.9 ms max 454  render+upload avg 0.0 ms  gpu play avg 8.4 ms  commands 91  free 14590 KB (linear 2887 KB, lowest 1011 KB)  gc runs 13 last 337 ms
+   gpu play ms/screen frame: prepare 0.0 wait 5.4 render 2.6 present 0.4  upload 1 KB/frame  queue restarts 0  target switches 7.8/frame
+   drawing ms/frame: fill 0.0 copy 1.4 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 1980  flash fps 44.9 (of 120)  screen fps 44.9  game avg 12.7 ms max 28  render+upload avg 0.0 ms  gpu play avg 7.4 ms  commands 89  free 11443 KB (linear 2883 KB, lowest 1011 KB)  gc runs 13 last 337 ms
+   gpu play ms/screen frame: prepare 0.0 wait 4.5 render 2.5 present 0.4  upload 1 KB/frame  queue restarts 0  target switches 7.6/frame
+   drawing ms/frame: fill 0.0 copy 0.9 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 14 at frame 2003: longest pause 350 ms (begin 4, step 15, end 350; 884660 blocks), 70119 KB live, 8077 KB freed
+   its end: roots 4 ms, the rest of the marking 346 ms (7458 K words), sweep 0 ms; that frame took 450 ms; at once: no room for a pool chunk
+frames 2040  flash fps 32.3 (of 120)  screen fps 32.3  game avg 20.5 ms max 450  render+upload avg 0.0 ms  gpu play avg 8.0 ms  commands 93  free 9844 KB (linear 2878 KB, lowest 1011 KB)  gc runs 14 last 350 ms
+   gpu play ms/screen frame: prepare 0.0 wait 4.9 render 2.7 present 0.4  upload 1 KB/frame  queue restarts 0  target switches 8.1/frame
+   drawing ms/frame: fill 0.0 copy 1.6 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 15 at frame 2088: longest pause 311 ms (begin 4, step 16, end 311; 878430 blocks), 70350 KB live, 7800 KB freed
+   its end: roots 4 ms, the rest of the marking 307 ms (6705 K words), sweep 0 ms; that frame took 420 ms; at once: no room for a pool chunk
+frames 2100  flash fps 27.9 (of 120)  screen fps 27.9  game avg 20.6 ms max 420  render+upload avg 0.0 ms  gpu play avg 10.0 ms  commands 91  free 12346 KB (linear 2877 KB, lowest 1011 KB)  gc runs 15 last 311 ms
+   gpu play ms/screen frame: prepare 0.0 wait 7.6 render 2.0 present 0.4  upload 1 KB/frame  queue restarts 0  target switches 7.1/frame
+   drawing ms/frame: fill 0.0 copy 1.0 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+frames 2160  flash fps 42.1 (of 120)  screen fps 42.1  game avg 12.5 ms max 27  render+upload avg 0.0 ms  gpu play avg 8.2 ms  commands 90  free 10254 KB (linear 2875 KB, lowest 1011 KB)  gc runs 15 last 311 ms
+   gpu play ms/screen frame: prepare 0.0 wait 6.2 render 1.6 present 0.4  upload 1 KB/frame  queue restarts 0  target switches 6.0/frame
+   drawing ms/frame: fill 0.0 copy 0.5 draw 0.0 colour 0.0 filter 0.0 noise 0.0 shape 0.0
+collection 16 at frame 2167: longest pause 356 ms (begin 4, step 15, end 356; 906417 blocks), 70125 KB live, 8667 KB freed
+   its end: roots 3 ms, the rest of the marking 353 ms (7599 K words), sweep 0 ms; that frame took 475 ms; at once: no room for a pool chunk
+frames 2220  flash fps 28.9 (of 120)  screen fps 28.9  game avg 23.4 ms max 475  render+upload avg 0.0 ms  gpu play avg 8.0 ms  commands 90  free 10716 KB (linear 2865 KB, lowest 1011 KB)  gc runs 16 last 356 ms
+   gpu play ms/screen frame: prepare 0.0 wait 5.5 render 2.0 present 0.4  upload 2 KB/frame  queue restarts 0  target switches 6.3/frame
+   drawing ms/frame: fill 0.0 copy 1.4 draw 0.0 colour 1.5 filter 0.0 noise 0.0 shape 0.0
+OUT OF MEMORY: 6062 bytes asked, 73107 KB live; free 1434 KB, pool free slots 5752 KB in 67 superblocks of 1 MB
+memory: big 2501 blocks 54227 KB, dead waiting 0 (0 KB); pool 46528 KB in 67 superblocks: chunks used 718 (0 unswept), free chunks 576 KB, free slots 5752 KB, 690429 small live; collector tables 540 KB, reserve given up
+heap: arena 101864 KB, in use 101457 KB, free inside 406 KB, top 0xe47a000 of 0x8100000..0xe47b000 (4 KB never taken)
+stack: 0044ba90 005084e6 004d5738 004bef58 004bef58 004b4a60 004d287c 004c3e64 0010450c 00424d20 004cd1d4 008091ec 004c45ac 004d5980 00707520 004d2e64 004d2e64 004c1674 004bf838 004d2e64 004c1674 00104944 00106620 005ab858 005094f4 0010e9f4 0010cdac 00101c00 004d756c 001135b4 004d5d5c 005094f4 005ab858 00166f8c 004d5d5c 004ed7b0 00168a10 00400648 0030c17c 004efa68 004efa78 004efa48 004efa58 004efa30 004efa3c 004efa18 004efa24 004efa00

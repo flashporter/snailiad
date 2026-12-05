@@ -1,0 +1,9 @@
+{"frame": "#ffd27a",
+ "icon": [
+  {"pic": "original/assets/_assets/267_Art_IntroPicture1.png", "crop": [44, 24, 108, 108], "size": [48, 48], "smooth": true}
+ ],
+ "banner": [
+  {"fill": "#007800"},
+  {"pic": "original/assets/_assets/265_Art_IntroPicture5.png", "crop": [20, 0, 306, 138], "at": [128, 57], "size": [256, 115], "smooth": true},
+  {"text": "Snailiad", "at": [128, 108], "scale": 3, "color": ["#ffb04a", "#ff6ad5", "#7a6bff", "#4fd6ff", "#5be06a", "#ffe04a", "#ff7a4a", "#c98bff"], "outline": "#101018"}
+ ]}

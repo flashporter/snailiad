@@ -1,0 +1,15 @@
+package
+{
+   import mx.core.BitmapAsset;
+   
+   [Embed(source="/_assets/133_Art_EnemyCannonBottom2.png")]
+   public class Art_EnemyCannonBottom2_Img extends BitmapAsset
+   {
+      
+      public function Art_EnemyCannonBottom2_Img()
+      {
+         super();
+      }
+   }
+}
+

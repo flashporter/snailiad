@@ -1,0 +1,53 @@
+/* mx/graphics/shaderClasses/LuminosityMaskShader.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const void *LuminosityMaskShader_ShaderClass_;
+
+const As3Class LuminosityMaskShader_class = {
+	"LuminosityMaskShader", &Shader_class, (void *(*)(void))LuminosityMaskShader_new,
+};
+
+LuminosityMaskShader *LuminosityMaskShader_new(void)
+{
+	if (!LuminosityMaskShader_inited)
+		LuminosityMaskShader_static_init();
+	LuminosityMaskShader *self = as3_alloc_obj(sizeof *self);
+	self->klass = &LuminosityMaskShader_class;
+	Shader_fields((Shader *)self);
+	LuminosityMaskShader_ctor(self);
+	return self;
+}
+
+void LuminosityMaskShader_ctor(LuminosityMaskShader *self)
+{
+	SUPER(Shader_ctor((Shader *)self, ((As3Bytes *)any_to_obj(as3_newv(LuminosityMaskShader_ShaderClass_, 0, NULL)))));
+}
+
+int32_t LuminosityMaskShader_get_mode(LuminosityMaskShader *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	AS3_SELF(self);
+	return AS3_INT(any_to_num(dyn_get_site(&_ds1, &LuminosityMaskShader_class, dyn_get_site(&_ds2, &LuminosityMaskShader_class, any_obj(self->data), "mode"), "value")));
+	return 0;
+}
+
+void LuminosityMaskShader_set_mode(LuminosityMaskShader *self, int32_t param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	AS3_SELF(self);
+	if (LuminosityMaskShader_get_mode(self) == (-1)) {
+		return;
+	}
+	dyn_set_site(&_ds1, &LuminosityMaskShader_class, dyn_get_site(&_ds2, &LuminosityMaskShader_class, any_obj(self->data), "mode"), "value", any_obj(LIST(any_num(param1))));
+}
+
+bool LuminosityMaskShader_inited;
+void LuminosityMaskShader_static_init(void)
+{
+	if (LuminosityMaskShader_inited)
+		return;
+	LuminosityMaskShader_inited = true;
+	LuminosityMaskShader_ShaderClass_ = &LuminosityMaskShader_ShaderClass_class;
+}
