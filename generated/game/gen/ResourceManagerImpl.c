@@ -1,6 +1,14 @@
 /* mx/resources/ResourceManagerImpl.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+
 typedef struct ResourceManagerImpl_loadResourceModule_env ResourceManagerImpl_loadResourceModule_env;
 struct ResourceManagerImpl_loadResourceModule_env {
 	void *up;
@@ -76,7 +84,6 @@ ResourceManagerImpl *ResourceManagerImpl_new(void)
 
 void ResourceManagerImpl_ctor(ResourceManagerImpl *self)
 {
-	static As3DynSite _ds1;
 	Any _loc1_ = ANY_NULL;
 	AS3_STORE_WB_ANY(self->localeMap, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->resourceModules, any_obj(Dict_new()));
@@ -86,7 +93,7 @@ void ResourceManagerImpl_ctor(ResourceManagerImpl *self)
 		ResourceManagerImpl_processInfo((ResourceManagerImpl *)self, _loc1_);
 	}
 	if (AS3_NN(As3List *, (*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)))->length != 0) {
-		dyn_callv_site(&_ds1, &ResourceManagerImpl_class, List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0), "addEventListener", 2, (Any[]){any_str(FlexEvent_NEW_CHILD_APPLICATION), any_fn(self, (void *)ResourceManagerImpl_newChildApplicationHandler)});
+		dyn_callv_site(&_dx1, &ResourceManagerImpl_class, List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0), "addEventListener", 2, (Any[]){any_str(FlexEvent_NEW_CHILD_APPLICATION), any_fn(self, (void *)ResourceManagerImpl_newChildApplicationHandler)});
 	}
 }
 
@@ -269,8 +276,6 @@ void *ResourceManagerImpl_loadResourceModule(ResourceManagerImpl *self, const ch
 
 void ResourceManagerImpl_unloadResourceModule(ResourceManagerImpl *self, const char *param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3List *_loc4_ = NULL;
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
@@ -293,8 +298,8 @@ void ResourceManagerImpl_unloadResourceModule(ResourceManagerImpl *self, const c
 			_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
 			_loc6_ = 0;
 			while (_loc6_ < _loc5_) {
-				_loc7_ = any_coerce_str(dyn_get_site(&_ds1, &ResourceManagerImpl_class, List_get(_loc4_, _loc6_), "locale"));
-				_loc8_ = any_coerce_str(dyn_get_site(&_ds2, &ResourceManagerImpl_class, List_get(_loc4_, _loc6_), "bundleName"));
+				_loc7_ = any_coerce_str(dyn_get_site(&_dx3, &ResourceManagerImpl_class, List_get(_loc4_, _loc6_), "locale"));
+				_loc8_ = any_coerce_str(dyn_get_site(&_dx4, &ResourceManagerImpl_class, List_get(_loc4_, _loc6_), "bundleName"));
 				ResourceManagerImpl_removeResourceBundle((ResourceManagerImpl *)self, _loc7_, _loc8_);
 				_loc6_++;
 			}
@@ -566,8 +571,6 @@ void *ResourceManagerImpl_findBundle(ResourceManagerImpl *self, const char *para
 
 void ResourceManagerImpl_supportNonFrameworkApps(ResourceManagerImpl *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	ApplicationDomain *_loc1_ = NULL;
 	const void *_loc2_ = NULL;
 	As3List *_loc3_ = NULL;
@@ -585,8 +588,8 @@ void ResourceManagerImpl_supportNonFrameworkApps(ResourceManagerImpl *self)
 		return;
 	}
 	_loc2_ = any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)_loc1_, "_CompiledResourceBundleInfo"));
-	_loc3_ = ((As3List *)any_to_obj(dyn_get_site(&_ds1, &ResourceManagerImpl_class, any_classref(_loc2_), "compiledLocales")));
-	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_ds2, &ResourceManagerImpl_class, any_classref(_loc2_), "compiledResourceBundleNames")));
+	_loc3_ = ((As3List *)any_to_obj(dyn_get_site(&_dx5, &ResourceManagerImpl_class, any_classref(_loc2_), "compiledLocales")));
+	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_dx6, &ResourceManagerImpl_class, any_classref(_loc2_), "compiledResourceBundleNames")));
 	ResourceManagerImpl_installCompiledResourceBundles((ResourceManagerImpl *)self, _loc1_, _loc3_, _loc4_);
 	ResourceManagerImpl_set_localeChain(self, _loc3_);
 }
@@ -607,7 +610,6 @@ As3List *ResourceManagerImpl_getSystemPreferredLocales(ResourceManagerImpl *self
 
 void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param1)
 {
-	static As3DynSite _ds1;
 	ResourceBundle *_loc2_ = NULL;
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
@@ -617,7 +619,7 @@ void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NULL;
-	for (_l1 = any_values(dyn_get_site(&_ds1, &ResourceManagerImpl_class, param1, "resourceBundles")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = any_values(dyn_get_site(&_dx7, &ResourceManagerImpl_class, param1, "resourceBundles")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = ((ResourceBundle *)List_getObj(_l1, _i1));
@@ -639,7 +641,7 @@ static void ResourceManagerImpl_fn1(ResourceManagerImpl_loadResourceModule_env *
 	ResourceManagerImpl *self = _penv->self;
 	(void)self;
 	_loc2_ = V_IFlexModuleFactory_create(V_IModuleInfo_get_factory(ModuleEvent_get_module(param1)), List_new());
-	dyn_set_in(&ResourceManagerImpl_class, dyn_index_in(&ResourceManagerImpl_class, self->resourceModules, any_str(V_IModuleInfo_get_url(ModuleEvent_get_module(param1)))), "resourceModule", _loc2_);
+	dyn_set_site(&_dx2, &ResourceManagerImpl_class, dyn_index_in(&ResourceManagerImpl_class, self->resourceModules, any_str(V_IModuleInfo_get_url(ModuleEvent_get_module(param1)))), "resourceModule", _loc2_);
 	if (_penv->updateFlag) {
 		ResourceManagerImpl_update((ResourceManagerImpl *)self);
 	}

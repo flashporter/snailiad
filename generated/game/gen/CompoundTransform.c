@@ -1,6 +1,8 @@
 /* mx/geom/CompoundTransform.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 uint32_t CompoundTransform_MATRIX_VALID = 32;
 uint32_t CompoundTransform_MATRIX3D_VALID = 64;
 uint32_t CompoundTransform_PROPERTIES_VALID = 128;
@@ -470,7 +472,6 @@ void CompoundTransform_set_matrix(CompoundTransform *self, Matrix *param1)
 
 void CompoundTransform_validatePropertiesFromMatrix(CompoundTransform *self)
 {
-	static As3DynSite _ds1;
 	As3List *_loc1_ = NULL;
 	Vector3D *_loc2_ = NULL;
 	Number _t1;
@@ -478,7 +479,7 @@ void CompoundTransform_validatePropertiesFromMatrix(CompoundTransform *self)
 	_loc1_ = NULL;
 	_loc2_ = NULL;
 	if (self->sourceOfTruth == CompoundTransform_SOURCE_MATRIX3D) {
-		_loc1_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &CompoundTransform_class, any_obj(self->_matrix3D), "decompose", 0, NULL)));
+		_loc1_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &CompoundTransform_class, any_obj(self->_matrix3D), "decompose", 0, NULL)));
 		self->_rotationX = ((Number)(AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 1)))->x) / CompoundTransform_RADIANS_PER_DEGREES);
 		self->_rotationY = ((Number)(AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 1)))->y) / CompoundTransform_RADIANS_PER_DEGREES);
 		self->_rotationZ = ((Number)(AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 1)))->z) / CompoundTransform_RADIANS_PER_DEGREES);

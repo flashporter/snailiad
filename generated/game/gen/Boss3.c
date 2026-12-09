@@ -1,7 +1,23 @@
 /* Boss3.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table3[100] = {
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+
+static const Number _table4[100] = {
 	0.1640168826, 0.3892556902, 0.0336081053, 0.2246864975, 0.5434009453, 0.4227320437, 0.1017472328, 0.2041907897, 0.9950191347, 0.3634705228, 0.0779175897, 0.384822732, 0.3284047846, 0.0951552057, 0.1941055446, 0.496359046,
 	0.2428007567, 0.8280672868, 0.852732986, 0.6928913176, 0.2023843678, 0.7280045905, 0.4311591744, 0.796788024, 0.41191487, 0.7108575032, 0.1134556829, 0.6883870615, 0.8149317527, 0.8392490375, 0.3647662453, 0.3487805783,
 	0.7900575239, 0.1670561498, 0.9810836953, 0.0097847681, 0.2244645569, 0.0842442402, 0.3263779227, 0.1481701068, 0.6538572663, 0.2544128409, 0.1991950422, 0.541057099, 0.574700257, 0.5926224371, 0.310134571, 0.6104650203,
@@ -220,7 +236,6 @@ void Boss3_touch(Boss3 *self, Player *param1)
 
 void Boss3_createChildren(Boss3 *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	As3List *_t1;
 	int32_t _t2;
@@ -235,7 +250,7 @@ void Boss3_createChildren(Boss3 *self)
 	Boss3_updateShieldPositions((Boss3 *)self);
 	_loc1_ = 0;
 	while (_loc1_ < Boss3_SHIELDS_START) {
-		dyn_callv_site(&_ds1, &Boss3_class, List_get(self->_shields, _loc1_), "create", 0, NULL);
+		dyn_callv_site(&_dx1, &Boss3_class, List_get(self->_shields, _loc1_), "create", 0, NULL);
 		_loc1_++;
 	}
 	self->_createdChildren = true;
@@ -243,14 +258,6 @@ void Boss3_createChildren(Boss3 *self)
 
 void Boss3_updateShieldPositions(Boss3 *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	Number _loc2_ = NAN;
 	Number _loc3_ = NAN;
 	int32_t _loc1_ = 0;
@@ -262,17 +269,17 @@ void Boss3_updateShieldPositions(Boss3 *self)
 		_loc2_ = as3_mod((((as3_mod(((Number)self->_elapsed / Boss3_SHIELDS_PERIOD), 1) * Boss3_SHIELDS_MAX) + as3_mod(((Number)17 * (((int64_t)_loc1_ + 8))), Boss3_SHIELDS_REALMAX))), Boss3_SHIELDS_MAX);
 		_loc3_ = as3_mod(_loc2_, 9);
 		if (_loc2_ < 9) {
-			dyn_set_site(&_ds1, &Boss3_class, List_get(self->_shields, _loc1_), "x", any_num(((self->x - 16) + (16 * _loc3_))));
-			dyn_set_site(&_ds2, &Boss3_class, List_get(self->_shields, _loc1_), "y", any_num((self->y - 16)));
+			dyn_set_site(&_dx2, &Boss3_class, List_get(self->_shields, _loc1_), "x", any_num(((self->x - 16) + (16 * _loc3_))));
+			dyn_set_site(&_dx3, &Boss3_class, List_get(self->_shields, _loc1_), "y", any_num((self->y - 16)));
 		} else if (_loc2_ < 18) {
-			dyn_set_site(&_ds3, &Boss3_class, List_get(self->_shields, _loc1_), "x", any_num(((self->x - 16) + ((Number)16 * 9))));
-			dyn_set_site(&_ds4, &Boss3_class, List_get(self->_shields, _loc1_), "y", any_num(((self->y - 16) + (16 * _loc3_))));
+			dyn_set_site(&_dx4, &Boss3_class, List_get(self->_shields, _loc1_), "x", any_num(((self->x - 16) + ((Number)16 * 9))));
+			dyn_set_site(&_dx5, &Boss3_class, List_get(self->_shields, _loc1_), "y", any_num(((self->y - 16) + (16 * _loc3_))));
 		} else if (_loc2_ < 27) {
-			dyn_set_site(&_ds5, &Boss3_class, List_get(self->_shields, _loc1_), "x", any_num((((self->x - 16) + ((Number)16 * 9)) - (16 * _loc3_))));
-			dyn_set_site(&_ds6, &Boss3_class, List_get(self->_shields, _loc1_), "y", any_num(((self->y - 16) + ((Number)16 * 9))));
+			dyn_set_site(&_dx6, &Boss3_class, List_get(self->_shields, _loc1_), "x", any_num((((self->x - 16) + ((Number)16 * 9)) - (16 * _loc3_))));
+			dyn_set_site(&_dx7, &Boss3_class, List_get(self->_shields, _loc1_), "y", any_num(((self->y - 16) + ((Number)16 * 9))));
 		} else {
-			dyn_set_site(&_ds7, &Boss3_class, List_get(self->_shields, _loc1_), "x", any_num((self->x - 16)));
-			dyn_set_site(&_ds8, &Boss3_class, List_get(self->_shields, _loc1_), "y", any_num((((self->y - 16) + ((Number)16 * 9)) - (16 * _loc3_))));
+			dyn_set_site(&_dx8, &Boss3_class, List_get(self->_shields, _loc1_), "x", any_num((self->x - 16)));
+			dyn_set_site(&_dx9, &Boss3_class, List_get(self->_shields, _loc1_), "y", any_num((((self->y - 16) + ((Number)16 * 9)) - (16 * _loc3_))));
 		}
 		_loc1_++;
 	}
@@ -280,7 +287,6 @@ void Boss3_updateShieldPositions(Boss3 *self)
 
 void Boss3_addNewShields(Boss3 *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	As3List *_t1;
 	int32_t _t2;
@@ -290,7 +296,7 @@ void Boss3_addNewShields(Boss3 *self)
 		_loc1_ = Boss3_SHIELDS_REALMAX;
 	}
 	while (_loc1_ > self->_shieldNum) {
-		dyn_callv_site(&_ds1, &Boss3_class, (_t1 = self->_shields, _t2 = self->_shieldNum++, List_get(_t1, _t2)), "create", 0, NULL);
+		dyn_callv_site(&_dx10, &Boss3_class, (_t1 = self->_shields, _t2 = self->_shieldNum++, List_get(_t1, _t2)), "create", 0, NULL);
 	}
 }
 
@@ -488,14 +494,13 @@ void Boss3_update(Boss3 *self)
 
 int32_t Boss3_countSpawn(Boss3 *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_spawn)->length)) {
-		if (any_to_bool(List_get(self->_spawn, _loc2_)) && !(dyn_bool_site(&_ds1, &Boss3_class, List_get(self->_spawn, _loc2_), "dead"))) {
+		if (any_to_bool(List_get(self->_spawn, _loc2_)) && !(dyn_bool_site(&_dx11, &Boss3_class, List_get(self->_spawn, _loc2_), "dead"))) {
 			_loc1_++;
 		}
 		_loc2_++;
@@ -506,8 +511,6 @@ int32_t Boss3_countSpawn(Boss3 *self)
 
 void Boss3_kill(Boss3 *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	SUPER(Boss_kill((Boss *)self));
@@ -522,12 +525,12 @@ void Boss3_kill(Boss3 *self)
 	EnemyBulletPool_destroyAll((EnemyBulletPool *)PlayState_enemyBulletPool);
 	_loc1_ = 0;
 	while (_loc1_ < Boss3_SHIELDS_REALMAX) {
-		dyn_callv_site(&_ds1, &Boss3_class, List_get(self->_shields, _loc1_), "kill", 0, NULL);
+		dyn_callv_site(&_dx12, &Boss3_class, List_get(self->_shields, _loc1_), "kill", 0, NULL);
 		_loc1_++;
 	}
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_spawn)->length)) {
-		dyn_callv_site(&_ds2, &Boss3_class, List_get(self->_spawn, _loc1_), "kill", 0, NULL);
+		dyn_callv_site(&_dx13, &Boss3_class, List_get(self->_spawn, _loc1_), "kill", 0, NULL);
 		_loc1_++;
 	}
 	(Music_inited ? (void)0 : Music_static_init()), Music_playArea3();
@@ -539,8 +542,6 @@ void Boss3_kill(Boss3 *self)
 
 void Boss3_hurt(Boss3 *self, Number param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
 	_loc2_ = 0;
@@ -549,8 +550,8 @@ void Boss3_hurt(Boss3 *self, Number param1)
 		self->_attackMode = 1;
 		_loc2_ = 0;
 		while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_spawn)->length)) {
-			if (!(dyn_bool_site(&_ds1, &Boss3_class, List_get(self->_spawn, _loc2_), "dead"))) {
-				dyn_callv_site(&_ds2, &Boss3_class, List_get(self->_spawn, _loc2_), "makeBlue", 0, NULL);
+			if (!(dyn_bool_site(&_dx14, &Boss3_class, List_get(self->_spawn, _loc2_), "dead"))) {
+				dyn_callv_site(&_dx15, &Boss3_class, List_get(self->_spawn, _loc2_), "makeBlue", 0, NULL);
 			}
 			_loc2_++;
 		}
@@ -569,6 +570,6 @@ void Boss3_static_init(void)
 		return;
 	Boss3_inited = true;
 	Boss_static_init();
-	Boss3_DECISION_TABLE = List_ofNums(_table3, 100);
+	Boss3_DECISION_TABLE = List_ofNums(_table4, 100);
 }
 

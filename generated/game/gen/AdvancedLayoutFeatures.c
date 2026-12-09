@@ -1,6 +1,9 @@
 /* mx/core/AdvancedLayoutFeatures.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 Vector3D *AdvancedLayoutFeatures_tempLocalPosition;
 uint32_t AdvancedLayoutFeatures_COMPUTED_MATRIX_VALID = 1;
 uint32_t AdvancedLayoutFeatures_COMPUTED_MATRIX3D_VALID = 2;
@@ -100,11 +103,10 @@ Vector3D *AdvancedLayoutFeatures_nativeTransformVector(Matrix3D *param1, Vector3
 
 Vector3D *AdvancedLayoutFeatures_initTransformVectorFunction(Matrix3D *param1, Vector3D *param2)
 {
-	static As3DynSite _ds1;
 	bool _loc3_ = false;
 	As3List *_loc4_ = NULL;
 	_loc3_ = false;
-	_loc4_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &AdvancedLayoutFeatures_class, List_get(as3_str_split(AS3_NN(const char *, Capabilities_version), " ", 0x7fffffff), 1), "split", 1, (Any[]){any_str(",")})));
+	_loc4_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &AdvancedLayoutFeatures_class, List_get(as3_str_split(AS3_NN(const char *, Capabilities_version), " ", 0x7fffffff), 1), "split", 1, (Any[]){any_str(",")})));
 	if (as3_str_num(any_to_str(List_get(_loc4_, 0))) > 10) {
 		_loc3_ = true;
 	} else if (as3_str_num(any_to_str(List_get(_loc4_, 1))) > 0) {
@@ -133,11 +135,10 @@ void AdvancedLayoutFeatures_build2DMatrix(Matrix *param1, Number param2, Number 
 
 void AdvancedLayoutFeatures_build3DMatrix(Matrix3D *param1, Number param2, Number param3, Number param4, Number param5, Number param6, Number param7, Number param8, Number param9, Number param10, Number param11, Number param12, Number param13)
 {
-	static As3DynSite _ds1;
 	AS3_NN(Vector3D *, AdvancedLayoutFeatures_reVR)->x = (param8 * AdvancedLayoutFeatures_RADIANS_PER_DEGREES);
 	AS3_NN(Vector3D *, AdvancedLayoutFeatures_reVR)->y = (param9 * AdvancedLayoutFeatures_RADIANS_PER_DEGREES);
 	AS3_NN(Vector3D *, AdvancedLayoutFeatures_reVR)->z = (param10 * AdvancedLayoutFeatures_RADIANS_PER_DEGREES);
-	dyn_callv_site(&_ds1, &AdvancedLayoutFeatures_class, any_obj(param1), "recompose", 1, (Any[]){any_obj(AdvancedLayoutFeatures_reV)});
+	dyn_callv_site(&_dx2, &AdvancedLayoutFeatures_class, any_obj(param1), "recompose", 1, (Any[]){any_obj(AdvancedLayoutFeatures_reV)});
 	if (param5 == 0) {
 		param5 = AdvancedLayoutFeatures_ZERO_REPLACEMENT_IN_3D;
 	}

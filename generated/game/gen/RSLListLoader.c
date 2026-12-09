@@ -1,6 +1,8 @@
 /* mx/core/RSLListLoader.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char *RSLListLoader_VERSION = "4.1.0.16076";
 
 const As3Class RSLListLoader_class = {
@@ -42,12 +44,11 @@ void RSLListLoader_load(RSLListLoader *self, Any param1, Any param2, Any param3,
 
 void RSLListLoader_loadNext(RSLListLoader *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (!(RSLListLoader_isDone((RSLListLoader *)self))) {
 		++self->currentIndex;
 		if ((int64_t)self->currentIndex < (int64_t)(AS3_NN(As3List *, self->rslList)->length)) {
-			dyn_callv_site(&_ds1, &RSLListLoader_class, List_get(self->rslList, self->currentIndex), "load", 5, (Any[]){self->chainedProgressHandler, any_fn(self, (void *)RSLListLoader_listCompleteHandler), any_fn(self, (void *)RSLListLoader_listIOErrorHandler), any_fn(self, (void *)RSLListLoader_listSecurityErrorHandler), self->chainedRSLErrorHandler});
+			dyn_callv_site(&_dx1, &RSLListLoader_class, List_get(self->rslList, self->currentIndex), "load", 5, (Any[]){self->chainedProgressHandler, any_fn(self, (void *)RSLListLoader_listCompleteHandler), any_fn(self, (void *)RSLListLoader_listIOErrorHandler), any_fn(self, (void *)RSLListLoader_listSecurityErrorHandler), self->chainedRSLErrorHandler});
 		}
 	}
 }

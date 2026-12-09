@@ -1,6 +1,29 @@
 /* org/flixel/data/FlxInput.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+
 const As3Class FlxInput_class = {
 	"FlxInput", NULL, (void *(*)(void))FlxInput_new,
 };
@@ -33,14 +56,6 @@ void FlxInput_ctor(FlxInput *self)
 
 void FlxInput_update(FlxInput *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	Any _loc2_ = ANY_NULL;
 	uint32_t _loc1_ = 0;
 	As3List *_t1;
@@ -51,21 +66,18 @@ void FlxInput_update(FlxInput *self)
 	while (_loc1_ < self->_t) {
 		_loc2_ = (_t1 = self->_map, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)));
 		if (!any_is_null(_loc2_)) {
-			if (any_eq(dyn_get_site(&_ds1, &FlxInput_class, _loc2_, "last"), any_num((-1))) && any_eq(dyn_get_site(&_ds2, &FlxInput_class, _loc2_, "current"), any_num((-1)))) {
-				dyn_set_site(&_ds3, &FlxInput_class, _loc2_, "current", any_num(0));
-			} else if (any_eq(dyn_get_site(&_ds4, &FlxInput_class, _loc2_, "last"), any_num(2)) && any_eq(dyn_get_site(&_ds5, &FlxInput_class, _loc2_, "current"), any_num(2))) {
-				dyn_set_site(&_ds6, &FlxInput_class, _loc2_, "current", any_num(1));
+			if (any_eq(dyn_get_site(&_dx1, &FlxInput_class, _loc2_, "last"), any_num((-1))) && any_eq(dyn_get_site(&_dx2, &FlxInput_class, _loc2_, "current"), any_num((-1)))) {
+				dyn_set_site(&_dx3, &FlxInput_class, _loc2_, "current", any_num(0));
+			} else if (any_eq(dyn_get_site(&_dx4, &FlxInput_class, _loc2_, "last"), any_num(2)) && any_eq(dyn_get_site(&_dx5, &FlxInput_class, _loc2_, "current"), any_num(2))) {
+				dyn_set_site(&_dx6, &FlxInput_class, _loc2_, "current", any_num(1));
 			}
-			dyn_set_site(&_ds7, &FlxInput_class, _loc2_, "last", dyn_get_site(&_ds8, &FlxInput_class, _loc2_, "current"));
+			dyn_set_site(&_dx8, &FlxInput_class, _loc2_, "last", dyn_get_site(&_dx7, &FlxInput_class, _loc2_, "current"));
 		}
 	}
 }
 
 void FlxInput_reset(FlxInput *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any _loc2_ = ANY_NULL;
 	uint32_t _loc1_ = 0;
 	As3List *_t1;
@@ -76,9 +88,9 @@ void FlxInput_reset(FlxInput *self)
 	while (_loc1_ < self->_t) {
 		_loc2_ = (_t1 = self->_map, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)));
 		if (!any_is_null(_loc2_)) {
-			dyn_index_set_in(&FlxInput_class, any_obj(self), dyn_get_site(&_ds1, &FlxInput_class, _loc2_, "name"), any_bool(false));
-			dyn_set_site(&_ds2, &FlxInput_class, _loc2_, "current", any_num(0));
-			dyn_set_site(&_ds3, &FlxInput_class, _loc2_, "last", any_num(0));
+			dyn_index_set_in(&FlxInput_class, any_obj(self), dyn_get_site(&_dx9, &FlxInput_class, _loc2_, "name"), any_bool(false));
+			dyn_set_site(&_dx10, &FlxInput_class, _loc2_, "current", any_num(0));
+			dyn_set_site(&_dx11, &FlxInput_class, _loc2_, "last", any_num(0));
 		}
 	}
 }
@@ -104,27 +116,20 @@ bool FlxInput_pressed(FlxInput *self, const char *param1)
 
 bool FlxInput_justPressed(FlxInput *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return ((any_to_bool(dyn_index_in(&FlxInput_class, self->_lookup, any_str(param1))) && any_to_bool(dyn_index_in(&FlxInput_class, any_obj(self->_map), dyn_index_in(&FlxInput_class, self->_lookup, any_str(param1))))) && any_eq(dyn_get_site(&_ds1, &FlxInput_class, dyn_index_in(&FlxInput_class, any_obj(self->_map), dyn_index_in(&FlxInput_class, self->_lookup, any_str(param1))), "current"), any_num(2)));
+	return ((any_to_bool(dyn_index_in(&FlxInput_class, self->_lookup, any_str(param1))) && any_to_bool(dyn_index_in(&FlxInput_class, any_obj(self->_map), dyn_index_in(&FlxInput_class, self->_lookup, any_str(param1))))) && any_eq(dyn_get_site(&_dx12, &FlxInput_class, dyn_index_in(&FlxInput_class, any_obj(self->_map), dyn_index_in(&FlxInput_class, self->_lookup, any_str(param1))), "current"), any_num(2)));
 	return false;
 }
 
 bool FlxInput_justReleased(FlxInput *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_ds1, &FlxInput_class, dyn_index_in(&FlxInput_class, any_obj(self->_map), dyn_index_in(&FlxInput_class, self->_lookup, any_str(param1))), "current"), any_num((-1)));
+	return any_eq(dyn_get_site(&_dx13, &FlxInput_class, dyn_index_in(&FlxInput_class, any_obj(self->_map), dyn_index_in(&FlxInput_class, self->_lookup, any_str(param1))), "current"), any_num((-1)));
 	return false;
 }
 
 void FlxInput_handleKeyDown(FlxInput *self, KeyboardEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	Any _loc2_ = ANY_NULL;
 	Number _t1;
 	AS3_SELF(self);
@@ -132,13 +137,13 @@ void FlxInput_handleKeyDown(FlxInput *self, KeyboardEvent *param1)
 	if (any_is_null(_loc2_)) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_ds1, &FlxInput_class, _loc2_, "current")) > 0) {
-		dyn_set_site(&_ds2, &FlxInput_class, _loc2_, "current", any_num(1));
+	if (any_to_num(dyn_get_site(&_dx14, &FlxInput_class, _loc2_, "current")) > 0) {
+		dyn_set_site(&_dx15, &FlxInput_class, _loc2_, "current", any_num(1));
 	} else {
-		dyn_set_site(&_ds3, &FlxInput_class, _loc2_, "current", any_num(2));
+		dyn_set_site(&_dx16, &FlxInput_class, _loc2_, "current", any_num(2));
 	}
-	dyn_index_set_in(&FlxInput_class, any_obj(self), dyn_get_site(&_ds4, &FlxInput_class, _loc2_, "name"), any_bool(true));
-	List_set(self->_lastKeys, self->_ringPos, dyn_get_site(&_ds5, &FlxInput_class, _loc2_, "name"));
+	dyn_index_set_in(&FlxInput_class, any_obj(self), dyn_get_site(&_dx17, &FlxInput_class, _loc2_, "name"), any_bool(true));
+	List_set(self->_lastKeys, self->_ringPos, dyn_get_site(&_dx18, &FlxInput_class, _loc2_, "name"));
 	++self->_ringPos;
 	_t1 = as3_mod(self->_ringPos, self->_ringLength), self->_ringPos = AS3_INT(_t1), _t1;
 }
@@ -157,22 +162,18 @@ const char *FlxInput_getLastKeys(FlxInput *self, int32_t param1)
 
 void FlxInput_handleKeyUp(FlxInput *self, KeyboardEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
 	_loc2_ = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, param1)->keyCode));
 	if (any_is_null(_loc2_)) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_ds1, &FlxInput_class, _loc2_, "current")) > 0) {
-		dyn_set_site(&_ds2, &FlxInput_class, _loc2_, "current", any_num((-1)));
+	if (any_to_num(dyn_get_site(&_dx19, &FlxInput_class, _loc2_, "current")) > 0) {
+		dyn_set_site(&_dx20, &FlxInput_class, _loc2_, "current", any_num((-1)));
 	} else {
-		dyn_set_site(&_ds3, &FlxInput_class, _loc2_, "current", any_num(0));
+		dyn_set_site(&_dx21, &FlxInput_class, _loc2_, "current", any_num(0));
 	}
-	dyn_index_set_in(&FlxInput_class, any_obj(self), dyn_get_site(&_ds4, &FlxInput_class, _loc2_, "name"), any_bool(false));
+	dyn_index_set_in(&FlxInput_class, any_obj(self), dyn_get_site(&_dx22, &FlxInput_class, _loc2_, "name"), any_bool(false));
 }
 
 void FlxInput_addKey(FlxInput *self, const char *param1, uint32_t param2)

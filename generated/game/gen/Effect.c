@@ -1,6 +1,57 @@
 /* mx/effects/Effect.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+
 const char *Effect_VERSION = "4.1.0.16076";
 
 static const GameVT Effect_gvt = {
@@ -127,16 +178,6 @@ As3List *Effect_mergeArrays(As3List *param1, As3List *param2)
 
 As3List *Effect_stripUnchangedValues(As3List *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	Any _loc3_ = ANY_NULL;
 	int32_t _loc2_ = 0;
 	uint32_t _i1;
@@ -144,12 +185,12 @@ As3List *Effect_stripUnchangedValues(As3List *param1)
 	_loc3_ = any_obj(NULL);
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, param1)->length)) {
-		if (!any_eq(dyn_get_site(&_ds1, &Effect_class, List_get(param1, _loc2_), "stripUnchangedValues"), any_bool(false))) {
-			for (_l1 = any_keys(dyn_get_site(&_ds2, &Effect_class, List_get(param1, _loc2_), "start")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (!any_eq(dyn_get_site(&_dx1, &Effect_class, List_get(param1, _loc2_), "stripUnchangedValues"), any_bool(false))) {
+			for (_l1 = any_keys(dyn_get_site(&_dx2, &Effect_class, List_get(param1, _loc2_), "start")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				_loc3_ = List_get(_l1, _i1);
-				if (any_eq(dyn_index_in(&Effect_class, dyn_get_site(&_ds3, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_), dyn_index_in(&Effect_class, dyn_get_site(&_ds4, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)) || (((as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_ds5, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_)), "number") && as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_ds6, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)), "number")) && isnan(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_ds7, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_)))) && isnan(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_ds8, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_))))) {
-					dyn_delete(dyn_get_site(&_ds9, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_);
-					dyn_delete(dyn_get_site(&_ds10, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_);
+				if (any_eq(dyn_index_in(&Effect_class, dyn_get_site(&_dx3, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_), dyn_index_in(&Effect_class, dyn_get_site(&_dx4, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)) || (((as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_dx5, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_)), "number") && as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_dx6, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)), "number")) && isnan(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_dx7, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_)))) && isnan(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_dx8, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_))))) {
+					dyn_delete(dyn_get_site(&_dx9, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_);
+					dyn_delete(dyn_get_site(&_dx10, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_);
 				}
 			}
 		}
@@ -463,7 +504,6 @@ As3List *Effect_createInstances(Effect *self, As3List *param1)
 
 void *Effect_createInstance(Effect *self, Any param1)
 {
-	static As3DynSite _ds1;
 	int32_t _loc6_ = 0;
 	int32_t _loc7_ = 0;
 	void *_loc2_ = NULL;
@@ -492,7 +532,7 @@ void *Effect_createInstance(Effect *self, Any param1)
 			_loc6_ = (int32_t)(AS3_NN(As3List *, self->propertyChangesArray)->length);
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
-				if (any_eq(dyn_get_site(&_ds1, &Effect_class, List_get(self->propertyChangesArray, _loc7_), "target"), param1)) {
+				if (any_eq(dyn_get_site(&_dx11, &Effect_class, List_get(self->propertyChangesArray, _loc7_), "target"), param1)) {
 					V_IEffectInstance_set_propertyChanges(_loc2_, ((PropertyChanges *)List_getObj(self->propertyChangesArray, _loc7_)));
 				}
 				_loc7_++;
@@ -512,10 +552,9 @@ void *Effect_createInstance(Effect *self, Any param1)
 
 void Effect_initInstance(Effect *self, void *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	V_IEffectInstance_set_duration(param1, Effect_get_duration(self));
-	dyn_set_site(&_ds1, &Effect_class, any_obj(param1), "durationExplicitlySet", any_bool(self->durationExplicitlySet));
+	dyn_set_site(&_dx12, &Effect_class, any_obj(param1), "durationExplicitlySet", any_bool(self->durationExplicitlySet));
 	V_IEffectInstance_set_effect(param1, (void *)self);
 	V_IEffectInstance_set_effectTargetHost(param1, Effect_get_effectTargetHost(self));
 	V_IEffectInstance_set_hideFocusRing(param1, Effect_get_hideFocusRing(self));
@@ -545,7 +584,6 @@ void Effect_deleteInstance(Effect *self, void *param1)
 
 As3List *Effect_play(Effect *self, As3List *param1, bool param2)
 {
-	static As3DynSite _ds1;
 	void *_loc6_ = NULL;
 	As3List *_loc3_ = NULL;
 	int32_t _loc4_ = 0;
@@ -572,7 +610,7 @@ As3List *Effect_play(Effect *self, As3List *param1, bool param2)
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		_loc6_ = (void *)(_t1 = ((void *)List_getObj(_loc3_, _loc5_)), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance"));
-		dyn_set_site(&_ds1, &Effect_class, any_obj(_loc6_), "playReversed", any_bool(param2));
+		dyn_set_site(&_dx13, &Effect_class, any_obj(_loc6_), "playReversed", any_bool(param2));
 		V_IEffectInstance_startEffect(_loc6_);
 		_loc5_++;
 	}
@@ -720,13 +758,6 @@ void Effect_captureEndValues(Effect *self)
 
 As3List *Effect_captureValues(Effect *self, As3List *param1, bool param2, As3List *param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
 	Any _loc7_ = ANY_NULL;
@@ -761,9 +792,9 @@ As3List *Effect_captureValues(Effect *self, As3List *param1, bool param2, As3Lis
 		_loc4_ = (int32_t)(AS3_NN(As3List *, param1)->length);
 		_loc5_ = 0;
 		while (_loc5_ < _loc4_) {
-			_loc8_ = dyn_get_site(&_ds1, &Effect_class, List_get(param1, _loc5_), "target");
+			_loc8_ = dyn_get_site(&_dx14, &Effect_class, List_get(param1, _loc5_), "target");
 			if (((param3 == NULL) || ((int64_t)(AS3_NN(As3List *, param3)->length) == (int64_t)0)) || (List_indexOf(AS3_NN(As3List *, param3), _loc8_) >= 0)) {
-				_loc7_ = (param2 ? dyn_get_site(&_ds2, &Effect_class, List_get(param1, _loc5_), "start") : dyn_get_site(&_ds3, &Effect_class, List_get(param1, _loc5_), "end"));
+				_loc7_ = (param2 ? dyn_get_site(&_dx15, &Effect_class, List_get(param1, _loc5_), "start") : dyn_get_site(&_dx16, &Effect_class, List_get(param1, _loc5_), "end"));
 				_loc9_ = (int32_t)(AS3_NN(As3List *, _loc6_)->length);
 				_loc10_ = 0;
 				while (_loc10_ < _loc9_) {
@@ -781,15 +812,15 @@ As3List *Effect_captureValues(Effect *self, As3List *param1, bool param2, As3Lis
 		_loc4_ = (int32_t)(AS3_NN(As3List *, param1)->length);
 		_loc5_ = 0;
 		while (_loc5_ < _loc4_) {
-			_loc8_ = dyn_get_site(&_ds4, &Effect_class, List_get(param1, _loc5_), "target");
+			_loc8_ = dyn_get_site(&_dx17, &Effect_class, List_get(param1, _loc5_), "target");
 			if (((param3 == NULL) || ((int64_t)(AS3_NN(As3List *, param3)->length) == (int64_t)0)) || (List_indexOf(AS3_NN(As3List *, param3), _loc8_) >= 0)) {
 				if (as3_is_IStyleClient(any_to_inst(_loc8_))) {
-					_loc7_ = (param2 ? dyn_get_site(&_ds5, &Effect_class, List_get(param1, _loc5_), "start") : dyn_get_site(&_ds6, &Effect_class, List_get(param1, _loc5_), "end"));
+					_loc7_ = (param2 ? dyn_get_site(&_dx18, &Effect_class, List_get(param1, _loc5_), "start") : dyn_get_site(&_dx19, &Effect_class, List_get(param1, _loc5_), "end"));
 					_loc9_ = (int32_t)(AS3_NN(As3List *, _loc11_)->length);
 					_loc10_ = 0;
 					while (_loc10_ < _loc9_) {
 						if (any_strict_eq(dyn_index_in(&Effect_class, _loc7_, List_get(_loc11_, _loc10_)), ANY_UNDEF)) {
-							_loc12_ = dyn_callv_site(&_ds7, &Effect_class, _loc8_, "getStyle", 1, (Any[]){List_get(_loc11_, _loc10_)});
+							_loc12_ = dyn_callv_site(&_dx20, &Effect_class, _loc8_, "getStyle", 1, (Any[]){List_get(_loc11_, _loc10_)});
 							dyn_index_set_in(&Effect_class, _loc7_, List_get(_loc11_, _loc10_), _loc12_);
 						}
 						_loc10_++;
@@ -815,19 +846,6 @@ Any Effect_getValueFromTarget(Effect *self, Any param1, const char *param2)
 
 void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
 	int32_t _loc6_ = 0;
 	int32_t _loc7_ = 0;
 	Any _loc8_ = ANY_NULL;
@@ -856,7 +874,7 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 	_loc4_ = (int32_t)(AS3_NN(As3List *, param1)->length);
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		_loc8_ = dyn_get_site(&_ds1, &Effect_class, List_get(param1, _loc5_), "target");
+		_loc8_ = dyn_get_site(&_dx21, &Effect_class, List_get(param1, _loc5_), "target");
 		_loc9_ = false;
 		_loc6_ = (int32_t)(AS3_NN(As3List *, param2)->length);
 		_loc7_ = 0;
@@ -872,10 +890,10 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				_loc10_ = any_coerce_str(List_get(_loc3_, _loc7_));
-				_loc11_ = dyn_index_in(&Effect_class, dyn_get_site(&_ds2, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_));
-				_loc12_ = dyn_index_in(&Effect_class, dyn_get_site(&_ds3, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_));
-				if ((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_ds4, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_)) && !any_eq(_loc12_, _loc11_)) && ((!(any_is_num(_loc11_)) || !((isnan(any_to_num(_loc12_)) && isnan(any_to_num(_loc11_))))))) {
-					Effect_applyValueToTarget((Effect *)self, _loc8_, any_coerce_str(List_get(_loc3_, _loc7_)), dyn_index_in(&Effect_class, dyn_get_site(&_ds5, &Effect_class, List_get(param1, _loc5_), "start"), List_get(_loc3_, _loc7_)), dyn_get_site(&_ds6, &Effect_class, List_get(param1, _loc5_), "start"));
+				_loc11_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx22, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_));
+				_loc12_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx23, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_));
+				if ((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx24, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_)) && !any_eq(_loc12_, _loc11_)) && ((!(any_is_num(_loc11_)) || !((isnan(any_to_num(_loc12_)) && isnan(any_to_num(_loc11_))))))) {
+					Effect_applyValueToTarget((Effect *)self, _loc8_, any_coerce_str(List_get(_loc3_, _loc7_)), dyn_index_in(&Effect_class, dyn_get_site(&_dx25, &Effect_class, List_get(param1, _loc5_), "start"), List_get(_loc3_, _loc7_)), dyn_get_site(&_dx26, &Effect_class, List_get(param1, _loc5_), "start"));
 				}
 				_loc7_++;
 			}
@@ -883,13 +901,13 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				_loc13_ = any_coerce_str(List_get(Effect_get_relevantStyles(self), _loc7_));
-				_loc14_ = dyn_index_in(&Effect_class, dyn_get_site(&_ds7, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_));
-				_loc15_ = dyn_index_in(&Effect_class, dyn_get_site(&_ds8, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_));
-				if (((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_ds9, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_)) && !any_eq(_loc15_, _loc14_)) && ((!(any_is_num(_loc14_)) || !((isnan(any_to_num(_loc15_)) && isnan(any_to_num(_loc14_))))))) && as3_is_IStyleClient(any_to_inst(_loc8_))) {
-					if (!any_strict_eq(dyn_index_in(&Effect_class, dyn_get_site(&_ds10, &Effect_class, List_get(param1, _loc5_), "end"), List_get(Effect_get_relevantStyles(self), _loc7_)), ANY_UNDEF)) {
-						dyn_callv_site(&_ds11, &Effect_class, _loc8_, "setStyle", 2, (Any[]){List_get(Effect_get_relevantStyles(self), _loc7_), dyn_index_in(&Effect_class, dyn_get_site(&_ds12, &Effect_class, List_get(param1, _loc5_), "start"), List_get(Effect_get_relevantStyles(self), _loc7_))});
+				_loc14_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx27, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_));
+				_loc15_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx28, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_));
+				if (((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx29, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_)) && !any_eq(_loc15_, _loc14_)) && ((!(any_is_num(_loc14_)) || !((isnan(any_to_num(_loc15_)) && isnan(any_to_num(_loc14_))))))) && as3_is_IStyleClient(any_to_inst(_loc8_))) {
+					if (!any_strict_eq(dyn_index_in(&Effect_class, dyn_get_site(&_dx30, &Effect_class, List_get(param1, _loc5_), "end"), List_get(Effect_get_relevantStyles(self), _loc7_)), ANY_UNDEF)) {
+						dyn_callv_site(&_dx31, &Effect_class, _loc8_, "setStyle", 2, (Any[]){List_get(Effect_get_relevantStyles(self), _loc7_), dyn_index_in(&Effect_class, dyn_get_site(&_dx32, &Effect_class, List_get(param1, _loc5_), "start"), List_get(Effect_get_relevantStyles(self), _loc7_))});
 					} else {
-						dyn_callv_site(&_ds13, &Effect_class, _loc8_, "clearStyle", 1, (Any[]){List_get(Effect_get_relevantStyles(self), _loc7_)});
+						dyn_callv_site(&_dx33, &Effect_class, _loc8_, "clearStyle", 1, (Any[]){List_get(Effect_get_relevantStyles(self), _loc7_)});
 					}
 				}
 				_loc7_++;
@@ -901,19 +919,6 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 
 void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
 	int32_t _loc6_ = 0;
 	int32_t _loc7_ = 0;
 	Any _loc8_ = ANY_NULL;
@@ -945,7 +950,7 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 	_loc4_ = (int32_t)(AS3_NN(As3List *, param1)->length);
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		_loc8_ = dyn_get_site(&_ds1, &Effect_class, List_get(param1, _loc5_), "target");
+		_loc8_ = dyn_get_site(&_dx34, &Effect_class, List_get(param1, _loc5_), "target");
 		_loc9_ = false;
 		_loc6_ = (int32_t)(AS3_NN(As3List *, param2)->length);
 		_loc7_ = 0;
@@ -961,10 +966,10 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				_loc10_ = any_coerce_str(List_get(_loc3_, _loc7_));
-				_loc11_ = dyn_index_in(&Effect_class, dyn_get_site(&_ds2, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_));
-				_loc12_ = dyn_index_in(&Effect_class, dyn_get_site(&_ds3, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_));
-				if ((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_ds4, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_)) && !any_eq(_loc12_, _loc11_)) && ((!(any_is_num(_loc12_)) || !((isnan(any_to_num(_loc12_)) && isnan(any_to_num(_loc11_))))))) {
-					Effect_applyValueToTarget((Effect *)self, _loc8_, _loc10_, dyn_index_in(&Effect_class, dyn_get_site(&_ds5, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_)), dyn_get_site(&_ds6, &Effect_class, List_get(param1, _loc5_), "end"));
+				_loc11_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx35, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_));
+				_loc12_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx36, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_));
+				if ((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx37, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_)) && !any_eq(_loc12_, _loc11_)) && ((!(any_is_num(_loc12_)) || !((isnan(any_to_num(_loc12_)) && isnan(any_to_num(_loc11_))))))) {
+					Effect_applyValueToTarget((Effect *)self, _loc8_, _loc10_, dyn_index_in(&Effect_class, dyn_get_site(&_dx38, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_)), dyn_get_site(&_dx39, &Effect_class, List_get(param1, _loc5_), "end"));
 				}
 				_loc7_++;
 			}
@@ -972,13 +977,13 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				_loc13_ = any_coerce_str(List_get(Effect_get_relevantStyles(self), _loc7_));
-				_loc14_ = dyn_index_in(&Effect_class, dyn_get_site(&_ds7, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_));
-				_loc15_ = dyn_index_in(&Effect_class, dyn_get_site(&_ds8, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_));
-				if (((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_ds9, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_)) && !any_eq(_loc15_, _loc14_)) && ((!(any_is_num(_loc15_)) || !((isnan(any_to_num(_loc15_)) && isnan(any_to_num(_loc14_))))))) && as3_is_IStyleClient(any_to_inst(_loc8_))) {
-					if (!any_strict_eq(dyn_index_in(&Effect_class, dyn_get_site(&_ds10, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_)), ANY_UNDEF)) {
-						dyn_callv_site(&_ds11, &Effect_class, _loc8_, "setStyle", 2, (Any[]){any_str(_loc13_), dyn_index_in(&Effect_class, dyn_get_site(&_ds12, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_))});
+				_loc14_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx40, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_));
+				_loc15_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx41, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_));
+				if (((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx42, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_)) && !any_eq(_loc15_, _loc14_)) && ((!(any_is_num(_loc15_)) || !((isnan(any_to_num(_loc15_)) && isnan(any_to_num(_loc14_))))))) && as3_is_IStyleClient(any_to_inst(_loc8_))) {
+					if (!any_strict_eq(dyn_index_in(&Effect_class, dyn_get_site(&_dx43, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_)), ANY_UNDEF)) {
+						dyn_callv_site(&_dx44, &Effect_class, _loc8_, "setStyle", 2, (Any[]){any_str(_loc13_), dyn_index_in(&Effect_class, dyn_get_site(&_dx45, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_))});
 					} else {
-						dyn_callv_site(&_ds13, &Effect_class, _loc8_, "clearStyle", 1, (Any[]){any_str(_loc13_)});
+						dyn_callv_site(&_dx46, &Effect_class, _loc8_, "clearStyle", 1, (Any[]){any_str(_loc13_)});
 					}
 				}
 				_loc7_++;
@@ -990,10 +995,6 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 
 void Effect_applyValueToTarget(Effect *self, Any volatile param1, const char *volatile param2, Any volatile param3, Any volatile param4)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any volatile target = ANY_NULL;
 	const char *volatile property = NULL;
 	Any volatile value = ANY_UNDEF;
@@ -1010,9 +1011,9 @@ void Effect_applyValueToTarget(Effect *self, Any volatile param1, const char *vo
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
 				if ((self->applyActualDimensions && as3_is_IFlexDisplayObject(any_to_inst(target))) && as3_streq(property, "height")) {
-					dyn_callv_site(&_ds1, &Effect_class, target, "setActualSize", 2, (Any[]){dyn_get_site(&_ds2, &Effect_class, target, "width"), value});
+					dyn_callv_site(&_dx47, &Effect_class, target, "setActualSize", 2, (Any[]){dyn_get_site(&_dx48, &Effect_class, target, "width"), value});
 				} else if ((self->applyActualDimensions && as3_is_IFlexDisplayObject(any_to_inst(target))) && as3_streq(property, "width")) {
-					dyn_callv_site(&_ds3, &Effect_class, target, "setActualSize", 2, (Any[]){value, dyn_get_site(&_ds4, &Effect_class, target, "height")});
+					dyn_callv_site(&_dx49, &Effect_class, target, "setActualSize", 2, (Any[]){value, dyn_get_site(&_dx50, &Effect_class, target, "height")});
 				} else {
 					dyn_index_set_in(&Effect_class, target, any_str(property), value);
 				}

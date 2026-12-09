@@ -1,6 +1,14 @@
 /* mx/events/SandboxMouseEvent.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+
 const char *SandboxMouseEvent_VERSION = "4.1.0.16076";
 const char *SandboxMouseEvent_CLICK_SOMEWHERE = "clickSomewhere";
 const char *SandboxMouseEvent_DOUBLE_CLICK_SOMEWHERE = "coubleClickSomewhere";
@@ -37,16 +45,9 @@ void SandboxMouseEvent_ctor(SandboxMouseEvent *self, const char *param1, bool pa
 
 SandboxMouseEvent *SandboxMouseEvent_marshal(Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	Any _loc2_ = ANY_NULL;
 	_loc2_ = any_obj(param1);
-	return SandboxMouseEvent_new(any_coerce_str(dyn_get_site(&_ds1, NULL, _loc2_, "type")), dyn_bool_site(&_ds2, NULL, _loc2_, "bubbles"), dyn_bool_site(&_ds3, NULL, _loc2_, "cancelable"), dyn_bool_site(&_ds4, NULL, _loc2_, "ctrlKey"), dyn_bool_site(&_ds5, NULL, _loc2_, "altKey"), dyn_bool_site(&_ds6, NULL, _loc2_, "shiftKey"), dyn_bool_site(&_ds7, NULL, _loc2_, "buttonDown"));
+	return SandboxMouseEvent_new(any_coerce_str(dyn_get_site(&_dx1, NULL, _loc2_, "type")), dyn_bool_site(&_dx2, NULL, _loc2_, "bubbles"), dyn_bool_site(&_dx3, NULL, _loc2_, "cancelable"), dyn_bool_site(&_dx4, NULL, _loc2_, "ctrlKey"), dyn_bool_site(&_dx5, NULL, _loc2_, "altKey"), dyn_bool_site(&_dx6, NULL, _loc2_, "shiftKey"), dyn_bool_site(&_dx7, NULL, _loc2_, "buttonDown"));
 	return NULL;
 }
 

@@ -1,6 +1,19 @@
 /* mx/managers/CursorManagerImpl.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+
 void *CursorManagerImpl_instance;
 As3List *CursorManagerImpl_mixins;
 const char *CursorManagerImpl_VERSION = "4.1.0.16076";
@@ -168,7 +181,6 @@ void CursorManagerImpl_hideCursor(CursorManagerImpl *self)
 
 int32_t CursorManagerImpl_setCursor(CursorManagerImpl *self, const void *param1, int32_t param2, Number param3, Number param4)
 {
-	static As3DynSite _ds1;
 	Request *_loc7_ = NULL;
 	int32_t _loc5_ = 0;
 	CursorQueueItem *_loc6_ = NULL;
@@ -191,7 +203,7 @@ int32_t CursorManagerImpl_setCursor(CursorManagerImpl *self, const void *param1,
 	if (self->systemManager != NULL) {
 		AS3_STORE_WB(void *, AS3_NN(CursorQueueItem *, _loc6_)->systemManager, self->systemManager);
 	} else {
-		AS3_STORE_WB(void *, AS3_NN(CursorQueueItem *, _loc6_)->systemManager, ((void *)any_to_obj(dyn_get_site(&_ds1, &CursorManagerImpl_class, FlexGlobals_topLevelApplication, "systemManager"))));
+		AS3_STORE_WB(void *, AS3_NN(CursorQueueItem *, _loc6_)->systemManager, ((void *)any_to_obj(dyn_get_site(&_dx1, &CursorManagerImpl_class, FlexGlobals_topLevelApplication, "systemManager"))));
 	}
 	List_push(AS3_NN(As3List *, self->cursorList), any_obj(_loc6_));
 	List_sort(AS3_NN(As3List *, self->cursorList), 1, any_fn(self, (void *)CursorManagerImpl_priorityCompare));
@@ -389,8 +401,6 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 
 void CursorManagerImpl_addContextMenuHandlers(CursorManagerImpl *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	InteractiveObject *_loc1_ = NULL;
 	InteractiveObject *_loc2_ = NULL;
 	AS3_SELF(self);
@@ -400,11 +410,11 @@ void CursorManagerImpl_addContextMenuHandlers(CursorManagerImpl *self)
 		_loc1_ = AS3_AS(any_to_inst(V_ISystemManager_get_document(self->systemManager)), InteractiveObject);
 		_loc2_ = AS3_AS(self->systemManager, InteractiveObject);
 		if ((_loc1_ != NULL) && any_to_bool(AS3_NN(InteractiveObject *, _loc1_)->contextMenu)) {
-			dyn_callv_site(&_ds1, &CursorManagerImpl_class, AS3_NN(InteractiveObject *, _loc1_)->contextMenu, "addEventListener", 4, (Any[]){any_str(ContextMenuEvent_MENU_SELECT), any_fn(self, (void *)CursorManagerImpl_contextMenu_menuSelectHandler), any_bool(true), any_num(EventPriority_CURSOR_MANAGEMENT)});
+			dyn_callv_site(&_dx2, &CursorManagerImpl_class, AS3_NN(InteractiveObject *, _loc1_)->contextMenu, "addEventListener", 4, (Any[]){any_str(ContextMenuEvent_MENU_SELECT), any_fn(self, (void *)CursorManagerImpl_contextMenu_menuSelectHandler), any_bool(true), any_num(EventPriority_CURSOR_MANAGEMENT)});
 			self->listenForContextMenu = true;
 		}
 		if ((_loc2_ != NULL) && any_to_bool(AS3_NN(InteractiveObject *, _loc2_)->contextMenu)) {
-			dyn_callv_site(&_ds2, &CursorManagerImpl_class, AS3_NN(InteractiveObject *, _loc2_)->contextMenu, "addEventListener", 4, (Any[]){any_str(ContextMenuEvent_MENU_SELECT), any_fn(self, (void *)CursorManagerImpl_contextMenu_menuSelectHandler), any_bool(true), any_num(EventPriority_CURSOR_MANAGEMENT)});
+			dyn_callv_site(&_dx3, &CursorManagerImpl_class, AS3_NN(InteractiveObject *, _loc2_)->contextMenu, "addEventListener", 4, (Any[]){any_str(ContextMenuEvent_MENU_SELECT), any_fn(self, (void *)CursorManagerImpl_contextMenu_menuSelectHandler), any_bool(true), any_num(EventPriority_CURSOR_MANAGEMENT)});
 			self->listenForContextMenu = true;
 		}
 	}
@@ -412,8 +422,6 @@ void CursorManagerImpl_addContextMenuHandlers(CursorManagerImpl *self)
 
 void CursorManagerImpl_removeContextMenuHandlers(CursorManagerImpl *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	InteractiveObject *_loc1_ = NULL;
 	InteractiveObject *_loc2_ = NULL;
 	AS3_SELF(self);
@@ -423,10 +431,10 @@ void CursorManagerImpl_removeContextMenuHandlers(CursorManagerImpl *self)
 		_loc1_ = AS3_AS(any_to_inst(V_ISystemManager_get_document(self->systemManager)), InteractiveObject);
 		_loc2_ = AS3_AS(self->systemManager, InteractiveObject);
 		if ((_loc1_ != NULL) && any_to_bool(AS3_NN(InteractiveObject *, _loc1_)->contextMenu)) {
-			dyn_callv_site(&_ds1, &CursorManagerImpl_class, AS3_NN(InteractiveObject *, _loc1_)->contextMenu, "removeEventListener", 3, (Any[]){any_str(ContextMenuEvent_MENU_SELECT), any_fn(self, (void *)CursorManagerImpl_contextMenu_menuSelectHandler), any_bool(true)});
+			dyn_callv_site(&_dx4, &CursorManagerImpl_class, AS3_NN(InteractiveObject *, _loc1_)->contextMenu, "removeEventListener", 3, (Any[]){any_str(ContextMenuEvent_MENU_SELECT), any_fn(self, (void *)CursorManagerImpl_contextMenu_menuSelectHandler), any_bool(true)});
 		}
 		if ((_loc2_ != NULL) && any_to_bool(AS3_NN(InteractiveObject *, _loc2_)->contextMenu)) {
-			dyn_callv_site(&_ds2, &CursorManagerImpl_class, AS3_NN(InteractiveObject *, _loc2_)->contextMenu, "removeEventListener", 3, (Any[]){any_str(ContextMenuEvent_MENU_SELECT), any_fn(self, (void *)CursorManagerImpl_contextMenu_menuSelectHandler), any_bool(true)});
+			dyn_callv_site(&_dx5, &CursorManagerImpl_class, AS3_NN(InteractiveObject *, _loc2_)->contextMenu, "removeEventListener", 3, (Any[]){any_str(ContextMenuEvent_MENU_SELECT), any_fn(self, (void *)CursorManagerImpl_contextMenu_menuSelectHandler), any_bool(true)});
 		}
 		self->listenForContextMenu = false;
 	}
@@ -434,9 +442,6 @@ void CursorManagerImpl_removeContextMenuHandlers(CursorManagerImpl *self)
 
 void CursorManagerImpl_registerToUseBusyCursor(CursorManagerImpl *self, Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "registerToUseBusyCursor")) {
 		if (!(V_EventDispatcher_dispatchEvent(self, (Event *)Request_new("registerToUseBusyCursor", false, true, param1)))) {
@@ -444,17 +449,14 @@ void CursorManagerImpl_registerToUseBusyCursor(CursorManagerImpl *self, Any para
 		}
 	}
 	if (any_to_bool(param1) && as3_is(any_to_inst(param1), &EventDispatcher_class)) {
-		dyn_callv_site(&_ds1, &CursorManagerImpl_class, param1, "addEventListener", 2, (Any[]){any_str(ProgressEvent_PROGRESS), any_fn(self, (void *)CursorManagerImpl_progressHandler)});
-		dyn_callv_site(&_ds2, &CursorManagerImpl_class, param1, "addEventListener", 2, (Any[]){any_str(Event_COMPLETE), any_fn(self, (void *)CursorManagerImpl_completeHandler)});
-		dyn_callv_site(&_ds3, &CursorManagerImpl_class, param1, "addEventListener", 2, (Any[]){any_str(IOErrorEvent_IO_ERROR), any_fn(self, (void *)CursorManagerImpl_completeHandler)});
+		dyn_callv_site(&_dx6, &CursorManagerImpl_class, param1, "addEventListener", 2, (Any[]){any_str(ProgressEvent_PROGRESS), any_fn(self, (void *)CursorManagerImpl_progressHandler)});
+		dyn_callv_site(&_dx7, &CursorManagerImpl_class, param1, "addEventListener", 2, (Any[]){any_str(Event_COMPLETE), any_fn(self, (void *)CursorManagerImpl_completeHandler)});
+		dyn_callv_site(&_dx8, &CursorManagerImpl_class, param1, "addEventListener", 2, (Any[]){any_str(IOErrorEvent_IO_ERROR), any_fn(self, (void *)CursorManagerImpl_completeHandler)});
 	}
 }
 
 void CursorManagerImpl_unRegisterToUseBusyCursor(CursorManagerImpl *self, Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "unRegisterToUseBusyCursor")) {
 		if (!(V_EventDispatcher_dispatchEvent(self, (Event *)Request_new("unRegisterToUseBusyCursor", false, true, param1)))) {
@@ -462,9 +464,9 @@ void CursorManagerImpl_unRegisterToUseBusyCursor(CursorManagerImpl *self, Any pa
 		}
 	}
 	if (any_to_bool(param1) && as3_is(any_to_inst(param1), &EventDispatcher_class)) {
-		dyn_callv_site(&_ds1, &CursorManagerImpl_class, param1, "removeEventListener", 2, (Any[]){any_str(ProgressEvent_PROGRESS), any_fn(self, (void *)CursorManagerImpl_progressHandler)});
-		dyn_callv_site(&_ds2, &CursorManagerImpl_class, param1, "removeEventListener", 2, (Any[]){any_str(Event_COMPLETE), any_fn(self, (void *)CursorManagerImpl_completeHandler)});
-		dyn_callv_site(&_ds3, &CursorManagerImpl_class, param1, "removeEventListener", 2, (Any[]){any_str(IOErrorEvent_IO_ERROR), any_fn(self, (void *)CursorManagerImpl_completeHandler)});
+		dyn_callv_site(&_dx9, &CursorManagerImpl_class, param1, "removeEventListener", 2, (Any[]){any_str(ProgressEvent_PROGRESS), any_fn(self, (void *)CursorManagerImpl_progressHandler)});
+		dyn_callv_site(&_dx10, &CursorManagerImpl_class, param1, "removeEventListener", 2, (Any[]){any_str(Event_COMPLETE), any_fn(self, (void *)CursorManagerImpl_completeHandler)});
+		dyn_callv_site(&_dx11, &CursorManagerImpl_class, param1, "removeEventListener", 2, (Any[]){any_str(IOErrorEvent_IO_ERROR), any_fn(self, (void *)CursorManagerImpl_completeHandler)});
 	}
 }
 
@@ -511,7 +513,6 @@ void CursorManagerImpl_mouseOutHandler(CursorManagerImpl *self, MouseEvent *para
 
 void CursorManagerImpl_mouseMoveHandler(CursorManagerImpl *self, MouseEvent *param1)
 {
-	static As3DynSite _ds1;
 	Point *_loc2_ = NULL;
 	Any _loc3_ = ANY_NULL;
 	bool _loc4_ = false;
@@ -524,7 +525,7 @@ void CursorManagerImpl_mouseMoveHandler(CursorManagerImpl *self, MouseEvent *par
 	AS3_NN(Sprite *, self->cursorHolder)->x = _loc2_->x;
 	AS3_NN(Sprite *, self->cursorHolder)->y = _loc2_->y;
 	_loc3_ = AS3_NN(MouseEvent *, param1)->target;
-	_loc4_ = ((as3_is(any_to_inst(_loc3_), &TextField_class) && as3_streq(any_to_str(dyn_get_site(&_ds1, &CursorManagerImpl_class, _loc3_, "type")), TextFieldType_INPUT)) || (as3_is_ISystemCursorClient(any_to_inst(_loc3_)) && V_ISystemCursorClient_get_showSystemCursor((_t1 = ((void *)any_to_obj(_loc3_)), _t1 == NULL || as3_is_ISystemCursorClient(_t1) ? (ISystemCursorClient *)_t1 : (ISystemCursorClient *)as3_cast_fail(any_obj(_t1), "ISystemCursorClient")))));
+	_loc4_ = ((as3_is(any_to_inst(_loc3_), &TextField_class) && as3_streq(any_to_str(dyn_get_site(&_dx12, &CursorManagerImpl_class, _loc3_, "type")), TextFieldType_INPUT)) || (as3_is_ISystemCursorClient(any_to_inst(_loc3_)) && V_ISystemCursorClient_get_showSystemCursor((_t1 = ((void *)any_to_obj(_loc3_)), _t1 == NULL || as3_is_ISystemCursorClient(_t1) ? (ISystemCursorClient *)_t1 : (ISystemCursorClient *)as3_cast_fail(any_obj(_t1), "ISystemCursorClient")))));
 	if (!self->overTextField && _loc4_) {
 		self->overTextField = true;
 		self->showSystemCursor = true;

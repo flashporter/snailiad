@@ -1,6 +1,24 @@
 /* mx/managers/SystemManager.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+
 static Number SystemManager__DisplayObject_get_x(void *self);
 static Number SystemManager__DisplayObject_get_y(void *self);
 static Number SystemManager__DisplayObject_get_z(void *self);
@@ -812,11 +830,6 @@ bool SystemManager_get_parentAllowsChild(SystemManager *self)
 
 void SystemManager_addEventListener(SystemManager *self, const char *volatile param1, Any volatile param2, bool volatile param3, int32_t volatile param4, bool volatile param5)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	DynamicEvent *volatile request = NULL;
 	const char *volatile type = NULL;
 	Any volatile listener = ANY_NULL;
@@ -853,11 +866,11 @@ void SystemManager_addEventListener(SystemManager *self, const char *volatile pa
 	}
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "addEventListener")) {
 		request = DynamicEvent_new("addEventListener", false, true);
-		dyn_set_site(&_ds1, &SystemManager_class, any_obj(request), "eventType", any_str(type));
-		dyn_set_site(&_ds2, &SystemManager_class, any_obj(request), "listener", listener);
-		dyn_set_site(&_ds3, &SystemManager_class, any_obj(request), "useCapture", any_bool(useCapture));
-		dyn_set_site(&_ds4, &SystemManager_class, any_obj(request), "priority", any_num(priority));
-		dyn_set_site(&_ds5, &SystemManager_class, any_obj(request), "useWeakReference", any_bool(useWeakReference));
+		dyn_set_site(&_dx1, &SystemManager_class, any_obj(request), "eventType", any_str(type));
+		dyn_set_site(&_dx2, &SystemManager_class, any_obj(request), "listener", listener);
+		dyn_set_site(&_dx3, &SystemManager_class, any_obj(request), "useCapture", any_bool(useCapture));
+		dyn_set_site(&_dx4, &SystemManager_class, any_obj(request), "priority", any_num(priority));
+		dyn_set_site(&_dx5, &SystemManager_class, any_obj(request), "useWeakReference", any_bool(useWeakReference));
 		if (!(V_EventDispatcher_dispatchEvent(self, (Event *)request))) {
 			return;
 		}
@@ -937,9 +950,6 @@ void SystemManager_$removeEventListener(SystemManager *self, const char *param1,
 
 void SystemManager_removeEventListener(SystemManager *self, const char *volatile param1, Any volatile param2, bool volatile param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	DynamicEvent *volatile request = NULL;
 	const char *volatile type = NULL;
 	Any volatile listener = ANY_NULL;
@@ -951,9 +961,9 @@ void SystemManager_removeEventListener(SystemManager *self, const char *volatile
 	useCapture = param3;
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "removeEventListener")) {
 		request = DynamicEvent_new("removeEventListener", false, true);
-		dyn_set_site(&_ds1, &SystemManager_class, any_obj(request), "eventType", any_str(type));
-		dyn_set_site(&_ds2, &SystemManager_class, any_obj(request), "listener", listener);
-		dyn_set_site(&_ds3, &SystemManager_class, any_obj(request), "useCapture", any_bool(useCapture));
+		dyn_set_site(&_dx6, &SystemManager_class, any_obj(request), "eventType", any_str(type));
+		dyn_set_site(&_dx7, &SystemManager_class, any_obj(request), "listener", listener);
+		dyn_set_site(&_dx8, &SystemManager_class, any_obj(request), "useCapture", any_bool(useCapture));
 		if (!(V_EventDispatcher_dispatchEvent(self, (Event *)request))) {
 			return;
 		}
@@ -1233,8 +1243,6 @@ Any SystemManager_info(SystemManager *self)
 
 void SystemManager_initialize(SystemManager *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc6_ = 0;
 	int32_t _loc7_ = 0;
 	const char *_loc11_ = NULL;
@@ -1300,7 +1308,7 @@ void SystemManager_initialize(SystemManager *self)
 		_loc6_ = (int32_t)(AS3_NN(As3List *, _loc1_)->length);
 		_loc7_ = 0;
 		while (_loc7_ < _loc6_) {
-			_loc14_ = RSLItem_new(any_coerce_str(dyn_get_site(&_ds1, &SystemManager_class, List_get(_loc1_, _loc7_), "url")), _loc11_, (void *)self);
+			_loc14_ = RSLItem_new(any_coerce_str(dyn_get_site(&_dx9, &SystemManager_class, List_get(_loc1_, _loc7_), "url")), _loc11_, (void *)self);
 			List_push(AS3_NN(As3List *, _loc5_), any_obj(_loc14_));
 			_loc7_++;
 		}
@@ -1308,7 +1316,7 @@ void SystemManager_initialize(SystemManager *self)
 	_loc8_ = any_coerce_str(dyn_index_in(&SystemManager_class, AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->parameters, any_str("resourceModuleURLs")));
 	_loc9_ = (as3_str_truthy(_loc8_) ? as3_str_split(AS3_NN(const char *, _loc8_), ",", 0x7fffffff) : NULL);
 	_loc10_ = ((ApplicationDomain *)any_to_obj(((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : any_obj(AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain)))));
-	dyn_callv_site(&_ds2, &SystemManager_class, any_obj(self->preloader), "initialize", 13, (Any[]){any_bool(_loc3_), any_classref(_loc4_), any_num(SystemManager_get_preloaderBackgroundColor(self)), any_num(SystemManager_get_preloaderBackgroundAlpha(self)), SystemManager_get_preloaderBackgroundImage(self), any_str(SystemManager_get_preloaderBackgroundSize(self)), any_num((self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width)), any_num((self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageHeight : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->height)), any_obj(NULL), any_obj(NULL), any_obj(_loc5_), any_obj(_loc9_), any_obj(_loc10_)});
+	dyn_callv_site(&_dx10, &SystemManager_class, any_obj(self->preloader), "initialize", 13, (Any[]){any_bool(_loc3_), any_classref(_loc4_), any_num(SystemManager_get_preloaderBackgroundColor(self)), any_num(SystemManager_get_preloaderBackgroundAlpha(self)), SystemManager_get_preloaderBackgroundImage(self), any_str(SystemManager_get_preloaderBackgroundSize(self)), any_num((self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width)), any_num((self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageHeight : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->height)), any_obj(NULL), any_obj(NULL), any_obj(_loc5_), any_obj(_loc9_), any_obj(_loc10_)});
 }
 
 DisplayObject *SystemManager_rawChildren_addChild(SystemManager *self, DisplayObject *param1)
@@ -1482,9 +1490,6 @@ bool SystemManager_isTopLevelWindow(SystemManager *self, DisplayObject *param1)
 
 bool SystemManager_isFontFaceEmbedded(SystemManager *self, TextFormat *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Font *_loc9_ = NULL;
 	const char *_loc10_ = NULL;
 	const char *_loc2_ = NULL;
@@ -1524,7 +1529,7 @@ bool SystemManager_isFontFaceEmbedded(SystemManager *self, TextFormat *param1)
 		return false;
 	}
 	_loc8_ = dyn_index_in(&SystemManager_class, SystemManager_get_embeddedFontList(self), any_str(_loc2_));
-	return !((((_loc3_ && !(dyn_bool_site(&_ds1, &SystemManager_class, _loc8_, "bold"))) || (_loc4_ && !(dyn_bool_site(&_ds2, &SystemManager_class, _loc8_, "italic")))) || ((!_loc3_ && !_loc4_) && !(dyn_bool_site(&_ds3, &SystemManager_class, _loc8_, "regular")))));
+	return !((((_loc3_ && !(dyn_bool_site(&_dx11, &SystemManager_class, _loc8_, "bold"))) || (_loc4_ && !(dyn_bool_site(&_dx12, &SystemManager_class, _loc8_, "italic")))) || ((!_loc3_ && !_loc4_) && !(dyn_bool_site(&_dx13, &SystemManager_class, _loc8_, "regular")))));
 	return false;
 }
 
@@ -1696,7 +1701,6 @@ void SystemManager_preloader_completeHandler(SystemManager *self, Event *param1)
 
 void SystemManager_kickOff(SystemManager *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
 	const void *_loc7_ = NULL;
@@ -1712,7 +1716,7 @@ void SystemManager_kickOff(SystemManager *self)
 		return;
 	}
 	if (!(SystemManager_isTopLevel((SystemManager *)self))) {
-		dyn_callv_site(&_ds1, &SystemManager_class, List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0), "dispatchEvent", 1, (Any[]){any_obj(FocusEvent_new(FlexEvent_NEW_CHILD_APPLICATION, false, false, any_obj(self), false, 0))});
+		dyn_callv_site(&_dx14, &SystemManager_class, List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0), "dispatchEvent", 1, (Any[]){any_obj(FocusEvent_new(FlexEvent_NEW_CHILD_APPLICATION, false, false, any_obj(self), false, 0))});
 	}
 	(Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_registerClass("mx.core::IEmbeddedFontRegistry", any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, "mx.core::EmbeddedFontRegistry")));
 	(Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_registerClass("mx.styles::IStyleManager", any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, "mx.styles::StyleManagerImpl")));
@@ -1758,7 +1762,6 @@ void SystemManager_kickOff(SystemManager *self)
 
 void SystemManager_keyDownHandler(SystemManager *self, KeyboardEvent *param1)
 {
-	static As3DynSite _ds1;
 	KeyboardEvent *_loc2_ = NULL;
 	int _s1;
 	uint32_t _t2;
@@ -1779,7 +1782,7 @@ void SystemManager_keyDownHandler(SystemManager *self, KeyboardEvent *param1)
 		case 8:
 			Event_stopImmediatePropagation((Event *)param1);
 			_loc2_ = KeyboardEvent_new(AS3_NN(KeyboardEvent *, param1)->type, AS3_NN(KeyboardEvent *, param1)->bubbles, true, AS3_NN(KeyboardEvent *, param1)->charCode, AS3_NN(KeyboardEvent *, param1)->keyCode, AS3_NN(KeyboardEvent *, param1)->keyLocation, AS3_NN(KeyboardEvent *, param1)->ctrlKey, AS3_NN(KeyboardEvent *, param1)->altKey, AS3_NN(KeyboardEvent *, param1)->shiftKey);
-			dyn_callv_site(&_ds1, &SystemManager_class, AS3_NN(KeyboardEvent *, param1)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
+			dyn_callv_site(&_dx15, &SystemManager_class, AS3_NN(KeyboardEvent *, param1)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
 			;
 		}
 	}
@@ -1787,14 +1790,13 @@ void SystemManager_keyDownHandler(SystemManager *self, KeyboardEvent *param1)
 
 void SystemManager_mouseWheelHandler(SystemManager *self, MouseEvent *param1)
 {
-	static As3DynSite _ds1;
 	MouseEvent *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	if (!(AS3_NN(MouseEvent *, param1)->cancelable)) {
 		Event_stopImmediatePropagation((Event *)param1);
 		_loc2_ = MouseEvent_new(AS3_NN(MouseEvent *, param1)->type, AS3_NN(MouseEvent *, param1)->bubbles, true, AS3_NN(MouseEvent *, param1)->localX, AS3_NN(MouseEvent *, param1)->localY, AS3_NN(MouseEvent *, param1)->relatedObject, AS3_NN(MouseEvent *, param1)->ctrlKey, AS3_NN(MouseEvent *, param1)->altKey, AS3_NN(MouseEvent *, param1)->shiftKey, AS3_NN(MouseEvent *, param1)->buttonDown, AS3_NN(MouseEvent *, param1)->delta);
-		dyn_callv_site(&_ds1, &SystemManager_class, AS3_NN(MouseEvent *, param1)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
+		dyn_callv_site(&_dx16, &SystemManager_class, AS3_NN(MouseEvent *, param1)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
 	}
 }
 
@@ -2277,13 +2279,12 @@ Rectangle *SystemManager_getVisibleApplicationRect(SystemManager *self, Rectangl
 
 void SystemManager_deployMouseShields(SystemManager *self, bool param1)
 {
-	static As3DynSite _ds1;
 	DynamicEvent *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "deployMouseShields")) {
 		_loc2_ = DynamicEvent_new("deployMouseShields", false, false);
-		dyn_set_site(&_ds1, &SystemManager_class, any_obj(_loc2_), "deploy", any_bool(param1));
+		dyn_set_site(&_dx17, &SystemManager_class, any_obj(_loc2_), "deploy", any_bool(param1));
 		V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_);
 	}
 }

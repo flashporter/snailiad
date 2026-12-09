@@ -1,6 +1,24 @@
 /* Subscreen.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+
 int32_t Subscreen_IMG_WIDTH = 400;
 int32_t Subscreen_IMG_HEIGHT = 250;
 Number Subscreen_SCROLL_RATE = 5;
@@ -211,7 +229,6 @@ void Subscreen_makeText(Subscreen *self, int32_t param1, int32_t param2, int32_t
 
 void Subscreen_makeWeaponText(Subscreen *self, int32_t param1)
 {
-	static As3DynSite _ds1;
 	FlxText *_loc5_ = NULL;
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
@@ -221,7 +238,7 @@ void Subscreen_makeWeaponText(Subscreen *self, int32_t param1)
 	_loc2_ = self->WEAPON_BASE_X;
 	_loc3_ = 0;
 	while (_loc3_ < param1) {
-		_loc2_ = AS3_INT(any_to_num(any_add(any_num(_loc2_), any_add(dyn_get_site(&_ds1, &Subscreen_class, List_get(self->weaponText, _loc3_), "realWidth"), any_num(self->WEAPON_SPACING)))));
+		_loc2_ = AS3_INT(any_to_num(any_add(any_num(_loc2_), any_add(dyn_get_site(&_dx1, &Subscreen_class, List_get(self->weaponText, _loc3_), "realWidth"), any_num(self->WEAPON_SPACING)))));
 		_loc3_++;
 	}
 	if (param1 == 2) {
@@ -286,18 +303,6 @@ void Subscreen_hide(Subscreen *self)
 
 void Subscreen_show(Subscreen *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	AS3_SELF(self);
 	self->targetY = 0;
 	self->targetBgAlpha = 1;
@@ -308,30 +313,29 @@ void Subscreen_show(Subscreen *self)
 	if ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4)) {
 		FlxText_set_text(self->helixText, AS3_CAT(FlxText_get_text(self->helixText), AS3_CAT("        AREA ITEMS FOUND: ", as3_num_str(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), "/", as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10))));
 	}
-	dyn_set_site(&_ds1, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN1), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 0)));
-	dyn_set_site(&_ds2, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN2), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 1)));
-	dyn_set_site(&_ds3, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN3), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 2)));
-	dyn_set_site(&_ds4, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_NORMAL), "visible", any_bool(true));
-	dyn_set_site(&_ds5, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_ICE), "visible", any_bool(Player_isIcy((Player *)PlayState_player)));
-	dyn_set_site(&_ds6, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GRAVITY), "visible", any_bool(Player_hasGravityJump((Player *)PlayState_player)));
-	dyn_set_site(&_ds7, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_ARMOR), "visible", any_bool(Player_hasArmor((Player *)PlayState_player)));
-	dyn_set_site(&_ds8, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_SHELLSHIELD), "visible", any_bool(Player_getHasShellShield((Player *)PlayState_player)));
-	dyn_set_site(&_ds9, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_HIGHJUMP), "visible", any_bool(Player_hasHighJump((Player *)PlayState_player)));
-	dyn_set_site(&_ds10, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_RAPIDFIRE), "visible", any_bool(Player_hasTurbo((Player *)PlayState_player)));
-	dyn_set_site(&_ds11, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_DEVASTATOR), "visible", any_bool(Player_getHasDevastator((Player *)PlayState_player)));
-	dyn_set_site(&_ds12, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GRAVITYSHOCK), "visible", any_bool(Player_hasGravityShock((Player *)PlayState_player)));
+	dyn_set_site(&_dx2, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN1), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 0)));
+	dyn_set_site(&_dx3, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN2), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 1)));
+	dyn_set_site(&_dx4, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN3), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 2)));
+	dyn_set_site(&_dx5, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_NORMAL), "visible", any_bool(true));
+	dyn_set_site(&_dx6, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_ICE), "visible", any_bool(Player_isIcy((Player *)PlayState_player)));
+	dyn_set_site(&_dx7, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GRAVITY), "visible", any_bool(Player_hasGravityJump((Player *)PlayState_player)));
+	dyn_set_site(&_dx8, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_ARMOR), "visible", any_bool(Player_hasArmor((Player *)PlayState_player)));
+	dyn_set_site(&_dx9, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_SHELLSHIELD), "visible", any_bool(Player_getHasShellShield((Player *)PlayState_player)));
+	dyn_set_site(&_dx10, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_HIGHJUMP), "visible", any_bool(Player_hasHighJump((Player *)PlayState_player)));
+	dyn_set_site(&_dx11, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_RAPIDFIRE), "visible", any_bool(Player_hasTurbo((Player *)PlayState_player)));
+	dyn_set_site(&_dx12, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_DEVASTATOR), "visible", any_bool(Player_getHasDevastator((Player *)PlayState_player)));
+	dyn_set_site(&_dx13, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GRAVITYSHOCK), "visible", any_bool(Player_hasGravityShock((Player *)PlayState_player)));
 }
 
 void Subscreen_updatePosition(Subscreen *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	AS3_NN(FlxSprite *, self->panel)->y = Utility_integrate(AS3_NN(FlxSprite *, self->panel)->y, self->targetY, Subscreen_SCROLL_RATE, FlxG_elapsed, 1.1);
 	FlxSprite_set_alpha(self->bg, Utility_integrate(FlxSprite_get_alpha(self->bg), self->targetBgAlpha, Subscreen_ALPHA_RATE, FlxG_elapsed, 0.1));
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->texts)->length)) {
-		dyn_set_site(&_ds1, &Subscreen_class, List_get(self->texts, _loc1_), "y", any_add(any_num(AS3_NN(FlxSprite *, self->panel)->y), List_get(self->textY, _loc1_)));
+		dyn_set_site(&_dx14, &Subscreen_class, List_get(self->texts, _loc1_), "y", any_add(any_num(AS3_NN(FlxSprite *, self->panel)->y), List_get(self->textY, _loc1_)));
 		_loc1_++;
 	}
 	AS3_NN(FlxSprite *, self->helixSprite)->y = Utility_integrate(AS3_NN(FlxSprite *, self->helixSprite)->y, self->helixSpriteTargetY, Subscreen_SCROLL_RATE, FlxG_elapsed, 0.1);
@@ -340,9 +344,6 @@ void Subscreen_updatePosition(Subscreen *self)
 
 void Subscreen_updateWeapons(Subscreen *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
@@ -356,9 +357,9 @@ void Subscreen_updateWeapons(Subscreen *self)
 	_loc1_ = Player_getCurrentWeapon((Player *)PlayState_player);
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->weaponText)->length)) {
-		dyn_set_site(&_ds1, &Subscreen_class, List_get(self->weaponText, _loc2_), "visible", any_bool(Player_hasWeapon((Player *)PlayState_player, _loc2_)));
-		dyn_set_site(&_ds2, &Subscreen_class, List_get(self->weaponText, _loc2_), "alpha", any_num(((_loc1_ == _loc2_) ? 1 : 0.6)));
-		dyn_set_site(&_ds3, &Subscreen_class, List_get(self->weaponText, _loc2_), "y", any_num((self->WEAPON_Y + AS3_NN(FlxSprite *, self->panel)->y)));
+		dyn_set_site(&_dx15, &Subscreen_class, List_get(self->weaponText, _loc2_), "visible", any_bool(Player_hasWeapon((Player *)PlayState_player, _loc2_)));
+		dyn_set_site(&_dx16, &Subscreen_class, List_get(self->weaponText, _loc2_), "alpha", any_num(((_loc1_ == _loc2_) ? 1 : 0.6)));
+		dyn_set_site(&_dx17, &Subscreen_class, List_get(self->weaponText, _loc2_), "y", any_num((self->WEAPON_Y + AS3_NN(FlxSprite *, self->panel)->y)));
 		_loc2_++;
 	}
 }

@@ -1,6 +1,10 @@
 /* mx/core/EmbeddedFontRegistry.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 void *EmbeddedFontRegistry_instance;
 const char *EmbeddedFontRegistry_VERSION = "4.1.0.16076";
 Any EmbeddedFontRegistry_fonts = {.tag = ANY_T_NULL};
@@ -261,9 +265,6 @@ As3List *EmbeddedFontRegistry_getFonts(EmbeddedFontRegistry *self)
 
 void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self, const char *param1, bool param2, bool param3, Any param4, void *param5, void *param6, Any param7)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	EmbeddedFont *_loc8_ = NULL;
 	void *_loc9_ = NULL;
 	int32_t _loc11_ = 0;
@@ -317,11 +318,11 @@ void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self
 		}
 	}
 	if (((_loc9_ != NULL) && !any_eq(param7, ANY_UNDEF)) && Capabilities_isDebugger) {
-		_loc13_ = (any_to_bool(param7) ? any_to_bool(V_IFlexModuleFactory_callInContext(_loc9_, any_fn(NULL, (void *)FontDescription_isFontCompatible), any_obj(NULL), LIST(any_str(param1), any_str((param2 ? "bold" : "normal")), any_str((param3 ? "italic" : "normal"))), true)) : any_to_bool((_t4 = dyn_get_site(&_ds1, &EmbeddedFontRegistry_class, any_class(&TextField_class), "isFontCompatible"), V_IFlexModuleFactory_callInContext(_loc9_, _t4, any_obj(NULL), (_t5 = any_str(param1), LIST(_t5, any_str(EmbeddedFontRegistry_getFontStyle((EmbeddedFontRegistry *)self, param2, param3)))), true))));
+		_loc13_ = (any_to_bool(param7) ? any_to_bool(V_IFlexModuleFactory_callInContext(_loc9_, any_fn(NULL, (void *)FontDescription_isFontCompatible), any_obj(NULL), LIST(any_str(param1), any_str((param2 ? "bold" : "normal")), any_str((param3 ? "italic" : "normal"))), true)) : any_to_bool((_t4 = dyn_get_site(&_dx1, &EmbeddedFontRegistry_class, any_class(&TextField_class), "isFontCompatible"), V_IFlexModuleFactory_callInContext(_loc9_, _t4, any_obj(NULL), (_t5 = any_str(param1), LIST(_t5, any_str(EmbeddedFontRegistry_getFontStyle((EmbeddedFontRegistry *)self, param2, param3)))), true))));
 		if (!_loc13_) {
 			if (!(any_to_bool(Dict_get(EmbeddedFontRegistry_flaggedObjects, param4)))) {
 				_loc14_ = any_className(param4);
-				_loc14_ = AS3_CAT(_loc14_, (((dyn_has_in(AS3_SCOPE_PUBLIC, param4, any_str("name")) && !any_is_null(dyn_get_site(&_ds2, &EmbeddedFontRegistry_class, param4, "name"))) ? AS3_CAT(" (", any_to_str(dyn_get_site(&_ds3, &EmbeddedFontRegistry_class, param4, "name")), ") ") : "")));
+				_loc14_ = AS3_CAT(_loc14_, (((dyn_has_in(AS3_SCOPE_PUBLIC, param4, any_str("name")) && !any_is_null(dyn_get_site(&_dx3, &EmbeddedFontRegistry_class, param4, "name"))) ? AS3_CAT(" (", any_to_str(dyn_get_site(&_dx2, &EmbeddedFontRegistry_class, param4, "name")), ") ") : "")));
 				As3_traceOn ? as3_trace(V_IResourceManager_getString(EmbeddedFontRegistry_get_resourceManager(self), "core", "fontIncompatible", LIST(any_str(param1), any_str(_loc14_), param7), NULL)) : (void)0;
 				Dict_set(EmbeddedFontRegistry_flaggedObjects, param4, any_bool(true));
 			}

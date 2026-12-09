@@ -1,7 +1,7 @@
 /* EnemyDandelionGenerator.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table16[60] = {
+static const Number _table17[60] = {
 	0.60153, 0.48509, 0.70037, 0.66276, 0.70802, 0.79541, 0.62043, 0.5796, 0.99605, 0.15058, 0.72121, 0.86851, 0.64371, 0.76708, 0.89401, 0.52828,
 	0.72309, 0.15963, 0.15116, 0.1799, 0.27829, 0.40878, 0.92538, 0.45074, 0.18865, 0.59797, 0.4318, 0.94098, 0.23463, 0.29221, 0.59734, 0.34877,
 	0.81676, 0.57617, 0.14883, 0.16094, 0.14123, 0.57931, 0.85924, 0.22828, 0.63834, 0.10387, 0.54746, 0.24897, 0.11105, 0.49748, 0.54746, 0.19405,
@@ -72,7 +72,7 @@ EnemyDandelionGenerator *EnemyDandelionGenerator_new(int32_t param1, int32_t par
 
 void EnemyDandelionGenerator_ctor(EnemyDandelionGenerator *self, int32_t param1, int32_t param2)
 {
-	AS3_STORE_WB(As3List *, self->TIMEOUTS, List_ofNums(_table16, 60));
+	AS3_STORE_WB(As3List *, self->TIMEOUTS, List_ofNums(_table17, 60));
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 9999, 0, 0, false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->visible = false;

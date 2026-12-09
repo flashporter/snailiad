@@ -1,6 +1,9 @@
 /* UniqueBlocks.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const As3Class UniqueBlocks_class = {
 	"UniqueBlocks", NULL, (void *(*)(void))UniqueBlocks_new,
 };
@@ -41,8 +44,6 @@ void UniqueBlocks_rememberBlock(UniqueBlocks *self, int32_t param1, int32_t para
 
 void UniqueBlocks_saveAll(UniqueBlocks *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Xml *_loc3_ = NULL;
 	As3Xml *_loc1_ = NULL;
 	int32_t _loc2_ = 0;
@@ -52,8 +53,8 @@ void UniqueBlocks_saveAll(UniqueBlocks *self)
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->blocks)->length)) {
 		_loc3_ = Xml_parse("<b/>");
-		Xml_setAttr(_loc3_, "x", any_to_str(dyn_get_site(&_ds1, NULL, List_get(self->blocks, _loc2_), "x")));
-		Xml_setAttr(_loc3_, "y", any_to_str(dyn_get_site(&_ds2, NULL, List_get(self->blocks, _loc2_), "y")));
+		Xml_setAttr(_loc3_, "x", any_to_str(dyn_get_site(&_dx1, NULL, List_get(self->blocks, _loc2_), "x")));
+		Xml_setAttr(_loc3_, "y", any_to_str(dyn_get_site(&_dx2, NULL, List_get(self->blocks, _loc2_), "y")));
 		Xml_appendChild(_loc1_, any_obj(_loc3_));
 		_loc2_++;
 	}

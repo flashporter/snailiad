@@ -1,6 +1,12 @@
 /* org/flixel/FlxGame.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 static Number FlxGame__DisplayObject_get_x(void *self);
 static Number FlxGame__DisplayObject_get_y(void *self);
 static Number FlxGame__DisplayObject_get_z(void *self);
@@ -139,8 +145,6 @@ FlxGame *FlxGame_addFrame(FlxGame *self, const void *param1, uint32_t param2, ui
 
 void FlxGame_showSoundTray(FlxGame *self, bool param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
@@ -154,9 +158,9 @@ void FlxGame_showSoundTray(FlxGame *self, bool param1)
 	_loc3_ = 0;
 	while (_loc3_ < AS3_NN(As3List *, self->_soundTrayBars)->length) {
 		if (_loc3_ < _loc2_) {
-			dyn_set_site(&_ds1, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(1));
+			dyn_set_site(&_dx1, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(1));
 		} else {
-			dyn_set_site(&_ds2, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(0.5));
+			dyn_set_site(&_dx2, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(0.5));
 		}
 		_loc3_++;
 	}
@@ -187,7 +191,6 @@ void FlxGame_switchState(FlxGame *self, FlxState *param1)
 
 void FlxGame_onKeyUp(FlxGame *self, KeyboardEvent *param1)
 {
-	static As3DynSite _ds1;
 	int32_t _loc4_ = 0;
 	const char *_loc5_ = NULL;
 	uint32_t _loc2_ = 0;
@@ -233,13 +236,12 @@ void FlxGame_onKeyUp(FlxGame *self, KeyboardEvent *param1)
 	_loc2_ = 0;
 	_loc3_ = AS3_NN(As3List *, FlxG_gamepads)->length;
 	while (_loc2_ < _loc3_) {
-		dyn_callv_site(&_ds1, NULL, (_t1 = FlxG_gamepads, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), "handleKeyUp", 1, (Any[]){any_obj(param1)});
+		dyn_callv_site(&_dx3, NULL, (_t1 = FlxG_gamepads, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), "handleKeyUp", 1, (Any[]){any_obj(param1)});
 	}
 }
 
 void FlxGame_onKeyDown(FlxGame *self, KeyboardEvent *param1)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	As3List *_t1;
@@ -249,7 +251,7 @@ void FlxGame_onKeyDown(FlxGame *self, KeyboardEvent *param1)
 	_loc2_ = 0;
 	_loc3_ = AS3_NN(As3List *, FlxG_gamepads)->length;
 	while (_loc2_ < _loc3_) {
-		dyn_callv_site(&_ds1, NULL, (_t1 = FlxG_gamepads, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), "handleKeyDown", 1, (Any[]){any_obj(param1)});
+		dyn_callv_site(&_dx4, NULL, (_t1 = FlxG_gamepads, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), "handleKeyDown", 1, (Any[]){any_obj(param1)});
 	}
 }
 
@@ -379,7 +381,6 @@ void FlxGame_update(FlxGame *self, Event *param1)
 
 void FlxGame_create(FlxGame *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	FlxSave *_loc4_ = NULL;
@@ -460,7 +461,7 @@ void FlxGame_create(FlxGame *self, Event *param1)
 		}
 		V_DisplayObjectContainer_addChild(self, (DisplayObject *)self->_soundTray);
 		_loc4_ = FlxSave_new();
-		if (FlxSave_bind((FlxSave *)_loc4_, "flixel") && !any_is_null(dyn_get_site(&_ds1, NULL, AS3_NN(FlxSave *, _loc4_)->data, "sound"))) {
+		if (FlxSave_bind((FlxSave *)_loc4_, "flixel") && !any_is_null(dyn_get_site(&_dx5, NULL, AS3_NN(FlxSave *, _loc4_)->data, "sound"))) {
 		}
 	}
 	if (self->_frame != NULL) {

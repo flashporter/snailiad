@@ -1,6 +1,20 @@
 /* mx/core/UITextFormat.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+
 bool UITextFormat_noEmbeddedFonts;
 void *UITextFormat__embeddedFontRegistry;
 void *UITextFormat__textFieldFactory;
@@ -94,19 +108,6 @@ TextLineMetrics *UITextFormat_measureHTMLText(UITextFormat *self, const char *pa
 
 TextLineMetrics *UITextFormat_measure(UITextFormat *self, const char *param1, bool param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
 	bool _loc4_ = false;
 	void *_loc5_ = NULL;
 	Any _loc6_ = ANY_NULL;
@@ -123,27 +124,27 @@ TextLineMetrics *UITextFormat_measure(UITextFormat *self, const char *param1, bo
 	}
 	_loc6_ = (self->useFTE ? V_ITextFieldFactory_createFTETextField(UITextFormat_get_textFieldFactory(), _loc5_) : any_obj(V_ITextFieldFactory_createTextField(UITextFormat_get_textFieldFactory(), _loc5_)));
 	if (param2) {
-		dyn_set_site(&_ds1, &UITextFormat_class, _loc6_, "htmlText", any_str(""));
+		dyn_set_site(&_dx1, &UITextFormat_class, _loc6_, "htmlText", any_str(""));
 	} else {
-		dyn_set_site(&_ds2, &UITextFormat_class, _loc6_, "text", any_str(""));
+		dyn_set_site(&_dx2, &UITextFormat_class, _loc6_, "text", any_str(""));
 	}
-	dyn_set_site(&_ds3, &UITextFormat_class, _loc6_, "defaultTextFormat", any_obj(self));
-	dyn_set_site(&_ds4, &UITextFormat_class, _loc6_, "embedFonts", any_bool(_loc4_));
+	dyn_set_site(&_dx3, &UITextFormat_class, _loc6_, "defaultTextFormat", any_obj(self));
+	dyn_set_site(&_dx4, &UITextFormat_class, _loc6_, "embedFonts", any_bool(_loc4_));
 	if (!self->useFTE) {
-		dyn_set_site(&_ds5, &UITextFormat_class, _loc6_, "antiAliasType", any_str(self->antiAliasType));
-		dyn_set_site(&_ds6, &UITextFormat_class, _loc6_, "gridFitType", any_str(self->gridFitType));
-		dyn_set_site(&_ds7, &UITextFormat_class, _loc6_, "sharpness", any_num(self->sharpness));
-		dyn_set_site(&_ds8, &UITextFormat_class, _loc6_, "thickness", any_num(self->thickness));
+		dyn_set_site(&_dx5, &UITextFormat_class, _loc6_, "antiAliasType", any_str(self->antiAliasType));
+		dyn_set_site(&_dx6, &UITextFormat_class, _loc6_, "gridFitType", any_str(self->gridFitType));
+		dyn_set_site(&_dx7, &UITextFormat_class, _loc6_, "sharpness", any_num(self->sharpness));
+		dyn_set_site(&_dx8, &UITextFormat_class, _loc6_, "thickness", any_num(self->thickness));
 	} else {
-		dyn_set_site(&_ds9, &UITextFormat_class, _loc6_, "direction", any_str(self->direction));
-		dyn_set_site(&_ds10, &UITextFormat_class, _loc6_, "locale", any_str(self->locale));
+		dyn_set_site(&_dx9, &UITextFormat_class, _loc6_, "direction", any_str(self->direction));
+		dyn_set_site(&_dx10, &UITextFormat_class, _loc6_, "locale", any_str(self->locale));
 	}
 	if (param2) {
-		dyn_set_site(&_ds11, &UITextFormat_class, _loc6_, "htmlText", any_str(param1));
+		dyn_set_site(&_dx11, &UITextFormat_class, _loc6_, "htmlText", any_str(param1));
 	} else {
-		dyn_set_site(&_ds12, &UITextFormat_class, _loc6_, "text", any_str(param1));
+		dyn_set_site(&_dx12, &UITextFormat_class, _loc6_, "text", any_str(param1));
 	}
-	_loc7_ = ((TextLineMetrics *)any_to_obj(dyn_callv_site(&_ds13, &UITextFormat_class, _loc6_, "getLineMetrics", 1, (Any[]){any_num(0)})));
+	_loc7_ = ((TextLineMetrics *)any_to_obj(dyn_callv_site(&_dx13, &UITextFormat_class, _loc6_, "getLineMetrics", 1, (Any[]){any_num(0)})));
 	if (!any_is_null(self->indent)) {
 		AS3_NN(TextLineMetrics *, _loc7_)->width = any_to_num(any_add(any_num(AS3_NN(TextLineMetrics *, _loc7_)->width), self->indent));
 	}

@@ -1,6 +1,13 @@
 /* mx/utils/UIDUtil.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 const char *UIDUtil_VERSION = "4.1.0.16076";
 As3List *UIDUtil_ALPHA_CHAR_CODES;
 As3Dict *UIDUtil_uidDictionary;
@@ -26,7 +33,6 @@ void UIDUtil_ctor(UIDUtil *self)
 
 const char *UIDUtil_createUID(void)
 {
-	static As3DynSite _ds1;
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
 	As3List *_loc1_ = NULL;
@@ -63,7 +69,7 @@ const char *UIDUtil_createUID(void)
 	_loc2_ = 0;
 	_loc3_ = 0;
 	while (_loc3_ < 8) {
-		_t1 = _loc1_, _t2 = _loc7_ = _loc2_++, _t5 = (_t3 = UIDUtil_ALPHA_CHAR_CODES, _t4 = floor((Math_random() * 16)), List_get(_t3, AS3_INT(_t4))), List_set(_t1, AS3_INT(_t2), _t5);
+		_t1 = _loc1_, _t2 = _loc7_ = _loc2_++, _t5 = (_t3 = UIDUtil_ALPHA_CHAR_CODES, _t4 = as3_floor((Math_random() * 16)), List_get(_t3, AS3_INT(_t4))), List_set(_t1, AS3_INT(_t2), _t5);
 		_loc3_++;
 	}
 	_loc3_ = 0;
@@ -71,7 +77,7 @@ const char *UIDUtil_createUID(void)
 		_t6 = _loc1_, _t7 = _loc7_ = _loc2_++, List_set(_t6, AS3_INT(_t7), any_num(45));
 		_loc4_ = 0;
 		while (_loc4_ < 4) {
-			_t8 = _loc1_, _t9 = _loc8_ = _loc2_++, _t12 = (_t10 = UIDUtil_ALPHA_CHAR_CODES, _t11 = floor((Math_random() * 16)), List_get(_t10, AS3_INT(_t11))), List_set(_t8, AS3_INT(_t9), _t12);
+			_t8 = _loc1_, _t9 = _loc8_ = _loc2_++, _t12 = (_t10 = UIDUtil_ALPHA_CHAR_CODES, _t11 = as3_floor((Math_random() * 16)), List_get(_t10, AS3_INT(_t11))), List_set(_t8, AS3_INT(_t9), _t12);
 			_loc4_++;
 		}
 		_loc3_++;
@@ -86,16 +92,15 @@ const char *UIDUtil_createUID(void)
 	}
 	_loc3_ = 0;
 	while (_loc3_ < 4) {
-		_t18 = _loc1_, _t19 = _loc8_ = _loc2_++, _t22 = (_t20 = UIDUtil_ALPHA_CHAR_CODES, _t21 = floor((Math_random() * 16)), List_get(_t20, AS3_INT(_t21))), List_set(_t18, AS3_INT(_t19), _t22);
+		_t18 = _loc1_, _t19 = _loc8_ = _loc2_++, _t22 = (_t20 = UIDUtil_ALPHA_CHAR_CODES, _t21 = as3_floor((Math_random() * 16)), List_get(_t20, AS3_INT(_t21))), List_set(_t18, AS3_INT(_t19), _t22);
 		_loc3_++;
 	}
-	return any_coerce_str(dyn_callv_site(&_ds1, &UIDUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc1_)}));
+	return any_coerce_str(dyn_callv_site(&_dx1, &UIDUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc1_)}));
 	return NULL;
 }
 
 const char *UIDUtil_fromByteArray(As3Bytes *param1)
 {
-	static As3DynSite _ds1;
 	As3List *_loc2_ = NULL;
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
@@ -127,7 +132,7 @@ const char *UIDUtil_fromByteArray(As3Bytes *param1)
 			_t6 = _loc2_, _t7 = _loc7_ = _loc3_++, _t8 = List_get(UIDUtil_ALPHA_CHAR_CODES, (_loc5_ & 0x0F)), List_set(_t6, (int32_t)(_t7), _t8);
 			_loc4_++;
 		}
-		return any_coerce_str(dyn_callv_site(&_ds1, &UIDUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc2_)}));
+		return any_coerce_str(dyn_callv_site(&_dx2, &UIDUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc2_)}));
 	}
 	return NULL;
 	return NULL;
@@ -192,10 +197,6 @@ As3Bytes *UIDUtil_toByteArray(const char *param1)
 
 const char *UIDUtil_getUID(Any volatile param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	const char *volatile result = NULL;
 	As3Xml *volatile xitem = NULL;
 	const char *volatile nodeKind = NULL;
@@ -237,7 +238,7 @@ const char *UIDUtil_getUID(Any volatile param1)
 			bool _try5_pass = false;
 			as3_try_enter(&_try5);
 			if (setjmp(_try5.jb) == 0) {
-				if (as3_is(any_to_inst(item), &As3List_class) && any_eq(dyn_get_site(&_ds1, &UIDUtil_class, item, "length"), any_num(1))) {
+				if (as3_is(any_to_inst(item), &As3List_class) && any_eq(dyn_get_site(&_dx3, &UIDUtil_class, item, "length"), any_num(1))) {
 					item = dyn_index_in(&UIDUtil_class, item, any_num(0));
 				}
 				if (as3_is(any_to_inst(item), &As3Xml_class)) {
@@ -259,12 +260,12 @@ const char *UIDUtil_getUID(Any volatile param1)
 					result = any_coerce_str(dyn_index_in(&UIDUtil_class, notificationFunction, any_str("uid")));
 				} else {
 					if (dyn_has_in(AS3_SCOPE_PUBLIC, item, any_str("mx_internal_uid"))) {
-						{ const char *_ret = any_coerce_str(dyn_get_site(&_ds2, &UIDUtil_class, item, "mx_internal_uid"));
+						{ const char *_ret = any_coerce_str(dyn_get_site(&_dx4, &UIDUtil_class, item, "mx_internal_uid"));
 						as3_try_leave();
 						return _ret; }
 					}
 					if (dyn_has_in(AS3_SCOPE_PUBLIC, item, any_str("uid"))) {
-						{ const char *_ret = any_coerce_str(dyn_get_site(&_ds3, &UIDUtil_class, item, "uid"));
+						{ const char *_ret = any_coerce_str(dyn_get_site(&_dx5, &UIDUtil_class, item, "uid"));
 						as3_try_leave();
 						return _ret; }
 					}
@@ -276,7 +277,7 @@ const char *UIDUtil_getUID(Any volatile param1)
 							bool _try8_pass = false;
 							as3_try_enter(&_try8);
 							if (setjmp(_try8.jb) == 0) {
-								dyn_set_site(&_ds4, &UIDUtil_class, item, "mx_internal_uid", any_str(result));
+								dyn_set_site(&_dx6, &UIDUtil_class, item, "mx_internal_uid", any_str(result));
 								as3_try_leave();
 							}
 							else if (as3_is(any_to_inst(_try8.error), &Error_class)) {

@@ -1,6 +1,8 @@
 /* spark/layouts/supportClasses/LayoutBase.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT LayoutBase_gvt = {
 	.IEventDispatcher_addEventListener = (void *)OnDemandEventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)OnDemandEventDispatcher_removeEventListener,
@@ -750,7 +752,6 @@ void LayoutBase_startDragScrolling(LayoutBase *self)
 
 void LayoutBase_dragScroll(LayoutBase *self, TimerEvent *param1)
 {
-	static As3DynSite _ds1;
 	DragEvent *_loc2_ = NULL;
 	AS3_SELF(self);
 	LayoutBase_set_horizontalScrollPosition(self, (LayoutBase_get_horizontalScrollPosition(self) + self->_dragScrollDelta->x));
@@ -761,7 +762,7 @@ void LayoutBase_dragScroll(LayoutBase *self, TimerEvent *param1)
 	AS3_NN(DragEvent *, _loc2_)->localX = AS3_NN(DragEvent *, self->_dragScrollEvent)->localX;
 	AS3_NN(DragEvent *, _loc2_)->localY = AS3_NN(DragEvent *, self->_dragScrollEvent)->localY;
 	AS3_STORE_WB_ANY(AS3_NN(DragEvent *, _loc2_)->relatedObject, AS3_NN(DragEvent *, self->_dragScrollEvent)->relatedObject);
-	dyn_callv_site(&_ds1, &LayoutBase_class, AS3_NN(DragEvent *, self->_dragScrollEvent)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
+	dyn_callv_site(&_dx1, &LayoutBase_class, AS3_NN(DragEvent *, self->_dragScrollEvent)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
 }
 
 void LayoutBase_stopDragScrolling(LayoutBase *self)

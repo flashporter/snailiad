@@ -1,6 +1,11 @@
 /* HeartHud.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 int32_t HeartHud_POS_X = 4;
 int32_t HeartHud_POS_Y = 4;
 int32_t HeartHud_HEARTS_MAX = 14;
@@ -100,7 +105,6 @@ void HeartHud_destroy(HeartHud *self)
 
 void HeartHud_setMaxHp(HeartHud *self, int32_t param1, Player *param2)
 {
-	static As3DynSite _ds1;
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
 	Number _t1;
@@ -120,16 +124,13 @@ void HeartHud_setMaxHp(HeartHud *self, int32_t param1, Player *param2)
 	}
 	_loc4_ = 0;
 	while (_loc4_ < HeartHud_HEARTS_MAX) {
-		dyn_set_site(&_ds1, &HeartHud_class, List_get(self->_hearts, _loc4_), "visible", any_bool((_loc4_ < ((Number)_loc3_ / 4))));
+		dyn_set_site(&_dx1, &HeartHud_class, List_get(self->_hearts, _loc4_), "visible", any_bool((_loc4_ < ((Number)_loc3_ / 4))));
 		_loc4_++;
 	}
 }
 
 void HeartHud_setCurHp(HeartHud *self, int32_t param1, Player *param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
 	Number _t1;
@@ -150,14 +151,14 @@ void HeartHud_setCurHp(HeartHud *self, int32_t param1, Player *param2)
 	_loc4_ = 0;
 	while (_loc4_ < HeartHud_HEARTS_MAX) {
 		if (AS3_INT(((Number)_loc3_ / 4)) == _loc4_) {
-			dyn_callv_site(&_ds1, &HeartHud_class, List_get(self->_hearts, _loc4_), "play", 1, (Any[]){any_str(as3_num_toString((as3_mod(_loc3_, 4)), 10))});
+			dyn_callv_site(&_dx2, &HeartHud_class, List_get(self->_hearts, _loc4_), "play", 1, (Any[]){any_str(as3_num_toString((as3_mod(_loc3_, 4)), 10))});
 		} else {
-			dyn_callv_site(&_ds2, &HeartHud_class, List_get(self->_hearts, _loc4_), "play", 1, (Any[]){any_str(((_loc4_ < ((Number)_loc3_ / 4)) ? "full" : "empty"))});
+			dyn_callv_site(&_dx3, &HeartHud_class, List_get(self->_hearts, _loc4_), "play", 1, (Any[]){any_str(((_loc4_ < ((Number)_loc3_ / 4)) ? "full" : "empty"))});
 		}
 		_loc4_++;
 	}
 	if (_loc3_ <= 0) {
-		dyn_callv_site(&_ds3, &HeartHud_class, List_get(self->_hearts, 0), "play", 1, (Any[]){any_str("empty")});
+		dyn_callv_site(&_dx4, &HeartHud_class, List_get(self->_hearts, 0), "play", 1, (Any[]){any_str("empty")});
 	}
 }
 

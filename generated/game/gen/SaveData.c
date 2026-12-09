@@ -1,6 +1,14 @@
 /* SaveData.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+
 const As3Class SaveData_class = {
 	"SaveData", &FlxSave_class, (void *(*)(void))SaveData_new,
 };
@@ -31,20 +39,15 @@ void SaveData_destroy(SaveData *self)
 
 bool SaveData_isVarSet(SaveData *self, const char *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	return any_to_bool(dyn_callv_site(&_ds1, NULL, dyn_callv_site(&_ds2, NULL, any_obj(Xml_child(self->xml, "vars")), "child", 1, (Any[]){any_str(param1)}), "length", 0, NULL));
+	return any_to_bool(dyn_callv_site(&_dx2, NULL, dyn_callv_site(&_dx1, NULL, any_obj(Xml_child(self->xml, "vars")), "child", 1, (Any[]){any_str(param1)}), "length", 0, NULL));
 	return false;
 }
 
 bool SaveData_isVarTrue(SaveData *self, const char *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
-	return (any_to_bool(dyn_callv_site(&_ds1, NULL, dyn_callv_site(&_ds2, NULL, any_obj(Xml_child(self->xml, "vars")), "child", 1, (Any[]){any_str(param1)}), "length", 0, NULL)) && any_eq(dyn_callv_site(&_ds3, NULL, any_obj(Xml_child(self->xml, "vars")), "child", 1, (Any[]){any_str(param1)}), any_bool(true)));
+	return (any_to_bool(dyn_callv_site(&_dx4, NULL, dyn_callv_site(&_dx3, NULL, any_obj(Xml_child(self->xml, "vars")), "child", 1, (Any[]){any_str(param1)}), "length", 0, NULL)) && any_eq(dyn_callv_site(&_dx5, NULL, any_obj(Xml_child(self->xml, "vars")), "child", 1, (Any[]){any_str(param1)}), any_bool(true)));
 	return false;
 }
 
@@ -241,8 +244,6 @@ void SaveData_saveAll(SaveData *self)
 
 void SaveData_loadAll(SaveData *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Any volatile checksumdata = ANY_NULL;
 	const char *volatile oldsum = NULL;
 	As3Bytes *volatile ba = NULL;
@@ -254,13 +255,13 @@ void SaveData_loadAll(SaveData *self)
 	xmlStr = NULL;
 	newsum = NULL;
 	data = FlxSave_read((FlxSave *)self, "z");
-	if ((any_is_null(data) || !(as3_is(any_to_inst(data), &ByteArray_class))) || !(dyn_bool_site(&_ds1, NULL, data, "length"))) {
+	if ((any_is_null(data) || !(as3_is(any_to_inst(data), &ByteArray_class))) || !(dyn_bool_site(&_dx6, NULL, data, "length"))) {
 		AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 		Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 		return;
 	}
 	checksumdata = FlxSave_read((FlxSave *)self, "y");
-	if ((any_is_null(checksumdata) || !(any_is_str(checksumdata))) || !(dyn_bool_site(&_ds2, NULL, checksumdata, "length"))) {
+	if ((any_is_null(checksumdata) || !(any_is_str(checksumdata))) || !(dyn_bool_site(&_dx7, NULL, checksumdata, "length"))) {
 		AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 		Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 		return;

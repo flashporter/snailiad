@@ -1,6 +1,23 @@
 /* mx/utils/ObjectUtil.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+
 const char *ObjectUtil_VERSION = "4.1.0.16076";
 As3List *ObjectUtil_defaultToStringExcludes;
 int32_t ObjectUtil_refCount = 0;
@@ -55,9 +72,6 @@ Any ObjectUtil_clone(Any param1)
 
 void ObjectUtil_cloneInternal(Any param1, Any param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any _loc4_ = ANY_NULL;
 	Any _loc5_ = ANY_UNDEF;
 	Any _loc3_ = ANY_NULL;
@@ -65,9 +79,9 @@ void ObjectUtil_cloneInternal(Any param1, Any param2)
 	As3List *_l1;
 	_loc4_ = any_obj(NULL);
 	_loc5_ = ANY_UNDEF;
-	dyn_set_site(&_ds1, &ObjectUtil_class, param1, "uid", dyn_get_site(&_ds2, &ObjectUtil_class, param2, "uid"));
+	dyn_set_site(&_dx2, &ObjectUtil_class, param1, "uid", dyn_get_site(&_dx1, &ObjectUtil_class, param2, "uid"));
 	_loc3_ = ObjectUtil_getClassInfo(param2, NULL, any_obj(NULL));
-	for (_l1 = any_values(dyn_get_site(&_ds3, &ObjectUtil_class, _loc3_, "properties")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = any_values(dyn_get_site(&_dx3, &ObjectUtil_class, _loc3_, "properties")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc5_ = List_get(_l1, _i1);
@@ -123,9 +137,6 @@ int32_t ObjectUtil_numericCompare(Number param1, Number param2)
 
 int32_t ObjectUtil_stringCompare(const char *param1, const char *param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _loc4_ = 0;
 	if ((param1 == NULL) && (param2 == NULL)) {
 		return 0;
@@ -137,10 +148,10 @@ int32_t ObjectUtil_stringCompare(const char *param1, const char *param2, bool pa
 		return (-1);
 	}
 	if (param3) {
-		param1 = any_coerce_str(dyn_callv_site(&_ds1, &ObjectUtil_class, any_str(param1), "toLocaleLowerCase", 0, NULL));
-		param2 = any_coerce_str(dyn_callv_site(&_ds2, &ObjectUtil_class, any_str(param2), "toLocaleLowerCase", 0, NULL));
+		param1 = any_coerce_str(dyn_callv_site(&_dx4, &ObjectUtil_class, any_str(param1), "toLocaleLowerCase", 0, NULL));
+		param2 = any_coerce_str(dyn_callv_site(&_dx5, &ObjectUtil_class, any_str(param2), "toLocaleLowerCase", 0, NULL));
 	}
-	_loc4_ = AS3_INT(any_to_num(dyn_callv_site(&_ds3, &ObjectUtil_class, any_str(param1), "localeCompare", 1, (Any[]){any_str(param2)})));
+	_loc4_ = AS3_INT(any_to_num(dyn_callv_site(&_dx6, &ObjectUtil_class, any_str(param1), "localeCompare", 1, (Any[]){any_str(param2)})));
 	if (_loc4_ < (-1)) {
 		_loc4_ = (-1);
 	} else if (_loc4_ > 1) {
@@ -187,9 +198,6 @@ const char *ObjectUtil_toString(Any param1, As3List *param2, As3List *param3)
 
 const char *ObjectUtil_internalToString(Any volatile param1, int32_t volatile param2, As3Dict *volatile param3, As3List *volatile param4, As3List *volatile param5)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	const char *volatile str = NULL;
 	Any volatile classInfo = ANY_NULL;
 	As3List *volatile properties = NULL;
@@ -239,8 +247,8 @@ const char *ObjectUtil_internalToString(Any volatile param1, int32_t volatile pa
 			return AS3_CAT("(", any_className(value), ")");
 		}
 		classInfo = ObjectUtil_getClassInfo(value, exclude, any_obj(Dict_of(2, "includeReadOnly", any_bool(true), "uris", any_obj(namespaceURIs))));
-		properties = ((As3List *)any_to_obj(dyn_get_site(&_ds1, &ObjectUtil_class, classInfo, "properties")));
-		str = AS3_CAT("(", any_to_str(dyn_get_site(&_ds2, &ObjectUtil_class, classInfo, "name")), ")");
+		properties = ((As3List *)any_to_obj(dyn_get_site(&_dx7, &ObjectUtil_class, classInfo, "properties")));
+		str = AS3_CAT("(", any_to_str(dyn_get_site(&_dx8, &ObjectUtil_class, classInfo, "name")), ")");
 		if (refs == NULL) {
 			refs = Dict_newWeak(true);
 		}
@@ -321,7 +329,7 @@ const char *ObjectUtil_internalToString(Any volatile param1, int32_t volatile pa
 		return str;
 		break;
 	case 4:
-		return any_coerce_str(dyn_callv_site(&_ds3, &ObjectUtil_class, value, "toXMLString", 0, NULL));
+		return any_coerce_str(dyn_callv_site(&_dx9, &ObjectUtil_class, value, "toXMLString", 0, NULL));
 	case 5:
 		return AS3_CAT("(", type, ")");
 		;
@@ -347,8 +355,6 @@ const char *ObjectUtil_newline(const char *param1, int32_t param2)
 
 int32_t ObjectUtil_internalCompare(Any param1, Any param2, int32_t param3, int32_t param4, As3Dict *param5)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc9_ = 0;
 	Any _loc10_ = ANY_NULL;
 	Any _loc11_ = ANY_NULL;
@@ -429,10 +435,10 @@ int32_t ObjectUtil_internalCompare(Any param1, Any param2, int32_t param3, int32
 				if (!as3_streq(any_className(param1), any_className(param2))) {
 					return 1;
 				}
-				_loc12_ = ((As3List *)any_to_obj(dyn_get_site(&_ds1, &ObjectUtil_class, ObjectUtil_getClassInfo(param1, NULL, any_obj(NULL)), "properties")));
+				_loc12_ = ((As3List *)any_to_obj(dyn_get_site(&_dx10, &ObjectUtil_class, ObjectUtil_getClassInfo(param1, NULL, any_obj(NULL)), "properties")));
 				_loc14_ = ObjectUtil_isDynamicObject(param1);
 				if (_loc14_) {
-					_loc13_ = ((As3List *)any_to_obj(dyn_get_site(&_ds2, &ObjectUtil_class, ObjectUtil_getClassInfo(param2, NULL, any_obj(NULL)), "properties")));
+					_loc13_ = ((As3List *)any_to_obj(dyn_get_site(&_dx11, &ObjectUtil_class, ObjectUtil_getClassInfo(param2, NULL, any_obj(NULL)), "properties")));
 					_loc8_ = ObjectUtil_arrayCompare(_loc12_, _loc13_, param3, _loc9_, param5);
 					if (_loc8_ != 0) {
 						return _loc8_;
@@ -460,11 +466,6 @@ int32_t ObjectUtil_internalCompare(Any param1, Any param2, int32_t param3, int32
 
 Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any volatile param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	As3List *volatile propertyNames = NULL;
 	bool volatile dynamic = false;
 	Any volatile excludeObject = ANY_NULL;
@@ -536,17 +537,17 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 	dynamic = false;
 	if (as3_streq(any_typeof(obj), "xml")) {
 		className = "XML";
-		properties = ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &ObjectUtil_class, obj, "text", 0, NULL)));
+		properties = ((As3List *)any_to_obj(dyn_callv_site(&_dx12, &ObjectUtil_class, obj, "text", 0, NULL)));
 		if ((int32_t)AS3_NN(As3List *, properties)->length != 0) {
 			List_push(AS3_NN(As3List *, propertyNames), any_str("*"));
 		}
-		properties = ((As3List *)any_to_obj(dyn_callv_site(&_ds2, &ObjectUtil_class, obj, "attributes", 0, NULL)));
+		properties = ((As3List *)any_to_obj(dyn_callv_site(&_dx13, &ObjectUtil_class, obj, "attributes", 0, NULL)));
 	} else {
 		classInfo = AS3_NN(DescribeTypeCacheRecord *, ((DescribeTypeCache_inited ? (void)0 : DescribeTypeCache_static_init()), DescribeTypeCache_describeType(obj)))->typeDescription;
 		className = as3_str_toString(AS3_NN(const char *, Xml_attr(classInfo, "name")));
 		classAlias = as3_str_toString(AS3_NN(const char *, Xml_attr(classInfo, "alias")));
 		dynamic = as3_streq(as3_str_toString(AS3_NN(const char *, Xml_attr(classInfo, "isDynamic"))), "true");
-		if (dyn_bool_site(&_ds3, &ObjectUtil_class, options, "includeReadOnly")) {
+		if (dyn_bool_site(&_dx14, &ObjectUtil_class, options, "includeReadOnly")) {
 			_t1 = Xml_descendants(classInfo, "accessor");
 			_t4 = List_new();
 			for (_t2 = 0; _t1 != NULL && _t2 < _t1->length; _t2++) {
@@ -627,14 +628,14 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 			}
 		} else {
 			n = (int32_t)AS3_NN(As3List *, properties)->length;
-			uris = ((As3List *)any_to_obj(dyn_get_site(&_ds4, &ObjectUtil_class, options, "uris")));
+			uris = ((As3List *)any_to_obj(dyn_get_site(&_dx15, &ObjectUtil_class, options, "uris")));
 			i = 0;
 			for (; i < n; i++) {
 				prop = ((As3Xml *)any_to_obj(List_get(properties, i)));
 				p = as3_str_toString(AS3_NN(const char *, Xml_attr(prop, "name")));
 				uri = as3_str_toString(AS3_NN(const char *, Xml_attr(prop, "uri")));
 				if (!any_eq(dyn_index_in(&ObjectUtil_class, excludeObject, any_str(p)), any_num(1))) {
-					if (!((!(dyn_bool_site(&_ds5, &ObjectUtil_class, options, "includeTransient")) && ObjectUtil_internalHasMetadata(metadataInfo, p, "Transient")))) {
+					if (!((!(dyn_bool_site(&_dx16, &ObjectUtil_class, options, "includeTransient")) && ObjectUtil_internalHasMetadata(metadataInfo, p, "Transient")))) {
 						if (uris != NULL) {
 							if (((int64_t)(AS3_NN(As3List *, uris)->length) == (int64_t)1) && as3_streq(any_to_str(List_get(uris, 0)), "*")) {
 								qName = QName_new(any_str(uri), any_str(p));

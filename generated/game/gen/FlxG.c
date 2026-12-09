@@ -1,6 +1,12 @@
 /* org/flixel/FlxG.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 FlxGame *FlxG__game;
 bool FlxG__pause;
 bool FlxG_debug;
@@ -125,7 +131,6 @@ void FlxG_set_frameratePaused(uint32_t param1)
 
 void FlxG_resetInput(void)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	As3List *_t1;
@@ -135,7 +140,7 @@ void FlxG_resetInput(void)
 	_loc1_ = 0;
 	_loc2_ = AS3_NN(As3List *, FlxG_gamepads)->length;
 	while (_loc1_ < _loc2_) {
-		dyn_callv_site(&_ds1, NULL, (_t1 = FlxG_gamepads, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2))), "reset", 0, NULL);
+		dyn_callv_site(&_dx1, NULL, (_t1 = FlxG_gamepads, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2))), "reset", 0, NULL);
 	}
 }
 
@@ -409,9 +414,6 @@ BitmapData *FlxG_createBitmap(uint32_t param1, uint32_t param2, uint32_t param3,
 
 BitmapData *FlxG_addBitmap(const void *param1, bool param2, bool param3, const char *param4)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	BitmapData *_loc8_ = NULL;
 	uint32_t _loc9_ = 0;
 	const char *_loc10_ = NULL;
@@ -445,7 +447,7 @@ BitmapData *FlxG_addBitmap(const void *param1, bool param2, bool param3, const c
 	}
 	_loc7_ = false;
 	if (!(FlxG_checkBitmapCache(_loc6_))) {
-		_t1 = FlxG__cache, _t2 = _loc6_, _t3 = dyn_get_site(&_ds1, NULL, as3_newv(param1, 0, NULL), "bitmapData"), dyn_index_set_in(NULL, _t1, any_str(_t2), _t3);
+		_t1 = FlxG__cache, _t2 = _loc6_, _t3 = dyn_get_site(&_dx2, NULL, as3_newv(param1, 0, NULL), "bitmapData"), dyn_index_set_in(NULL, _t1, any_str(_t2), _t3);
 		if (param2) {
 			_loc5_ = true;
 		}
@@ -457,7 +459,7 @@ BitmapData *FlxG_addBitmap(const void *param1, bool param2, bool param3, const c
 	}
 	if (_loc7_ && param2) {
 		_loc5_ = true;
-	} else if ((!_loc5_ && param2) && (_t4 = _loc8_->width, any_eq(any_num(_t4), dyn_get_site(&_ds2, NULL, dyn_get_site(&_ds3, NULL, as3_newv(param1, 0, NULL), "bitmapData"), "width")))) {
+	} else if ((!_loc5_ && param2) && (_t4 = _loc8_->width, any_eq(any_num(_t4), dyn_get_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, as3_newv(param1, 0, NULL), "bitmapData"), "width")))) {
 		_loc5_ = true;
 	}
 	if (_loc5_) {
@@ -635,7 +637,6 @@ void FlxG_doFollow(void)
 
 void FlxG_updateInput(void)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	As3List *_t1;
@@ -645,7 +646,7 @@ void FlxG_updateInput(void)
 	_loc1_ = 0;
 	_loc2_ = AS3_NN(As3List *, FlxG_gamepads)->length;
 	while (_loc1_ < _loc2_) {
-		dyn_callv_site(&_ds1, NULL, (_t1 = FlxG_gamepads, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2))), "update", 0, NULL);
+		dyn_callv_site(&_dx5, NULL, (_t1 = FlxG_gamepads, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2))), "update", 0, NULL);
 	}
 }
 

@@ -1,6 +1,15 @@
 /* mx/styles/StyleManagerImpl.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+
 typedef struct StyleManagerImpl_loadStyleDeclarations2_env StyleManagerImpl_loadStyleDeclarations2_env;
 struct StyleManagerImpl_loadStyleDeclarations2_env {
 	void *up;
@@ -526,8 +535,6 @@ void StyleManagerImpl_clearStyleDeclaration(StyleManagerImpl *self, const char *
 
 void StyleManagerImpl_styleDeclarationsChanged(StyleManagerImpl *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	void *_loc4_ = NULL;
 	Any _loc5_ = ANY_NULL;
 	As3List *_loc1_ = NULL;
@@ -542,8 +549,8 @@ void StyleManagerImpl_styleDeclarationsChanged(StyleManagerImpl *self)
 	while (_loc3_ < _loc2_) {
 		_loc4_ = ((void *)List_getObj(_loc1_, _loc3_));
 		_loc5_ = V_IFlexModuleFactory_getImplementation(_loc4_, "mx.managers::ISystemManagerChildManager");
-		dyn_callv_site(&_ds1, &StyleManagerImpl_class, _loc5_, "regenerateStyleCache", 1, (Any[]){any_bool(true)});
-		dyn_callv_site(&_ds2, &StyleManagerImpl_class, _loc5_, "notifyStyleChangeInChildren", 2, (Any[]){any_obj(NULL), any_bool(true)});
+		dyn_callv_site(&_dx1, &StyleManagerImpl_class, _loc5_, "regenerateStyleCache", 1, (Any[]){any_bool(true)});
+		dyn_callv_site(&_dx2, &StyleManagerImpl_class, _loc5_, "notifyStyleChangeInChildren", 2, (Any[]){any_obj(NULL), any_bool(true)});
 		_loc3_++;
 	}
 }
@@ -672,11 +679,6 @@ bool StyleManagerImpl_isColorName(StyleManagerImpl *self, const char *param1)
 
 uint32_t StyleManagerImpl_getColorName(StyleManagerImpl *self, Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	Number _loc2_ = NAN;
 	Any _loc3_ = ANY_UNDEF;
 	Any _t1;
@@ -685,15 +687,15 @@ uint32_t StyleManagerImpl_getColorName(StyleManagerImpl *self, Any param1)
 	_loc2_ = NAN;
 	_loc3_ = ANY_UNDEF;
 	if (any_is_str(param1)) {
-		if (as3_streq(any_to_str(dyn_callv_site(&_ds1, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(0)})), "#")) {
-			_loc2_ = as3_str_num(AS3_CAT("0x", any_to_str(dyn_callv_site(&_ds2, &StyleManagerImpl_class, param1, "slice", 1, (Any[]){any_num(1)}))));
+		if (as3_streq(any_to_str(dyn_callv_site(&_dx3, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(0)})), "#")) {
+			_loc2_ = as3_str_num(AS3_CAT("0x", any_to_str(dyn_callv_site(&_dx4, &StyleManagerImpl_class, param1, "slice", 1, (Any[]){any_num(1)}))));
 			return (isnan(_loc2_) ? StyleManager_NOT_A_COLOR : AS3_UINT(_loc2_));
 		}
-		if (as3_streq(any_to_str(dyn_callv_site(&_ds3, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(1)})), "x") && as3_streq(any_to_str(dyn_callv_site(&_ds4, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(0)})), "0")) {
+		if (as3_streq(any_to_str(dyn_callv_site(&_dx5, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(1)})), "x") && as3_streq(any_to_str(dyn_callv_site(&_dx6, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(0)})), "0")) {
 			_loc2_ = any_to_num(param1);
 			return (isnan(_loc2_) ? StyleManager_NOT_A_COLOR : AS3_UINT(_loc2_));
 		}
-		_loc3_ = (_t1 = self->colorNames, _t2 = dyn_callv_site(&_ds5, &StyleManagerImpl_class, param1, "toLowerCase", 0, NULL), dyn_index_in(&StyleManagerImpl_class, _t1, _t2));
+		_loc3_ = (_t1 = self->colorNames, _t2 = dyn_callv_site(&_dx7, &StyleManagerImpl_class, param1, "toLowerCase", 0, NULL), dyn_index_in(&StyleManagerImpl_class, _t1, _t2));
 		if (any_strict_eq(_loc3_, ANY_UNDEF)) {
 			if (StyleManagerImpl_get_parent(self) != NULL) {
 				_loc3_ = any_num(V_IStyleManager_getColorName(StyleManagerImpl_get_parent(self), param1));
@@ -854,7 +856,7 @@ static void StyleManagerImpl_fn1(StyleManagerImpl_loadStyleDeclarations2_env *_p
 	_loc2_ = (void *)(_t1 = ((void *)any_to_obj(V_IFlexModuleFactory_create(V_IModuleInfo_get_factory(ModuleEvent_get_module(param1)), List_new()))), _t1 == NULL || as3_is_IStyleModule(_t1) ? (IStyleModule *)_t1 : (IStyleModule *)as3_cast_fail(any_obj(_t1), "IStyleModule"));
 	V_IFlexModuleFactory_registerImplementation(V_IModuleInfo_get_factory(ModuleEvent_get_module(param1)), "mx.styles::IStyleManager2", any_obj(_penv->thisStyleManager));
 	V_IStyleModule_setStyleDeclarations(_loc2_, _penv->thisStyleManager);
-	dyn_set_in(&StyleManagerImpl_class, dyn_index_in(&StyleManagerImpl_class, self->styleModules, any_str(V_IModuleInfo_get_url(ModuleEvent_get_module(param1)))), "styleModule", any_obj(_loc2_));
+	dyn_set_site(&_dx8, &StyleManagerImpl_class, dyn_index_in(&StyleManagerImpl_class, self->styleModules, any_str(V_IModuleInfo_get_url(ModuleEvent_get_module(param1)))), "styleModule", any_obj(_loc2_));
 	if (_penv->update) {
 		StyleManagerImpl_styleDeclarationsChanged((StyleManagerImpl *)self);
 	}

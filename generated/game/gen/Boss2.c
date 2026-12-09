@@ -1,7 +1,12 @@
 /* Boss2.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table1[60] = {
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
+static const Number _table2[60] = {
 	0.60153, 0.48509, 0.70037, 0.66276, 0.70802, 0.79541, 0.62043, 0.5796, 0.99605, 0.15058, 0.72121, 0.86851, 0.64371, 0.76708, 0.89401, 0.52828,
 	0.72309, 0.15963, 0.15116, 0.1799, 0.27829, 0.40878, 0.92538, 0.45074, 0.18865, 0.59797, 0.4318, 0.94098, 0.23463, 0.29221, 0.59734, 0.34877,
 	0.81676, 0.57617, 0.14883, 0.16094, 0.14123, 0.57931, 0.85924, 0.22828, 0.63834, 0.10387, 0.54746, 0.24897, 0.11105, 0.49748, 0.54746, 0.19405,
@@ -158,7 +163,7 @@ void Boss2_ctor(Boss2 *self, int32_t param1, int32_t param2)
 	FlxObject *_t8;
 	As3List *_t9;
 	FlxObject *_t10;
-	AS3_STORE_WB(As3List *, self->TIMEOUTS, List_ofNums(_table1, 60));
+	AS3_STORE_WB(As3List *, self->TIMEOUTS, List_ofNums(_table2, 60));
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_insaneMode) {
 		self->_bossSpeed = 1;
 		_t1 = ((Number)self->MAX_HP * 2), self->MAX_HP = AS3_INT(_t1), _t1;
@@ -623,10 +628,6 @@ void Boss2_attack(Boss2 *self, Number param1)
 
 void Boss2_kill(Boss2 *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	if (self->beingKilled) {
 		return;
@@ -638,10 +639,10 @@ void Boss2_kill(Boss2 *self)
 		NgMedal_unlockStinkyToe();
 		(PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_setBossDead(2);
 		(PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_showBossName(2, true);
-		dyn_callv_site(&_ds1, &Boss2_class, List_get(self->cannons, 0), "kill", 0, NULL);
-		dyn_callv_site(&_ds2, &Boss2_class, List_get(self->cannons, 1), "kill", 0, NULL);
-		dyn_callv_site(&_ds3, &Boss2_class, List_get(self->cannons, 2), "kill", 0, NULL);
-		dyn_callv_site(&_ds4, &Boss2_class, List_get(self->cannons, 3), "kill", 0, NULL);
+		dyn_callv_site(&_dx1, &Boss2_class, List_get(self->cannons, 0), "kill", 0, NULL);
+		dyn_callv_site(&_dx2, &Boss2_class, List_get(self->cannons, 1), "kill", 0, NULL);
+		dyn_callv_site(&_dx3, &Boss2_class, List_get(self->cannons, 2), "kill", 0, NULL);
+		dyn_callv_site(&_dx4, &Boss2_class, List_get(self->cannons, 3), "kill", 0, NULL);
 		FlxGroup_add((FlxGroup *)PlayState_sprites, (FlxObject *)QueuedExplosion_new(AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->x + ((Number)(AS3_NN(Boss2Foot *, self->lfoot)->width) / 2))), AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->y + ((Number)(AS3_NN(Boss2Foot *, self->lfoot)->height) / 2))), false), false);
 		FlxGroup_add((FlxGroup *)PlayState_sprites, (FlxObject *)QueuedExplosion_new(AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->x + ((Number)(AS3_NN(Boss2Foot *, self->rfoot)->width) / 2))), AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->y + ((Number)(AS3_NN(Boss2Foot *, self->rfoot)->height) / 2))), false), false);
 		Player_saveGame((Player *)PlayState_player);

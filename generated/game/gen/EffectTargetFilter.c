@@ -1,6 +1,8 @@
 /* mx/effects/EffectTargetFilter.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char *EffectTargetFilter_VERSION = "4.1.0.16076";
 
 static const GameVT EffectTargetFilter_gvt = {
@@ -31,9 +33,8 @@ void EffectTargetFilter_ctor(EffectTargetFilter *self)
 
 bool EffectTargetFilter_filterInstance(EffectTargetFilter *self, As3List *param1, void *param2, Any param3)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	if (any_eq(dyn_get_site(&_ds1, NULL, self->filterFunction, "length"), any_num(2))) {
+	if (any_eq(dyn_get_site(&_dx1, NULL, self->filterFunction, "length"), any_num(2))) {
 		return any_to_bool(any_callv(self->filterFunction, 2, (Any[]){any_obj(param1), param3}));
 	}
 	return any_to_bool(any_callv(self->filterFunction, 3, (Any[]){any_obj(param1), any_obj(param2), param3}));

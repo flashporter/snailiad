@@ -1,6 +1,11 @@
 /* mx/utils/XMLNotifier.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 typedef struct XMLNotifier_initializeXMLForNotification_env XMLNotifier_initializeXMLForNotification_env;
 struct XMLNotifier_initializeXMLForNotification_env {
 	void *up;
@@ -49,7 +54,6 @@ Any XMLNotifier_initializeXMLForNotification(void)
 
 void XMLNotifier_watchXML(XMLNotifier *self, Any param1, void *param2, const char *param3)
 {
-	static As3DynSite _ds1;
 	Any _loc4_ = ANY_NULL;
 	As3Xml *_loc5_ = NULL;
 	Any _loc6_ = ANY_NULL;
@@ -63,7 +67,7 @@ void XMLNotifier_watchXML(XMLNotifier *self, Any param1, void *param2, const cha
 	_loc5_ = NULL;
 	_loc6_ = any_obj(NULL);
 	_loc7_ = NULL;
-	if (as3_is(any_to_inst(param1), &As3List_class) && (any_to_num(dyn_callv_site(&_ds1, &XMLNotifier_class, param1, "length", 0, NULL)) > 1)) {
+	if (as3_is(any_to_inst(param1), &As3List_class) && (any_to_num(dyn_callv_site(&_dx3, &XMLNotifier_class, param1, "length", 0, NULL)) > 1)) {
 		for (_l1 = any_values(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
@@ -91,7 +95,6 @@ void XMLNotifier_watchXML(XMLNotifier *self, Any param1, void *param2, const cha
 
 void XMLNotifier_unwatchXML(XMLNotifier *self, Any param1, void *param2)
 {
-	static As3DynSite _ds1;
 	Any _loc3_ = ANY_NULL;
 	As3Xml *_loc4_ = NULL;
 	Any _loc5_ = ANY_NULL;
@@ -103,7 +106,7 @@ void XMLNotifier_unwatchXML(XMLNotifier *self, Any param1, void *param2)
 	_loc4_ = NULL;
 	_loc5_ = any_obj(NULL);
 	_loc6_ = NULL;
-	if (as3_is(any_to_inst(param1), &As3List_class) && (any_to_num(dyn_callv_site(&_ds1, &XMLNotifier_class, param1, "length", 0, NULL)) > 1)) {
+	if (as3_is(any_to_inst(param1), &As3List_class) && (any_to_num(dyn_callv_site(&_dx4, &XMLNotifier_class, param1, "length", 0, NULL)) > 1)) {
 		for (_l1 = any_values(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
@@ -144,7 +147,7 @@ static void XMLNotifier_fn1(XMLNotifier_initializeXMLForNotification_env *_penv,
 		List_push(arguments, _argv[_a]);
 	}
 	_loc8_ = any_obj(NULL);
-	_loc7_ = ((As3Dict *)any_to_obj(dyn_get_in(&XMLNotifier_class, dyn_get_in(&XMLNotifier_class, any_obj(arguments), "callee"), "watched")));
+	_loc7_ = ((As3Dict *)any_to_obj(dyn_get_site(&_dx2, &XMLNotifier_class, dyn_get_site(&_dx1, &XMLNotifier_class, any_obj(arguments), "callee"), "watched")));
 	if (_loc7_ != NULL) {
 		for (_l1 = any_keys(any_obj(_loc7_)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			_loc8_ = List_get(_l1, _i1);

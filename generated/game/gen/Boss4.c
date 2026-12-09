@@ -1,7 +1,14 @@
 /* Boss4.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table5[100] = {
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
+static const Number _table6[100] = {
 	0.1640168826, 0.3892556902, 0.0336081053, 0.2246864975, 0.5434009453, 0.4227320437, 0.1017472328, 0.2041907897, 0.9950191347, 0.3634705228, 0.0779175897, 0.384822732, 0.3284047846, 0.0951552057, 0.1941055446, 0.496359046,
 	0.2428007567, 0.8280672868, 0.852732986, 0.6928913176, 0.2023843678, 0.7280045905, 0.4311591744, 0.796788024, 0.41191487, 0.7108575032, 0.1134556829, 0.6883870615, 0.8149317527, 0.8392490375, 0.3647662453, 0.3487805783,
 	0.7900575239, 0.1670561498, 0.9810836953, 0.0097847681, 0.2244645569, 0.0842442402, 0.3263779227, 0.1481701068, 0.6538572663, 0.2544128409, 0.1991950422, 0.541057099, 0.574700257, 0.5926224371, 0.310134571, 0.6104650203,
@@ -255,7 +262,6 @@ void Boss4_ctor(Boss4 *self, int32_t param1, int32_t param2)
 
 void Boss4_setMode(Boss4 *self, int32_t param1, bool param2)
 {
-	static As3DynSite _ds1;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	self->_attackMode = param1;
@@ -265,7 +271,7 @@ void Boss4_setMode(Boss4 *self, int32_t param1, bool param2)
 	self->_actionTimeout = self->ACTION_TIMEOUT;
 	_loc3_ = 0;
 	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, self->_shadowBall)->length)) {
-		dyn_set_site(&_ds1, &Boss4_class, List_get(self->_shadowBall, _loc3_), "visible", any_bool(false));
+		dyn_set_site(&_dx1, &Boss4_class, List_get(self->_shadowBall, _loc3_), "visible", any_bool(false));
 		_loc3_++;
 	}
 	self->visible = true;
@@ -447,11 +453,6 @@ void Boss4_updateAiIntro(Boss4 *self)
 
 void Boss4_updateAiTeleport(Boss4 *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	Number _loc2_ = NAN;
 	Number _loc3_ = NAN;
 	int32_t _loc4_ = 0;
@@ -473,9 +474,9 @@ void Boss4_updateAiTeleport(Boss4 *self)
 		V_FlxObject_set_solid((FlxSprite *)self, false);
 		_loc4_ = 0;
 		while ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->_shadowBall)->length)) {
-			dyn_set_site(&_ds1, &Boss4_class, List_get(self->_shadowBall, _loc4_), "x", any_num(self->_teleStartX));
-			dyn_set_site(&_ds2, &Boss4_class, List_get(self->_shadowBall, _loc4_), "y", any_num(self->_teleStartY));
-			dyn_set_site(&_ds3, &Boss4_class, List_get(self->_shadowBall, _loc4_), "visible", any_bool(true));
+			dyn_set_site(&_dx2, &Boss4_class, List_get(self->_shadowBall, _loc4_), "x", any_num(self->_teleStartX));
+			dyn_set_site(&_dx3, &Boss4_class, List_get(self->_shadowBall, _loc4_), "y", any_num(self->_teleStartY));
+			dyn_set_site(&_dx4, &Boss4_class, List_get(self->_shadowBall, _loc4_), "visible", any_bool(true));
 			_loc4_++;
 		}
 	}
@@ -492,8 +493,8 @@ void Boss4_updateAiTeleport(Boss4 *self)
 	}
 	_loc4_ = 0;
 	while ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->_shadowBall)->length)) {
-		dyn_set_site(&_ds4, &Boss4_class, List_get(self->_shadowBall, _loc4_), "x", any_num((_t5 = ((self->_teleStartX * ((1 - _loc1_))) + (self->_teleEndX * _loc1_)), (_t5 + (cos((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
-		dyn_set_site(&_ds5, &Boss4_class, List_get(self->_shadowBall, _loc4_), "y", any_num((_t6 = ((self->_teleStartY * ((1 - _loc1_))) + (self->_teleEndY * _loc1_)), (_t6 - (sin((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
+		dyn_set_site(&_dx5, &Boss4_class, List_get(self->_shadowBall, _loc4_), "x", any_num((_t5 = ((self->_teleStartX * ((1 - _loc1_))) + (self->_teleEndX * _loc1_)), (_t5 + (cos((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
+		dyn_set_site(&_dx6, &Boss4_class, List_get(self->_shadowBall, _loc4_), "y", any_num((_t6 = ((self->_teleStartY * ((1 - _loc1_))) + (self->_teleEndY * _loc1_)), (_t6 - (sin((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
 		_loc4_++;
 	}
 	AS3_NN(FlxPoint *, self->velocity)->x = 0;
@@ -1772,7 +1773,7 @@ void Boss4_static_init(void)
 	Boss4_inited = true;
 	Boss_static_init();
 	Boss4_MODE_NAME = LIST(any_str("INTRO"), any_str("ATTACK"), any_str("MOVE"), any_str("TELEPORT"), any_str("STRAFE"));
-	Boss4_DECISION_TABLE = List_ofNums(_table5, 100);
+	Boss4_DECISION_TABLE = List_ofNums(_table6, 100);
 	Boss4_dirName = LIST(any_str("floor left"), any_str("floor right"), any_str("ceil left"), any_str("ceil right"), any_str("rwall up"), any_str("rwall down"), any_str("lwall up"), any_str("lwall down"));
 	Boss4_WEAPON_TIMEOUTS = LIST(any_num(0.1), any_num(0.3), any_num(0.155));
 	Boss4_WEAPON_SPEED = LIST(any_num(280), any_num(330), any_num(140));

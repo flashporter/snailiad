@@ -51,8 +51,8 @@ As3List *LayoutElementHelper_parseConstraintExp(const char *param1)
 	if (!(as3_str_truthy(param1))) {
 		return NULL;
 	}
-	_loc2_ = RegExp_stringReplace(param1, RegExp_new(any_str(":"), "g"), any_str(" "));
-	return RegExp_stringSplit(_loc2_, RegExp_new(any_str("\\s+"), ""), AS3_UINT(0x7FFFFFFF));
+	_loc2_ = ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(param1, RegExp_new(any_str(":"), "g"), any_str(" ")));
+	return ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringSplit(_loc2_, RegExp_new(any_str("\\s+"), ""), AS3_UINT(0x7FFFFFFF)));
 	return NULL;
 }
 

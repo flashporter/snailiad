@@ -1,6 +1,10 @@
 /* ExplosionPool.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 static const GameVT ExplosionPool_gvt = {
 	.FlxObject_update = (void *)ExplosionPool_update,
 	.FlxObject_render = (void *)FlxGroup_render,
@@ -51,7 +55,6 @@ ExplosionPool *ExplosionPool_new(void)
 
 void ExplosionPool_ctor(ExplosionPool *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	int32_t _loc1_ = 0;
 	As3List *_t1;
@@ -76,7 +79,7 @@ void ExplosionPool_ctor(ExplosionPool *self)
 		_loc2_ = 0;
 		while (_loc2_ < any_to_num(List_get(self->MAX_EXPLOSIONS, _loc1_))) {
 			_t7 = List_get(self->explosionLists, _loc1_), _t8 = _loc2_, _t9 = ExplosionPool_makeExplosion((ExplosionPool *)self, _loc1_), dyn_index_set_in(&ExplosionPool_class, _t7, any_num(_t8), any_obj(_t9));
-			dyn_callv_site(&_ds1, &ExplosionPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&ExplosionPool_class, List_get(self->explosionLists, _loc1_), any_num(_loc2_))});
+			dyn_callv_site(&_dx1, &ExplosionPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&ExplosionPool_class, List_get(self->explosionLists, _loc1_), any_num(_loc2_))});
 			_loc2_++;
 		}
 		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->groups, _loc1_)), false);
@@ -135,7 +138,6 @@ Explosion *ExplosionPool_makeExplosion(ExplosionPool *self, int32_t param1)
 
 void ExplosionPool_boom(ExplosionPool *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4, int32_t param5)
 {
-	static As3DynSite _ds1;
 	Explosion *_loc7_ = NULL;
 	int32_t _loc6_ = 0;
 	int32_t _t1;
@@ -145,7 +147,7 @@ void ExplosionPool_boom(ExplosionPool *self, int32_t param1, int32_t param2, int
 	_loc7_ = NULL;
 	_loc6_ = 0;
 	while (_loc6_ < param5) {
-		_loc7_ = ((Explosion *)any_to_obj(dyn_callv_site(&_ds1, &ExplosionPool_class, List_get(self->groups, param3), "getFirstAvail", 0, NULL)));
+		_loc7_ = ((Explosion *)any_to_obj(dyn_callv_site(&_dx2, &ExplosionPool_class, List_get(self->groups, param3), "getFirstAvail", 0, NULL)));
 		if (_loc7_ != NULL) {
 			_t2 = AS3_INT(((_t1 = param1, (_t1 + ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * param4) * 2))) - param4)), V_Explosion_boom(_loc7_, _t2, AS3_INT(((_t3 = param2, (_t3 + ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * param4) * 2))) - param4)));
 		}
@@ -155,7 +157,6 @@ void ExplosionPool_boom(ExplosionPool *self, int32_t param1, int32_t param2, int
 
 void ExplosionPool_boomRadial(ExplosionPool *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4, int32_t param5)
 {
-	static As3DynSite _ds1;
 	Explosion *_loc7_ = NULL;
 	int32_t _loc8_ = 0;
 	int32_t _loc9_ = 0;
@@ -175,7 +176,7 @@ void ExplosionPool_boomRadial(ExplosionPool *self, int32_t param1, int32_t param
 	_loc11_ = 0;
 	_loc6_ = 0;
 	while (_loc6_ < param5) {
-		_loc7_ = ((Explosion *)any_to_obj(dyn_callv_site(&_ds1, &ExplosionPool_class, List_get(self->groups, param3), "getFirstAvail", 0, NULL)));
+		_loc7_ = ((Explosion *)any_to_obj(dyn_callv_site(&_dx3, &ExplosionPool_class, List_get(self->groups, param3), "getFirstAvail", 0, NULL)));
 		if (_loc7_ != NULL) {
 			_loc8_ = AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * param4));
 			_loc9_ = AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 360));

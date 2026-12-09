@@ -1,7 +1,9 @@
 /* mx/utils/Base64Encoder.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table22[64] = {
+static As3DynSite _dx1; /* a dynamic access's site */
+
+static const Number _table23[64] = {
 	65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
 	81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102,
 	103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118,
@@ -38,7 +40,6 @@ void Base64Encoder_ctor(Base64Encoder *self)
 
 const char *Base64Encoder_drain(Base64Encoder *self)
 {
-	static As3DynSite _ds1;
 	As3List *_loc3_ = NULL;
 	const char *_loc1_ = NULL;
 	uint32_t _loc2_ = 0;
@@ -48,7 +49,7 @@ const char *Base64Encoder_drain(Base64Encoder *self)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_buffers)->length) {
 		_loc3_ = ((As3List *)List_getObj(self->_buffers, (int32_t)(_loc2_)));
-		_loc1_ = AS3_CAT(as3_str_add_any(_loc1_, dyn_callv_site(&_ds1, &Base64Encoder_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc3_)})));
+		_loc1_ = AS3_CAT(as3_str_add_any(_loc1_, dyn_callv_site(&_dx1, &Base64Encoder_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc3_)})));
 		_loc2_++;
 	}
 	AS3_STORE_WB(As3List *, self->_buffers, List_new());
@@ -196,6 +197,6 @@ void Base64Encoder_static_init(void)
 	if (Base64Encoder_inited)
 		return;
 	Base64Encoder_inited = true;
-	Base64Encoder_ALPHABET_CHAR_CODES = List_ofNums(_table22, 64);
+	Base64Encoder_ALPHABET_CHAR_CODES = List_ofNums(_table23, 64);
 }
 

@@ -1,6 +1,21 @@
 /* Ending.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+
 Number Ending_ENDING_FADE_TIMEOUT = 2;
 Number Ending_CREDITS_DONE_TIME = 7;
 int32_t Ending_MODE_NONE = 0;
@@ -127,14 +142,12 @@ void Ending_updateEndingWaitStart(Ending *self)
 
 void Ending_makeSunSnail(Ending *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	while (_loc1_ < 4) {
-		dyn_callv_site(&_ds1, &Ending_class, List_get(self->_moonSprite, _loc1_), "setTargetAlpha", 1, (Any[]){any_num(0)});
-		dyn_set_site(&_ds2, &Ending_class, List_get(self->_moonSprite, _loc1_), "alpha", any_num(0));
+		dyn_callv_site(&_dx1, &Ending_class, List_get(self->_moonSprite, _loc1_), "setTargetAlpha", 1, (Any[]){any_num(0)});
+		dyn_set_site(&_dx2, &Ending_class, List_get(self->_moonSprite, _loc1_), "alpha", any_num(0));
 		_loc1_++;
 	}
 	FlxFade_stop((FlxFade *)FlxG_fade);
@@ -146,18 +159,6 @@ void Ending_makeSunSnail(Ending *self)
 
 void Ending_updateEndingDialogue(Ending *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	int32_t _loc1_ = 0;
 	As3List *_t1;
 	int32_t _t2;
@@ -188,13 +189,13 @@ void Ending_updateEndingDialogue(Ending *self)
 		self->_ending1SongPlaying = true;
 	}
 	if (self->_modeElapsed < 5) {
-		dyn_callv_site(&_ds1, &Ending_class, List_get(self->_moonSprite, 0), "setTargetAlpha", 1, (Any[]){any_num(1)});
+		dyn_callv_site(&_dx3, &Ending_class, List_get(self->_moonSprite, 0), "setTargetAlpha", 1, (Any[]){any_num(1)});
 	} else if (self->_modeElapsed < 10.5) {
-		dyn_callv_site(&_ds2, &Ending_class, List_get(self->_moonSprite, 0), "setTargetAlpha", 1, (Any[]){any_num(0)});
-		dyn_callv_site(&_ds3, &Ending_class, List_get(self->_moonSprite, 1), "setTargetAlpha", 1, (Any[]){any_num(1)});
+		dyn_callv_site(&_dx4, &Ending_class, List_get(self->_moonSprite, 0), "setTargetAlpha", 1, (Any[]){any_num(0)});
+		dyn_callv_site(&_dx5, &Ending_class, List_get(self->_moonSprite, 1), "setTargetAlpha", 1, (Any[]){any_num(1)});
 	} else if (self->_modeElapsed < 16.5) {
-		dyn_callv_site(&_ds4, &Ending_class, List_get(self->_moonSprite, 1), "setTargetAlpha", 1, (Any[]){any_num(0)});
-		dyn_callv_site(&_ds5, &Ending_class, List_get(self->_moonSprite, 2), "setTargetAlpha", 1, (Any[]){any_num(1)});
+		dyn_callv_site(&_dx6, &Ending_class, List_get(self->_moonSprite, 1), "setTargetAlpha", 1, (Any[]){any_num(0)});
+		dyn_callv_site(&_dx7, &Ending_class, List_get(self->_moonSprite, 2), "setTargetAlpha", 1, (Any[]){any_num(1)});
 	} else if (self->_modeElapsed < 23) {
 		if (Player_getHelixFragments((Player *)PlayState_player) == 30) {
 			if (!self->_hasSunSnailAppeared) {
@@ -202,9 +203,9 @@ void Ending_updateEndingDialogue(Ending *self)
 				FlxFade_start((FlxFade *)FlxG_fade, 4294967295u, 0.6, any_fn(self, (void *)Ending_makeSunSnail), false);
 			}
 		} else {
-			dyn_callv_site(&_ds6, &Ending_class, List_get(self->_moonSprite, 2), "setTargetAlpha", 1, (Any[]){any_num(0)});
-			dyn_callv_site(&_ds7, &Ending_class, List_get(self->_moonSprite, 3), "setTargetAlpha", 1, (Any[]){any_num(1)});
-			if (any_eq(dyn_get_site(&_ds8, &Ending_class, List_get(self->_moonSprite, 3), "alpha"), any_num(1)) && !(self->_zzz != NULL)) {
+			dyn_callv_site(&_dx8, &Ending_class, List_get(self->_moonSprite, 2), "setTargetAlpha", 1, (Any[]){any_num(0)});
+			dyn_callv_site(&_dx9, &Ending_class, List_get(self->_moonSprite, 3), "setTargetAlpha", 1, (Any[]){any_num(1)});
+			if (any_eq(dyn_get_site(&_dx10, &Ending_class, List_get(self->_moonSprite, 3), "alpha"), any_num(1)) && !(self->_zzz != NULL)) {
 				AS3_STORE_WB(EndingZzz *, self->_zzz, EndingZzz_new(277, 155));
 				AS3_NN(FlxPoint *, AS3_NN(EndingZzz *, self->_zzz)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(EndingZzz *, self->_zzz)->scrollFactor)->y = 0);
 				FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_zzz, false);
@@ -250,10 +251,10 @@ void Ending_updateEndingDialogue(Ending *self)
 		Sfx_stopEnding1();
 		EndingDialogue_setAlpha((EndingDialogue *)self->_dialogueLayer, 0);
 		Ending_setMode((Ending *)self, Ending_MODE_WAIT_CREDITS);
-		dyn_callv_site(&_ds9, &Ending_class, List_get(self->_moonSprite, 0), "setTargetAlpha", 1, (Any[]){any_num(0)});
-		dyn_callv_site(&_ds10, &Ending_class, List_get(self->_moonSprite, 1), "setTargetAlpha", 1, (Any[]){any_num(0)});
-		dyn_callv_site(&_ds11, &Ending_class, List_get(self->_moonSprite, 2), "setTargetAlpha", 1, (Any[]){any_num(0)});
-		dyn_callv_site(&_ds12, &Ending_class, List_get(self->_moonSprite, 3), "setTargetAlpha", 1, (Any[]){any_num(0)});
+		dyn_callv_site(&_dx11, &Ending_class, List_get(self->_moonSprite, 0), "setTargetAlpha", 1, (Any[]){any_num(0)});
+		dyn_callv_site(&_dx12, &Ending_class, List_get(self->_moonSprite, 1), "setTargetAlpha", 1, (Any[]){any_num(0)});
+		dyn_callv_site(&_dx13, &Ending_class, List_get(self->_moonSprite, 2), "setTargetAlpha", 1, (Any[]){any_num(0)});
+		dyn_callv_site(&_dx14, &Ending_class, List_get(self->_moonSprite, 3), "setTargetAlpha", 1, (Any[]){any_num(0)});
 		return;
 	}
 	if (self->_modeElapsed > 26) {

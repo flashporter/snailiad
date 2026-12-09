@@ -1,6 +1,9 @@
 /* com/newgrounds/components/MedalPopup.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static Number MedalPopup__DisplayObject_get_x(void *self);
 static Number MedalPopup__DisplayObject_get_y(void *self);
 static Number MedalPopup__DisplayObject_get_z(void *self);
@@ -178,11 +181,9 @@ void MedalPopup_enterFrameHandler(MedalPopup *self, Event *volatile param1)
 
 void MedalPopup_onMedalUnlocked(MedalPopup *self, APIEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	if ((APIEvent_get_success(param1) && any_to_bool(APIEvent_get_data(param1))) && as3_is(any_to_inst(dyn_get_site(&_ds1, &MedalPopup_class, APIEvent_get_data(param1), "medal")), &Medal_class)) {
-		List_push(AS3_NN(As3List *, self->_medalQueue), any_obj(((Medal *)any_cast(dyn_get_site(&_ds2, &MedalPopup_class, APIEvent_get_data(param1), "medal"), &Medal_class))));
+	if ((APIEvent_get_success(param1) && any_to_bool(APIEvent_get_data(param1))) && as3_is(any_to_inst(dyn_get_site(&_dx1, &MedalPopup_class, APIEvent_get_data(param1), "medal")), &Medal_class)) {
+		List_push(AS3_NN(As3List *, self->_medalQueue), any_obj(((Medal *)any_cast(dyn_get_site(&_dx2, &MedalPopup_class, APIEvent_get_data(param1), "medal"), &Medal_class))));
 	}
 }
 

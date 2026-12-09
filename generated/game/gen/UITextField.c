@@ -1,6 +1,11 @@
 /* mx/core/UITextField.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 static Number UITextField__DisplayObject_get_y(void *self);
 static Number UITextField__DisplayObject_get_z(void *self);
 static Number UITextField__DisplayObject_get_rotationX(void *self);
@@ -521,7 +526,7 @@ void UITextField_set_htmlText(UITextField *self, const char *param1)
 DisplayObjectContainer *UITextField_get_parent(UITextField *self)
 {
 	AS3_SELF(self);
-	return ((self->UITextField___parent != NULL) ? self->UITextField___parent : DisplayObject_get_parent((DisplayObject *)self));
+	return ((self->_parent != NULL) ? self->_parent : DisplayObject_get_parent((DisplayObject *)self));
 	return NULL;
 }
 
@@ -562,13 +567,12 @@ void UITextField_set_automationDelegate(UITextField *self, Any param1)
 
 const char *UITextField_get_automationName(UITextField *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (as3_str_truthy(self->_automationName)) {
 		return self->_automationName;
 	}
 	if (any_to_bool(UITextField_get_automationDelegate(self))) {
-		return any_coerce_str(dyn_get_site(&_ds1, &UITextField_class, UITextField_get_automationDelegate(self), "automationName"));
+		return any_coerce_str(dyn_get_site(&_dx1, &UITextField_class, UITextField_get_automationDelegate(self), "automationName"));
 	}
 	return "";
 	return NULL;
@@ -582,10 +586,9 @@ void UITextField_set_automationName(UITextField *self, const char *param1)
 
 As3List *UITextField_get_automationValue(UITextField *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UITextField_get_automationDelegate(self))) {
-		return ((As3List *)any_to_obj(dyn_get_site(&_ds1, &UITextField_class, UITextField_get_automationDelegate(self), "automationValue")));
+		return ((As3List *)any_to_obj(dyn_get_site(&_dx2, &UITextField_class, UITextField_get_automationDelegate(self), "automationValue")));
 	}
 	return LIST(any_str(""));
 	return NULL;
@@ -1233,26 +1236,25 @@ void UITextField_parentChanged(UITextField *self, DisplayObjectContainer *param1
 {
 	AS3_SELF(self);
 	if (!(param1 != NULL)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->UITextField___parent, NULL);
+		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, NULL);
 		self->_nestLevel = 0;
 	} else if (as3_is_IStyleClient((void *)param1)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->UITextField___parent, param1);
+		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, param1);
 	} else if (as3_is((void *)param1, &SystemManager_class)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->UITextField___parent, param1);
+		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, param1);
 	} else {
-		AS3_STORE_WB(DisplayObjectContainer *, self->UITextField___parent, V_DisplayObject_get_parent(param1));
+		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, V_DisplayObject_get_parent(param1));
 	}
 }
 
 void UITextField_styleChanged(UITextField *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	self->styleChangedFlag = true;
 	if (!self->invalidateDisplayListFlag) {
 		self->invalidateDisplayListFlag = true;
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(V_DisplayObject_get_parent(self)), any_str("callLater"))) {
-			dyn_callv_site(&_ds1, &UITextField_class, any_obj(V_DisplayObject_get_parent(self)), "callLater", 1, (Any[]){any_fn(self, (void *)UITextField_validateNow)});
+			dyn_callv_site(&_dx3, &UITextField_class, any_obj(V_DisplayObject_get_parent(self)), "callLater", 1, (Any[]){any_fn(self, (void *)UITextField_validateNow)});
 		}
 	}
 }
@@ -1424,7 +1426,7 @@ bool UITextField_truncateToFit(UITextField *self, const char *param1)
 	_loc3_ = V_DisplayObject_get_width(self);
 	if (!as3_streq(_loc2_, "") && ((TextField_get_textWidth((TextField *)self) + UITextField_TEXT_WIDTH_PADDING) > (_loc3_ + 1e-14))) {
 		_loc4_ = (TextField_set_text((TextField *)self, _loc2_), _loc2_);
-		as3_str_slice(AS3_NN(const char *, _loc2_), 0, floor((((Number)_loc3_ / ((TextField_get_textWidth((TextField *)self) + UITextField_TEXT_WIDTH_PADDING))) * as3_strlen(AS3_NN(const char *, _loc2_)))));
+		as3_str_slice(AS3_NN(const char *, _loc2_), 0, as3_floor((((Number)_loc3_ / ((TextField_get_textWidth((TextField *)self) + UITextField_TEXT_WIDTH_PADDING))) * as3_strlen(AS3_NN(const char *, _loc2_)))));
 		while ((as3_strlen(AS3_NN(const char *, _loc4_)) > 1) && ((TextField_get_textWidth((TextField *)self) + UITextField_TEXT_WIDTH_PADDING) > _loc3_)) {
 			_loc4_ = as3_str_slice(AS3_NN(const char *, _loc4_), 0, (-1));
 			TextField_set_text((TextField *)self, AS3_CAT(_loc4_, param1));
@@ -1489,10 +1491,9 @@ void *UITextField_creatingSystemManager(UITextField *self)
 
 bool UITextField_replayAutomatableEvent(UITextField *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UITextField_get_automationDelegate(self))) {
-		return any_to_bool(dyn_callv_site(&_ds1, &UITextField_class, UITextField_get_automationDelegate(self), "replayAutomatableEvent", 1, (Any[]){any_obj(param1)}));
+		return any_to_bool(dyn_callv_site(&_dx4, &UITextField_class, UITextField_get_automationDelegate(self), "replayAutomatableEvent", 1, (Any[]){any_obj(param1)}));
 	}
 	return false;
 	return false;

@@ -1,6 +1,13 @@
 /* mx/effects/EffectInstance.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 const char *EffectInstance_VERSION = "4.1.0.16076";
 
 static const GameVT EffectInstance_gvt = {
@@ -298,8 +305,6 @@ void EffectInstance_set_triggerEvent(EffectInstance *self, Event *param1)
 
 void EffectInstance_initEffect(EffectInstance *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int _s1;
 	const char *_t2;
 	AS3_SELF(self);
@@ -314,9 +319,9 @@ void EffectInstance_initEffect(EffectInstance *self, Event *param1)
 		}
 		break;
 	case 2:
-		dyn_callv_site(&_ds1, &EffectInstance_class, EffectInstance_get_target(self), "setVisible", 2, (Any[]){any_bool(true), any_bool(true)});
+		dyn_callv_site(&_dx1, &EffectInstance_class, EffectInstance_get_target(self), "setVisible", 2, (Any[]){any_bool(true), any_bool(true)});
 		self->hideOnEffectEnd = true;
-		dyn_callv_site(&_ds2, &EffectInstance_class, EffectInstance_get_target(self), "addEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), any_fn(self, (void *)EffectInstance_eventHandler)});
+		dyn_callv_site(&_dx2, &EffectInstance_class, EffectInstance_get_target(self), "addEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), any_fn(self, (void *)EffectInstance_eventHandler)});
 		;
 	}
 }
@@ -340,12 +345,11 @@ void EffectInstance_startEffect(EffectInstance *self)
 
 void EffectInstance_play(EffectInstance *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	++self->playCount;
 	V_EventDispatcher_dispatchEvent(self, (Event *)EffectEvent_new(EffectEvent_EFFECT_START, false, false, (void *)self));
 	if (any_to_bool(EffectInstance_get_target(self)) && as3_is_IEventDispatcher(any_to_inst(EffectInstance_get_target(self)))) {
-		dyn_callv_site(&_ds1, &EffectInstance_class, EffectInstance_get_target(self), "dispatchEvent", 1, (Any[]){any_obj(EffectEvent_new(EffectEvent_EFFECT_START, false, false, (void *)self))});
+		dyn_callv_site(&_dx3, &EffectInstance_class, EffectInstance_get_target(self), "dispatchEvent", 1, (Any[]){any_obj(EffectEvent_new(EffectEvent_EFFECT_START, false, false, (void *)self))});
 	}
 }
 
@@ -360,7 +364,6 @@ void EffectInstance_pause(EffectInstance *self)
 
 void EffectInstance_stop(EffectInstance *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->delayTimer != NULL) {
 		Timer_reset((Timer *)self->delayTimer);
@@ -368,7 +371,7 @@ void EffectInstance_stop(EffectInstance *self)
 	self->stopRepeat = true;
 	V_EventDispatcher_dispatchEvent(self, (Event *)EffectEvent_new(EffectEvent_EFFECT_STOP, false, false, (void *)self));
 	if (any_to_bool(EffectInstance_get_target(self)) && as3_is_IEventDispatcher(any_to_inst(EffectInstance_get_target(self)))) {
-		dyn_callv_site(&_ds1, &EffectInstance_class, EffectInstance_get_target(self), "dispatchEvent", 1, (Any[]){any_obj(EffectEvent_new(EffectEvent_EFFECT_STOP, false, false, (void *)self))});
+		dyn_callv_site(&_dx4, &EffectInstance_class, EffectInstance_get_target(self), "dispatchEvent", 1, (Any[]){any_obj(EffectEvent_new(EffectEvent_EFFECT_STOP, false, false, (void *)self))});
 	}
 	V_EffectInstance_finishEffect(self);
 }
@@ -402,12 +405,11 @@ void EffectInstance_end(EffectInstance *self)
 
 void EffectInstance_finishEffect(EffectInstance *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	self->playCount = 0;
 	V_EventDispatcher_dispatchEvent(self, (Event *)EffectEvent_new(EffectEvent_EFFECT_END, false, false, (void *)self));
 	if (any_to_bool(EffectInstance_get_target(self)) && as3_is_IEventDispatcher(any_to_inst(EffectInstance_get_target(self)))) {
-		dyn_callv_site(&_ds1, &EffectInstance_class, EffectInstance_get_target(self), "dispatchEvent", 1, (Any[]){any_obj(EffectEvent_new(EffectEvent_EFFECT_END, false, false, (void *)self))});
+		dyn_callv_site(&_dx5, &EffectInstance_class, EffectInstance_get_target(self), "dispatchEvent", 1, (Any[]){any_obj(EffectEvent_new(EffectEvent_EFFECT_END, false, false, (void *)self))});
 	}
 	if (as3_is(any_to_inst(EffectInstance_get_target(self)), &UIComponent_class)) {
 		UIComponent_effectFinished((UIComponent *)((UIComponent *)any_cast(EffectInstance_get_target(self), &UIComponent_class)), (void *)self);
@@ -444,11 +446,10 @@ void EffectInstance_playWithNoDuration(EffectInstance *self)
 
 void EffectInstance_eventHandler(EffectInstance *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (as3_streq(AS3_NN(Event *, param1)->type, FlexEvent_SHOW) && (self->hideOnEffectEnd == true)) {
 		self->hideOnEffectEnd = false;
-		dyn_callv_site(&_ds1, &EffectInstance_class, AS3_NN(Event *, param1)->target, "removeEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), any_fn(self, (void *)EffectInstance_eventHandler)});
+		dyn_callv_site(&_dx6, &EffectInstance_class, AS3_NN(Event *, param1)->target, "removeEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), any_fn(self, (void *)EffectInstance_eventHandler)});
 	}
 }
 

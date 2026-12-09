@@ -1,6 +1,12 @@
 /* Boss1.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 int32_t Boss1_IMGBODY_WIDTH = 48;
 int32_t Boss1_IMGBODY_HEIGHT = 48;
 int32_t Boss1_DEFENSE = 3;
@@ -185,10 +191,6 @@ void Boss1_touch(Boss1 *self, Player *param1)
 
 void Boss1_update(Boss1 *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Number _loc1_ = NAN;
 	Number _loc2_ = NAN;
 	Number _loc3_ = NAN;
@@ -241,12 +243,12 @@ void Boss1_update(Boss1 *self)
 	_loc5_ = 0;
 	while (_loc5_ < self->HAND_NUM) {
 		_t7 = self->_handThetaCur, _t8 = _loc5_, _t10 = any_add(List_get(self->_handThetaCur, _loc5_), any_num(((_t9 = (any_to_num(List_get(self->_handThetaSpeed, _loc5_)) * FlxG_elapsed), (_t9 * ((1 + sin(((Number)(_loc1_ * 5) / 4)))))) * 1.2))), List_set(_t7, _t8, _t10);
-		dyn_set_site(&_ds1, &Boss1_class, List_get(self->_hand, _loc5_), "x", any_num((_t11 = ((self->x - 12) + 24), (_t11 - (sin(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
-		dyn_set_site(&_ds2, &Boss1_class, List_get(self->_hand, _loc5_), "y", any_num((_t12 = ((self->y - 12) + 24), (_t12 + (cos(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
+		dyn_set_site(&_dx1, &Boss1_class, List_get(self->_hand, _loc5_), "x", any_num((_t11 = ((self->x - 12) + 24), (_t11 - (sin(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
+		dyn_set_site(&_dx2, &Boss1_class, List_get(self->_hand, _loc5_), "y", any_num((_t12 = ((self->y - 12) + 24), (_t12 + (cos(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
 		if (self->_radiusMultTarget == 0) {
-			dyn_set_site(&_ds3, &Boss1_class, List_get(self->_hand, _loc5_), "solid", any_bool(false));
+			dyn_set_site(&_dx3, &Boss1_class, List_get(self->_hand, _loc5_), "solid", any_bool(false));
 		} else {
-			dyn_set_site(&_ds4, &Boss1_class, List_get(self->_hand, _loc5_), "solid", any_bool(true));
+			dyn_set_site(&_dx4, &Boss1_class, List_get(self->_hand, _loc5_), "solid", any_bool(true));
 		}
 		_loc5_++;
 	}
@@ -310,7 +312,6 @@ void Boss1_fire(Boss1 *self, Number param1)
 
 void Boss1_kill(Boss1 *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	SUPER(Boss_kill((Boss *)self));
@@ -326,7 +327,7 @@ void Boss1_kill(Boss1 *self)
 	V_FlxObject_kill(self->_eyes);
 	_loc1_ = 0;
 	while (_loc1_ < self->HAND_NUM) {
-		dyn_callv_site(&_ds1, &Boss1_class, List_get(self->_hand, _loc1_), "kill", 0, NULL);
+		dyn_callv_site(&_dx5, &Boss1_class, List_get(self->_hand, _loc1_), "kill", 0, NULL);
 		_loc1_++;
 	}
 	EnemyBulletPool_destroyAll((EnemyBulletPool *)PlayState_enemyBulletPool);

@@ -1,6 +1,11 @@
 /* mx/binding/Binding.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const char *Binding_VERSION = "4.1.0.16076";
 
 const As3Class Binding_class = {
@@ -167,7 +172,6 @@ void Binding_processDisabledRequests(Binding *self)
 
 Any Binding_wrapFunctionCall(Binding *self, Any volatile param1, Any volatile param2, Any volatile param3, As3List *volatile rest)
 {
-	static As3DynSite _ds1;
 	Any volatile result = ANY_NULL;
 	Any volatile thisArg = ANY_NULL;
 	Any volatile wrappedFunction = ANY_NULL;
@@ -185,7 +189,7 @@ Any Binding_wrapFunctionCall(Binding *self, Any volatile param1, Any volatile pa
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			result = dyn_callv_site(&_ds1, &Binding_class, wrappedFunction, "apply", 2, (Any[]){thisArg, any_obj(args)});
+			result = dyn_callv_site(&_dx1, &Binding_class, wrappedFunction, "apply", 2, (Any[]){thisArg, any_obj(args)});
 			self->wrappedFunctionSuccessful = true;
 			{ Any _ret = result;
 			as3_try_leave();
@@ -247,9 +251,6 @@ bool Binding_nodeSeqEqual(Binding *self, As3List *param1, As3List *param2)
 
 void Binding_innerExecute(Binding *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any _loc1_ = ANY_NULL;
 	AS3_SELF(self);
 	_loc1_ = Binding_wrapFunctionCall((Binding *)self, self->document, self->srcFunc, any_obj(NULL), List_new());
@@ -257,8 +258,8 @@ void Binding_innerExecute(Binding *self)
 		As3_traceOn ? as3_trace(AS3_CAT("Binding: destString = ", self->destString, ", srcFunc result = ", any_to_str(_loc1_))) : (void)0;
 	}
 	if (self->hasHadValue || self->wrappedFunctionSuccessful) {
-		if (!(((as3_is(any_to_inst(self->lastValue), &As3Xml_class) && any_to_bool(dyn_callv_site(&_ds1, &Binding_class, self->lastValue, "hasComplexContent", 0, NULL))) && any_strict_eq(self->lastValue, _loc1_))) && !((((as3_is(any_to_inst(self->lastValue), &As3List_class) && any_to_bool(dyn_callv_site(&_ds2, &Binding_class, self->lastValue, "hasComplexContent", 0, NULL))) && as3_is(any_to_inst(_loc1_), &As3List_class)) && Binding_nodeSeqEqual((Binding *)self, ((As3List *)any_to_obj(self->lastValue)), ((As3List *)any_to_obj(_loc1_)))))) {
-			dyn_callv_site(&_ds3, &Binding_class, self->destFunc, "call", 2, (Any[]){self->document, _loc1_});
+		if (!(((as3_is(any_to_inst(self->lastValue), &As3Xml_class) && any_to_bool(dyn_callv_site(&_dx2, &Binding_class, self->lastValue, "hasComplexContent", 0, NULL))) && any_strict_eq(self->lastValue, _loc1_))) && !((((as3_is(any_to_inst(self->lastValue), &As3List_class) && any_to_bool(dyn_callv_site(&_dx3, &Binding_class, self->lastValue, "hasComplexContent", 0, NULL))) && as3_is(any_to_inst(_loc1_), &As3List_class)) && Binding_nodeSeqEqual((Binding *)self, ((As3List *)any_to_obj(self->lastValue)), ((As3List *)any_to_obj(_loc1_)))))) {
+			dyn_callv_site(&_dx4, &Binding_class, self->destFunc, "call", 2, (Any[]){self->document, _loc1_});
 			AS3_STORE_WB_ANY(self->lastValue, _loc1_);
 			self->hasHadValue = true;
 		}

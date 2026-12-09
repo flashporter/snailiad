@@ -1,6 +1,10 @@
 /* mx/core/ComponentDescriptor.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 const char *ComponentDescriptor_VERSION = "4.1.0.16076";
 
 static const GameVT ComponentDescriptor_gvt = {
@@ -38,9 +42,6 @@ void ComponentDescriptor_ctor(ComponentDescriptor *self, Any param1)
 
 Any ComponentDescriptor_get_properties(ComponentDescriptor *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	As3List *_loc1_ = NULL;
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
@@ -52,15 +53,15 @@ Any ComponentDescriptor_get_properties(ComponentDescriptor *self)
 		return self->_properties;
 	}
 	if (!any_is_null(self->propertiesFactory)) {
-		AS3_STORE_WB_ANY(self->_properties, dyn_callv_site(&_ds1, &ComponentDescriptor_class, self->propertiesFactory, "call", 1, (Any[]){self->document}));
+		AS3_STORE_WB_ANY(self->_properties, dyn_callv_site(&_dx1, &ComponentDescriptor_class, self->propertiesFactory, "call", 1, (Any[]){self->document}));
 	}
 	if (any_to_bool(self->_properties)) {
-		_loc1_ = ((As3List *)any_to_obj(dyn_get_site(&_ds2, &ComponentDescriptor_class, self->_properties, "childDescriptors")));
+		_loc1_ = ((As3List *)any_to_obj(dyn_get_site(&_dx2, &ComponentDescriptor_class, self->_properties, "childDescriptors")));
 		if (_loc1_ != NULL) {
 			_loc2_ = (int32_t)(AS3_NN(As3List *, _loc1_)->length);
 			_loc3_ = 0;
 			while (_loc3_ < _loc2_) {
-				dyn_set_site(&_ds3, &ComponentDescriptor_class, List_get(_loc1_, _loc3_), "document", self->document);
+				dyn_set_site(&_dx3, &ComponentDescriptor_class, List_get(_loc1_, _loc3_), "document", self->document);
 				_loc3_++;
 			}
 		}

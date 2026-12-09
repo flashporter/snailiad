@@ -130,7 +130,7 @@ As3List *LocaleSorter_trimAndNormalize(As3List *param1)
 const char *LocaleSorter_normalizeLocale(const char *param1)
 {
 	const char *_t1;
-	return (_t1 = as3_str_toLowerCase(AS3_NN(const char *, param1)), RegExp_stringReplace(_t1, RegExp_new(any_str("-"), "g"), any_str("_")));
+	return (_t1 = as3_str_toLowerCase(AS3_NN(const char *, param1)), ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(_t1, RegExp_new(any_str("-"), "g"), any_str("_"))));
 	return NULL;
 }
 

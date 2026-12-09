@@ -1,6 +1,9 @@
 /* DustRing.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 Number DustRing_SPIN_SPEED = NAN;
 int32_t DustRing_DUST_NUM = 16;
 Number DustRing_RADIUS = 234;
@@ -94,8 +97,6 @@ void DustRing_update(DustRing *self)
 
 void DustRing_updatePositions(DustRing *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Number _loc2_ = NAN;
 	int32_t _loc1_ = 0;
 	int32_t _t1;
@@ -105,8 +106,8 @@ void DustRing_updatePositions(DustRing *self)
 	_loc1_ = 0;
 	while (_loc1_ < DustRing_DUST_NUM) {
 		_loc2_ = ((((Number)(Math_PI * 2) / DustRing_DUST_NUM) * _loc1_) + (self->elapsed * DustRing_SPIN_SPEED));
-		dyn_set_site(&_ds1, &DustRing_class, List_get(self->members, _loc1_), "x", any_num((_t1 = self->originX, (_t1 + (cos(_loc2_) * self->radius)))));
-		dyn_set_site(&_ds2, &DustRing_class, List_get(self->members, _loc1_), "y", any_num((_t2 = self->originY, (_t2 + (sin(_loc2_) * self->radius)))));
+		dyn_set_site(&_dx1, &DustRing_class, List_get(self->members, _loc1_), "x", any_num((_t1 = self->originX, (_t1 + (cos(_loc2_) * self->radius)))));
+		dyn_set_site(&_dx2, &DustRing_class, List_get(self->members, _loc1_), "y", any_num((_t2 = self->originY, (_t2 + (sin(_loc2_) * self->radius)))));
 		_loc1_++;
 	}
 }

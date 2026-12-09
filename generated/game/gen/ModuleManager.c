@@ -1,6 +1,9 @@
 /* mx/modules/ModuleManager.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const char *ModuleManager_VERSION = "4.1.0.16076";
 
 const As3Class ModuleManager_class = {
@@ -22,15 +25,13 @@ void ModuleManager_ctor(ModuleManager *self)
 
 void *ModuleManager_getModule(const char *param1)
 {
-	static As3DynSite _ds1;
-	return ((void *)any_to_obj(dyn_callv_site(&_ds1, &ModuleManager_class, ModuleManager_getSingleton(), "getModule", 1, (Any[]){any_str(param1)})));
+	return ((void *)any_to_obj(dyn_callv_site(&_dx1, &ModuleManager_class, ModuleManager_getSingleton(), "getModule", 1, (Any[]){any_str(param1)})));
 	return NULL;
 }
 
 void *ModuleManager_getAssociatedFactory(Any param1)
 {
-	static As3DynSite _ds1;
-	return ((void *)any_to_obj(dyn_callv_site(&_ds1, &ModuleManager_class, ModuleManager_getSingleton(), "getAssociatedFactory", 1, (Any[]){param1})));
+	return ((void *)any_to_obj(dyn_callv_site(&_dx2, &ModuleManager_class, ModuleManager_getSingleton(), "getAssociatedFactory", 1, (Any[]){param1})));
 	return NULL;
 }
 

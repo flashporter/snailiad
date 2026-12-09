@@ -1,6 +1,18 @@
 /* mx/managers/ToolTipManagerImpl.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+
 void *ToolTipManagerImpl_instance;
 As3List *ToolTipManagerImpl_mixins;
 const char *ToolTipManagerImpl_VERSION = "4.1.0.16076";
@@ -438,10 +450,6 @@ void ToolTipManagerImpl_sizeTip(ToolTipManagerImpl *self, void *param1)
 
 void ToolTipManagerImpl_positionTip(ToolTipManagerImpl *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	const char *_loc1_ = NULL;
 	Number _loc3_ = NAN;
 	Number _loc4_ = NAN;
@@ -505,8 +513,8 @@ void ToolTipManagerImpl_positionTip(ToolTipManagerImpl *self)
 				_loc10_ = ((_loc5_ - _loc3_) - 4);
 			}
 			if (!(isnan(_loc10_))) {
-				_loc11_ = any_to_num(dyn_get_site(&_ds1, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth"));
-				dyn_set_site(&_ds2, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc10_));
+				_loc11_ = any_to_num(dyn_get_site(&_dx1, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth"));
+				dyn_set_site(&_dx2, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc10_));
 				if (as3_is_IStyleClient(ToolTipManagerImpl_get_currentToolTip(self))) {
 					V_IStyleClient_setStyle((_t2 = ToolTipManagerImpl_get_currentToolTip(self), _t2 == NULL || as3_is_IStyleClient(_t2) ? (IStyleClient *)_t2 : (IStyleClient *)as3_cast_fail(any_obj(_t2), "IStyleClient")), "borderStyle", any_str("errorTipAbove"));
 				}
@@ -522,7 +530,7 @@ void ToolTipManagerImpl_positionTip(ToolTipManagerImpl *self)
 			} else {
 				_loc4_ = (Rectangle_get_bottom(_loc8_) + 2);
 				if (!(isnan(_loc10_))) {
-					dyn_set_site(&_ds3, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc10_));
+					dyn_set_site(&_dx3, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc10_));
 				}
 				if (as3_is_IStyleClient(ToolTipManagerImpl_get_currentToolTip(self))) {
 					V_IStyleClient_setStyle((_t4 = ToolTipManagerImpl_get_currentToolTip(self), _t4 == NULL || as3_is_IStyleClient(_t4) ? (IStyleClient *)_t4 : (IStyleClient *)as3_cast_fail(any_obj(_t4), "IStyleClient")), "borderStyle", any_str("errorTipBelow"));
@@ -532,7 +540,7 @@ void ToolTipManagerImpl_positionTip(ToolTipManagerImpl *self)
 		}
 		ToolTipManagerImpl_sizeTip((ToolTipManagerImpl *)self, ToolTipManagerImpl_get_currentToolTip(self));
 		if (!(isnan(_loc11_))) {
-			dyn_set_site(&_ds4, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc11_));
+			dyn_set_site(&_dx4, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc11_));
 		} else if (_loc2_) {
 			_loc3_ = ((Rectangle_get_right(_loc8_) + 2) - V_IFlexDisplayObject_get_width(ToolTipManagerImpl_get_currentToolTip(self)));
 		}
@@ -615,8 +623,6 @@ void ToolTipManagerImpl_hideTip(ToolTipManagerImpl *self)
 
 void ToolTipManagerImpl_reset(ToolTipManagerImpl *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	DynamicEvent *_loc1_ = NULL;
 	void *_loc2_ = NULL;
 	AS3_SELF(self);
@@ -631,8 +637,8 @@ void ToolTipManagerImpl_reset(ToolTipManagerImpl *self)
 		(EffectManager_inited ? (void)0 : EffectManager_static_init()), EffectManager_endEffectsForTarget(ToolTipManagerImpl_get_currentToolTip(self));
 		if (EventDispatcher_hasEventListener((EventDispatcher *)self, "removeChild")) {
 			_loc1_ = DynamicEvent_new("removeChild", false, true);
-			dyn_set_site(&_ds1, &ToolTipManagerImpl_class, any_obj(_loc1_), "sm", any_obj(V_IUIComponent_get_systemManager(ToolTipManagerImpl_get_currentToolTip(self))));
-			dyn_set_site(&_ds2, &ToolTipManagerImpl_class, any_obj(_loc1_), "toolTip", any_obj(ToolTipManagerImpl_get_currentToolTip(self)));
+			dyn_set_site(&_dx5, &ToolTipManagerImpl_class, any_obj(_loc1_), "sm", any_obj(V_IUIComponent_get_systemManager(ToolTipManagerImpl_get_currentToolTip(self))));
+			dyn_set_site(&_dx6, &ToolTipManagerImpl_class, any_obj(_loc1_), "toolTip", any_obj(ToolTipManagerImpl_get_currentToolTip(self)));
 		}
 		if (!(_loc1_ != NULL) || V_EventDispatcher_dispatchEvent(self, (Event *)_loc1_)) {
 			_loc2_ = (void *)as3_as_ISystemManager(V_IUIComponent_get_systemManager(ToolTipManagerImpl_get_currentToolTip(self)));
@@ -650,9 +656,6 @@ void ToolTipManagerImpl_reset(ToolTipManagerImpl *self)
 
 void *ToolTipManagerImpl_createToolTip(ToolTipManagerImpl *self, const char *param1, Number param2, Number param3, const char *param4, void *param5)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	DynamicEvent *_loc8_ = NULL;
 	ToolTip *_loc6_ = NULL;
 	void *_loc7_ = NULL;
@@ -660,7 +663,7 @@ void *ToolTipManagerImpl_createToolTip(ToolTipManagerImpl *self, const char *par
 	AS3_SELF(self);
 	_loc8_ = NULL;
 	_loc6_ = ToolTip_new();
-	_loc7_ = (void *)((param5 != NULL) ? as3_as_ISystemManager(V_IUIComponent_get_systemManager(param5)) : as3_as_ISystemManager(any_to_inst(dyn_get_site(&_ds1, &ToolTipManagerImpl_class, FlexGlobals_topLevelApplication, "systemManager"))));
+	_loc7_ = (void *)((param5 != NULL) ? as3_as_ISystemManager(V_IUIComponent_get_systemManager(param5)) : as3_as_ISystemManager(any_to_inst(dyn_get_site(&_dx7, &ToolTipManagerImpl_class, FlexGlobals_topLevelApplication, "systemManager"))));
 	if (as3_is_IFlexModule(param5)) {
 		UIComponent_set_moduleFactory((UIComponent *)_loc6_, V_IFlexModule_get_moduleFactory((_t1 = param5, _t1 == NULL || as3_is_IFlexModule(_t1) ? (IFlexModule *)_t1 : (IFlexModule *)as3_cast_fail(any_obj(_t1), "IFlexModule"))));
 	} else {
@@ -668,8 +671,8 @@ void *ToolTipManagerImpl_createToolTip(ToolTipManagerImpl *self, const char *par
 	}
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "addChild")) {
 		_loc8_ = DynamicEvent_new("addChild", false, true);
-		dyn_set_site(&_ds2, &ToolTipManagerImpl_class, any_obj(_loc8_), "sm", any_obj(_loc7_));
-		dyn_set_site(&_ds3, &ToolTipManagerImpl_class, any_obj(_loc8_), "toolTip", any_obj(_loc6_));
+		dyn_set_site(&_dx8, &ToolTipManagerImpl_class, any_obj(_loc8_), "sm", any_obj(_loc7_));
+		dyn_set_site(&_dx9, &ToolTipManagerImpl_class, any_obj(_loc8_), "toolTip", any_obj(_loc6_));
 	}
 	if (!(_loc8_ != NULL) || V_EventDispatcher_dispatchEvent(self, (Event *)_loc8_)) {
 		V_IChildList_addChild(V_ISystemManager_get_toolTipChildren(V_ISystemManager_get_topLevelSystemManager(_loc7_)), AS3_AS((void *)_loc6_, DisplayObject));
@@ -687,8 +690,6 @@ void *ToolTipManagerImpl_createToolTip(ToolTipManagerImpl *self, const char *par
 
 void ToolTipManagerImpl_destroyToolTip(ToolTipManagerImpl *self, void *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	DynamicEvent *_loc2_ = NULL;
 	void *_loc3_ = NULL;
 	AS3_SELF(self);
@@ -696,8 +697,8 @@ void ToolTipManagerImpl_destroyToolTip(ToolTipManagerImpl *self, void *param1)
 	_loc3_ = NULL;
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "removeChild")) {
 		_loc2_ = DynamicEvent_new("removeChild", false, true);
-		dyn_set_site(&_ds1, &ToolTipManagerImpl_class, any_obj(_loc2_), "sm", any_obj(V_IUIComponent_get_systemManager(param1)));
-		dyn_set_site(&_ds2, &ToolTipManagerImpl_class, any_obj(_loc2_), "toolTip", any_obj(param1));
+		dyn_set_site(&_dx10, &ToolTipManagerImpl_class, any_obj(_loc2_), "sm", any_obj(V_IUIComponent_get_systemManager(param1)));
+		dyn_set_site(&_dx11, &ToolTipManagerImpl_class, any_obj(_loc2_), "toolTip", any_obj(param1));
 	}
 	if (!(_loc2_ != NULL) || V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_)) {
 		_loc3_ = (void *)as3_as_ISystemManager(V_IUIComponent_get_systemManager(param1));

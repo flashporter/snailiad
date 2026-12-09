@@ -1,6 +1,8 @@
 /* org/flixel/FlxSprite.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 Sprite *FlxSprite__gfxSprite;
 Graphics *FlxSprite__gfx;
 uint32_t FlxSprite_LEFT = 0;
@@ -560,8 +562,6 @@ void FlxSprite_addAnimationCallback(FlxSprite *self, Any param1)
 
 void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
 	AS3_SELF(self);
@@ -574,10 +574,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 	_loc3_ = 0;
 	_loc4_ = AS3_NN(As3List *, self->_animations)->length;
 	while (_loc3_ < _loc4_) {
-		_loc3_ = List_seek_site(&_ds1, NULL, self->_animations, _loc3_, _loc4_, "name", param1);
-		if (!(_loc3_ < _loc4_))
-			break;
-		if (as3_streq(any_to_str(dyn_get_site(&_ds2, NULL, List_get(self->_animations, (int32_t)(_loc3_)), "name")), param1)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_get(self->_animations, (int32_t)(_loc3_)), "name")), param1)) {
 			AS3_STORE_WB(FlxAnim *, self->_curAnim, ((FlxAnim *)List_getObj(self->_animations, (int32_t)(_loc3_))));
 			if (AS3_NN(FlxAnim *, self->_curAnim)->delay <= 0) {
 				self->finished = true;

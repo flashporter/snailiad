@@ -1,6 +1,13 @@
 /* mx/managers/LayoutManager.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 LayoutManager *LayoutManager_instance;
 const char *LayoutManager_VERSION = "4.1.0.16076";
 
@@ -217,9 +224,6 @@ void LayoutManager_validateDisplayList(LayoutManager *self)
 
 void LayoutManager_doPhasedInstantiation(LayoutManager *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	void *_loc1_ = NULL;
 	void *_t1;
 	void *_t2;
@@ -228,13 +232,13 @@ void LayoutManager_doPhasedInstantiation(LayoutManager *self)
 	if (LayoutManager_get_usePhasedInstantiation(self)) {
 		if (self->invalidatePropertiesFlag) {
 			LayoutManager_validateProperties((LayoutManager *)self);
-			dyn_callv_site(&_ds1, &LayoutManager_class, V_ISystemManager_get_document(self->systemManager), "dispatchEvent", 1, (Any[]){any_obj(Event_new("validatePropertiesComplete", false, false))});
+			dyn_callv_site(&_dx1, &LayoutManager_class, V_ISystemManager_get_document(self->systemManager), "dispatchEvent", 1, (Any[]){any_obj(Event_new("validatePropertiesComplete", false, false))});
 		} else if (self->invalidateSizeFlag) {
 			LayoutManager_validateSize((LayoutManager *)self);
-			dyn_callv_site(&_ds2, &LayoutManager_class, V_ISystemManager_get_document(self->systemManager), "dispatchEvent", 1, (Any[]){any_obj(Event_new("validateSizeComplete", false, false))});
+			dyn_callv_site(&_dx2, &LayoutManager_class, V_ISystemManager_get_document(self->systemManager), "dispatchEvent", 1, (Any[]){any_obj(Event_new("validateSizeComplete", false, false))});
 		} else if (self->invalidateDisplayListFlag) {
 			LayoutManager_validateDisplayList((LayoutManager *)self);
-			dyn_callv_site(&_ds3, &LayoutManager_class, V_ISystemManager_get_document(self->systemManager), "dispatchEvent", 1, (Any[]){any_obj(Event_new("validateDisplayListComplete", false, false))});
+			dyn_callv_site(&_dx3, &LayoutManager_class, V_ISystemManager_get_document(self->systemManager), "dispatchEvent", 1, (Any[]){any_obj(Event_new("validateDisplayListComplete", false, false))});
 		}
 	} else {
 		if (self->invalidatePropertiesFlag) {
@@ -426,8 +430,6 @@ void LayoutManager_attachListeners(LayoutManager *self, void *param1)
 
 void LayoutManager_doPhasedInstantiationCallback(LayoutManager *self, Event *volatile param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	DynamicEvent *volatile callLaterErrorEvent = NULL;
 	Event *volatile event = NULL;
 	AS3_SELF(self);
@@ -453,8 +455,8 @@ void LayoutManager_doPhasedInstantiationCallback(LayoutManager *self, Event *vol
 				Error *e = ((Error *)any_to_obj(_try1.error));
 				(void)e;
 				callLaterErrorEvent = DynamicEvent_new("callLaterError", false, false);
-				dyn_set_site(&_ds1, &LayoutManager_class, any_obj(callLaterErrorEvent), "error", any_obj(e));
-				dyn_set_site(&_ds2, &LayoutManager_class, any_obj(callLaterErrorEvent), "source", any_obj(self));
+				dyn_set_site(&_dx4, &LayoutManager_class, any_obj(callLaterErrorEvent), "error", any_obj(e));
+				dyn_set_site(&_dx5, &LayoutManager_class, any_obj(callLaterErrorEvent), "source", any_obj(self));
 				V_IEventDispatcher_dispatchEvent(self->systemManager, (Event *)callLaterErrorEvent);
 			}
 			else
@@ -467,7 +469,6 @@ void LayoutManager_doPhasedInstantiationCallback(LayoutManager *self, Event *vol
 
 bool LayoutManager_usingBridge(LayoutManager *self, void *param1)
 {
-	static As3DynSite _ds1;
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
 	if (self->_usingBridge == 0) {
@@ -484,7 +485,7 @@ bool LayoutManager_usingBridge(LayoutManager *self, void *param1)
 		self->_usingBridge = 0;
 		return false;
 	}
-	if (any_to_bool(dyn_callv_site(&_ds1, &LayoutManager_class, _loc2_, "useSWFBridge", 0, NULL))) {
+	if (any_to_bool(dyn_callv_site(&_dx6, &LayoutManager_class, _loc2_, "useSWFBridge", 0, NULL))) {
 		self->_usingBridge = 1;
 		return true;
 	}

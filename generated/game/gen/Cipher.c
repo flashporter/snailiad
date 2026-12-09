@@ -1,7 +1,7 @@
 /* Cipher.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table11[19407] = {
+static const Number _table12[19407] = {
 	241, 148, 138, 243, 214, 184, 138, 88, 44, 115, 202, 183, 189, 115, 44, 44,
 	144, 106, 127, 214, 184, 238, 155, 61, 210, 217, 172, 238, 136, 160, 50, 187,
 	86, 204, 115, 82, 57, 237, 61, 58, 167, 94, 23, 46, 161, 126, 70, 87,
@@ -1533,6 +1533,6 @@ void Cipher_static_init(void)
 	if (Cipher_inited)
 		return;
 	Cipher_inited = true;
-	Cipher_cipherBytes = List_ofNums(_table11, 19407);
+	Cipher_cipherBytes = List_ofNums(_table12, 19407);
 }
 

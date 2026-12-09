@@ -1,6 +1,9 @@
 /* IntroBg.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 Number IntroBg_FADE_SPEED = 0.8;
 
 static const GameVT IntroBg_gvt = {
@@ -56,7 +59,6 @@ IntroBg *IntroBg_new(void)
 
 void IntroBg_ctor(IntroBg *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc3_ = 0;
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
@@ -80,7 +82,7 @@ void IntroBg_ctor(IntroBg *self)
 	}
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_spirals)->length)) {
-		dyn_set_site(&_ds1, &IntroBg_class, List_get(self->_spirals, _loc2_), "alpha", any_num(((Number)(FlxSprite_get_alpha(self->_bg)) / 7)));
+		dyn_set_site(&_dx1, &IntroBg_class, List_get(self->_spirals, _loc2_), "alpha", any_num(((Number)(FlxSprite_get_alpha(self->_bg)) / 7)));
 		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->_spirals, _loc2_)), false);
 		_loc2_++;
 	}
@@ -117,7 +119,6 @@ void IntroBg_fadeOut(IntroBg *self)
 
 void IntroBg_update(IntroBg *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	if (self->_fadingOut) {
@@ -137,7 +138,7 @@ void IntroBg_update(IntroBg *self)
 	}
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_spirals)->length)) {
-		dyn_set_site(&_ds1, &IntroBg_class, List_get(self->_spirals, _loc1_), "alpha", any_num(((Number)(FlxSprite_get_alpha(self->_bg)) / 7)));
+		dyn_set_site(&_dx2, &IntroBg_class, List_get(self->_spirals, _loc1_), "alpha", any_num(((Number)(FlxSprite_get_alpha(self->_bg)) / 7)));
 		_loc1_++;
 	}
 	SUPER(FlxGroup_update((FlxGroup *)self));

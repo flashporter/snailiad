@@ -1,6 +1,22 @@
 /* spark/components/supportClasses/GroupBase.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+
 static const char *GroupBase__IFlexDisplayObject_get_name(void *self);
 static void GroupBase__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool GroupBase__IFlexDisplayObject_get_cacheAsBitmap(void *self);
@@ -583,12 +599,6 @@ LayoutBase *GroupBase_get_layout(GroupBase *self)
 
 void GroupBase_set_layout(GroupBase *self, LayoutBase *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	AS3_SELF(self);
 	if (self->_layout == param1) {
 		return;
@@ -605,14 +615,14 @@ void GroupBase_set_layout(GroupBase *self, LayoutBase *param1)
 		LayoutBase_set_target(self->_layout, self);
 		OnDemandEventDispatcher_addEventListener((OnDemandEventDispatcher *)self->_layout, PropertyChangeEvent_PROPERTY_CHANGE, any_fn(self, (void *)GroupBase_redispatchLayoutEvent), false, 0, false);
 		if (any_to_bool(self->_layoutProperties)) {
-			if (!any_strict_eq(dyn_get_site(&_ds1, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling"), ANY_UNDEF)) {
-				LayoutBase_set_clipAndEnableScrolling(param1, dyn_bool_site(&_ds2, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling"));
+			if (!any_strict_eq(dyn_get_site(&_dx1, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling"), ANY_UNDEF)) {
+				LayoutBase_set_clipAndEnableScrolling(param1, dyn_bool_site(&_dx2, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling"));
 			}
-			if (!any_strict_eq(dyn_get_site(&_ds3, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"), ANY_UNDEF)) {
-				LayoutBase_set_verticalScrollPosition(param1, any_to_num(dyn_get_site(&_ds4, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition")));
+			if (!any_strict_eq(dyn_get_site(&_dx3, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"), ANY_UNDEF)) {
+				LayoutBase_set_verticalScrollPosition(param1, any_to_num(dyn_get_site(&_dx4, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition")));
 			}
-			if (!any_strict_eq(dyn_get_site(&_ds5, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"), ANY_UNDEF)) {
-				LayoutBase_set_horizontalScrollPosition(param1, any_to_num(dyn_get_site(&_ds6, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition")));
+			if (!any_strict_eq(dyn_get_site(&_dx5, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"), ANY_UNDEF)) {
+				LayoutBase_set_horizontalScrollPosition(param1, any_to_num(dyn_get_site(&_dx6, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition")));
 			}
 			AS3_STORE_WB_ANY(self->_layoutProperties, any_obj(NULL));
 		}
@@ -642,14 +652,12 @@ void GroupBase_redispatchLayoutEvent(GroupBase *self, Event *param1)
 
 Number GroupBase_get_horizontalScrollPosition(GroupBase *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->_layout != NULL) {
 		return LayoutBase_get_horizontalScrollPosition(self->_layout);
 	}
-	if (any_to_bool(self->_layoutProperties) && !any_strict_eq(dyn_get_site(&_ds1, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"), ANY_UNDEF)) {
-		return any_to_num(dyn_get_site(&_ds2, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"));
+	if (any_to_bool(self->_layoutProperties) && !any_strict_eq(dyn_get_site(&_dx7, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"), ANY_UNDEF)) {
+		return any_to_num(dyn_get_site(&_dx8, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"));
 	}
 	return 0;
 	return NAN;
@@ -657,12 +665,11 @@ Number GroupBase_get_horizontalScrollPosition(GroupBase *self)
 
 void GroupBase_set__754184102horizontalScrollPosition(GroupBase *self, Number param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->_layout != NULL) {
 		LayoutBase_set_horizontalScrollPosition(self->_layout, param1);
 	} else if (any_to_bool(self->_layoutProperties)) {
-		dyn_set_site(&_ds1, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition", any_num(param1));
+		dyn_set_site(&_dx9, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition", any_num(param1));
 	} else {
 		AS3_STORE_WB_ANY(self->_layoutProperties, any_obj(Dict_of(1, "horizontalScrollPosition", any_num(param1))));
 	}
@@ -670,14 +677,12 @@ void GroupBase_set__754184102horizontalScrollPosition(GroupBase *self, Number pa
 
 Number GroupBase_get_verticalScrollPosition(GroupBase *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->_layout != NULL) {
 		return LayoutBase_get_verticalScrollPosition(self->_layout);
 	}
-	if (any_to_bool(self->_layoutProperties) && !any_strict_eq(dyn_get_site(&_ds1, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"), ANY_UNDEF)) {
-		return any_to_num(dyn_get_site(&_ds2, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"));
+	if (any_to_bool(self->_layoutProperties) && !any_strict_eq(dyn_get_site(&_dx10, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"), ANY_UNDEF)) {
+		return any_to_num(dyn_get_site(&_dx11, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"));
 	}
 	return 0;
 	return NAN;
@@ -685,12 +690,11 @@ Number GroupBase_get_verticalScrollPosition(GroupBase *self)
 
 void GroupBase_set__1010846676verticalScrollPosition(GroupBase *self, Number param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->_layout != NULL) {
 		LayoutBase_set_verticalScrollPosition(self->_layout, param1);
 	} else if (any_to_bool(self->_layoutProperties)) {
-		dyn_set_site(&_ds1, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition", any_num(param1));
+		dyn_set_site(&_dx12, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition", any_num(param1));
 	} else {
 		AS3_STORE_WB_ANY(self->_layoutProperties, any_obj(Dict_of(1, "verticalScrollPosition", any_num(param1))));
 	}
@@ -698,14 +702,12 @@ void GroupBase_set__1010846676verticalScrollPosition(GroupBase *self, Number par
 
 bool GroupBase_get_clipAndEnableScrolling(GroupBase *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->_layout != NULL) {
 		return LayoutBase_get_clipAndEnableScrolling(self->_layout);
 	}
-	if (any_to_bool(self->_layoutProperties) && !any_strict_eq(dyn_get_site(&_ds1, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling"), ANY_UNDEF)) {
-		return dyn_bool_site(&_ds2, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling");
+	if (any_to_bool(self->_layoutProperties) && !any_strict_eq(dyn_get_site(&_dx13, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling"), ANY_UNDEF)) {
+		return dyn_bool_site(&_dx14, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling");
 	}
 	return false;
 	return false;
@@ -713,13 +715,12 @@ bool GroupBase_get_clipAndEnableScrolling(GroupBase *self)
 
 void GroupBase_set_clipAndEnableScrolling(GroupBase *self, bool param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	self->clipAndEnableScrollingExplicitlySet = true;
 	if (self->_layout != NULL) {
 		LayoutBase_set_clipAndEnableScrolling(self->_layout, param1);
 	} else if (any_to_bool(self->_layoutProperties)) {
-		dyn_set_site(&_ds1, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling", any_bool(param1));
+		dyn_set_site(&_dx15, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling", any_bool(param1));
 	} else {
 		AS3_STORE_WB_ANY(self->_layoutProperties, any_obj(Dict_of(1, "clipAndEnableScrolling", any_bool(param1))));
 	}

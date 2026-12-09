@@ -1,6 +1,11 @@
 /* mx/styles/CSSMergedStyleDeclaration.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 typedef struct CSSMergedStyleDeclaration_get_defaultFactory_env CSSMergedStyleDeclaration_get_defaultFactory_env;
 struct CSSMergedStyleDeclaration_get_defaultFactory_env {
 	void *up;
@@ -216,10 +221,10 @@ static void CSSMergedStyleDeclaration_fn1(CSSMergedStyleDeclaration_get_defaultF
 	CSSMergedStyleDeclaration *self = _penv->self;
 	(void)self;
 	if ((self->parentStyle != NULL) && !any_is_null(V_CSSStyleDeclaration_get_defaultFactory(self->parentStyle))) {
-		dyn_callv_in(&CSSMergedStyleDeclaration_class, V_CSSStyleDeclaration_get_defaultFactory(self->parentStyle), "apply", 1, (Any[]){_this});
+		dyn_callv_site(&_dx1, &CSSMergedStyleDeclaration_class, V_CSSStyleDeclaration_get_defaultFactory(self->parentStyle), "apply", 1, (Any[]){_this});
 	}
 	if ((self->style != NULL) && !any_is_null(V_CSSStyleDeclaration_get_defaultFactory(self->style))) {
-		dyn_callv_in(&CSSMergedStyleDeclaration_class, V_CSSStyleDeclaration_get_defaultFactory(self->style), "apply", 1, (Any[]){_this});
+		dyn_callv_site(&_dx2, &CSSMergedStyleDeclaration_class, V_CSSStyleDeclaration_get_defaultFactory(self->style), "apply", 1, (Any[]){_this});
 	}
 }
 
@@ -237,10 +242,10 @@ static void CSSMergedStyleDeclaration_fn2(CSSMergedStyleDeclaration_get_factory_
 	CSSMergedStyleDeclaration *self = _penv->self;
 	(void)self;
 	if ((self->parentStyle != NULL) && !any_is_null(V_CSSStyleDeclaration_get_factory(self->parentStyle))) {
-		dyn_callv_in(&CSSMergedStyleDeclaration_class, V_CSSStyleDeclaration_get_factory(self->parentStyle), "apply", 1, (Any[]){_this});
+		dyn_callv_site(&_dx3, &CSSMergedStyleDeclaration_class, V_CSSStyleDeclaration_get_factory(self->parentStyle), "apply", 1, (Any[]){_this});
 	}
 	if ((self->style != NULL) && !any_is_null(V_CSSStyleDeclaration_get_factory(self->style))) {
-		dyn_callv_in(&CSSMergedStyleDeclaration_class, V_CSSStyleDeclaration_get_factory(self->style), "apply", 1, (Any[]){_this});
+		dyn_callv_site(&_dx4, &CSSMergedStyleDeclaration_class, V_CSSStyleDeclaration_get_factory(self->style), "apply", 1, (Any[]){_this});
 	}
 }
 

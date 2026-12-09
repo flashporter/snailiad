@@ -40,7 +40,12 @@ void Utils3D_projectVectors(Matrix3D *m, As3List *verts, As3List *projectedVerts
 		p = (_t1 = m, Utils3D_projectVector(_t1, Vector3D_new(any_to_num(List_get(verts, i)), any_to_num(List_get(verts, (int32_t)(uint32_t)(((int64_t)i + 1)))), any_to_num(List_get(verts, (int32_t)(uint32_t)(((int64_t)i + 2)))), 1)));
 		List_set(projectedVerts, AS3_INT(((((Number)i / 3)) * 2)), any_num(AS3_NN(Vector3D *, p)->x));
 		List_set(projectedVerts, AS3_INT((((((Number)i / 3)) * 2) + 1)), any_num(AS3_NN(Vector3D *, p)->y));
-		if ((uvts != NULL) && ((int64_t)((int64_t)i + 2) < (int64_t)(AS3_NN(As3List *, uvts)->length))) {
+		if (uvts != NULL) {
+			/* the t value of the vertex: a Vector grows only at its end, and a 3D engine */
+			/* passes an empty one (Away3D's screen uvt store) - Flash fills it too */
+			while ((int64_t)(AS3_NN(As3List *, uvts)->length) < (int64_t)((int64_t)i + 3)) {
+				List_push(AS3_NN(As3List *, uvts), any_num(0));
+			}
 			List_set(uvts, (int32_t)(uint32_t)(((int64_t)i + 2)), any_num(((Number)1 / (AS3_NN(Vector3D *, p)->w))));
 		}
 	}

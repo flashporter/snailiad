@@ -1,7 +1,7 @@
 /* EnemySnake3.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table17[36] = {
+static const Number _table18[36] = {
 	1.2, 1.3, 1.4, 1.1, 1.6, 1, 1.8, 0.9, 1.9, 2.1, 0.9, 1.3, 1.7, 1.4, 2.1, 1.2,
 	0.9, 0.8, 1.2, 1.3, 1.4, 0.2, 1.6, 1, 1.8, 0.4, 1.9, 2.1, 0.9, 0.7, 1.7, 1.2,
 	2.3, 1.1, 0.9, 0.8,
@@ -200,6 +200,6 @@ void EnemySnake3_static_init(void)
 	EnemySnake3_inited = true;
 	Enemy_static_init();
 	EnemySnake3_THETA_OFFSET = LIST(any_num(0), any_num(Math_PI), any_num(0), any_num(((Number)Math_PI / 2)), any_num(0), any_num(0), any_num(((Number)(-Math_PI) / 2)), any_num(0), any_num(0), any_num(((Number)(-Math_PI) / 4)), any_num(((Number)Math_PI / 4)), any_num(0));
-	EnemySnake3_MOVE_TIMEOUT = List_ofNums(_table17, 36);
+	EnemySnake3_MOVE_TIMEOUT = List_ofNums(_table18, 36);
 }
 

@@ -1,6 +1,24 @@
 /* WorldMap.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+
 int32_t WorldMap_FG_OFFSET = 1000;
 int32_t WorldMap_TILE_SIZE = 16;
 int32_t WorldMap_MAP_WIDTH = 676;
@@ -97,20 +115,13 @@ void WorldMap_checkRoomBounds(WorldMap *self, Player *param1)
 
 bool WorldMap_enemySolidAt(WorldMap *self, int32_t param1, int32_t param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc3_ = 0;
 	if (PlayState_doors != NULL) {
 		_loc3_ = 0;
 		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, PlayState_doors)->length)) {
-			if ((((dyn_bool_site(&_ds1, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > any_to_num(dyn_get_site(&_ds2, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x")))) && (param1 < any_to_num(any_add(dyn_get_site(&_ds3, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_ds4, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > any_to_num(dyn_get_site(&_ds5, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y")))) && (param2 < any_to_num(any_add(dyn_get_site(&_ds6, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_ds7, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
+			if ((((dyn_bool_site(&_dx1, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > any_to_num(dyn_get_site(&_dx2, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x")))) && (param1 < any_to_num(any_add(dyn_get_site(&_dx3, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_dx4, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > any_to_num(dyn_get_site(&_dx5, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y")))) && (param2 < any_to_num(any_add(dyn_get_site(&_dx6, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_dx7, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
 				return true;
 			}
 			_loc3_++;
@@ -122,20 +133,13 @@ bool WorldMap_enemySolidAt(WorldMap *self, int32_t param1, int32_t param2)
 
 bool WorldMap_solidAt(WorldMap *self, int32_t param1, int32_t param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc3_ = 0;
 	if (PlayState_doors != NULL) {
 		_loc3_ = 0;
 		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, PlayState_doors)->length)) {
-			if ((((dyn_bool_site(&_ds1, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > any_to_num(dyn_get_site(&_ds2, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x")))) && (param1 < any_to_num(any_add(dyn_get_site(&_ds3, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_ds4, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > any_to_num(dyn_get_site(&_ds5, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y")))) && (param2 < any_to_num(any_add(dyn_get_site(&_ds6, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_ds7, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
+			if ((((dyn_bool_site(&_dx8, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > any_to_num(dyn_get_site(&_dx9, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x")))) && (param1 < any_to_num(any_add(dyn_get_site(&_dx10, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_dx11, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > any_to_num(dyn_get_site(&_dx12, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y")))) && (param2 < any_to_num(any_add(dyn_get_site(&_dx13, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_dx14, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
 				return true;
 			}
 			_loc3_++;
@@ -374,9 +378,6 @@ void WorldMap_setTileBounds(WorldMap *self, Number param1, Number param2, Number
 
 void WorldMap_processSpecialTiles(WorldMap *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
@@ -393,8 +394,8 @@ void WorldMap_processSpecialTiles(WorldMap *self)
 	if (PlayState_doors != NULL) {
 		_loc3_ = 0;
 		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, PlayState_doors)->length)) {
-			if (any_to_bool(List_get(PlayState_doors, _loc3_)) && dyn_bool_site(&_ds1, &WorldMap_class, List_get(PlayState_doors, _loc3_), "fixBlocks")) {
-				dyn_callv_site(&_ds2, &WorldMap_class, dyn_get_site(&_ds3, &WorldMap_class, List_get(PlayState_doors, _loc3_), "fixBlocks"), "repairAll", 0, NULL);
+			if (any_to_bool(List_get(PlayState_doors, _loc3_)) && dyn_bool_site(&_dx15, &WorldMap_class, List_get(PlayState_doors, _loc3_), "fixBlocks")) {
+				dyn_callv_site(&_dx17, &WorldMap_class, dyn_get_site(&_dx16, &WorldMap_class, List_get(PlayState_doors, _loc3_), "fixBlocks"), "repairAll", 0, NULL);
 			}
 			_loc3_++;
 		}

@@ -1,6 +1,8 @@
 /* StarLayer.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT StarLayer_gvt = {
 	.FlxObject_update = (void *)FlxGroup_update,
 	.FlxObject_render = (void *)FlxGroup_render,
@@ -73,7 +75,6 @@ void StarLayer_destroy(StarLayer *self)
 
 void StarLayer_destroyAll(StarLayer *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	if (!(any_to_bool(List_get(self->stars, 0)))) {
@@ -81,7 +82,7 @@ void StarLayer_destroyAll(StarLayer *self)
 	}
 	_loc1_ = 0;
 	while (_loc1_ < self->MAX_STARS) {
-		dyn_callv_site(&_ds1, &StarLayer_class, List_get(self->stars, _loc1_), "kill", 0, NULL);
+		dyn_callv_site(&_dx1, &StarLayer_class, List_get(self->stars, _loc1_), "kill", 0, NULL);
 		FlxGroup_remove((FlxGroup *)self, ((FlxObject *)List_getObj(self->stars, _loc1_)), true);
 		_loc1_++;
 	}

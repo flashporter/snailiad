@@ -1,6 +1,9 @@
 /* spark/components/Group.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const char *Group__IFlexDisplayObject_get_name(void *self);
 static void Group__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool Group__IFlexDisplayObject_get_cacheAsBitmap(void *self);
@@ -1229,8 +1232,6 @@ void Group_invalidateLayering(Group *self)
 
 void Group_elementAdded(Group *self, void *param1, int32_t param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	void *_t1;
 	void *_t2;
 	void *_t3;
@@ -1250,8 +1251,8 @@ void Group_elementAdded(Group *self, void *param1, int32_t param2, bool param3)
 	if (as3_is_IFlexModule(param1) && (V_IFlexModule_get_moduleFactory((_t1 = param1, _t1 == NULL || as3_is_IFlexModule(_t1) ? (IFlexModule *)_t1 : (IFlexModule *)as3_cast_fail(any_obj(_t1), "IFlexModule"))) == NULL)) {
 		if (UIComponent_get_moduleFactory((UIComponent *)self) != NULL) {
 			V_IFlexModule_set_moduleFactory((void *)(_t2 = param1, _t2 == NULL || as3_is_IFlexModule(_t2) ? (IFlexModule *)_t2 : (IFlexModule *)as3_cast_fail(any_obj(_t2), "IFlexModule")), UIComponent_get_moduleFactory((UIComponent *)self));
-		} else if (as3_is_IFlexModule(any_to_inst(UIComponent_get_document((UIComponent *)self))) && !any_is_null(dyn_get_site(&_ds1, &Group_class, UIComponent_get_document((UIComponent *)self), "moduleFactory"))) {
-			V_IFlexModule_set_moduleFactory((void *)(_t3 = param1, _t3 == NULL || as3_is_IFlexModule(_t3) ? (IFlexModule *)_t3 : (IFlexModule *)as3_cast_fail(any_obj(_t3), "IFlexModule")), ((void *)any_to_obj(dyn_get_site(&_ds2, &Group_class, UIComponent_get_document((UIComponent *)self), "moduleFactory"))));
+		} else if (as3_is_IFlexModule(any_to_inst(UIComponent_get_document((UIComponent *)self))) && !any_is_null(dyn_get_site(&_dx1, &Group_class, UIComponent_get_document((UIComponent *)self), "moduleFactory"))) {
+			V_IFlexModule_set_moduleFactory((void *)(_t3 = param1, _t3 == NULL || as3_is_IFlexModule(_t3) ? (IFlexModule *)_t3 : (IFlexModule *)as3_cast_fail(any_obj(_t3), "IFlexModule")), ((void *)any_to_obj(dyn_get_site(&_dx2, &Group_class, UIComponent_get_document((UIComponent *)self), "moduleFactory"))));
 		} else if (as3_is_IFlexModule((void *)V_DisplayObject_get_parent(self)) && (V_IFlexModule_get_moduleFactory((_t4 = param1, _t4 == NULL || as3_is_IFlexModule(_t4) ? (IFlexModule *)_t4 : (IFlexModule *)as3_cast_fail(any_obj(_t4), "IFlexModule"))) != NULL)) {
 			V_IFlexModule_set_moduleFactory((void *)(_t6 = param1, _t6 == NULL || as3_is_IFlexModule(_t6) ? (IFlexModule *)_t6 : (IFlexModule *)as3_cast_fail(any_obj(_t6), "IFlexModule")), V_IFlexModule_get_moduleFactory((_t5 = (void *)V_DisplayObject_get_parent(self), _t5 == NULL || as3_is_IFlexModule(_t5) ? (IFlexModule *)_t5 : (IFlexModule *)as3_cast_fail(any_obj(_t5), "IFlexModule"))));
 		}

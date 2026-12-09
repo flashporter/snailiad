@@ -1,6 +1,8 @@
 /* Boss4SecondFormBg.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 Number Boss4SecondFormBg_FADE_SPEED = 0.25;
 
 static const GameVT Boss4SecondFormBg_gvt = {
@@ -88,7 +90,6 @@ void Boss4SecondFormBg_setColor(Boss4SecondFormBg *self, uint32_t param1)
 
 void Boss4SecondFormBg_setAlpha(Boss4SecondFormBg *self, Number param1)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
 	if (self->_oldAlpha == param1) {
@@ -105,7 +106,7 @@ void Boss4SecondFormBg_setAlpha(Boss4SecondFormBg *self, Number param1)
 	self->_oldAlpha = param1;
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, PlayState_doors)->length)) {
-		dyn_set_site(&_ds1, &Boss4SecondFormBg_class, List_get(PlayState_doors, _loc2_), "alpha", any_num((1 - param1)));
+		dyn_set_site(&_dx1, &Boss4SecondFormBg_class, List_get(PlayState_doors, _loc2_), "alpha", any_num((1 - param1)));
 		_loc2_++;
 	}
 }

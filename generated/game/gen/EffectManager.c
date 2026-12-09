@@ -1,6 +1,40 @@
 /* mx/effects/EffectManager.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+
 As3Dict *EffectManager_weakKeys;
 void *EffectManager__resourceManager;
 const char *EffectManager_VERSION = "4.1.0.16076";
@@ -89,7 +123,6 @@ void EffectManager_resumeEventHandling(void)
 
 void EffectManager_endEffectsForTarget(void *param1)
 {
-	static As3DynSite _ds1;
 	EffectInstance *_loc4_ = NULL;
 	int32_t _loc2_ = 0;
 	Number _loc3_ = NAN;
@@ -97,7 +130,7 @@ void EffectManager_endEffectsForTarget(void *param1)
 	_loc2_ = (int32_t)(AS3_NN(As3List *, EffectManager_effectsPlaying)->length);
 	_loc3_ = (int32_t)(uint32_t)(((int64_t)_loc2_ - 1));
 	while (_loc3_ >= 0) {
-		_loc4_ = ((EffectInstance *)any_to_obj(dyn_get_site(&_ds1, &EffectManager_class, List_get(EffectManager_effectsPlaying, AS3_INT(_loc3_)), "instance")));
+		_loc4_ = ((EffectInstance *)any_to_obj(dyn_get_site(&_dx1, &EffectManager_class, List_get(EffectManager_effectsPlaying, AS3_INT(_loc3_)), "instance")));
 		if (any_eq(EffectInstance_get_target(_loc4_), any_obj(param1))) {
 			V_EffectInstance_end(_loc4_);
 		}
@@ -107,23 +140,15 @@ void EffectManager_endEffectsForTarget(void *param1)
 
 void EffectManager_setStyle(const char *param1, Any param2)
 {
-	static As3DynSite _ds1;
 	const char *_loc3_ = NULL;
 	_loc3_ = any_coerce_str(dyn_index_in(&EffectManager_class, EffectManager_eventsForEffectTriggers, any_str(param1)));
 	if ((_loc3_ != NULL) && !as3_streq(_loc3_, "")) {
-		dyn_callv_site(&_ds1, &EffectManager_class, param2, "addEventListener", 4, (Any[]){any_str(_loc3_), any_fn(NULL, (void *)EffectManager_eventHandler), any_bool(false), any_num(EventPriority_EFFECT)});
+		dyn_callv_site(&_dx2, &EffectManager_class, param2, "addEventListener", 4, (Any[]){any_str(_loc3_), any_fn(NULL, (void *)EffectManager_eventHandler), any_bool(false), any_num(EventPriority_EFFECT)});
 	}
 }
 
 Effect *EffectManager_createEffectForType(Any volatile param1, const char *volatile param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	Any volatile value = ANY_NULL;
 	const void *volatile effectClass = NULL;
 	const void *volatile cls = NULL;
@@ -144,7 +169,7 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 	if (as3_streq(trigger, "")) {
 		trigger = AS3_CAT(type, "Effect");
 	}
-	value = dyn_callv_site(&_ds1, &EffectManager_class, target, "getStyle", 1, (Any[]){any_str(trigger)});
+	value = dyn_callv_site(&_dx3, &EffectManager_class, target, "getStyle", 1, (Any[]){any_str(trigger)});
 	if (!(any_to_bool(value))) {
 		return NULL;
 	}
@@ -158,7 +183,7 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
 			if (any_is_str(value)) {
-				doc = dyn_get_site(&_ds2, &EffectManager_class, target, "parentDocument");
+				doc = dyn_get_site(&_dx4, &EffectManager_class, target, "parentDocument");
 				if (!(any_to_bool(doc))) {
 					doc = FlexGlobals_topLevelApplication;
 				}
@@ -183,14 +208,14 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 		if (_try1_pass)
 			as3_throw(_try1.error);
 	}
-	if (as3_is(any_to_inst(target), &UIComponent_class) && dyn_bool_site(&_ds3, &EffectManager_class, target, "moduleFactory")) {
-		appDomain = ((ApplicationDomain *)any_to_obj(dyn_index_in(&EffectManager_class, dyn_callv_site(&_ds4, &EffectManager_class, dyn_get_site(&_ds5, &EffectManager_class, target, "moduleFactory"), "info", 0, NULL), any_str("currentDomain"))));
+	if (as3_is(any_to_inst(target), &UIComponent_class) && dyn_bool_site(&_dx5, &EffectManager_class, target, "moduleFactory")) {
+		appDomain = ((ApplicationDomain *)any_to_obj(dyn_index_in(&EffectManager_class, dyn_callv_site(&_dx7, &EffectManager_class, dyn_get_site(&_dx6, &EffectManager_class, target, "moduleFactory"), "info", 0, NULL), any_str("currentDomain"))));
 		if (ApplicationDomain_hasDefinition((ApplicationDomain *)appDomain, AS3_CAT("mx.effects.", any_to_str(value)))) {
 			effectClass = any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)appDomain, AS3_CAT("mx.effects.", any_to_str(value))));
 		}
 	}
 	if (!(effectClass != NULL)) {
-		effectClass = any_to_classref(dyn_callv_site(&_ds6, &EffectManager_class, dyn_get_site(&_ds7, &EffectManager_class, target, "systemManager"), "getDefinitionByName", 1, (Any[]){any_str(AS3_CAT("mx.effects.", any_to_str(value)))}));
+		effectClass = any_to_classref(dyn_callv_site(&_dx9, &EffectManager_class, dyn_get_site(&_dx8, &EffectManager_class, target, "systemManager"), "getDefinitionByName", 1, (Any[]){any_str(AS3_CAT("mx.effects.", any_to_str(value)))}));
 	}
 	if (effectClass != NULL) {
 		return ((Effect *)any_to_obj(as3_newv(effectClass, 1, (Any[]){target})));
@@ -262,24 +287,6 @@ void EffectManager_endVectorEffect(void *param1)
 
 void EffectManager_cacheOrUncacheTargetAsBitmap(void *param1, bool param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
 	Any _loc6_ = ANY_NULL;
@@ -294,7 +301,7 @@ void EffectManager_cacheOrUncacheTargetAsBitmap(void *param1, bool param2, bool 
 	_loc4_ = (int32_t)(AS3_NN(As3List *, EffectManager_targetsInfo)->length);
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		if (any_eq(dyn_get_site(&_ds1, &EffectManager_class, List_get(EffectManager_targetsInfo, _loc5_), "target"), any_obj(param1))) {
+		if (any_eq(dyn_get_site(&_dx10, &EffectManager_class, List_get(EffectManager_targetsInfo, _loc5_), "target"), any_obj(param1))) {
 			_loc6_ = List_get(EffectManager_targetsInfo, _loc5_);
 			break;
 		}
@@ -306,24 +313,24 @@ void EffectManager_cacheOrUncacheTargetAsBitmap(void *param1, bool param2, bool 
 	}
 	if (param2) {
 		if (param3) {
-			dyn_set_site(&_ds2, &EffectManager_class, _loc6_, "bitmapEffectsCount", any_add(dyn_get_site(&_ds3, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(1)));
-			if (any_eq(dyn_get_site(&_ds4, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0)) && as3_is_IDeferredInstantiationUIComponent(param1)) {
+			dyn_set_site(&_dx11, &EffectManager_class, _loc6_, "bitmapEffectsCount", any_add(dyn_get_site(&_dx11, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(1)));
+			if (any_eq(dyn_get_site(&_dx12, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0)) && as3_is_IDeferredInstantiationUIComponent(param1)) {
 				V_IDeferredInstantiationUIComponent_set_cacheHeuristic((void *)(_t1 = param1, _t1 == NULL || as3_is_IDeferredInstantiationUIComponent(_t1) ? (IDeferredInstantiationUIComponent *)_t1 : (IDeferredInstantiationUIComponent *)as3_cast_fail(any_obj(_t1), "IDeferredInstantiationUIComponent")), true);
 			}
-		} else if ((((_t2 = any_to_num(dyn_get_site(&_ds5, &EffectManager_class, _loc6_, "vectorEffectsCount")), dyn_set_site(&_ds6, &EffectManager_class, _loc6_, "vectorEffectsCount", any_add(dyn_get_site(&_ds7, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(1))), _t2) == 0) && as3_is_IDeferredInstantiationUIComponent(param1)) && as3_streq(V_IDeferredInstantiationUIComponent_get_cachePolicy((_t3 = param1, _t3 == NULL || as3_is_IDeferredInstantiationUIComponent(_t3) ? (IDeferredInstantiationUIComponent *)_t3 : (IDeferredInstantiationUIComponent *)as3_cast_fail(any_obj(_t3), "IDeferredInstantiationUIComponent"))), UIComponentCachePolicy_AUTO)) {
+		} else if ((((_t2 = any_to_num(dyn_get_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount")), dyn_set_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount", any_add(dyn_get_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(1))), _t2) == 0) && as3_is_IDeferredInstantiationUIComponent(param1)) && as3_streq(V_IDeferredInstantiationUIComponent_get_cachePolicy((_t3 = param1, _t3 == NULL || as3_is_IDeferredInstantiationUIComponent(_t3) ? (IDeferredInstantiationUIComponent *)_t3 : (IDeferredInstantiationUIComponent *)as3_cast_fail(any_obj(_t3), "IDeferredInstantiationUIComponent"))), UIComponentCachePolicy_AUTO)) {
 			V_IFlexDisplayObject_set_cacheAsBitmap(param1, false);
 		}
 	} else {
 		if (param3) {
-			if (!any_eq(dyn_get_site(&_ds8, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0))) {
-				dyn_set_site(&_ds9, &EffectManager_class, _loc6_, "bitmapEffectsCount", any_num((any_to_num(dyn_get_site(&_ds10, &EffectManager_class, _loc6_, "bitmapEffectsCount")) - 1)));
+			if (!any_eq(dyn_get_site(&_dx14, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0))) {
+				dyn_set_site(&_dx15, &EffectManager_class, _loc6_, "bitmapEffectsCount", any_num((any_to_num(dyn_get_site(&_dx15, &EffectManager_class, _loc6_, "bitmapEffectsCount")) - 1)));
 			}
 			if (as3_is_IDeferredInstantiationUIComponent(param1)) {
 				V_IDeferredInstantiationUIComponent_set_cacheHeuristic((void *)(_t4 = param1, _t4 == NULL || as3_is_IDeferredInstantiationUIComponent(_t4) ? (IDeferredInstantiationUIComponent *)_t4 : (IDeferredInstantiationUIComponent *)as3_cast_fail(any_obj(_t4), "IDeferredInstantiationUIComponent")), false);
 			}
-		} else if (!any_eq(dyn_get_site(&_ds11, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0))) {
-			if (any_eq(dyn_set_site(&_ds12, &EffectManager_class, _loc6_, "vectorEffectsCount", any_num((any_to_num(dyn_get_site(&_ds13, &EffectManager_class, _loc6_, "vectorEffectsCount")) - 1))), any_num(0)) && !any_eq(dyn_get_site(&_ds14, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0))) {
-				_loc4_ = AS3_INT(any_to_num(dyn_get_site(&_ds15, &EffectManager_class, _loc6_, "bitmapEffectsCount")));
+		} else if (!any_eq(dyn_get_site(&_dx16, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0))) {
+			if (any_eq(dyn_set_site(&_dx17, &EffectManager_class, _loc6_, "vectorEffectsCount", any_num((any_to_num(dyn_get_site(&_dx17, &EffectManager_class, _loc6_, "vectorEffectsCount")) - 1))), any_num(0)) && !any_eq(dyn_get_site(&_dx18, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0))) {
+				_loc4_ = AS3_INT(any_to_num(dyn_get_site(&_dx19, &EffectManager_class, _loc6_, "bitmapEffectsCount")));
 				_loc5_ = 0;
 				while (_loc5_ < _loc4_) {
 					if (as3_is_IDeferredInstantiationUIComponent(param1)) {
@@ -333,11 +340,11 @@ void EffectManager_cacheOrUncacheTargetAsBitmap(void *param1, bool param2, bool 
 				}
 			}
 		}
-		if (any_eq(dyn_get_site(&_ds16, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0)) && any_eq(dyn_get_site(&_ds17, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0))) {
+		if (any_eq(dyn_get_site(&_dx20, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0)) && any_eq(dyn_get_site(&_dx21, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0))) {
 			_loc4_ = (int32_t)(AS3_NN(As3List *, EffectManager_targetsInfo)->length);
 			_loc5_ = 0;
 			while (_loc5_ < _loc4_) {
-				if (any_eq(dyn_get_site(&_ds18, &EffectManager_class, List_get(EffectManager_targetsInfo, _loc5_), "target"), any_obj(param1))) {
+				if (any_eq(dyn_get_site(&_dx22, &EffectManager_class, List_get(EffectManager_targetsInfo, _loc5_), "target"), any_obj(param1))) {
 					List_spliceDrop(AS3_NN(As3List *, EffectManager_targetsInfo), _loc5_, 1, NULL);
 					break;
 				}
@@ -397,9 +404,6 @@ const char *EffectManager_getEventForEffectTrigger(const char *volatile param1)
 
 void EffectManager_eventHandler(Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	FocusEvent *_loc2_ = NULL;
 	DisplayObject *_loc3_ = NULL;
 	int32_t _loc4_ = 0;
@@ -421,7 +425,7 @@ void EffectManager_eventHandler(Event *param1)
 	}
 	if (as3_is((void *)param1, &FocusEvent_class) && ((as3_streq(AS3_NN(Event *, param1)->type, FocusEvent_FOCUS_OUT) || as3_streq(AS3_NN(Event *, param1)->type, FocusEvent_FOCUS_IN)))) {
 		_loc2_ = ((FocusEvent *)as3_cast((void *)param1, &FocusEvent_class));
-		if (any_to_bool(AS3_NN(FocusEvent *, _loc2_)->relatedObject) && ((any_to_bool(dyn_callv_site(&_ds1, &EffectManager_class, AS3_NN(FocusEvent *, _loc2_)->currentTarget, "contains", 1, (Any[]){AS3_NN(FocusEvent *, _loc2_)->relatedObject})) || any_eq(AS3_NN(FocusEvent *, _loc2_)->currentTarget, AS3_NN(FocusEvent *, _loc2_)->relatedObject)))) {
+		if (any_to_bool(AS3_NN(FocusEvent *, _loc2_)->relatedObject) && ((any_to_bool(dyn_callv_site(&_dx23, &EffectManager_class, AS3_NN(FocusEvent *, _loc2_)->currentTarget, "contains", 1, (Any[]){AS3_NN(FocusEvent *, _loc2_)->relatedObject})) || any_eq(AS3_NN(FocusEvent *, _loc2_)->currentTarget, AS3_NN(FocusEvent *, _loc2_)->relatedObject)))) {
 			return;
 		}
 	}
@@ -436,7 +440,7 @@ void EffectManager_eventHandler(Event *param1)
 			if (UIComponent_get_isEffectStarted(((UIComponent *)any_cast(AS3_NN(Event *, param1)->target, &UIComponent_class)))) {
 				_loc4_ = 0;
 				while (_t1 = _loc4_, ((int64_t)_t1 < (int64_t)(AS3_NN(As3List *, AS3_NN(UIComponent *, ((UIComponent *)any_cast(AS3_NN(Event *, param1)->target, &UIComponent_class)))->_effectsStarted)->length))) {
-					if (as3_streq(any_to_str(dyn_get_site(&_ds2, &EffectManager_class, dyn_get_site(&_ds3, &EffectManager_class, (_t2 = AS3_NN(UIComponent *, ((UIComponent *)any_cast(AS3_NN(Event *, param1)->target, &UIComponent_class)))->_effectsStarted, _t3 = _loc4_, List_get(_t2, _t3)), "triggerEvent"), "type")), Event_REMOVED)) {
+					if (as3_streq(any_to_str(dyn_get_site(&_dx25, &EffectManager_class, dyn_get_site(&_dx24, &EffectManager_class, (_t2 = AS3_NN(UIComponent *, ((UIComponent *)any_cast(AS3_NN(Event *, param1)->target, &UIComponent_class)))->_effectsStarted, _t3 = _loc4_, List_get(_t2, _t3)), "triggerEvent"), "type")), Event_REMOVED)) {
 						return;
 					}
 					_loc4_++;
@@ -462,9 +466,6 @@ void EffectManager_eventHandler(Event *param1)
 
 void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
@@ -498,7 +499,7 @@ void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 		_loc9_ = V_IResourceManager_getString(EffectManager_get_resourceManager(), "effects", "incorrectTrigger", NULL, NULL);
 		as3_throw(any_obj(Error_new(_loc9_, 0)));
 	}
-	if (any_eq(dyn_get_site(&_ds1, &EffectManager_class, param2, "initialized"), any_bool(false))) {
+	if (any_eq(dyn_get_site(&_dx26, &EffectManager_class, param2, "initialized"), any_bool(false))) {
 		_loc10_ = AS3_NN(Event *, param1)->type;
 		if ((((as3_streq(_loc10_, MoveEvent_MOVE) || as3_streq(_loc10_, ResizeEvent_RESIZE)) || as3_streq(_loc10_, FlexEvent_SHOW)) || as3_streq(_loc10_, FlexEvent_HIDE)) || as3_streq(_loc10_, Event_CHANGE)) {
 			_loc3_ = NULL;
@@ -535,7 +536,7 @@ void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 		_loc13_ = V_Effect_getAffectedProperties(_loc3_);
 		_loc5_ = 0;
 		while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, _loc13_)->length)) {
-			_loc14_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds2, &EffectManager_class, Effect_get_target(_loc3_), "getEffectsForProperty", 1, (Any[]){List_get(_loc13_, _loc5_)})));
+			_loc14_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx27, &EffectManager_class, Effect_get_target(_loc3_), "getEffectsForProperty", 1, (Any[]){List_get(_loc13_, _loc5_)})));
 			if ((int64_t)(AS3_NN(As3List *, _loc14_)->length) > (int64_t)0) {
 				if (as3_streq(AS3_NN(Event *, param1)->type, ResizeEvent_RESIZE)) {
 					return;
@@ -544,7 +545,7 @@ void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 				while ((int64_t)_loc7_ < (int64_t)(AS3_NN(As3List *, _loc14_)->length)) {
 					_loc15_ = ((EffectInstance *)List_getObj(_loc14_, _loc7_));
 					if (as3_streq(AS3_NN(Event *, param1)->type, FlexEvent_SHOW) && AS3_NN(EffectInstance *, _loc15_)->hideOnEffectEnd) {
-						dyn_callv_site(&_ds3, &EffectManager_class, EffectInstance_get_target(_loc15_), "removeEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), any_fn(_loc15_, (void *)EffectInstance_eventHandler)});
+						dyn_callv_site(&_dx28, &EffectManager_class, EffectInstance_get_target(_loc15_), "removeEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), any_fn(_loc15_, (void *)EffectInstance_eventHandler)});
 						AS3_NN(EffectInstance *, _loc15_)->hideOnEffectEnd = false;
 					}
 					V_EffectInstance_end(_loc15_);
@@ -584,11 +585,6 @@ void EffectManager_removedEffectHandler(DisplayObject *param1, DisplayObjectCont
 
 void EffectManager_effectEndHandler(EffectEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	DisplayObject *_loc5_ = NULL;
 	DisplayObjectContainer *_loc6_ = NULL;
 	void *_loc2_ = NULL;
@@ -601,15 +597,15 @@ void EffectManager_effectEndHandler(EffectEvent *param1)
 	_loc3_ = (int32_t)(AS3_NN(As3List *, EffectManager_effectsPlaying)->length);
 	_loc4_ = (int32_t)(uint32_t)(((int64_t)_loc3_ - 1));
 	while (_loc4_ >= 0) {
-		if (any_eq(dyn_get_site(&_ds1, &EffectManager_class, List_get(EffectManager_effectsPlaying, AS3_INT(_loc4_)), "instance"), any_obj(_loc2_))) {
+		if (any_eq(dyn_get_site(&_dx29, &EffectManager_class, List_get(EffectManager_effectsPlaying, AS3_INT(_loc4_)), "instance"), any_obj(_loc2_))) {
 			List_spliceDrop(AS3_NN(As3List *, EffectManager_effectsPlaying), AS3_INT(_loc4_), 1, NULL);
 			break;
 		}
 		_loc4_--;
 	}
-	if (any_eq(dyn_get_site(&_ds2, &EffectManager_class, any_obj(_loc2_), "hideOnEffectEnd"), any_bool(true))) {
-		dyn_callv_site(&_ds3, &EffectManager_class, V_IEffectInstance_get_target(_loc2_), "removeEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), dyn_get_site(&_ds4, &EffectManager_class, any_obj(_loc2_), "eventHandler")});
-		dyn_callv_site(&_ds5, &EffectManager_class, V_IEffectInstance_get_target(_loc2_), "setVisible", 2, (Any[]){any_bool(false), any_bool(true)});
+	if (any_eq(dyn_get_site(&_dx30, &EffectManager_class, any_obj(_loc2_), "hideOnEffectEnd"), any_bool(true))) {
+		dyn_callv_site(&_dx31, &EffectManager_class, V_IEffectInstance_get_target(_loc2_), "removeEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), dyn_get_site(&_dx32, &EffectManager_class, any_obj(_loc2_), "eventHandler")});
+		dyn_callv_site(&_dx33, &EffectManager_class, V_IEffectInstance_get_target(_loc2_), "setVisible", 2, (Any[]){any_bool(false), any_bool(true)});
 	}
 	if ((V_IEffectInstance_get_triggerEvent(_loc2_) != NULL) && as3_streq(AS3_NN(Event *, V_IEffectInstance_get_triggerEvent(_loc2_))->type, Event_REMOVED)) {
 		_loc5_ = AS3_AS(any_to_inst(V_IEffectInstance_get_target(_loc2_)), DisplayObject);

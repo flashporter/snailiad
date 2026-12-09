@@ -1,6 +1,8 @@
 /* FixBlocks.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const As3Class FixBlocks_class = {
 	"FixBlocks", NULL, (void *(*)(void))FixBlocks_new,
 };
@@ -41,12 +43,11 @@ void FixBlocks_rememberBlock(FixBlocks *self, int32_t param1, int32_t param2, in
 
 void FixBlocks_repairAll(FixBlocks *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->blocks)->length)) {
-		dyn_callv_site(&_ds1, NULL, List_get(self->blocks, _loc1_), "repair", 0, NULL);
+		dyn_callv_site(&_dx1, NULL, List_get(self->blocks, _loc1_), "repair", 0, NULL);
 		_loc1_++;
 	}
 	AS3_STORE_WB(As3List *, self->blocks, List_new());

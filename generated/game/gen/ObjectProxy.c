@@ -1,6 +1,13 @@
 /* mx/utils/ObjectProxy.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 static const GameVT ObjectProxy_gvt = {
 	.IEventDispatcher_addEventListener = (void *)ObjectProxy_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)ObjectProxy_removeEventListener,
@@ -100,9 +107,8 @@ Any ObjectProxy_getProperty(ObjectProxy *self, Any param1)
 
 Any ObjectProxy_callProperty(ObjectProxy *self, Any param1, As3List *rest)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return dyn_callv_site(&_ds1, &ObjectProxy_class, dyn_index_in(&ObjectProxy_class, self->_item, param1), "apply", 2, (Any[]){self->_item, any_obj(rest)});
+	return dyn_callv_site(&_dx1, &ObjectProxy_class, dyn_index_in(&ObjectProxy_class, self->_item, param1), "apply", 2, (Any[]){self->_item, any_obj(rest)});
 	return ANY_UNDEF;
 }
 
@@ -199,17 +205,15 @@ void ObjectProxy_setProperty(ObjectProxy *self, Any param1, Any param2)
 
 Any ObjectProxy_getComplexProperty(ObjectProxy *self, Any param1, Any param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (as3_is_IPropertyChangeNotifier(any_to_inst(param2))) {
-		dyn_callv_site(&_ds1, &ObjectProxy_class, param2, "addEventListener", 2, (Any[]){any_str(PropertyChangeEvent_PROPERTY_CHANGE), any_fn(self, (void *)ObjectProxy_propertyChangeHandler)});
+		dyn_callv_site(&_dx2, &ObjectProxy_class, param2, "addEventListener", 2, (Any[]){any_str(PropertyChangeEvent_PROPERTY_CHANGE), any_fn(self, (void *)ObjectProxy_propertyChangeHandler)});
 		dyn_index_set_in(&ObjectProxy_class, self->notifiers, param1, param2);
 		return param2;
 	}
 	if (as3_streq(any_className(param2), "Object")) {
 		param2 = as3_newv(self->proxyClass, 3, (Any[]){dyn_index_in(&ObjectProxy_class, self->_item, param1), any_obj(NULL), any_num(((self->_proxyLevel > 0) ? (Number)(((int64_t)self->_proxyLevel - 1)) : self->_proxyLevel))});
-		dyn_callv_site(&_ds2, &ObjectProxy_class, param2, "addEventListener", 2, (Any[]){any_str(PropertyChangeEvent_PROPERTY_CHANGE), any_fn(self, (void *)ObjectProxy_propertyChangeHandler)});
+		dyn_callv_site(&_dx3, &ObjectProxy_class, param2, "addEventListener", 2, (Any[]){any_str(PropertyChangeEvent_PROPERTY_CHANGE), any_fn(self, (void *)ObjectProxy_propertyChangeHandler)});
 		dyn_index_set_in(&ObjectProxy_class, self->notifiers, param1, param2);
 		return param2;
 	}
@@ -219,18 +223,16 @@ Any ObjectProxy_getComplexProperty(ObjectProxy *self, Any param1, Any param2)
 
 void ObjectProxy_readExternal(ObjectProxy *self, Any param1)
 {
-	static As3DynSite _ds1;
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
-	_loc2_ = dyn_callv_site(&_ds1, &ObjectProxy_class, param1, "readObject", 0, NULL);
+	_loc2_ = dyn_callv_site(&_dx4, &ObjectProxy_class, param1, "readObject", 0, NULL);
 	AS3_STORE_WB_ANY(self->_item, _loc2_);
 }
 
 void ObjectProxy_writeExternal(ObjectProxy *self, Any param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &ObjectProxy_class, param1, "writeObject", 1, (Any[]){self->_item});
+	dyn_callv_site(&_dx5, &ObjectProxy_class, param1, "writeObject", 1, (Any[]){self->_item});
 }
 
 void ObjectProxy_addEventListener(ObjectProxy *self, const char *param1, Any param2, bool param3, int32_t param4, bool param5)
@@ -274,7 +276,6 @@ void ObjectProxy_propertyChangeHandler(ObjectProxy *self, PropertyChangeEvent *p
 
 void ObjectProxy_setupPropertyList(ObjectProxy *self)
 {
-	static As3DynSite _ds1;
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
@@ -287,7 +288,7 @@ void ObjectProxy_setupPropertyList(ObjectProxy *self)
 			List_push(AS3_NN(As3List *, self->propertyList), any_str(_loc1_));
 		}
 	} else {
-		AS3_STORE_WB(As3List *, self->propertyList, ((As3List *)any_to_obj(dyn_get_site(&_ds1, &ObjectProxy_class, ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_getClassInfo(self->_item, NULL, any_obj(Dict_of(2, "includeReadOnly", any_bool(true), "uris", any_obj(LIST(any_str("*"))))))), "properties"))));
+		AS3_STORE_WB(As3List *, self->propertyList, ((As3List *)any_to_obj(dyn_get_site(&_dx6, &ObjectProxy_class, ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_getClassInfo(self->_item, NULL, any_obj(Dict_of(2, "includeReadOnly", any_bool(true), "uris", any_obj(LIST(any_str("*"))))))), "properties"))));
 	}
 }
 

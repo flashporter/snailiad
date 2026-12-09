@@ -1,6 +1,9 @@
 /* AiTriggerPool.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const GameVT AiTriggerPool_gvt = {
 	.FlxObject_update = (void *)AiTriggerPool_update,
 	.FlxObject_render = (void *)FlxGroup_render,
@@ -68,7 +71,6 @@ void AiTriggerPool_ctor(AiTriggerPool *self)
 
 void AiTriggerPool_destroy(AiTriggerPool *self)
 {
-	static As3DynSite _ds1;
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
@@ -76,19 +78,18 @@ void AiTriggerPool_destroy(AiTriggerPool *self)
 	_loc1_ = NULL;
 	for (_l1 = any_keys(any_obj(self->triggers)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
-		dyn_callv_site(&_ds1, &AiTriggerPool_class, dyn_index_in(&AiTriggerPool_class, any_obj(self->triggers), any_str(_loc1_)), "destroy", 0, NULL);
+		dyn_callv_site(&_dx1, &AiTriggerPool_class, dyn_index_in(&AiTriggerPool_class, any_obj(self->triggers), any_str(_loc1_)), "destroy", 0, NULL);
 	}
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 
 void AiTriggerPool_destroyAll(AiTriggerPool *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	while (_loc1_ < self->MAX_TRIGGERS) {
-		dyn_callv_site(&_ds1, &AiTriggerPool_class, List_get(self->triggers, _loc1_), "kill", 0, NULL);
+		dyn_callv_site(&_dx2, &AiTriggerPool_class, List_get(self->triggers, _loc1_), "kill", 0, NULL);
 		_loc1_++;
 	}
 }

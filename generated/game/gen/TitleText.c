@@ -1,6 +1,23 @@
 /* TitleText.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+
 int32_t TitleText_Y_POS = 15;
 int32_t TitleText_SPACING = 4;
 Number TitleText_LETTER_DELAY = NAN;
@@ -62,12 +79,6 @@ TitleText *TitleText_new(bool param1)
 
 void TitleText_ctor(TitleText *self, bool param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	int32_t _loc2_ = 0;
 	Number _loc3_ = NAN;
 	Number _t1;
@@ -84,7 +95,7 @@ void TitleText_ctor(TitleText *self, bool param1)
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_letters)->length)) {
 		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->_letters, _loc2_)), false);
-		self->_totalWidth = AS3_INT(any_to_num(any_add(any_num(self->_totalWidth), dyn_get_site(&_ds1, &TitleText_class, List_get(self->_letters, _loc2_), "width"))));
+		self->_totalWidth = AS3_INT(any_to_num(any_add(any_num(self->_totalWidth), dyn_get_site(&_dx1, &TitleText_class, List_get(self->_letters, _loc2_), "width"))));
 		_loc2_++;
 	}
 	_t1 = (self->_totalWidth + ((Number)TitleText_SPACING * (((int64_t)(AS3_NN(As3List *, self->_letters)->length) - 1)))), self->_totalWidth = AS3_INT(_t1), _t1;
@@ -92,12 +103,12 @@ void TitleText_ctor(TitleText *self, bool param1)
 	_loc3_ = self->_targetX;
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_letters)->length)) {
-		dyn_set_site(&_ds2, &TitleText_class, List_get(self->_letters, _loc2_), "targetX", any_num(_loc3_));
-		_loc3_ = any_to_num(any_add(any_num(_loc3_), dyn_get_site(&_ds3, &TitleText_class, List_get(self->_letters, _loc2_), "width")));
+		dyn_set_site(&_dx2, &TitleText_class, List_get(self->_letters, _loc2_), "targetX", any_num(_loc3_));
+		_loc3_ = any_to_num(any_add(any_num(_loc3_), dyn_get_site(&_dx3, &TitleText_class, List_get(self->_letters, _loc2_), "width")));
 		_loc3_ += TitleText_SPACING;
-		dyn_set_site(&_ds4, &TitleText_class, List_get(self->_letters, _loc2_), "y", any_num(TitleText_Y_POS));
+		dyn_set_site(&_dx4, &TitleText_class, List_get(self->_letters, _loc2_), "y", any_num(TitleText_Y_POS));
 		if (param1) {
-			dyn_set_site(&_ds5, &TitleText_class, List_get(self->_letters, _loc2_), "x", dyn_get_site(&_ds6, &TitleText_class, List_get(self->_letters, _loc2_), "targetX"));
+			dyn_set_site(&_dx6, &TitleText_class, List_get(self->_letters, _loc2_), "x", dyn_get_site(&_dx5, &TitleText_class, List_get(self->_letters, _loc2_), "targetX"));
 		}
 		_loc2_++;
 	}
@@ -114,7 +125,6 @@ void TitleText_destroy(TitleText *self)
 
 void TitleText_setYOffset(TitleText *self, int32_t param1, bool param2)
 {
-	static As3DynSite _ds1;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc3_ = 0;
@@ -122,7 +132,7 @@ void TitleText_setYOffset(TitleText *self, int32_t param1, bool param2)
 	if (param2) {
 		_loc3_ = 0;
 		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, self->_letters)->length)) {
-			dyn_set_site(&_ds1, &TitleText_class, List_get(self->_letters, _loc3_), "y", any_num(self->_targetY));
+			dyn_set_site(&_dx7, &TitleText_class, List_get(self->_letters, _loc3_), "y", any_num(self->_targetY));
 			_loc3_++;
 		}
 	}
@@ -130,15 +140,6 @@ void TitleText_setYOffset(TitleText *self, int32_t param1, bool param2)
 
 void TitleText_update(TitleText *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	Number _loc2_ = NAN;
 	Number _loc3_ = NAN;
 	int32_t _loc1_ = 0;
@@ -150,15 +151,15 @@ void TitleText_update(TitleText *self)
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_letters)->length)) {
 		_loc2_ = ((self->_elapsed - (TitleText_LETTER_DELAY * _loc1_)) + TitleText_LETTER_START);
 		if (_loc2_ < TitleText_LETTER_START) {
-			dyn_set_site(&_ds1, &TitleText_class, List_get(self->_letters, _loc1_), "visible", any_bool(false));
+			dyn_set_site(&_dx8, &TitleText_class, List_get(self->_letters, _loc1_), "visible", any_bool(false));
 		} else if (_loc2_ < 0) {
-			dyn_set_site(&_ds2, &TitleText_class, List_get(self->_letters, _loc1_), "visible", any_bool(true));
+			dyn_set_site(&_dx9, &TitleText_class, List_get(self->_letters, _loc1_), "visible", any_bool(true));
 			_loc3_ = (((-(sin(((-_loc2_) * Math_PI)))) * _loc2_) * TitleText_X_SCALE);
-			dyn_set_site(&_ds3, &TitleText_class, List_get(self->_letters, _loc1_), "x", any_add(dyn_get_site(&_ds4, &TitleText_class, List_get(self->_letters, _loc1_), "targetX"), any_num(_loc3_)));
+			dyn_set_site(&_dx11, &TitleText_class, List_get(self->_letters, _loc1_), "x", any_add(dyn_get_site(&_dx10, &TitleText_class, List_get(self->_letters, _loc1_), "targetX"), any_num(_loc3_)));
 		} else {
-			dyn_set_site(&_ds5, &TitleText_class, List_get(self->_letters, _loc1_), "x", any_num(Utility_integrate(any_to_num(dyn_get_site(&_ds6, &TitleText_class, List_get(self->_letters, _loc1_), "x")), any_to_num(dyn_get_site(&_ds7, &TitleText_class, List_get(self->_letters, _loc1_), "targetX")), 4, FlxG_elapsed, 0.1)));
+			dyn_set_site(&_dx14, &TitleText_class, List_get(self->_letters, _loc1_), "x", any_num(Utility_integrate(any_to_num(dyn_get_site(&_dx12, &TitleText_class, List_get(self->_letters, _loc1_), "x")), any_to_num(dyn_get_site(&_dx13, &TitleText_class, List_get(self->_letters, _loc1_), "targetX")), 4, FlxG_elapsed, 0.1)));
 		}
-		dyn_set_site(&_ds8, &TitleText_class, List_get(self->_letters, _loc1_), "y", any_num(Utility_integrate(any_to_num(dyn_get_site(&_ds9, &TitleText_class, List_get(self->_letters, _loc1_), "y")), self->_targetY, 4, FlxG_elapsed, 0.1)));
+		dyn_set_site(&_dx16, &TitleText_class, List_get(self->_letters, _loc1_), "y", any_num(Utility_integrate(any_to_num(dyn_get_site(&_dx15, &TitleText_class, List_get(self->_letters, _loc1_), "y")), self->_targetY, 4, FlxG_elapsed, 0.1)));
 		_loc1_++;
 	}
 	SUPER(FlxGroup_update((FlxGroup *)self));

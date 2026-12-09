@@ -1,6 +1,10 @@
 /* mx/resources/LocaleSorter.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 int32_t LocaleID_STATE_PRIMARY_LANGUAGE = 0;
 int32_t LocaleID_STATE_EXTENDED_LANGUAGES = 1;
 int32_t LocaleID_STATE_SCRIPT = 2;
@@ -48,7 +52,6 @@ void LocaleID_appendElements(As3List *param1, As3List *param2)
 
 LocaleID *LocaleID_fromString(const char *param1)
 {
-	static As3DynSite _ds1;
 	As3List *_loc5_ = NULL;
 	const char *_loc8_ = NULL;
 	int32_t _loc9_ = 0;
@@ -65,11 +68,11 @@ LocaleID *LocaleID_fromString(const char *param1)
 	_loc10_ = NULL;
 	_loc2_ = LocaleID_new();
 	_loc3_ = LocaleID_STATE_PRIMARY_LANGUAGE;
-	_loc4_ = as3_str_split(AS3_NN(const char *, RegExp_stringReplace(param1, RegExp_new(any_str("-"), "g"), any_str("_"))), "_", 0x7fffffff);
+	_loc4_ = as3_str_split(AS3_NN(const char *, ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(param1, RegExp_new(any_str("-"), "g"), any_str("_")))), "_", 0x7fffffff);
 	_loc6_ = 0;
 	_loc7_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
 	while (_loc6_ < _loc7_) {
-		_loc8_ = any_coerce_str(dyn_callv_site(&_ds1, &LocaleID_class, List_get(_loc4_, _loc6_), "toLowerCase", 0, NULL));
+		_loc8_ = any_coerce_str(dyn_callv_site(&_dx1, &LocaleID_class, List_get(_loc4_, _loc6_), "toLowerCase", 0, NULL));
 		if (_loc3_ == LocaleID_STATE_PRIMARY_LANGUAGE) {
 			if (as3_streq(_loc8_, "x")) {
 				AS3_NN(LocaleID *, _loc2_)->privateLangs = true;
@@ -120,8 +123,6 @@ LocaleID *LocaleID_fromString(const char *param1)
 
 void LocaleID_canonicalize(LocaleID *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
@@ -133,10 +134,10 @@ void LocaleID_canonicalize(LocaleID *self)
 	for (_l1 = any_keys(self->extensions), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, self->extensions, any_str(_loc1_))) {
-			if (any_eq(dyn_get_site(&_ds1, &LocaleID_class, dyn_index_in(&LocaleID_class, self->extensions, any_str(_loc1_)), "length"), any_num(0))) {
+			if (any_eq(dyn_get_site(&_dx2, &LocaleID_class, dyn_index_in(&LocaleID_class, self->extensions, any_str(_loc1_)), "length"), any_num(0))) {
 				dyn_delete(self->extensions, any_str(_loc1_));
 			} else {
-				_t2 = self->extensions, _t3 = _loc1_, _t4 = dyn_callv_site(&_ds2, &LocaleID_class, dyn_index_in(&LocaleID_class, self->extensions, any_str(_loc1_)), "sort", 0, NULL), dyn_index_set_in(&LocaleID_class, _t2, any_str(_t3), _t4);
+				_t2 = self->extensions, _t3 = _loc1_, _t4 = dyn_callv_site(&_dx3, &LocaleID_class, dyn_index_in(&LocaleID_class, self->extensions, any_str(_loc1_)), "sort", 0, NULL), dyn_index_set_in(&LocaleID_class, _t2, any_str(_t3), _t4);
 			}
 		}
 	}

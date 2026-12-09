@@ -1,6 +1,8 @@
 /* mx/utils/StringUtil.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char *StringUtil_VERSION = "4.1.0.16076";
 
 const As3Class StringUtil_class = {
@@ -109,7 +111,7 @@ const char *StringUtil_substitute(const char *param1, As3List *rest)
 	}
 	_loc5_ = 0;
 	while ((int64_t)_loc5_ < (int64_t)_loc3_) {
-		param1 = (_t1 = param1, _t2 = RegExp_new(any_str(AS3_CAT("\\{", as3_num_str(_loc5_), "\\}")), "g"), RegExp_stringReplace(_t1, _t2, List_get(_loc4_, _loc5_)));
+		param1 = (_t1 = param1, _t2 = RegExp_new(any_str(AS3_CAT("\\{", as3_num_str(_loc5_), "\\}")), "g"), ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(_t1, _t2, List_get(_loc4_, _loc5_))));
 		_loc5_++;
 	}
 	return param1;
@@ -136,7 +138,6 @@ const char *StringUtil_repeat(const char *param1, int32_t param2)
 
 const char *StringUtil_restrict(const char *param1, const char *param2)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc6_ = 0;
 	As3List *_loc3_ = NULL;
 	int32_t _loc4_ = 0;
@@ -158,7 +159,7 @@ const char *StringUtil_restrict(const char *param1, const char *param2)
 		}
 		_loc5_++;
 	}
-	return any_coerce_str(dyn_callv_site(&_ds1, &StringUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc3_)}));
+	return any_coerce_str(dyn_callv_site(&_dx1, &StringUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc3_)}));
 	return NULL;
 }
 

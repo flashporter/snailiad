@@ -1,6 +1,11 @@
 /* PlayerBulletGroups.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 static const GameVT PlayerBulletGroups_gvt = {
 	.FlxObject_update = (void *)PlayerBulletGroups_update,
 	.FlxObject_render = (void *)FlxGroup_render,
@@ -52,7 +57,6 @@ PlayerBulletGroups *PlayerBulletGroups_new(void)
 
 void PlayerBulletGroups_ctor(PlayerBulletGroups *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	int32_t _loc1_ = 0;
 	As3List *_t1;
@@ -76,7 +80,7 @@ void PlayerBulletGroups_ctor(PlayerBulletGroups *self)
 		_loc2_ = 0;
 		while (_loc2_ < any_to_num(List_get(self->MAX_BULLET, _loc1_))) {
 			_t7 = List_get(self->bulletLists, _loc1_), _t8 = _loc2_, _t9 = PlayerBulletGroups_makeBullet((PlayerBulletGroups *)self, _loc1_), dyn_index_set_in(&PlayerBulletGroups_class, _t7, any_num(_t8), any_obj(_t9));
-			dyn_callv_site(&_ds1, &PlayerBulletGroups_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&PlayerBulletGroups_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_))});
+			dyn_callv_site(&_dx1, &PlayerBulletGroups_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&PlayerBulletGroups_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_))});
 			_loc2_++;
 		}
 		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->groups, _loc1_)), false);
@@ -108,7 +112,6 @@ void PlayerBulletGroups_destroy(PlayerBulletGroups *self)
 
 void PlayerBulletGroups_destroyAll(PlayerBulletGroups *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
@@ -117,7 +120,7 @@ void PlayerBulletGroups_destroyAll(PlayerBulletGroups *self)
 	while (_loc1_ < self->MAX_WEAPON) {
 		_loc2_ = 0;
 		while (_loc2_ < any_to_num(List_get(self->MAX_BULLET, _loc1_))) {
-			dyn_callv_site(&_ds1, &PlayerBulletGroups_class, dyn_index_in(&PlayerBulletGroups_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_)), "kill", 0, NULL);
+			dyn_callv_site(&_dx2, &PlayerBulletGroups_class, dyn_index_in(&PlayerBulletGroups_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_)), "kill", 0, NULL);
 			_loc2_++;
 		}
 		_loc1_++;
@@ -149,13 +152,11 @@ PlayerBullet *PlayerBulletGroups_makeBullet(PlayerBulletGroups *self, int32_t pa
 
 PlayerBullet *PlayerBulletGroups_getBullet(PlayerBulletGroups *self, int32_t param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (param2) {
-		return ((PlayerBullet *)any_to_obj(dyn_callv_site(&_ds1, &PlayerBulletGroups_class, List_get(self->groups, (int32_t)(uint32_t)(((int64_t)param1 + 3))), "getFirstAvail", 0, NULL)));
+		return ((PlayerBullet *)any_to_obj(dyn_callv_site(&_dx3, &PlayerBulletGroups_class, List_get(self->groups, (int32_t)(uint32_t)(((int64_t)param1 + 3))), "getFirstAvail", 0, NULL)));
 	}
-	return ((PlayerBullet *)any_to_obj(dyn_callv_site(&_ds2, &PlayerBulletGroups_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL)));
+	return ((PlayerBullet *)any_to_obj(dyn_callv_site(&_dx4, &PlayerBulletGroups_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL)));
 	return NULL;
 }
 

@@ -1,6 +1,10 @@
 /* EnemyBulletPool.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 static const GameVT EnemyBulletPool_gvt = {
 	.FlxObject_update = (void *)EnemyBulletPool_update,
 	.FlxObject_render = (void *)FlxGroup_render,
@@ -51,7 +55,6 @@ EnemyBulletPool *EnemyBulletPool_new(void)
 
 void EnemyBulletPool_ctor(EnemyBulletPool *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	int32_t _loc1_ = 0;
 	As3List *_t1;
@@ -76,7 +79,7 @@ void EnemyBulletPool_ctor(EnemyBulletPool *self)
 		_loc2_ = 0;
 		while (_loc2_ < any_to_num(List_get(self->MAX_BULLET, _loc1_))) {
 			_t7 = List_get(self->bulletLists, _loc1_), _t8 = _loc2_, _t9 = EnemyBulletPool_makeBullet((EnemyBulletPool *)self, _loc1_), dyn_index_set_in(&EnemyBulletPool_class, _t7, any_num(_t8), any_obj(_t9));
-			dyn_callv_site(&_ds1, &EnemyBulletPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_))});
+			dyn_callv_site(&_dx1, &EnemyBulletPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_))});
 			_loc2_++;
 		}
 		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->groups, _loc1_)), false);
@@ -108,7 +111,6 @@ void EnemyBulletPool_destroy(EnemyBulletPool *self)
 
 void EnemyBulletPool_destroyAll(EnemyBulletPool *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
@@ -117,7 +119,7 @@ void EnemyBulletPool_destroyAll(EnemyBulletPool *self)
 	while (_loc1_ < self->MAX_WEAPON) {
 		_loc2_ = 0;
 		while (_loc2_ < any_to_num(List_get(self->MAX_BULLET, _loc1_))) {
-			dyn_callv_site(&_ds1, &EnemyBulletPool_class, dyn_index_in(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_)), "kill", 0, NULL);
+			dyn_callv_site(&_dx2, &EnemyBulletPool_class, dyn_index_in(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_)), "kill", 0, NULL);
 			_loc2_++;
 		}
 		_loc1_++;
@@ -155,9 +157,8 @@ EnemyBullet *EnemyBulletPool_makeBullet(EnemyBulletPool *self, int32_t param1)
 
 EnemyBullet *EnemyBulletPool_getBullet(EnemyBulletPool *self, int32_t param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return ((EnemyBullet *)any_to_obj(dyn_callv_site(&_ds1, &EnemyBulletPool_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL)));
+	return ((EnemyBullet *)any_to_obj(dyn_callv_site(&_dx3, &EnemyBulletPool_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL)));
 	return NULL;
 }
 

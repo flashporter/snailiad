@@ -1,6 +1,10 @@
 /* org/flixel/FlxTilemap.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 const void *FlxTilemap_ImgAuto_;
 const void *FlxTilemap_ImgAutoAlt_;
 uint32_t FlxTilemap_OFF = 0;
@@ -175,9 +179,8 @@ const char *FlxTilemap_bitmapToCSV(BitmapData *param1, bool param2, uint32_t par
 
 const char *FlxTilemap_imageToCSV(const void *param1, bool param2, uint32_t param3)
 {
-	static As3DynSite _ds1;
 	BitmapData *_t1;
-	return (_t1 = ((BitmapData *)any_to_obj(dyn_get_site(&_ds1, &FlxTilemap_class, as3_newv(param1, 0, NULL), "bitmapData"))), FlxTilemap_bitmapToCSV(_t1, param2, param3));
+	return (_t1 = ((BitmapData *)any_to_obj(dyn_get_site(&_dx1, &FlxTilemap_class, as3_newv(param1, 0, NULL), "bitmapData"))), FlxTilemap_bitmapToCSV(_t1, param2, param3));
 	return NULL;
 }
 
@@ -392,8 +395,8 @@ void FlxTilemap_renderTilemap(FlxTilemap *self)
 	V_FlxObject_getScreenXY(self, self->_point);
 	self->_flashPoint->x = AS3_NN(FlxPoint *, self->_point)->x;
 	self->_flashPoint->y = AS3_NN(FlxPoint *, self->_point)->y;
-	_loc2_ = AS3_INT(floor(((Number)(-self->_flashPoint->x) / self->_tileWidth)));
-	_loc3_ = AS3_INT(floor(((Number)(-self->_flashPoint->y) / self->_tileHeight)));
+	_loc2_ = AS3_INT(as3_floor(((Number)(-self->_flashPoint->x) / self->_tileWidth)));
+	_loc3_ = AS3_INT(as3_floor(((Number)(-self->_flashPoint->y) / self->_tileHeight)));
 	if (_loc2_ < 0) {
 		_loc2_ = 0;
 	}
@@ -482,8 +485,6 @@ void FlxTilemap_set_fixed(FlxTilemap *self, bool param1)
 
 bool FlxTilemap_overlaps(FlxTilemap *self, FlxObject *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	uint32_t _loc10_ = 0;
@@ -503,8 +504,8 @@ bool FlxTilemap_overlaps(FlxTilemap *self, FlxObject *param1)
 	_loc3_ = 0;
 	_loc10_ = 0;
 	_loc4_ = List_new();
-	_loc5_ = AS3_UINT(floor(((Number)((AS3_NN(FlxObject *, param1)->x - self->x)) / self->_tileWidth)));
-	_loc6_ = AS3_UINT(floor(((Number)((AS3_NN(FlxObject *, param1)->y - self->y)) / self->_tileHeight)));
+	_loc5_ = AS3_UINT(as3_floor(((Number)((AS3_NN(FlxObject *, param1)->x - self->x)) / self->_tileWidth)));
+	_loc6_ = AS3_UINT(as3_floor(((Number)((AS3_NN(FlxObject *, param1)->y - self->y)) / self->_tileHeight)));
 	_loc7_ = AS3_UINT((ceil(((Number)(AS3_NN(FlxObject *, param1)->width) / self->_tileWidth)) + 1));
 	_loc8_ = AS3_UINT((ceil(((Number)(AS3_NN(FlxObject *, param1)->height) / self->_tileHeight)) + 1));
 	_loc9_ = 0;
@@ -530,8 +531,8 @@ bool FlxTilemap_overlaps(FlxTilemap *self, FlxObject *param1)
 	_loc12_ = false;
 	_loc13_ = 0;
 	while (_loc13_ < _loc11_) {
-		AS3_NN(FlxObject *, self->_block)->x = any_to_num(dyn_get_site(&_ds1, &FlxTilemap_class, List_get(_loc4_, (int32_t)(_loc13_)), "x"));
-		AS3_NN(FlxObject *, self->_block)->y = any_to_num(dyn_get_site(&_ds2, &FlxTilemap_class, (_t1 = _loc4_, _t2 = _loc13_++, List_get(_t1, (int32_t)(_t2))), "y"));
+		AS3_NN(FlxObject *, self->_block)->x = any_to_num(dyn_get_site(&_dx2, &FlxTilemap_class, List_get(_loc4_, (int32_t)(_loc13_)), "x"));
+		AS3_NN(FlxObject *, self->_block)->y = any_to_num(dyn_get_site(&_dx3, &FlxTilemap_class, (_t1 = _loc4_, _t2 = _loc13_++, List_get(_t1, (int32_t)(_t2))), "y"));
 		if (V_FlxObject_overlaps(self->_block, param1)) {
 			return true;
 		}

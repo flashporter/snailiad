@@ -1,6 +1,8 @@
 /* mx/utils/OrderedObject.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const As3Class OrderedObject_class = {
 	"OrderedObject", NULL, NULL,
 };
@@ -48,9 +50,8 @@ Any OrderedObject_getProperty(OrderedObject *self, Any param1)
 
 Any OrderedObject_callProperty(OrderedObject *self, Any param1, As3List *rest)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return dyn_callv_site(&_ds1, &OrderedObject_class, dyn_index_in(&OrderedObject_class, self->_item, param1), "apply", 2, (Any[]){self->_item, any_obj(rest)});
+	return dyn_callv_site(&_dx1, &OrderedObject_class, dyn_index_in(&OrderedObject_class, self->_item, param1), "apply", 2, (Any[]){self->_item, any_obj(rest)});
 	return ANY_UNDEF;
 }
 

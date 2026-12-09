@@ -1,6 +1,24 @@
 /* ControlHelp.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+
 int32_t ControlHelp_IMG_WIDTH = 336;
 int32_t ControlHelp_IMG_HEIGHT = 32;
 int32_t ControlHelp_IMG_LETTER_WIDTH = 16;
@@ -97,52 +115,35 @@ void ControlHelp_ctor(ControlHelp *self, bool param1)
 
 void ControlHelp_updateLetterGraphics(ControlHelp *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_JUMP1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY)))});
-	dyn_callv_site(&_ds2, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_UP1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_UP_KEY)))});
-	dyn_callv_site(&_ds3, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_DOWN1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_DOWN_KEY)))});
-	dyn_callv_site(&_ds4, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_LEFT1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_LEFT_KEY)))});
-	dyn_callv_site(&_ds5, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_RIGHT1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_RIGHT_KEY)))});
-	dyn_callv_site(&_ds6, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_UP2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_UP_KEY)))});
-	dyn_callv_site(&_ds7, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_DOWN2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_DOWN_KEY)))});
-	dyn_callv_site(&_ds8, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_LEFT2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_LEFT_KEY)))});
-	dyn_callv_site(&_ds9, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_RIGHT2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_RIGHT_KEY)))});
-	dyn_callv_site(&_ds10, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_JUMP2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_JUMP_KEY)))});
-	dyn_callv_site(&_ds11, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)))});
-	dyn_callv_site(&_ds12, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_SHOOT_KEY)))});
+	dyn_callv_site(&_dx1, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_JUMP1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY)))});
+	dyn_callv_site(&_dx2, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_UP1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_UP_KEY)))});
+	dyn_callv_site(&_dx3, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_DOWN1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_DOWN_KEY)))});
+	dyn_callv_site(&_dx4, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_LEFT1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_LEFT_KEY)))});
+	dyn_callv_site(&_dx5, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_RIGHT1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_RIGHT_KEY)))});
+	dyn_callv_site(&_dx6, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_UP2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_UP_KEY)))});
+	dyn_callv_site(&_dx7, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_DOWN2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_DOWN_KEY)))});
+	dyn_callv_site(&_dx8, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_LEFT2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_LEFT_KEY)))});
+	dyn_callv_site(&_dx9, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_RIGHT2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_RIGHT_KEY)))});
+	dyn_callv_site(&_dx10, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_JUMP2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_JUMP_KEY)))});
+	dyn_callv_site(&_dx11, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT1), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)))});
+	dyn_callv_site(&_dx12, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT2), "play", 1, (Any[]){any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_SHOOT_KEY)))});
 	if ((PlayState_player != NULL) && Player_hasAnyWeapon((Player *)PlayState_player)) {
-		dyn_set_site(&_ds13, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT1), "visible", any_bool(true));
-		dyn_set_site(&_ds14, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT2), "visible", any_bool(true));
+		dyn_set_site(&_dx13, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT1), "visible", any_bool(true));
+		dyn_set_site(&_dx14, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT2), "visible", any_bool(true));
 	} else {
-		dyn_set_site(&_ds15, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT1), "visible", any_bool(false));
-		dyn_set_site(&_ds16, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT2), "visible", any_bool(false));
+		dyn_set_site(&_dx15, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT1), "visible", any_bool(false));
+		dyn_set_site(&_dx16, &ControlHelp_class, List_get(self->letters, ControlHelp_TEXT_SHOOT2), "visible", any_bool(false));
 	}
 }
 
 void ControlHelp_updateLetterPositions(ControlHelp *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->letters)->length)) {
-		dyn_set_site(&_ds1, &ControlHelp_class, List_get(self->letters, _loc1_), "x", any_add(List_get(self->textX, _loc1_), any_num(AS3_NN(FlxSprite *, self->bg)->x)));
+		dyn_set_site(&_dx17, &ControlHelp_class, List_get(self->letters, _loc1_), "x", any_add(List_get(self->textX, _loc1_), any_num(AS3_NN(FlxSprite *, self->bg)->x)));
 		_loc1_++;
 	}
 }

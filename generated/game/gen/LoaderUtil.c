@@ -1,6 +1,9 @@
 /* mx/utils/LoaderUtil.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const char *LoaderUtil_VERSION = "4.1.0.16076";
 As3List *LoaderUtil_urlFilters;
 
@@ -25,8 +28,6 @@ void LoaderUtil_ctor(LoaderUtil *self)
 
 const char *LoaderUtil_normalizeURL(LoaderInfo *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc3_ = 0;
 	const char *_loc4_ = NULL;
 	Any _loc5_ = ANY_NULL;
@@ -40,10 +41,10 @@ const char *LoaderUtil_normalizeURL(LoaderInfo *param1)
 	_loc6_ = AS3_NN(As3List *, LoaderUtil_urlFilters)->length;
 	_loc7_ = 0;
 	while (_loc7_ < _loc6_) {
-		_loc4_ = any_coerce_str(dyn_get_site(&_ds1, &LoaderUtil_class, List_get(LoaderUtil_urlFilters, (int32_t)(_loc7_)), "searchString"));
+		_loc4_ = any_coerce_str(dyn_get_site(&_dx1, &LoaderUtil_class, List_get(LoaderUtil_urlFilters, (int32_t)(_loc7_)), "searchString"));
 		_loc3_ = as3_str_indexOf(AS3_NN(const char *, _loc2_), _loc4_, 0);
 		if (_loc3_ != (-1)) {
-			_loc5_ = dyn_get_site(&_ds2, &LoaderUtil_class, List_get(LoaderUtil_urlFilters, (int32_t)(_loc7_)), "filterFunction");
+			_loc5_ = dyn_get_site(&_dx2, &LoaderUtil_class, List_get(LoaderUtil_urlFilters, (int32_t)(_loc7_)), "filterFunction");
 			_loc2_ = any_coerce_str(any_callv(_loc5_, 2, (Any[]){any_str(_loc2_), any_num(_loc3_)}));
 		}
 		_loc7_++;

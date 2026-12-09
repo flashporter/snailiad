@@ -221,7 +221,7 @@ void FlxConsole_update(FlxConsole *self)
 		self->_Y = self->_byt;
 		self->visible = false;
 	}
-	self->y = floor(self->_Y);
+	self->y = as3_floor(self->_Y);
 }
 
 const char *FlxConsole_printTimingData(FlxConsole *self)

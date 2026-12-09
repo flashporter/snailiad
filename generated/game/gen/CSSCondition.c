@@ -1,6 +1,8 @@
 /* mx/styles/CSSCondition.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const As3Class CSSCondition_class = {
 	"CSSCondition", NULL, NULL,
 };
@@ -52,7 +54,6 @@ const char *CSSCondition_get_value(CSSCondition *self)
 
 bool CSSCondition_matchesStyleClient(CSSCondition *self, void *param1)
 {
-	static As3DynSite _ds1;
 	As3List *_loc3_ = NULL;
 	uint32_t _loc4_ = 0;
 	bool _loc2_ = false;
@@ -62,7 +63,7 @@ bool CSSCondition_matchesStyleClient(CSSCondition *self, void *param1)
 	_loc2_ = false;
 	if (as3_streq(CSSCondition_get_kind(self), CSSConditionKind_CLASS)) {
 		if (!any_is_null(V_ISimpleStyleClient_get_styleName(param1)) && any_is_str(V_ISimpleStyleClient_get_styleName(param1))) {
-			_loc3_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &CSSCondition_class, V_ISimpleStyleClient_get_styleName(param1), "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), ""))})));
+			_loc3_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &CSSCondition_class, V_ISimpleStyleClient_get_styleName(param1), "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), ""))})));
 			_loc4_ = 0;
 			while (_loc4_ < AS3_NN(As3List *, _loc3_)->length) {
 				if (as3_streq(any_to_str(List_get(_loc3_, (int32_t)(_loc4_))), CSSCondition_get_value(self))) {

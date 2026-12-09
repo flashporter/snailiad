@@ -1,6 +1,98 @@
 /* mx/core/UIComponent.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+static As3DynSite _dx69; /* a dynamic access's site */
+static As3DynSite _dx70; /* a dynamic access's site */
+static As3DynSite _dx71; /* a dynamic access's site */
+static As3DynSite _dx72; /* a dynamic access's site */
+static As3DynSite _dx73; /* a dynamic access's site */
+static As3DynSite _dx74; /* a dynamic access's site */
+static As3DynSite _dx75; /* a dynamic access's site */
+static As3DynSite _dx76; /* a dynamic access's site */
+static As3DynSite _dx77; /* a dynamic access's site */
+static As3DynSite _dx78; /* a dynamic access's site */
+static As3DynSite _dx79; /* a dynamic access's site */
+static As3DynSite _dx80; /* a dynamic access's site */
+static As3DynSite _dx81; /* a dynamic access's site */
+static As3DynSite _dx82; /* a dynamic access's site */
+static As3DynSite _dx83; /* a dynamic access's site */
+static As3DynSite _dx84; /* a dynamic access's site */
+static As3DynSite _dx85; /* a dynamic access's site */
+static As3DynSite _dx86; /* a dynamic access's site */
+static As3DynSite _dx87; /* a dynamic access's site */
+static As3DynSite _dx88; /* a dynamic access's site */
+static As3DynSite _dx89; /* a dynamic access's site */
+static As3DynSite _dx90; /* a dynamic access's site */
+static As3DynSite _dx91; /* a dynamic access's site */
+
 static const char *UIComponent__IFlexDisplayObject_get_name(void *self);
 static void UIComponent__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool UIComponent__IFlexDisplayObject_get_cacheAsBitmap(void *self);
@@ -597,15 +689,13 @@ void UIComponent_set_updateCompletePendingFlag(UIComponent *self, bool param1)
 
 bool UIComponent_get_accessibilityEnabled(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return (any_to_bool(self->accessibilityProperties) ? !(dyn_bool_site(&_ds1, &UIComponent_class, self->accessibilityProperties, "silent")) : true);
+	return (any_to_bool(self->accessibilityProperties) ? !(dyn_bool_site(&_dx1, &UIComponent_class, self->accessibilityProperties, "silent")) : true);
 	return false;
 }
 
 void UIComponent_set_accessibilityEnabled(UIComponent *self, bool param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (!Capabilities_hasAccessibility) {
 		return;
@@ -613,21 +703,19 @@ void UIComponent_set_accessibilityEnabled(UIComponent *self, bool param1)
 	if (!(any_to_bool(self->accessibilityProperties))) {
 		AS3_STORE_WB_ANY(self->accessibilityProperties, any_obj(AccessibilityProperties_new()));
 	}
-	dyn_set_site(&_ds1, &UIComponent_class, self->accessibilityProperties, "silent", any_bool(!param1));
+	dyn_set_site(&_dx2, &UIComponent_class, self->accessibilityProperties, "silent", any_bool(!param1));
 	Accessibility_updateProperties();
 }
 
 const char *UIComponent_get_accessibilityName(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return any_coerce_str((any_to_bool(self->accessibilityProperties) ? dyn_get_site(&_ds1, &UIComponent_class, self->accessibilityProperties, "name") : any_str("")));
+	return any_coerce_str((any_to_bool(self->accessibilityProperties) ? dyn_get_site(&_dx3, &UIComponent_class, self->accessibilityProperties, "name") : any_str("")));
 	return NULL;
 }
 
 void UIComponent_set_accessibilityName(UIComponent *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (!Capabilities_hasAccessibility) {
 		return;
@@ -635,21 +723,19 @@ void UIComponent_set_accessibilityName(UIComponent *self, const char *param1)
 	if (!(any_to_bool(self->accessibilityProperties))) {
 		AS3_STORE_WB_ANY(self->accessibilityProperties, any_obj(AccessibilityProperties_new()));
 	}
-	dyn_set_site(&_ds1, &UIComponent_class, self->accessibilityProperties, "name", any_str(param1));
+	dyn_set_site(&_dx4, &UIComponent_class, self->accessibilityProperties, "name", any_str(param1));
 	Accessibility_updateProperties();
 }
 
 const char *UIComponent_get_accessibilityDescription(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return any_coerce_str((any_to_bool(self->accessibilityProperties) ? dyn_get_site(&_ds1, &UIComponent_class, self->accessibilityProperties, "description") : any_str("")));
+	return any_coerce_str((any_to_bool(self->accessibilityProperties) ? dyn_get_site(&_dx5, &UIComponent_class, self->accessibilityProperties, "description") : any_str("")));
 	return NULL;
 }
 
 void UIComponent_set_accessibilityDescription(UIComponent *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (!Capabilities_hasAccessibility) {
 		return;
@@ -657,21 +743,19 @@ void UIComponent_set_accessibilityDescription(UIComponent *self, const char *par
 	if (!(any_to_bool(self->accessibilityProperties))) {
 		AS3_STORE_WB_ANY(self->accessibilityProperties, any_obj(AccessibilityProperties_new()));
 	}
-	dyn_set_site(&_ds1, &UIComponent_class, self->accessibilityProperties, "description", any_str(param1));
+	dyn_set_site(&_dx6, &UIComponent_class, self->accessibilityProperties, "description", any_str(param1));
 	Accessibility_updateProperties();
 }
 
 const char *UIComponent_get_accessibilityShortcut(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return any_coerce_str((any_to_bool(self->accessibilityProperties) ? dyn_get_site(&_ds1, &UIComponent_class, self->accessibilityProperties, "shortcut") : any_str("")));
+	return any_coerce_str((any_to_bool(self->accessibilityProperties) ? dyn_get_site(&_dx7, &UIComponent_class, self->accessibilityProperties, "shortcut") : any_str("")));
 	return NULL;
 }
 
 void UIComponent_set_accessibilityShortcut(UIComponent *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (!Capabilities_hasAccessibility) {
 		return;
@@ -679,13 +763,12 @@ void UIComponent_set_accessibilityShortcut(UIComponent *self, const char *param1
 	if (!(any_to_bool(self->accessibilityProperties))) {
 		AS3_STORE_WB_ANY(self->accessibilityProperties, any_obj(AccessibilityProperties_new()));
 	}
-	dyn_set_site(&_ds1, &UIComponent_class, self->accessibilityProperties, "shortcut", any_str(param1));
+	dyn_set_site(&_dx8, &UIComponent_class, self->accessibilityProperties, "shortcut", any_str(param1));
 	Accessibility_updateProperties();
 }
 
 bool UIComponent_get_usingBridge(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	Any _loc1_ = ANY_NULL;
 	AS3_SELF(self);
 	if (self->_usingBridge == 0) {
@@ -702,7 +785,7 @@ bool UIComponent_get_usingBridge(UIComponent *self)
 		self->_usingBridge = 0;
 		return false;
 	}
-	if (any_to_bool(dyn_callv_site(&_ds1, &UIComponent_class, _loc1_, "useSWFBridge", 0, NULL))) {
+	if (any_to_bool(dyn_callv_site(&_dx9, &UIComponent_class, _loc1_, "useSWFBridge", 0, NULL))) {
 		self->_usingBridge = 1;
 		return true;
 	}
@@ -732,7 +815,7 @@ DisplayObjectContainer *UIComponent_get_parent(UIComponent *self)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			{ DisplayObjectContainer *_ret = ((self->UIComponent___parent != NULL) ? self->UIComponent___parent : DisplayObject_get_parent((DisplayObject *)self));
+			{ DisplayObjectContainer *_ret = ((self->_parent != NULL) ? self->_parent : DisplayObject_get_parent((DisplayObject *)self));
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();
@@ -1772,15 +1855,13 @@ bool UIComponent_get_isDocument(UIComponent *self)
 
 Any UIComponent_get_parentApplication(UIComponent *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	UIComponent *_loc2_ = NULL;
 	Any _loc1_ = ANY_NULL;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc1_ = V_ISystemManager_get_document(UIComponent_get_systemManager(self));
 	if (any_eq(_loc1_, any_obj(self))) {
-		_loc2_ = AS3_AS(any_to_inst(dyn_get_site(&_ds1, &UIComponent_class, dyn_get_site(&_ds2, &UIComponent_class, _loc1_, "systemManager"), "parent")), UIComponent);
+		_loc2_ = AS3_AS(any_to_inst(dyn_get_site(&_dx11, &UIComponent_class, dyn_get_site(&_dx10, &UIComponent_class, _loc1_, "systemManager"), "parent")), UIComponent);
 		_loc1_ = ((_loc2_ != NULL) ? V_ISystemManager_get_document(UIComponent_get_systemManager(_loc2_)) : any_obj(NULL));
 	}
 	return _loc1_;
@@ -2600,13 +2681,12 @@ void UIComponent_set_automationDelegate(UIComponent *self, Any param1)
 
 const char *UIComponent_get_automationName(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (as3_str_truthy(self->_automationName)) {
 		return self->_automationName;
 	}
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return any_coerce_str(dyn_get_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "automationName"));
+		return any_coerce_str(dyn_get_site(&_dx12, &UIComponent_class, UIComponent_get_automationDelegate(self), "automationName"));
 	}
 	return "";
 	return NULL;
@@ -2620,10 +2700,9 @@ void UIComponent_set_automationName(UIComponent *self, const char *param1)
 
 As3List *UIComponent_get_automationValue(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return ((As3List *)any_to_obj(dyn_get_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "automationValue")));
+		return ((As3List *)any_to_obj(dyn_get_site(&_dx13, &UIComponent_class, UIComponent_get_automationDelegate(self), "automationValue")));
 	}
 	return List_new();
 	return NULL;
@@ -2836,22 +2915,20 @@ void UIComponent_parentChanged(UIComponent *self, DisplayObjectContainer *param1
 {
 	AS3_SELF(self);
 	if (!(param1 != NULL)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->UIComponent___parent, NULL);
+		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, NULL);
 		self->_nestLevel = 0;
 	} else if (as3_is_IStyleClient((void *)param1)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->UIComponent___parent, param1);
+		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, param1);
 	} else if (as3_is_ISystemManager((void *)param1)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->UIComponent___parent, param1);
+		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, param1);
 	} else {
-		AS3_STORE_WB(DisplayObjectContainer *, self->UIComponent___parent, V_DisplayObject_get_parent(param1));
+		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, V_DisplayObject_get_parent(param1));
 	}
 	self->parentChangedFlag = true;
 }
 
 void UIComponent_addingChild(UIComponent *self, DisplayObject *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	void *_t1;
 	void *_t2;
 	void *_t3;
@@ -2877,8 +2954,8 @@ void UIComponent_addingChild(UIComponent *self, DisplayObject *param1)
 	if (as3_is_IFlexModule((void *)param1) && (V_IFlexModule_get_moduleFactory((_t3 = (void *)param1, _t3 == NULL || as3_is_IFlexModule(_t3) ? (IFlexModule *)_t3 : (IFlexModule *)as3_cast_fail(any_obj(_t3), "IFlexModule"))) == NULL)) {
 		if (UIComponent_get_moduleFactory(self) != NULL) {
 			V_IFlexModule_set_moduleFactory((void *)(_t4 = (void *)param1, _t4 == NULL || as3_is_IFlexModule(_t4) ? (IFlexModule *)_t4 : (IFlexModule *)as3_cast_fail(any_obj(_t4), "IFlexModule")), UIComponent_get_moduleFactory(self));
-		} else if (as3_is_IFlexModule(any_to_inst(UIComponent_get_document(self))) && !any_is_null(dyn_get_site(&_ds1, &UIComponent_class, UIComponent_get_document(self), "moduleFactory"))) {
-			V_IFlexModule_set_moduleFactory((void *)(_t5 = (void *)param1, _t5 == NULL || as3_is_IFlexModule(_t5) ? (IFlexModule *)_t5 : (IFlexModule *)as3_cast_fail(any_obj(_t5), "IFlexModule")), ((void *)any_to_obj(dyn_get_site(&_ds2, &UIComponent_class, UIComponent_get_document(self), "moduleFactory"))));
+		} else if (as3_is_IFlexModule(any_to_inst(UIComponent_get_document(self))) && !any_is_null(dyn_get_site(&_dx14, &UIComponent_class, UIComponent_get_document(self), "moduleFactory"))) {
+			V_IFlexModule_set_moduleFactory((void *)(_t5 = (void *)param1, _t5 == NULL || as3_is_IFlexModule(_t5) ? (IFlexModule *)_t5 : (IFlexModule *)as3_cast_fail(any_obj(_t5), "IFlexModule")), ((void *)any_to_obj(dyn_get_site(&_dx15, &UIComponent_class, UIComponent_get_document(self), "moduleFactory"))));
 		} else if (as3_is_IFlexModule((void *)V_DisplayObject_get_parent(self)) && (V_IFlexModule_get_moduleFactory((_t6 = (void *)V_DisplayObject_get_parent(self), _t6 == NULL || as3_is_IFlexModule(_t6) ? (IFlexModule *)_t6 : (IFlexModule *)as3_cast_fail(any_obj(_t6), "IFlexModule"))) != NULL)) {
 			V_IFlexModule_set_moduleFactory((void *)(_t8 = (void *)param1, _t8 == NULL || as3_is_IFlexModule(_t8) ? (IFlexModule *)_t8 : (IFlexModule *)as3_cast_fail(any_obj(_t8), "IFlexModule")), V_IFlexModule_get_moduleFactory((_t7 = (void *)V_DisplayObject_get_parent(self), _t7 == NULL || as3_is_IFlexModule(_t7) ? (IFlexModule *)_t7 : (IFlexModule *)as3_cast_fail(any_obj(_t7), "IFlexModule"))));
 		}
@@ -3133,7 +3210,7 @@ bool UIComponent_isOnDisplayList(UIComponent *self)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			p = ((self->UIComponent___parent != NULL) ? self->UIComponent___parent : DisplayObject_get_parent((DisplayObject *)self));
+			p = ((self->_parent != NULL) ? self->_parent : DisplayObject_get_parent((DisplayObject *)self));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
@@ -3809,28 +3886,6 @@ Matrix *UIComponent_verticalGradientMatrix(UIComponent *self, Number param1, Num
 
 void UIComponent_drawRoundRect(UIComponent *self, Number param1, Number param2, Number param3, Number param4, Any param5, Any param6, Any param7, Any param8, const char *param9, As3List *param10, Any param11)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
 	Number _loc13_ = NAN;
 	As3List *_loc14_ = NULL;
 	Matrix *_loc15_ = NULL;
@@ -3868,7 +3923,7 @@ void UIComponent_drawRoundRect(UIComponent *self, Number param1, Number param2, 
 					if (any_is_num(param8)) {
 						_t1 = param3, _t2 = param4, _t3 = ((Number)(any_to_num(param8) * Math_PI) / 180), Matrix_createGradientBox((Matrix *)_loc15_, _t1, _t2, _t3, param1, param2);
 					} else {
-						Matrix_createGradientBox((Matrix *)_loc15_, any_to_num(dyn_get_site(&_ds1, &UIComponent_class, param8, "w")), any_to_num(dyn_get_site(&_ds2, &UIComponent_class, param8, "h")), any_to_num(dyn_get_site(&_ds3, &UIComponent_class, param8, "r")), any_to_num(dyn_get_site(&_ds4, &UIComponent_class, param8, "x")), any_to_num(dyn_get_site(&_ds5, &UIComponent_class, param8, "y")));
+						Matrix_createGradientBox((Matrix *)_loc15_, any_to_num(dyn_get_site(&_dx16, &UIComponent_class, param8, "w")), any_to_num(dyn_get_site(&_dx17, &UIComponent_class, param8, "h")), any_to_num(dyn_get_site(&_dx18, &UIComponent_class, param8, "r")), any_to_num(dyn_get_site(&_dx19, &UIComponent_class, param8, "x")), any_to_num(dyn_get_site(&_dx20, &UIComponent_class, param8, "y")));
 					}
 				}
 			}
@@ -3887,15 +3942,15 @@ void UIComponent_drawRoundRect(UIComponent *self, Number param1, Number param2, 
 		_loc13_ = (any_to_num(param5) * 2);
 		Graphics_drawRoundRect((Graphics *)_loc12_, param1, param2, param3, param4, _loc13_, _loc13_);
 	} else {
-		GraphicsUtil_drawRoundRectComplex(_loc12_, param1, param2, param3, param4, any_to_num(dyn_get_site(&_ds6, &UIComponent_class, param5, "tl")), any_to_num(dyn_get_site(&_ds7, &UIComponent_class, param5, "tr")), any_to_num(dyn_get_site(&_ds8, &UIComponent_class, param5, "bl")), any_to_num(dyn_get_site(&_ds9, &UIComponent_class, param5, "br")));
+		GraphicsUtil_drawRoundRectComplex(_loc12_, param1, param2, param3, param4, any_to_num(dyn_get_site(&_dx21, &UIComponent_class, param5, "tl")), any_to_num(dyn_get_site(&_dx22, &UIComponent_class, param5, "tr")), any_to_num(dyn_get_site(&_dx23, &UIComponent_class, param5, "bl")), any_to_num(dyn_get_site(&_dx24, &UIComponent_class, param5, "br")));
 	}
 	if (any_to_bool(param11)) {
-		_loc16_ = dyn_get_site(&_ds10, &UIComponent_class, param11, "r");
+		_loc16_ = dyn_get_site(&_dx25, &UIComponent_class, param11, "r");
 		if (any_is_num(_loc16_)) {
 			_loc13_ = (any_to_num(_loc16_) * 2);
-			Graphics_drawRoundRect((Graphics *)_loc12_, any_to_num(dyn_get_site(&_ds11, &UIComponent_class, param11, "x")), any_to_num(dyn_get_site(&_ds12, &UIComponent_class, param11, "y")), any_to_num(dyn_get_site(&_ds13, &UIComponent_class, param11, "w")), any_to_num(dyn_get_site(&_ds14, &UIComponent_class, param11, "h")), _loc13_, _loc13_);
+			Graphics_drawRoundRect((Graphics *)_loc12_, any_to_num(dyn_get_site(&_dx26, &UIComponent_class, param11, "x")), any_to_num(dyn_get_site(&_dx27, &UIComponent_class, param11, "y")), any_to_num(dyn_get_site(&_dx28, &UIComponent_class, param11, "w")), any_to_num(dyn_get_site(&_dx29, &UIComponent_class, param11, "h")), _loc13_, _loc13_);
 		} else {
-			GraphicsUtil_drawRoundRectComplex(_loc12_, any_to_num(dyn_get_site(&_ds15, &UIComponent_class, param11, "x")), any_to_num(dyn_get_site(&_ds16, &UIComponent_class, param11, "y")), any_to_num(dyn_get_site(&_ds17, &UIComponent_class, param11, "w")), any_to_num(dyn_get_site(&_ds18, &UIComponent_class, param11, "h")), any_to_num(dyn_get_site(&_ds19, &UIComponent_class, _loc16_, "tl")), any_to_num(dyn_get_site(&_ds20, &UIComponent_class, _loc16_, "tr")), any_to_num(dyn_get_site(&_ds21, &UIComponent_class, _loc16_, "bl")), any_to_num(dyn_get_site(&_ds22, &UIComponent_class, _loc16_, "br")));
+			GraphicsUtil_drawRoundRectComplex(_loc12_, any_to_num(dyn_get_site(&_dx30, &UIComponent_class, param11, "x")), any_to_num(dyn_get_site(&_dx31, &UIComponent_class, param11, "y")), any_to_num(dyn_get_site(&_dx32, &UIComponent_class, param11, "w")), any_to_num(dyn_get_site(&_dx33, &UIComponent_class, param11, "h")), any_to_num(dyn_get_site(&_dx34, &UIComponent_class, _loc16_, "tl")), any_to_num(dyn_get_site(&_dx35, &UIComponent_class, _loc16_, "tr")), any_to_num(dyn_get_site(&_dx36, &UIComponent_class, _loc16_, "bl")), any_to_num(dyn_get_site(&_dx37, &UIComponent_class, _loc16_, "br")));
 		}
 	}
 	if (!any_strict_eq(param6, any_obj(NULL))) {
@@ -4322,9 +4377,8 @@ bool UIComponent_isBaseState(UIComponent *self, const char *param1)
 
 const char *UIComponent_getDefaultState(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return any_coerce_str(((as3_is_IStateClient2((void *)self) && ((int64_t)(AS3_NN(As3List *, UIComponent_get_states(self))->length) > (int64_t)0)) ? dyn_get_site(&_ds1, &UIComponent_class, List_get(UIComponent_get_states(self), 0), "name") : any_obj(NULL)));
+	return any_coerce_str(((as3_is_IStateClient2((void *)self) && ((int64_t)(AS3_NN(As3List *, UIComponent_get_states(self))->length) > (int64_t)0)) ? dyn_get_site(&_dx38, &UIComponent_class, List_get(UIComponent_get_states(self), 0), "name") : any_obj(NULL)));
 	return NULL;
 }
 
@@ -4399,10 +4453,6 @@ void UIComponent_commitCurrentState(UIComponent *self)
 
 Number UIComponent_getTotalDuration(UIComponent *self, void *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Number _loc2_ = NAN;
 	Any _loc3_ = ANY_NULL;
 	int32_t _loc4_ = 0;
@@ -4418,13 +4468,13 @@ Number UIComponent_getTotalDuration(UIComponent *self, void *param1)
 		}
 	}
 	if ((UIComponent_compositeEffectType != NULL) && as3_is_value(any_obj(param1), any_classref(UIComponent_compositeEffectType))) {
-		_loc2_ = any_to_num(dyn_get_site(&_ds1, &UIComponent_class, _loc3_, "compositeDuration"));
+		_loc2_ = any_to_num(dyn_get_site(&_dx39, &UIComponent_class, _loc3_, "compositeDuration"));
 	} else {
 		_loc2_ = V_IEffect_get_duration(param1);
 	}
-	_loc4_ = (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("repeatDelay")) ? AS3_INT(any_to_num(dyn_get_site(&_ds2, &UIComponent_class, _loc3_, "repeatDelay"))) : 0);
-	_loc5_ = (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("repeatCount")) ? AS3_INT(any_to_num(dyn_get_site(&_ds3, &UIComponent_class, _loc3_, "repeatCount"))) : 0);
-	_loc6_ = (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("startDelay")) ? AS3_INT(any_to_num(dyn_get_site(&_ds4, &UIComponent_class, _loc3_, "startDelay"))) : 0);
+	_loc4_ = (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("repeatDelay")) ? AS3_INT(any_to_num(dyn_get_site(&_dx40, &UIComponent_class, _loc3_, "repeatDelay"))) : 0);
+	_loc5_ = (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("repeatCount")) ? AS3_INT(any_to_num(dyn_get_site(&_dx41, &UIComponent_class, _loc3_, "repeatCount"))) : 0);
+	_loc6_ = (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("startDelay")) ? AS3_INT(any_to_num(dyn_get_site(&_dx42, &UIComponent_class, _loc3_, "startDelay"))) : 0);
 	return (((_loc2_ * _loc5_) + ((Number)_loc4_ * (((int64_t)_loc5_ - 1)))) + _loc6_);
 	return NAN;
 }
@@ -4437,7 +4487,6 @@ void UIComponent_transition_effectEndHandler(UIComponent *self, EffectEvent *par
 
 State *UIComponent_getState(UIComponent *self, const char *param1, bool param2)
 {
-	static As3DynSite _ds1;
 	const char *_loc4_ = NULL;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
@@ -4447,7 +4496,7 @@ State *UIComponent_getState(UIComponent *self, const char *param1, bool param2)
 	}
 	_loc3_ = 0;
 	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, UIComponent_get_states(self))->length)) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds1, &UIComponent_class, List_get(UIComponent_get_states(self), _loc3_), "name")), param1)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx43, &UIComponent_class, List_get(UIComponent_get_states(self), _loc3_), "name")), param1)) {
 			return ((State *)List_getObj(UIComponent_get_states(self), _loc3_));
 		}
 		_loc3_++;
@@ -4510,7 +4559,6 @@ As3List *UIComponent_getBaseStates(UIComponent *self, State *param1)
 
 void UIComponent_removeState(UIComponent *self, const char *param1, const char *param2)
 {
-	static As3DynSite _ds1;
 	As3List *_loc4_ = NULL;
 	Number _loc5_ = NAN;
 	State *_loc3_ = NULL;
@@ -4526,7 +4574,7 @@ void UIComponent_removeState(UIComponent *self, const char *param1, const char *
 		_loc4_ = AS3_NN(State *, _loc3_)->overrides;
 		_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
 		while (as3_truthy(_loc5_)) {
-			dyn_callv_site(&_ds1, &UIComponent_class, List_get(_loc4_, AS3_INT((_loc5_ - 1))), "remove", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx44, &UIComponent_class, List_get(_loc4_, AS3_INT((_loc5_ - 1))), "remove", 1, (Any[]){any_obj(self)});
 			_loc5_--;
 		}
 		if (!as3_streq(AS3_NN(State *, _loc3_)->basedOn, param2)) {
@@ -4537,7 +4585,6 @@ void UIComponent_removeState(UIComponent *self, const char *param1, const char *
 
 void UIComponent_applyState(UIComponent *self, const char *param1, const char *param2)
 {
-	static As3DynSite _ds1;
 	As3List *_loc4_ = NULL;
 	int32_t _loc5_ = 0;
 	State *_loc3_ = NULL;
@@ -4555,7 +4602,7 @@ void UIComponent_applyState(UIComponent *self, const char *param1, const char *p
 		_loc4_ = AS3_NN(State *, _loc3_)->overrides;
 		_loc5_ = 0;
 		while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, _loc4_)->length)) {
-			dyn_callv_site(&_ds1, &UIComponent_class, List_get(_loc4_, _loc5_), "apply", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx45, &UIComponent_class, List_get(_loc4_, _loc5_), "apply", 1, (Any[]){any_obj(self)});
 			_loc5_++;
 		}
 		State_dispatchEnterState((State *)_loc3_);
@@ -4776,9 +4823,6 @@ void UIComponent_notifyStyleChangeInChildren(UIComponent *self, const char *para
 
 bool UIComponent_initThemeColor(UIComponent *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any _loc2_ = ANY_NULL;
 	Number _loc3_ = NAN;
 	Number _loc4_ = NAN;
@@ -4829,9 +4873,9 @@ bool UIComponent_initThemeColor(UIComponent *self)
 		if (((any_strict_eq(_loc2_, any_obj(NULL)) || !(V_IStyleManager_isValidStyleValue(UIComponent_get_styleManager(self), _loc2_)))) && ((any_to_bool(_loc1_) && !(as3_is_ISimpleStyleClient(any_to_inst(_loc1_)))))) {
 			_loc8_ = (any_is_str(_loc1_) ? any_obj(V_IStyleManager2_getMergedStyleDeclaration(UIComponent_get_styleManager(self), AS3_CAT(".", any_to_str(_loc1_)))) : _loc1_);
 			if (any_to_bool(_loc8_)) {
-				_loc2_ = dyn_callv_site(&_ds1, &UIComponent_class, _loc8_, "getStyle", 1, (Any[]){any_str("themeColor")});
-				_loc3_ = any_to_num(dyn_callv_site(&_ds2, &UIComponent_class, _loc8_, "getStyle", 1, (Any[]){any_str("rollOverColor")}));
-				_loc4_ = any_to_num(dyn_callv_site(&_ds3, &UIComponent_class, _loc8_, "getStyle", 1, (Any[]){any_str("selectionColor")}));
+				_loc2_ = dyn_callv_site(&_dx46, &UIComponent_class, _loc8_, "getStyle", 1, (Any[]){any_str("themeColor")});
+				_loc3_ = any_to_num(dyn_callv_site(&_dx47, &UIComponent_class, _loc8_, "getStyle", 1, (Any[]){any_str("rollOverColor")}));
+				_loc4_ = any_to_num(dyn_callv_site(&_dx48, &UIComponent_class, _loc8_, "getStyle", 1, (Any[]){any_str("selectionColor")}));
 			}
 		}
 		if (any_strict_eq(_loc2_, any_obj(NULL)) || !(V_IStyleManager_isValidStyleValue(UIComponent_get_styleManager(self), _loc2_))) {
@@ -4882,26 +4926,6 @@ void UIComponent_setThemeColor(UIComponent *self, Any param1)
 
 UITextFormat *UIComponent_determineTextFormatFromStyles(UIComponent *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
 	const char *_loc2_ = NULL;
 	const char *_loc3_ = NULL;
 	UITextFormat *_loc1_ = NULL;
@@ -4911,36 +4935,36 @@ UITextFormat *UIComponent_determineTextFormatFromStyles(UIComponent *self)
 	_loc3_ = NULL;
 	_loc1_ = self->cachedTextFormat;
 	if (!(_loc1_ != NULL)) {
-		_loc2_ = StringUtil_trimArrayElements(any_coerce_str(dyn_get_site(&_ds1, &UIComponent_class, self->_inheritingStyles, "fontFamily")), ",");
+		_loc2_ = StringUtil_trimArrayElements(any_coerce_str(dyn_get_site(&_dx49, &UIComponent_class, self->_inheritingStyles, "fontFamily")), ",");
 		_loc1_ = (_t1 = UIComponent_getNonNullSystemManager((UIComponent *)self), UITextFormat_new(_t1, _loc2_, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 		UITextFormat_set_moduleFactory(_loc1_, UIComponent_get_moduleFactory(self));
-		_loc3_ = any_coerce_str(dyn_get_site(&_ds2, &UIComponent_class, self->_inheritingStyles, "textAlign"));
+		_loc3_ = any_coerce_str(dyn_get_site(&_dx50, &UIComponent_class, self->_inheritingStyles, "textAlign"));
 		if (as3_streq(_loc3_, "start")) {
 			_loc3_ = TextFormatAlign_LEFT;
 		} else if (as3_streq(_loc3_, "end")) {
 			_loc3_ = TextFormatAlign_RIGHT;
 		}
 		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->align, _loc3_);
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->bold, any_bool(as3_streq(any_to_str(dyn_get_site(&_ds3, &UIComponent_class, self->_inheritingStyles, "fontWeight")), "bold")));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->color, (UIComponent_get_enabled(self) ? dyn_get_site(&_ds4, &UIComponent_class, self->_inheritingStyles, "color") : dyn_get_site(&_ds5, &UIComponent_class, self->_inheritingStyles, "disabledColor")));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->bold, any_bool(as3_streq(any_to_str(dyn_get_site(&_dx51, &UIComponent_class, self->_inheritingStyles, "fontWeight")), "bold")));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->color, (UIComponent_get_enabled(self) ? dyn_get_site(&_dx52, &UIComponent_class, self->_inheritingStyles, "color") : dyn_get_site(&_dx53, &UIComponent_class, self->_inheritingStyles, "disabledColor")));
 		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->font, _loc2_);
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->indent, dyn_get_site(&_ds6, &UIComponent_class, self->_inheritingStyles, "textIndent"));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->italic, any_bool(as3_streq(any_to_str(dyn_get_site(&_ds7, &UIComponent_class, self->_inheritingStyles, "fontStyle")), "italic")));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->kerning, dyn_get_site(&_ds8, &UIComponent_class, self->_inheritingStyles, "kerning"));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->leading, dyn_get_site(&_ds9, &UIComponent_class, self->_nonInheritingStyles, "leading"));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->leftMargin, dyn_get_site(&_ds10, &UIComponent_class, self->_nonInheritingStyles, "paddingLeft"));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->letterSpacing, dyn_get_site(&_ds11, &UIComponent_class, self->_inheritingStyles, "letterSpacing"));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->rightMargin, dyn_get_site(&_ds12, &UIComponent_class, self->_nonInheritingStyles, "paddingRight"));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->size, dyn_get_site(&_ds13, &UIComponent_class, self->_inheritingStyles, "fontSize"));
-		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->underline, any_bool(as3_streq(any_to_str(dyn_get_site(&_ds14, &UIComponent_class, self->_nonInheritingStyles, "textDecoration")), "underline")));
-		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->antiAliasType, any_coerce_str(dyn_get_site(&_ds15, &UIComponent_class, self->_inheritingStyles, "fontAntiAliasType")));
-		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->gridFitType, any_coerce_str(dyn_get_site(&_ds16, &UIComponent_class, self->_inheritingStyles, "fontGridFitType")));
-		AS3_NN(UITextFormat *, _loc1_)->sharpness = any_to_num(dyn_get_site(&_ds17, &UIComponent_class, self->_inheritingStyles, "fontSharpness"));
-		AS3_NN(UITextFormat *, _loc1_)->thickness = any_to_num(dyn_get_site(&_ds18, &UIComponent_class, self->_inheritingStyles, "fontThickness"));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->indent, dyn_get_site(&_dx54, &UIComponent_class, self->_inheritingStyles, "textIndent"));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->italic, any_bool(as3_streq(any_to_str(dyn_get_site(&_dx55, &UIComponent_class, self->_inheritingStyles, "fontStyle")), "italic")));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->kerning, dyn_get_site(&_dx56, &UIComponent_class, self->_inheritingStyles, "kerning"));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->leading, dyn_get_site(&_dx57, &UIComponent_class, self->_nonInheritingStyles, "leading"));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->leftMargin, dyn_get_site(&_dx58, &UIComponent_class, self->_nonInheritingStyles, "paddingLeft"));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->letterSpacing, dyn_get_site(&_dx59, &UIComponent_class, self->_inheritingStyles, "letterSpacing"));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->rightMargin, dyn_get_site(&_dx60, &UIComponent_class, self->_nonInheritingStyles, "paddingRight"));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->size, dyn_get_site(&_dx61, &UIComponent_class, self->_inheritingStyles, "fontSize"));
+		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->underline, any_bool(as3_streq(any_to_str(dyn_get_site(&_dx62, &UIComponent_class, self->_nonInheritingStyles, "textDecoration")), "underline")));
+		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->antiAliasType, any_coerce_str(dyn_get_site(&_dx63, &UIComponent_class, self->_inheritingStyles, "fontAntiAliasType")));
+		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->gridFitType, any_coerce_str(dyn_get_site(&_dx64, &UIComponent_class, self->_inheritingStyles, "fontGridFitType")));
+		AS3_NN(UITextFormat *, _loc1_)->sharpness = any_to_num(dyn_get_site(&_dx65, &UIComponent_class, self->_inheritingStyles, "fontSharpness"));
+		AS3_NN(UITextFormat *, _loc1_)->thickness = any_to_num(dyn_get_site(&_dx66, &UIComponent_class, self->_inheritingStyles, "fontThickness"));
 		AS3_NN(UITextFormat *, _loc1_)->useFTE = (as3_streq(UIComponent_getTextFieldClassName((UIComponent *)self), "mx.core::UIFTETextField") || as3_streq(UIComponent_getTextInputClassName((UIComponent *)self), "mx.controls::MXFTETextInput"));
 		if (AS3_NN(UITextFormat *, _loc1_)->useFTE) {
-			AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->direction, any_coerce_str(dyn_get_site(&_ds19, &UIComponent_class, self->_inheritingStyles, "direction")));
-			AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->locale, any_coerce_str(dyn_get_site(&_ds20, &UIComponent_class, self->_inheritingStyles, "locale")));
+			AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->direction, any_coerce_str(dyn_get_site(&_dx67, &UIComponent_class, self->_inheritingStyles, "direction")));
+			AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->locale, any_coerce_str(dyn_get_site(&_dx68, &UIComponent_class, self->_inheritingStyles, "locale")));
 		}
 		AS3_STORE_WB(UITextFormat *, self->cachedTextFormat, _loc1_);
 	}
@@ -5050,7 +5074,6 @@ void UIComponent_set_isEffectStarted(UIComponent *self, bool param1)
 
 void UIComponent_effectStarted(UIComponent *self, void *param1)
 {
-	static As3DynSite _ds1;
 	const char *_loc4_ = NULL;
 	As3List *_loc2_ = NULL;
 	int32_t _loc3_ = 0;
@@ -5064,7 +5087,7 @@ void UIComponent_effectStarted(UIComponent *self, void *param1)
 		if (any_eq(dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc4_)), ANY_UNDEF)) {
 			dyn_index_set_in(&UIComponent_class, self->_affectedProperties, any_str(_loc4_), any_obj(List_new()));
 		}
-		dyn_callv_site(&_ds1, &UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc4_)), "push", 1, (Any[]){any_obj(param1)});
+		dyn_callv_site(&_dx69, &UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc4_)), "push", 1, (Any[]){any_obj(param1)});
 		_loc3_++;
 	}
 	UIComponent_set_isEffectStarted(self, true);
@@ -5084,14 +5107,13 @@ void UIComponent_effectFinished(UIComponent *self, void *param1)
 
 void UIComponent_endEffectsStarted(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
 	_loc1_ = (int32_t)(AS3_NN(As3List *, self->_effectsStarted)->length);
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
-		dyn_callv_site(&_ds1, &UIComponent_class, List_get(self->_effectsStarted, _loc2_), "end", 0, NULL);
+		dyn_callv_site(&_dx70, &UIComponent_class, List_get(self->_effectsStarted, _loc2_), "end", 0, NULL);
 		_loc2_++;
 	}
 }
@@ -5106,9 +5128,6 @@ void UIComponent_updateCompleteHandler(UIComponent *self, FlexEvent *param1)
 
 void UIComponent_processEffectFinished(UIComponent *self, As3List *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _loc3_ = 0;
 	void *_loc4_ = NULL;
 	void *_loc5_ = NULL;
@@ -5139,14 +5158,14 @@ void UIComponent_processEffectFinished(UIComponent *self, As3List *param1)
 					_loc8_ = any_coerce_str(List_get(_loc6_, _loc7_));
 					if (!any_eq(dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), ANY_UNDEF)) {
 						_loc9_ = 0;
-						while (_loc9_ < any_to_num(dyn_get_site(&_ds1, &UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), "length"))) {
+						while (_loc9_ < any_to_num(dyn_get_site(&_dx71, &UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), "length"))) {
 							if (any_eq(dyn_index_in(&UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), any_num(_loc9_)), any_obj(_loc4_))) {
-								dyn_callv_site(&_ds2, &UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), "splice", 2, (Any[]){any_num(_loc9_), any_num(1)});
+								dyn_callv_site(&_dx72, &UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), "splice", 2, (Any[]){any_num(_loc9_), any_num(1)});
 								break;
 							}
 							_loc9_++;
 						}
-						if (any_eq(dyn_get_site(&_ds3, &UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), "length"), any_num(0))) {
+						if (any_eq(dyn_get_site(&_dx73, &UIComponent_class, dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), "length"), any_num(0))) {
 							dyn_delete(self->_affectedProperties, any_str(_loc8_));
 						}
 					}
@@ -5215,10 +5234,6 @@ void UIComponent_createReferenceOnParentDocument(UIComponent *self, void *param1
 
 void UIComponent_deleteReferenceOnParentDocument(UIComponent *self, void *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	As3List *_loc2_ = NULL;
 	Any _loc3_ = ANY_NULL;
 	As3List *_loc4_ = NULL;
@@ -5258,15 +5273,15 @@ void UIComponent_deleteReferenceOnParentDocument(UIComponent *self, void *param1
 				List_push(AS3_NN(As3List *, _loc4_), _loc3_);
 				_loc6_++;
 			}
-			dyn_callv_site(&_ds1, &UIComponent_class, _loc3_, "splice", 2, (Any[]){List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ - 1))), any_num(1)});
+			dyn_callv_site(&_dx74, &UIComponent_class, _loc3_, "splice", 2, (Any[]){List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ - 1))), any_num(1)});
 			_loc7_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1));
 			while (_loc7_ > 0) {
-				if (any_eq(dyn_get_site(&_ds2, &UIComponent_class, List_get(_loc4_, AS3_INT(_loc7_)), "length"), any_num(0))) {
-					dyn_callv_site(&_ds3, &UIComponent_class, List_get(_loc4_, AS3_INT((_loc7_ - 1))), "splice", 2, (Any[]){List_get(_loc2_, AS3_INT(_loc7_)), any_num(1)});
+				if (any_eq(dyn_get_site(&_dx75, &UIComponent_class, List_get(_loc4_, AS3_INT(_loc7_)), "length"), any_num(0))) {
+					dyn_callv_site(&_dx76, &UIComponent_class, List_get(_loc4_, AS3_INT((_loc7_ - 1))), "splice", 2, (Any[]){List_get(_loc2_, AS3_INT(_loc7_)), any_num(1)});
 				}
 				_loc7_--;
 			}
-			if (((int64_t)(AS3_NN(As3List *, _loc4_)->length) > (int64_t)0) && any_eq(dyn_get_site(&_ds4, &UIComponent_class, List_get(_loc4_, 0), "length"), any_num(0))) {
+			if (((int64_t)(AS3_NN(As3List *, _loc4_)->length) > (int64_t)0) && any_eq(dyn_get_site(&_dx77, &UIComponent_class, List_get(_loc4_, 0), "length"), any_num(0))) {
 				dyn_index_set_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self)), any_obj(NULL));
 			} else if (V_IEventDispatcher_hasEventListener(param1, "propertyChange")) {
 				_loc9_ = PropertyChangeEvent_createUpdateEvent(any_obj(param1), any_str(UIComponent_get_id(self)), dyn_index_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self))), dyn_index_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self))));
@@ -5278,7 +5293,6 @@ void UIComponent_deleteReferenceOnParentDocument(UIComponent *self, void *param1
 
 Any UIComponent_getRepeaterItem(UIComponent *self, int32_t param1)
 {
-	static As3DynSite _ds1;
 	As3List *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = UIComponent_get_repeaters(self);
@@ -5288,7 +5302,7 @@ Any UIComponent_getRepeaterItem(UIComponent *self, int32_t param1)
 	if (param1 == (-1)) {
 		param1 = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc2_)->length) - 1));
 	}
-	return dyn_callv_site(&_ds1, &UIComponent_class, List_get(_loc2_, param1), "getItemAt", 1, (Any[]){List_get(UIComponent_get_repeaterIndices(self), param1)});
+	return dyn_callv_site(&_dx78, &UIComponent_class, List_get(_loc2_, param1), "getItemAt", 1, (Any[]){List_get(UIComponent_get_repeaterIndices(self), param1)});
 	return ANY_NULL;
 }
 
@@ -5311,8 +5325,6 @@ void UIComponent_finishPrint(UIComponent *self, Any param1, void *param2)
 
 void UIComponent_callLaterDispatcher(UIComponent *self, Event *volatile param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	DynamicEvent *volatile callLaterErrorEvent = NULL;
 	Event *volatile event = NULL;
 	AS3_SELF(self);
@@ -5334,8 +5346,8 @@ void UIComponent_callLaterDispatcher(UIComponent *self, Event *volatile param1)
 				Error *e = ((Error *)any_to_obj(_try1.error));
 				(void)e;
 				callLaterErrorEvent = DynamicEvent_new("callLaterError", false, false);
-				dyn_set_site(&_ds1, &UIComponent_class, any_obj(callLaterErrorEvent), "error", any_obj(e));
-				dyn_set_site(&_ds2, &UIComponent_class, any_obj(callLaterErrorEvent), "source", any_obj(self));
+				dyn_set_site(&_dx79, &UIComponent_class, any_obj(callLaterErrorEvent), "error", any_obj(e));
+				dyn_set_site(&_dx80, &UIComponent_class, any_obj(callLaterErrorEvent), "source", any_obj(self));
 				V_IEventDispatcher_dispatchEvent(UIComponent_get_systemManager(self), (Event *)callLaterErrorEvent);
 			}
 			else
@@ -5349,7 +5361,6 @@ void UIComponent_callLaterDispatcher(UIComponent *self, Event *volatile param1)
 
 void UIComponent_callLaterDispatcher2(UIComponent *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	MethodQueueElement *_loc6_ = NULL;
 	void *_loc2_ = NULL;
 	As3List *_loc3_ = NULL;
@@ -5372,7 +5383,7 @@ void UIComponent_callLaterDispatcher2(UIComponent *self, Event *param1)
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		_loc6_ = ((MethodQueueElement *)any_cast(List_get(_loc3_, _loc5_), &MethodQueueElement_class));
-		dyn_callv_site(&_ds1, &UIComponent_class, AS3_NN(MethodQueueElement *, _loc6_)->method, "apply", 2, (Any[]){any_obj(NULL), any_obj(AS3_NN(MethodQueueElement *, _loc6_)->args)});
+		dyn_callv_site(&_dx81, &UIComponent_class, AS3_NN(MethodQueueElement *, _loc6_)->method, "apply", 2, (Any[]){any_obj(NULL), any_obj(AS3_NN(MethodQueueElement *, _loc6_)->args)});
 		_loc5_++;
 	}
 }
@@ -5557,7 +5568,6 @@ void UIComponent_layer_PropertyChange(UIComponent *self, PropertyChangeEvent *pa
 
 void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEvent *param1)
 {
-	static As3DynSite _ds1;
 	const char *_loc3_ = NULL;
 	ValidationResult *_loc4_ = NULL;
 	int32_t _loc5_ = 0;
@@ -5601,7 +5611,7 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 				_loc5_++;
 			}
 		} else if ((AS3_NN(ValidationResultEvent *, param1)->results != NULL) && ((int64_t)(AS3_NN(As3List *, AS3_NN(ValidationResultEvent *, param1)->results)->length) > (int64_t)0)) {
-			_loc3_ = any_coerce_str(dyn_get_site(&_ds1, &UIComponent_class, List_get(AS3_NN(ValidationResultEvent *, param1)->results, 0), "errorMessage"));
+			_loc3_ = any_coerce_str(dyn_get_site(&_dx82, &UIComponent_class, List_get(AS3_NN(ValidationResultEvent *, param1)->results, 0), "errorMessage"));
 		}
 		if (as3_str_truthy(_loc3_) && (_loc2_ != (-1))) {
 			List_set(self->errorArray, _loc2_, any_str(_loc3_));
@@ -5683,7 +5693,6 @@ void *UIComponent_getFontContext(UIComponent *self, const char *param1, bool par
 
 Any UIComponent_createInFontContext(UIComponent *self, const void *param1)
 {
-	static As3DynSite _ds1;
 	const char *_loc2_ = NULL;
 	const char *_loc3_ = NULL;
 	const char *_loc4_ = NULL;
@@ -5714,7 +5723,7 @@ Any UIComponent_createInFontContext(UIComponent *self, const void *param1)
 		_loc9_ = as3_newv(param1, 0, NULL);
 	}
 	if (as3_streq(_loc7_, "mx.core::UIFTETextField")) {
-		dyn_set_site(&_ds1, &UIComponent_class, _loc9_, "fontContext", any_obj(_loc8_));
+		dyn_set_site(&_dx83, &UIComponent_class, _loc9_, "fontContext", any_obj(_loc8_));
 	}
 	return _loc9_;
 	return ANY_NULL;
@@ -5781,10 +5790,9 @@ bool UIComponent_hasFontContextChanged(UIComponent *self)
 
 Any UIComponent_createAutomationIDPart(UIComponent *self, void *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return dyn_callv_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "createAutomationIDPart", 1, (Any[]){any_obj(param1)});
+		return dyn_callv_site(&_dx84, &UIComponent_class, UIComponent_get_automationDelegate(self), "createAutomationIDPart", 1, (Any[]){any_obj(param1)});
 	}
 	return any_obj(NULL);
 	return ANY_NULL;
@@ -5792,10 +5800,9 @@ Any UIComponent_createAutomationIDPart(UIComponent *self, void *param1)
 
 Any UIComponent_createAutomationIDPartWithRequiredProperties(UIComponent *self, void *param1, As3List *param2)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return dyn_callv_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "createAutomationIDPartWithRequiredProperties", 2, (Any[]){any_obj(param1), any_obj(param2)});
+		return dyn_callv_site(&_dx85, &UIComponent_class, UIComponent_get_automationDelegate(self), "createAutomationIDPartWithRequiredProperties", 2, (Any[]){any_obj(param1), any_obj(param2)});
 	}
 	return any_obj(NULL);
 	return ANY_NULL;
@@ -5803,10 +5810,9 @@ Any UIComponent_createAutomationIDPartWithRequiredProperties(UIComponent *self, 
 
 As3List *UIComponent_resolveAutomationIDPart(UIComponent *self, Any param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "resolveAutomationIDPart", 1, (Any[]){param1})));
+		return ((As3List *)any_to_obj(dyn_callv_site(&_dx86, &UIComponent_class, UIComponent_get_automationDelegate(self), "resolveAutomationIDPart", 1, (Any[]){param1})));
 	}
 	return List_new();
 	return NULL;
@@ -5814,10 +5820,9 @@ As3List *UIComponent_resolveAutomationIDPart(UIComponent *self, Any param1)
 
 void *UIComponent_getAutomationChildAt(UIComponent *self, int32_t param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return ((void *)any_to_obj(dyn_callv_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "getAutomationChildAt", 1, (Any[]){any_num(param1)})));
+		return ((void *)any_to_obj(dyn_callv_site(&_dx87, &UIComponent_class, UIComponent_get_automationDelegate(self), "getAutomationChildAt", 1, (Any[]){any_num(param1)})));
 	}
 	return NULL;
 	return NULL;
@@ -5825,10 +5830,9 @@ void *UIComponent_getAutomationChildAt(UIComponent *self, int32_t param1)
 
 As3List *UIComponent_getAutomationChildren(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "getAutomationChildren", 0, NULL)));
+		return ((As3List *)any_to_obj(dyn_callv_site(&_dx88, &UIComponent_class, UIComponent_get_automationDelegate(self), "getAutomationChildren", 0, NULL)));
 	}
 	return NULL;
 	return NULL;
@@ -5836,10 +5840,9 @@ As3List *UIComponent_getAutomationChildren(UIComponent *self)
 
 int32_t UIComponent_get_numAutomationChildren(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return AS3_INT(any_to_num(dyn_get_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "numAutomationChildren")));
+		return AS3_INT(any_to_num(dyn_get_site(&_dx89, &UIComponent_class, UIComponent_get_automationDelegate(self), "numAutomationChildren")));
 	}
 	return 0;
 	return 0;
@@ -5847,10 +5850,9 @@ int32_t UIComponent_get_numAutomationChildren(UIComponent *self)
 
 Any UIComponent_get_automationTabularData(UIComponent *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return dyn_get_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "automationTabularData");
+		return dyn_get_site(&_dx90, &UIComponent_class, UIComponent_get_automationDelegate(self), "automationTabularData");
 	}
 	return any_obj(NULL);
 	return ANY_NULL;
@@ -5886,10 +5888,9 @@ bool UIComponent_get_automationVisible(UIComponent *self)
 
 bool UIComponent_replayAutomatableEvent(UIComponent *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (any_to_bool(UIComponent_get_automationDelegate(self))) {
-		return any_to_bool(dyn_callv_site(&_ds1, &UIComponent_class, UIComponent_get_automationDelegate(self), "replayAutomatableEvent", 1, (Any[]){any_obj(param1)}));
+		return any_to_bool(dyn_callv_site(&_dx91, &UIComponent_class, UIComponent_get_automationDelegate(self), "replayAutomatableEvent", 1, (Any[]){any_obj(param1)}));
 	}
 	return false;
 	return false;
@@ -5902,6 +5903,7 @@ Rectangle *UIComponent_getVisibleRect(UIComponent *self, DisplayObject *param1)
 	Rectangle *_loc4_ = NULL;
 	DisplayObject *_loc5_ = NULL;
 	Rectangle *_loc6_ = NULL;
+	Point *_t1;
 	AS3_SELF(self);
 	if (!(param1 != NULL)) {
 		param1 = ((DisplayObject *)as3_cast((void *)(UIComponent_get_systemManager(self)), &DisplayObject_class));
@@ -5927,7 +5929,9 @@ Rectangle *UIComponent_getVisibleRect(UIComponent *self, DisplayObject *param1)
 		}
 		if ((_loc5_ != NULL) && (AS3_NN(DisplayObject *, _loc5_)->scrollRect != NULL)) {
 			_loc6_ = Rectangle_clone((Rectangle *)(AS3_NN(DisplayObject *, _loc5_)->scrollRect));
-			_loc3_ = V_DisplayObject_localToGlobal(_loc5_, (Point[]){Rectangle_get_topLeft(_loc6_)});
+			_t1 = as3_alloc(sizeof(Point));
+			*_t1 = Rectangle_get_topLeft(_loc6_);
+			_loc3_ = V_DisplayObject_localToGlobal(_loc5_, _t1);
 			_loc6_->x = _loc3_->x;
 			_loc6_->y = _loc3_->y;
 			_loc4_ = Rectangle_intersection((Rectangle *)_loc4_, (const Rectangle *)_loc6_);
