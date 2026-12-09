@@ -11,7 +11,7 @@ static void key_is(int code, int current)
 	}
 }
 
-/* as2c-base: 7db2ba92889f */
+/* as2c-base: 09ccf572aee4 */
 void MainMenu_update(MainMenu *self)
 {
 	enum { CODE_X = 88, CODE_ESCAPE = 27 };
