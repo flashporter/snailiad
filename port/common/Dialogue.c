@@ -1,7 +1,7 @@
 /* Snailiad: the snails of the town name the keys of a keyboard; here they name this console's buttons. */
 #include "game/game.h"
 
-/* as2c-base: 474f1ce9690c */
+/* as2c-base: db56eef82292 */
 void Dialogue_start(Dialogue *self, const char *param1, int32_t param2, bool param3, Number param4, int32_t param5)
 {
 	static const char *const said[][2] = {

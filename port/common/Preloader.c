@@ -2,7 +2,7 @@
    Newgrounds can do that) and its own menu waits for a touch. */
 #include "game/game.h"
 
-/* as2c-base: 0778b38a2e7f */
+/* as2c-base: 574c84f8aac3 */
 void Preloader_ctor(Preloader *self)
 {
 	Preloader_ctor__base(self);
