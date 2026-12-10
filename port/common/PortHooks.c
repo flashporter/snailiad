@@ -221,6 +221,7 @@ static uint32_t card(BitmapData *dst, bool slug)
 static void weapons(BitmapData *dst, Player *p, uint32_t color)
 {
 	static const char *const ids[3] = {"#gun0", "#gun1", "#gun2"}, *const names[3] = {"PEA SHOOTER", "BOOMERANG", "RAINBOW WAVE"};
+	static const char *const name_ids[3] = {"port.weapon_pea", "port.weapon_boomerang", "port.weapon_rainbow"};
 	int now = Player_getCurrentWeapon(p);
 	for (int i = 0; i < 3; i++) {
 		int x = 108 + i * 35;
@@ -228,7 +229,7 @@ static void weapons(BitmapData *dst, Player *p, uint32_t color)
 			continue;
 		}
 		bool lit = PortHooks_touchArea(x, 205, 35, 35, ids[i]), on = now == i;
-		text(dst, 16, 82 + i * 8, 90, names[i], 10, on ? WHITE : 0xFFA8BCC4u, "left");
+		text(dst, 16, 82 + i * 8, 90, PORT_TEXT_ID(name_ids[i], names[i]), 10, on ? WHITE : 0xFFA8BCC4u, "left");
 		field(dst, x, 206, 34, 32, color, on || lit);
 		PortHooks_picture(dst, weapon_picture(i), x + 1, 214, 1, on ? 1 : 0.6);
 		if (tapped(lit, ids[i]) && !on) {
@@ -241,11 +242,15 @@ static void abilities(BitmapData *dst, Player *p)
 {
 	bool slug = p->_slugMode;
 	const struct { const char *name; bool has; } shells[4] = {
-		{slug ? "NORMAL SLUG" : "NORMAL SHELL", true}, {slug ? "ICE SLUG" : "ICE SHELL", Player_isIcy(p)},
-		{slug ? "GRAVITY SLUG" : "GRAVITY SHELL", Player_hasGravityJump(p)}, {slug ? "FULL POWER SLUG" : "FULL METAL SHELL", Player_hasArmor(p)},
+		{slug ? PORT_TEXT("normal_slug", "NORMAL SLUG") : PORT_TEXT("normal_shell", "NORMAL SHELL"), true},
+		{slug ? PORT_TEXT("ice_slug", "ICE SLUG") : PORT_TEXT("ice_shell", "ICE SHELL"), Player_isIcy(p)},
+		{slug ? PORT_TEXT("gravity_slug", "GRAVITY SLUG") : PORT_TEXT("gravity_shell", "GRAVITY SHELL"), Player_hasGravityJump(p)},
+		{slug ? PORT_TEXT("full_power_slug", "FULL POWER SLUG") : PORT_TEXT("full_metal_shell", "FULL METAL SHELL"), Player_hasArmor(p)},
 	}, others[5] = {
-		{"SHELL SHIELD", !slug && Player_getHasShellShield(p)}, {"HIGH JUMP", Player_hasHighJump(p)}, {"RAPID FIRE", Player_hasTurbo(p)},
-		{"DEVASTATOR", Player_getHasDevastator(p)}, {"GRAVITY SHOCK", Player_hasGravityShock(p)},
+		{PORT_TEXT("shell_shield", "SHELL SHIELD"), !slug && Player_getHasShellShield(p)},
+		{PORT_TEXT("high_jump", "HIGH JUMP"), Player_hasHighJump(p)}, {PORT_TEXT("rapid_fire", "RAPID FIRE"), Player_hasTurbo(p)},
+		{PORT_TEXT("devastator", "DEVASTATOR"), Player_getHasDevastator(p)},
+		{PORT_TEXT("gravity_shock", "GRAVITY SHOCK"), Player_hasGravityShock(p)},
 	};
 	for (int i = 0; i < 4; i++) {
 		if (shells[i].has) {
@@ -262,43 +267,45 @@ static void abilities(BitmapData *dst, Player *p)
 static void play_screen(BitmapData *dst)
 {
 	static const char *const areas[8] = {"SNAIL TOWN", "MARE CARELIA", "SPIRALIS SILERE", "AMASTRIDA ABYSSUS", "LUX LIRATA", "???", "SHRINE OF IRIS", "BOSS RUSH"};
+	static const char *const area_ids[8] = {"port.area0", "port.area1", "port.area2", "port.area3", "port.area4", "port.area5", "port.area6",
+		"port.area7"};
 	Player *p = PlayState_player;
 	char line[64];
 	uint32_t color = card(dst, p->_slugMode);
-	text(dst, 16, 45, 90, p->_slugMode ? "SLUGGY SLUG" : "SNAILY SNAIL", 10, WHITE, "left");
+	text(dst, 16, 45, 90, p->_slugMode ? PORT_TEXT("sluggy", "SLUGGY SLUG") : PORT_TEXT("snaily", "SNAILY SNAIL"), 10, WHITE, "left");
 	weapons(dst, p, color);
 	abilities(dst, p);
 	PortHooks_rect(dst, MAP_X, MAP_Y, COLS * ROOM, ROWS * ROOM, UNKNOWN);
 	if (PlayState_bossRush) {
-		text(dst, MAP_X, 80, COLS * ROOM, "BOSS RUSH", 20, WHITE, "center");
+		text(dst, MAP_X, 80, COLS * ROOM, PORT_TEXT("boss_rush", "BOSS RUSH"), 20, WHITE, "center");
 		text(dst, MAP_X, 110, COLS * ROOM, BossRushTimer_getTime(PlayState_bossRushTimer), 20, WHITE, "center");
 	} else if (PlayState_hideMiniMap) { /* a choice in the game's options */
-		text(dst, MAP_X, 106, COLS * ROOM, "THE MAP IS HIDDEN", 10, DIM, "center");
+		text(dst, MAP_X, 106, COLS * ROOM, PORT_TEXT("map_hidden", "THE MAP IS HIDDEN"), 10, DIM, "center");
 	} else if (PlayState_miniMap != NULL) {
 		draw_map(dst, PlayState_miniMap, color);
 	}
 	int area = PlayState_area;
-	text(dst, 6, 3, 220, area >= 0 && area < 8 ? areas[area] : "", 20, WHITE, "left");
+	text(dst, 6, 3, 220, area >= 0 && area < 8 ? PORT_TEXT_ID(area_ids[area], areas[area]) : "", 20, WHITE, "left");
 	if (!PlayState_hideTab) { /* the other one: "hide bottom keys" */
 		if (Player_hasAnyWeapon(p)) {
-			text(dst, 200, 3, 115, "A JUMP   B SHOOT", 10, WHITE, "right");
-			text(dst, 200, 12, 115, "R STAND   X WEAPON", 10, WHITE, "right");
+			text(dst, 200, 3, 115, PORT_TEXT("keys_shoot", "A JUMP   B SHOOT"), 10, WHITE, "right");
+			text(dst, 200, 12, 115, PORT_TEXT("keys_weapon", "R STAND   X WEAPON"), 10, WHITE, "right");
 		} else {
-			text(dst, 200, 7, 115, "A JUMP   DOWN HIDE", 10, WHITE, "right");
+			text(dst, 200, 7, 115, PORT_TEXT("keys_hide", "A JUMP   DOWN HIDE"), 10, WHITE, "right");
 		}
 	}
 	if (!PlayState_bossRush) {
 		text(dst, 214, 205, 60, GameTimeDisplay_format(ShadowNumber_get_value(p->gameTime)), 10, WHITE, "left");
-		snprintf(line, sizeof line, "ITEMS %d%%", (int)Player_getPercentComplete(p));
+		snprintf(line, sizeof line, PORT_TEXT("items", "ITEMS %d%%"), (int)Player_getPercentComplete(p));
 		text(dst, 214, 213, 60, line, 10, WHITE, "left");
-		snprintf(line, sizeof line, "MAP %d%%", PlayState_miniMap != NULL ? (int)(PlayState_miniMap->_totalKnown * 100 / MiniMap_MAX_KNOWN) : 0);
+		snprintf(line, sizeof line, PORT_TEXT("map", "MAP %d%%"), PlayState_miniMap != NULL ? (int)(PlayState_miniMap->_totalKnown * 100 / MiniMap_MAX_KNOWN) : 0);
 		text(dst, 214, 221, 60, line, 10, WHITE, "left");
-		snprintf(line, sizeof line, "HELIX %d", (int)Player_getHelixFragments(p));
+		snprintf(line, sizeof line, PORT_TEXT("helix", "HELIX %d"), (int)Player_getHelixFragments(p));
 		text(dst, 214, 229, 60, line, 10, WHITE, "left");
 	}
 	bool lit = PortHooks_touchArea(266, 204, 54, 36, "#menu");
 	field(dst, 268, 206, 49, 32, color, lit);
-	text(dst, 268, 216, 49, "MENU", 10, WHITE, "center");
+	text(dst, 268, 216, 49, PORT_TEXT("menu", "MENU"), 10, WHITE, "center");
 	if (lit) {
 		PortHooks_key(KEY_ESCAPE);
 	}
@@ -366,8 +373,10 @@ static int width_of(const MainMenu *m, int i)
 static void controls(BitmapData *dst, MainMenu *m)
 {
 	const struct { int option; const char *name, *key; } keys[8] = {
-		{2, "JUMP", Player_JUMP_KEY}, {3, "SHOOT", Player_SHOOT_KEY}, {4, "STAND STILL", Player_STRAFE_KEY}, {25, "NEXT WEAPON", Player_WEAPON_NEXT_KEY},
-		{5, "UP", Player_UP_KEY}, {7, "DOWN", Player_DOWN_KEY}, {6, "LEFT", Player_LEFT_KEY}, {8, "RIGHT", Player_RIGHT_KEY},
+		{2, PORT_TEXT("key_jump", "JUMP"), Player_JUMP_KEY}, {3, PORT_TEXT("key_shoot", "SHOOT"), Player_SHOOT_KEY},
+		{4, PORT_TEXT("key_stand", "STAND STILL"), Player_STRAFE_KEY}, {25, PORT_TEXT("key_next", "NEXT WEAPON"), Player_WEAPON_NEXT_KEY},
+		{5, PORT_TEXT("key_up", "UP"), Player_UP_KEY}, {7, PORT_TEXT("key_down", "DOWN"), Player_DOWN_KEY},
+		{6, PORT_TEXT("key_left", "LEFT"), Player_LEFT_KEY}, {8, PORT_TEXT("key_right", "RIGHT"), Player_RIGHT_KEY},
 	};
 	char id[24];
 	/* the keys of a keyboard alone (the second set, a number for each weapon) are stepped over */
@@ -377,7 +386,7 @@ static void controls(BitmapData *dst, MainMenu *m)
 		MainMenu_setOption(m, at > before ? (at < 25 ? 25 : 30) : at > 25 ? 25 : 8, false);
 	}
 	before = m->curOption;
-	text(dst, 0, 4, 320, "CUSTOM CONTROLS", 20, WHITE, "center");
+	text(dst, 0, 4, 320, PORT_TEXT("controls", "CUSTOM CONTROLS"), 20, WHITE, "center");
 	for (int i = 0; i < 8; i++) {
 		int x = i < 4 ? 0 : 184, y = 34 + i % 4 * 35, w = i < 4 ? 184 : 136;
 		snprintf(id, sizeof id, "#key%d", i);
@@ -415,22 +424,22 @@ static void menu_screen(BitmapData *dst, MainMenu *m)
 		night(dst, m->bgColor);
 	}
 	if (!MainMenu_clickedToPlay) {
-		bool lit = line_touched(dst, 0, 0, 320, 240, "#start", "TOUCH TO PLAY!");
+		bool lit = line_touched(dst, 0, 0, 320, 240, "#start", PORT_TEXT("touch_to_play", "TOUCH TO PLAY!"));
 		if (lit) {
 			PortHooks_key(KEY_SPACE);
 		}
 		return;
 	}
 	if (m->endingShow) {
-		bool lit = line_touched(dst, 0, 0, 320, 240, "#gallery", "BACK");
+		bool lit = line_touched(dst, 0, 0, 320, 240, "#gallery", PORT_TEXT("back", "BACK"));
 		if (tapped(lit, "#gallery")) {
 			choose(m, m->curOption);
 		}
 		return;
 	}
 	if (m->isWaitingForControls) {
-		text(dst, 0, 80, 320, "PRESS A BUTTON", 20, WHITE, "center");
-		if (line_touched(dst, 0, 130, 320, 50, "#cancel", "CANCEL")) {
+		text(dst, 0, 80, 320, PORT_TEXT("press_button", "PRESS A BUTTON"), 20, WHITE, "center");
+		if (line_touched(dst, 0, 130, 320, 50, "#cancel", PORT_TEXT("cancel", "CANCEL"))) {
 			PortHooks_key(KEY_ESCAPE);
 		}
 		return;
@@ -448,9 +457,11 @@ static void menu_screen(BitmapData *dst, MainMenu *m)
 	for (int i = 0; i < n; i++) {
 		units += option_text(m, i)[0] == 0 ? 1 : 2;
 	}
-	int unit = 236 / (units > 0 ? units : 1);
+	/* before a game: the language of the texts (port/lang) below the lines, from the next start */
+	int room = PlayState_startedGame || PortHooks_languageCount() < 2 ? 240 : 204;
+	int unit = (room - 4) / (units > 0 ? units : 1);
 	unit = unit > 17 ? 17 : unit;
-	int y = (240 - units * unit) / 2, chosen = -1;
+	int y = (room - units * unit) / 2, chosen = -1;
 	for (int i = 0; i < n; i++) {
 		const char *t = option_text(m, i);
 		char id[24];
@@ -484,6 +495,9 @@ static void menu_screen(BitmapData *dst, MainMenu *m)
 		}
 		y += h;
 	}
+	if (room < 240) {
+		PortHooks_languagePicker(dst, 70, 204, 180, 22);
+	}
 	if (chosen >= 0) {
 		choose(m, chosen); /* the lines are others from now on */
 	}
@@ -501,7 +515,7 @@ bool PortHooks_drawBottom(BitmapData *dst)
 	} else {
 		spirals(dst, 240, (int)(PortHooks_frame / 2));
 		if ((PlayState_realState == PlayState_STATE_INTRO || PlayState_realState == PlayState_STATE_ENDING) &&
-			line_touched(dst, 0, 0, 320, 240, "#skip", "TOUCH TO SKIP")) {
+			line_touched(dst, 0, 0, 320, 240, "#skip", PORT_TEXT("touch_to_skip", "TOUCH TO SKIP"))) {
 			PortHooks_key(KEY_ESCAPE);
 		}
 	}
