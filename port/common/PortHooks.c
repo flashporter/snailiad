@@ -3,6 +3,7 @@
    with its stars, its lines and the two snails that glide to the line that is chosen; a touch on a line takes it.
    ADAPTATION: Flash has no second screen. */
 #include "platform/flash/port_hooks.h"
+#include "flash/text.h"
 
 static const uint32_t EDGE = 0xFF000008u, UNKNOWN = 0xFF001828u, WHITE = 0xFFFFFFFFu, DIM = 0xFF2A6078u, GOLD = 0xFFFFD860u, SEA = 0xFF003030u;
 
@@ -212,7 +213,6 @@ static uint32_t card(BitmapData *dst, bool slug)
 		spirals(c, 240, 30);
 		BitmapData_copyPixels(c, art, Rectangle_new(0, CARD_UP, CUT_X - CUT, 240), Point_new(0, 0), true);
 		BitmapData_copyPixels(c, art, Rectangle_new(CUT_X, CARD_UP, 400 - CUT_X, 240), Point_new(CUT_X - CUT, 0), true);
-		PortHooks_rect(c, 12, 45, 95, 14, BitmapData_getPixel32(art, 170, 120)); /* the name is longer than there is room */
 	}
 	BitmapData_copyPixels(dst, c, Rectangle_new(0, 0, 320, 240), Point_new(0, 0), false);
 	return BitmapData_getPixel32(c, 60, 120);
@@ -272,6 +272,12 @@ static void play_screen(BitmapData *dst)
 	Player *p = PlayState_player;
 	char line[64];
 	uint32_t color = card(dst, p->_slugMode);
+	/* the card's headings: the game's picture printed them in English; port/assets has it without them (its underlines
+	   stay), so each language writes its own */
+	text(dst, 14, 33, 90, PORT_TEXT("card_name", "NAME"), 10, WHITE, "left");
+	text(dst, 14, 73, 90, PORT_TEXT("card_weapon", "WEAPON"), 10, WHITE, "left");
+	text(dst, 14, 123, 90, p->_slugMode ? PORT_TEXT("card_body", "BODY") : PORT_TEXT("card_shell", "SHELL"), 10, WHITE, "left");
+	text(dst, 14, 177, 90, PORT_TEXT("card_ability", "ABILITY"), 10, WHITE, "left");
 	text(dst, 16, 45, 90, p->_slugMode ? PORT_TEXT("sluggy", "SLUGGY SLUG") : PORT_TEXT("snaily", "SNAILY SNAIL"), 10, WHITE, "left");
 	weapons(dst, p, color);
 	abilities(dst, p);
@@ -285,7 +291,12 @@ static void play_screen(BitmapData *dst)
 		draw_map(dst, PlayState_miniMap, color);
 	}
 	int area = PlayState_area;
-	text(dst, 6, 3, 220, area >= 0 && area < 8 ? PORT_TEXT_ID(area_ids[area], areas[area]) : "", 20, WHITE, "left");
+	const char *area_name = area >= 0 && area < 8 ? PORT_TEXT_ID(area_ids[area], areas[area]) : "";
+	/* the area's name and the keys share the top line: a name longer than its room (SALYANGOZ KASABASI) is written
+	   smaller, not over the keys */
+	int room = PlayState_hideTab ? 308 : 190;
+	bool big = TextRender_advanceText(FONT, 20, area_name) <= room;
+	text(dst, 6, big ? 3 : 8, room, area_name, big ? 20 : 10, WHITE, "left");
 	if (!PlayState_hideTab) { /* the other one: "hide bottom keys" */
 		if (Player_hasAnyWeapon(p)) {
 			text(dst, 200, 3, 115, PORT_TEXT("keys_shoot", "A JUMP   B SHOOT"), 10, WHITE, "right");

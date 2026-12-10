@@ -1,7 +1,49 @@
 {
  "name": "Français",
- "why": "Snailiad in Français (tools/as2c/lang.py): the menus, the intro, the items, the pause and the lower screen; the snails' talk is the English one. MainMenu.addOption compares its text with \"LOAD GAME\" and \"RETURN TO GAME\": addOption#2/#3 have the same words as makeMainOptions.",
+ "why": "Snailiad in Français (tools/as2c/lang.py): the menus, the intro, the items, the pause and the lower screen, the snails' talk, the items, saving, the ending and the credits. MainMenu.addOption compares its text with \"LOAD GAME\" and \"RETURN TO GAME\": addOption#2/#3 have the same words as makeMainOptions.",
  "code": {
+  "Armor.touch#1": "LIMACE PUISSANTE",
+  "Armor.touch#2": "ESCARGOT BLINDÉ",
+  "Devastator.touch#1": "DÉVASTATEUR",
+  "Ending.updateEndingDialogue#1": "     ET AINSI...\n",
+  "Ending.updateEndingDialogue#2": "   MOON SNAIL RETROUVA\n     SA LUMIÈRE\n",
+  "Ending.updateEndingDialogue#3": "   VAINCU, MOON SNAIL\n          PERDIT SES POUVOIRS\n",
+  "Ending.updateEndingDialogue#4": "     ET DEVINT LE\n  LÉGENDAIRE SUN SNAIL\n",
+  "Ending.updateEndingDialogue#5": "MAIS POURRAIT-IL REDEVENIR\n      UN JOUR SUN SNAIL ?\n",
+  "Ending.updateEndingPicture#2": {
+   "whole": "FÉLICITATIONS !!\n\nOBJETS TROUVÉS : {1} %\nTEMPS : {2}\n"
+  },
+  "EndingCredits.EndingCredits#1": "CRÉDITS",
+  "EndingCredits.EndingCredits#11": "BLOB, BLUB, ANGELBLOB ET DEVILBLOB",
+  "EndingCredits.EndingCredits#16": "FIREBALL ET ICEBALL",
+  "EndingCredits.EndingCredits#17": "SNELK SECRET",
+  "EndingCredits.EndingCredits#19": "PISSENLIT FANTÔME",
+  "EndingCredits.EndingCredits#24": "CANON ET NON-CANON",
+  "EndingCredits.EndingCredits#29": "MAMAN SPIDER",
+  "EndingCredits.EndingCredits#30": "TORTUE GRAVITÉ",
+  "EndingCredits.EndingCredits#31": "TORTUE GRAVITÉ (ROUGE CERISE)",
+  "EndingCredits.EndingCredits#32": "MÉDUSE",
+  "EndingCredits.EndingCredits#35": "TALLFISH ET TALLFISH EN COLÈRE",
+  "EndingCredits.EndingCredits#38": "PINCER ET SKY PINCER",
+  "EndingCredits.EndingCredits#40": "DRONE DE LA FÉDÉRATION",
+  "EndingCredits.EndingCredits#64": "NEWSTARSHIPSMELL\n(A TESTÉ SNAILY GAME À FOND !!)",
+  "EndingCredits.EndingCredits#65": "XDANOND\n(A DESSINÉ PLEIN DE CHOSES !!)",
+  "EndingCredits.EndingCredits#66": "ADAMATOMIC\n(A CRÉÉ FLIXEL, SANS QUI\nSNAILY GAME N'EXISTERAIT PAS !)",
+  "EndingCredits.EndingCredits#67": "AURIPLANE\n(AUTEUR, ARTISTE, COMPOSITEUR...)",
+  "EndingCredits.EndingCredits#68": "ET TOI\n\n\nCAR, SÉRIEUSEMENT, POURQUOI PAS\n\n\nTOUS LES AUTRES JEUX\nMETTENT \"ET TOI\" AU GÉNÉRIQUE\nDONC \"ET TOI\" DOIT ÊTRE\nQUELQU'UN DE TRÈS COOL\n\n\nMERCI, ET TOI !!",
+  "EnterKeyLayer.show#2": "APPUIE SUR UN BOUTON",
+  "GameTimeDisplay.update#2": "TEMPS\n",
+  "GravJump.touch#1": "LIMACE GRAVITÉ",
+  "GravJump.touch#2": "ESCARGOT GRAVITÉ",
+  "GravityShock.touch#1": "ONDE DE GRAVITÉ",
+  "Gun1.touch#1": "PISTOLET À POIS",
+  "Gun2.touch#1": "BOOMERANG",
+  "Gun3.touch#1": "ONDE ARC-EN-CIEL",
+  "HeartContainer.touch#1": "RÉCEPTACLE DE CŒUR #",
+  "HelixFragment.touch#1": "FRAGMENT D'HÉLICE #",
+  "HiJump.touch#1": "SUPER SAUT",
+  "IceSnail.touch#1": "LIMACE DE GLACE",
+  "IceSnail.touch#2": "ESCARGOT DE GLACE",
   "Intro.Intro#2": "START POUR PASSER",
   "Intro.updateIntroStory#1": "  TOUT ÉTAIT CALME À SNAIL TOWN...\n",
   "Intro.updateIntroStory#2": " JUSQU'AU JOUR OÙ...\n     MOON SNAIL PARTIT EN VOYAGE",
@@ -9,6 +51,16 @@
   "Intro.updateIntroStory#4": "QUELQU'UN VA-T-IL AIDER ?  QUI SAUVERA\n        LES ESCARGOTS DISPARUS ??\n",
   "Intro.updateIntroStory#7": "TU PEUX LE FAIRE, ",
   "Intro.updateIntroStory#9": "        TOUT DÉPEND DE TOI !!  BONNE CHANCE !!\n",
+  "ItemRate.setRate#1": {
+   "whole": "OBJETS TROUVÉS : {1} % !"
+  },
+  "ItemRate.setRate#3": "\nTROUVE LE SANCTUAIRE D'IRIS !",
+  "ItemRate.setRate#5": "\n(MODE LIMACE DÉBLOQUÉ !)",
+  "ItemRate.setRate#6": "  PARTIE SAUVEGARDÉE.",
+  "ItemRate.setRate#7": {
+   "whole": "\n(OBJETS DE LA ZONE : {1}/{2})"
+  },
+  "ItemRateHud.setRate#1": "OBJETS\n",
   "MainMenu.addOption#2": "CHARGER LA PARTIE",
   "MainMenu.addOption#3": "RETOUR AU JEU",
   "MainMenu.confirmBossRush#1": "TU ES SÛR ?",
@@ -25,8 +77,31 @@
   "MainMenu.confirmNewGame#1": "VRAIMENT RECOMMENCER ?",
   "MainMenu.confirmNewGame#3": "OUI, JE VEUX RECOMMENCER !",
   "MainMenu.confirmNewGame#4": "JAMAIS, J'AIME MA PARTIE !",
+  "MainMenu.controlMenu#1": "COMMANDES (JEU 1)",
+  "MainMenu.controlMenu#11": "COMMANDES (JEU 2)",
+  "MainMenu.controlMenu#13": "SAUTER       ",
+  "MainMenu.controlMenu#14": "TIRER        ",
+  "MainMenu.controlMenu#15": "TIR FIXE     ",
+  "MainMenu.controlMenu#16": "HAUT         ",
+  "MainMenu.controlMenu#17": "GAUCHE       ",
+  "MainMenu.controlMenu#18": "BAS          ",
+  "MainMenu.controlMenu#19": "DROITE      &&&& ",
+  "MainMenu.controlMenu#21": "COMMANDES (AUTRES)",
+  "MainMenu.controlMenu#23": "ARME 1       ",
+  "MainMenu.controlMenu#24": "ARME 2       ",
+  "MainMenu.controlMenu#25": "ARME 3       ",
+  "MainMenu.controlMenu#26": "ARME SUIV.   ",
+  "MainMenu.controlMenu#27": "ARME PRÉC.   ",
+  "MainMenu.controlMenu#29": "MINI-CARTE   && ",
+  "MainMenu.controlMenu#3": "SAUTER       ",
   "MainMenu.controlMenu#31": "COMMANDES PAR DÉFAUT",
   "MainMenu.controlMenu#33": "RETOUR AUX OPTIONS",
+  "MainMenu.controlMenu#4": "TIRER        ",
+  "MainMenu.controlMenu#5": "TIR FIXE     ",
+  "MainMenu.controlMenu#6": "HAUT         ",
+  "MainMenu.controlMenu#7": "GAUCHE       ",
+  "MainMenu.controlMenu#8": "BAS          ",
+  "MainMenu.controlMenu#9": "DROITE      &&&& ",
   "MainMenu.displayOptionsMenu#1": "MINI-CARTE : ",
   "MainMenu.displayOptionsMenu#2": "CACHÉE",
   "MainMenu.displayOptionsMenu#3": "VISIBLE",
@@ -34,6 +109,8 @@
   "MainMenu.displayOptionsMenu#5": "CACHÉES",
   "MainMenu.displayOptionsMenu#6": "VISIBLES",
   "MainMenu.displayOptionsMenu#8": "RETOUR AUX OPTIONS",
+  "MainMenu.justinSnailyAnim#1": "MOT DE PASSE :",
+  "MainMenu.makeClickToPlay#1": "TOUCHE POUR JOUER !",
   "MainMenu.makeMainOptions#1": "QUITTER LE BOSS RUSH",
   "MainMenu.makeMainOptions#11": "OPTIONS",
   "MainMenu.makeMainOptions#12": "CRÉDITS",
@@ -55,6 +132,26 @@
   "MainMenu.makeOptionsMenu#5": "NORMAL",
   "MainMenu.makeOptionsMenu#6": "BASCULE",
   "MainMenu.makeOptionsMenu#8": "EFFACER LA SAUVEGARDE",
+  "MainMenu.reallySetKey#21": "MINI-CARTE   && ",
+  "MainMenu.reallySetKey#22": "SAUTER       ",
+  "MainMenu.reallySetKey#23": "TIRER        ",
+  "MainMenu.reallySetKey#24": "TIR FIXE     ",
+  "MainMenu.reallySetKey#25": "HAUT         ",
+  "MainMenu.reallySetKey#26": "GAUCHE       ",
+  "MainMenu.reallySetKey#27": "BAS          ",
+  "MainMenu.reallySetKey#28": "DROITE      &&&& ",
+  "MainMenu.reallySetKey#29": "SAUTER       ",
+  "MainMenu.reallySetKey#30": "TIRER        ",
+  "MainMenu.reallySetKey#31": "TIR FIXE     ",
+  "MainMenu.reallySetKey#32": "HAUT         ",
+  "MainMenu.reallySetKey#33": "GAUCHE       ",
+  "MainMenu.reallySetKey#34": "BAS          ",
+  "MainMenu.reallySetKey#35": "DROITE      &&&& ",
+  "MainMenu.reallySetKey#36": "ARME 1       ",
+  "MainMenu.reallySetKey#37": "ARME 2       ",
+  "MainMenu.reallySetKey#38": "ARME 3       ",
+  "MainMenu.reallySetKey#39": "ARME SUIV.   ",
+  "MainMenu.reallySetKey#40": "ARME PRÉC.   ",
   "MainMenu.selectNewGameMode#1": "CHOISIS UNE DIFFICULTÉ :",
   "MainMenu.selectNewGameMode#3": "FACILE",
   "MainMenu.selectNewGameMode#4": "NORMAL",
@@ -79,6 +176,8 @@
   "MainMenu.showHighScores#5": "LIMACE        ",
   "MainMenu.showHighScores#6": "BOSS RUSH     ",
   "MainMenu.showHighScores#8": "RETOUR AU MENU",
+  "MainMenu.soundOptionsMenu#1": "VOLUME : ",
+  "MainMenu.soundOptionsMenu#2": "MUSIQUE : ",
   "MainMenu.soundOptionsMenu#3": "NON",
   "MainMenu.soundOptionsMenu#4": "OUI",
   "MainMenu.soundOptionsMenu#6": "RETOUR AUX OPTIONS",
@@ -91,18 +190,357 @@
   "MainMenu.toggleShootingMode#1": "TIR : ",
   "MainMenu.toggleShootingMode#2": "NORMAL",
   "MainMenu.toggleShootingMode#3": "BASCULE",
+  "MapRate.setRate#1": "CARTE\n",
+  "MiniMap.setKnown#1": " SALLES",
   "PauseLayer.PauseLayer#2": "- PAUSE -",
+  "PlayState.bossRushComplete#2": "BOSS RUSH TERMINÉ - ",
   "PlayState.bossRushComplete#3": "\nMODE LIMACE DÉBLOQUÉ !",
+  "PlayState.bossRushComplete#4": "BOSS RUSH TERMINÉ - ",
   "PlayState.setArea#1": "SNAIL TOWN",
+  "PlayState.setArea#7": "SANCTUAIRE D'IRIS",
+  "PlayState.showBossName#10": "\nNOUVEAU RECORD À 100 % - ",
   "PlayState.showBossName#11": " VAINCU !",
+  "PlayState.showBossName#13": "\nNOUVEAU RECORD - MODE NORMAL ",
+  "PlayState.showBossName#14": "\nNOUVEAU RECORD - 100 % ",
   "PlayState.showBossName#15": "\nBOSS RUSH DÉBLOQUÉ !",
   "PlayState.showBossName#6": " VAINCU !",
+  "PlayState.showBossName#8": "\nNOUVEAU RECORD - MODE DÉMENT ",
+  "PlayState.showBossName#9": "\nNOUVEAU RECORD - MODE LIMACE ",
   "PlayState.showBossRushName#6": " VAINCU !",
+  "Player.checkInput_handleSkyFishCheat#2": "- SKYFISH VOLE À NOUVEAU -",
+  "Player.checkInput_handleSlugCheat#21": "- OMÉGA LIMACE ACTIVÉE -",
+  "Radar.setNumber#1": {
+   "whole": "(OBJETS TROUVÉS : {1}/{2})"
+  },
+  "SavingText.setSaved#1": "PARTIE SAUVEGARDÉE.",
+  "SavingText.setSaving#1": "SAUVEGARDE...",
+  "ShellShield.touch#1": "BOUCLIER COQUILLE",
   "SkillText.updateText#1": "NIVEAU\n",
   "SkillText.updateText#2": "DÉMENT",
   "SkillText.updateText#3": "DIFFICILE",
   "SkillText.updateText#4": "FACILE",
   "SkillText.updateText#5": "NORMAL",
+  "SnailNpc.touch#100": {
+   "whole": "TU QUITTES LA VILLE, {1} ?\nFAIS ATTENTION !  SAUVEGARDE\nSOUVENT TA PARTIE !!\n"
+  },
+  "SnailNpc.touch#104": {
+   "whole": "HÉ, {1} !  OÙ AS-TU TROUVÉ\nLE PISTOLET À POIS ?\n"
+  },
+  "SnailNpc.touch#107": "OOH, DES BOOMERANGS !  À TA\nPLACE, JE CASSERAIS LE PLAFOND\nAU-DESSUS DE LA SAUVEGARDE !\n",
+  "SnailNpc.touch#108": {
+   "whole": "LES ARCS-EN-CIEL, C'EST BEAU !\nTU NE TROUVES PAS, {1} ?\n"
+  },
+  "SnailNpc.touch#110": {
+   "whole": "J'AI PEUR, {1} !\nMOON SNAIL VA-T-IL M'EMMENER\nCOMME LES AUTRES ?\n"
+  },
+  "SnailNpc.touch#114": {
+   "whole": "SNAIL TOWN EST DE NOUVEAU\nSÛRE GRÂCE À TOI, {1} !\n"
+  },
+  "SnailNpc.touch#116": "IL Y A UN TRUC BIZARRE AVEC\nCET ARBRE...\n",
+  "SnailNpc.touch#117": "JE SAVAIS QU'IL Y AVAIT UN\nTRUC BIZARRE AVEC CET ARBRE !!\n",
+  "SnailNpc.touch#118": "LES AUTRES VIVENT DANS DES\nMAISONS, MAIS MOI J'AIME LA\nTERRE.  C'EST BIEN ICI, NON ?\n",
+  "SnailNpc.touch#119": "C'EST SI DOUILLET ICI !  J'ADORE\nMA PETITE MAISON SOUS\nTERRE !\n",
+  "SnailNpc.touch#120": {
+   "whole": "OH, {1} !  MON CŒUR\nT'APPARTIENDRA POUR TOUJOURS !\n             <3\n"
+  },
+  "SnailNpc.touch#124": {
+   "whole": "{1}, C'EST DANGEREUX\nD'Y ALLER SEUL !  PRENDS ÇA !\nAPPUIE SUR B POUR TIRER !!\n"
+  },
+  "SnailNpc.touch#129": {
+   "whole": "N'OUBLIE PAS !\nAPPUIE SUR B POUR TIRER\nAVEC TON ARME !!\n"
+  },
+  "SnailNpc.touch#13": "OH, JOLI PISTOLET À POIS !  IL\nPARAÎT QU'IL OUVRE LES\nPORTES BLEUES !\n",
+  "SnailNpc.touch#132": {
+   "whole": "SALUT, {1} ! J'AI REMPLI LE\nRÉCEPTACLE DE CŒUR LÀ-BAS DE\nBAVE FRAÎCHE !  RÉGALE-TOI !!\n"
+  },
+  "SnailNpc.touch#136": "C'EST MARRANT DE CASSER\nDES BLOCS, HEIN !?\n",
+  "SnailNpc.touch#137": {
+   "whole": "OUAH !  TU AS TROUVÉ {1} %\nDES OBJETS DU JEU !\nBRAVO, {2} !\n"
+  },
+  "SnailNpc.touch#14": "OUAH, UN BOOMERANG !  UN SEUL\nSUFFIT POUR CASSER UNE\nPORTE ROSE !\n",
+  "SnailNpc.touch#141": {
+   "whole": "HÉ, {1} !  CHERCHE LES\nFRAGMENTS D'HÉLICE.  ON DIRAIT\nDES COQUILLES BLANCHES !\n"
+  },
+  "SnailNpc.touch#145": "ON DIT QUE LE SANCTUAIRE\nD'IRIS N'EST SUR AUCUNE CARTE !\n",
+  "SnailNpc.touch#146": {
+   "whole": "OUAH, {1} !  TU ES DOUÉ POUR\nTROUVER DES SECRETS !  TU\nDEVRAIS ÊTRE DÉTECTIVE !\n"
+  },
+  "SnailNpc.touch#15": "UNE ONDE ARC-EN-CIEL !?  ALORS\nTU PEUX OUVRIR UNE PORTE\nROUGE AVEC !\n",
+  "SnailNpc.touch#150": {
+   "whole": "SALUT, {1} !  UN INDICE :\nREVIENS EN VILLE APRÈS CHAQUE\nZONE POUR DES OBJETS SECRETS !\n"
+  },
+  "SnailNpc.touch#154": {
+   "whole": "SALUT, {1} !  UN INDICE :\nUNE COQUILLE PASSE LÀ OÙ\nUN ESCARGOT NE PASSE PAS !\n"
+  },
+  "SnailNpc.touch#158": {
+   "whole": "SALUT, {1} !  UN INDICE :\nLES LIMACES SONT PLUS FRAGILES\nMAIS AUSSI PLUS RAPIDES !\n"
+  },
+  "SnailNpc.touch#16": "UN DÉVASTATEUR !?  IL OUVRE\nLES PORTES VERTES ET AMÉLIORE\nLES TROIS ARMES !  OUAH !!\n",
+  "SnailNpc.touch#162": {
+   "whole": "SALUT, {1} !  UN INDICE :\nACCROCHÉ À UN MUR, ON RATE\nPARFOIS UN SECRET !\n"
+  },
+  "SnailNpc.touch#166": {
+   "whole": "SALUT, {1} !  UN INDICE :\nTU PEUX TROUVER LE SUPER SAUT\nAVANT TOUS LES AUTRES OBJETS !\n"
+  },
+  "SnailNpc.touch#17": "J'ESPÈRE QUE LE PROCHAIN JEU\nAURA PLUS D'ARMES.  UN FOUET\nDE FEU, ÇA AURAIT ÉTÉ BIEN !\n",
+  "SnailNpc.touch#170": {
+   "whole": "SALUT, {1} !  UN SECRET :\nIL Y A UN BOOMERANG QUELQUE\nPART DANS SNAIL TOWN !\n"
+  },
+  "SnailNpc.touch#174": {
+   "whole": "SALUT, {1} !  UN SECRET :\nIL Y A UN SECRET QUELQUE\nPART DANS LE MENU PRINCIPAL !\n"
+  },
+  "SnailNpc.touch#178": "SI TU ES BLESSÉ, MANGE DES\nPLANTES !  IL FAUT BIEN MANGER\nPOUR RESTER EN FORME !\n",
+  "SnailNpc.touch#179": "JE VEUX FAIRE UN TOUR !!!\n",
+  "SnailNpc.touch#18": {
+   "whole": "SALUT {1} !  SAIS-TU QUE TU\nPEUX SAUTER ?  APPUIE SUR A !\n"
+  },
+  "SnailNpc.touch#180": {
+   "whole": "YOUPIIII !!  C'ÉTAIT GÉNIAL,\n{1} !  ON RECOMMENCE !!\n"
+  },
+  "SnailNpc.touch#182": "IL Y A UNE SALLE CACHÉE SOUS\nLE CHEMIN DE LA VILLE.  MAIS\nJE NE SAIS PAS Y ENTRER...\n",
+  "SnailNpc.touch#183": "ON M'APPELLE L'ESCARGOT À\nL'ENVERS, MAIS C'EST LES\nAUTRES QUI SONT À L'ENVERS !",
+  "SnailNpc.touch#184": {
+   "whole": "TU AS TROUVÉ LE BOOMERANG\nSUPER SECRET !  BRAVO !\nAPPUIE SUR B POUR TIRER !\n"
+  },
+  "SnailNpc.touch#186": {
+   "whole": "N'OUBLIE PAS !\nAPPUIE SUR B POUR TIRER\nAVEC TON ARME !!\n"
+  },
+  "SnailNpc.touch#189": {
+   "whole": "HÉ, {1} !  AVEC UN\nBOOMERANG, TU POURRAIS CASSER\nPLEIN DE MURS !\n"
+  },
+  "SnailNpc.touch#193": "HAUT, HAUT, BAS, BAS, GAUCHE,\nDROITE...  NON, LAISSE TOMBER,\nÇA C'EST UN AUTRE JEU.\n",
+  "SnailNpc.touch#194": "IL Y A UN PASSAGE SECRET À\nDROITE, MAIS JE NE SAIS PAS\nCOMMENT PASSER...\n",
+  "SnailNpc.touch#195": "J'ESPÈRE QUE TU TROUVERAS\nTOUS LES AUTRES !  ILS NE SONT\nPAS TOUS AUSSI BRAVES QUE MOI !!\n",
+  "SnailNpc.touch#196": {
+   "whole": "{1} !!  OUAIS !!\n"
+  },
+  "SnailNpc.touch#198": {
+   "whole": "OUAIS, {1}, C'EST TOI !!\nPRENDS CE BOOMERANG ET\nCASSE DES MURS !!\n"
+  },
+  "SnailNpc.touch#202": "AU FAIT, TU PEUX CHANGER\nD'ARME AVEC X !\n",
+  "SnailNpc.touch#203": "MOI ESCARGOT DES CAVERNES !\nTHORGLE BORGLE !!!!\n",
+  "SnailNpc.touch#204": "THORGLE BORGLE !!!!!!!\n",
+  "SnailNpc.touch#205": "L'ESCARGOT DES CAVERNES ME\nFAIT PEUR !  JE RESTE ICI !\n",
+  "SnailNpc.touch#206": "SI TU ES COINCÉ, APPUIE SUR\nSTART ET CHARGE TA PARTIE EN\nVILLE !  TU GARDES TES OBJETS !\n",
+  "SnailNpc.touch#207": "TU CROIS QUE L'ESCARGOT DES\nCAVERNES EST CÉLIBATAIRE ?\n",
+  "SnailNpc.touch#208": "PRENDS CE FRAGMENT D'HÉLICE !\nLA LÉGENDE DIT QU'IL EST UN\nMORCEAU D'IRIS, LA DÉESSE !\n",
+  "SnailNpc.touch#209": {
+   "whole": "{1}, LA LÉGENDE DIT QUE LE\nSANCTUAIRE D'IRIS EST TOUT\nPRÈS DE SNAIL TOWN !!\n"
+  },
+  "SnailNpc.touch#213": {
+   "whole": "TOUTE LA CARTE EST SUR\nL'ÉCRAN DU BAS !  OH, ET\nSTART OUVRE LE MENU !\n"
+  },
+  "SnailNpc.touch#217": {
+   "whole": "{1}, POUR REVOIR LES\nCOMMANDES, REGARDE LE MENU\nDE L'ÉCRAN DU BAS !\n"
+  },
+  "SnailNpc.touch#22": {
+   "whole": "{1}, DES ESCARGOTS ONT\nDISPARU !  TU PEUX ALLER LES\nCHERCHER ?  JE M'INQUIÈTE !\n"
+  },
+  "SnailNpc.touch#222": {
+   "whole": "HÉ {1}, J'AI FAIM !  TU\nCONNAIS DE BONNES PLANTES ?\n"
+  },
+  "SnailNpc.touch#225": "AVEC CE BOUCLIER COQUILLE,\nTU NE PRENDS AUCUN DÉGÂT\nCACHÉ DANS TA COQUILLE !\n",
+  "SnailNpc.touch#226": {
+   "whole": "HÉ, {1} !  TU ES REVENU\nME VOIR !!  OUAIS !!\n"
+  },
+  "SnailNpc.touch#229": {
+   "whole": "OH, {1} !  TU AS LE POUVOIR\nDE GLACE !  LES STALACTITES\nD'À CÔTÉ NE TE FERONT RIEN !\n"
+  },
+  "SnailNpc.touch#234": {
+   "whole": "ATTENTION, {1} !  SANS LE\nPOUVOIR DE GLACE,\nLA ZONE SUIVANTE SERA DURE !\n"
+  },
+  "SnailNpc.touch#239": {
+   "whole": "{1}, TU AS LE SAUT GRAVITÉ !\nSAUTE, TIENS UNE DIRECTION\nET RESSAUTE EN L'AIR !\n"
+  },
+  "SnailNpc.touch#243": {
+   "whole": "OH, {1} !!  JE SUIS SAUVÉ !!\nMOON SNAIL M'A AMENÉ ICI !\nIL EST DEVENU MÉCHANT, {2} !!\n"
+  },
+  "SnailNpc.touch#248": {
+   "whole": "OH NON !! {1} !! LE POUVOIR\nESCARGOT DE GLACE MANQUE EN\nMODE DÉMENT ! BONNE CHANCE !!\n"
+  },
+  "SnailNpc.touch#252": {
+   "whole": "T'INQUIÈTE PAS, {1} !\nJE SUIS UN ESCARGOT DE GLACE,\nLA GLACE NE ME FAIT RIEN !\n"
+  },
+  "SnailNpc.touch#256": {
+   "whole": "ATTENTION, {1} !  AVEC TES\nPOUVOIRS ACTUELS, MOON SNAIL\nNE FERA QU'UNE BOUCHÉE DE TOI !!\n"
+  },
+  "SnailNpc.touch#26": {
+   "whole": "J'AI UN BUT DANS LA VIE.  UN\nJOUR, JE MANGERAI UNE PIZZA !!\nTU VERRAS, {1} !!\n"
+  },
+  "SnailNpc.touch#260": {
+   "whole": "{1}, MOON SNAIL EST JUSTE\nDEVANT !  IL EST MÉCHANT !!\nTU DOIS LE VAINCRE !!\n"
+  },
+  "SnailNpc.touch#264": {
+   "whole": "{1}, CHERCHE LES FRAGMENTS\nD'HÉLICE !  IRIS POURRAIT\nENCORE SAUVER MOON SNAIL !!\n"
+  },
+  "SnailNpc.touch#268": {
+   "whole": "BRAVO, {1} !!  MOON SNAIL\nEST SAUVÉ !!  MAIS C'EST UN\nMOON SNAIL OU UN SUN SNAIL ?\n"
+  },
+  "SnailNpc.touch#272": "MOON SNAIL RESTE UN ESCARGOT !!\nAVANT, ON L'APPELAIT SUN SNAIL\nET IL ADORAIT BROUTER L'HERBE !!\n",
+  "SnailNpc.touch#273": "IL PARAÎT QUE LE SANCTUAIRE\nD'IRIS N'EST SUR AUCUNE CARTE !\nTU L'AS TROUVÉ ?\n",
+  "SnailNpc.touch#274": "LES MOON SNAILS NE VIVENT PAS\nDANS L'OCÉAN ?  HÉ, CE JEU\nN'EST PAS RÉALISTE !!  QUOI ??\n",
+  "SnailNpc.touch#275": {
+   "whole": "ATTENTION, {1} !  TU N'ES PAS\nENCORE ASSEZ FORT CONTRE MOON\nSNAIL !!  FAIS DEMI-TOUR !!\n"
+  },
+  "SnailNpc.touch#279": "SI SEULEMENT TU AVAIS LE\nPOUVOIR D'IRIS !  ELLE POURRAIT\nLUI RENDRE SA LUMIÈRE !!\n",
+  "SnailNpc.touch#28": {
+   "whole": "{1}, TU L'AS RATÉE !  J'AI FAIT\nUNE PIZZA DÉLICIEUSE ET J'AI\nTOUT MANGÉ !!!  MIAM MIAM !\n"
+  },
+  "SnailNpc.touch#280": {
+   "whole": "UTILISE LE POUVOIR D'IRIS,\n{1} !  BATS MOON SNAIL ET\nRENDS-LUI SA LUMIÈRE !\n"
+  },
+  "SnailNpc.touch#284": {
+   "whole": "30 FRAGMENTS SONT CACHÉS DANS\nLE MONDE {1} !  BONNE\nCHANCE, {2} !!\n"
+  },
+  "SnailNpc.touch#288": {
+   "whole": "BRAVO, {1} !!  HÉ, MAIS\nCOMMENT ON S'EST RETROUVÉS\nDANS L'ESPACE ?\n"
+  },
+  "SnailNpc.touch#292": {
+   "whole": "BRAVO, {1} !!  TU AS BATTU\nMOON SNAIL !!  TU ES LE\nMEILLEUR DU MONDE !!\n"
+  },
+  "SnailNpc.touch#297": {
+   "whole": "{1}, PRENDS CE CŒUR !\nTU AURAS BESOIN D'AIDE POUR\nVAINCRE MOON SNAIL !\n"
+  },
+  "SnailNpc.touch#301": {
+   "whole": "BONNE CHANCE, {1} !!\n"
+  },
+  "SnailNpc.touch#303": {
+   "whole": "{1}, CHERCHE LES FRAGMENTS\nD'HÉLICE !  QUAND TU LES AS,\nTROUVE LE SANCTUAIRE D'IRIS !\n"
+  },
+  "SnailNpc.touch#307": {
+   "whole": "BRAVO, {1} !!  TU AS SAUVÉ\nSUN SNAIL GRÂCE AU POUVOIR\nD'IRIS !!\n"
+  },
+  "SnailNpc.touch#311": "OUAH ! TU AS TROUVÉ LA SALLE\nSECRÈTE DES SNELKS !! _@_v !!\n",
+  "SnailNpc.touch#312": {
+   "whole": "SALUT, {1} !  L'ONDE DE\nGRAVITÉ AMÉLIORE TON SAUT\nGRAVITÉ !  PAS MAL, HEIN ?\n"
+  },
+  "SnailNpc.touch#316": {
+   "whole": "OÙ SOMMES-NOUS, {1} ?  CETTE\nSALLE, ILS L'ONT MISE EXPRÈS ?\n"
+  },
+  "SnailNpc.touch#32": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nJE TE VOIS TROUVER UNE ARME\nQUELQUE PART SOUS L'EAU !\n"
+  },
+  "SnailNpc.touch#320": {
+   "whole": "{1}, MERCI DE M'AVOIR AIDÉ !\nJE RETOURNE À MA PASSION :\nLES NOMBRES PREMIERS !\n"
+  },
+  "SnailNpc.touch#324": {
+   "whole": "BONJOUR, {1} !  JE SUIS IRIS,\nLA DÉESSE ESCARGOT.  SANS LES\nFRAGMENTS, JE SUIS IMPUISSANTE...\n"
+  },
+  "SnailNpc.touch#328": {
+   "whole": "BONJOUR, {1} !  JE SUIS IRIS.\nAVEC SEULEMENT {2} FRAGMENT(S),\nJE SUIS IMPUISSANTE...\n"
+  },
+  "SnailNpc.touch#336": {
+   "whole": "JE SENS MON POUVOIR REVENIR !\nAVEC {1} FRAGMENTS DE PLUS,\nNOUS SAUVERONS MOON SNAIL !\n"
+  },
+  "SnailNpc.touch#339": "JE SENS MON POUVOIR REVENIR !\nAVEC 1 FRAGMENT DE PLUS,\nNOUS SAUVERONS MOON SNAIL !\n",
+  "SnailNpc.touch#340": {
+   "whole": "MON POUVOIR EST REVENU !  VA,\n{1}, ET BATS MOON SNAIL !\nMON POUVOIR LE SAUVERA !\n"
+  },
+  "SnailNpc.touch#343": {
+   "whole": "BRAVO, {1} !  GRÂCE À TOI,\nMOON SNAIL EST GUÉRI ET EST\nDEVENU SUN SNAIL !\n"
+  },
+  "SnailNpc.touch#347": {
+   "whole": "MOON SNAIL DORT MAL SUR LES\nMARCHES DU SANCTUAIRE...  IL\nEN RESTE {1}, {3} !\n"
+  },
+  "SnailNpc.touch#354": {
+   "whole": "ATTENTION, {1} !!  IL SE PASSE\nDES CHOSES EFFRAYANTES DANS\nLA SALLE D'À CÔTÉ !!\n"
+  },
+  "SnailNpc.touch#358": {
+   "whole": "OUAH !!  TU AS BATTU LE\nMONSTRE ??  TU ES MON HÉROS,\n{1} !!\n"
+  },
+  "SnailNpc.touch#36": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nJE TE VOIS ALLER EN HAUT À\nDROITE DE LA CARTE !!\n"
+  },
+  "SnailNpc.touch#360": {
+   "whole": "ATTENTION, {1} !!\nUN MONSTRE FÉROCE SE CACHE\nDANS LA SALLE D'À CÔTÉ !!\n"
+  },
+  "SnailNpc.touch#364": "OH, LA PORTE GRISE EN BAS À\nGAUCHE S'EST OUVERTE !\nQU'Y A-T-IL DEDANS ?\n",
+  "SnailNpc.touch#365": {
+   "whole": "BONNE CHANCE, {1} !\n"
+  },
+  "SnailNpc.touch#367": {
+   "whole": "BONNE CHANCE, {1} !  JE\nT'ATTENDS ICI !!  ON FERA PLEIN\nDE BÉBÉS ESCARGOTS, D'ACCORD ?\n"
+  },
+  "SnailNpc.touch#371": ", TU ES\n",
+  "SnailNpc.touch#373": {
+   "whole": "HÉ, {1} !  IL PARAÎT QUE LA\nSALLE SUIVANTE EST TROP DURE\nSANS LE TIR RAPIDE !!\n"
+  },
+  "SnailNpc.touch#377": "MOON SNAIL M'A AMENÉ ICI !\nIL EST GENTIL, NON ?  PLEIN\nD'HERBE ROSE À MANGER !!\n",
+  "SnailNpc.touch#378": {
+   "whole": "QUOI ?  IL Y AVAIT UN MONSTRE\nÀ CÔTÉ ??  TU VEUX ME FAIRE\nPEUR, {1} ??\n"
+  },
+  "SnailNpc.touch#380": "JE N'ARRIVE PAS À PASSER CES\nCOINS !  Y ARRIVERAI-JE\nUN JOUR...\n",
+  "SnailNpc.touch#381": {
+   "whole": "OOH, {1}, TU PASSES LES\nCOINS DU PLAFOND MAINTENANT ??\nJ'AIMERAIS AVOIR LA GRAVITÉ !\n"
+  },
+  "SnailNpc.touch#385": {
+   "whole": "HÉ, {1} !  AVEC LE POUVOIR\nD'À CÔTÉ, LES ENNEMIS NE TE\nFERONT QUE DEMI-DÉGÂTS !!\n"
+  },
+  "SnailNpc.touch#389": "OOH, UN ESCARGOT BLINDÉ !  TU\nES SOLIDE COMME LE FER ET\nVIF COMME LE MERCURE !\n",
+  "SnailNpc.touch#390": "OOH, UNE LIMACE PUISSANTE, LA\nLIMACE LA PLUS RAPIDE DU MONDE !!\n",
+  "SnailNpc.touch#391": {
+   "whole": "LES WALLEYES NE TE FONT RIEN,\n{1} !  TU PEUX PASSER À\nCÔTÉ SUR LE MÊME MUR !\n"
+  },
+  "SnailNpc.touch#395": "TANT DE SNELKS SECRETS !  TU\nAS TROUVÉ L'AUTRE SALLE\nSECRÈTE ?  _@_v !!\n",
+  "SnailNpc.touch#396": {
+   "whole": "HÉ, {1}, ÇA VA ?\n"
+  },
+  "SnailNpc.touch#399": "OUF !!  J'AI EU PEUR !!\n",
+  "SnailNpc.touch#40": {
+   "whole": "JE VOIS LE PASSÉ, {1} !\nTU AS OUBLIÉ LE BOOMERANG\nAPRÈS SHELLBREAKER !\n"
+  },
+  "SnailNpc.touch#401": {
+   "whole": "AS-TU ESSAYÉ DE TENIR L OU R ?\nÇA PERMET DE TIRER SANS\nBOUGER !\n"
+  },
+  "SnailNpc.touch#44": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nJE TE VOIS ALLER EN BAS À\nDROITE DE LA CARTE !!\n"
+  },
+  "SnailNpc.touch#48": {
+   "whole": "JE VOIS LE PASSÉ, {1} !\nTU AS OUBLIÉ L'ONDE\nARC-EN-CIEL APRÈS STOMPY !\n"
+  },
+  "SnailNpc.touch#52": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nJE TE VOIS ALLER EN BAS À\nGAUCHE DE LA CARTE !!\n"
+  },
+  "SnailNpc.touch#56": {
+   "whole": "JE VOIS LE PASSÉ, {1} !\nTU AS OUBLIÉ LE TIR RAPIDE\nAVANT SPACE BOX !\n"
+  },
+  "SnailNpc.touch#60": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nJE TE VOIS ALLER EN HAUT À\nGAUCHE DE LA CARTE !!\n"
+  },
+  "SnailNpc.touch#64": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nJE TE VOIS PARCOURIR LA CARTE\nET TROUVER DES COQUILLES !\n"
+  },
+  "SnailNpc.touch#68": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nJE TE VOIS ALLER PILE DEUX\nÉCRANS À GAUCHE D'ICI !!\n"
+  },
+  "SnailNpc.touch#72": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nTU AURAS 18 000 000 BÉBÉS\nESCARGOTS !!  FÉLICITATIONS !!\n"
+  },
+  "SnailNpc.touch#76": {
+   "whole": "JE VOIS L'AVENIR, {1} !\nTU AURAS 18 000 000 BÉBÉS\nLIMACES !!  FÉLICITATIONS !!\n"
+  },
+  "SnailNpc.touch#80": {
+   "whole": "POURQUOI JE NE PEUX PAS\nPASSER LES COINS DU PLAFOND...\nJ'Y ARRIVERAI UN JOUR, {1} ?\n"
+  },
+  "SnailNpc.touch#82": {
+   "whole": "OH, TU AS LE POUVOIR GRAVITÉ !\nTU DOIS ÊTRE TRÈS DOUÉ\nPOUR LES PLAFONDS !!\n"
+  },
+  "SnailNpc.touch#86": {
+   "whole": "OH, TE VOILÀ TOUT BLINDÉ !\nTU DOIS ÊTRE TRÈS DOUÉ\nPOUR LES PLAFONDS !!\n"
+  },
+  "SnailNpc.touch#89": "SI SEULEMENT JE POUVAIS CASSER\nLES BLOCS VERTS.  CES CRÉTINS\nME BLOQUENT TOUJOURS !!\n",
+  "SnailNpc.touch#9": {
+   "whole": "SALUT {1} !!  ESSAIE DONC\nDE GRIMPER AUX MURS !\n    TIENS HAUT ET DROITE.\n"
+  },
+  "SnailNpc.touch#90": {
+   "whole": "OUF !  MERCI, {1} !  JE CROIS\nQUE CES BLOCS ALLAIENT\nATTAQUER !!  BIEN JOUÉ !!\n"
+  },
+  "SnailNpc.touch#94": "IL Y A PLEIN DE SECRETS DANS\nET AUTOUR DE SNAIL TOWN.\nTU LES AS TOUS TROUVÉS ?\n",
+  "SnailNpc.touch#95": "ON DIT QUE LE BOSS RUSH EST LE\nVRAI TEST DES ESCARGOTS.\nET POUR LES LIMACES ?\n",
+  "SnailNpc.touch#96": "C'EST BIZARRE QU'ON VIVE TOUS\nDANS DES CABANES, NON ?\n",
+  "SnailNpc.touch#97": {
+   "whole": "HÉ {1}, COMMENT T'ES\nMONTÉ ?  ET MOI, JE DESCENDS\nCOMMENT ?\n"
+  },
   "Subscreen.Subscreen#10": "LIMACE GRAVITÉ",
   "Subscreen.Subscreen#11": "LIMACE PUISSANTE",
   "Subscreen.Subscreen#12": "SUPER SAUT",
@@ -124,11 +562,19 @@
   "Subscreen.Subscreen#8": "LIMACE NORMALE",
   "Subscreen.Subscreen#9": "LIMACE DE GLACE",
   "Subscreen.show#2": "        OBJETS DE LA ZONE : ",
+  "TurboFire.touch#1": "TIR RAPIDE",
+  "TurtleNpc.touch#1": "QUAND CE JEU SERA FINI, J'IRAI\nMANGER UNE PIZZA !!\n",
+  "TurtleNpc.touch#2": "JE SUIS UNE TORTUE, MAIS AUSSI\nUNE MUSICIENNE !!  J'AIME\nFAIRE DES SONS ET TOUT ÇA !!\n",
   "port.area0": "SNAIL TOWN",
   "port.area6": "SANCTUAIRE D'IRIS",
   "port.back": "RETOUR",
   "port.boss_rush": "BOSS RUSH",
   "port.cancel": "ANNULER",
+  "port.card_ability": "CAPACITÉ",
+  "port.card_body": "CORPS",
+  "port.card_name": "NOM",
+  "port.card_shell": "COQUILLE",
+  "port.card_weapon": "ARME",
   "port.controls": "COMMANDES",
   "port.devastator": "DÉVASTATEUR",
   "port.full_metal_shell": "COQUILLE BLINDÉE",
