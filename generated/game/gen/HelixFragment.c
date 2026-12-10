@@ -85,7 +85,7 @@ void HelixFragment_touch(HelixFragment *self, Player *param1)
 {
 	AS3_SELF(self);
 	Player_addHelixFragment((Player *)PlayState_player);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), AS3_CAT("HELIX FRAGMENT #", as3_num_toString(Player_getHelixFragments((Player *)PlayState_player), 10)), 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), AS3_CAT(NativeText_lang("HelixFragment.touch#1", "HELIX FRAGMENT #"), as3_num_toString(Player_getHelixFragments((Player *)PlayState_player), 10)), 0);
 	SUPER(UniqueItem_touch((UniqueItem *)self, param1));
 }
 

@@ -277,10 +277,12 @@ void MainMenu_putEnterKeyGraphicOnTop(MainMenu *self)
 void MainMenu_makeClickToPlay(MainMenu *self)
 {
 	FlxText *_loc1_ = NULL;
+	Number _t1;
+	uint32_t _t2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	FlxMouse_show((FlxMouse *)FlxG_mouse, NULL, 0, 0);
-	_loc1_ = FlxText_new(0, ((Number)FlxG_height / 2), FlxG_width, "CLICK TO PLAY!", true);
+	_loc1_ = (_t1 = ((Number)FlxG_height / 2), _t2 = FlxG_width, FlxText_new(0, _t1, _t2, NativeText_lang("MainMenu.makeClickToPlay#1", "CLICK TO PLAY!"), true));
 	FlxText_set_font(_loc1_, Fonts_normal);
 	FlxText_set_size(_loc1_, 20);
 	V_FlxSprite_set_color(_loc1_, 16777215);
@@ -688,6 +690,26 @@ void MainMenu_reallySetKey(MainMenu *self, int32_t param1, const char *param2)
 	int32_t _t4;
 	int _s5;
 	int32_t _t6;
+	const char *_t7;
+	const char *_t8;
+	const char *_t9;
+	const char *_t10;
+	const char *_t11;
+	const char *_t12;
+	const char *_t13;
+	const char *_t14;
+	const char *_t15;
+	const char *_t16;
+	const char *_t17;
+	const char *_t18;
+	const char *_t19;
+	const char *_t20;
+	const char *_t21;
+	const char *_t22;
+	const char *_t23;
+	const char *_t24;
+	const char *_t25;
+	const char *_t26;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc4_ = NULL;
@@ -792,64 +814,64 @@ void MainMenu_reallySetKey(MainMenu *self, int32_t param1, const char *param2)
 	_s5 = (_t6 == MainMenu_KEY_MAP) ? 0 : (_t6 == MainMenu_KEY_JUMP) ? 1 : (_t6 == MainMenu_KEY_SHOOT) ? 2 : (_t6 == MainMenu_KEY_STRAFE) ? 3 : (_t6 == MainMenu_KEY_UP) ? 4 : (_t6 == MainMenu_KEY_LEFT) ? 5 : (_t6 == MainMenu_KEY_DOWN) ? 6 : (_t6 == MainMenu_KEY_RIGHT) ? 7 : (_t6 == MainMenu_KEY_ALT_JUMP) ? 8 : (_t6 == MainMenu_KEY_ALT_SHOOT) ? 9 : (_t6 == MainMenu_KEY_ALT_STRAFE) ? 10 : (_t6 == MainMenu_KEY_ALT_UP) ? 11 : (_t6 == MainMenu_KEY_ALT_LEFT) ? 12 : (_t6 == MainMenu_KEY_ALT_DOWN) ? 13 : (_t6 == MainMenu_KEY_ALT_RIGHT) ? 14 : (_t6 == MainMenu_KEY_WEAP_1) ? 15 : (_t6 == MainMenu_KEY_WEAP_2) ? 16 : (_t6 == MainMenu_KEY_WEAP_3) ? 17 : (_t6 == MainMenu_KEY_WEAP_NEXT) ? 18 : (_t6 == MainMenu_KEY_WEAP_PREV) ? 19 : -1;
 	switch (_s5) {
 	case 0:
-		MainMenu_changeKeyOption((MainMenu *)self, "OPEN MINIMAP && ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY)), any_fn(self, (void *)MainMenu_setKeyMap));
+		_t7 = NativeText_lang("MainMenu.reallySetKey#21", "OPEN MINIMAP && "), MainMenu_changeKeyOption((MainMenu *)self, _t7, (*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY)), any_fn(self, (void *)MainMenu_setKeyMap));
 		break;
 	case 1:
-		MainMenu_changeKeyOption((MainMenu *)self, "JUMP         ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY)), any_fn(self, (void *)MainMenu_setKeyJump));
+		_t8 = NativeText_lang("MainMenu.reallySetKey#22", "JUMP         "), MainMenu_changeKeyOption((MainMenu *)self, _t8, (*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY)), any_fn(self, (void *)MainMenu_setKeyJump));
 		break;
 	case 2:
-		MainMenu_changeKeyOption((MainMenu *)self, "SHOOT        ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)), any_fn(self, (void *)MainMenu_setKeyShoot));
+		_t9 = NativeText_lang("MainMenu.reallySetKey#23", "SHOOT        "), MainMenu_changeKeyOption((MainMenu *)self, _t9, (*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)), any_fn(self, (void *)MainMenu_setKeyShoot));
 		break;
 	case 3:
-		MainMenu_changeKeyOption((MainMenu *)self, "STRAFE       ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_STRAFE_KEY)), any_fn(self, (void *)MainMenu_setKeyStrafe));
+		_t10 = NativeText_lang("MainMenu.reallySetKey#24", "STRAFE       "), MainMenu_changeKeyOption((MainMenu *)self, _t10, (*((Player_inited ? (void)0 : Player_static_init()), &Player_STRAFE_KEY)), any_fn(self, (void *)MainMenu_setKeyStrafe));
 		break;
 	case 4:
-		MainMenu_changeKeyOption((MainMenu *)self, "MOVE UP      ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_UP_KEY)), any_fn(self, (void *)MainMenu_setKeyUp));
+		_t11 = NativeText_lang("MainMenu.reallySetKey#25", "MOVE UP      "), MainMenu_changeKeyOption((MainMenu *)self, _t11, (*((Player_inited ? (void)0 : Player_static_init()), &Player_UP_KEY)), any_fn(self, (void *)MainMenu_setKeyUp));
 		break;
 	case 5:
-		MainMenu_changeKeyOption((MainMenu *)self, "MOVE LEFT    ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_LEFT_KEY)), any_fn(self, (void *)MainMenu_setKeyLeft));
+		_t12 = NativeText_lang("MainMenu.reallySetKey#26", "MOVE LEFT    "), MainMenu_changeKeyOption((MainMenu *)self, _t12, (*((Player_inited ? (void)0 : Player_static_init()), &Player_LEFT_KEY)), any_fn(self, (void *)MainMenu_setKeyLeft));
 		break;
 	case 6:
-		MainMenu_changeKeyOption((MainMenu *)self, "MOVE DOWN    ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_DOWN_KEY)), any_fn(self, (void *)MainMenu_setKeyDown));
+		_t13 = NativeText_lang("MainMenu.reallySetKey#27", "MOVE DOWN    "), MainMenu_changeKeyOption((MainMenu *)self, _t13, (*((Player_inited ? (void)0 : Player_static_init()), &Player_DOWN_KEY)), any_fn(self, (void *)MainMenu_setKeyDown));
 		break;
 	case 7:
-		MainMenu_changeKeyOption((MainMenu *)self, "MOVE RIGHT  &&&& ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_RIGHT_KEY)), any_fn(self, (void *)MainMenu_setKeyRight));
+		_t14 = NativeText_lang("MainMenu.reallySetKey#28", "MOVE RIGHT  &&&& "), MainMenu_changeKeyOption((MainMenu *)self, _t14, (*((Player_inited ? (void)0 : Player_static_init()), &Player_RIGHT_KEY)), any_fn(self, (void *)MainMenu_setKeyRight));
 		break;
 	case 8:
-		MainMenu_changeKeyOption((MainMenu *)self, "JUMP         ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_JUMP_KEY)), any_fn(self, (void *)MainMenu_setAltKeyJump));
+		_t15 = NativeText_lang("MainMenu.reallySetKey#29", "JUMP         "), MainMenu_changeKeyOption((MainMenu *)self, _t15, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_JUMP_KEY)), any_fn(self, (void *)MainMenu_setAltKeyJump));
 		break;
 	case 9:
-		MainMenu_changeKeyOption((MainMenu *)self, "SHOOT        ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_SHOOT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyShoot));
+		_t16 = NativeText_lang("MainMenu.reallySetKey#30", "SHOOT        "), MainMenu_changeKeyOption((MainMenu *)self, _t16, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_SHOOT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyShoot));
 		break;
 	case 10:
-		MainMenu_changeKeyOption((MainMenu *)self, "STRAFE       ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_STRAFE_KEY)), any_fn(self, (void *)MainMenu_setAltKeyStrafe));
+		_t17 = NativeText_lang("MainMenu.reallySetKey#31", "STRAFE       "), MainMenu_changeKeyOption((MainMenu *)self, _t17, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_STRAFE_KEY)), any_fn(self, (void *)MainMenu_setAltKeyStrafe));
 		break;
 	case 11:
-		MainMenu_changeKeyOption((MainMenu *)self, "MOVE UP      ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_UP_KEY)), any_fn(self, (void *)MainMenu_setAltKeyUp));
+		_t18 = NativeText_lang("MainMenu.reallySetKey#32", "MOVE UP      "), MainMenu_changeKeyOption((MainMenu *)self, _t18, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_UP_KEY)), any_fn(self, (void *)MainMenu_setAltKeyUp));
 		break;
 	case 12:
-		MainMenu_changeKeyOption((MainMenu *)self, "MOVE LEFT    ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_LEFT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyLeft));
+		_t19 = NativeText_lang("MainMenu.reallySetKey#33", "MOVE LEFT    "), MainMenu_changeKeyOption((MainMenu *)self, _t19, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_LEFT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyLeft));
 		break;
 	case 13:
-		MainMenu_changeKeyOption((MainMenu *)self, "MOVE DOWN    ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_DOWN_KEY)), any_fn(self, (void *)MainMenu_setAltKeyDown));
+		_t20 = NativeText_lang("MainMenu.reallySetKey#34", "MOVE DOWN    "), MainMenu_changeKeyOption((MainMenu *)self, _t20, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_DOWN_KEY)), any_fn(self, (void *)MainMenu_setAltKeyDown));
 		break;
 	case 14:
-		MainMenu_changeKeyOption((MainMenu *)self, "MOVE RIGHT  &&&& ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_RIGHT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyRight));
+		_t21 = NativeText_lang("MainMenu.reallySetKey#35", "MOVE RIGHT  &&&& "), MainMenu_changeKeyOption((MainMenu *)self, _t21, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_RIGHT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyRight));
 		break;
 	case 15:
-		MainMenu_changeKeyOption((MainMenu *)self, "WEAPON ONE   ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_1_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap1));
+		_t22 = NativeText_lang("MainMenu.reallySetKey#36", "WEAPON ONE   "), MainMenu_changeKeyOption((MainMenu *)self, _t22, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_1_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap1));
 		break;
 	case 16:
-		MainMenu_changeKeyOption((MainMenu *)self, "WEAPON TWO   ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_2_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap2));
+		_t23 = NativeText_lang("MainMenu.reallySetKey#37", "WEAPON TWO   "), MainMenu_changeKeyOption((MainMenu *)self, _t23, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_2_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap2));
 		break;
 	case 17:
-		MainMenu_changeKeyOption((MainMenu *)self, "WEAPON THREE ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_3_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap3));
+		_t24 = NativeText_lang("MainMenu.reallySetKey#38", "WEAPON THREE "), MainMenu_changeKeyOption((MainMenu *)self, _t24, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_3_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap3));
 		break;
 	case 18:
-		MainMenu_changeKeyOption((MainMenu *)self, "NEXT WEAPON  ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_NEXT_KEY)), any_fn(self, (void *)MainMenu_setKeyWeapNext));
+		_t25 = NativeText_lang("MainMenu.reallySetKey#39", "NEXT WEAPON  "), MainMenu_changeKeyOption((MainMenu *)self, _t25, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_NEXT_KEY)), any_fn(self, (void *)MainMenu_setKeyWeapNext));
 		break;
 	case 19:
-		MainMenu_changeKeyOption((MainMenu *)self, "PREV WEAPON  ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_PREV_KEY)), any_fn(self, (void *)MainMenu_setKeyWeapPrev));
+		_t26 = NativeText_lang("MainMenu.reallySetKey#40", "PREV WEAPON  "), MainMenu_changeKeyOption((MainMenu *)self, _t26, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_PREV_KEY)), any_fn(self, (void *)MainMenu_setKeyWeapPrev));
 		;
 	}
 	if (PlayState_controlHelp != NULL) {
@@ -1017,6 +1039,29 @@ void MainMenu_controlMenu(MainMenu *self)
 	Number _loc1_ = NAN;
 	const char *_t1;
 	const char *_t2;
+	const char *_t3;
+	const char *_t4;
+	const char *_t5;
+	const char *_t6;
+	const char *_t7;
+	const char *_t8;
+	const char *_t9;
+	const char *_t10;
+	const char *_t11;
+	const char *_t12;
+	const char *_t13;
+	const char *_t14;
+	const char *_t15;
+	const char *_t16;
+	const char *_t17;
+	const char *_t18;
+	const char *_t19;
+	const char *_t20;
+	const char *_t21;
+	const char *_t22;
+	const char *_t23;
+	const char *_t24;
+	const char *_t25;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->oldOptionsMenuOption = self->curOption;
@@ -1026,39 +1071,39 @@ void MainMenu_controlMenu(MainMenu *self)
 	self->scrollingMenu = true;
 	self->isWaitingForControls = false;
 	_loc1_ = 340;
-	MainMenu_addOption((MainMenu *)self, "CUSTOM CONTROLS (SET 1)", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.controlMenu#1", "CUSTOM CONTROLS (SET 1)"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addKeyOption((MainMenu *)self, "JUMP         ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY)), any_fn(self, (void *)MainMenu_setKeyJump));
-	MainMenu_addKeyOption((MainMenu *)self, "SHOOT        ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)), any_fn(self, (void *)MainMenu_setKeyShoot));
-	MainMenu_addKeyOption((MainMenu *)self, "STRAFE       ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_STRAFE_KEY)), any_fn(self, (void *)MainMenu_setKeyStrafe));
-	MainMenu_addKeyOption((MainMenu *)self, "MOVE UP      ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_UP_KEY)), any_fn(self, (void *)MainMenu_setKeyUp));
-	MainMenu_addKeyOption((MainMenu *)self, "MOVE LEFT    ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_LEFT_KEY)), any_fn(self, (void *)MainMenu_setKeyLeft));
-	MainMenu_addKeyOption((MainMenu *)self, "MOVE DOWN    ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_DOWN_KEY)), any_fn(self, (void *)MainMenu_setKeyDown));
-	MainMenu_addKeyOption((MainMenu *)self, "MOVE RIGHT  &&&& ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_RIGHT_KEY)), any_fn(self, (void *)MainMenu_setKeyRight));
+	_t2 = NativeText_lang("MainMenu.controlMenu#3", "JUMP         "), MainMenu_addKeyOption((MainMenu *)self, _t2, (*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY)), any_fn(self, (void *)MainMenu_setKeyJump));
+	_t3 = NativeText_lang("MainMenu.controlMenu#4", "SHOOT        "), MainMenu_addKeyOption((MainMenu *)self, _t3, (*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)), any_fn(self, (void *)MainMenu_setKeyShoot));
+	_t4 = NativeText_lang("MainMenu.controlMenu#5", "STRAFE       "), MainMenu_addKeyOption((MainMenu *)self, _t4, (*((Player_inited ? (void)0 : Player_static_init()), &Player_STRAFE_KEY)), any_fn(self, (void *)MainMenu_setKeyStrafe));
+	_t5 = NativeText_lang("MainMenu.controlMenu#6", "MOVE UP      "), MainMenu_addKeyOption((MainMenu *)self, _t5, (*((Player_inited ? (void)0 : Player_static_init()), &Player_UP_KEY)), any_fn(self, (void *)MainMenu_setKeyUp));
+	_t6 = NativeText_lang("MainMenu.controlMenu#7", "MOVE LEFT    "), MainMenu_addKeyOption((MainMenu *)self, _t6, (*((Player_inited ? (void)0 : Player_static_init()), &Player_LEFT_KEY)), any_fn(self, (void *)MainMenu_setKeyLeft));
+	_t7 = NativeText_lang("MainMenu.controlMenu#8", "MOVE DOWN    "), MainMenu_addKeyOption((MainMenu *)self, _t7, (*((Player_inited ? (void)0 : Player_static_init()), &Player_DOWN_KEY)), any_fn(self, (void *)MainMenu_setKeyDown));
+	_t8 = NativeText_lang("MainMenu.controlMenu#9", "MOVE RIGHT  &&&& "), MainMenu_addKeyOption((MainMenu *)self, _t8, (*((Player_inited ? (void)0 : Player_static_init()), &Player_RIGHT_KEY)), any_fn(self, (void *)MainMenu_setKeyRight));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "CUSTOM CONTROLS (SET 2)", any_obj(NULL), false, 0);
+	_t9 = NativeText_lang("MainMenu.controlMenu#11", "CUSTOM CONTROLS (SET 2)"), MainMenu_addOption((MainMenu *)self, _t9, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addKeyOption((MainMenu *)self, "JUMP         ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_JUMP_KEY)), any_fn(self, (void *)MainMenu_setAltKeyJump));
-	MainMenu_addKeyOption((MainMenu *)self, "SHOOT        ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_SHOOT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyShoot));
-	MainMenu_addKeyOption((MainMenu *)self, "STRAFE       ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_STRAFE_KEY)), any_fn(self, (void *)MainMenu_setAltKeyStrafe));
-	MainMenu_addKeyOption((MainMenu *)self, "MOVE UP      ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_UP_KEY)), any_fn(self, (void *)MainMenu_setAltKeyUp));
-	MainMenu_addKeyOption((MainMenu *)self, "MOVE LEFT    ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_LEFT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyLeft));
-	MainMenu_addKeyOption((MainMenu *)self, "MOVE DOWN    ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_DOWN_KEY)), any_fn(self, (void *)MainMenu_setAltKeyDown));
-	MainMenu_addKeyOption((MainMenu *)self, "MOVE RIGHT  &&&& ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_RIGHT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyRight));
+	_t10 = NativeText_lang("MainMenu.controlMenu#13", "JUMP         "), MainMenu_addKeyOption((MainMenu *)self, _t10, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_JUMP_KEY)), any_fn(self, (void *)MainMenu_setAltKeyJump));
+	_t11 = NativeText_lang("MainMenu.controlMenu#14", "SHOOT        "), MainMenu_addKeyOption((MainMenu *)self, _t11, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_SHOOT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyShoot));
+	_t12 = NativeText_lang("MainMenu.controlMenu#15", "STRAFE       "), MainMenu_addKeyOption((MainMenu *)self, _t12, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_STRAFE_KEY)), any_fn(self, (void *)MainMenu_setAltKeyStrafe));
+	_t13 = NativeText_lang("MainMenu.controlMenu#16", "MOVE UP      "), MainMenu_addKeyOption((MainMenu *)self, _t13, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_UP_KEY)), any_fn(self, (void *)MainMenu_setAltKeyUp));
+	_t14 = NativeText_lang("MainMenu.controlMenu#17", "MOVE LEFT    "), MainMenu_addKeyOption((MainMenu *)self, _t14, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_LEFT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyLeft));
+	_t15 = NativeText_lang("MainMenu.controlMenu#18", "MOVE DOWN    "), MainMenu_addKeyOption((MainMenu *)self, _t15, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_DOWN_KEY)), any_fn(self, (void *)MainMenu_setAltKeyDown));
+	_t16 = NativeText_lang("MainMenu.controlMenu#19", "MOVE RIGHT  &&&& "), MainMenu_addKeyOption((MainMenu *)self, _t16, (*((Player_inited ? (void)0 : Player_static_init()), &Player_ALT_RIGHT_KEY)), any_fn(self, (void *)MainMenu_setAltKeyRight));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "CUSTOM CONTROLS (OTHER)", any_obj(NULL), false, 0);
+	_t17 = NativeText_lang("MainMenu.controlMenu#21", "CUSTOM CONTROLS (OTHER)"), MainMenu_addOption((MainMenu *)self, _t17, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addKeyOption((MainMenu *)self, "WEAPON ONE   ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_1_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap1));
-	MainMenu_addKeyOption((MainMenu *)self, "WEAPON TWO   ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_2_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap2));
-	MainMenu_addKeyOption((MainMenu *)self, "WEAPON THREE ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_3_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap3));
-	MainMenu_addKeyOption((MainMenu *)self, "NEXT WEAPON  ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_NEXT_KEY)), any_fn(self, (void *)MainMenu_setKeyWeapNext));
-	MainMenu_addKeyOption((MainMenu *)self, "PREV WEAPON  ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_PREV_KEY)), any_fn(self, (void *)MainMenu_setKeyWeapPrev));
+	_t18 = NativeText_lang("MainMenu.controlMenu#23", "WEAPON ONE   "), MainMenu_addKeyOption((MainMenu *)self, _t18, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_1_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap1));
+	_t19 = NativeText_lang("MainMenu.controlMenu#24", "WEAPON TWO   "), MainMenu_addKeyOption((MainMenu *)self, _t19, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_2_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap2));
+	_t20 = NativeText_lang("MainMenu.controlMenu#25", "WEAPON THREE "), MainMenu_addKeyOption((MainMenu *)self, _t20, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_3_KEY)), any_fn(self, (void *)MainMenu_setKeyWeap3));
+	_t21 = NativeText_lang("MainMenu.controlMenu#26", "NEXT WEAPON  "), MainMenu_addKeyOption((MainMenu *)self, _t21, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_NEXT_KEY)), any_fn(self, (void *)MainMenu_setKeyWeapNext));
+	_t22 = NativeText_lang("MainMenu.controlMenu#27", "PREV WEAPON  "), MainMenu_addKeyOption((MainMenu *)self, _t22, (*((Player_inited ? (void)0 : Player_static_init()), &Player_WEAPON_PREV_KEY)), any_fn(self, (void *)MainMenu_setKeyWeapPrev));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addKeyOption((MainMenu *)self, "OPEN MINIMAP && ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY)), any_fn(self, (void *)MainMenu_setKeyMap));
+	_t23 = NativeText_lang("MainMenu.controlMenu#29", "OPEN MINIMAP && "), MainMenu_addKeyOption((MainMenu *)self, _t23, (*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY)), any_fn(self, (void *)MainMenu_setKeyMap));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	_t1 = NativeText_lang("MainMenu.controlMenu#31", "RESET CONTROLS TO DEFAULTS"), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_resetControls), false, 0);
+	_t24 = NativeText_lang("MainMenu.controlMenu#31", "RESET CONTROLS TO DEFAULTS"), MainMenu_addOption((MainMenu *)self, _t24, any_fn(self, (void *)MainMenu_resetControls), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	_t2 = NativeText_lang("MainMenu.controlMenu#33", "BACK TO OPTIONS"), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
+	_t25 = NativeText_lang("MainMenu.controlMenu#33", "BACK TO OPTIONS"), MainMenu_addOption((MainMenu *)self, _t25, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
 	self->curOption = 2;
 	MainMenu_centerMenu((MainMenu *)self);
 }
@@ -1129,6 +1174,7 @@ void MainMenu_selectNewGameMode(MainMenu *self)
 
 void MainMenu_justinSnailyAnim(MainMenu *self)
 {
+	const char *_t1;
 	AS3_SELF(self);
 	self->justinSnaily = true;
 	self->justinSnailyElapsed = 0;
@@ -1136,7 +1182,7 @@ void MainMenu_justinSnailyAnim(MainMenu *self)
 	AS3_NN(MainMenuCursor *, self->cursorL)->visible = false;
 	AS3_NN(MainMenuCursor *, self->cursorR)->visible = false;
 	MainMenu_clearMenu((MainMenu *)self);
-	MainMenu_addOption((MainMenu *)self, "ENTER PASSWORD:", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.justinSnailyAnim#1", "ENTER PASSWORD:"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "------", any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "------", any_obj(NULL), false, 0);
@@ -1167,8 +1213,8 @@ void MainMenu_soundOptionsMenu(MainMenu *self, int32_t param1, bool param2)
 	}
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	self->soundVolOption = (_t1 = AS3_CAT("VOLUME: ", as3_num_toString(AS3_INT(((FlxG_get_volume() * 10) + 0.0001)), 10)), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_doNothing), false, 0));
-	self->musicVolOption = (_t2 = AS3_CAT("MUSIC: ", (((FlxG_get_musicVolume() == 0) ? NativeText_lang("MainMenu.soundOptionsMenu#3", "OFF") : NativeText_lang("MainMenu.soundOptionsMenu#4", "ON")))), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_toggleMusicVol), false, 0));
+	self->soundVolOption = (_t1 = AS3_CAT(NativeText_lang("MainMenu.soundOptionsMenu#1", "VOLUME: "), as3_num_toString(AS3_INT(((FlxG_get_volume() * 10) + 0.0001)), 10)), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_doNothing), false, 0));
+	self->musicVolOption = (_t2 = AS3_CAT(NativeText_lang("MainMenu.soundOptionsMenu#2", "MUSIC: "), (((FlxG_get_musicVolume() == 0) ? NativeText_lang("MainMenu.soundOptionsMenu#3", "OFF") : NativeText_lang("MainMenu.soundOptionsMenu#4", "ON")))), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_toggleMusicVol), false, 0));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	_t3 = NativeText_lang("MainMenu.soundOptionsMenu#6", "BACK TO OPTIONS"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
 	self->curOption = param1;

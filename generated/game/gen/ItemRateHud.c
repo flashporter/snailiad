@@ -76,7 +76,7 @@ void ItemRateHud_ctor(ItemRateHud *self)
 void ItemRateHud_setRate(ItemRateHud *self, int32_t param1)
 {
 	AS3_SELF(self);
-	FlxText_set_text((FlxText *)self, AS3_CAT("ITEMS\n", as3_num_toString(param1, 10), "%"));
+	FlxText_set_text((FlxText *)self, AS3_CAT(NativeText_lang("ItemRateHud.setRate#1", "ITEMS\n"), as3_num_toString(param1, 10), "%"));
 }
 
 void ItemRateHud_update(ItemRateHud *self)

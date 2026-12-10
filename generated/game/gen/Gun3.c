@@ -86,7 +86,7 @@ void Gun3_touch(Gun3 *self, Player *param1)
 {
 	AS3_SELF(self);
 	Player_addWeapon((Player *)PlayState_player, 2);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "RAINBOW WAVE", 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("Gun3.touch#1", "RAINBOW WAVE"), 0);
 	SUPER(UniqueItem_touch((UniqueItem *)self, param1));
 }
 

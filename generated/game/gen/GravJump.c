@@ -106,9 +106,9 @@ void GravJump_touch(GravJump *self, Player *param1)
 	AS3_SELF(self);
 	Player_addGravityJump((Player *)PlayState_player);
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
-		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "GRAVITY SLUG", 0);
+		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("GravJump.touch#1", "GRAVITY SLUG"), 0);
 	} else {
-		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "GRAVITY SNAIL", 0);
+		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("GravJump.touch#2", "GRAVITY SNAIL"), 0);
 	}
 	SUPER(SuperUniqueItem_touch((SuperUniqueItem *)self, param1));
 }

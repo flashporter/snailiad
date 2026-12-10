@@ -76,7 +76,7 @@ void SavingText_ctor(SavingText *self)
 void SavingText_setSaving(SavingText *self)
 {
 	AS3_SELF(self);
-	FlxText_set_text((FlxText *)self, "SAVING...");
+	FlxText_set_text((FlxText *)self, NativeText_lang("SavingText.setSaving#1", "SAVING..."));
 	self->active = true;
 	FlxSprite_set_alpha((FlxSprite *)self, 1);
 }
@@ -84,7 +84,7 @@ void SavingText_setSaving(SavingText *self)
 void SavingText_setSaved(SavingText *self)
 {
 	AS3_SELF(self);
-	FlxText_set_text((FlxText *)self, "GAME SAVED.");
+	FlxText_set_text((FlxText *)self, NativeText_lang("SavingText.setSaved#1", "GAME SAVED."));
 	self->active = true;
 	FlxSprite_set_alpha((FlxSprite *)self, 1);
 	SavingText__fadeOutStart = SavingText_FADEOUT_START;

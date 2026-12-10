@@ -86,7 +86,7 @@ void Gun1_touch(Gun1 *self, Player *param1)
 {
 	AS3_SELF(self);
 	Player_addWeapon((Player *)PlayState_player, 0);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "PEA SHOOTER", 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("Gun1.touch#1", "PEA SHOOTER"), 0);
 	SUPER(UniqueItem_touch((UniqueItem *)self, param1));
 }
 

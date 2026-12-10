@@ -113,7 +113,7 @@ void GameTimeDisplay_update(GameTimeDisplay *self)
 	}
 	_loc1_ = AS3_INT(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime));
 	if (self->oldTime != _loc1_) {
-		FlxText_set_text((FlxText *)self, AS3_CAT("TIME\n", GameTimeDisplay_format(_loc1_)));
+		FlxText_set_text((FlxText *)self, AS3_CAT(NativeText_lang("GameTimeDisplay.update#2", "TIME\n"), GameTimeDisplay_format(_loc1_)));
 		self->oldTime = _loc1_;
 	}
 }

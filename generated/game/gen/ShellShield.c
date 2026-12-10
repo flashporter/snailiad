@@ -88,7 +88,7 @@ void ShellShield_touch(ShellShield *self, Player *param1)
 {
 	AS3_SELF(self);
 	Player_addShellShield((Player *)PlayState_player);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "SHELL SHIELD", 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("ShellShield.touch#1", "SHELL SHIELD"), 0);
 	SUPER(UniqueItem_touch((UniqueItem *)self, param1));
 }
 

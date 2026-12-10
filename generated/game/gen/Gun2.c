@@ -86,7 +86,7 @@ void Gun2_touch(Gun2 *self, Player *param1)
 {
 	AS3_SELF(self);
 	Player_addWeapon((Player *)PlayState_player, 1);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "BOOMERANG", 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("Gun2.touch#1", "BOOMERANG"), 0);
 	if (self->x < ((Number)290 * 16)) {
 		NgMedal_unlockSuperSecret();
 	}

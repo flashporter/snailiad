@@ -79,7 +79,7 @@ void MapRate_setRate(MapRate *self, Number param1)
 	if (param1 >= 1) {
 		NgMedal_unlockExplorer();
 	}
-	FlxText_set_text((FlxText *)self, AS3_CAT("MAP\n", as3_num_toString(AS3_INT((param1 * 100)), 10), "%"));
+	FlxText_set_text((FlxText *)self, AS3_CAT(NativeText_lang("MapRate.setRate#1", "MAP\n"), as3_num_toString(AS3_INT((param1 * 100)), 10), "%"));
 	FlxSprite_set_alpha((FlxSprite *)self, 1);
 	self->active = true;
 }

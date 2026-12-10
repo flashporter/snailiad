@@ -86,7 +86,7 @@ void HeartContainer_touch(HeartContainer *self, Player *param1)
 	int32_t _t1;
 	AS3_SELF(self);
 	Player_addHeartContainer((Player *)PlayState_player);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), AS3_CAT("HEART CONTAINER #", as3_num_toString((((_t1 = Player_getMaxHp((Player *)PlayState_player), ((Number)_t1 / (Player_hpPerHeart((Player *)PlayState_player)))) - 3)), 10)), 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), AS3_CAT(NativeText_lang("HeartContainer.touch#1", "HEART CONTAINER #"), as3_num_toString((((_t1 = Player_getMaxHp((Player *)PlayState_player), ((Number)_t1 / (Player_hpPerHeart((Player *)PlayState_player)))) - 3)), 10)), 0);
 	SUPER(UniqueItem_touch((UniqueItem *)self, param1));
 }
 

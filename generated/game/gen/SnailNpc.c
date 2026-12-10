@@ -118,6 +118,15 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 	const char *_loc3_ = NULL;
 	const char *_loc4_ = NULL;
 	const char *_loc5_ = NULL;
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	Any _t5;
+	Any _t6;
+	Any _t7;
+	Any _t8;
+	Any _t9;
 	AS3_SELF(self);
 	_loc6_ = 0;
 	_loc7_ = 0;
@@ -144,118 +153,118 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 		switch (self->_snailNum) {
 		case 0:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 0))) {
-				_loc9_ = AS3_CAT("Hi, ", _loc3_, "!!  Why don't you try\n", "climbing up the walls?\n", "    Just hold \"UP\" and \"RIGHT\".\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#9", any_obj(LIST(any_str("Hi, "), any_str(_loc3_), any_str("!!  Why don't you try\n"), any_str("climbing up the walls?\n"), any_str("    Just hold \"UP\" and \"RIGHT\".\n"))), "LVLLL");
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("Oh, nice pea shooter!  I heard\n", "you can shoot a blue door open\n", "with one of those!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#13", AS3_CAT("Oh, nice pea shooter!  I heard\n", "you can shoot a blue door open\n", "with one of those!\n"));
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 2))) {
-				_loc9_ = AS3_CAT("Wow, a boomerang!  You could\n", "break a pink door open with\n", "just one of those!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#14", AS3_CAT("Wow, a boomerang!  You could\n", "break a pink door open with\n", "just one of those!\n"));
 			} else if (!(Player_getHasDevastator((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("Is that a rainbow wave!?  Well,\n", "then!  You can open a red door\n", "with one of those!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#15", AS3_CAT("Is that a rainbow wave!?  Well,\n", "then!  You can open a red door\n", "with one of those!\n"));
 			} else if (_loc6_ < 100) {
-				_loc9_ = AS3_CAT("A devastator!?  That opens up\n", "green doors!  It also upgrades\n", "all three weapons!  Wow!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#16", AS3_CAT("A devastator!?  That opens up\n", "green doors!  It also upgrades\n", "all three weapons!  Wow!!\n"));
 			} else {
-				_loc9_ = AS3_CAT("I hope the next game has more\n", "weapons.  This game could have\n", "used a flame whip!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#17", AS3_CAT("I hope the next game has more\n", "weapons.  This game could have\n", "used a flame whip!\n"));
 			}
 			break;
 		case 1:
 			if ((!PlayState_hasJumped && !(Player_hasWeapon((Player *)PlayState_player, 0))) && !(Player_hasWeapon((Player *)PlayState_player, 1))) {
 				_loc9_ = NativeText_langParts("SnailNpc.touch#18", any_obj(LIST(any_str("Hiya, "), any_str(_loc3_), any_str("!  Did you know you\n"), any_str("can jump?  Just press \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY))), any_str("\"!\n"))), "LVLLVL");
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 0))) {
-				_loc9_ = AS3_CAT("", _loc3_, ", some snails are missing!\n", "Do you think you could go look\n", "for them?  I'm getting worried!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#22", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", some snails are missing!\n"), any_str("Do you think you could go look\n"), any_str("for them?  I'm getting worried!\n"))), "LVLLL");
 			} else if (_loc6_ < 100) {
-				_loc9_ = AS3_CAT("I have a goal in life.  One day,\n", "I will eat a pizza.  I mean it!!\n", "Just you watch, ", _loc3_, "!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#26", any_obj(LIST(any_str("I have a goal in life.  One day,\n"), any_str("I will eat a pizza.  I mean it!!\n"), any_str("Just you watch, "), any_str(_loc3_), any_str("!!\n"))), "LLLVL");
 			} else {
-				_loc9_ = AS3_CAT("", _loc3_, ", you missed it!  I made a\n", "delicious pizza, and I ate the\n", "whole thing!!!  Om nom nom!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#28", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", you missed it!  I made a\n"), any_str("delicious pizza, and I ate the\n"), any_str("whole thing!!!  Om nom nom!\n"))), "LVLLL");
 			}
 			break;
 		case 2:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 0)) && !(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you finding a weapon\n", "somewhere under the water!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#32", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you finding a weapon\n"), any_str("somewhere under the water!\n"))), "LVLLL");
 			} else if (!(any_to_bool(List_get(PlayState_bossesKilled, 1))) && !(any_to_bool(List_get(PlayState_bossesKilled, 2)))) {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you heading to the upper\n", "right part of the map!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#36", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you heading to the upper\n"), any_str("right part of the map!!\n"))), "LVLLL");
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("I can see the past, ", _loc3_, "!\n", "I see you forgot to grab the\n", "boomerang after Shellbreaker!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#40", any_obj(LIST(any_str("I can see the past, "), any_str(_loc3_), any_str("!\n"), any_str("I see you forgot to grab the\n"), any_str("boomerang after Shellbreaker!\n"))), "LVLLL");
 			} else if (!(any_to_bool(List_get(PlayState_bossesKilled, 2)))) {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you heading to the lower\n", "right part of the map!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#44", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you heading to the lower\n"), any_str("right part of the map!!\n"))), "LVLLL");
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 2))) {
-				_loc9_ = AS3_CAT("I can see the past, ", _loc3_, "!\n", "I see you forgot to grab the\n", "rainbow wave after Stompy!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#48", any_obj(LIST(any_str("I can see the past, "), any_str(_loc3_), any_str("!\n"), any_str("I see you forgot to grab the\n"), any_str("rainbow wave after Stompy!\n"))), "LVLLL");
 			} else if (!(any_to_bool(List_get(PlayState_bossesKilled, 3)))) {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you heading to the lower\n", "left part of the map!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#52", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you heading to the lower\n"), any_str("left part of the map!!\n"))), "LVLLL");
 			} else if (!(Player_hasTurbo((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("I can see the past, ", _loc3_, "!\n", "I see you forgot to grab the\n", "rapid fire before Space Box!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#56", any_obj(LIST(any_str("I can see the past, "), any_str(_loc3_), any_str("!\n"), any_str("I see you forgot to grab the\n"), any_str("rapid fire before Space Box!\n"))), "LVLLL");
 			} else if (!(any_to_bool(List_get(PlayState_bossesKilled, 4)))) {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you heading to the upper\n", "left part of the map!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#60", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you heading to the upper\n"), any_str("left part of the map!!\n"))), "LVLLL");
 			} else if (_loc7_ < 30) {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you heading all over the\n", "map, finding little shells!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#64", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you heading all over the\n"), any_str("map, finding little shells!\n"))), "LVLLL");
 			} else if (!(AS3_NN(Player *, PlayState_player)->hasSeenIsis)) {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you heading precisely two\n", "screens to the left of here!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#68", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you heading precisely two\n"), any_str("screens to the left of here!!\n"))), "LVLLL");
 			} else if (!(AS3_NN(Player *, PlayState_player)->_slugMode)) {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you having 18,000,000\n", "baby snails!!  Congratulations!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#72", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you having 18,000,000\n"), any_str("baby snails!!  Congratulations!!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("I can see the future, ", _loc3_, "!\n", "I see you having 18,000,000\n", "baby slugs!!  Congratulations!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#76", any_obj(LIST(any_str("I can see the future, "), any_str(_loc3_), any_str("!\n"), any_str("I see you having 18,000,000\n"), any_str("baby slugs!!  Congratulations!!\n"))), "LVLLL");
 			}
 			break;
 		case 3:
 			if (!(Player_hasGravityJump((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("I wonder why I can't crawl on\n", "ceiling corners...  Do you think\n", "I'll ever be able to, ", _loc3_, "?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#80", any_obj(LIST(any_str("I wonder why I can't crawl on\n"), any_str("ceiling corners...  Do you think\n"), any_str("I'll ever be able to, "), any_str(_loc3_), any_str("?\n"))), "LLLVL");
 			} else if (!(Player_hasArmor((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("Oh, my, you're a gravity ", _loc5_, "!\n", "You must be really good at\n", "crawling around ceilings!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#82", any_obj(LIST(any_str("Oh, my, you're a gravity "), any_str(_loc5_), any_str("!\n"), any_str("You must be really good at\n"), any_str("crawling around ceilings!!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Oh, my, you're a full metal\n", _loc5_, "! You must be really good\n", "at crawling around ceilings!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#86", any_obj(LIST(any_str("Oh, my, you're a full metal\n"), any_str(_loc5_), any_str("! You must be really good\n"), any_str("at crawling around ceilings!!\n"))), "LVLL");
 			}
 			break;
 		case 4:
 			if (any_to_bool(any_callv(AS3_NN(FlxTilemap *, AS3_NN(WorldMap *, PlayState_worldMap)->bgmap)->getTile, 2, (Any[]){any_num(295), any_num(143)}))) {
-				_loc9_ = AS3_CAT("I wish I had some way to break\n", "green blocks.  Those suckers\n", "are always getting in my way!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#89", AS3_CAT("I wish I had some way to break\n", "green blocks.  Those suckers\n", "are always getting in my way!!\n"));
 			} else {
-				_loc9_ = AS3_CAT("Whew!  Thanks, ", _loc3_, "!  I think\n", "those blocks were planning to\n", "attack!!  You saved the day!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#90", any_obj(LIST(any_str("Whew!  Thanks, "), any_str(_loc3_), any_str("!  I think\n"), any_str("those blocks were planning to\n"), any_str("attack!!  You saved the day!!\n"))), "LVLLL");
 			}
 			break;
 		case 5:
 			if (_loc6_ < 100) {
-				_loc9_ = AS3_CAT("There's a lot of secrets\n", "in and around Snail Town.\n", "Have you found them all?\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#94", AS3_CAT("There's a lot of secrets\n", "in and around Snail Town.\n", "Have you found them all?\n"));
 			} else {
-				_loc9_ = AS3_CAT("They say Boss Rush is the\n", "true test of snail skill.\n", "But what about slug skill?\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#95", AS3_CAT("They say Boss Rush is the\n", "true test of snail skill.\n", "But what about slug skill?\n"));
 			}
 			break;
 		case 6:
 			if (Player_hasHighJump((Player *)PlayState_player) || Player_hasGravityJump((Player *)PlayState_player)) {
-				_loc9_ = AS3_CAT("Don't you think it's weird that\n", "we all live in treehouses?\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#96", AS3_CAT("Don't you think it's weird that\n", "we all live in treehouses?\n"));
 			} else {
-				_loc9_ = AS3_CAT("Hey ", _loc3_, ", how'd you get up\n", "here?  And how do I get down?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#97", any_obj(LIST(any_str("Hey "), any_str(_loc3_), any_str(", how'd you get up\n"), any_str("here?  And how do I get down?\n"))), "LVLL");
 			}
 			break;
 		case 7:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 0))) {
-				_loc9_ = AS3_CAT("Are you leaving town, ", _loc3_, "?\n", "Well, be careful!  Make sure\n", "you save your game often!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#100", any_obj(LIST(any_str("Are you leaving town, "), any_str(_loc3_), any_str("?\n"), any_str("Well, be careful!  Make sure\n"), any_str("you save your game often!!\n"))), "LVLLL");
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("Hey, ", _loc3_, "!  Where'd you get\n", "the pea shooter?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#104", any_obj(LIST(any_str("Hey, "), any_str(_loc3_), any_str("!  Where'd you get\n"), any_str("the pea shooter?\n"))), "LVLL");
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 2))) {
-				_loc9_ = AS3_CAT("Ooh, boomerangs!  If I had\n", "those, I'd try breaking the\n", "ceiling over the save spot!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#107", AS3_CAT("Ooh, boomerangs!  If I had\n", "those, I'd try breaking the\n", "ceiling over the save spot!\n"));
 			} else if (!(Player_getHasDevastator((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("Rainbows are so pretty!\n", "Don't you think so, ", _loc3_, "?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#108", any_obj(LIST(any_str("Rainbows are so pretty!\n"), any_str("Don't you think so, "), any_str(_loc3_), any_str("?\n"))), "LLVL");
 			} else if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) {
-				_loc9_ = AS3_CAT("I'm scared, ", _loc3_, "!\n", "Is Moon Snail going to take\n", "me away like the others?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#110", any_obj(LIST(any_str("I'm scared, "), any_str(_loc3_), any_str("!\n"), any_str("Is Moon Snail going to take\n"), any_str("me away like the others?\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Snail Town is safe again,\n", "thanks to you, ", _loc3_, "!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#114", any_obj(LIST(any_str("Snail Town is safe again,\n"), any_str("thanks to you, "), any_str(_loc3_), any_str("!\n"))), "LLVL");
 			}
 			break;
 		case 8:
 			if (any_to_bool(any_callv(AS3_NN(FlxTilemap *, AS3_NN(WorldMap *, PlayState_worldMap)->bgmap)->getTile, 2, (Any[]){any_num(328), any_num(185)}))) {
-				_loc9_ = AS3_CAT("There's something funny about\n", "that tree...\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#116", AS3_CAT("There's something funny about\n", "that tree...\n"));
 			} else {
-				_loc9_ = AS3_CAT("I knew there was something\n", "weird about that tree!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#117", AS3_CAT("I knew there was something\n", "weird about that tree!!\n"));
 			}
 			break;
 		case 9:
 			if (_loc6_ < 100) {
-				_loc9_ = AS3_CAT("The other snails live in houses,\n", "but I like it here in the dirt.\n", "Isn't it nice in here?\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#118", AS3_CAT("The other snails live in houses,\n", "but I like it here in the dirt.\n", "Isn't it nice in here?\n"));
 			} else {
-				_loc9_ = AS3_CAT("It's so cozy in here!  I just\n", "love my little underground\n", "home!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#119", AS3_CAT("It's so cozy in here!  I just\n", "love my little underground\n", "home!\n"));
 			}
 			break;
 		case 10:
-			_loc9_ = AS3_CAT("Oh, ", _loc4_, "!  My heart\n", "will forever belong to you!\n", "             <3\n");
+			_loc9_ = NativeText_langParts("SnailNpc.touch#120", any_obj(LIST(any_str("Oh, "), any_str(_loc4_), any_str("!  My heart\n"), any_str("will forever belong to you!\n"), any_str("             <3\n"))), "LVLLL");
 			break;
 		case 11:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 0))) {
@@ -266,54 +275,54 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			break;
 		case 12:
 			if (any_to_bool(any_callv(AS3_NN(FlxTilemap *, AS3_NN(WorldMap *, PlayState_worldMap)->spmap)->getTile, 2, (Any[]){any_num(359), any_num(174)}))) {
-				_loc9_ = AS3_CAT("Heya, ", _loc3_, "! I filled the heart\n", "container over there with some\n", "fresh slime! Enjoy!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#132", any_obj(LIST(any_str("Heya, "), any_str(_loc3_), any_str("! I filled the heart\n"), any_str("container over there with some\n"), any_str("fresh slime! Enjoy!!\n"))), "LVLLL");
 			} else {
-				_loc9_ = "Isn't breaking blocks fun!?\n";
+				_loc9_ = NativeText_lang("SnailNpc.touch#136", "Isn't breaking blocks fun!?\n");
 			}
 			break;
 		case 13:
-			_loc9_ = AS3_CAT("Wow!  It looks like you've\n", "found ", as3_num_toString(_loc6_, 10), "% of the items in this\n", "game!  Nice going, ", _loc3_, "!\n");
+			_loc9_ = (_t2 = any_obj((_t1 = any_str(as3_num_toString(_loc6_, 10)), LIST(any_str("Wow!  It looks like you've\n"), any_str("found "), _t1, any_str("% of the items in this\n"), any_str("game!  Nice going, "), any_str(_loc3_), any_str("!\n")))), NativeText_langParts("SnailNpc.touch#137", _t2, "LLVLLVL"));
 			break;
 		case 14:
 			if (_loc7_ < 15) {
-				_loc9_ = AS3_CAT("Hey, ", _loc3_, "!  Keep an eye out\n", "for \"Helix Fragments\".  They\n", "look like spinning white shells!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#141", any_obj(LIST(any_str("Hey, "), any_str(_loc3_), any_str("!  Keep an eye out\n"), any_str("for \"Helix Fragments\".  They\n"), any_str("look like spinning white shells!\n"))), "LVLLL");
 			} else if ((_loc7_ < 30) || !(AS3_NN(Player *, PlayState_player)->hasSeenIsis)) {
-				_loc9_ = AS3_CAT("They say that the Shrine of\n", "Iris is not located on any map!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#145", AS3_CAT("They say that the Shrine of\n", "Iris is not located on any map!\n"));
 			} else {
-				_loc9_ = AS3_CAT("Wow, ", _loc3_, "!  You're pretty good\n", "at finding secrets!  Maybe you\n", "should become a detective!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#146", any_obj(LIST(any_str("Wow, "), any_str(_loc3_), any_str("!  You're pretty good\n"), any_str("at finding secrets!  Maybe you\n"), any_str("should become a detective!\n"))), "LVLLL");
 			}
 			break;
 		case 15:
 			if (_loc6_ < 20) {
-				_loc9_ = AS3_CAT("Hi, ", _loc3_, "!  Let me give you a\n", "hint: Come back to town after\n", "each area to find secret items!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#150", any_obj(LIST(any_str("Hi, "), any_str(_loc3_), any_str("!  Let me give you a\n"), any_str("hint: Come back to town after\n"), any_str("each area to find secret items!\n"))), "LVLLL");
 			} else if ((_loc6_ < 40) && !(AS3_NN(Player *, param1)->_slugMode)) {
-				_loc9_ = AS3_CAT("Hi, ", _loc3_, "!  Let me give you a\n", "little hint: A shell can fit\n", "where a snail cannot!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#154", any_obj(LIST(any_str("Hi, "), any_str(_loc3_), any_str("!  Let me give you a\n"), any_str("little hint: A shell can fit\n"), any_str("where a snail cannot!\n"))), "LVLLL");
 			} else if ((_loc6_ < 40) && AS3_NN(Player *, param1)->_slugMode) {
-				_loc9_ = AS3_CAT("Hi, ", _loc3_, "!  Here's a li'l hint:\n", "Slugs may be more fragile than\n", "snails, but they're also faster!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#158", any_obj(LIST(any_str("Hi, "), any_str(_loc3_), any_str("!  Here's a li'l hint:\n"), any_str("Slugs may be more fragile than\n"), any_str("snails, but they're also faster!\n"))), "LVLLL");
 			} else if (_loc6_ < 60) {
-				_loc9_ = AS3_CAT("Hi, ", _loc3_, "!  Let me give you a\n", "hint: Sometimes, you'll miss a\n", "secret if you cling to a wall!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#162", any_obj(LIST(any_str("Hi, "), any_str(_loc3_), any_str("!  Let me give you a\n"), any_str("hint: Sometimes, you'll miss a\n"), any_str("secret if you cling to a wall!\n"))), "LVLLL");
 			} else if (_loc6_ < 80) {
-				_loc9_ = AS3_CAT("Hi, ", _loc3_, "!  Let me give you a\n", "hint: You can find the \"high\n", "jump\" before any other item!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#166", any_obj(LIST(any_str("Hi, "), any_str(_loc3_), any_str("!  Let me give you a\n"), any_str("hint: You can find the \"high\n"), any_str("jump\" before any other item!\n"))), "LVLLL");
 			} else if (_loc6_ < 100) {
-				_loc9_ = AS3_CAT("Hi, ", _loc3_, "!  Let me tell you a\n", "secret: There's a boomerang\n", "somewhere in Snail Town!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#170", any_obj(LIST(any_str("Hi, "), any_str(_loc3_), any_str("!  Let me tell you a\n"), any_str("secret: There's a boomerang\n"), any_str("somewhere in Snail Town!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Hi, ", _loc3_, "!  Let me tell you a\n", "secret: there's a secret\n", "somewhere in the main menu!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#174", any_obj(LIST(any_str("Hi, "), any_str(_loc3_), any_str("!  Let me tell you a\n"), any_str("secret: there's a secret\n"), any_str("somewhere in the main menu!\n"))), "LVLLL");
 			}
 			break;
 		case 16:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 0)) && !(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("If you ever get hurt, eat some\n", "plants!  You need to eat well\n", "to stay fit and healthy!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#178", AS3_CAT("If you ever get hurt, eat some\n", "plants!  You need to eat well\n", "to stay fit and healthy!\n"));
 			} else if (self->y < 2656) {
-				_loc9_ = "I want to go for a ride!!!\n";
+				_loc9_ = NativeText_lang("SnailNpc.touch#179", "I want to go for a ride!!!\n");
 			} else {
-				_loc9_ = AS3_CAT("WHEEEE!!  That was fun,\n", "", _loc3_, "!  Let's do it again!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#180", any_obj(LIST(any_str("WHEEEE!!  That was fun,\n"), any_str(""), any_str(_loc3_), any_str("!  Let's do it again!!\n"))), "LLVL");
 			}
 			break;
 		case 17:
 			if (_loc6_ < 100) {
-				_loc9_ = AS3_CAT("There's a hidden room under the\n", "path into town.  I don't know\n", "how to get in yet, though...\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#182", AS3_CAT("There's a hidden room under the\n", "path into town.  I don't know\n", "how to get in yet, though...\n"));
 			} else {
-				_loc9_ = AS3_CAT("They call me upside-down snail,\n", "but I think everyone else is\n", "upside down!");
+				_loc9_ = NativeText_lang("SnailNpc.touch#183", AS3_CAT("They call me upside-down snail,\n", "but I think everyone else is\n", "upside down!"));
 			}
 			break;
 		case 18:
@@ -325,49 +334,49 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			break;
 		case 19:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("Hey, ", _loc3_, "!  If you had a\n", "boomerang, you could break\n", "all sorts of walls!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#189", any_obj(LIST(any_str("Hey, "), any_str(_loc3_), any_str("!  If you had a\n"), any_str("boomerang, you could break\n"), any_str("all sorts of walls!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Up, up, down, down, left,\n", "right...  Wait, never mind,\n", "that's for some other game.\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#193", AS3_CAT("Up, up, down, down, left,\n", "right...  Wait, never mind,\n", "that's for some other game.\n"));
 			}
 			break;
 		case 20:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("There's some kind of secret\n", "passage to the right, but I'm\n", "not sure how to get through...\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#194", AS3_CAT("There's some kind of secret\n", "passage to the right, but I'm\n", "not sure how to get through...\n"));
 			} else if (_loc6_ < 100) {
-				_loc9_ = AS3_CAT("I hope you can find all the\n", "other snails!  They're not all\n", "as brave as me, you know!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#195", AS3_CAT("I hope you can find all the\n", "other snails!  They're not all\n", "as brave as me, you know!!\n"));
 			} else {
-				_loc9_ = AS3_CAT("", _loc4_, "!!  Yay!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#196", any_obj(LIST(any_str(""), any_str(_loc4_), any_str("!!  Yay!!\n"))), "LVL");
 			}
 			break;
 		case 21:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("Yay, ", _loc3_, ", it's you!!\n", "Take this boomerang and break\n", "some walls open!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#198", any_obj(LIST(any_str("Yay, "), any_str(_loc3_), any_str(", it's you!!\n"), any_str("Take this boomerang and break\n"), any_str("some walls open!!\n"))), "LVLLL");
 			} else {
 				_loc9_ = NativeText_lang("SnailNpc.touch#202", AS3_CAT("By the way, you can switch\n", "weapons by pressing numbers,\n", "like \"1\" or \"2\"!\n"));
 			}
 			break;
 		case 22:
 			if (_loc6_ < 100) {
-				_loc9_ = AS3_CAT("I are Cave Snail!\n", "Thorgle Borgle!!!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#203", AS3_CAT("I are Cave Snail!\n", "Thorgle Borgle!!!!\n"));
 			} else {
-				_loc9_ = "Thorgle Borgle!!!!!!!\n";
+				_loc9_ = NativeText_lang("SnailNpc.touch#204", "Thorgle Borgle!!!!!!!\n");
 			}
 			SnailNpc_talkedToCaveSnail = true;
 			break;
 		case 23:
 			if ((_loc6_ < 100) && !SnailNpc_talkedToCaveSnail) {
-				_loc9_ = AS3_CAT("Cave Snail scares me!\n", "I'm staying over here!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#205", AS3_CAT("Cave Snail scares me!\n", "I'm staying over here!\n"));
 			} else if (_loc6_ < 60) {
 				_loc9_ = NativeText_lang("SnailNpc.touch#206", AS3_CAT("Hey, if you get stuck, just hit\n", "ESCAPE and load your game from\n", "town!  You won't lose any items!\n"));
 			} else {
-				_loc9_ = AS3_CAT("Do you think Cave Snail\n", "is single?\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#207", AS3_CAT("Do you think Cave Snail\n", "is single?\n"));
 			}
 			break;
 		case 24:
 			if (any_to_bool(any_callv(AS3_NN(FlxTilemap *, AS3_NN(WorldMap *, PlayState_worldMap)->spmap)->getTile, 2, (Any[]){any_num(291), any_num(220)}))) {
-				_loc9_ = AS3_CAT("Take this Helix Fragment!\n", "Legend says it is but one\n", "piece of Iris, the Godsnail!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#208", AS3_CAT("Take this Helix Fragment!\n", "Legend says it is but one\n", "piece of Iris, the Godsnail!\n"));
 			} else {
-				_loc9_ = AS3_CAT("", _loc3_, ", legend says the\n", "Shrine of Iris is somewhere\n", "very close to Snail Town!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#209", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", legend says the\n"), any_str("Shrine of Iris is somewhere\n"), any_str("very close to Snail Town!!\n"))), "LVLLL");
 			}
 			break;
 		case 25:
@@ -376,159 +385,159 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			} else if (_loc6_ < 60) {
 				_loc9_ = NativeText_langParts("SnailNpc.touch#217", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", if you need to see the\n"), any_str("controls again, just press \"F1\"!\n"), any_str("By the way, try hitting \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY))), any_str("\"!\n"))), "LVLLLVL");
 			} else {
-				_loc9_ = AS3_CAT("Hey ", _loc3_, ", I'm hungry!  Know\n", "any good plants around town?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#222", any_obj(LIST(any_str("Hey "), any_str(_loc3_), any_str(", I'm hungry!  Know\n"), any_str("any good plants around town?\n"))), "LVLL");
 			}
 			break;
 		case 26:
-			_loc9_ = AS3_CAT("With this \"Shell Shield\", you\n", "won't take any damage when you\n", "hide in your shell!\n");
+			_loc9_ = NativeText_lang("SnailNpc.touch#225", AS3_CAT("With this \"Shell Shield\", you\n", "won't take any damage when you\n", "hide in your shell!\n"));
 			break;
 		case 27:
 			if (Player_hasArmor((Player *)PlayState_player) || Player_hasGravityJump((Player *)PlayState_player)) {
-				_loc9_ = AS3_CAT("Hey, ", _loc3_, "!  You came\n", "back to visit!!  Yay!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#226", any_obj(LIST(any_str("Hey, "), any_str(_loc3_), any_str("!  You came\n"), any_str("back to visit!!  Yay!!\n"))), "LVLL");
 			} else if (Player_isIcy((Player *)PlayState_player)) {
-				_loc9_ = AS3_CAT("Oh, ", _loc3_, ", you're an Ice ", _loc5_, "!\n", "That means the icicles in the\n", "room ahead won't hurt you!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#229", any_obj(LIST(any_str("Oh, "), any_str(_loc3_), any_str(", you're an Ice "), any_str(_loc5_), any_str("!\n"), any_str("That means the icicles in the\n"), any_str("room ahead won't hurt you!\n"))), "LVLVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Watch out, ", _loc3_, "!  Without the\n", "\"Ice ", _loc5_, "\" power, the area\n", "ahead will be too difficult!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#234", any_obj(LIST(any_str("Watch out, "), any_str(_loc3_), any_str("!  Without the\n"), any_str("\"Ice "), any_str(_loc5_), any_str("\" power, the area\n"), any_str("ahead will be too difficult!\n"))), "LVLLVLL");
 			}
 			break;
 		case 28:
 			if (Player_hasGravityJump((Player *)PlayState_player)) {
-				_loc9_ = AS3_CAT("", _loc3_, ", you can gravity jump!\n", "Jump in the air, then hold any\n", "direction and press jump again!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#239", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", you can gravity jump!\n"), any_str("Jump in the air, then hold any\n"), any_str("direction and press jump again!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Oh, ", _loc3_, ", it's you!!  I'm saved!!\n", "Moon Snail took me here!  He's\n", "gone bad, ", _loc3_, "!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#243", any_obj(LIST(any_str("Oh, "), any_str(_loc3_), any_str(", it's you!!  I'm saved!!\n"), any_str("Moon Snail took me here!  He's\n"), any_str("gone bad, "), any_str(_loc3_), any_str("!!\n"))), "LVLLLVL");
 			}
 			break;
 		case 29:
 			if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_insaneMode) {
-				_loc9_ = AS3_CAT("Oh, no!! ", _loc3_, "!! The \"Ice Snail\"\n", "power-up is missing on insane\n", "mode! Good luck without it!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#248", any_obj(LIST(any_str("Oh, no!! "), any_str(_loc3_), any_str("!! The \"Ice Snail\"\n"), any_str("power-up is missing on insane\n"), any_str("mode! Good luck without it!!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Don't worry about me, ", _loc3_, "!\n", "I'm an Ice Snail, so these ice\n", "guys and icicles can't hurt me!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#252", any_obj(LIST(any_str("Don't worry about me, "), any_str(_loc3_), any_str("!\n"), any_str("I'm an Ice Snail, so these ice\n"), any_str("guys and icicles can't hurt me!\n"))), "LVLLL");
 			}
 			_loc8_ = true;
 			break;
 		case 30:
 			if (!(Player_hasArmor((Player *)PlayState_player)) || !(Player_hasTurbo((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("Be careful, ", _loc3_, "!  With only\n", "the powers you have now, Moon\n", "Snail will eat you for lunch!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#256", any_obj(LIST(any_str("Be careful, "), any_str(_loc3_), any_str("!  With only\n"), any_str("the powers you have now, Moon\n"), any_str("Snail will eat you for lunch!!\n"))), "LVLLL");
 			} else if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) {
-				_loc9_ = AS3_CAT("", _loc3_, ", Moon Snail's just ahead!\n", "He brought us here!!  He's gone\n", "bad!!  You need to defeat him!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#260", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", Moon Snail's just ahead!\n"), any_str("He brought us here!!  He's gone\n"), any_str("bad!!  You need to defeat him!!\n"))), "LVLLL");
 			} else if ((_loc7_ < 30) || !(AS3_NN(Player *, PlayState_player)->hasSeenIsis)) {
-				_loc9_ = AS3_CAT("", _loc3_, ", search for the helix\n", "fragments!  Maybe Iris can\n", "still restore Moon Snail!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#264", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", search for the helix\n"), any_str("fragments!  Maybe Iris can\n"), any_str("still restore Moon Snail!!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Congratulations, ", _loc3_, "!!  Moon\n", "Snail is saved!!  Wait, is he a\n", "moon snail or a sun snail?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#268", any_obj(LIST(any_str("Congratulations, "), any_str(_loc3_), any_str("!!  Moon\n"), any_str("Snail is saved!!  Wait, is he a\n"), any_str("moon snail or a sun snail?\n"))), "LVLLL");
 			}
 			_loc8_ = true;
 			break;
 		case 31:
 			if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) {
-				_loc9_ = AS3_CAT("Moon Snail is still a snail!!  He\n", "was once known as Sun Snail\n", "and enjoyed nomming on grass!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#272", AS3_CAT("Moon Snail is still a snail!!  He\n", "was once known as Sun Snail\n", "and enjoyed nomming on grass!!\n"));
 			} else if (((_loc7_ < 30) && ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) || !(AS3_NN(Player *, PlayState_player)->hasSeenIsis)) {
-				_loc9_ = AS3_CAT("I've heard that the Shrine of\n", "Iris is not marked on any map!\n", "Have you found it yet?\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#273", AS3_CAT("I've heard that the Shrine of\n", "Iris is not marked on any map!\n", "Have you found it yet?\n"));
 			} else {
-				_loc9_ = AS3_CAT("Don't moon snails live in the\n", "ocean?  HEY, THIS GAME ISN'T\n", "REALISTIC!!  WHAT GIVES??\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#274", AS3_CAT("Don't moon snails live in the\n", "ocean?  HEY, THIS GAME ISN'T\n", "REALISTIC!!  WHAT GIVES??\n"));
 			}
 			_loc8_ = true;
 			break;
 		case 32:
 			if (!(Player_hasArmor((Player *)PlayState_player)) || !(Player_hasTurbo((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("Watch out, ", _loc3_, "!  You're not\n", "strong enough to fight Moon\n", "Snail yet!!  Turn back!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#275", any_obj(LIST(any_str("Watch out, "), any_str(_loc3_), any_str("!  You're not\n"), any_str("strong enough to fight Moon\n"), any_str("Snail yet!!  Turn back!!\n"))), "LVLLL");
 			} else if ((_loc7_ < 30) && !((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) {
-				_loc9_ = AS3_CAT("If only you had the power of\n", "Iris!  She could restore his\n", "light once he's defeated!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#279", AS3_CAT("If only you had the power of\n", "Iris!  She could restore his\n", "light once he's defeated!!\n"));
 			} else if ((_loc7_ == 30) && !((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) {
-				_loc9_ = AS3_CAT("Use the power of Iris, ", _loc3_, "!\n", "Defeat Moon Snail, and restore\n", "him to his former light!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#280", any_obj(LIST(any_str("Use the power of Iris, "), any_str(_loc3_), any_str("!\n"), any_str("Defeat Moon Snail, and restore\n"), any_str("him to his former light!\n"))), "LVLLL");
 			} else if ((_loc7_ < 30) || !(AS3_NN(Player *, PlayState_player)->hasSeenIsis)) {
-				_loc9_ = AS3_CAT("There are 30 fragments hidden\n", "around ", _loc3_, " World!  Good luck\n", "finding them, ", _loc3_, "!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#284", any_obj(LIST(any_str("There are 30 fragments hidden\n"), any_str("around "), any_str(_loc3_), any_str(" World!  Good luck\n"), any_str("finding them, "), any_str(_loc3_), any_str("!!\n"))), "LLVLLVL");
 			} else {
-				_loc9_ = AS3_CAT("Amazing work, ", _loc3_, "!!  Hey,\n", "how'd we get into outer space,\n", "anyway?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#288", any_obj(LIST(any_str("Amazing work, "), any_str(_loc3_), any_str("!!  Hey,\n"), any_str("how'd we get into outer space,\n"), any_str("anyway?\n"))), "LVLLL");
 			}
 			_loc8_ = true;
 			break;
 		case 33:
 			if ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4)) {
-				_loc9_ = AS3_CAT("Congratulations, ", _loc3_, "!!  You\n", "defeated Moon Snail!!  You're\n", "the best ", _loc5_, " ever!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#292", any_obj(LIST(any_str("Congratulations, "), any_str(_loc3_), any_str("!!  You\n"), any_str("defeated Moon Snail!!  You're\n"), any_str("the best "), any_str(_loc5_), any_str(" ever!!\n"))), "LVLLLVL");
 			} else if (any_to_bool(any_callv(AS3_NN(FlxTilemap *, AS3_NN(WorldMap *, PlayState_worldMap)->spmap)->getTile, 2, (Any[]){any_num(34), any_num(7)}))) {
-				_loc9_ = AS3_CAT("", _loc3_, ", take this heart!  You'll\n", "need all the help you can get\n", "to defeat Moon Snail!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#297", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", take this heart!  You'll\n"), any_str("need all the help you can get\n"), any_str("to defeat Moon Snail!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Good luck, ", _loc3_, "!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#301", any_obj(LIST(any_str("Good luck, "), any_str(_loc3_), any_str("!!\n"))), "LVL");
 			}
 			_loc8_ = true;
 			break;
 		case 34:
 			if ((_loc7_ < 30) || !(AS3_NN(Player *, PlayState_player)->hasSeenIsis)) {
-				_loc9_ = AS3_CAT("", _loc3_, ", search for the Helix\n", "Fragments!  Once you have them\n", "all, find the Shrine of Iris!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#303", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", search for the Helix\n"), any_str("Fragments!  Once you have them\n"), any_str("all, find the Shrine of Iris!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Amazing work, ", _loc3_, "!!  You've\n", "saved Sun Snail using the power\n", "of Iris!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#307", any_obj(LIST(any_str("Amazing work, "), any_str(_loc3_), any_str("!!  You've\n"), any_str("saved Sun Snail using the power\n"), any_str("of Iris!!\n"))), "LVLLL");
 			}
 			_loc8_ = true;
 			break;
 		case 35:
-			_loc9_ = AS3_CAT("Wow! You found the secret room\n", "full of Snelks!! _@_v!!\n");
+			_loc9_ = NativeText_lang("SnailNpc.touch#311", AS3_CAT("Wow! You found the secret room\n", "full of Snelks!! _@_v!!\n"));
 			_loc8_ = true;
 			break;
 		case 36:
-			_loc9_ = AS3_CAT("Heya, ", _loc3_, "!  Gravity shock\n", "upgrades your gravity jump!\n", "Pretty neat, huh?\n");
+			_loc9_ = NativeText_langParts("SnailNpc.touch#312", any_obj(LIST(any_str("Heya, "), any_str(_loc3_), any_str("!  Gravity shock\n"), any_str("upgrades your gravity jump!\n"), any_str("Pretty neat, huh?\n"))), "LVLLL");
 			_loc8_ = true;
 			break;
 		case 37:
-			_loc9_ = AS3_CAT("Where are we, ", _loc3_, "?  Do you\n", "think they put this room in\n", "on purpose?\n");
+			_loc9_ = NativeText_langParts("SnailNpc.touch#316", any_obj(LIST(any_str("Where are we, "), any_str(_loc3_), any_str("?  Do you\n"), any_str("think they put this room in\n"), any_str("on purpose?\n"))), "LVLLL");
 			_loc8_ = true;
 			break;
 		case 38:
-			_loc9_ = AS3_CAT("", _loc3_, ", thank you for helping\n", "me!  Now I can get back to my\n", "hobby: collecting prime numbers!\n");
+			_loc9_ = NativeText_langParts("SnailNpc.touch#320", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", thank you for helping\n"), any_str("me!  Now I can get back to my\n"), any_str("hobby: collecting prime numbers!\n"))), "LVLLL");
 			break;
 		case 39:
 			AS3_NN(Player *, PlayState_player)->hasSeenIsis = true;
 			if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) {
 				if (_loc7_ == 0) {
-					_loc9_ = AS3_CAT("Hello, ", _loc3_, "!  I am Iris, the\n", "Godsnail.  But without the Helix\n", "Fragments, I am powerless...\n");
+					_loc9_ = NativeText_langParts("SnailNpc.touch#324", any_obj(LIST(any_str("Hello, "), any_str(_loc3_), any_str("!  I am Iris, the\n"), any_str("Godsnail.  But without the Helix\n"), any_str("Fragments, I am powerless...\n"))), "LVLLL");
 				} else if (_loc7_ < 25) {
-					_loc9_ = AS3_CAT("Hello, ", _loc3_, "! I am Iris, the\n", "Godsnail. But with only ", as3_num_toString(_loc7_, 10), " Helix\n", "Fragment", (((_loc7_ == 1) ? "" : "s")), ", I am powerless...\n");
+					_loc9_ = (_t5 = any_obj((_t3 = any_str(_loc3_), _t4 = any_str(as3_num_toString(_loc7_, 10)), LIST(any_str("Hello, "), _t3, any_str("! I am Iris, the\n"), any_str("Godsnail. But with only "), _t4, any_str(" Helix\n"), any_str("Fragment"), any_str((((_loc7_ == 1) ? "" : "s"))), any_str(", I am powerless...\n")))), NativeText_langParts("SnailNpc.touch#328", _t5, "LVLLVLLVL"));
 				} else if (_loc7_ < 29) {
-					_loc9_ = AS3_CAT("I can feel my power returning!\n", "With ", as3_num_toString((((int64_t)30 - _loc7_)), 10), " more Helix Fragments,\n", "perhaps we can save Moon Snail!\n");
+					_loc9_ = (_t7 = any_obj((_t6 = any_str(as3_num_toString((((int64_t)30 - _loc7_)), 10)), LIST(any_str("I can feel my power returning!\n"), any_str("With "), _t6, any_str(" more Helix Fragments,\n"), any_str("perhaps we can save Moon Snail!\n")))), NativeText_langParts("SnailNpc.touch#336", _t7, "LLVLL"));
 				} else if (_loc7_ < 30) {
-					_loc9_ = AS3_CAT("I can feel my power returning!\n", "With 1 more Helix Fragment,\n", "perhaps we can save Moon Snail!\n");
+					_loc9_ = NativeText_lang("SnailNpc.touch#339", AS3_CAT("I can feel my power returning!\n", "With 1 more Helix Fragment,\n", "perhaps we can save Moon Snail!\n"));
 				} else if (_loc7_ == 30) {
-					_loc9_ = AS3_CAT("My power has returned!  Now go,\n", "", _loc3_, ", and defeat Moon Snail!\n", "My power will restore him!\n");
+					_loc9_ = NativeText_langParts("SnailNpc.touch#340", any_obj(LIST(any_str("My power has returned!  Now go,\n"), any_str(""), any_str(_loc3_), any_str(", and defeat Moon Snail!\n"), any_str("My power will restore him!\n"))), "LLVLL");
 				}
 			} else if (_loc7_ == 30) {
-				_loc9_ = AS3_CAT("Congratulations, ", _loc3_, "! Thanks\n", "to you, Moon Snail is restored,\n", "and is now the Sun Snail!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#343", any_obj(LIST(any_str("Congratulations, "), any_str(_loc3_), any_str("! Thanks\n"), any_str("to you, Moon Snail is restored,\n"), any_str("and is now the Sun Snail!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Moon Snail rests fitfully\n", "upon the shrine steps...  Find ", as3_num_toString((((int64_t)30 - _loc7_)), 10), "\n", "more fragment", (((((int64_t)30 - _loc7_) == 1) ? "" : "s")), ", ", _loc4_, "!\n");
+				_loc9_ = (_t9 = any_obj((_t8 = any_str(as3_num_toString((((int64_t)30 - _loc7_)), 10)), LIST(any_str("Moon Snail rests fitfully\n"), any_str("upon the shrine steps...  Find "), _t8, any_str("\n"), any_str("more fragment"), any_str((((((int64_t)30 - _loc7_) == 1) ? "" : "s"))), any_str(", "), any_str(_loc4_), any_str("!\n")))), NativeText_langParts("SnailNpc.touch#347", _t9, "LLVLLVLVL"));
 			}
 			break;
 		case 40:
 			if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(2))) {
-				_loc9_ = AS3_CAT("Be careful, ", _loc3_, "!!  I've heard\n", "some scary stuff happening in\n", "the next room!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#354", any_obj(LIST(any_str("Be careful, "), any_str(_loc3_), any_str("!!  I've heard\n"), any_str("some scary stuff happening in\n"), any_str("the next room!!\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT("Wow!!  You defeated the evil\n", "monster??  You're my hero,\n", _loc4_, "!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#358", any_obj(LIST(any_str("Wow!!  You defeated the evil\n"), any_str("monster??  You're my hero,\n"), any_str(_loc4_), any_str("!!\n"))), "LLVL");
 			}
 			break;
 		case 41:
 			if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(1))) {
-				_loc9_ = AS3_CAT("Watch out, ", _loc4_, "!!\n", "A fierce monster is hiding\n", "in the next room!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#360", any_obj(LIST(any_str("Watch out, "), any_str(_loc4_), any_str("!!\n"), any_str("A fierce monster is hiding\n"), any_str("in the next room!!\n"))), "LVLLL");
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("Oh hey, that grey door below\n", "and to the left opened up!\n", "I wonder what's inside?\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#364", AS3_CAT("Oh hey, that grey door below\n", "and to the left opened up!\n", "I wonder what's inside?\n"));
 			} else if (AS3_NN(Player *, param1)->_slugMode) {
-				_loc9_ = AS3_CAT("Good luck, ", _loc3_, "!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#365", any_obj(LIST(any_str("Good luck, "), any_str(_loc3_), any_str("!\n"))), "LVL");
 			} else if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) {
-				_loc9_ = AS3_CAT("Good luck, ", _loc3_, "!  I'll wait\n", "here for you!!  Let's have lots\n", "of baby snails later, okay?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#367", any_obj(LIST(any_str("Good luck, "), any_str(_loc3_), any_str("!  I'll wait\n"), any_str("here for you!!  Let's have lots\n"), any_str("of baby snails later, okay?\n"))), "LVLLL");
 			} else {
-				_loc9_ = AS3_CAT(_loc4_, ", you came\n", "back!!  Yay!!\n");
+				_loc9_ = AS3_CAT(_loc4_, NativeText_lang("SnailNpc.touch#371", ", you came\n"), "back!!  Yay!!\n");
 			}
 			break;
 		case 42:
 			if (!(Player_hasTurbo((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("Hey, ", _loc3_, "!  I heard a rumor\n", "that the next room is too hard\n", "without \"Rapid Fire\"!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#373", any_obj(LIST(any_str("Hey, "), any_str(_loc3_), any_str("!  I heard a rumor\n"), any_str("that the next room is too hard\n"), any_str("without \"Rapid Fire\"!!\n"))), "LVLLL");
 			} else if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(3))) {
-				_loc9_ = AS3_CAT("Moon Snail brought me here!\n", "Isn't he nice?  All the pink\n", "grass I could ever eat!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#377", AS3_CAT("Moon Snail brought me here!\n", "Isn't he nice?  All the pink\n", "grass I could ever eat!!\n"));
 			} else {
-				_loc9_ = AS3_CAT("What?  There was a monster\n", "in the next room??  Are you\n", "trying to scare me, ", _loc3_, "??\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#378", any_obj(LIST(any_str("What?  There was a monster\n"), any_str("in the next room??  Are you\n"), any_str("trying to scare me, "), any_str(_loc3_), any_str("??\n"))), "LLLVL");
 			}
 			break;
 		case 43:
 			if (!(Player_hasGravityJump((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("I can't seem to crawl around\n", "these corners!  I wonder if\n", "I'll ever be able to do it...\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#380", AS3_CAT("I can't seem to crawl around\n", "these corners!  I wonder if\n", "I'll ever be able to do it...\n"));
 			} else {
-				_loc9_ = AS3_CAT("Ooh, ", _loc3_, ", can you crawl\n", "around ceiling corners now??\n", "I wish I were a Gravity Snail!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#381", any_obj(LIST(any_str("Ooh, "), any_str(_loc3_), any_str(", can you crawl\n"), any_str("around ceiling corners now??\n"), any_str("I wish I were a Gravity Snail!\n"))), "LVLLL");
 			}
 			break;
 		case 44:
@@ -538,29 +547,29 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			break;
 		case 45:
 			if (!(Player_hasArmor((Player *)PlayState_player))) {
-				_loc9_ = AS3_CAT("Hey, ", _loc3_, "!  If you grab the\n", "powerup ahead, you'll only take\n", "half damage from enemies!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#385", any_obj(LIST(any_str("Hey, "), any_str(_loc3_), any_str("!  If you grab the\n"), any_str("powerup ahead, you'll only take\n"), any_str("half damage from enemies!!\n"))), "LVLLL");
 			} else if (!(AS3_NN(Player *, PlayState_player)->_slugMode)) {
-				_loc9_ = AS3_CAT("Ooh, a Full Metal Snail!  Now\n", "you're as tough as iron, and as\n", "quick as Mercury!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#389", AS3_CAT("Ooh, a Full Metal Snail!  Now\n", "you're as tough as iron, and as\n", "quick as Mercury!\n"));
 			} else {
-				_loc9_ = AS3_CAT("Ooh, a Full Power Slug, the\n", "fastest slug on earth!!\n");
+				_loc9_ = NativeText_lang("SnailNpc.touch#390", AS3_CAT("Ooh, a Full Power Slug, the\n", "fastest slug on earth!!\n"));
 			}
 			_loc8_ = true;
 			break;
 		case 46:
-			_loc9_ = AS3_CAT("Walleyes can't hurt you, ", _loc3_, "!\n", "You can just crawl right past\n", "them, right on the same wall!\n");
+			_loc9_ = NativeText_langParts("SnailNpc.touch#391", any_obj(LIST(any_str("Walleyes can't hurt you, "), any_str(_loc3_), any_str("!\n"), any_str("You can just crawl right past\n"), any_str("them, right on the same wall!\n"))), "LVLLL");
 			break;
 		case 47:
-			_loc9_ = AS3_CAT("So many secret snelks!  Have\n", "you found the other secret\n", "snelk room yet?  _@_v!!\n");
+			_loc9_ = NativeText_lang("SnailNpc.touch#395", AS3_CAT("So many secret snelks!  Have\n", "you found the other secret\n", "snelk room yet?  _@_v!!\n"));
 			_loc8_ = true;
 			break;
 		case 48:
 			if (self->_nexted == 0) {
-				_loc9_ = AS3_CAT("Hey, ", _loc3_, ", what's up?\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#396", any_obj(LIST(any_str("Hey, "), any_str(_loc3_), any_str(", what's up?\n"))), "LVL");
 			} else if (self->_nexted == 1) {
 				_loc2_ = 3;
 				_loc9_ = AS3_CAT("YEEEEEEEEEEEEEEEEEEEEEEEEEE\n", "EEEEEEEEEEEEEEEEEEEEEEEEEEE\n", "EEEEEEEEEEEEEEEEEEEEEEEEEEE\n");
 			} else if (self->_nexted == 2) {
-				_loc9_ = "Whew!!  That was scary!!\n";
+				_loc9_ = NativeText_lang("SnailNpc.touch#399", "Whew!!  That was scary!!\n");
 			}
 			break;
 		case 49:

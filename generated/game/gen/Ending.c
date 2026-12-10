@@ -215,7 +215,7 @@ void Ending_updateEndingDialogue(Ending *self)
 	if ((self->_modeElapsed > 0.6) && (self->_dialogueMode <= 1)) {
 		if (self->_dialogueMode < 1) {
 			self->_dialogueMode = 1;
-			EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, "     AND SO...\n", 1, 1);
+			EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, NativeText_lang("Ending.updateEndingDialogue#1", "     AND SO...\n"), 1, 1);
 		}
 	}
 	if ((self->_modeElapsed > 6) && (self->_dialogueMode <= 1)) {
@@ -225,9 +225,9 @@ void Ending_updateEndingDialogue(Ending *self)
 		if (self->_dialogueMode < 2) {
 			self->_dialogueMode = 2;
 			if (Player_getHelixFragments((Player *)PlayState_player) == 30) {
-				EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, AS3_CAT("   MOON SNAIL ONCE AGAIN\n", "     REGAINED HIS LIGHT\n"), 1, 1);
+				EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, NativeText_lang("Ending.updateEndingDialogue#2", AS3_CAT("   MOON SNAIL ONCE AGAIN\n", "     REGAINED HIS LIGHT\n")), 1, 1);
 			} else {
-				EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, AS3_CAT("   DEFEATED, MOON SNAIL\n", "          LOST HIS POWERS\n"), 1, 1);
+				EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, NativeText_lang("Ending.updateEndingDialogue#3", AS3_CAT("   DEFEATED, MOON SNAIL\n", "          LOST HIS POWERS\n")), 1, 1);
 			}
 		}
 	}
@@ -238,9 +238,9 @@ void Ending_updateEndingDialogue(Ending *self)
 		if (self->_dialogueMode < 3) {
 			self->_dialogueMode = 3;
 			if (Player_getHelixFragments((Player *)PlayState_player) == 30) {
-				EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, AS3_CAT("     AND BECAME THE\n", "  LEGENDARY SUN SNAIL\n"), 1, 1);
+				EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, NativeText_lang("Ending.updateEndingDialogue#4", AS3_CAT("     AND BECAME THE\n", "  LEGENDARY SUN SNAIL\n")), 1, 1);
 			} else {
-				EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, AS3_CAT("BUT COULD HE EVER BECOME\n", "      SUN SNAIL ONCE MORE?\n"), 1, 1);
+				EndingDialogue_start((EndingDialogue *)self->_dialogueLayer, NativeText_lang("Ending.updateEndingDialogue#5", AS3_CAT("BUT COULD HE EVER BECOME\n", "      SUN SNAIL ONCE MORE?\n")), 1, 1);
 			}
 		}
 	}
@@ -337,6 +337,9 @@ void Ending_updateEndingWaitPicture(Ending *self)
 void Ending_updateEndingPicture(Ending *self)
 {
 	Number _loc1_ = NAN;
+	Any _t1;
+	Any _t2;
+	Any _t3;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	if (!self->_modeInitialized) {
@@ -360,7 +363,7 @@ void Ending_updateEndingPicture(Ending *self)
 		FlxText_set_outline(self->_finalText, true);
 		FlxText_set_outlineColor(self->_finalText, 4278190080u);
 		FlxText_set_alignment(self->_finalText, "center");
-		FlxText_set_text(self->_finalText, AS3_CAT("CONGRATULATIONS!!\n\n", "ITEMS COLLECTED: ", as3_num_str(Player_getPercentComplete((Player *)PlayState_player)), "%\n", "CLEAR TIME: ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->clearTime))), "\n"));
+		FlxText_set_text(self->_finalText, (_t3 = any_obj((_t1 = any_num(Player_getPercentComplete((Player *)PlayState_player)), _t2 = any_str(((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->clearTime)))), LIST(any_str("CONGRATULATIONS!!\n\n"), any_str("ITEMS COLLECTED: "), _t1, any_str("%\n"), any_str("CLEAR TIME: "), _t2, any_str("\n")))), NativeText_langParts("Ending.updateEndingPicture#2", _t3, "LLVLLVL")));
 		AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_finalText)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_finalText)->scrollFactor)->y = 0);
 		FlxSprite_set_alpha((FlxSprite *)self->_finalText, 0);
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_finalText, false);

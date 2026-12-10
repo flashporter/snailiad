@@ -527,7 +527,7 @@ void MiniMap_setKnown(MiniMap *self, int32_t param1, int32_t param2, bool param3
 	_loc5_ = AS3_INT(((Number)((Number)param2 / 16) / MiniMap_ROOM_HEIGHT));
 	if (((((_loc4_ != 0) || (_loc5_ != 0))) && !(any_to_bool(dyn_index_in(&MiniMap_class, List_get(self->_known, _loc5_), any_num(_loc4_))))) && (any_to_num(dyn_index_in(&MiniMap_class, List_get(self->_map, _loc5_), any_num(_loc4_))) >= 0)) {
 		++self->_totalKnown;
-		FlxText_set_text(self->totalKnownText, AS3_CAT(as3_num_toString(self->_totalKnown, 10), " ROOMS"));
+		FlxText_set_text(self->totalKnownText, AS3_CAT(as3_num_toString(self->_totalKnown, 10), NativeText_lang("MiniMap.setKnown#1", " ROOMS")));
 		MapRate_setRate((MapRate *)self->mapRate, ((Number)self->_totalKnown / MiniMap_MAX_KNOWN));
 		if ((((int64_t)(AS3_NN(As3List *, self->knownList)->length) == (int64_t)0) || !any_eq(dyn_get_site(&_dx15, &MiniMap_class, List_get(self->knownList, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->knownList)->length) - 1))), "x"), any_num(param1))) || !any_eq(dyn_get_site(&_dx16, &MiniMap_class, List_get(self->knownList, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->knownList)->length) - 1))), "y"), any_num(param2))) {
 			List_push(AS3_NN(As3List *, self->knownList), any_obj(FlxPoint_new(param1, param2)));

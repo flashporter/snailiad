@@ -1,3 +1,43 @@
+Armor.touch#1	TAM GÜÇ SÜMÜKLÜ
+Armor.touch#2	TAM METAL SALYANGOZ
+Devastator.touch#1	YIKICI
+Ending.updateEndingDialogue#1	     VE BÖYLECE...\n
+Ending.updateEndingDialogue#2	   MOON SNAIL BİR KEZ DAHA\n     IŞIĞINA KAVUŞTU\n
+Ending.updateEndingDialogue#3	   YENİLEN MOON SNAIL\n          GÜÇLERİNİ YİTİRDİ\n
+Ending.updateEndingDialogue#4	     VE EFSANEVİ\n  SUN SNAIL OLDU\n
+Ending.updateEndingDialogue#5	PEKİ BİR GÜN YENİDEN\n      SUN SNAIL OLABİLECEK Mİ?\n
+Ending.updateEndingPicture#2	TEBRİKLER!!\n\nTOPLANAN EŞYA: %{1}\nBİTİRME SÜRESİ: {2}\n
+EndingCredits.EndingCredits#1	EMEĞİ GEÇENLER
+EndingCredits.EndingCredits#11	BLOB, BLUB, ANGELBLOB VE DEVILBLOB
+EndingCredits.EndingCredits#16	FIREBALL VE ICEBALL
+EndingCredits.EndingCredits#17	GİZLİ SNELK
+EndingCredits.EndingCredits#19	HAYALET KARAHİNDİBA
+EndingCredits.EndingCredits#24	CANON VE NON-CANON
+EndingCredits.EndingCredits#29	ANNE SPIDER
+EndingCredits.EndingCredits#30	YERÇEKİMİ KAPLUMBAĞASI
+EndingCredits.EndingCredits#31	YERÇEKİMİ KAPLUMBAĞASI (KİRAZ KIRMIZISI)
+EndingCredits.EndingCredits#32	DENİZANASI
+EndingCredits.EndingCredits#35	TALLFISH VE KIZGIN TALLFISH
+EndingCredits.EndingCredits#38	PINCER VE SKY PINCER
+EndingCredits.EndingCredits#40	FEDERASYON DRONU
+EndingCredits.EndingCredits#64	NEWSTARSHIPSMELL\n(SNAILY GAME'İ UZUN UZUN DENEDİ!!)
+EndingCredits.EndingCredits#65	XDANOND\n(BENİM İÇİN BİRÇOK ŞEY ÇİZDİ!!)
+EndingCredits.EndingCredits#66	ADAMATOMIC\n(FLIXEL'İ YAPTI; O OLMASA\nSNAILY GAME OLMAZDI!)
+EndingCredits.EndingCredits#67	AURIPLANE\n(YAZAR, ÇİZER, BESTECİ VS. VS.)
+EndingCredits.EndingCredits#68	VE SEN\n\n\nÇÜNKÜ CİDDEN, NEDEN OLMASIN\n\n\nÖTEKİ BÜTÜN OYUNLAR\nJENERİĞE "VE SEN" YAZIYOR\nDEMEK Kİ "VE SEN" ÇOK\nHAVALI BİRİ OLMALI\n\n\nTEŞEKKÜRLER, VE SEN!!
+EnterKeyLayer.show#2	BİR DÜĞMEYE BAS
+GameTimeDisplay.update#2	SÜRE\n
+GravJump.touch#1	YERÇEKİMİ SÜMÜKLÜ
+GravJump.touch#2	YERÇEKİMİ SALYANGOZ
+GravityShock.touch#1	YERÇEKİMİ ŞOKU
+Gun1.touch#1	BEZELYE ATAR
+Gun2.touch#1	BUMERANG
+Gun3.touch#1	GÖKKUŞAĞI DALGASI
+HeartContainer.touch#1	KALP KABI #
+HelixFragment.touch#1	SARMAL PARÇASI #
+HiJump.touch#1	YÜKSEK ZIPLAMA
+IceSnail.touch#1	BUZ SÜMÜKLÜ
+IceSnail.touch#2	BUZ SALYANGOZ
 Intro.Intro#2	GEÇMEK İÇİN START
 Intro.updateIntroStory#1	  SALYANGOZ KASABASI'NDA HER ŞEY SAKİNDİ...\n
 Intro.updateIntroStory#2	 TA Kİ BİR GÜN...\n     MOON SNAIL YOLCULUĞA ÇIKANA DEK
@@ -5,6 +45,12 @@ Intro.updateIntroStory#3	 KISA SÜRE SONRA...\n     SALYANGOZLAR KAYBOLMAYA BAŞ
 Intro.updateIntroStory#4	KİMSE YARDIM ETMEYECEK Mİ?  KAYIP\n        SALYANGOZLARI KİM KURTARACAK??\n
 Intro.updateIntroStory#7	BAŞARABİLİRSİN, 
 Intro.updateIntroStory#9	        HER ŞEY SANA BAĞLI!!  BOL ŞANS!!\n
+ItemRate.setRate#1	EŞYALARIN %{1} KADARI TOPLANDI!
+ItemRate.setRate#3	\nIRIS TAPINAĞI'NI BUL!
+ItemRate.setRate#5	\n(SÜMÜKLÜ MOD AÇILDI!)
+ItemRate.setRate#6	  OYUN KAYDEDİLDİ.
+ItemRate.setRate#7	\n(BU BÖLGEDE BULUNAN: {1}/{2})
+ItemRateHud.setRate#1	EŞYA\n
 MainMenu.addOption#2	OYUNU YÜKLE
 MainMenu.addOption#3	OYUNA DÖN
 MainMenu.confirmBossRush#1	EMİN MİSİN?
@@ -21,8 +67,31 @@ MainMenu.confirmLoadGame#5	SALYANGOZ KASABASI'NDAN
 MainMenu.confirmNewGame#1	GERÇEKTEN YENİ OYUN?
 MainMenu.confirmNewGame#3	EVET, BAŞTAN BAŞLAMAK İSTİYORUM!
 MainMenu.confirmNewGame#4	ASLA, OYUNUMU SEVİYORUM!
+MainMenu.controlMenu#1	ÖZEL KONTROLLER (TAKIM 1)
+MainMenu.controlMenu#11	ÖZEL KONTROLLER (TAKIM 2)
+MainMenu.controlMenu#13	ZIPLA        
+MainMenu.controlMenu#14	ATEŞ         
+MainMenu.controlMenu#15	SABİT ATEŞ   
+MainMenu.controlMenu#16	YUKARI       
+MainMenu.controlMenu#17	SOL          
+MainMenu.controlMenu#18	AŞAĞI        
+MainMenu.controlMenu#19	SAĞ         &&&& 
+MainMenu.controlMenu#21	ÖZEL KONTROLLER (DİĞER)
+MainMenu.controlMenu#23	SİLAH 1      
+MainMenu.controlMenu#24	SİLAH 2      
+MainMenu.controlMenu#25	SİLAH 3      
+MainMenu.controlMenu#26	SONRAKİ SİLAH
+MainMenu.controlMenu#27	ÖNCEKİ SİLAH 
+MainMenu.controlMenu#29	MİNİ HARİTA  && 
+MainMenu.controlMenu#3	ZIPLA        
 MainMenu.controlMenu#31	VARSAYILAN KONTROLLER
 MainMenu.controlMenu#33	AYARLARA DÖN
+MainMenu.controlMenu#4	ATEŞ         
+MainMenu.controlMenu#5	SABİT ATEŞ   
+MainMenu.controlMenu#6	YUKARI       
+MainMenu.controlMenu#7	SOL          
+MainMenu.controlMenu#8	AŞAĞI        
+MainMenu.controlMenu#9	SAĞ         &&&& 
 MainMenu.displayOptionsMenu#1	MİNİ HARİTA: 
 MainMenu.displayOptionsMenu#2	GİZLİ
 MainMenu.displayOptionsMenu#3	AÇIK
@@ -30,6 +99,8 @@ MainMenu.displayOptionsMenu#4	ALT TUŞLAR:
 MainMenu.displayOptionsMenu#5	GİZLİ
 MainMenu.displayOptionsMenu#6	AÇIK
 MainMenu.displayOptionsMenu#8	AYARLARA DÖN
+MainMenu.justinSnailyAnim#1	ŞİFREYİ GİR:
+MainMenu.makeClickToPlay#1	OYNAMAK İÇİN DOKUN!
 MainMenu.makeMainOptions#1	BOSS RUSH'TAN ÇIK
 MainMenu.makeMainOptions#11	AYARLAR
 MainMenu.makeMainOptions#12	EMEĞİ GEÇENLER
@@ -51,6 +122,26 @@ MainMenu.makeOptionsMenu#4	ATEŞ:
 MainMenu.makeOptionsMenu#5	NORMAL
 MainMenu.makeOptionsMenu#6	AÇ/KAPA
 MainMenu.makeOptionsMenu#8	KAYDI SİL
+MainMenu.reallySetKey#21	MİNİ HARİTA  && 
+MainMenu.reallySetKey#22	ZIPLA        
+MainMenu.reallySetKey#23	ATEŞ         
+MainMenu.reallySetKey#24	SABİT ATEŞ   
+MainMenu.reallySetKey#25	YUKARI       
+MainMenu.reallySetKey#26	SOL          
+MainMenu.reallySetKey#27	AŞAĞI        
+MainMenu.reallySetKey#28	SAĞ         &&&& 
+MainMenu.reallySetKey#29	ZIPLA        
+MainMenu.reallySetKey#30	ATEŞ         
+MainMenu.reallySetKey#31	SABİT ATEŞ   
+MainMenu.reallySetKey#32	YUKARI       
+MainMenu.reallySetKey#33	SOL          
+MainMenu.reallySetKey#34	AŞAĞI        
+MainMenu.reallySetKey#35	SAĞ         &&&& 
+MainMenu.reallySetKey#36	SİLAH 1      
+MainMenu.reallySetKey#37	SİLAH 2      
+MainMenu.reallySetKey#38	SİLAH 3      
+MainMenu.reallySetKey#39	SONRAKİ SİLAH
+MainMenu.reallySetKey#40	ÖNCEKİ SİLAH 
 MainMenu.selectNewGameMode#1	ZORLUK SEÇ:
 MainMenu.selectNewGameMode#3	KOLAY
 MainMenu.selectNewGameMode#4	NORMAL
@@ -75,6 +166,8 @@ MainMenu.showHighScores#4	100%
 MainMenu.showHighScores#5	SÜMÜKLÜ       
 MainMenu.showHighScores#6	BOSS RUSH     
 MainMenu.showHighScores#8	ANA MENÜYE DÖN
+MainMenu.soundOptionsMenu#1	SES: 
+MainMenu.soundOptionsMenu#2	MÜZİK: 
 MainMenu.soundOptionsMenu#3	KAPALI
 MainMenu.soundOptionsMenu#4	AÇIK
 MainMenu.soundOptionsMenu#6	AYARLARA DÖN
@@ -87,18 +180,171 @@ MainMenu.toggleHideTab#5	AÇIK
 MainMenu.toggleShootingMode#1	ATEŞ: 
 MainMenu.toggleShootingMode#2	NORMAL
 MainMenu.toggleShootingMode#3	AÇ/KAPA
+MapRate.setRate#1	HARİTA\n
+MiniMap.setKnown#1	 ODA
 PauseLayer.PauseLayer#2	- OYUN DURDU -
+PlayState.bossRushComplete#2	BOSS RUSH BİTTİ - 
 PlayState.bossRushComplete#3	\nSÜMÜKLÜ MOD AÇILDI!
+PlayState.bossRushComplete#4	BOSS RUSH BİTTİ - 
 PlayState.setArea#1	SALYANGOZ KASABASI
+PlayState.setArea#7	IRIS TAPINAĞI
+PlayState.showBossName#10	\nYENİ %100 REKORU - 
 PlayState.showBossName#11	 YENİLDİ!
+PlayState.showBossName#13	\nYENİ REKOR - NORMAL MOD 
+PlayState.showBossName#14	\nYENİ REKOR - %100 
 PlayState.showBossName#15	\nBOSS RUSH AÇILDI!
 PlayState.showBossName#6	 YENİLDİ!
+PlayState.showBossName#8	\nYENİ REKOR - ÇILGIN MOD 
+PlayState.showBossName#9	\nYENİ REKOR - SÜMÜKLÜ MOD 
 PlayState.showBossRushName#6	 YENİLDİ!
+Player.checkInput_handleSkyFishCheat#2	- SKYFISH YİNE UÇUYOR -
+Player.checkInput_handleSlugCheat#21	- OMEGA SÜMÜKLÜ DEVREDE -
+Radar.setNumber#1	(BULUNAN EŞYA: {1}/{2})
+SavingText.setSaved#1	OYUN KAYDEDİLDİ.
+SavingText.setSaving#1	KAYDEDİLİYOR...
+ShellShield.touch#1	KABUK KALKANI
 SkillText.updateText#1	ZORLUK\n
 SkillText.updateText#2	ÇILGIN
 SkillText.updateText#3	ZOR
 SkillText.updateText#4	KOLAY
 SkillText.updateText#5	NORMAL
+SnailNpc.touch#100	GİDİYOR MUSUN, {1}?\nDİKKATLİ OL!  OYUNUNU SIK SIK\nKAYDETMEYİ UNUTMA!!\n
+SnailNpc.touch#104	HEY, {1}!  BEZELYE ATARI\nNEREDEN BULDUN?\n
+SnailNpc.touch#107	OO, BUMERANG!  BENDE OLSA\nKAYIT NOKTASININ ÜSTÜNDEKİ\nTAVANI KIRMAYI DENERDİM!\n
+SnailNpc.touch#108	GÖKKUŞAKLARI ÇOK GÜZEL!\nSENCE DE ÖYLE DEĞİL Mİ, {1}?\n
+SnailNpc.touch#110	KORKUYORUM, {1}!\nMOON SNAIL BENİ DE ÖTEKİLER\nGİBİ GÖTÜRECEK Mİ?\n
+SnailNpc.touch#114	SALYANGOZ KASABASI SENİN\nSAYENDE YİNE GÜVENDE, {1}!\n
+SnailNpc.touch#116	O AĞAÇTA TUHAF BİR\nŞEY VAR...\n
+SnailNpc.touch#117	O AĞAÇTA TUHAF BİR ŞEY\nOLDUĞUNU BİLİYORDUM!!\n
+SnailNpc.touch#118	ÖTEKİ SALYANGOZLAR EVLERDE\nYAŞIYOR AMA BEN TOPRAĞI SEVERİM.\nBURASI GÜZEL DEĞİL Mİ?\n
+SnailNpc.touch#119	BURASI ÇOK RAHAT!  TOPRAK\nALTINDAKİ KÜÇÜK EVİMİ\nÇOK SEVİYORUM!\n
+SnailNpc.touch#120	OH, {1}!  KALBİM\nSONSUZA DEK SENİN!\n             <3\n
+SnailNpc.touch#124	{1}, TEK BAŞINA GİTMEK\nTEHLİKELİ!  AL ŞU BEZELYE ATARI!\nATEŞ ETMEK İÇİN B'YE BAS!!\n
+SnailNpc.touch#129	UNUTMA!\nSİLAHINLA ATEŞ ETMEK\nİÇİN B'YE BAS!!\n
+SnailNpc.touch#13	OH, GÜZEL BEZELYE ATAR!  ONUNLA\nMAVİ KAPILARI AÇABİLİRMİŞSİN,\nÖYLE DUYDUM!\n
+SnailNpc.touch#132	SELAM, {1}! ŞURADAKİ KALP\nKABINI TAZE SÜMÜKLE\nDOLDURDUM!  AFİYET OLSUN!!\n
+SnailNpc.touch#136	BLOK KIRMAK EĞLENCELİ DEĞİL Mİ!?\n
+SnailNpc.touch#137	VAY!  OYUNDAKİ EŞYALARIN\nYÜZDE {1} KADARINI BULMUŞSUN!\nAFERİN, {2}!\n
+SnailNpc.touch#14	VAY, BUMERANG!  BİR TANESİYLE\nPEMBE KAPILARI KIRIP\nAÇABİLİRSİN!\n
+SnailNpc.touch#141	HEY, {1}!  SARMAL PARÇALARINA\nGÖZ KULAK OL.  DÖNEN BEYAZ\nKABUKLARA BENZERLER!\n
+SnailNpc.touch#145	IRIS TAPINAĞI'NIN HİÇBİR\nHARİTADA OLMADIĞI SÖYLENİR!\n
+SnailNpc.touch#146	VAY, {1}!  SIR BULMAKTA\nÇOK İYİSİN!  BELKİ DE DEDEKTİF\nOLMALISIN!\n
+SnailNpc.touch#15	BU BİR GÖKKUŞAĞI DALGASI MI!?\nO ZAMAN KIRMIZI KAPILARI\nONUNLA AÇABİLİRSİN!\n
+SnailNpc.touch#150	SELAM, {1}!  SANA BİR İPUCU:\nHER BÖLGEDEN SONRA KASABAYA\nDÖN, GİZLİ EŞYALAR BULURSUN!\n
+SnailNpc.touch#154	SELAM, {1}!  BİR İPUCU:\nKABUK, SALYANGOZUN SIĞMADIĞI\nYERE SIĞABİLİR!\n
+SnailNpc.touch#158	SELAM, {1}!  BİR İPUCU:\nSÜMÜKLÜLER SALYANGOZDAN DAHA\nNARİNDİR AMA DAHA DA HIZLIDIR!\n
+SnailNpc.touch#16	BİR YIKICI MI!?  O, YEŞİL\nKAPILARI AÇAR!  ÜÇ SİLAHI DA\nGÜÇLENDİRİR!  VAY!!\n
+SnailNpc.touch#162	SELAM, {1}!  SANA BİR İPUCU:\nBAZEN DUVARA TUTUNURSAN\nBİR SIRRI KAÇIRIRSIN!\n
+SnailNpc.touch#166	SELAM, {1}!  SANA BİR İPUCU:\nYÜKSEK ZIPLAMAYI HER EŞYADAN\nÖNCE BULABİLİRSİN!\n
+SnailNpc.touch#17	UMARIM SONRAKİ OYUNDA DAHA ÇOK\nSİLAH OLUR.  BU OYUNA BİR\nALEV KIRBACI YAKIŞIRDI!\n
+SnailNpc.touch#170	SELAM, {1}!  SANA BİR SIR:\nSALYANGOZ KASABASI'NDA BİR\nYERDE BİR BUMERANG VAR!\n
+SnailNpc.touch#174	SELAM, {1}!  SANA BİR SIR:\nANA MENÜDE BİR YERDE\nBİR SIR VAR!\n
+SnailNpc.touch#178	CANIN YANARSA BİTKİ YE!\nFORMDA VE SAĞLIKLI KALMAK\nİÇİN İYİ BESLENMELİSİN!\n
+SnailNpc.touch#179	BİR TUR ATMAK İSTİYORUM!!!\n
+SnailNpc.touch#18	SELAM {1}!  ZIPLAYABİLDİĞİNİ\nBİLİYOR MUYDUN?  A'YA BAS!\n
+SnailNpc.touch#180	YUHUUUU!!  ÇOK EĞLENCELİYDİ,\n{1}!  HADİ BİR DAHA!!\n
+SnailNpc.touch#182	KASABAYA GİDEN YOLUN ALTINDA\nGİZLİ BİR ODA VAR.  AMA NASIL\nGİRİLİR, HENÜZ BİLMİYORUM...\n
+SnailNpc.touch#183	BANA TERS SALYANGOZ DİYORLAR\nAMA BENCE TERS OLAN\nÖTEKİLER!
+SnailNpc.touch#184	SÜPER GİZLİ BUMERANGI\nBULDUN!  HARİKA!\nATEŞ ETMEK İÇİN B'YE BAS!\n
+SnailNpc.touch#186	UNUTMA!\nSİLAHINLA ATEŞ ETMEK\nİÇİN B'YE BAS!!\n
+SnailNpc.touch#189	HEY, {1}!  BUMERANGIN\nOLSAYDI HER TÜRLÜ DUVARI\nKIRABİLİRDİN!\n
+SnailNpc.touch#193	YUKARI, YUKARI, AŞAĞI, AŞAĞI,\nSOL, SAĞ...  DUR, BOŞ VER,\nO BAŞKA BİR OYUN İÇİNDİ.\n
+SnailNpc.touch#194	SAĞDA BİR ÇEŞİT GİZLİ GEÇİT\nVAR AMA NASIL GEÇİLİR\nBİLMİYORUM...\n
+SnailNpc.touch#195	UMARIM ÖTEKİ SALYANGOZLARIN\nHEPSİNİ BULURSUN!  HEPSİ BENİM\nKADAR CESUR DEĞİL, BİLİYORSUN!!\n
+SnailNpc.touch#196	{1}!!  YAŞASIN!!\n
+SnailNpc.touch#198	YAŞASIN, {1}, SENSİN!!\nAL ŞU BUMERANGI DA BİRKAÇ\nDUVAR KIR!!\n
+SnailNpc.touch#202	BU ARADA, X'E BASARAK\nSİLAH DEĞİŞTİREBİLİRSİN!\n
+SnailNpc.touch#203	BEN MAĞARA SALYANGOZ!\nTHORGLE BORGLE!!!!\n
+SnailNpc.touch#204	THORGLE BORGLE!!!!!!!\n
+SnailNpc.touch#205	MAĞARA SALYANGOZU BENİ\nKORKUTUYOR!  BURADA KALIYORUM!\n
+SnailNpc.touch#206	TAKILIRSAN START'A BAS VE\nOYUNUNU KASABADAN YÜKLE!\nHİÇBİR EŞYANI KAYBETMEZSİN!\n
+SnailNpc.touch#207	SENCE MAĞARA SALYANGOZU\nBEKAR MI?\n
+SnailNpc.touch#208	AL ŞU SARMAL PARÇASINI!\nEFSANEYE GÖRE O, TANRI\nSALYANGOZ IRIS'İN BİR PARÇASI!\n
+SnailNpc.touch#209	{1}, EFSANEYE GÖRE IRIS\nTAPINAĞI SALYANGOZ KASABASI'NA\nÇOK YAKIN BİR YERDE!!\n
+SnailNpc.touch#213	HARİTANIN TAMAMI ALT\nEKRANDA!  AH, BİR DE MENÜ\nİÇİN START'A BAS!\n
+SnailNpc.touch#217	{1}, KONTROLLERİ YENİDEN\nGÖRMEK İSTERSEN ALT EKRANDAKİ\nMENÜYE BAK!\n
+SnailNpc.touch#22	{1}, BAZI SALYANGOZLAR YOK!\nONLARI ARAMAYA GİDEBİLİR\nMİSİN?  ÇOK ENDİŞELENİYORUM!\n
+SnailNpc.touch#222	HEY {1}, ÇOK AÇIM!  KASABADA\nGÜZEL BİTKİLER BİLİYOR MUSUN?\n
+SnailNpc.touch#225	BU KABUK KALKANI İLE\nKABUĞUNA SAKLANINCA HİÇ\nHASAR ALMAZSIN!\n
+SnailNpc.touch#226	HEY, {1}!  BENİ ZİYARETE\nGELDİN!!  YAŞASIN!!\n
+SnailNpc.touch#229	OH, {1}!  ARTIK BUZ GÜCÜN\nVAR!  İLERİDEKİ ODADA BUZ\nSARKITLARI SANA ZARAR VERMEZ!\n
+SnailNpc.touch#234	DİKKAT, {1}!  BUZ GÜCÜ\nOLMADAN İLERİDEKİ BÖLGE\nÇOK ZOR OLACAK!\n
+SnailNpc.touch#239	{1}, YERÇEKİMİ ZIPLAYIŞI\nYAPABİLİRSİN!  ZIPLA, BİR YÖN\nTUT VE YİNE ZIPLAMAYA BAS!\n
+SnailNpc.touch#243	OH, {1}!!  KURTULDUM!!\nMOON SNAIL BENİ BURAYA GETİRDİ!\nKÖTÜLEŞTİ, {2}!!\n
+SnailNpc.touch#248	OLAMAZ!! {1}!! ÇILGIN MODDA\nBUZ SALYANGOZ GÜCÜ YOK!\nONSUZ BOL ŞANS!!\n
+SnailNpc.touch#252	MERAK ETME, {1}!  BEN BUZ\nSALYANGOZUM, BUZ ADAMLAR VE\nSARKITLAR BANA İŞLEMEZ!\n
+SnailNpc.touch#256	DİKKAT ET, {1}!  ŞU ANKİ\nGÜÇLERİNLE MOON SNAIL SENİ\nÖĞLE YEMEĞİNE YER!!\n
+SnailNpc.touch#26	HAYATTA BİR HEDEFİM VAR.  BİR\nGÜN PİZZA YİYECEĞİM.  CİDDİYİM!!\nİZLE DE GÖR, {1}!!\n
+SnailNpc.touch#260	{1}, MOON SNAIL ŞU İLERİDE!\nBİZİ O GETİRDİ!!  KÖTÜLEŞTİ!!\nONU YENMEN LAZIM!!\n
+SnailNpc.touch#264	{1}, SARMAL PARÇALARINI\nARA!  BELKİ IRIS HALA MOON\nSNAIL'İ İYİLEŞTİREBİLİR!!\n
+SnailNpc.touch#268	TEBRİKLER, {1}!!  MOON SNAIL\nKURTULDU!!  DUR, O BİR MOON\nSNAIL Mİ, YOKSA SUN SNAIL Mİ?\n
+SnailNpc.touch#272	MOON SNAIL YİNE DE SALYANGOZ!!\nBİR ZAMANLAR ADI SUN SNAIL'DI\nVE ÇİMEN YEMEYİ SEVERDİ!!\n
+SnailNpc.touch#273	IRIS TAPINAĞI'NIN HİÇBİR\nHARİTADA OLMADIĞINI DUYDUM!\nSEN BULDUN MU?\n
+SnailNpc.touch#274	MOON SNAIL'LER OKYANUSTA\nYAŞAMAZ MI?  HEY, BU OYUN\nGERÇEKÇİ DEĞİL!!  NE BU??\n
+SnailNpc.touch#275	DİKKAT, {1}!  MOON SNAIL'LE\nSAVAŞACAK KADAR GÜÇLÜ\nDEĞİLSİN!!  GERİ DÖN!!\n
+SnailNpc.touch#279	KEŞKE IRIS'İN GÜCÜ SENDE\nOLSAYDI!  YENİLİNCE ONUN\nIŞIĞINI GERİ GETİREBİLİRDİ!!\n
+SnailNpc.touch#28	{1}, KAÇIRDIN!  NEFİS BİR\nPİZZA YAPTIM VE HEPSİNİ\nYEDİM!!!  HAM HUM HAM!\n
+SnailNpc.touch#280	IRIS'İN GÜCÜNÜ KULLAN, {1}!\nMOON SNAIL'İ YEN VE ONU ESKİ\nIŞIĞINA KAVUŞTUR!\n
+SnailNpc.touch#284	{1} DÜNYASI'NDA 30 PARÇA\nSAKLI!  HEPSİNİ BULMADA\nBOL ŞANS, {2}!!\n
+SnailNpc.touch#288	MÜTHİŞ İŞ, {1}!!  HEY,\nUZAYA NASIL GELDİK\nZATEN?\n
+SnailNpc.touch#292	TEBRİKLER, {1}!!  MOON\nSNAIL'İ YENDİN!!  SEN GELMİŞ\nGEÇMİŞ EN İYİSİN!!\n
+SnailNpc.touch#297	{1}, AL ŞU KALBİ!  MOON\nSNAIL'İ YENMEK İÇİN TÜM\nYARDIMA İHTİYACIN OLACAK!\n
+SnailNpc.touch#301	BOL ŞANS, {1}!!\n
+SnailNpc.touch#303	{1}, SARMAL PARÇALARINI\nARA!  HEPSİNİ TOPLAYINCA\nIRIS TAPINAĞI'NI BUL!\n
+SnailNpc.touch#307	MÜTHİŞ İŞ, {1}!!  IRIS'İN\nGÜCÜYLE SUN SNAIL'İ\nKURTARDIN!!\n
+SnailNpc.touch#311	VAY!  SNELK DOLU GİZLİ\nODAYI BULDUN!!  _@_v!!\n
+SnailNpc.touch#312	SELAM, {1}!  YERÇEKİMİ ŞOKU\nYERÇEKİMİ ZIPLAYIŞINI\nGÜÇLENDİRİR!  HARİKA, DEĞİL Mİ?\n
+SnailNpc.touch#316	NEREDEYİZ, {1}?  SENCE BU\nODAYI BİLEREK Mİ\nKOYDULAR?\n
+SnailNpc.touch#32	GELECEĞİ GÖREBİLİYORUM, {1}!\nSUYUN ALTINDA BİR YERDE BİR\nSİLAH BULDUĞUNU GÖRÜYORUM!\n
+SnailNpc.touch#320	{1}, YARDIMIN İÇİN SAĞ OL!\nARTIK HOBİME DÖNEBİLİRİM:\nASAL SAYI TOPLAMAK!\n
+SnailNpc.touch#324	MERHABA, {1}!  BEN IRIS,\nTANRI SALYANGOZ.  AMA SARMAL\nPARÇALARI OLMADAN GÜÇSÜZÜM...\n
+SnailNpc.touch#328	MERHABA, {1}!  BEN IRIS.\nAMA SADECE {2} SARMAL PARÇAYLA\nGÜCÜM YOK...\n
+SnailNpc.touch#336	GÜCÜM GERİ GELİYOR!\n{1} SARMAL PARÇASI DAHA OLURSA\nBELKİ MOON SNAIL'İ KURTARIRIZ!\n
+SnailNpc.touch#339	GÜCÜM GERİ GELİYOR!\n1 SARMAL PARÇASI DAHA OLURSA\nBELKİ MOON SNAIL'İ KURTARIRIZ!\n
+SnailNpc.touch#340	GÜCÜM GERİ GELDİ!  ŞİMDİ GİT,\n{1}, VE MOON SNAIL'İ YEN!\nGÜCÜM ONU İYİLEŞTİRECEK!\n
+SnailNpc.touch#343	TEBRİKLER, {1}!  SENİN\nSAYENDE MOON SNAIL İYİLEŞTİ\nVE ARTIK SUN SNAIL OLDU!\n
+SnailNpc.touch#347	MOON SNAIL TAPINAĞIN ÖNÜNDE\nHUZURSUZCA UYUYOR...  {1} PARÇA\nDAHA BUL, {3}!\n
+SnailNpc.touch#354	DİKKAT ET, {1}!!  YAN ODADA\nKORKUNÇ ŞEYLER OLDUĞUNU\nDUYDUM!!\n
+SnailNpc.touch#358	VAY!!  KÖTÜ CANAVARI YENDİN\nMİ??  SEN BENİM KAHRAMANIMSIN,\n{1}!!\n
+SnailNpc.touch#36	GELECEĞİ GÖREBİLİYORUM, {1}!\nHARİTANIN SAĞ ÜST KISMINA\nGİTTİĞİNİ GÖRÜYORUM!!\n
+SnailNpc.touch#360	DİKKAT, {1}!!\nYAN ODADA VAHŞİ BİR CANAVAR\nSAKLANIYOR!!\n
+SnailNpc.touch#364	HEY, AŞAĞIDA SOLDAKİ GRİ\nKAPI AÇILDI!\nİÇİNDE NE VAR ACABA?\n
+SnailNpc.touch#365	BOL ŞANS, {1}!\n
+SnailNpc.touch#367	BOL ŞANS, {1}!  SENİ BURADA\nBEKLEYECEĞİM!!  SONRA BİR SÜRÜ\nYAVRUMUZ OLSUN, OLUR MU?\n
+SnailNpc.touch#371	, GERİ\n
+SnailNpc.touch#373	HEY, {1}!  DUYDUĞUMA GÖRE\nYAN ODA HIZLI ATEŞ OLMADAN\nÇOK ZORMUŞ!!\n
+SnailNpc.touch#377	MOON SNAIL BENİ BURAYA\nGETİRDİ!  ÇOK İYİ, DEĞİL Mİ?\nBİR SÜRÜ PEMBE ÇİMEN VAR!!\n
+SnailNpc.touch#378	NE?  YAN ODADA CANAVAR MI\nVARDI??  BENİ KORKUTMAYA MI\nÇALIŞIYORSUN, {1}??\n
+SnailNpc.touch#380	BU KÖŞELERİ DÖNEMİYORUM!\nACABA BİR GÜN\nBAŞARABİLECEK MİYİM...\n
+SnailNpc.touch#381	OO, {1}!  TAVAN KÖŞELERİNİ\nDÖNEBİLİYOR MUSUN ARTIK??\nKEŞKE YERÇEKİMİ GÜCÜM OLSA!\n
+SnailNpc.touch#385	HEY, {1}!  İLERİDEKİ GÜCÜ\nALIRSAN DÜŞMANLARDAN YARI\nHASAR ALIRSIN!!\n
+SnailNpc.touch#389	OO, TAM METAL SALYANGOZ!  ARTIK\nDEMİR GİBİ SAĞLAM VE CIVA\nGİBİ HIZLISIN!\n
+SnailNpc.touch#390	OO, TAM GÜÇ SÜMÜKLÜ, DÜNYANIN\nEN HIZLI SÜMÜKLÜSÜ!!\n
+SnailNpc.touch#391	WALLEYE'LAR SANA ZARAR VEREMEZ,\n{1}!  AYNI DUVARDAYKEN\nYANLARINDAN GEÇEBİLİRSİN!\n
+SnailNpc.touch#395	NE ÇOK GİZLİ SNELK!  ÖTEKİ\nGİZLİ SNELK ODASINI DA\nBULDUN MU?  _@_v!!\n
+SnailNpc.touch#396	HEY, {1}, NE HABER?\n
+SnailNpc.touch#399	OH!!  ÇOK KORKUNÇTU!!\n
+SnailNpc.touch#40	GEÇMİŞİ GÖREBİLİYORUM, {1}!\nSHELLBREAKER'DAN SONRA\nBUMERANGI ALMAYI UNUTMUŞSUN!\n
+SnailNpc.touch#401	HİÇ L YA DA R'Yİ BASILI\nTUTMAYI DENEDİN Mİ?  DURURKEN\nATEŞ ETMENİ SAĞLAR!\n
+SnailNpc.touch#44	GELECEĞİ GÖREBİLİYORUM, {1}!\nHARİTANIN SAĞ ALT KISMINA\nGİTTİĞİNİ GÖRÜYORUM!!\n
+SnailNpc.touch#48	GEÇMİŞİ GÖREBİLİYORUM, {1}!\nSTOMPY'DEN SONRA GÖKKUŞAĞI\nDALGASINI ALMAYI UNUTMUŞSUN!\n
+SnailNpc.touch#52	GELECEĞİ GÖREBİLİYORUM, {1}!\nHARİTANIN SOL ALT KISMINA\nGİTTİĞİNİ GÖRÜYORUM!!\n
+SnailNpc.touch#56	GEÇMİŞİ GÖREBİLİYORUM, {1}!\nSPACE BOX'TAN ÖNCE HIZLI\nATEŞİ ALMAYI UNUTMUŞSUN!\n
+SnailNpc.touch#60	GELECEĞİ GÖREBİLİYORUM, {1}!\nHARİTANIN SOL ÜST KISMINA\nGİTTİĞİNİ GÖRÜYORUM!!\n
+SnailNpc.touch#64	GELECEĞİ GÖREBİLİYORUM, {1}!\nHARİTANIN HER YERİNDE KÜÇÜK\nKABUKLAR BULDUĞUNU GÖRÜYORUM!\n
+SnailNpc.touch#68	GELECEĞİ GÖREBİLİYORUM, {1}!\nBURANIN TAM İKİ EKRAN SOLUNA\nGİTTİĞİNİ GÖRÜYORUM!!\n
+SnailNpc.touch#72	GELECEĞİ GÖREBİLİYORUM, {1}!\n18.000.000 YAVRU SALYANGOZUN\nOLACAK!!  TEBRİKLER!!\n
+SnailNpc.touch#76	GELECEĞİ GÖREBİLİYORUM, {1}!\n18.000.000 YAVRU SÜMÜKLÜN\nOLACAK!!  TEBRİKLER!!\n
+SnailNpc.touch#80	NEDEN TAVAN KÖŞELERİNDE\nSÜRÜNEMİYORUM...  SENCE BİR GÜN\nBAŞARABİLİR MİYİM, {1}?\n
+SnailNpc.touch#82	VAY, ARTIK YERÇEKİMİ GÜCÜN\nVAR!  TAVANLARDA ÇOK İYİ\nSÜRÜNÜYOR OLMALISIN!!\n
+SnailNpc.touch#86	VAY, ARTIK TAM METAL OLDUN!\nTAVANLARDA ÇOK İYİ\nSÜRÜNÜYOR OLMALISIN!!\n
+SnailNpc.touch#89	YEŞİL BLOKLARI KIRMANIN BİR\nYOLU OLSAYDI.  O SERSERİLER\nHEP YOLUMA ÇIKIYOR!!\n
+SnailNpc.touch#9	SELAM {1}!!  NEDEN DUVARLARA\nTIRMANMAYI DENEMİYORSUN?\n    YUKARI VE SAĞA BASILI TUT.\n
+SnailNpc.touch#90	OH!  SAĞ OL, {1}!  BENCE O\nBLOKLAR SALDIRI PLANLIYORDU!!\nGÜNÜ KURTARDIN!!\n
+SnailNpc.touch#94	SALYANGOZ KASABASI'NDA VE\nÇEVRESİNDE ÇOK SIR VAR.\nHEPSİNİ BULDUN MU?\n
+SnailNpc.touch#95	BOSS RUSH'IN, SALYANGOZ\nBECERİSİNİN GERÇEK SINAVI\nOLDUĞU SÖYLENİR. YA SÜMÜKLÜLER?\n
+SnailNpc.touch#96	HEPİMİZİN AĞAÇ EVLERDE\nYAŞAMASI SENCE TUHAF DEĞİL Mİ?\n
+SnailNpc.touch#97	HEY {1}, BURAYA NASIL\nÇIKTIN?  PEKİ BEN NASIL İNERİM?\n
 Subscreen.Subscreen#10	YERÇEKİMİ SÜMÜKLÜ
 Subscreen.Subscreen#11	TAM GÜÇ SÜMÜKLÜ
 Subscreen.Subscreen#12	YÜKSEK ZIPLAMA
@@ -120,11 +366,19 @@ Subscreen.Subscreen#7	GÖKKUŞAĞI DALGASI
 Subscreen.Subscreen#8	NORMAL SÜMÜKLÜ
 Subscreen.Subscreen#9	BUZ SÜMÜKLÜ
 Subscreen.show#2	        BÖLGEDE BULUNAN: 
+TurboFire.touch#1	HIZLI ATEŞ
+TurtleNpc.touch#1	BU OYUN BİTİNCE PİZZA\nYEMEYE GİDECEĞİM!!\n
+TurtleNpc.touch#2	KAPLUMBAĞA OLABİLİRİM AMA\nAYNI ZAMANDA MÜZİSYENİM!!\nSES FALAN ÇIKARMAYI SEVERİM!!\n
 port.area0	SALYANGOZ KASABASI
 port.area6	IRIS TAPINAĞI
 port.back	GERİ
 port.boss_rush	BOSS RUSH
 port.cancel	VAZGEÇ
+port.card_ability	YETENEK
+port.card_body	GÖVDE
+port.card_name	AD
+port.card_shell	KABUK
+port.card_weapon	SİLAH
 port.controls	KONTROLLER
 port.devastator	YIKICI
 port.full_metal_shell	TAM METAL KABUK

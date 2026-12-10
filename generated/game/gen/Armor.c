@@ -91,9 +91,9 @@ void Armor_touch(Armor *self, Player *param1)
 	AS3_SELF(self);
 	Player_addArmor((Player *)PlayState_player);
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
-		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "FULL POWER SLUG", 0);
+		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("Armor.touch#1", "FULL POWER SLUG"), 0);
 	} else {
-		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "FULL METAL SNAIL", 0);
+		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("Armor.touch#2", "FULL METAL SNAIL"), 0);
 	}
 	SUPER(SuperUniqueItem_touch((SuperUniqueItem *)self, param1));
 }

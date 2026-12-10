@@ -90,9 +90,9 @@ void TurtleNpc_touch(TurtleNpc *self, Player *param1)
 	if (!self->_talkOpen) {
 		_loc2_ = Player_getPercentComplete((Player *)PlayState_player);
 		_loc3_ = Player_getHelixFragments((Player *)PlayState_player);
-		_loc4_ = AS3_CAT("After this game is over, I'm\n", "going to get some pizza!!\n");
+		_loc4_ = NativeText_lang("TurtleNpc.touch#1", AS3_CAT("After this game is over, I'm\n", "going to get some pizza!!\n"));
 		if (_loc2_ > 70) {
-			_loc4_ = AS3_CAT("I may be a turtle, but I'm\n", "also a musician!!  I like\n", "to make sounds and stuff!!\n");
+			_loc4_ = NativeText_lang("TurtleNpc.touch#2", AS3_CAT("I may be a turtle, but I'm\n", "also a musician!!  I like\n", "to make sounds and stuff!!\n"));
 		}
 		Dialogue_start((Dialogue *)PlayState_dialogue, _loc4_, 1, false, 1, 0);
 	}

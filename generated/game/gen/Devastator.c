@@ -91,7 +91,7 @@ void Devastator_touch(Devastator *self, Player *param1)
 	AS3_SELF(self);
 	Player_addTurbo((Player *)PlayState_player);
 	Player_addDevastator((Player *)PlayState_player);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "DEVASTATOR", 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("Devastator.touch#1", "DEVASTATOR"), 0);
 	SUPER(SuperUniqueItem_touch((SuperUniqueItem *)self, param1));
 }
 

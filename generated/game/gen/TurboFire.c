@@ -85,7 +85,7 @@ void TurboFire_touch(TurboFire *self, Player *param1)
 {
 	AS3_SELF(self);
 	Player_addTurbo((Player *)PlayState_player);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "RAPID FIRE", 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("TurboFire.touch#1", "RAPID FIRE"), 0);
 	SUPER(UniqueItem_touch((UniqueItem *)self, param1));
 }
 

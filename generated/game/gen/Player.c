@@ -606,7 +606,7 @@ void Player_checkInput_handleSkyFishCheat(Player *self)
 		List_set(PlayState_bossesKilled, 3, any_bool(false));
 		List_set(PlayState_bossesKilled, 4, any_bool(false));
 		Player_saveNoCoords((Player *)self);
-		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), "- SKYFISH FLIES AGAIN -");
+		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), NativeText_lang("Player.checkInput_handleSkyFishCheat#2", "- SKYFISH FLIES AGAIN -"));
 	}
 }
 
@@ -664,7 +664,7 @@ void Player_checkInput_handleSlugCheat(Player *self)
 		}
 		Player_playAnim((Player *)self, "death");
 		Player_setSnailType((Player *)self, CipherInt_get_value(self->_snailType));
-		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), "- OMEGA SLUG ENGAGE -");
+		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), NativeText_lang("Player.checkInput_handleSlugCheat#21", "- OMEGA SLUG ENGAGE -"));
 	}
 }
 

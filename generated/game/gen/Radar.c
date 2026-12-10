@@ -78,12 +78,15 @@ void Radar_ctor(Radar *self)
 
 void Radar_setNumber(Radar *self)
 {
+	Any _t1;
+	Any _t2;
+	Any _t3;
 	AS3_SELF(self);
 	Radar__fadeInStart = as3_getTimer();
 	Radar__fadeInEnd = (int32_t)(uint32_t)(((int64_t)Radar__fadeInStart + Radar_FADEIN_END));
 	Radar__fadeOutStart = (int32_t)(uint32_t)(((int64_t)Radar__fadeInStart + Radar_FADEOUT_START));
 	Radar__fadeOutEnd = (int32_t)(uint32_t)(((int64_t)Radar__fadeInStart + Radar_FADEOUT_END));
-	FlxText_set_text((FlxText *)self, AS3_CAT("(ITEMS FOUND: ", as3_num_str(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), "/", as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10), ")"));
+	FlxText_set_text((FlxText *)self, (_t3 = any_obj((_t1 = any_num(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), _t2 = any_str(as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10)), LIST(any_str("(ITEMS FOUND: "), _t1, any_str("/"), _t2, any_str(")")))), NativeText_langParts("Radar.setNumber#1", _t3, "LVLVL")));
 	FlxSprite_set_alpha((FlxSprite *)self, 0);
 	self->active = true;
 }

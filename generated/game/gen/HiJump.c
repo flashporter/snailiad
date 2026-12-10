@@ -85,7 +85,7 @@ void HiJump_touch(HiJump *self, Player *param1)
 {
 	AS3_SELF(self);
 	Player_addHighJump((Player *)PlayState_player);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "HIGH JUMP", 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("HiJump.touch#1", "HIGH JUMP"), 0);
 	SUPER(UniqueItem_touch((UniqueItem *)self, param1));
 }
 

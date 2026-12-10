@@ -91,12 +91,14 @@ void IceSnail_ctor(IceSnail *self, int32_t param1, int32_t param2)
 
 void IceSnail_touch(IceSnail *self, Player *param1)
 {
+	const char *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	Player_addColdFoot((Player *)PlayState_player);
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
-		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "ICE SLUG", 2);
+		_t1 = NativeText_lang("IceSnail.touch#1", "ICE SLUG"), ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), _t1, 2);
 	} else {
-		ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "ICE SNAIL", 2);
+		_t2 = NativeText_lang("IceSnail.touch#2", "ICE SNAIL"), ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), _t2, 2);
 	}
 	SUPER(SuperUniqueItem_touch((SuperUniqueItem *)self, param1));
 }

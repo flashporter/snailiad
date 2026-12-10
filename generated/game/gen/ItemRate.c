@@ -85,6 +85,11 @@ void ItemRate_ctor(ItemRate *self)
 void ItemRate_setRate(ItemRate *self, int32_t param1, Number param2)
 {
 	SaveData *_loc3_ = NULL;
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	Any _t5;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	ItemRate__fadeOutStart = (ItemRate_FADEOUT_START + param2);
@@ -92,10 +97,10 @@ void ItemRate_setRate(ItemRate *self, int32_t param1, Number param2)
 	if (PlayState_bossRush) {
 		return;
 	}
-	FlxText_set_text((FlxText *)self, AS3_CAT("ITEM COLLECTION ", as3_num_toString(param1, 10), "% COMPLETE!"));
+	FlxText_set_text((FlxText *)self, (_t2 = any_obj((_t1 = any_str(as3_num_toString(param1, 10)), LIST(any_str("ITEM COLLECTION "), _t1, any_str("% COMPLETE!")))), NativeText_langParts("ItemRate.setRate#1", _t2, "LVL")));
 	if (param1 == 100) {
 		NgMedal_unlockTreasureHunter();
-		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), "\nFIND THE SHRINE OF IRIS!"));
+		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), NativeText_lang("ItemRate.setRate#3", "\nFIND THE SHRINE OF IRIS!")));
 		ItemRate__fadeOutStart += 6;
 		ItemRate__fadeOutEnd += 6;
 		FlxText_set_size((FlxText *)self, 20);
@@ -105,13 +110,13 @@ void ItemRate_setRate(ItemRate *self, int32_t param1, Number param2)
 		if (!(SaveData_isVarTrue((SaveData *)_loc3_, "hasWonBossRush"))) {
 			dyn_delete(any_obj(Xml_child(AS3_NN(SaveData *, _loc3_)->xml, "vars")), any_str("hasWonBossRush"));
 			Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc3_)->xml, "vars", 0), any_obj(Xml_parse("<hasWonBossRush>true</hasWonBossRush>")));
-			FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), "\n(SLUG MODE UNLOCKED!)"));
+			FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), NativeText_lang("ItemRate.setRate#5", "\n(SLUG MODE UNLOCKED!)")));
 		}
 		SaveData_saveAll((SaveData *)_loc3_);
 	} else {
-		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), "  GAME SAVED."));
+		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), NativeText_lang("ItemRate.setRate#6", "  GAME SAVED.")));
 		if ((0 != 0) && ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) {
-			FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), AS3_CAT("\n(ITEMS FOUND IN CURRENT AREA: ", as3_num_str(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), "/", as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10), ")")));
+			FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), (_t5 = any_obj((_t3 = any_num(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), _t4 = any_str(as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10)), LIST(any_str("\n(ITEMS FOUND IN CURRENT AREA: "), _t3, any_str("/"), _t4, any_str(")")))), NativeText_langParts("ItemRate.setRate#7", _t5, "LVLVL"))));
 		}
 	}
 	FlxSprite_set_alpha((FlxSprite *)self, 1);

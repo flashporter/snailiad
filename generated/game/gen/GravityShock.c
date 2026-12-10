@@ -90,7 +90,7 @@ void GravityShock_touch(GravityShock *self, Player *param1)
 {
 	AS3_SELF(self);
 	Player_addGravityShock((Player *)PlayState_player);
-	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), "GRAVITY SHOCK", 0);
+	ItemName_setItem((ItemName *)(AS3_NN(Hud *, PlayState_hud)->itemName), NativeText_lang("GravityShock.touch#1", "GRAVITY SHOCK"), 0);
 	SUPER(SuperUniqueItem_touch((SuperUniqueItem *)self, param1));
 }
 

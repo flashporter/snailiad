@@ -544,6 +544,7 @@ void PlayState_setArea(int32_t param1)
 {
 	As3List *_loc2_ = NULL;
 	Any _t1;
+	Any _t2;
 	switch (param1) {
 	case 0:
 		(Music_inited ? (void)0 : Music_static_init()), Music_playTown();
@@ -585,7 +586,7 @@ void PlayState_setArea(int32_t param1)
 		return;
 	}
 	PlayState_area = param1;
-	_loc2_ = (_t1 = any_str(NativeText_lang("PlayState.setArea#1", "SNAIL TOWN")), LIST(_t1, any_str("MARE CARELIA"), any_str("SPIRALIS SILERE"), any_str("AMASTRIDA ABYSSUS"), any_str("LUX LIRATA"), any_str("???"), any_str("SHRINE OF IRIS"), any_str("BOSS RUSH")));
+	_loc2_ = (_t1 = any_str(NativeText_lang("PlayState.setArea#1", "SNAIL TOWN")), _t2 = any_str(NativeText_lang("PlayState.setArea#7", "SHRINE OF IRIS")), LIST(_t1, any_str("MARE CARELIA"), any_str("SPIRALIS SILERE"), any_str("AMASTRIDA ABYSSUS"), any_str("LUX LIRATA"), any_str("???"), _t2, any_str("BOSS RUSH")));
 	AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), any_coerce_str(List_get(_loc2_, PlayState_area)));
 	Radar_setNumber((Radar *)(AS3_NN(Hud *, PlayState_hud)->radar));
 }
@@ -600,28 +601,28 @@ void PlayState_showBossName(int32_t param1, bool param2)
 		if (AS3_NN(Player *, PlayState_player)->_insaneMode) {
 			if ((ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime) == 0) || (ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime) > ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime))) {
 				ShadowNumber_set_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime, ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime));
-				_loc4_ = AS3_CAT(_loc4_, AS3_CAT("\nNEW BEST TIME - INSANE MODE ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime)))));
+				_loc4_ = AS3_CAT(_loc4_, AS3_CAT(NativeText_lang("PlayState.showBossName#8", "\nNEW BEST TIME - INSANE MODE "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime)))));
 				AS3_NN(Player *, PlayState_player)->hasWonInsaneMode = true;
 			}
 		} else if (AS3_NN(Player *, PlayState_player)->_hardMode) {
 			if ((ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestHardTime) == 0) || (ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestHardTime) > ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime))) {
 				ShadowNumber_set_value(AS3_NN(Player *, PlayState_player)->bestHardTime, ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime));
-				_loc4_ = AS3_CAT(_loc4_, AS3_CAT("\nNEW BEST TIME - SLUG MODE ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestHardTime)))));
+				_loc4_ = AS3_CAT(_loc4_, AS3_CAT(NativeText_lang("PlayState.showBossName#9", "\nNEW BEST TIME - SLUG MODE "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestHardTime)))));
 			}
 			if ((((ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime) == 0) || (ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime) > ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime)))) && (Player_getPercentComplete((Player *)PlayState_player) == 100)) {
 				ShadowNumber_set_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime, ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime));
-				_loc4_ = AS3_CAT(_loc4_, AS3_CAT("\nNEW BEST 100% TIME - ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime)))));
+				_loc4_ = AS3_CAT(_loc4_, AS3_CAT(NativeText_lang("PlayState.showBossName#10", "\nNEW BEST 100% TIME - "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime)))));
 			}
 		} else if (AS3_NN(Player *, PlayState_player)->_easyMode) {
 			AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT(as3_any_add_str(List_get(_loc3_, param1), ((param2 ? NativeText_lang("PlayState.showBossName#11", " DEFEATED!") : "")))));
 		} else {
 			if ((ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestMainTime) == 0) || (ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestMainTime) > ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime))) {
 				ShadowNumber_set_value(AS3_NN(Player *, PlayState_player)->bestMainTime, ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime));
-				_loc4_ = AS3_CAT(_loc4_, AS3_CAT("\nNEW BEST TIME - NORMAL MODE ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestMainTime)))));
+				_loc4_ = AS3_CAT(_loc4_, AS3_CAT(NativeText_lang("PlayState.showBossName#13", "\nNEW BEST TIME - NORMAL MODE "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestMainTime)))));
 			}
 			if ((((ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime) == 0) || (ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime) > ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime)))) && (Player_getPercentComplete((Player *)PlayState_player) == 100)) {
 				ShadowNumber_set_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime, ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime));
-				_loc4_ = AS3_CAT(_loc4_, AS3_CAT("\nNEW BEST TIME - 100% ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime)))));
+				_loc4_ = AS3_CAT(_loc4_, AS3_CAT(NativeText_lang("PlayState.showBossName#14", "\nNEW BEST TIME - 100% "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime)))));
 			}
 			if (!(AS3_NN(Player *, PlayState_player)->hasWonGame)) {
 				_loc4_ = AS3_CAT(_loc4_, NativeText_lang("PlayState.showBossName#15", "\nBOSS RUSH UNLOCKED!"));
@@ -648,10 +649,10 @@ void PlayState_bossRushComplete(void)
 	if (!(SaveData_isVarTrue((SaveData *)_loc1_, "hasWonBossRush"))) {
 		dyn_delete(any_obj(Xml_child(AS3_NN(SaveData *, _loc1_)->xml, "vars")), any_str("hasWonBossRush"));
 		Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), any_obj(Xml_parse("<hasWonBossRush>true</hasWonBossRush>")));
-		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT("BOSS RUSH COMPLETE - ", BossRushTimer_getTimeExact((BossRushTimer *)PlayState_bossRushTimer), NativeText_lang("PlayState.bossRushComplete#3", "\nSLUG MODE UNLOCKED!")));
+		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT(NativeText_lang("PlayState.bossRushComplete#2", "BOSS RUSH COMPLETE - "), BossRushTimer_getTimeExact((BossRushTimer *)PlayState_bossRushTimer), NativeText_lang("PlayState.bossRushComplete#3", "\nSLUG MODE UNLOCKED!")));
 		AreaName_increaseTimer((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), 5);
 	} else {
-		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT("BOSS RUSH COMPLETE - ", BossRushTimer_getTimeExact((BossRushTimer *)PlayState_bossRushTimer)));
+		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT(NativeText_lang("PlayState.bossRushComplete#4", "BOSS RUSH COMPLETE - "), BossRushTimer_getTimeExact((BossRushTimer *)PlayState_bossRushTimer)));
 	}
 	if (any_eq(any_obj(XmlList_child(Xml_child(AS3_NN(SaveData *, _loc1_)->xml, "vars"), "bestBossRushTime")), any_num(0)) || (as3_str_num(XmlList_toString(XmlList_child(Xml_child(AS3_NN(SaveData *, _loc1_)->xml, "vars"), "bestBossRushTime"))) > ShadowNumber_get_value(AS3_NN(BossRushTimer *, PlayState_bossRushTimer)->now))) {
 		Xml_setChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), "bestBossRushTime", any_num(ShadowNumber_get_value(AS3_NN(BossRushTimer *, PlayState_bossRushTimer)->now)));
