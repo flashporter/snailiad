@@ -63,8 +63,8 @@ CursorManagerImpl *CursorManagerImpl_new(void *param1)
 	self->showSystemCursor = false;
 	self->showCustomCursor = false;
 	self->customCursorLeftStage = false;
-	AS3_STORE_WB(void *, self->systemManager, NULL);
-	AS3_STORE_WB(void *, self->sandboxRoot, NULL);
+	AS3_STORE_FIELD(void *, self, self->systemManager, NULL);
+	AS3_STORE_FIELD(void *, self, self->sandboxRoot, NULL);
 	self->_currentCursorID = 0;
 	self->_currentCursorXOffset = 0;
 	self->_currentCursorYOffset = 0;
@@ -76,9 +76,9 @@ void CursorManagerImpl_ctor(CursorManagerImpl *self, void *param1)
 {
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
-	AS3_STORE_WB(As3List *, self->cursorList, List_new());
-	AS3_STORE_WB(As3List *, self->busyCursorList, List_new());
-	AS3_STORE_WB(As3List *, self->sourceArray, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->cursorList, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->busyCursorList, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->sourceArray, List_new());
 	_loc2_ = 0;
 	_loc3_ = 0;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
@@ -86,9 +86,9 @@ void CursorManagerImpl_ctor(CursorManagerImpl *self, void *param1)
 		as3_throw(any_obj(Error_new("Instance already exists.", 0)));
 	}
 	if (param1 != NULL) {
-		AS3_STORE_WB(void *, self->systemManager, (void *)as3_as_ISystemManager(param1));
+		AS3_STORE_FIELD(void *, self, self->systemManager, (void *)as3_as_ISystemManager(param1));
 	} else {
-		AS3_STORE_WB(void *, self->systemManager, (void *)as3_as_ISystemManager(any_to_inst(List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0))));
+		AS3_STORE_FIELD(void *, self, self->systemManager, (void *)as3_as_ISystemManager(any_to_inst(List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0))));
 	}
 	if (CursorManagerImpl_mixins != NULL) {
 		_loc2_ = (int32_t)(AS3_NN(As3List *, CursorManagerImpl_mixins)->length);
@@ -196,14 +196,14 @@ int32_t CursorManagerImpl_setCursor(CursorManagerImpl *self, const void *param1,
 	_loc5_ = self->nextCursorID++;
 	_loc6_ = CursorQueueItem_new();
 	AS3_NN(CursorQueueItem *, _loc6_)->cursorID = _loc5_;
-	AS3_STORE_WB(const void *, AS3_NN(CursorQueueItem *, _loc6_)->cursorClass, param1);
+	AS3_STORE_FIELD(const void *, AS3_NN(CursorQueueItem *, _loc6_), AS3_NN(CursorQueueItem *, _loc6_)->cursorClass, param1);
 	AS3_NN(CursorQueueItem *, _loc6_)->priority = param2;
 	AS3_NN(CursorQueueItem *, _loc6_)->x = param3;
 	AS3_NN(CursorQueueItem *, _loc6_)->y = param4;
 	if (self->systemManager != NULL) {
-		AS3_STORE_WB(void *, AS3_NN(CursorQueueItem *, _loc6_)->systemManager, self->systemManager);
+		AS3_STORE_FIELD(void *, AS3_NN(CursorQueueItem *, _loc6_), AS3_NN(CursorQueueItem *, _loc6_)->systemManager, self->systemManager);
 	} else {
-		AS3_STORE_WB(void *, AS3_NN(CursorQueueItem *, _loc6_)->systemManager, ((void *)any_to_obj(dyn_get_site(&_dx1, &CursorManagerImpl_class, FlexGlobals_topLevelApplication, "systemManager"))));
+		AS3_STORE_FIELD(void *, AS3_NN(CursorQueueItem *, _loc6_), AS3_NN(CursorQueueItem *, _loc6_)->systemManager, ((void *)any_to_obj(dyn_get_site(&_dx1, &CursorManagerImpl_class, FlexGlobals_topLevelApplication, "systemManager"))));
 	}
 	List_push(AS3_NN(As3List *, self->cursorList), any_obj(_loc6_));
 	List_sort(AS3_NN(As3List *, self->cursorList), 1, any_fn(self, (void *)CursorManagerImpl_priorityCompare));
@@ -316,7 +316,7 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 				_loc2_ = Event_new("initialize", false, true);
 			}
 			if (!(_loc2_ != NULL) || V_EventDispatcher_dispatchEvent(self, _loc2_)) {
-				AS3_STORE_WB(Sprite *, self->cursorHolder, (Sprite *)FlexSprite_new());
+				AS3_STORE_FIELD(Sprite *, self, self->cursorHolder, (Sprite *)FlexSprite_new());
 				AS3_STORE_WB(const char *, AS3_NN(Sprite *, self->cursorHolder)->name, "cursorHolder");
 				AS3_NN(Sprite *, self->cursorHolder)->mouseEnabled = false;
 				AS3_NN(Sprite *, self->cursorHolder)->mouseChildren = false;
@@ -331,7 +331,7 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 			if (V_DisplayObjectContainer_get_numChildren(self->cursorHolder) > 0) {
 				V_DisplayObjectContainer_removeChildAt(self->cursorHolder, 0);
 			}
-			AS3_STORE_WB(DisplayObject *, self->currentCursor, ((DisplayObject *)any_to_obj(as3_newv(AS3_NN(CursorQueueItem *, _loc1_)->cursorClass, 0, NULL))));
+			AS3_STORE_FIELD(DisplayObject *, self, self->currentCursor, ((DisplayObject *)any_to_obj(as3_newv(AS3_NN(CursorQueueItem *, _loc1_)->cursorClass, 0, NULL))));
 			if (self->currentCursor != NULL) {
 				if (as3_is((void *)self->currentCursor, &InteractiveObject_class)) {
 					AS3_NN(InteractiveObject *, ((InteractiveObject *)as3_cast((void *)self->currentCursor, &InteractiveObject_class)))->mouseEnabled = false;

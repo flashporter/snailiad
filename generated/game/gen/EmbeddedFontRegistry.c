@@ -173,7 +173,7 @@ void *EmbeddedFontRegistry_get_resourceManager(EmbeddedFontRegistry *self)
 {
 	AS3_SELF(self);
 	if (!(self->_resourceManager != NULL)) {
-		AS3_STORE_WB(void *, self->_resourceManager, ResourceManager_getInstance());
+		AS3_STORE_FIELD(void *, self, self->_resourceManager, ResourceManager_getInstance());
 	}
 	return self->_resourceManager;
 	return NULL;
@@ -310,7 +310,7 @@ void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self
 		}
 	}
 	if (!(_loc9_ != NULL) && (param6 != NULL)) {
-		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, EmbeddedFontRegistry_staticTextFormat)->font, param1);
+		AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, EmbeddedFontRegistry_staticTextFormat), AS3_NN(TextFormat *, EmbeddedFontRegistry_staticTextFormat)->font, param1);
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, EmbeddedFontRegistry_staticTextFormat)->bold, any_bool(param2));
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, EmbeddedFontRegistry_staticTextFormat)->italic, any_bool(param3));
 		if (V_ISystemManager_isFontFaceEmbedded(param6, EmbeddedFontRegistry_staticTextFormat)) {

@@ -35,8 +35,8 @@ void State_ctor(State *self, Any param1)
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
-	AS3_STORE_WB(As3List *, self->overrides, List_new());
-	AS3_STORE_WB(As3List *, self->stateGroups, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->overrides, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->stateGroups, List_new());
 	_loc2_ = NULL;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
 	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {

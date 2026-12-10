@@ -29,7 +29,7 @@ ToolTipEvent *ToolTipEvent_new(const char *param1, bool param2, bool param3, voi
 void ToolTipEvent_ctor(ToolTipEvent *self, const char *param1, bool param2, bool param3, void *param4)
 {
 	SUPER(Event_ctor((Event *)self, param1, param2, param3));
-	AS3_STORE_WB(void *, self->toolTip, param4);
+	AS3_STORE_FIELD(void *, self, self->toolTip, param4);
 }
 
 Event *ToolTipEvent_clone(ToolTipEvent *self)

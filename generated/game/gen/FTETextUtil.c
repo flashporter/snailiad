@@ -68,11 +68,11 @@ Number FTETextUtil_calculateFontBaseline(void *param1, Number param2, void *para
 	_loc4_ = FontDescription_new("_serif", "normal", "normal", "device", "cff", "horizontalStem");
 	_loc6_ = any_coerce_str(V_IStyleClient_getStyle(param1, "cffHinting"));
 	if (_loc6_ != NULL) {
-		AS3_STORE_WB(const char *, AS3_NN(FontDescription *, _loc4_)->cffHinting, _loc6_);
+		AS3_STORE_FIELD(const char *, AS3_NN(FontDescription *, _loc4_), AS3_NN(FontDescription *, _loc4_)->cffHinting, _loc6_);
 	}
 	_loc6_ = any_coerce_str(V_IStyleClient_getStyle(param1, "fontFamily"));
 	if (_loc6_ != NULL) {
-		AS3_STORE_WB(const char *, AS3_NN(FontDescription *, _loc4_)->fontName, _loc6_);
+		AS3_STORE_FIELD(const char *, AS3_NN(FontDescription *, _loc4_), AS3_NN(FontDescription *, _loc4_)->fontName, _loc6_);
 	}
 	_loc6_ = any_coerce_str(V_IStyleClient_getStyle(param1, "fontLookup"));
 	if (_loc6_ != NULL) {
@@ -80,24 +80,24 @@ Number FTETextUtil_calculateFontBaseline(void *param1, Number param2, void *para
 			_loc5_ = FTETextUtil_getEmbeddedFontContext(param1, param3);
 			_loc6_ = ((_loc5_ != NULL) ? FontLookup_EMBEDDED_CFF : FontLookup_DEVICE);
 		}
-		AS3_STORE_WB(const char *, AS3_NN(FontDescription *, _loc4_)->fontLookup, _loc6_);
+		AS3_STORE_FIELD(const char *, AS3_NN(FontDescription *, _loc4_), AS3_NN(FontDescription *, _loc4_)->fontLookup, _loc6_);
 	}
 	_loc6_ = any_coerce_str(V_IStyleClient_getStyle(param1, "fontStyle"));
 	if (_loc6_ != NULL) {
-		AS3_STORE_WB(const char *, AS3_NN(FontDescription *, _loc4_)->fontPosture, _loc6_);
+		AS3_STORE_FIELD(const char *, AS3_NN(FontDescription *, _loc4_), AS3_NN(FontDescription *, _loc4_)->fontPosture, _loc6_);
 	}
 	_loc6_ = any_coerce_str(V_IStyleClient_getStyle(param1, "fontWeight"));
 	if (_loc6_ != NULL) {
-		AS3_STORE_WB(const char *, AS3_NN(FontDescription *, _loc4_)->fontWeight, _loc6_);
+		AS3_STORE_FIELD(const char *, AS3_NN(FontDescription *, _loc4_), AS3_NN(FontDescription *, _loc4_)->fontWeight, _loc6_);
 	}
 	_loc7_ = ElementFormat_new(NULL, 12, 0);
-	AS3_STORE_WB(FontDescription *, AS3_NN(ElementFormat *, _loc7_)->fontDescription, _loc4_);
+	AS3_STORE_FIELD(FontDescription *, AS3_NN(ElementFormat *, _loc7_), AS3_NN(ElementFormat *, _loc7_)->fontDescription, _loc4_);
 	AS3_NN(ElementFormat *, _loc7_)->fontSize = any_to_num(V_IStyleClient_getStyle(param1, "fontSize"));
 	_loc8_ = TextElement_new(NULL, NULL);
-	AS3_STORE_WB(ElementFormat *, AS3_NN(TextElement *, _loc8_)->elementFormat, _loc7_);
-	AS3_STORE_WB(const char *, AS3_NN(TextElement *, _loc8_)->text, "Wj");
+	AS3_STORE_FIELD(ElementFormat *, AS3_NN(TextElement *, _loc8_), AS3_NN(TextElement *, _loc8_)->elementFormat, _loc7_);
+	AS3_STORE_FIELD(const char *, AS3_NN(TextElement *, _loc8_), AS3_NN(TextElement *, _loc8_)->text, "Wj");
 	_loc9_ = TextBlock_new(NULL);
-	AS3_STORE_WB(TextElement *, AS3_NN(TextBlock *, _loc9_)->content, _loc8_);
+	AS3_STORE_FIELD(TextElement *, AS3_NN(TextBlock *, _loc9_), AS3_NN(TextBlock *, _loc9_)->content, _loc8_);
 	if (_loc5_ != NULL) {
 		_loc11_ = (void *)(_t1 = _loc5_, _t1 == NULL || as3_is_ISWFContext(_t1) ? (ISWFContext *)_t1 : (ISWFContext *)as3_cast_fail(any_obj(_t1), "ISWFContext"));
 		_loc10_ = ((TextLine *)any_to_obj(V_ISWFContext_callInContext(_loc11_, any_fn(_loc9_, (void *)TextBlock_createTextLine), any_obj(_loc9_), LIST(any_obj(NULL), any_num(1000)), true)));

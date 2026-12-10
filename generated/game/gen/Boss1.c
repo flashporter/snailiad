@@ -140,9 +140,9 @@ void Boss1_ctor(Boss1 *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "normal2", LIST(any_num(4)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "shoot2", LIST(any_num(5)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal0", false);
-	AS3_STORE_WB(As3List *, self->_hand, List_new());
-	AS3_STORE_WB(As3List *, self->_handThetaCur, List_new());
-	AS3_STORE_WB(As3List *, self->_handThetaSpeed, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_hand, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_handThetaCur, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_handThetaSpeed, List_new());
 	_loc3_ = 0;
 	while (_loc3_ < self->HAND_NUM) {
 		List_set(self->_handThetaCur, _loc3_, any_num(((Number)(2 * Math_PI) / self->HAND_NUM)));
@@ -169,10 +169,10 @@ void Boss1_destroy(Boss1 *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&Boss1_class, any_obj(self->_hand), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->_hand, NULL);
-	AS3_STORE_WB(Enemy *, self->_eyes, NULL);
-	AS3_STORE_WB(As3List *, self->_handThetaCur, NULL);
-	AS3_STORE_WB(As3List *, self->_handThetaSpeed, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_hand, NULL);
+	AS3_STORE_FIELD(Enemy *, self, self->_eyes, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_handThetaCur, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_handThetaSpeed, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 
@@ -221,7 +221,7 @@ void Boss1_update(Boss1 *self)
 		self->_totalElapsed += FlxG_elapsed;
 	}
 	if (!self->_createdChildren) {
-		AS3_STORE_WB(Enemy *, self->_eyes, (Enemy *)Boss1Eyes_new(AS3_INT(self->x), AS3_INT(self->y)));
+		AS3_STORE_FIELD(Enemy *, self, self->_eyes, (Enemy *)Boss1Eyes_new(AS3_INT(self->x), AS3_INT(self->y)));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->_eyes, false);
 		self->_createdChildren = true;
 	}

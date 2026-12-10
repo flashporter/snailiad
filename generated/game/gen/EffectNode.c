@@ -16,8 +16,8 @@ EffectNode *EffectNode_new(Effect *param1, EffectInstance *param2)
 void EffectNode_ctor(EffectNode *self, Effect *param1, EffectInstance *param2)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(Effect *, self->factory, param1);
-	AS3_STORE_WB(EffectInstance *, self->instance, param2);
+	AS3_STORE_FIELD(Effect *, self, self->factory, param1);
+	AS3_STORE_FIELD(EffectInstance *, self, self->instance, param2);
 }
 
 void EffectNode_static_init(void)

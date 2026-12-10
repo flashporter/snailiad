@@ -25,7 +25,7 @@ DisplayLayerObjectExistenceEvent *DisplayLayerObjectExistenceEvent_new(const cha
 void DisplayLayerObjectExistenceEvent_ctor(DisplayLayerObjectExistenceEvent *self, const char *param1, bool param2, bool param3, DisplayObject *param4, int32_t param5)
 {
 	SUPER(Event_ctor((Event *)self, param1, param2, param3));
-	AS3_STORE_WB(DisplayObject *, self->object, param4);
+	AS3_STORE_FIELD(DisplayObject *, self, self->object, param4);
 	self->index_ = param5;
 }
 

@@ -38,7 +38,7 @@ UITextFormat *UITextFormat_new(void *param1, const char *param2, Any param3, Any
 
 void UITextFormat_ctor(UITextFormat *self, void *param1, const char *param2, Any param3, Any param4, Any param5, Any param6, Any param7, const char *param8, const char *param9, const char *param10, Any param11, Any param12, Any param13, Any param14)
 {
-	AS3_STORE_WB(void *, self->systemManager, param1);
+	AS3_STORE_FIELD(void *, self, self->systemManager, param1);
 	SUPER(TextFormat_ctor((TextFormat *)self, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14));
 }
 
@@ -89,7 +89,7 @@ void *UITextFormat_get_moduleFactory(UITextFormat *self)
 void UITextFormat_set_moduleFactory(UITextFormat *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_moduleFactory, param1);
+	AS3_STORE_FIELD(void *, self, self->_moduleFactory, param1);
 }
 
 TextLineMetrics *UITextFormat_measureText(UITextFormat *self, const char *param1, bool param2)
@@ -159,15 +159,15 @@ TextLineMetrics *UITextFormat_measure(UITextFormat *self, const char *param1, bo
 void UITextFormat_copyFrom(UITextFormat *self, TextFormat *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->font, AS3_NN(TextFormat *, param1)->font);
+	AS3_STORE_FIELD(const char *, self, self->font, AS3_NN(TextFormat *, param1)->font);
 	AS3_STORE_WB_ANY(self->size, AS3_NN(TextFormat *, param1)->size);
 	AS3_STORE_WB_ANY(self->color, AS3_NN(TextFormat *, param1)->color);
 	AS3_STORE_WB_ANY(self->bold, AS3_NN(TextFormat *, param1)->bold);
 	AS3_STORE_WB_ANY(self->italic, AS3_NN(TextFormat *, param1)->italic);
 	AS3_STORE_WB_ANY(self->underline, AS3_NN(TextFormat *, param1)->underline);
-	AS3_STORE_WB(const char *, self->url, AS3_NN(TextFormat *, param1)->url);
-	AS3_STORE_WB(const char *, self->target, AS3_NN(TextFormat *, param1)->target);
-	AS3_STORE_WB(const char *, self->align, AS3_NN(TextFormat *, param1)->align);
+	AS3_STORE_FIELD(const char *, self, self->url, AS3_NN(TextFormat *, param1)->url);
+	AS3_STORE_FIELD(const char *, self, self->target, AS3_NN(TextFormat *, param1)->target);
+	AS3_STORE_FIELD(const char *, self, self->align, AS3_NN(TextFormat *, param1)->align);
 	AS3_STORE_WB_ANY(self->leftMargin, AS3_NN(TextFormat *, param1)->leftMargin);
 	AS3_STORE_WB_ANY(self->rightMargin, AS3_NN(TextFormat *, param1)->rightMargin);
 	AS3_STORE_WB_ANY(self->indent, AS3_NN(TextFormat *, param1)->indent);
@@ -175,10 +175,10 @@ void UITextFormat_copyFrom(UITextFormat *self, TextFormat *param1)
 	AS3_STORE_WB_ANY(self->letterSpacing, AS3_NN(TextFormat *, param1)->letterSpacing);
 	AS3_STORE_WB_ANY(self->blockIndent, AS3_NN(TextFormat *, param1)->blockIndent);
 	AS3_STORE_WB_ANY(self->bullet, AS3_NN(TextFormat *, param1)->bullet);
-	AS3_STORE_WB(const char *, self->display, AS3_NN(TextFormat *, param1)->display);
+	AS3_STORE_FIELD(const char *, self, self->display, AS3_NN(TextFormat *, param1)->display);
 	AS3_STORE_WB_ANY(self->indent, AS3_NN(TextFormat *, param1)->indent);
 	AS3_STORE_WB_ANY(self->kerning, AS3_NN(TextFormat *, param1)->kerning);
-	AS3_STORE_WB(As3List *, self->tabStops, AS3_NN(TextFormat *, param1)->tabStops);
+	AS3_STORE_FIELD(As3List *, self, self->tabStops, AS3_NN(TextFormat *, param1)->tabStops);
 }
 
 void UITextFormat_static_init(void)

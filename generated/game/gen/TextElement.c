@@ -16,8 +16,8 @@ TextElement *TextElement_new(const char *text, ElementFormat *elementFormat)
 
 void TextElement_ctor(TextElement *self, const char *text, ElementFormat *elementFormat)
 {
-	AS3_STORE_WB(const char *, self->text, text);
-	AS3_STORE_WB(ElementFormat *, self->elementFormat, elementFormat);
+	AS3_STORE_FIELD(const char *, self, self->text, text);
+	AS3_STORE_FIELD(ElementFormat *, self, self->elementFormat, elementFormat);
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

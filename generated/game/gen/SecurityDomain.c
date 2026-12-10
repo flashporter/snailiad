@@ -32,7 +32,7 @@ SecurityDomain *SecurityDomain_get_currentDomain(void)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void SecurityDomain_fields(SecurityDomain *self)
 {
-	AS3_STORE_WB(const char *, self->domainID, "console");
+	AS3_STORE_FIELD(const char *, self, self->domainID, "console");
 }
 
 void SecurityDomain_static_init(void)

@@ -28,8 +28,8 @@ ValidationResultEvent *ValidationResultEvent_new(const char *param1, bool param2
 void ValidationResultEvent_ctor(ValidationResultEvent *self, const char *param1, bool param2, bool param3, const char *param4, As3List *param5)
 {
 	SUPER(Event_ctor((Event *)self, param1, param2, param3));
-	AS3_STORE_WB(const char *, self->field, param4);
-	AS3_STORE_WB(As3List *, self->results, param5);
+	AS3_STORE_FIELD(const char *, self, self->field, param4);
+	AS3_STORE_FIELD(As3List *, self, self->results, param5);
 }
 
 const char *ValidationResultEvent_get_message(ValidationResultEvent *self)

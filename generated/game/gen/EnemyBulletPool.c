@@ -66,9 +66,9 @@ void EnemyBulletPool_ctor(EnemyBulletPool *self)
 	Any _t7;
 	int32_t _t8;
 	EnemyBullet *_t9;
-	AS3_STORE_WB(As3List *, self->groups, List_new());
-	AS3_STORE_WB(As3List *, self->bulletLists, List_new());
-	AS3_STORE_WB(As3List *, self->MAX_BULLET, LIST(any_num(40), any_num(200), any_num(100), any_num(10), any_num(60), any_num(10), any_num(10), any_num(90), any_num(20)));
+	AS3_STORE_FIELD(As3List *, self, self->groups, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->bulletLists, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->MAX_BULLET, LIST(any_num(40), any_num(200), any_num(100), any_num(10), any_num(60), any_num(10), any_num(10), any_num(90), any_num(20)));
 	self->MAX_WEAPON = (int32_t)(AS3_NN(As3List *, self->MAX_BULLET)->length);
 	_loc2_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
@@ -105,8 +105,8 @@ void EnemyBulletPool_destroy(EnemyBulletPool *self)
 		_loc1_ = any_coerce_str(List_get(_l2, _i2));
 		dyn_index_set_in(&EnemyBulletPool_class, any_obj(self->bulletLists), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->groups, NULL);
-	AS3_STORE_WB(As3List *, self->bulletLists, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->groups, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->bulletLists, NULL);
 }
 
 void EnemyBulletPool_destroyAll(EnemyBulletPool *self)

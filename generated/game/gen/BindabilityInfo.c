@@ -26,7 +26,7 @@ void BindabilityInfo_ctor(BindabilityInfo *self, As3Xml *param1)
 {
 	AS3_STORE_WB_ANY(self->childChangeEvents, any_obj(Dict_new()));
 	/* super() */ (void)0;
-	AS3_STORE_WB(As3Xml *, self->typeDescription, param1);
+	AS3_STORE_FIELD(As3Xml *, self, self->typeDescription, param1);
 }
 
 Any BindabilityInfo_getChangeEvents(BindabilityInfo *self, const char *param1)

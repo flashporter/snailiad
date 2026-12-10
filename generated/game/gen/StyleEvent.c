@@ -27,7 +27,7 @@ StyleEvent *StyleEvent_new(const char *param1, bool param2, bool param3, uint32_
 void StyleEvent_ctor(StyleEvent *self, const char *param1, bool param2, bool param3, uint32_t param4, uint32_t param5, const char *param6)
 {
 	SUPER(ProgressEvent_ctor((ProgressEvent *)self, param1, param2, param3, (Number)(param4), (Number)(param5)));
-	AS3_STORE_WB(const char *, self->errorText, param6);
+	AS3_STORE_FIELD(const char *, self, self->errorText, param6);
 }
 
 Event *StyleEvent_clone(StyleEvent *self)

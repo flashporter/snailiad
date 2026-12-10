@@ -304,7 +304,7 @@ void PlayState_setup(void)
 		List_set(PlayState_bossesKilled, _loc1_, any_bool(false));
 		_loc1_++;
 	}
-	AS3_STORE_WB(FlxGroup *, AS3_NN(PlayState *, PlayState_This)->defaultGroup, FlxGroup_new());
+	AS3_STORE_FIELD(FlxGroup *, AS3_NN(PlayState *, PlayState_This), AS3_NN(PlayState *, PlayState_This)->defaultGroup, FlxGroup_new());
 	SaveData_loadAll((SaveData *)PlayState_saveData);
 	PlayState_worldMap = WorldMap_new();
 	PlayState_dialogue = Dialogue_new();

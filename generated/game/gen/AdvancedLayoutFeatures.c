@@ -84,7 +84,7 @@ AdvancedLayoutFeatures *AdvancedLayoutFeatures_new(void)
 void AdvancedLayoutFeatures_ctor(AdvancedLayoutFeatures *self)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(CompoundTransform *, self->layout, CompoundTransform_new());
+	AS3_STORE_FIELD(CompoundTransform *, self, self->layout, CompoundTransform_new());
 }
 
 Vector3D *AdvancedLayoutFeatures_pre10_0_22_87_transformVector(Matrix3D *param1, Vector3D *param2)
@@ -387,7 +387,7 @@ void AdvancedLayoutFeatures_set_postLayoutTransformOffsets(AdvancedLayoutFeature
 		V_EventDispatcher_removeEventListener(self->_postLayoutTransformOffsets, Event_CHANGE, any_fn(self, (void *)AdvancedLayoutFeatures_postLayoutTransformOffsetsChangedHandler), false);
 		AS3_STORE_WB(AdvancedLayoutFeatures *, AS3_NN(TransformOffsets *, self->_postLayoutTransformOffsets)->owner, NULL);
 	}
-	AS3_STORE_WB(TransformOffsets *, self->_postLayoutTransformOffsets, param1);
+	AS3_STORE_FIELD(TransformOffsets *, self, self->_postLayoutTransformOffsets, param1);
 	if (self->_postLayoutTransformOffsets != NULL) {
 		V_EventDispatcher_addEventListener(self->_postLayoutTransformOffsets, Event_CHANGE, any_fn(self, (void *)AdvancedLayoutFeatures_postLayoutTransformOffsetsChangedHandler), false, 0, false);
 		AS3_STORE_WB(AdvancedLayoutFeatures *, AS3_NN(TransformOffsets *, self->_postLayoutTransformOffsets)->owner, self);
@@ -485,7 +485,7 @@ Matrix *AdvancedLayoutFeatures_get_computedMatrix(AdvancedLayoutFeatures *self)
 	}
 	_loc1_ = self->_computedMatrix;
 	if (_loc1_ == NULL) {
-		_loc1_ = (AS3_STORE_WB(Matrix *, self->_computedMatrix, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix))));
+		_loc1_ = (AS3_STORE_FIELD(Matrix *, self, self->_computedMatrix, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix))));
 	} else {
 		Matrix_identity((Matrix *)_loc1_);
 	}
@@ -541,7 +541,7 @@ Matrix3D *AdvancedLayoutFeatures_get_computedMatrix3D(AdvancedLayoutFeatures *se
 	}
 	_loc1_ = self->_computedMatrix3D;
 	if (_loc1_ == NULL) {
-		_loc1_ = (AS3_STORE_WB(Matrix3D *, self->_computedMatrix3D, Matrix3D_new(NULL)));
+		_loc1_ = (AS3_STORE_FIELD(Matrix3D *, self, self->_computedMatrix3D, Matrix3D_new(NULL)));
 	} else {
 		Matrix3D_identity((Matrix3D *)_loc1_);
 	}
@@ -692,7 +692,7 @@ void AdvancedLayoutFeatures_transformAround(AdvancedLayoutFeatures *self, Vector
 	_loc8_ = (((((((param2 != NULL) && (AS3_NN(Vector3D *, param2)->z != 1)) || ((param3 != NULL) && (((AS3_NN(Vector3D *, param3)->x != 0) || (AS3_NN(Vector3D *, param3)->y != 0))))) || ((param4 != NULL) && (AS3_NN(Vector3D *, param4)->z != 0))) || ((param5 != NULL) && (AS3_NN(Vector3D *, param5)->z != 1))) || ((param6 != NULL) && (((AS3_NN(Vector3D *, param6)->x != 0) || (AS3_NN(Vector3D *, param6)->y != 0))))) || ((param7 != NULL) && (AS3_NN(Vector3D *, param7)->z != 0)));
 	_loc9_ = ((self->_postLayoutTransformOffsets == NULL) && ((((param5 != NULL) || (param6 != NULL)) || (param7 != NULL))));
 	if (_loc9_) {
-		AS3_STORE_WB(TransformOffsets *, self->_postLayoutTransformOffsets, TransformOffsets_new());
+		AS3_STORE_FIELD(TransformOffsets *, self, self->_postLayoutTransformOffsets, TransformOffsets_new());
 	}
 	if ((param1 != NULL) && (((param4 == NULL) || (param7 == NULL)))) {
 		AdvancedLayoutFeatures_transformPointToParent((AdvancedLayoutFeatures *)self, _loc8_, param1, AdvancedLayoutFeatures_staticTranslation, AdvancedLayoutFeatures_staticOffsetTranslation);

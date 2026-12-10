@@ -153,7 +153,7 @@ BitmapAsset *BitmapAsset_new(BitmapData *param1, const char *param2, bool param3
 	DisplayObject_fields((DisplayObject *)self);
 	Bitmap_fields((Bitmap *)self);
 	self->_height = NAN;
-	AS3_STORE_WB(const char *, self->_layoutDirection, "ltr");
+	AS3_STORE_FIELD(const char *, self, self->_layoutDirection, "ltr");
 	BitmapAsset_ctor(self, param1, param2, param3);
 	return self;
 }
@@ -459,7 +459,7 @@ void BitmapAsset_set_layoutDirection(BitmapAsset *self, const char *param1)
 	if (as3_streq(param1, self->_layoutDirection)) {
 		return;
 	}
-	AS3_STORE_WB(const char *, self->_layoutDirection, param1);
+	AS3_STORE_FIELD(const char *, self, self->_layoutDirection, param1);
 	BitmapAsset_invalidateLayoutDirection((BitmapAsset *)self);
 }
 
@@ -503,7 +503,7 @@ void BitmapAsset_invalidateLayoutDirection(BitmapAsset *self)
 			} else if (!_loc2_ && (self->layoutFeatures != NULL)) {
 				V_IAssetLayoutFeatures_set_mirror(self->layoutFeatures, _loc2_);
 				BitmapAsset_validateTransformMatrix((BitmapAsset *)self);
-				AS3_STORE_WB(void *, self->layoutFeatures, NULL);
+				AS3_STORE_FIELD(void *, self, self->layoutFeatures, NULL);
 			}
 			break;
 		}
@@ -541,7 +541,7 @@ void BitmapAsset_initAdvancedLayoutFeatures(BitmapAsset *self)
 	if (self->layoutFeaturesClass == NULL) {
 		_loc1_ = ApplicationDomain_get_currentDomain();
 		if (ApplicationDomain_hasDefinition((ApplicationDomain *)_loc1_, "mx.core::AdvancedLayoutFeatures")) {
-			AS3_STORE_WB(const void *, self->layoutFeaturesClass, any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)_loc1_, "mx.core::AdvancedLayoutFeatures")));
+			AS3_STORE_FIELD(const void *, self, self->layoutFeaturesClass, any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)_loc1_, "mx.core::AdvancedLayoutFeatures")));
 		}
 		if (BitmapAsset_MatrixUtilClass == NULL) {
 			if (ApplicationDomain_hasDefinition((ApplicationDomain *)_loc1_, "mx.utils::MatrixUtil")) {
@@ -562,7 +562,7 @@ void BitmapAsset_initAdvancedLayoutFeatures(BitmapAsset *self)
 		V_IAssetLayoutFeatures_set_layoutZ(_loc2_, V_DisplayObject_get_z(self));
 		V_IAssetLayoutFeatures_set_layoutWidth(_loc2_, V_DisplayObject_get_width(self));
 		self->_height = V_DisplayObject_get_height(self);
-		AS3_STORE_WB(void *, self->layoutFeatures, _loc2_);
+		AS3_STORE_FIELD(void *, self, self->layoutFeatures, _loc2_);
 	}
 }
 

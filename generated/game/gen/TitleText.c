@@ -83,7 +83,7 @@ void TitleText_ctor(TitleText *self, bool param1)
 	Number _loc3_ = NAN;
 	Number _t1;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_WB(As3List *, self->_letters, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_letters, List_new());
 	List_push(AS3_NN(As3List *, self->_letters), any_obj(TitleLetter_new("S")));
 	List_push(AS3_NN(As3List *, self->_letters), any_obj(TitleLetter_new("N")));
 	List_push(AS3_NN(As3List *, self->_letters), any_obj(TitleLetter_new("A")));
@@ -119,7 +119,7 @@ void TitleText_ctor(TitleText *self, bool param1)
 void TitleText_destroy(TitleText *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_letters, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_letters, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

@@ -75,7 +75,7 @@ void ToolTipManagerImpl_ctor(ToolTipManagerImpl *self)
 {
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
-	AS3_STORE_WB(const void *, self->_toolTipClass, &ToolTip_class);
+	AS3_STORE_FIELD(const void *, self, self->_toolTipClass, &ToolTip_class);
 	_loc1_ = 0;
 	_loc2_ = 0;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
@@ -114,7 +114,7 @@ DisplayObject *ToolTipManagerImpl_get_currentTarget(ToolTipManagerImpl *self)
 void ToolTipManagerImpl_set_currentTarget(ToolTipManagerImpl *self, DisplayObject *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(DisplayObject *, self->_currentTarget, param1);
+	AS3_STORE_FIELD(DisplayObject *, self, self->_currentTarget, param1);
 }
 
 void *ToolTipManagerImpl_get_currentToolTip(ToolTipManagerImpl *self)
@@ -127,7 +127,7 @@ void *ToolTipManagerImpl_get_currentToolTip(ToolTipManagerImpl *self)
 void ToolTipManagerImpl_set_currentToolTip(ToolTipManagerImpl *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(DisplayObject *, self->_currentToolTip, AS3_AS(param1, DisplayObject));
+	AS3_STORE_FIELD(DisplayObject *, self, self->_currentToolTip, AS3_AS(param1, DisplayObject));
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "currentToolTip")) {
 		V_EventDispatcher_dispatchEvent(self, Event_new("currentToolTip", false, false));
 	}
@@ -169,7 +169,7 @@ void *ToolTipManagerImpl_get_hideEffect(ToolTipManagerImpl *self)
 void ToolTipManagerImpl_set_hideEffect(ToolTipManagerImpl *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_hideEffect, (void *)as3_as_IAbstractEffect(param1));
+	AS3_STORE_FIELD(void *, self, self->_hideEffect, (void *)as3_as_IAbstractEffect(param1));
 }
 
 Number ToolTipManagerImpl_get_scrubDelay(ToolTipManagerImpl *self)
@@ -208,7 +208,7 @@ void *ToolTipManagerImpl_get_showEffect(ToolTipManagerImpl *self)
 void ToolTipManagerImpl_set_showEffect(ToolTipManagerImpl *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_showEffect, (void *)as3_as_IAbstractEffect(param1));
+	AS3_STORE_FIELD(void *, self, self->_showEffect, (void *)as3_as_IAbstractEffect(param1));
 }
 
 const void *ToolTipManagerImpl_get_toolTipClass(ToolTipManagerImpl *self)
@@ -221,22 +221,22 @@ const void *ToolTipManagerImpl_get_toolTipClass(ToolTipManagerImpl *self)
 void ToolTipManagerImpl_set_toolTipClass(ToolTipManagerImpl *self, const void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const void *, self->_toolTipClass, param1);
+	AS3_STORE_FIELD(const void *, self, self->_toolTipClass, param1);
 }
 
 void ToolTipManagerImpl_initialize(ToolTipManagerImpl *self)
 {
 	AS3_SELF(self);
 	if (!(self->showTimer != NULL)) {
-		AS3_STORE_WB(Timer *, self->showTimer, Timer_new(0, 1));
+		AS3_STORE_FIELD(Timer *, self, self->showTimer, Timer_new(0, 1));
 		V_EventDispatcher_addEventListener(self->showTimer, TimerEvent_TIMER, any_fn(self, (void *)ToolTipManagerImpl_showTimer_timerHandler), false, 0, false);
 	}
 	if (!(self->hideTimer != NULL)) {
-		AS3_STORE_WB(Timer *, self->hideTimer, Timer_new(0, 1));
+		AS3_STORE_FIELD(Timer *, self, self->hideTimer, Timer_new(0, 1));
 		V_EventDispatcher_addEventListener(self->hideTimer, TimerEvent_TIMER, any_fn(self, (void *)ToolTipManagerImpl_hideTimer_timerHandler), false, 0, false);
 	}
 	if (!(self->scrubTimer != NULL)) {
-		AS3_STORE_WB(Timer *, self->scrubTimer, Timer_new(0, 1));
+		AS3_STORE_FIELD(Timer *, self, self->scrubTimer, Timer_new(0, 1));
 	}
 	self->initialized = true;
 }
@@ -315,7 +315,7 @@ void ToolTipManagerImpl_checkIfTargetChanged(ToolTipManagerImpl *self, DisplayOb
 	ToolTipManagerImpl_findTarget((ToolTipManagerImpl *)self, param1);
 	if (ToolTipManagerImpl_get_currentTarget(self) != self->previousTarget) {
 		ToolTipManagerImpl_targetChanged((ToolTipManagerImpl *)self);
-		AS3_STORE_WB(DisplayObject *, self->previousTarget, ToolTipManagerImpl_get_currentTarget(self));
+		AS3_STORE_FIELD(DisplayObject *, self, self->previousTarget, ToolTipManagerImpl_get_currentTarget(self));
 	}
 }
 
@@ -326,7 +326,7 @@ void ToolTipManagerImpl_findTarget(ToolTipManagerImpl *self, DisplayObject *para
 	AS3_SELF(self);
 	while (param1 != NULL) {
 		if (as3_is_IValidatorListener((void *)param1)) {
-			AS3_STORE_WB(const char *, self->currentText, V_IValidatorListener_get_errorString((_t1 = (void *)param1, _t1 == NULL || as3_is_IValidatorListener(_t1) ? (IValidatorListener *)_t1 : (IValidatorListener *)as3_cast_fail(any_obj(_t1), "IValidatorListener"))));
+			AS3_STORE_FIELD(const char *, self, self->currentText, V_IValidatorListener_get_errorString((_t1 = (void *)param1, _t1 == NULL || as3_is_IValidatorListener(_t1) ? (IValidatorListener *)_t1 : (IValidatorListener *)as3_cast_fail(any_obj(_t1), "IValidatorListener"))));
 			if ((self->currentText != NULL) && !as3_streq(self->currentText, "")) {
 				ToolTipManagerImpl_set_currentTarget(self, param1);
 				self->isError = true;
@@ -334,7 +334,7 @@ void ToolTipManagerImpl_findTarget(ToolTipManagerImpl *self, DisplayObject *para
 			}
 		}
 		if (as3_is_IToolTipManagerClient((void *)param1)) {
-			AS3_STORE_WB(const char *, self->currentText, V_IToolTipManagerClient_get_toolTip((_t2 = (void *)param1, _t2 == NULL || as3_is_IToolTipManagerClient(_t2) ? (IToolTipManagerClient *)_t2 : (IToolTipManagerClient *)as3_cast_fail(any_obj(_t2), "IToolTipManagerClient"))));
+			AS3_STORE_FIELD(const char *, self, self->currentText, V_IToolTipManagerClient_get_toolTip((_t2 = (void *)param1, _t2 == NULL || as3_is_IToolTipManagerClient(_t2) ? (IToolTipManagerClient *)_t2 : (IToolTipManagerClient *)as3_cast_fail(any_obj(_t2), "IToolTipManagerClient"))));
 			if (self->currentText != NULL) {
 				ToolTipManagerImpl_set_currentTarget(self, param1);
 				self->isError = false;
@@ -343,7 +343,7 @@ void ToolTipManagerImpl_findTarget(ToolTipManagerImpl *self, DisplayObject *para
 		}
 		param1 = (DisplayObject *)V_DisplayObject_get_parent(param1);
 	}
-	AS3_STORE_WB(const char *, self->currentText, NULL);
+	AS3_STORE_FIELD(const char *, self, self->currentText, NULL);
 	ToolTipManagerImpl_set_currentTarget(self, NULL);
 }
 
@@ -358,7 +358,7 @@ void ToolTipManagerImpl_targetChanged(ToolTipManagerImpl *self)
 	if ((self->previousTarget != NULL) && (ToolTipManagerImpl_get_currentToolTip(self) != NULL)) {
 		if (as3_is_IToolTip(ToolTipManagerImpl_get_currentToolTip(self))) {
 			_loc1_ = ToolTipEvent_new(ToolTipEvent_TOOL_TIP_HIDE, false, false, NULL);
-			AS3_STORE_WB(void *, AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
+			AS3_STORE_FIELD(void *, AS3_NN(ToolTipEvent *, _loc1_), AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
 			V_EventDispatcher_dispatchEvent(self->previousTarget, (Event *)_loc1_);
 		} else if (EventDispatcher_hasEventListener((EventDispatcher *)self, ToolTipEvent_TOOL_TIP_HIDE)) {
 			V_EventDispatcher_dispatchEvent(self, Event_new(ToolTipEvent_TOOL_TIP_HIDE, false, false));
@@ -579,7 +579,7 @@ void ToolTipManagerImpl_showTip(ToolTipManagerImpl *self)
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc1_ = ToolTipEvent_new(ToolTipEvent_TOOL_TIP_SHOW, false, false, NULL);
-	AS3_STORE_WB(void *, AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
+	AS3_STORE_FIELD(void *, AS3_NN(ToolTipEvent *, _loc1_), AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
 	V_EventDispatcher_dispatchEvent(ToolTipManagerImpl_get_currentTarget(self), (Event *)_loc1_);
 	if (self->isError) {
 		V_EventDispatcher_addEventListener(ToolTipManagerImpl_get_currentTarget(self), Event_CHANGE, any_fn(self, (void *)ToolTipManagerImpl_changeHandler), false, 0, false);
@@ -602,7 +602,7 @@ void ToolTipManagerImpl_hideTip(ToolTipManagerImpl *self)
 	_loc2_ = NULL;
 	if (self->previousTarget != NULL) {
 		_loc1_ = ToolTipEvent_new(ToolTipEvent_TOOL_TIP_HIDE, false, false, NULL);
-		AS3_STORE_WB(void *, AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
+		AS3_STORE_FIELD(void *, AS3_NN(ToolTipEvent *, _loc1_), AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
 		V_EventDispatcher_dispatchEvent(self->previousTarget, (Event *)_loc1_);
 	}
 	if (ToolTipManagerImpl_get_currentToolTip(self) != NULL) {
@@ -719,7 +719,7 @@ void ToolTipManagerImpl_showEffectEnded(ToolTipManagerImpl *self)
 	}
 	if (ToolTipManagerImpl_get_currentTarget(self) != NULL) {
 		_loc1_ = ToolTipEvent_new(ToolTipEvent_TOOL_TIP_SHOWN, false, false, NULL);
-		AS3_STORE_WB(void *, AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
+		AS3_STORE_FIELD(void *, AS3_NN(ToolTipEvent *, _loc1_), AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
 		V_EventDispatcher_dispatchEvent(ToolTipManagerImpl_get_currentTarget(self), (Event *)_loc1_);
 	}
 }
@@ -732,7 +732,7 @@ void ToolTipManagerImpl_hideEffectEnded(ToolTipManagerImpl *self)
 	ToolTipManagerImpl_reset((ToolTipManagerImpl *)self);
 	if (self->previousTarget != NULL) {
 		_loc1_ = ToolTipEvent_new(ToolTipEvent_TOOL_TIP_END, false, false, NULL);
-		AS3_STORE_WB(void *, AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
+		AS3_STORE_FIELD(void *, AS3_NN(ToolTipEvent *, _loc1_), AS3_NN(ToolTipEvent *, _loc1_)->toolTip, ToolTipManagerImpl_get_currentToolTip(self));
 		V_EventDispatcher_dispatchEvent(self->previousTarget, (Event *)_loc1_);
 	}
 }

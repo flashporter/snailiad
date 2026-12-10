@@ -50,8 +50,8 @@ DescribeTypeCacheRecord *DescribeTypeCache_describeType(Any param1)
 	}
 	_loc4_ = (As3Xml *)DescribeTypeCache_describeType(param1);
 	_loc5_ = DescribeTypeCacheRecord_new();
-	AS3_STORE_WB(As3Xml *, AS3_NN(DescribeTypeCacheRecord *, _loc5_)->typeDescription, _loc4_);
-	AS3_STORE_WB(const char *, AS3_NN(DescribeTypeCacheRecord *, _loc5_)->typeName, _loc2_);
+	AS3_STORE_FIELD(As3Xml *, AS3_NN(DescribeTypeCacheRecord *, _loc5_), AS3_NN(DescribeTypeCacheRecord *, _loc5_)->typeDescription, _loc4_);
+	AS3_STORE_FIELD(const char *, AS3_NN(DescribeTypeCacheRecord *, _loc5_), AS3_NN(DescribeTypeCacheRecord *, _loc5_)->typeName, _loc2_);
 	dyn_index_set_in(&DescribeTypeCache_class, DescribeTypeCache_typeCache, any_str(_loc3_), any_obj(_loc5_));
 	return _loc5_;
 	return NULL;

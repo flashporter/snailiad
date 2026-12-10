@@ -72,10 +72,10 @@ void CSSMergedStyleDeclaration_ctor(CSSMergedStyleDeclaration *self, CSSStyleDec
 	_loc7_ = 0;
 	_loc8_ = NULL;
 	SUPER(CSSStyleDeclaration_ctor((CSSStyleDeclaration *)self, param3, param4, param5));
-	AS3_STORE_WB(CSSStyleDeclaration *, self->style, param1);
-	AS3_STORE_WB(CSSStyleDeclaration *, self->parentStyle, param2);
+	AS3_STORE_FIELD(CSSStyleDeclaration *, self, self->style, param1);
+	AS3_STORE_FIELD(CSSStyleDeclaration *, self, self->parentStyle, param2);
 	if ((param1 != NULL) && (AS3_NN(CSSStyleDeclaration *, param1)->effects != NULL)) {
-		AS3_STORE_WB(As3List *, self->effects, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->effects, List_new());
 		_loc8_ = AS3_NN(CSSStyleDeclaration *, param1)->effects;
 		_loc7_ = AS3_NN(As3List *, _loc8_)->length;
 		_loc6_ = 0;
@@ -86,7 +86,7 @@ void CSSMergedStyleDeclaration_ctor(CSSMergedStyleDeclaration *self, CSSStyleDec
 	}
 	if ((param2 != NULL) && (AS3_NN(CSSStyleDeclaration *, param2)->effects != NULL)) {
 		if (!(self->effects != NULL)) {
-			AS3_STORE_WB(As3List *, self->effects, List_new());
+			AS3_STORE_FIELD(As3List *, self, self->effects, List_new());
 		}
 		_loc8_ = AS3_NN(CSSStyleDeclaration *, param2)->effects;
 		_loc7_ = AS3_NN(As3List *, _loc8_)->length;

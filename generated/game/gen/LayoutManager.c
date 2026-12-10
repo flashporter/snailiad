@@ -58,12 +58,12 @@ LayoutManager *LayoutManager_new(void)
 
 void LayoutManager_ctor(LayoutManager *self)
 {
-	AS3_STORE_WB(PriorityQueue *, self->updateCompleteQueue, PriorityQueue_new());
-	AS3_STORE_WB(PriorityQueue *, self->invalidatePropertiesQueue, PriorityQueue_new());
-	AS3_STORE_WB(PriorityQueue *, self->invalidateSizeQueue, PriorityQueue_new());
-	AS3_STORE_WB(PriorityQueue *, self->invalidateDisplayListQueue, PriorityQueue_new());
+	AS3_STORE_FIELD(PriorityQueue *, self, self->updateCompleteQueue, PriorityQueue_new());
+	AS3_STORE_FIELD(PriorityQueue *, self, self->invalidatePropertiesQueue, PriorityQueue_new());
+	AS3_STORE_FIELD(PriorityQueue *, self, self->invalidateSizeQueue, PriorityQueue_new());
+	AS3_STORE_FIELD(PriorityQueue *, self, self->invalidateDisplayListQueue, PriorityQueue_new());
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(void *, self->systemManager, ((void *)List_getObj((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0)));
+	AS3_STORE_FIELD(void *, self, self->systemManager, ((void *)List_getObj((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0)));
 }
 
 LayoutManager *LayoutManager_getInstance(void)

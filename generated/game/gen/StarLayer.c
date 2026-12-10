@@ -54,7 +54,7 @@ StarLayer *StarLayer_new(void)
 
 void StarLayer_ctor(StarLayer *self)
 {
-	AS3_STORE_WB(As3List *, self->stars, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->stars, List_new());
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 }
 
@@ -70,7 +70,7 @@ void StarLayer_destroy(StarLayer *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&StarLayer_class, any_obj(self->stars), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->stars, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->stars, NULL);
 }
 
 void StarLayer_destroyAll(StarLayer *self)

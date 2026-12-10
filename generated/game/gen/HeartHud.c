@@ -75,7 +75,7 @@ void HeartHud_ctor(HeartHud *self)
 	_loc2_ = 0;
 	_loc3_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_WB(As3List *, self->_hearts, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_hearts, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < HeartHud_HEARTS_MAX) {
 		_loc2_ = AS3_INT((HeartHud_POS_X + (as3_mod(_loc1_, HeartHud_HEARTS_PER_ROW) * HeartHud_HEART_WIDTH)));
@@ -99,7 +99,7 @@ void HeartHud_destroy(HeartHud *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&HeartHud_class, any_obj(self->_hearts), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->_hearts, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_hearts, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

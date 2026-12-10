@@ -59,7 +59,7 @@ void AiTriggerPool_ctor(AiTriggerPool *self)
 	As3List *_t1;
 	int32_t _t2;
 	AiTrigger *_t3;
-	AS3_STORE_WB(As3List *, self->triggers, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->triggers, List_new());
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	_loc1_ = 0;
 	while (_loc1_ < self->MAX_TRIGGERS) {

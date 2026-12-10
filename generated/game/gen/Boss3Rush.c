@@ -133,7 +133,7 @@ Boss3Rush *Boss3Rush_new(int32_t param1, int32_t param2)
 	self->SHOT_TIMEOUT = 0.4;
 	self->_clusterTimeout = 0;
 	self->_shotTimeout = 0;
-	AS3_STORE_WB(const char *, self->_lastAnim, "");
+	AS3_STORE_FIELD(const char *, self, self->_lastAnim, "");
 	Boss3Rush_ctor(self, param1, param2);
 	return self;
 }
@@ -162,8 +162,8 @@ void Boss3Rush_ctor(Boss3Rush *self, int32_t param1, int32_t param2)
 		self->SHOT_NUM += 2;
 		self->_bossSpeed += 0.3;
 	}
-	AS3_STORE_WB(As3List *, self->_spawn, List_new());
-	AS3_STORE_WB(As3List *, self->_shields, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_spawn, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_shields, List_new());
 }
 
 int32_t Boss3Rush_countSpawn(Boss3Rush *self)
@@ -192,13 +192,13 @@ void Boss3Rush_destroy(Boss3Rush *self)
 		List_set(self->_shields, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
-	AS3_STORE_WB(As3List *, self->_shields, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_shields, NULL);
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_spawn)->length)) {
 		List_set(self->_spawn, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
-	AS3_STORE_WB(As3List *, self->_spawn, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_spawn, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 
@@ -322,7 +322,7 @@ void Boss3Rush_playAnim(Boss3Rush *self, const char *param1)
 {
 	AS3_SELF(self);
 	FlxSprite_play((FlxSprite *)self, AS3_CAT(param1, as3_num_toString(self->_attackMode, 10)), false);
-	AS3_STORE_WB(const char *, self->_lastAnim, param1);
+	AS3_STORE_FIELD(const char *, self, self->_lastAnim, param1);
 }
 
 void Boss3Rush_attackUp(Boss3Rush *self)

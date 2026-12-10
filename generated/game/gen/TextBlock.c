@@ -16,7 +16,7 @@ TextBlock *TextBlock_new(TextElement *content)
 
 void TextBlock_ctor(TextBlock *self, TextElement *content)
 {
-	AS3_STORE_WB(TextElement *, self->content, content);
+	AS3_STORE_FIELD(TextElement *, self, self->content, content);
 }
 
 TextLine *TextBlock_createTextLine(TextBlock *self, TextLine *previousLine, Number width, Number lineOffset, bool fitSomething)
@@ -36,9 +36,9 @@ TextLine *TextBlock_createTextLine(TextBlock *self, TextLine *previousLine, Numb
 	line = (_t1 = as3_str_substr(AS3_NN(const char *, AS3_NN(TextElement *, self->content)->text), self->at, 0x7fffffff), TextLine_new(_t1, AS3_NN(TextElement *, self->content)->elementFormat, width));
 	self->at += AS3_NN(TextLine *, line)->rawTextLength;
 	if (self->firstLine == NULL) {
-		AS3_STORE_WB(TextLine *, self->firstLine, line);
+		AS3_STORE_FIELD(TextLine *, self, self->firstLine, line);
 	}
-	AS3_STORE_WB(TextLine *, self->lastLine, line);
+	AS3_STORE_FIELD(TextLine *, self, self->lastLine, line);
 	return line;
 	return NULL;
 }
@@ -46,7 +46,7 @@ TextLine *TextBlock_createTextLine(TextBlock *self, TextLine *previousLine, Numb
 void TextBlock_releaseLines(TextBlock *self, TextLine *first, TextLine *last)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(TextLine *, self->firstLine, (AS3_STORE_WB(TextLine *, self->lastLine, NULL)));
+	AS3_STORE_FIELD(TextLine *, self, self->firstLine, (AS3_STORE_FIELD(TextLine *, self, self->lastLine, NULL)));
 	self->at = 0;
 }
 

@@ -25,7 +25,7 @@ HideShowEffectTargetFilter *HideShowEffectTargetFilter_new(void)
 void HideShowEffectTargetFilter_ctor(HideShowEffectTargetFilter *self)
 {
 	SUPER(EffectTargetFilter_ctor((EffectTargetFilter *)self));
-	AS3_STORE_WB(As3List *, self->filterProperties, LIST(any_str("visible")));
+	AS3_STORE_FIELD(As3List *, self, self->filterProperties, LIST(any_str("visible")));
 }
 
 bool HideShowEffectTargetFilter_defaultFilterFunction(HideShowEffectTargetFilter *self, As3List *param1, Any param2)

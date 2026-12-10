@@ -18,9 +18,9 @@ void XMLNode_ctor(XMLNode *self, uint32_t type, const char *value)
 {
 	self->nodeType = type;
 	if ((int64_t)type == (int64_t)1) {
-		AS3_STORE_WB(const char *, self->nodeName, value);
+		AS3_STORE_FIELD(const char *, self, self->nodeName, value);
 	} else {
-		AS3_STORE_WB(const char *, self->nodeValue, value);
+		AS3_STORE_FIELD(const char *, self, self->nodeValue, value);
 	}
 }
 
@@ -41,7 +41,7 @@ XMLNode *XMLNode_get_lastChild(XMLNode *self)
 void XMLNode_appendChild(XMLNode *self, XMLNode *node)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(XMLNode *, AS3_NN(XMLNode *, node)->parentNode, self);
+	AS3_STORE_FIELD(XMLNode *, AS3_NN(XMLNode *, node), AS3_NN(XMLNode *, node)->parentNode, self);
 	List_push(AS3_NN(As3List *, self->childNodes), any_obj(node));
 }
 
@@ -90,7 +90,7 @@ const char *XMLNode_escapeText(const char *s)
 void XMLNode_fields(XMLNode *self)
 {
 	AS3_STORE_WB_ANY(self->attributes, any_obj(Dict_new()));
-	AS3_STORE_WB(As3List *, self->childNodes, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->childNodes, List_new());
 }
 
 void XMLNode_static_init(void)

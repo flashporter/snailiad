@@ -205,7 +205,7 @@ void DisplayObjectContainer_adoptDocument(DisplayObjectContainer *self, DisplayO
 {
 	AS3_SELF(self);
 	List_push(AS3_NN(As3List *, self->_children), any_obj(child));
-	AS3_STORE_WB(DisplayObjectContainer *, AS3_NN(DisplayObject *, child)->_parent, self);
+	AS3_STORE_FIELD(DisplayObjectContainer *, AS3_NN(DisplayObject *, child), AS3_NN(DisplayObject *, child)->_parent, self);
 }
 
 DisplayObject *DisplayObjectContainer_addChild(DisplayObjectContainer *self, DisplayObject *child)
@@ -250,7 +250,7 @@ DisplayObject *DisplayObjectContainer_addChildAt(DisplayObjectContainer *self, D
 		V_DisplayObjectContainer_removeChild(AS3_NN(DisplayObject *, child)->_parent, child);
 	}
 	List_spliceDrop(AS3_NN(As3List *, self->_children), index_, 0, LIST(any_obj(child)));
-	AS3_STORE_WB(DisplayObjectContainer *, AS3_NN(DisplayObject *, child)->_parent, self);
+	AS3_STORE_FIELD(DisplayObjectContainer *, AS3_NN(DisplayObject *, child), AS3_NN(DisplayObject *, child)->_parent, self);
 	V_EventDispatcher_dispatchEvent(child, Event_new(Event_ADDED, true, false));
 	/* an ADDED listener may have moved the child: off the stage it gets no ADDED_TO_STAGE, and */
 	/* moved to another container that one's addChild sent it already (audit EKT-08, 2026-11-25) */
@@ -306,7 +306,7 @@ DisplayObject *DisplayObjectContainer_removeChildAt(DisplayObjectContainer *self
 	/* a listener may have moved it */
 	if (index_ >= 0) {
 		List_spliceDrop(AS3_NN(As3List *, self->_children), index_, 1, NULL);
-		AS3_STORE_WB(DisplayObjectContainer *, AS3_NN(DisplayObject *, child)->_parent, NULL);
+		AS3_STORE_FIELD(DisplayObjectContainer *, AS3_NN(DisplayObject *, child), AS3_NN(DisplayObject *, child)->_parent, NULL);
 	}
 	return child;
 	return NULL;
@@ -451,7 +451,7 @@ void DisplayObjectContainer_fields(DisplayObjectContainer *self)
 {
 	self->mouseChildren = true;
 	self->tabChildren = true;
-	AS3_STORE_WB(As3List *, self->_children, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_children, List_new());
 }
 
 bool DisplayObjectContainer_inited;

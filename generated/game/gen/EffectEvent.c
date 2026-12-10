@@ -28,7 +28,7 @@ EffectEvent *EffectEvent_new(const char *param1, bool param2, bool param3, void 
 void EffectEvent_ctor(EffectEvent *self, const char *param1, bool param2, bool param3, void *param4)
 {
 	SUPER(Event_ctor((Event *)self, param1, param2, param3));
-	AS3_STORE_WB(void *, self->effectInstance, param4);
+	AS3_STORE_FIELD(void *, self, self->effectInstance, param4);
 }
 
 Event *EffectEvent_clone(EffectEvent *self)

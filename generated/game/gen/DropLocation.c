@@ -9,9 +9,9 @@ DropLocation *DropLocation_new(void)
 {
 	DropLocation *self = as3_alloc_obj(sizeof *self);
 	self->klass = &DropLocation_class;
-	AS3_STORE_WB(DragEvent *, self->dragEvent, NULL);
+	AS3_STORE_FIELD(DragEvent *, self, self->dragEvent, NULL);
 	self->dropIndex = (-1);
-	AS3_STORE_WB(Point *, self->dropPoint, NULL);
+	AS3_STORE_FIELD(Point *, self, self->dropPoint, NULL);
 	DropLocation_ctor(self);
 	return self;
 }

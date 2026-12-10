@@ -34,7 +34,7 @@ ObjectProxy *ObjectProxy_new(Any param1, const char *param2, int32_t param3)
 
 void ObjectProxy_ctor(ObjectProxy *self, Any param1, const char *param2, int32_t param3)
 {
-	AS3_STORE_WB(const void *, self->proxyClass, &ObjectProxy_class);
+	AS3_STORE_FIELD(const void *, self, self->proxyClass, &ObjectProxy_class);
 	/* super() */ (void)0;
 	if (!(any_to_bool(param1))) {
 		param1 = any_obj(Dict_new());
@@ -42,9 +42,9 @@ void ObjectProxy_ctor(ObjectProxy *self, Any param1, const char *param2, int32_t
 	AS3_STORE_WB_ANY(self->_item, param1);
 	self->_proxyLevel = param3;
 	AS3_STORE_WB_ANY(self->notifiers, any_obj(Dict_new()));
-	AS3_STORE_WB(EventDispatcher *, self->dispatcher, EventDispatcher_new((void *)self));
+	AS3_STORE_FIELD(EventDispatcher *, self, self->dispatcher, EventDispatcher_new((void *)self));
 	if (as3_str_truthy(param2)) {
-		AS3_STORE_WB(const char *, self->_id, param2);
+		AS3_STORE_FIELD(const char *, self, self->_id, param2);
 	}
 }
 
@@ -65,14 +65,14 @@ QName *ObjectProxy_get_type(ObjectProxy *self)
 void ObjectProxy_set_type(ObjectProxy *self, QName *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(QName *, self->_type, param1);
+	AS3_STORE_FIELD(QName *, self, self->_type, param1);
 }
 
 const char *ObjectProxy_get_uid(ObjectProxy *self)
 {
 	AS3_SELF(self);
 	if (self->_id == NULL) {
-		AS3_STORE_WB(const char *, self->_id, ((UIDUtil_inited ? (void)0 : UIDUtil_static_init()), UIDUtil_createUID()));
+		AS3_STORE_FIELD(const char *, self, self->_id, ((UIDUtil_inited ? (void)0 : UIDUtil_static_init()), UIDUtil_createUID()));
 	}
 	return self->_id;
 	return NULL;
@@ -81,7 +81,7 @@ const char *ObjectProxy_get_uid(ObjectProxy *self)
 void ObjectProxy_set_uid(ObjectProxy *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->_id, param1);
 }
 
 Any ObjectProxy_getProperty(ObjectProxy *self, Any param1)
@@ -130,7 +130,7 @@ bool ObjectProxy_deleteProperty(ObjectProxy *self, Any param1)
 	_loc4_ = dyn_delete(self->_item, param1);
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self->dispatcher, PropertyChangeEvent_PROPERTY_CHANGE)) {
 		_loc5_ = PropertyChangeEvent_new(PropertyChangeEvent_PROPERTY_CHANGE, false, false, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
-		AS3_STORE_WB(const char *, AS3_NN(PropertyChangeEvent *, _loc5_)->kind, PropertyChangeEventKind_DELETE);
+		AS3_STORE_FIELD(const char *, AS3_NN(PropertyChangeEvent *, _loc5_), AS3_NN(PropertyChangeEvent *, _loc5_)->kind, PropertyChangeEventKind_DELETE);
 		AS3_STORE_WB_ANY(AS3_NN(PropertyChangeEvent *, _loc5_)->property, param1);
 		AS3_STORE_WB_ANY(AS3_NN(PropertyChangeEvent *, _loc5_)->oldValue, _loc3_);
 		AS3_STORE_WB_ANY(AS3_NN(PropertyChangeEvent *, _loc5_)->source, any_obj(self));
@@ -282,13 +282,13 @@ void ObjectProxy_setupPropertyList(ObjectProxy *self)
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if (as3_streq(any_className(self->_item), "Object")) {
-		AS3_STORE_WB(As3List *, self->propertyList, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->propertyList, List_new());
 		for (_l1 = any_keys(self->_item), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			_loc1_ = any_coerce_str(List_get(_l1, _i1));
 			List_push(AS3_NN(As3List *, self->propertyList), any_str(_loc1_));
 		}
 	} else {
-		AS3_STORE_WB(As3List *, self->propertyList, ((As3List *)any_to_obj(dyn_get_site(&_dx6, &ObjectProxy_class, ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_getClassInfo(self->_item, NULL, any_obj(Dict_of(2, "includeReadOnly", any_bool(true), "uris", any_obj(LIST(any_str("*"))))))), "properties"))));
+		AS3_STORE_FIELD(As3List *, self, self->propertyList, ((As3List *)any_to_obj(dyn_get_site(&_dx6, &ObjectProxy_class, ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_getClassInfo(self->_item, NULL, any_obj(Dict_of(2, "includeReadOnly", any_bool(true), "uris", any_obj(LIST(any_str("*"))))))), "properties"))));
 	}
 }
 

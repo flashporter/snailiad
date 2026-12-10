@@ -31,9 +31,9 @@ DragEvent *DragEvent_new(const char *param1, bool param2, bool param3, void *par
 void DragEvent_ctor(DragEvent *self, const char *param1, bool param2, bool param3, void *param4, DragSource *param5, const char *param6, bool param7, bool param8, bool param9)
 {
 	SUPER(MouseEvent_ctor((MouseEvent *)self, param1, param2, param3, NAN, NAN, any_obj(NULL), false, false, false, false, 0));
-	AS3_STORE_WB(void *, self->dragInitiator, param4);
-	AS3_STORE_WB(DragSource *, self->dragSource, param5);
-	AS3_STORE_WB(const char *, self->action, param6);
+	AS3_STORE_FIELD(void *, self, self->dragInitiator, param4);
+	AS3_STORE_FIELD(DragSource *, self, self->dragSource, param5);
+	AS3_STORE_FIELD(const char *, self, self->action, param6);
 	self->ctrlKey = param7;
 	self->altKey = param8;
 	self->shiftKey = param9;

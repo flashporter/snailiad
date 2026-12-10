@@ -81,7 +81,7 @@ BubbleGenerator *BubbleGenerator_new(int32_t param1, int32_t param2)
 
 void BubbleGenerator_ctor(BubbleGenerator *self, int32_t param1, int32_t param2)
 {
-	AS3_STORE_WB(As3List *, self->TIMEOUTS, List_ofNums(_table10, 60));
+	AS3_STORE_FIELD(As3List *, self, self->TIMEOUTS, List_ofNums(_table10, 60));
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 9999, 0, 0, false));
 	self->minX = AS3_NN(WorldMap *, PlayState_worldMap)->minX;
 	self->minY = AS3_NN(WorldMap *, PlayState_worldMap)->minY;
@@ -93,7 +93,7 @@ void BubbleGenerator_ctor(BubbleGenerator *self, int32_t param1, int32_t param2)
 	self->listPos = AS3_INT(as3_mod(((((Number)param1 * 4) + ((Number)param2 * 20))), AS3_NN(As3List *, self->TIMEOUTS)->length));
 	self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 	self->timeout = as3_mod(self->timeout, as3_mod(param1, 20));
-	AS3_STORE_WB(FlxGroup *, self->group, FlxGroup_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->group, FlxGroup_new());
 	FlxGroup_add((FlxGroup *)PlayState_bubbles, (FlxObject *)self->group, false);
 }
 
@@ -101,7 +101,7 @@ void BubbleGenerator_destroy(BubbleGenerator *self)
 {
 	AS3_SELF(self);
 	FlxGroup_remove((FlxGroup *)PlayState_bubbles, (FlxObject *)self->group, false);
-	AS3_STORE_WB(FlxGroup *, self->group, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->group, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 
@@ -187,7 +187,7 @@ void BubbleGenerator_kill(BubbleGenerator *self)
 {
 	AS3_SELF(self);
 	FlxGroup_remove((FlxGroup *)PlayState_bubbles, (FlxObject *)self->group, false);
-	AS3_STORE_WB(FlxGroup *, self->group, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->group, NULL);
 	SUPER(FlxObject_kill((FlxObject *)self));
 }
 

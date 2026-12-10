@@ -146,7 +146,7 @@ void *EffectInstance_get_effect(EffectInstance *self)
 void EffectInstance_set_effect(EffectInstance *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_effect, param1);
+	AS3_STORE_FIELD(void *, self, self->_effect, param1);
 }
 
 void *EffectInstance_get_effectTargetHost(EffectInstance *self)
@@ -159,7 +159,7 @@ void *EffectInstance_get_effectTargetHost(EffectInstance *self)
 void EffectInstance_set_effectTargetHost(EffectInstance *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_effectTargetHost, param1);
+	AS3_STORE_FIELD(void *, self, self->_effectTargetHost, param1);
 }
 
 bool EffectInstance_get_hideFocusRing(EffectInstance *self)
@@ -188,7 +188,7 @@ void EffectInstance_set_playheadTime(EffectInstance *self, Number param1)
 	if ((self->delayTimer != NULL) && Timer_get_running(self->delayTimer)) {
 		Timer_reset((Timer *)self->delayTimer);
 		if (param1 < EffectInstance_get_startDelay(self)) {
-			AS3_STORE_WB(Timer *, self->delayTimer, Timer_new((EffectInstance_get_startDelay(self) - param1), 1));
+			AS3_STORE_FIELD(Timer *, self, self->delayTimer, Timer_new((EffectInstance_get_startDelay(self) - param1), 1));
 			self->delayStartTime = as3_getTimer();
 			V_EventDispatcher_addEventListener(self->delayTimer, TimerEvent_TIMER, any_fn(self, (void *)EffectInstance_delayTimerHandler), false, 0, false);
 			Timer_start((Timer *)self->delayTimer);
@@ -222,7 +222,7 @@ PropertyChanges *EffectInstance_get_propertyChanges(EffectInstance *self)
 void EffectInstance_set_propertyChanges(EffectInstance *self, PropertyChanges *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(PropertyChanges *, self->_propertyChanges, param1);
+	AS3_STORE_FIELD(PropertyChanges *, self, self->_propertyChanges, param1);
 }
 
 int32_t EffectInstance_get_repeatCount(EffectInstance *self)
@@ -300,7 +300,7 @@ Event *EffectInstance_get_triggerEvent(EffectInstance *self)
 void EffectInstance_set_triggerEvent(EffectInstance *self, Event *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Event *, self->_triggerEvent, param1);
+	AS3_STORE_FIELD(Event *, self, self->_triggerEvent, param1);
 }
 
 void EffectInstance_initEffect(EffectInstance *self, Event *param1)
@@ -334,7 +334,7 @@ void EffectInstance_startEffect(EffectInstance *self)
 		UIComponent_effectStarted((UIComponent *)((UIComponent *)any_cast(EffectInstance_get_target(self), &UIComponent_class)), (void *)self);
 	}
 	if ((EffectInstance_get_startDelay(self) > 0) && !(EffectInstance_get_playReversed(self))) {
-		AS3_STORE_WB(Timer *, self->delayTimer, Timer_new(EffectInstance_get_startDelay(self), 1));
+		AS3_STORE_FIELD(Timer *, self, self->delayTimer, Timer_new(EffectInstance_get_startDelay(self), 1));
 		self->delayStartTime = as3_getTimer();
 		V_EventDispatcher_addEventListener(self->delayTimer, TimerEvent_TIMER, any_fn(self, (void *)EffectInstance_delayTimerHandler), false, 0, false);
 		Timer_start((Timer *)self->delayTimer);
@@ -422,7 +422,7 @@ void EffectInstance_finishRepeat(EffectInstance *self)
 	AS3_SELF(self);
 	if ((!self->stopRepeat && (self->playCount != 0)) && (((self->playCount < EffectInstance_get_repeatCount(self)) || (EffectInstance_get_repeatCount(self) == 0)))) {
 		if (EffectInstance_get_repeatDelay(self) > 0) {
-			AS3_STORE_WB(Timer *, self->delayTimer, Timer_new(EffectInstance_get_repeatDelay(self), 1));
+			AS3_STORE_FIELD(Timer *, self, self->delayTimer, Timer_new(EffectInstance_get_repeatDelay(self), 1));
 			self->delayStartTime = as3_getTimer();
 			V_EventDispatcher_addEventListener(self->delayTimer, TimerEvent_TIMER, any_fn(self, (void *)EffectInstance_delayTimerHandler), false, 0, false);
 			Timer_start((Timer *)self->delayTimer);

@@ -26,7 +26,7 @@ ChildExistenceChangedEvent *ChildExistenceChangedEvent_new(const char *param1, b
 void ChildExistenceChangedEvent_ctor(ChildExistenceChangedEvent *self, const char *param1, bool param2, bool param3, DisplayObject *param4)
 {
 	SUPER(Event_ctor((Event *)self, param1, param2, param3));
-	AS3_STORE_WB(DisplayObject *, self->relatedObject, param4);
+	AS3_STORE_FIELD(DisplayObject *, self, self->relatedObject, param4);
 }
 
 Event *ChildExistenceChangedEvent_clone(ChildExistenceChangedEvent *self)

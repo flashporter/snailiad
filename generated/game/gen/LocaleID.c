@@ -21,9 +21,9 @@ LocaleID *LocaleID_new(void)
 {
 	LocaleID *self = as3_alloc_obj(sizeof *self);
 	self->klass = &LocaleID_class;
-	AS3_STORE_WB(const char *, self->lang, "");
-	AS3_STORE_WB(const char *, self->script, "");
-	AS3_STORE_WB(const char *, self->region, "");
+	AS3_STORE_FIELD(const char *, self, self->lang, "");
+	AS3_STORE_FIELD(const char *, self, self->script, "");
+	AS3_STORE_FIELD(const char *, self, self->region, "");
 	self->privateLangs = false;
 	LocaleID_ctor(self);
 	return self;
@@ -31,10 +31,10 @@ LocaleID *LocaleID_new(void)
 
 void LocaleID_ctor(LocaleID *self)
 {
-	AS3_STORE_WB(As3List *, self->extended_langs, List_new());
-	AS3_STORE_WB(As3List *, self->variants, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->extended_langs, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->variants, List_new());
 	AS3_STORE_WB_ANY(self->extensions, any_obj(Dict_new()));
-	AS3_STORE_WB(As3List *, self->privates, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->privates, List_new());
 	/* super() */ (void)0;
 }
 
@@ -77,9 +77,9 @@ LocaleID *LocaleID_fromString(const char *param1)
 			if (as3_streq(_loc8_, "x")) {
 				AS3_NN(LocaleID *, _loc2_)->privateLangs = true;
 			} else if (as3_streq(_loc8_, "i")) {
-				AS3_STORE_WB(const char *, AS3_NN(LocaleID *, _loc2_)->lang, AS3_CAT(AS3_NN(LocaleID *, _loc2_)->lang, "i-"));
+				AS3_STORE_FIELD(const char *, AS3_NN(LocaleID *, _loc2_), AS3_NN(LocaleID *, _loc2_)->lang, AS3_CAT(AS3_NN(LocaleID *, _loc2_)->lang, "i-"));
 			} else {
-				AS3_STORE_WB(const char *, AS3_NN(LocaleID *, _loc2_)->lang, AS3_CAT(AS3_NN(LocaleID *, _loc2_)->lang, _loc8_));
+				AS3_STORE_FIELD(const char *, AS3_NN(LocaleID *, _loc2_), AS3_NN(LocaleID *, _loc2_)->lang, AS3_CAT(AS3_NN(LocaleID *, _loc2_)->lang, _loc8_));
 				_loc3_ = LocaleID_STATE_EXTENDED_LANGUAGES;
 			}
 		} else {
@@ -92,10 +92,10 @@ LocaleID *LocaleID_fromString(const char *param1)
 						_loc3_ = LocaleID_STATE_SCRIPT;
 					}
 				} else if ((_loc3_ <= LocaleID_STATE_SCRIPT) && (_loc9_ == 4)) {
-					AS3_STORE_WB(const char *, AS3_NN(LocaleID *, _loc2_)->script, _loc8_);
+					AS3_STORE_FIELD(const char *, AS3_NN(LocaleID *, _loc2_), AS3_NN(LocaleID *, _loc2_)->script, _loc8_);
 					_loc3_ = LocaleID_STATE_REGION;
 				} else if ((_loc3_ <= LocaleID_STATE_REGION) && (((_loc9_ == 2) || (_loc9_ == 3)))) {
-					AS3_STORE_WB(const char *, AS3_NN(LocaleID *, _loc2_)->region, _loc8_);
+					AS3_STORE_FIELD(const char *, AS3_NN(LocaleID *, _loc2_), AS3_NN(LocaleID *, _loc2_)->region, _loc8_);
 					_loc3_ = LocaleID_STATE_VARIANTS;
 				} else if ((_loc3_ <= LocaleID_STATE_VARIANTS) && (((((as3_str_compare(_loc10_, "a") >= 0) && (as3_str_compare(_loc10_, "z") <= 0)) && (_loc9_ >= 5)) || (((as3_str_compare(_loc10_, "0") >= 0) && (as3_str_compare(_loc10_, "9") <= 0)) && (_loc9_ >= 4))))) {
 					List_push(AS3_NN(As3List *, AS3_NN(LocaleID *, _loc2_)->variants), any_str(_loc8_));
@@ -141,17 +141,17 @@ void LocaleID_canonicalize(LocaleID *self)
 			}
 		}
 	}
-	AS3_STORE_WB(As3List *, self->extended_langs, List_sort(AS3_NN(As3List *, self->extended_langs), 0));
-	AS3_STORE_WB(As3List *, self->variants, List_sort(AS3_NN(As3List *, self->variants), 0));
-	AS3_STORE_WB(As3List *, self->privates, List_sort(AS3_NN(As3List *, self->privates), 0));
+	AS3_STORE_FIELD(As3List *, self, self->extended_langs, List_sort(AS3_NN(As3List *, self->extended_langs), 0));
+	AS3_STORE_FIELD(As3List *, self, self->variants, List_sort(AS3_NN(As3List *, self->variants), 0));
+	AS3_STORE_FIELD(As3List *, self, self->privates, List_sort(AS3_NN(As3List *, self->privates), 0));
 	if (as3_streq(self->script, "")) {
-		AS3_STORE_WB(const char *, self->script, ((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getScriptByLang(self->lang)));
+		AS3_STORE_FIELD(const char *, self, self->script, ((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getScriptByLang(self->lang)));
 	}
 	if (as3_streq(self->script, "") && !as3_streq(self->region, "")) {
-		AS3_STORE_WB(const char *, self->script, ((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getScriptByLangAndRegion(self->lang, self->region)));
+		AS3_STORE_FIELD(const char *, self, self->script, ((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getScriptByLangAndRegion(self->lang, self->region)));
 	}
 	if (as3_streq(self->region, "") && !as3_streq(self->script, "")) {
-		AS3_STORE_WB(const char *, self->region, ((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getDefaultRegionForLangAndScript(self->lang, self->script)));
+		AS3_STORE_FIELD(const char *, self, self->region, ((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getDefaultRegionForLangAndScript(self->lang, self->script)));
 	}
 }
 
@@ -239,21 +239,21 @@ bool LocaleID_transformToParent(LocaleID *self)
 	}
 	if (!as3_streq(self->script, "")) {
 		if (!as3_streq(((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getScriptByLang(self->lang)), "")) {
-			AS3_STORE_WB(const char *, self->script, "");
+			AS3_STORE_FIELD(const char *, self, self->script, "");
 			return true;
 		}
 		if (as3_streq(self->region, "")) {
 			_loc4_ = ((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getDefaultRegionForLangAndScript(self->lang, self->script));
 			if (!as3_streq(_loc4_, "")) {
-				AS3_STORE_WB(const char *, self->region, _loc4_);
-				AS3_STORE_WB(const char *, self->script, "");
+				AS3_STORE_FIELD(const char *, self, self->region, _loc4_);
+				AS3_STORE_FIELD(const char *, self, self->script, "");
 				return true;
 			}
 		}
 	}
 	if (!as3_streq(self->region, "")) {
 		if (!((as3_streq(self->script, "") && as3_streq(((LocaleRegistry_inited ? (void)0 : LocaleRegistry_static_init()), LocaleRegistry_getScriptByLang(self->lang)), "")))) {
-			AS3_STORE_WB(const char *, self->region, "");
+			AS3_STORE_FIELD(const char *, self, self->region, "");
 			return true;
 		}
 	}

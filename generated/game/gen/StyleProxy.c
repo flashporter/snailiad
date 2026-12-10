@@ -71,8 +71,8 @@ void *StyleProxy_get_source(StyleProxy *self)
 void StyleProxy_set_source(StyleProxy *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_source, param1);
-	AS3_STORE_WB(void *, self->_advancedSource, (void *)as3_as_IAdvancedStyleClient(param1));
+	AS3_STORE_FIELD(void *, self, self->_source, param1);
+	AS3_STORE_FIELD(void *, self, self->_advancedSource, (void *)as3_as_IAdvancedStyleClient(param1));
 }
 
 const char *StyleProxy_get_className(StyleProxy *self)

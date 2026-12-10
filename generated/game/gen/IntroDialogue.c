@@ -61,7 +61,7 @@ void IntroDialogue_ctor(IntroDialogue *self)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	self->_active = false;
-	AS3_STORE_WB(FlxText *, self->_msg, FlxText_new(0, 170, FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->_msg, FlxText_new(0, 170, FlxG_width, NULL, true));
 	FlxText_set_font(self->_msg, Fonts_normal);
 	FlxText_set_size(self->_msg, 20);
 	V_FlxSprite_set_color(self->_msg, 16777215);
@@ -81,7 +81,7 @@ void IntroDialogue_setAlpha(IntroDialogue *self, Number param1)
 void IntroDialogue_destroy(IntroDialogue *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxText *, self->_msg, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->_msg, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 
@@ -90,7 +90,7 @@ void IntroDialogue_start(IntroDialogue *self, const char *param1, int32_t param2
 	AS3_SELF(self);
 	FlxSprite_set_alpha((FlxSprite *)self->_msg, 1);
 	FlxText_set_text(self->_msg, "");
-	AS3_STORE_WB(const char *, self->_fullMsg, param1);
+	AS3_STORE_FIELD(const char *, self, self->_fullMsg, param1);
 	self->_active = true;
 	AS3_NN(FlxText *, self->_msg)->visible = true;
 	self->_oldLetters = 0;

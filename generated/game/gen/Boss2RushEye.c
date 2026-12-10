@@ -100,8 +100,8 @@ void Boss2RushEye_ctor(Boss2RushEye *self, int32_t param1, int32_t param2, bool 
 void Boss2RushEye_destroy(Boss2RushEye *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Boss2RushEyelid *, self->eyelid, NULL);
-	AS3_STORE_WB(Boss2RushPupil *, self->pupil, NULL);
+	AS3_STORE_FIELD(Boss2RushEyelid *, self, self->eyelid, NULL);
+	AS3_STORE_FIELD(Boss2RushPupil *, self, self->pupil, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 
@@ -150,9 +150,9 @@ void Boss2RushEye_update(Boss2RushEye *self)
 		return;
 	}
 	if (!self->_addedChildren) {
-		AS3_STORE_WB(Boss2RushPupil *, self->pupil, Boss2RushPupil_new(AS3_INT(self->x), AS3_INT(self->y)));
+		AS3_STORE_FIELD(Boss2RushPupil *, self, self->pupil, Boss2RushPupil_new(AS3_INT(self->x), AS3_INT(self->y)));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->pupil, false);
-		AS3_STORE_WB(Boss2RushEyelid *, self->eyelid, Boss2RushEyelid_new(AS3_INT(self->x), AS3_INT(self->y)));
+		AS3_STORE_FIELD(Boss2RushEyelid *, self, self->eyelid, Boss2RushEyelid_new(AS3_INT(self->x), AS3_INT(self->y)));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->eyelid, false);
 		self->_addedChildren = true;
 	}

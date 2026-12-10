@@ -19,7 +19,7 @@ void DragSource_ctor(DragSource *self)
 {
 	AS3_STORE_WB_ANY(self->dataHolder, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->formatHandlers, any_obj(Dict_new()));
-	AS3_STORE_WB(As3List *, self->_formats, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_formats, List_new());
 	/* super() */ (void)0;
 }
 

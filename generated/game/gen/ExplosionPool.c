@@ -66,9 +66,9 @@ void ExplosionPool_ctor(ExplosionPool *self)
 	Any _t7;
 	int32_t _t8;
 	Explosion *_t9;
-	AS3_STORE_WB(As3List *, self->groups, List_new());
-	AS3_STORE_WB(As3List *, self->explosionLists, List_new());
-	AS3_STORE_WB(As3List *, self->MAX_EXPLOSIONS, LIST(any_num(120), any_num(120), any_num(20), any_num(20)));
+	AS3_STORE_FIELD(As3List *, self, self->groups, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->explosionLists, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->MAX_EXPLOSIONS, LIST(any_num(120), any_num(120), any_num(20), any_num(20)));
 	self->TYPE_NUM = (int32_t)(AS3_NN(As3List *, self->MAX_EXPLOSIONS)->length);
 	_loc2_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
@@ -104,7 +104,7 @@ void ExplosionPool_destroy(ExplosionPool *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&ExplosionPool_class, any_obj(self->groups), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->groups, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->groups, NULL);
 	for (_l2 = any_keys(any_obj(self->explosionLists)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		_loc1_ = any_coerce_str(List_get(_l2, _i2));
 		for (_l3 = any_keys(dyn_index_in(&ExplosionPool_class, any_obj(self->explosionLists), any_str(_loc1_))), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
@@ -113,7 +113,7 @@ void ExplosionPool_destroy(ExplosionPool *self)
 		}
 		dyn_index_set_in(&ExplosionPool_class, any_obj(self->explosionLists), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->explosionLists, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->explosionLists, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

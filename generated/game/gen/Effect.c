@@ -138,10 +138,10 @@ Effect *Effect_new(Any param1)
 void Effect_ctor(Effect *self, Any param1)
 {
 	self->applyTransitionEndProperties = ((((FlexVersion_inited ? (void)0 : FlexVersion_static_init()), FlexVersion_get_compatibilityVersion()) < FlexVersion_VERSION_4_0) ? false : true);
-	AS3_STORE_WB(As3List *, self->_instances, List_new());
-	AS3_STORE_WB(const void *, self->instanceClass, &IEffectInstance_class);
-	AS3_STORE_WB(As3List *, self->_relevantStyles, List_new());
-	AS3_STORE_WB(As3List *, self->_targets, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_instances, List_new());
+	AS3_STORE_FIELD(const void *, self, self->instanceClass, &IEffectInstance_class);
+	AS3_STORE_FIELD(As3List *, self, self->_relevantStyles, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_targets, List_new());
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
 	Effect_set_target(self, param1);
 }
@@ -217,8 +217,8 @@ EffectTargetFilter *Effect_get_customFilter(Effect *self)
 void Effect_set_customFilter(Effect *self, EffectTargetFilter *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(EffectTargetFilter *, self->_customFilter, param1);
-	AS3_STORE_WB(EffectTargetFilter *, self->filterObject, param1);
+	AS3_STORE_FIELD(EffectTargetFilter *, self, self->_customFilter, param1);
+	AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, param1);
 }
 
 Number Effect_get_duration(Effect *self)
@@ -248,7 +248,7 @@ void *Effect_get_effectTargetHost(Effect *self)
 void Effect_set_effectTargetHost(Effect *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_effectTargetHost, param1);
+	AS3_STORE_FIELD(void *, self, self->_effectTargetHost, param1);
 }
 
 const char *Effect_get_filter(Effect *self)
@@ -264,46 +264,46 @@ void Effect_set_filter(Effect *self, const char *param1)
 	const char *_t2;
 	AS3_SELF(self);
 	if (!(Effect_get_customFilter(self) != NULL)) {
-		AS3_STORE_WB(const char *, self->_filter, param1);
+		AS3_STORE_FIELD(const char *, self, self->_filter, param1);
 		_t2 = param1;
 		_s1 = as3_streq(_t2, "add") ? 0 : as3_streq(_t2, "remove") ? 1 : as3_streq(_t2, "hide") ? 2 : as3_streq(_t2, "show") ? 3 : as3_streq(_t2, "move") ? 4 : as3_streq(_t2, "resize") ? 5 : as3_streq(_t2, "addItem") ? 6 : as3_streq(_t2, "removeItem") ? 7 : as3_streq(_t2, "replacedItem") ? 8 : as3_streq(_t2, "replacementItem") ? 9 : 10;
 		switch (_s1) {
 		case 0:
 		case 1:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, (EffectTargetFilter *)AddRemoveEffectTargetFilter_new());
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, (EffectTargetFilter *)AddRemoveEffectTargetFilter_new());
 			AS3_NN(AddRemoveEffectTargetFilter *, ((AddRemoveEffectTargetFilter *)as3_cast((void *)self->filterObject, &AddRemoveEffectTargetFilter_class)))->add = as3_streq(param1, "add");
 			break;
 		case 2:
 		case 3:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, (EffectTargetFilter *)HideShowEffectTargetFilter_new());
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, (EffectTargetFilter *)HideShowEffectTargetFilter_new());
 			AS3_NN(HideShowEffectTargetFilter *, ((HideShowEffectTargetFilter *)as3_cast((void *)self->filterObject, &HideShowEffectTargetFilter_class)))->show = as3_streq(param1, "show");
 			break;
 		case 4:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, EffectTargetFilter_new());
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB(As3List *, AS3_NN(EffectTargetFilter *, self->filterObject)->filterProperties, LIST(any_str("x"), any_str("y")));
 			break;
 		case 5:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, EffectTargetFilter_new());
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB(As3List *, AS3_NN(EffectTargetFilter *, self->filterObject)->filterProperties, LIST(any_str("width"), any_str("height")));
 			break;
 		case 6:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, EffectTargetFilter_new());
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB_ANY(AS3_NN(EffectTargetFilter *, self->filterObject)->requiredSemantics, any_obj(Dict_of(1, "added", any_bool(true))));
 			break;
 		case 7:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, EffectTargetFilter_new());
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB_ANY(AS3_NN(EffectTargetFilter *, self->filterObject)->requiredSemantics, any_obj(Dict_of(1, "removed", any_bool(true))));
 			break;
 		case 8:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, EffectTargetFilter_new());
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB_ANY(AS3_NN(EffectTargetFilter *, self->filterObject)->requiredSemantics, any_obj(Dict_of(1, "replaced", any_bool(true))));
 			break;
 		case 9:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, EffectTargetFilter_new());
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB_ANY(AS3_NN(EffectTargetFilter *, self->filterObject)->requiredSemantics, any_obj(Dict_of(1, "replacement", any_bool(true))));
 			break;
 		case 10:
-			AS3_STORE_WB(EffectTargetFilter *, self->filterObject, NULL);
+			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, NULL);
 			;
 		}
 	}
@@ -355,7 +355,7 @@ As3List *Effect_get_relevantProperties(Effect *self)
 void Effect_set_relevantProperties(Effect *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_relevantProperties, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_relevantProperties, param1);
 }
 
 As3List *Effect_get_relevantStyles(Effect *self)
@@ -368,7 +368,7 @@ As3List *Effect_get_relevantStyles(Effect *self)
 void Effect_set_relevantStyles(Effect *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_relevantStyles, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_relevantStyles, param1);
 }
 
 Any Effect_get_target(Effect *self)
@@ -410,7 +410,7 @@ void Effect_set_targets(Effect *self, As3List *param1)
 		}
 		_loc3_--;
 	}
-	AS3_STORE_WB(As3List *, self->_targets, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_targets, param1);
 }
 
 Event *Effect_get_triggerEvent(Effect *self)
@@ -423,7 +423,7 @@ Event *Effect_get_triggerEvent(Effect *self)
 void Effect_set_triggerEvent(Effect *self, Event *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Event *, self->_triggerEvent, param1);
+	AS3_STORE_FIELD(Event *, self, self->_triggerEvent, param1);
 }
 
 Number Effect_get_playheadTime(Effect *self)
@@ -598,9 +598,9 @@ As3List *Effect_play(Effect *self, As3List *param1, bool param2)
 			LayoutManager_validateNow((LayoutManager *)(LayoutManager_getInstance()));
 		}
 		if (!self->endValuesCaptured) {
-			AS3_STORE_WB(As3List *, self->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
+			AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
 		}
-		AS3_STORE_WB(As3List *, self->propertyChangesArray, Effect_stripUnchangedValues(self->propertyChangesArray));
+		AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_stripUnchangedValues(self->propertyChangesArray));
 		Effect_applyStartValues((Effect *)self, self->propertyChangesArray, Effect_get_targets(self));
 		LayoutManager_validateNow((LayoutManager *)(LayoutManager_getInstance()));
 		self->applyEndValuesWhenDone = true;
@@ -732,7 +732,7 @@ void Effect_captureStartValues(Effect *self)
 {
 	AS3_SELF(self);
 	if ((int64_t)(AS3_NN(As3List *, Effect_get_targets(self))->length) > (int64_t)0) {
-		AS3_STORE_WB(As3List *, self->propertyChangesArray, Effect_captureValues((Effect *)self, NULL, true, NULL));
+		AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_captureValues((Effect *)self, NULL, true, NULL));
 		self->_callValidateNow = true;
 	}
 	self->endValuesCaptured = false;
@@ -745,14 +745,14 @@ void Effect_captureMoreStartValues(Effect *self, As3List *param1)
 	_loc2_ = NULL;
 	if ((int64_t)(AS3_NN(As3List *, param1)->length) > (int64_t)0) {
 		_loc2_ = Effect_captureValues((Effect *)self, NULL, true, NULL);
-		AS3_STORE_WB(As3List *, self->propertyChangesArray, ((self->propertyChangesArray != NULL) ? List_concat(AS3_NN(As3List *, self->propertyChangesArray), any_obj(_loc2_)) : _loc2_));
+		AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, ((self->propertyChangesArray != NULL) ? List_concat(AS3_NN(As3List *, self->propertyChangesArray), any_obj(_loc2_)) : _loc2_));
 	}
 }
 
 void Effect_captureEndValues(Effect *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
+	AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
 	self->endValuesCaptured = true;
 }
 
@@ -1057,7 +1057,7 @@ void Effect_effectEndHandler(Effect *self, EffectEvent *param1)
 	Effect_deleteInstance((Effect *)self, _loc3_);
 	V_EventDispatcher_dispatchEvent(self, (Event *)param1);
 	if (_loc2_) {
-		AS3_STORE_WB(As3List *, self->propertyChangesArray, NULL);
+		AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, NULL);
 		self->applyEndValuesWhenDone = false;
 	}
 }

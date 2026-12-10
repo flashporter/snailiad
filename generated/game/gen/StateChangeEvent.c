@@ -25,8 +25,8 @@ StateChangeEvent *StateChangeEvent_new(const char *param1, bool param2, bool par
 void StateChangeEvent_ctor(StateChangeEvent *self, const char *param1, bool param2, bool param3, const char *param4, const char *param5)
 {
 	SUPER(Event_ctor((Event *)self, param1, param2, param3));
-	AS3_STORE_WB(const char *, self->oldState, param4);
-	AS3_STORE_WB(const char *, self->newState, param5);
+	AS3_STORE_FIELD(const char *, self, self->oldState, param4);
+	AS3_STORE_FIELD(const char *, self, self->newState, param5);
 }
 
 Event *StateChangeEvent_clone(StateChangeEvent *self)

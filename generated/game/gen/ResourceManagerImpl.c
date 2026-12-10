@@ -116,7 +116,7 @@ As3List *ResourceManagerImpl_get_localeChain(ResourceManagerImpl *self)
 void ResourceManagerImpl_set_localeChain(ResourceManagerImpl *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_localeChain, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_localeChain, param1);
 	ResourceManagerImpl_update((ResourceManagerImpl *)self);
 }
 
@@ -190,8 +190,8 @@ void ResourceManagerImpl_installCompiledResourceBundle(ResourceManagerImpl *self
 		as3_throw(any_obj(Error_new(AS3_CAT("Could not find compiled resource bundle '", param3, "' for locale '", param2, "'."), 0)));
 	}
 	_loc9_ = ((ResourceBundle *)any_cast(as3_newv(_loc8_, 0, NULL), &ResourceBundle_class));
-	AS3_STORE_WB(const char *, AS3_NN(ResourceBundle *, _loc9_)->_locale, param2);
-	AS3_STORE_WB(const char *, AS3_NN(ResourceBundle *, _loc9_)->_bundleName, param3);
+	AS3_STORE_FIELD(const char *, AS3_NN(ResourceBundle *, _loc9_), AS3_NN(ResourceBundle *, _loc9_)->_locale, param2);
+	AS3_STORE_FIELD(const char *, AS3_NN(ResourceBundle *, _loc9_), AS3_NN(ResourceBundle *, _loc9_)->_bundleName, param3);
 	ResourceManagerImpl_addResourceBundle((ResourceManagerImpl *)self, (void *)_loc9_);
 }
 
@@ -667,7 +667,7 @@ static void ResourceManagerImpl_fn2(ResourceManagerImpl_loadResourceModule_env *
 		_loc3_ = ResourceEvent_new(ResourceEvent_ERROR, AS3_NN(ModuleEvent *, param1)->bubbles, AS3_NN(ModuleEvent *, param1)->cancelable, 0, 0, NULL);
 		AS3_NN(ResourceEvent *, _loc3_)->bytesLoaded = 0;
 		AS3_NN(ResourceEvent *, _loc3_)->bytesTotal = 0;
-		AS3_STORE_WB(const char *, AS3_NN(ResourceEvent *, _loc3_)->errorText, _loc2_);
+		AS3_STORE_FIELD(const char *, AS3_NN(ResourceEvent *, _loc3_), AS3_NN(ResourceEvent *, _loc3_)->errorText, _loc2_);
 		V_EventDispatcher_dispatchEvent(_penv->resourceEventDispatcher, (Event *)_loc3_);
 		return;
 	}

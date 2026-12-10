@@ -62,7 +62,7 @@ void Dialogue_ctor(Dialogue *self)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	self->_active = false;
-	AS3_STORE_WB(FlxText *, self->_msg, FlxText_new(20, 20, FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->_msg, FlxText_new(20, 20, FlxG_width, NULL, true));
 	FlxText_set_font(self->_msg, Fonts_normal);
 	FlxText_set_size(self->_msg, 20);
 	V_FlxSprite_set_color(self->_msg, 16777215);
@@ -70,7 +70,7 @@ void Dialogue_ctor(Dialogue *self)
 	FlxText_set_alignment(self->_msg, "left");
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_msg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_msg)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, self->_msg)->visible = false;
-	AS3_STORE_WB(FlxSprite *, self->_bg, FlxSprite_new(16, 20, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(16, 20, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->_bg, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Dialogue_)), true, true, AS3_UINT(Dialogue_IMG_WIDTH), AS3_UINT(Dialogue_IMG_HEIGHT), false);
 	AS3_NN(FlxSprite *, self->_bg)->visible = false;
 	FlxSprite_addAnimation((FlxSprite *)self->_bg, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 60, false);
@@ -85,8 +85,8 @@ void Dialogue_ctor(Dialogue *self)
 void Dialogue_destroy(Dialogue *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->_bg, NULL);
-	AS3_STORE_WB(FlxText *, self->_msg, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->_msg, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 
@@ -99,7 +99,7 @@ void Dialogue_start(Dialogue *self, const char *param1, int32_t param2, bool par
 	self->_diaNum = param5;
 	FlxSprite_play((FlxSprite *)self->_bg, (param3 ? "alt" : "normal"), false);
 	FlxText_set_text(self->_msg, "");
-	AS3_STORE_WB(const char *, self->_fullMsg, param1);
+	AS3_STORE_FIELD(const char *, self, self->_fullMsg, param1);
 	self->_active = true;
 	Dialogue_moveWindow((Dialogue *)self, true);
 	AS3_NN(FlxText *, self->_msg)->visible = true;

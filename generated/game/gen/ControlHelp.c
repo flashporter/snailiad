@@ -96,7 +96,7 @@ void ControlHelp_ctor(ControlHelp *self, bool param1)
 {
 	self->targetX = AS3_INT((-(Number)ControlHelp_IMG_WIDTH));
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_WB(FlxSprite *, self->bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->bg, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ControlHelpBg_)), false, false, AS3_UINT(ControlHelp_IMG_WIDTH), AS3_UINT(ControlHelp_IMG_HEIGHT), false);
 	AS3_NN(FlxSprite *, self->bg)->width = ControlHelp_IMG_WIDTH;
 	AS3_NN(FlxSprite *, self->bg)->height = ControlHelp_IMG_HEIGHT;
@@ -226,9 +226,9 @@ void ControlHelp_createAndAddSingleLetter(ControlHelp *self, int32_t param1, int
 void ControlHelp_createAndAddAllLetters(ControlHelp *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->letters, List_new());
-	AS3_STORE_WB(As3List *, self->textX, List_new());
-	AS3_STORE_WB(As3List *, self->textY, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->letters, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->textX, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->textY, List_new());
 	ControlHelp_createAndAddSingleLetter((ControlHelp *)self, ControlHelp_TEXT_JUMP1, 0, 1);
 	ControlHelp_createAndAddSingleLetter((ControlHelp *)self, ControlHelp_TEXT_SHOOT1, 1, 1);
 	ControlHelp_createAndAddSingleLetter((ControlHelp *)self, ControlHelp_TEXT_UP1, 5, 0);
@@ -254,9 +254,9 @@ void ControlHelp_destroy(ControlHelp *self)
 		List_set(self->letters, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
-	AS3_STORE_WB(As3List *, self->letters, NULL);
-	AS3_STORE_WB(As3List *, self->textX, NULL);
-	AS3_STORE_WB(As3List *, self->textY, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->letters, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->textX, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->textY, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

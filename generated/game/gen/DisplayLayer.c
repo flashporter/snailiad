@@ -69,8 +69,8 @@ DisplayObject *DisplayLayer_addDisplayObject(DisplayLayer *self, DisplayObject *
 	_loc4_ = 0;
 	_loc3_ = 0;
 	if (!(self->_depth != NULL)) {
-		AS3_STORE_WB(As3List *, self->_depth, Vector_make(List_new(), false));
-		AS3_STORE_WB(As3List *, self->_objects, Vector_make(List_new(), false));
+		AS3_STORE_FIELD(As3List *, self, self->_depth, Vector_make(List_new(), false));
+		AS3_STORE_FIELD(As3List *, self, self->_objects, Vector_make(List_new(), false));
 	} else {
 		_loc4_ = (int32_t)(AS3_NN(As3List *, self->_depth)->length);
 		while (_loc3_ < _loc4_) {

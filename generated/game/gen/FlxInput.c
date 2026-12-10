@@ -45,8 +45,8 @@ void FlxInput_ctor(FlxInput *self)
 	int32_t _loc1_ = 0;
 	/* super() */ (void)0;
 	AS3_STORE_WB_ANY(self->_lookup, any_obj(Dict_new()));
-	AS3_STORE_WB(As3List *, self->_map, List_newLength((Number)(self->_t)));
-	AS3_STORE_WB(As3List *, self->_lastKeys, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_map, List_newLength((Number)(self->_t)));
+	AS3_STORE_FIELD(As3List *, self, self->_lastKeys, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < self->_ringLength) {
 		List_set(self->_lastKeys, _loc1_, any_str(" "));

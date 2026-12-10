@@ -103,18 +103,18 @@ void Subscreen_ctor(Subscreen *self)
 	self->WEAPON_BASE_X = (int32_t)(uint32_t)(((int64_t)FlxG_width - 56));
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	Subscreen_hide((Subscreen *)self);
-	AS3_STORE_WB(FlxSprite *, self->bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxSprite *, self->bg)->y = 0;
 	AS3_NN(FlxSprite *, self->bg)->x = 0;
 	FlxSprite_createGraphic((FlxSprite *)self->bg, FlxG_width, FlxG_height, Subscreen_bgColor, false, NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
 	FlxSprite_set_alpha(self->bg, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg, false);
-	AS3_STORE_WB(FlxSprite *, self->helixSprite, (FlxSprite *)HelixHud_new(65, (-30)));
+	AS3_STORE_FIELD(FlxSprite *, self, self->helixSprite, (FlxSprite *)HelixHud_new(65, (-30)));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->helixSprite)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->helixSprite)->scrollFactor)->y = 0);
 	AS3_NN(FlxSprite *, self->helixSprite)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->helixSprite, false);
-	AS3_STORE_WB(FlxText *, self->helixText, FlxText_new(84, (-30), 350, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->helixText, FlxText_new(84, (-30), 350, NULL, true));
 	FlxText_set_font(self->helixText, Fonts_normal);
 	FlxText_set_size(self->helixText, 10);
 	V_FlxSprite_set_color(self->helixText, 16777215);
@@ -124,7 +124,7 @@ void Subscreen_ctor(Subscreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->helixText)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->helixText)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, self->helixText)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->helixText, false);
-	AS3_STORE_WB(FlxSprite *, self->panel, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->panel, FlxSprite_new(0, 0, NULL));
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
 		FlxSprite_loadGraphic((FlxSprite *)self->panel, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SubscreenSlug_)), false, false, AS3_UINT(Subscreen_IMG_WIDTH), AS3_UINT(Subscreen_IMG_HEIGHT), false);
 	} else {
@@ -138,8 +138,8 @@ void Subscreen_ctor(Subscreen *self)
 	FlxSprite_addAnimation((FlxSprite *)self->panel, "normal", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self->panel, "normal", false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->panel, false);
-	AS3_STORE_WB(As3List *, self->texts, List_new());
-	AS3_STORE_WB(As3List *, self->textY, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->texts, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->textY, List_new());
 	Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GUN1, Subscreen_GROUP_WEAPON, 0, "PEA SHOOTER");
 	Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GUN2, Subscreen_GROUP_WEAPON, 1, "BOOMERANG");
 	Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GUN3, Subscreen_GROUP_WEAPON, 2, "RAINBOW WAVE");
@@ -164,7 +164,7 @@ void Subscreen_ctor(Subscreen *self)
 		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_DEVASTATOR, Subscreen_GROUP_ABILITY, 3, "DEVASTATOR");
 		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GRAVITYSHOCK, Subscreen_GROUP_ABILITY, 4, "GRAVITY SHOCK");
 	}
-	AS3_STORE_WB(As3List *, self->weaponText, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->weaponText, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < 3) {
 		Subscreen_makeWeaponText((Subscreen *)self, _loc1_);
@@ -188,19 +188,19 @@ void Subscreen_destroy(Subscreen *self)
 		List_set(self->texts, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
-	AS3_STORE_WB(As3List *, self->texts, NULL);
-	AS3_STORE_WB(As3List *, self->textY, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->texts, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->textY, NULL);
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->weaponText)->length)) {
 		List_set(self->weaponText, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
-	AS3_STORE_WB(FlxText *, self->tabText, NULL);
-	AS3_STORE_WB(As3List *, self->weaponText, NULL);
-	AS3_STORE_WB(FlxSprite *, self->helixSprite, NULL);
-	AS3_STORE_WB(FlxText *, self->helixText, NULL);
-	AS3_STORE_WB(FlxSprite *, self->bg, NULL);
-	AS3_STORE_WB(FlxSprite *, self->panel, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->tabText, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->weaponText, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->helixSprite, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->helixText, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bg, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->panel, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 
@@ -273,7 +273,7 @@ void Subscreen_makeEscText(Subscreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, _loc1_)->visible = true;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc1_, false);
-	AS3_STORE_WB(FlxText *, self->escText, _loc1_);
+	AS3_STORE_FIELD(FlxText *, self, self->escText, _loc1_);
 }
 
 void Subscreen_makeTabText(Subscreen *self)
@@ -290,7 +290,7 @@ void Subscreen_makeTabText(Subscreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, _loc1_)->visible = true;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc1_, false);
-	AS3_STORE_WB(FlxText *, self->tabText, _loc1_);
+	AS3_STORE_FIELD(FlxText *, self, self->tabText, _loc1_);
 }
 
 void Subscreen_hide(Subscreen *self)

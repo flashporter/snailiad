@@ -16,12 +16,12 @@ FontDescription *FontDescription_new(const char *fontName, const char *fontWeigh
 
 void FontDescription_ctor(FontDescription *self, const char *fontName, const char *fontWeight, const char *fontPosture, const char *fontLookup, const char *renderingMode, const char *cffHinting)
 {
-	AS3_STORE_WB(const char *, self->fontName, fontName);
-	AS3_STORE_WB(const char *, self->fontWeight, fontWeight);
-	AS3_STORE_WB(const char *, self->fontPosture, fontPosture);
-	AS3_STORE_WB(const char *, self->fontLookup, fontLookup);
-	AS3_STORE_WB(const char *, self->renderingMode, renderingMode);
-	AS3_STORE_WB(const char *, self->cffHinting, cffHinting);
+	AS3_STORE_FIELD(const char *, self, self->fontName, fontName);
+	AS3_STORE_FIELD(const char *, self, self->fontWeight, fontWeight);
+	AS3_STORE_FIELD(const char *, self, self->fontPosture, fontPosture);
+	AS3_STORE_FIELD(const char *, self, self->fontLookup, fontLookup);
+	AS3_STORE_FIELD(const char *, self, self->renderingMode, renderingMode);
+	AS3_STORE_FIELD(const char *, self, self->cffHinting, cffHinting);
 }
 
 bool FontDescription_isFontCompatible(const char *fontName, const char *fontWeight, const char *fontPosture)
@@ -39,8 +39,8 @@ bool FontDescription_isDeviceFontCompatible(const char *fontName, const char *fo
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void FontDescription_fields(FontDescription *self)
 {
-	AS3_STORE_WB(const char *, self->renderingMode, "cff");
-	AS3_STORE_WB(const char *, self->cffHinting, "horizontalStem");
+	AS3_STORE_FIELD(const char *, self, self->renderingMode, "cff");
+	AS3_STORE_FIELD(const char *, self, self->cffHinting, "horizontalStem");
 }
 
 void FontDescription_static_init(void)

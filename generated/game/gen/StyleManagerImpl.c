@@ -118,19 +118,19 @@ void StyleManagerImpl_ctor(StyleManagerImpl *self, void *param1)
 	AS3_STORE_WB_ANY(self->_selectors, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->styleModules, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->_subjects, any_obj(Dict_new()));
-	AS3_STORE_WB(void *, self->resourceManager, ResourceManager_getInstance());
+	AS3_STORE_FIELD(void *, self, self->resourceManager, ResourceManager_getInstance());
 	AS3_STORE_WB_ANY(self->_inheritingStyles, any_obj(Dict_new()));
 	_loc2_ = NULL;
 	_loc3_ = NULL;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(void *, self->moduleFactory, param1);
+	AS3_STORE_FIELD(void *, self, self->moduleFactory, param1);
 	V_IFlexModuleFactory_registerImplementation(self->moduleFactory, "mx.styles::IStyleManager2", any_obj(self));
 	if (as3_is(param1, &DisplayObject_class)) {
 		_loc2_ = Request_new(Request_GET_PARENT_FLEX_MODULE_FACTORY_REQUEST, false, false, any_obj(NULL));
 		V_EventDispatcher_dispatchEvent(((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), (Event *)_loc2_);
 		_loc3_ = (void *)as3_as_IFlexModuleFactory(any_to_inst(AS3_NN(Request *, _loc2_)->value));
 		if (_loc3_ != NULL) {
-			AS3_STORE_WB(void *, self->_parent, (void *)(_t1 = ((void *)any_to_obj(V_IFlexModuleFactory_getImplementation(_loc3_, "mx.styles::IStyleManager2"))), _t1 == NULL || as3_is_IStyleManager2(_t1) ? (IStyleManager2 *)_t1 : (IStyleManager2 *)as3_cast_fail(any_obj(_t1), "IStyleManager2")));
+			AS3_STORE_FIELD(void *, self, self->_parent, (void *)(_t1 = ((void *)any_to_obj(V_IFlexModuleFactory_getImplementation(_loc3_, "mx.styles::IStyleManager2"))), _t1 == NULL || as3_is_IStyleManager2(_t1) ? (IStyleManager2 *)_t1 : (IStyleManager2 *)as3_cast_fail(any_obj(_t1), "IStyleManager2")));
 			if (as3_is_IEventDispatcher(self->_parent)) {
 				V_IEventDispatcher_addEventListener((_t2 = self->_parent, _t2 == NULL || as3_is_IEventDispatcher(_t2) ? (IEventDispatcher *)_t2 : (IEventDispatcher *)as3_cast_fail(any_obj(_t2), "IEventDispatcher")), FlexChangeEvent_STYLE_MANAGER_CHANGE, any_fn(self, (void *)StyleManagerImpl_styleManagerChangeHandler), false, 0, true);
 			}
@@ -882,7 +882,7 @@ static void StyleManagerImpl_fn2(StyleManagerImpl_loadStyleDeclarations2_env *_p
 		_loc3_ = StyleEvent_new(StyleEvent_ERROR, AS3_NN(ModuleEvent *, param1)->bubbles, AS3_NN(ModuleEvent *, param1)->cancelable, 0, 0, NULL);
 		AS3_NN(StyleEvent *, _loc3_)->bytesLoaded = 0;
 		AS3_NN(StyleEvent *, _loc3_)->bytesTotal = 0;
-		AS3_STORE_WB(const char *, AS3_NN(StyleEvent *, _loc3_)->errorText, _loc2_);
+		AS3_STORE_FIELD(const char *, AS3_NN(StyleEvent *, _loc3_), AS3_NN(StyleEvent *, _loc3_)->errorText, _loc2_);
 		V_EventDispatcher_dispatchEvent(_penv->styleEventDispatcher, (Event *)_loc3_);
 		return;
 	}

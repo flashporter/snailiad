@@ -59,10 +59,10 @@ BossBarHud *BossBarHud_new(void)
 void BossBarHud_ctor(BossBarHud *self)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_WB(FlxSprite *, self->_border, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->_bg, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->_bar, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->_leftSide, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_border, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bar, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_leftSide, FlxSprite_new(0, 0, NULL));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_border, false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bar, false);
 }
@@ -70,10 +70,10 @@ void BossBarHud_ctor(BossBarHud *self)
 void BossBarHud_destroy(BossBarHud *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->_border, NULL);
-	AS3_STORE_WB(FlxSprite *, self->_bg, NULL);
-	AS3_STORE_WB(FlxSprite *, self->_bar, NULL);
-	AS3_STORE_WB(FlxSprite *, self->_leftSide, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_border, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bar, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_leftSide, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

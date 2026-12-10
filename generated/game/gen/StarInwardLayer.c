@@ -55,7 +55,7 @@ StarInwardLayer *StarInwardLayer_new(void)
 
 void StarInwardLayer_ctor(StarInwardLayer *self)
 {
-	AS3_STORE_WB(As3List *, self->stars, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->stars, List_new());
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 }
 
@@ -71,7 +71,7 @@ void StarInwardLayer_destroy(StarInwardLayer *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&StarInwardLayer_class, any_obj(self->stars), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->stars, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->stars, NULL);
 }
 
 void StarInwardLayer_destroyAll(StarInwardLayer *self)

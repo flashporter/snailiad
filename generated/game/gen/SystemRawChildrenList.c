@@ -32,7 +32,7 @@ SystemRawChildrenList *SystemRawChildrenList_new(SystemManager *param1)
 void SystemRawChildrenList_ctor(SystemRawChildrenList *self, SystemManager *param1)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(SystemManager *, self->owner, param1);
+	AS3_STORE_FIELD(SystemManager *, self, self->owner, param1);
 }
 
 int32_t SystemRawChildrenList_get_numChildren(SystemRawChildrenList *self)

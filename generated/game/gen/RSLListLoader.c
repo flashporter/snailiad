@@ -25,9 +25,9 @@ RSLListLoader *RSLListLoader_new(As3List *param1)
 
 void RSLListLoader_ctor(RSLListLoader *self, As3List *param1)
 {
-	AS3_STORE_WB(As3List *, self->rslList, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->rslList, List_new());
 	/* super() */ (void)0;
-	AS3_STORE_WB(As3List *, self->rslList, param1);
+	AS3_STORE_FIELD(As3List *, self, self->rslList, param1);
 }
 
 void RSLListLoader_load(RSLListLoader *self, Any param1, Any param2, Any param3, Any param4, Any param5)

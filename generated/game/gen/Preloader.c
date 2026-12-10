@@ -112,16 +112,16 @@ Preloader *Preloader_new(void)
 
 void Preloader_ctor(Preloader *self)
 {
-	AS3_STORE_WB(const void *, self->LoadBg, &Preloader_LoadBg_class);
+	AS3_STORE_FIELD(const void *, self, self->LoadBg, &Preloader_LoadBg_class);
 	Preloader_bg = ((Bitmap *)any_to_obj(as3_newv(self->LoadBg, 0, NULL)));
 	V_DisplayObject_set_width((DisplayObject *)Preloader_bg, 800);
 	V_DisplayObject_set_height((DisplayObject *)Preloader_bg, 480);
 	V_DisplayObjectContainer_addChild(self, (DisplayObject *)Preloader_bg);
-	AS3_STORE_WB(const char *, self->className, "main");
+	AS3_STORE_FIELD(const char *, self, self->className, "main");
 	SUPER(FlxNGPreloader_ctor((FlxNGPreloader *)self));
 	(API_inited ? (void)0 : API_static_init()), API_addEventListener(APIEvent_HOST_BLOCKED, any_fn(self, (void *)Preloader_onHostBlocked), false, 0, false);
-	AS3_STORE_WB(const char *, self->NewgroundsAPIId, "18670:nrJul9g0");
-	AS3_STORE_WB(const char *, self->NewgroundsAPIEncryptionKey, "82p7QsSoR4Vf8gXTPtxFuN5GwX6T4zFq");
+	AS3_STORE_FIELD(const char *, self, self->NewgroundsAPIId, "18670:nrJul9g0");
+	AS3_STORE_FIELD(const char *, self, self->NewgroundsAPIEncryptionKey, "82p7QsSoR4Vf8gXTPtxFuN5GwX6T4zFq");
 	self->NewgroundsAPIShowAds = true;
 	FlxNGPreloader_createMedalPopup((FlxNGPreloader *)self, 10, 20);
 }
@@ -147,15 +147,15 @@ void Preloader_addText(Preloader *self)
 	_loc1_ = TextFormat_new(NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->color, any_num(0));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->size, any_num(20));
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc1_)->align, "center");
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc1_), AS3_NN(TextFormat *, _loc1_)->align, "center");
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->bold, any_bool(true));
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc1_)->font, "system");
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc1_), AS3_NN(TextFormat *, _loc1_)->font, "system");
 	_loc2_ = TextFormat_new(NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc2_)->color, any_num(16777215));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc2_)->size, any_num(20));
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc2_)->align, "center");
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc2_), AS3_NN(TextFormat *, _loc2_)->align, "center");
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc2_)->bold, any_bool(true));
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc2_)->font, "system");
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc2_), AS3_NN(TextFormat *, _loc2_)->font, "system");
 	Preloader_txt = TextField_new();
 	V_DisplayObject_set_width(Preloader_txt, (Number)(((int64_t)(AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth) - 16)));
 	V_DisplayObject_set_height(Preloader_txt, (Number)(((int64_t)(AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageHeight) - 16)));

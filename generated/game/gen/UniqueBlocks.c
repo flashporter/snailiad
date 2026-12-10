@@ -19,7 +19,7 @@ UniqueBlocks *UniqueBlocks_new(void)
 void UniqueBlocks_ctor(UniqueBlocks *self)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(As3List *, self->blocks, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->blocks, List_new());
 }
 
 void UniqueBlocks_destroy(UniqueBlocks *self)
@@ -33,7 +33,7 @@ void UniqueBlocks_destroy(UniqueBlocks *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(NULL, any_obj(self->blocks), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->blocks, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->blocks, NULL);
 }
 
 void UniqueBlocks_rememberBlock(UniqueBlocks *self, int32_t param1, int32_t param2)
@@ -75,7 +75,7 @@ void UniqueBlocks_loadAll(UniqueBlocks *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	_loc3_ = 0;
-	AS3_STORE_WB(As3List *, self->blocks, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->blocks, List_new());
 	if (!(any_to_bool(AS3_NN(SaveData *, PlayState_saveData)->data))) {
 		return;
 	}

@@ -32,9 +32,9 @@ SystemChildrenList *SystemChildrenList_new(SystemManager *param1, QName *param2,
 void SystemChildrenList_ctor(SystemChildrenList *self, SystemManager *param1, QName *param2, QName *param3)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(SystemManager *, self->owner, param1);
-	AS3_STORE_WB(QName *, self->lowerBoundReference, param2);
-	AS3_STORE_WB(QName *, self->upperBoundReference, param3);
+	AS3_STORE_FIELD(SystemManager *, self, self->owner, param1);
+	AS3_STORE_FIELD(QName *, self, self->lowerBoundReference, param2);
+	AS3_STORE_FIELD(QName *, self, self->upperBoundReference, param3);
 }
 
 int32_t SystemChildrenList_get_numChildren(SystemChildrenList *self)

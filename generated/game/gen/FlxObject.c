@@ -64,29 +64,29 @@ void FlxObject_ctor(FlxObject *self, Number param1, Number param2, Number param3
 	self->collideRight = true;
 	self->collideTop = true;
 	self->collideBottom = true;
-	AS3_STORE_WB(FlxPoint *, self->origin, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->velocity, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->acceleration, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->drag, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->maxVelocity, FlxPoint_new(10000, 10000));
+	AS3_STORE_FIELD(FlxPoint *, self, self->origin, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->velocity, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->acceleration, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->drag, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->maxVelocity, FlxPoint_new(10000, 10000));
 	self->angle = 0;
 	self->angularVelocity = 0;
 	self->angularAcceleration = 0;
 	self->angularDrag = 0;
 	self->maxAngular = 10000;
 	self->thrust = 0;
-	AS3_STORE_WB(FlxPoint *, self->scrollFactor, FlxPoint_new(1, 1));
+	AS3_STORE_FIELD(FlxPoint *, self, self->scrollFactor, FlxPoint_new(1, 1));
 	self->_flicker = false;
 	self->_flickerTimer = (-1);
 	self->health = 1;
 	self->dead = false;
-	AS3_STORE_WB(FlxPoint *, self->_point, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxRect *, self->_rect, FlxRect_new(0, 0, 0, 0));
-	AS3_STORE_WB(Point *, self->_flashPoint, Point_alloc(0, 0));
-	AS3_STORE_WB(FlxRect *, self->colHullX, FlxRect_new(0, 0, 0, 0));
-	AS3_STORE_WB(FlxRect *, self->colHullY, FlxRect_new(0, 0, 0, 0));
-	AS3_STORE_WB(FlxPoint *, self->colVector, FlxPoint_new(0, 0));
-	AS3_STORE_WB(As3List *, self->colOffsets, LIST(any_obj(FlxPoint_new(0, 0))));
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxRect *, self, self->_rect, FlxRect_new(0, 0, 0, 0));
+	AS3_STORE_FIELD(Point *, self, self->_flashPoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxRect *, self, self->colHullX, FlxRect_new(0, 0, 0, 0));
+	AS3_STORE_FIELD(FlxRect *, self, self->colHullY, FlxRect_new(0, 0, 0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->colVector, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(As3List *, self, self->colOffsets, LIST(any_obj(FlxPoint_new(0, 0))));
 	self->_group = false;
 }
 
@@ -95,18 +95,18 @@ void FlxObject_destroy(FlxObject *self)
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxPoint *, self->velocity, NULL);
-	AS3_STORE_WB(FlxPoint *, self->acceleration, NULL);
-	AS3_STORE_WB(FlxPoint *, self->drag, NULL);
-	AS3_STORE_WB(FlxPoint *, self->maxVelocity, NULL);
-	AS3_STORE_WB(FlxPoint *, self->origin, NULL);
-	AS3_STORE_WB(FlxPoint *, self->scrollFactor, NULL);
-	AS3_STORE_WB(FlxPoint *, self->_point, NULL);
-	AS3_STORE_WB(FlxRect *, self->_rect, NULL);
-	AS3_STORE_WB(Point *, self->_flashPoint, NULL);
-	AS3_STORE_WB(FlxRect *, self->colHullX, NULL);
-	AS3_STORE_WB(FlxRect *, self->colHullY, NULL);
-	AS3_STORE_WB(FlxPoint *, self->colVector, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->velocity, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->acceleration, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->drag, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->maxVelocity, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->origin, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->scrollFactor, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, NULL);
+	AS3_STORE_FIELD(FlxRect *, self, self->_rect, NULL);
+	AS3_STORE_FIELD(Point *, self, self->_flashPoint, NULL);
+	AS3_STORE_FIELD(FlxRect *, self, self->colHullX, NULL);
+	AS3_STORE_FIELD(FlxRect *, self, self->colHullY, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->colVector, NULL);
 	_loc1_ = (int32_t)(AS3_NN(As3List *, self->colOffsets)->length);
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
@@ -114,7 +114,7 @@ void FlxObject_destroy(FlxObject *self)
 		_loc2_++;
 	}
 	List_setLength(self->colOffsets, 0, ANY_UNDEF);
-	AS3_STORE_WB(As3List *, self->colOffsets, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->colOffsets, NULL);
 }
 
 bool FlxObject_get_solid(FlxObject *self)

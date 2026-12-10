@@ -18,7 +18,7 @@ StyleModuleInfo *StyleModuleInfo_new(void *param1, Any param2, Any param3)
 void StyleModuleInfo_ctor(StyleModuleInfo *self, void *param1, Any param2, Any param3)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(void *, self->module, param1);
+	AS3_STORE_FIELD(void *, self, self->module, param1);
 	AS3_STORE_WB_ANY(self->readyHandler, param2);
 	AS3_STORE_WB_ANY(self->errorHandler, param3);
 }

@@ -12,7 +12,7 @@ CursorQueueItem *CursorQueueItem_new(void)
 	CursorQueueItem *self = as3_alloc_obj(sizeof *self);
 	self->klass = &CursorQueueItem_class;
 	self->cursorID = 0;
-	AS3_STORE_WB(const void *, self->cursorClass, NULL);
+	AS3_STORE_FIELD(const void *, self, self->cursorClass, NULL);
 	self->priority = 2;
 	self->x = NAN;
 	self->y = NAN;

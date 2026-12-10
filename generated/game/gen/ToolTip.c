@@ -409,7 +409,7 @@ ToolTip *ToolTip_new(void)
 	self->oldScaleX = 1;
 	self->oldScaleY = 1;
 	self->hasFontContextBeenSaved = false;
-	AS3_STORE_WB(void *, self->oldEmbeddedFontContext, NULL);
+	AS3_STORE_FIELD(void *, self, self->oldEmbeddedFontContext, NULL);
 	self->effectOverlayReferenceCount = 0;
 	self->saveBorderColor = true;
 	self->origBorderColor = NAN;
@@ -421,12 +421,12 @@ ToolTip *ToolTip_new(void)
 	self->_scaleY = 1;
 	self->_visible = true;
 	self->_alpha = 1;
-	AS3_STORE_WB(const char *, self->_blendMode, "normal");
+	AS3_STORE_FIELD(const char *, self, self->_blendMode, "normal");
 	self->_enabled = false;
 	self->_systemManagerDirty = false;
 	self->_nestLevel = 0;
 	AS3_STORE_WB_ANY(self->_document, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_cachePolicy, "auto");
+	AS3_STORE_FIELD(const char *, self, self->_cachePolicy, "auto");
 	self->cacheAsBitmapCount = 0;
 	self->_focusEnabled = true;
 	self->_hasFocusableChildren = false;
@@ -446,12 +446,12 @@ ToolTip *ToolTip_new(void)
 	self->_explicitHeight = NAN;
 	self->_hasComplexLayoutMatrix = false;
 	self->_includeInLayout = true;
-	AS3_STORE_WB(const char *, self->oldLayoutDirection, "ltr");
+	AS3_STORE_FIELD(const char *, self, self->oldLayoutDirection, "ltr");
 	self->playStateTransition = true;
 	AS3_STORE_WB_ANY(self->_styleName, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_automationName, NULL);
+	AS3_STORE_FIELD(const char *, self, self->_automationName, NULL);
 	self->_showInAutomationHierarchy = true;
-	AS3_STORE_WB(const char *, self->_errorString, "");
+	AS3_STORE_FIELD(const char *, self, self->_errorString, "");
 	self->errorStringChanged = false;
 	self->lastUnscaledWidth = NAN;
 	self->lastUnscaledHeight = NAN;
@@ -502,7 +502,7 @@ const char *ToolTip_get_text(ToolTip *self)
 void ToolTip_set_text(ToolTip *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_text, param1);
+	AS3_STORE_FIELD(const char *, self, self->_text, param1);
 	self->textChanged = true;
 	UIComponent_invalidateProperties((UIComponent *)self);
 	V_UIComponent_invalidateSize(self);
@@ -518,7 +518,7 @@ void ToolTip_createChildren(ToolTip *self)
 	SUPER(UIComponent_createChildren((UIComponent *)self));
 	if (!(self->border != NULL)) {
 		_loc1_ = any_to_classref(UIComponent_getStyle((UIComponent *)self, "borderSkin"));
-		AS3_STORE_WB(void *, self->border, ((void *)any_to_obj(as3_newv(_loc1_, 0, NULL))));
+		AS3_STORE_FIELD(void *, self, self->border, ((void *)any_to_obj(as3_newv(_loc1_, 0, NULL))));
 		if (as3_is_ISimpleStyleClient(self->border)) {
 			V_ISimpleStyleClient_set_styleName((void *)(_t1 = self->border, _t1 == NULL || as3_is_ISimpleStyleClient(_t1) ? (ISimpleStyleClient *)_t1 : (ISimpleStyleClient *)as3_cast_fail(any_obj(_t1), "ISimpleStyleClient")), any_obj(self));
 		}
@@ -626,7 +626,7 @@ void ToolTip_createTextField(ToolTip *self, int32_t param1)
 	DisplayObject *_t2;
 	AS3_SELF(self);
 	if (!(self->textField != NULL)) {
-		AS3_STORE_WB(void *, self->textField, (void *)(_t1 = ((void *)any_to_obj(UIComponent_createInFontContext((UIComponent *)self, &UITextField_class))), _t1 == NULL || as3_is_IUITextField(_t1) ? (IUITextField *)_t1 : (IUITextField *)as3_cast_fail(any_obj(_t1), "IUITextField")));
+		AS3_STORE_FIELD(void *, self, self->textField, (void *)(_t1 = ((void *)any_to_obj(UIComponent_createInFontContext((UIComponent *)self, &UITextField_class))), _t1 == NULL || as3_is_IUITextField(_t1) ? (IUITextField *)_t1 : (IUITextField *)as3_cast_fail(any_obj(_t1), "IUITextField")));
 		V_IUITextField_set_autoSize(self->textField, TextFieldAutoSize_LEFT);
 		V_IUITextField_set_mouseEnabled(self->textField, false);
 		V_IUITextField_set_multiline(self->textField, true);
@@ -646,7 +646,7 @@ void ToolTip_removeTextField(ToolTip *self)
 	AS3_SELF(self);
 	if (self->textField != NULL) {
 		V_DisplayObjectContainer_removeChild(self, ((DisplayObject *)as3_cast((void *)self->textField, &DisplayObject_class)));
-		AS3_STORE_WB(void *, self->textField, NULL);
+		AS3_STORE_FIELD(void *, self, self->textField, NULL);
 	}
 }
 

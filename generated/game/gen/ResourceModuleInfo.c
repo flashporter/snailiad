@@ -18,7 +18,7 @@ ResourceModuleInfo *ResourceModuleInfo_new(void *param1, Any param2, Any param3)
 void ResourceModuleInfo_ctor(ResourceModuleInfo *self, void *param1, Any param2, Any param3)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(void *, self->moduleInfo, param1);
+	AS3_STORE_FIELD(void *, self, self->moduleInfo, param1);
 	AS3_STORE_WB_ANY(self->readyHandler, param2);
 	AS3_STORE_WB_ANY(self->errorHandler, param3);
 }

@@ -18,8 +18,8 @@ CSSCondition *CSSCondition_new(const char *param1, const char *param2)
 void CSSCondition_ctor(CSSCondition *self, const char *param1, const char *param2)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->_kind, param1);
-	AS3_STORE_WB(const char *, self->_value, param2);
+	AS3_STORE_FIELD(const char *, self, self->_kind, param1);
+	AS3_STORE_FIELD(const char *, self, self->_value, param2);
 }
 
 const char *CSSCondition_get_kind(CSSCondition *self)

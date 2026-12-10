@@ -82,7 +82,7 @@ void Boss4RingCenter_ctor(Boss4RingCenter *self, int32_t param1, int32_t param2)
 	int32_t _t2;
 	EnemyBullet *_t3;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 99999, 0, 0, true));
-	AS3_STORE_WB(As3List *, self->_rings, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_rings, List_new());
 	_loc3_ = 0;
 	while (_loc3_ < Boss4RingCenter_RING_NUM) {
 		_t1 = self->_rings, _t2 = _loc3_, _t3 = EnemyBulletPool_getBullet((EnemyBulletPool *)PlayState_enemyBulletPool, 8), List_set(_t1, _t2, any_obj(_t3));
@@ -109,7 +109,7 @@ void Boss4RingCenter_destroy(Boss4RingCenter *self)
 		List_set(self->_rings, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
-	AS3_STORE_WB(As3List *, self->_rings, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_rings, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

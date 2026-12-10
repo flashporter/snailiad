@@ -35,7 +35,7 @@ ModuleInfo *ModuleInfo_new(const char *param1)
 void ModuleInfo_ctor(ModuleInfo *self, const char *param1)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(const char *, self->_url, param1);
+	AS3_STORE_FIELD(const char *, self, self->_url, param1);
 }
 
 ApplicationDomain *ModuleInfo_get_applicationDomain(ModuleInfo *self)
@@ -103,8 +103,8 @@ void ModuleInfo_load(ModuleInfo *self, ApplicationDomain *param1, SecurityDomain
 		return;
 	}
 	self->_loaded = true;
-	AS3_STORE_WB(As3Dict *, self->limbo, NULL);
-	AS3_STORE_WB(void *, self->parentModuleFactory, param4);
+	AS3_STORE_FIELD(As3Dict *, self, self->limbo, NULL);
+	AS3_STORE_FIELD(void *, self, self->parentModuleFactory, param4);
 	if (param3 != NULL) {
 		ModuleInfo_loadBytes((ModuleInfo *)self, param1, param3);
 		return;
@@ -114,12 +114,12 @@ void ModuleInfo_load(ModuleInfo *self, ApplicationDomain *param1, SecurityDomain
 	}
 	_loc5_ = URLRequest_new(self->_url);
 	_loc6_ = LoaderContext_new(false, NULL, any_obj(NULL));
-	AS3_STORE_WB(ApplicationDomain *, AS3_NN(LoaderContext *, _loc6_)->applicationDomain, ((param1 != NULL) ? param1 : ApplicationDomain_new(ApplicationDomain_get_currentDomain())));
+	AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _loc6_), AS3_NN(LoaderContext *, _loc6_)->applicationDomain, ((param1 != NULL) ? param1 : ApplicationDomain_new(ApplicationDomain_get_currentDomain())));
 	AS3_STORE_WB_ANY(AS3_NN(LoaderContext *, _loc6_)->securityDomain, any_obj(param2));
 	if ((param2 == NULL) && as3_streq(Security_sandboxType, Security_REMOTE)) {
 		AS3_STORE_WB_ANY(AS3_NN(LoaderContext *, _loc6_)->securityDomain, any_obj(SecurityDomain_get_currentDomain()));
 	}
-	AS3_STORE_WB(Loader *, self->loader, Loader_new());
+	AS3_STORE_FIELD(Loader *, self, self->loader, Loader_new());
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->loader), Event_INIT, any_fn(self, (void *)ModuleInfo_initHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->loader), Event_COMPLETE, any_fn(self, (void *)ModuleInfo_completeHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->loader), ProgressEvent_PROGRESS, any_fn(self, (void *)ModuleInfo_progressHandler), false, 0, false);
@@ -133,11 +133,11 @@ void ModuleInfo_loadBytes(ModuleInfo *self, ApplicationDomain *param1, As3Bytes 
 	LoaderContext *_loc3_ = NULL;
 	AS3_SELF(self);
 	_loc3_ = LoaderContext_new(false, NULL, any_obj(NULL));
-	AS3_STORE_WB(ApplicationDomain *, AS3_NN(LoaderContext *, _loc3_)->applicationDomain, ((param1 != NULL) ? param1 : ApplicationDomain_new(ApplicationDomain_get_currentDomain())));
+	AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _loc3_), AS3_NN(LoaderContext *, _loc3_)->applicationDomain, ((param1 != NULL) ? param1 : ApplicationDomain_new(ApplicationDomain_get_currentDomain())));
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(_loc3_), any_str("allowLoadBytesCodeExecution"))) {
 		dyn_index_set_in(&ModuleInfo_class, any_obj(_loc3_), any_str("allowLoadBytesCodeExecution"), any_bool(true));
 	}
-	AS3_STORE_WB(Loader *, self->loader, Loader_new());
+	AS3_STORE_FIELD(Loader *, self, self->loader, Loader_new());
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->loader), Event_INIT, any_fn(self, (void *)ModuleInfo_initHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->loader), Event_COMPLETE, any_fn(self, (void *)ModuleInfo_completeHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->loader), IOErrorEvent_IO_ERROR, any_fn(self, (void *)ModuleInfo_errorHandler), false, 0, false);
@@ -162,15 +162,15 @@ void ModuleInfo_resurrect(ModuleInfo *self)
 		_loc3_ = any_obj(self->limbo);
 		for (_l1 = any_keys(_loc3_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			_loc1_ = List_get(_l1, _i1);
-			AS3_STORE_WB(FactoryInfo *, self->factoryInfo, AS3_AS(any_to_inst(_loc1_), FactoryInfo));
+			AS3_STORE_FIELD(FactoryInfo *, self, self->factoryInfo, AS3_AS(any_to_inst(_loc1_), FactoryInfo));
 		}
-		AS3_STORE_WB(As3Dict *, self->limbo, NULL);
+		AS3_STORE_FIELD(As3Dict *, self, self->limbo, NULL);
 	}
 	if (!(self->factoryInfo != NULL)) {
 		if (self->_loaded) {
 			V_EventDispatcher_dispatchEvent(self, (Event *)ModuleEvent_new(ModuleEvent_UNLOAD, false, false, 0, 0, NULL, NULL));
 		}
-		AS3_STORE_WB(Loader *, self->loader, NULL);
+		AS3_STORE_FIELD(Loader *, self, self->loader, NULL);
 		self->_loaded = false;
 		self->_setup = false;
 		self->_ready = false;
@@ -182,9 +182,9 @@ void ModuleInfo_release(ModuleInfo *self)
 {
 	AS3_SELF(self);
 	if (self->_ready && !(self->limbo != NULL)) {
-		AS3_STORE_WB(As3Dict *, self->limbo, Dict_newWeak(true));
+		AS3_STORE_FIELD(As3Dict *, self, self->limbo, Dict_newWeak(true));
 		Dict_set(self->limbo, any_obj(self->factoryInfo), any_num(1));
-		AS3_STORE_WB(FactoryInfo *, self->factoryInfo, NULL);
+		AS3_STORE_FIELD(FactoryInfo *, self, self->factoryInfo, NULL);
 	} else {
 		ModuleInfo_unload((ModuleInfo *)self);
 	}
@@ -258,7 +258,7 @@ void ModuleInfo_clearLoader(ModuleInfo *self)
 			if (_try3_pass)
 				as3_throw(_try3.error);
 		}
-		AS3_STORE_WB(Loader *, self->loader, NULL);
+		AS3_STORE_FIELD(Loader *, self, self->loader, NULL);
 	}
 }
 
@@ -269,9 +269,9 @@ void ModuleInfo_unload(ModuleInfo *self)
 	if (self->_loaded) {
 		V_EventDispatcher_dispatchEvent(self, (Event *)ModuleEvent_new(ModuleEvent_UNLOAD, false, false, 0, 0, NULL, NULL));
 	}
-	AS3_STORE_WB(As3Dict *, self->limbo, NULL);
-	AS3_STORE_WB(FactoryInfo *, self->factoryInfo, NULL);
-	AS3_STORE_WB(void *, self->parentModuleFactory, NULL);
+	AS3_STORE_FIELD(As3Dict *, self, self->limbo, NULL);
+	AS3_STORE_FIELD(FactoryInfo *, self, self->factoryInfo, NULL);
+	AS3_STORE_FIELD(void *, self, self->parentModuleFactory, NULL);
 	self->_loaded = false;
 	self->_setup = false;
 	self->_ready = false;
@@ -287,7 +287,7 @@ void ModuleInfo_publish(ModuleInfo *self, void *param1)
 	if (as3_str_indexOf(AS3_NN(const char *, self->_url), "published://", 0) != 0) {
 		return;
 	}
-	AS3_STORE_WB(FactoryInfo *, self->factoryInfo, FactoryInfo_new());
+	AS3_STORE_FIELD(FactoryInfo *, self, self->factoryInfo, FactoryInfo_new());
 	AS3_STORE_WB(void *, AS3_NN(FactoryInfo *, self->factoryInfo)->factory, param1);
 	self->_loaded = true;
 	self->_setup = true;
@@ -320,7 +320,7 @@ void ModuleInfo_initHandler(ModuleInfo *self, Event *volatile param1)
 	AS3_SELF(self);
 	moduleEvent = NULL;
 	event = param1;
-	AS3_STORE_WB(FactoryInfo *, self->factoryInfo, FactoryInfo_new());
+	AS3_STORE_FIELD(FactoryInfo *, self, self->factoryInfo, FactoryInfo_new());
 	{
 		As3Try _try1;
 		bool _try1_pass = false;
@@ -342,7 +342,7 @@ void ModuleInfo_initHandler(ModuleInfo *self, Event *volatile param1)
 		moduleEvent = ModuleEvent_new(ModuleEvent_ERROR, AS3_NN(Event *, event)->bubbles, AS3_NN(Event *, event)->cancelable, 0, 0, NULL, NULL);
 		AS3_NN(ModuleEvent *, moduleEvent)->bytesLoaded = 0;
 		AS3_NN(ModuleEvent *, moduleEvent)->bytesTotal = 0;
-		AS3_STORE_WB(const char *, AS3_NN(ModuleEvent *, moduleEvent)->errorText, "SWF is not a loadable module");
+		AS3_STORE_FIELD(const char *, AS3_NN(ModuleEvent *, moduleEvent), AS3_NN(ModuleEvent *, moduleEvent)->errorText, "SWF is not a loadable module");
 		V_EventDispatcher_dispatchEvent(self, (Event *)moduleEvent);
 		return;
 	}
@@ -398,7 +398,7 @@ void ModuleInfo_errorHandler(ModuleInfo *self, ErrorEvent *param1)
 	_loc2_ = ModuleEvent_new(ModuleEvent_ERROR, AS3_NN(ErrorEvent *, param1)->bubbles, AS3_NN(ErrorEvent *, param1)->cancelable, 0, 0, NULL, NULL);
 	AS3_NN(ModuleEvent *, _loc2_)->bytesLoaded = 0;
 	AS3_NN(ModuleEvent *, _loc2_)->bytesTotal = 0;
-	AS3_STORE_WB(const char *, AS3_NN(ModuleEvent *, _loc2_)->errorText, AS3_NN(ErrorEvent *, param1)->text);
+	AS3_STORE_FIELD(const char *, AS3_NN(ModuleEvent *, _loc2_), AS3_NN(ModuleEvent *, _loc2_)->errorText, AS3_NN(ErrorEvent *, param1)->text);
 	V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_);
 }
 

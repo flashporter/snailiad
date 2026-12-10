@@ -29,8 +29,8 @@ void RSLEvent_ctor(RSLEvent *self, const char *param1, bool param2, bool param3,
 	SUPER(ProgressEvent_ctor((ProgressEvent *)self, param1, param2, param3, param4, param5));
 	self->rslIndex = param6;
 	self->rslTotal = param7;
-	AS3_STORE_WB(URLRequest *, self->url, param8);
-	AS3_STORE_WB(const char *, self->errorText, param9);
+	AS3_STORE_FIELD(URLRequest *, self, self->url, param8);
+	AS3_STORE_FIELD(const char *, self, self->errorText, param9);
 	self->isResourceModule = param10;
 }
 

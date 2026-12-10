@@ -18,7 +18,7 @@ FixBlocks *FixBlocks_new(void)
 void FixBlocks_ctor(FixBlocks *self)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(As3List *, self->blocks, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->blocks, List_new());
 }
 
 void FixBlocks_destroy(FixBlocks *self)
@@ -32,7 +32,7 @@ void FixBlocks_destroy(FixBlocks *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(NULL, any_obj(self->blocks), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->blocks, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->blocks, NULL);
 }
 
 void FixBlocks_rememberBlock(FixBlocks *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4)
@@ -50,7 +50,7 @@ void FixBlocks_repairAll(FixBlocks *self)
 		dyn_callv_site(&_dx1, NULL, List_get(self->blocks, _loc1_), "repair", 0, NULL);
 		_loc1_++;
 	}
-	AS3_STORE_WB(As3List *, self->blocks, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->blocks, List_new());
 }
 
 void FixBlocks_static_init(void)

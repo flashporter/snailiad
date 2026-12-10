@@ -431,7 +431,7 @@ GroupBase *GroupBase_new(void)
 	self->oldScaleX = 1;
 	self->oldScaleY = 1;
 	self->hasFontContextBeenSaved = false;
-	AS3_STORE_WB(void *, self->oldEmbeddedFontContext, NULL);
+	AS3_STORE_FIELD(void *, self, self->oldEmbeddedFontContext, NULL);
 	self->effectOverlayReferenceCount = 0;
 	self->saveBorderColor = true;
 	self->origBorderColor = NAN;
@@ -443,12 +443,12 @@ GroupBase *GroupBase_new(void)
 	self->_scaleY = 1;
 	self->_visible = true;
 	self->_alpha = 1;
-	AS3_STORE_WB(const char *, self->_blendMode, "normal");
+	AS3_STORE_FIELD(const char *, self, self->_blendMode, "normal");
 	self->_enabled = false;
 	self->_systemManagerDirty = false;
 	self->_nestLevel = 0;
 	AS3_STORE_WB_ANY(self->_document, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_cachePolicy, "auto");
+	AS3_STORE_FIELD(const char *, self, self->_cachePolicy, "auto");
 	self->cacheAsBitmapCount = 0;
 	self->_focusEnabled = true;
 	self->_hasFocusableChildren = false;
@@ -468,12 +468,12 @@ GroupBase *GroupBase_new(void)
 	self->_explicitHeight = NAN;
 	self->_hasComplexLayoutMatrix = false;
 	self->_includeInLayout = true;
-	AS3_STORE_WB(const char *, self->oldLayoutDirection, "ltr");
+	AS3_STORE_FIELD(const char *, self, self->oldLayoutDirection, "ltr");
 	self->playStateTransition = true;
 	AS3_STORE_WB_ANY(self->_styleName, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_automationName, NULL);
+	AS3_STORE_FIELD(const char *, self, self->_automationName, NULL);
 	self->_showInAutomationHierarchy = true;
-	AS3_STORE_WB(const char *, self->_errorString, "");
+	AS3_STORE_FIELD(const char *, self, self->_errorString, "");
 	self->errorStringChanged = false;
 	self->lastUnscaledWidth = NAN;
 	self->lastUnscaledHeight = NAN;
@@ -489,12 +489,12 @@ GroupBase *GroupBase_new(void)
 	self->clipAndEnableScrollingExplicitlySet = false;
 	self->_scrollRectSet = false;
 	self->_autoLayout = true;
-	AS3_STORE_WB(const char *, self->_resizeMode, "noScale");
+	AS3_STORE_FIELD(const char *, self, self->_resizeMode, "noScale");
 	self->_mouseEnabledWhereTransparent = true;
 	self->_hasMouseListeners = false;
 	self->_contentWidth = 0;
 	self->_contentHeight = 0;
-	AS3_STORE_WB(const char *, self->_maskType, "clip");
+	AS3_STORE_FIELD(const char *, self, self->_maskType, "clip");
 	self->_luminosityInvert = false;
 	self->_luminosityClip = false;
 	GroupBase_ctor(self);
@@ -610,7 +610,7 @@ void GroupBase_set_layout(GroupBase *self, LayoutBase *param1)
 			AS3_STORE_WB_ANY(self->_layoutProperties, any_obj(Dict_of(1, "clipAndEnableScrolling", any_bool(LayoutBase_get_clipAndEnableScrolling(self->_layout)))));
 		}
 	}
-	AS3_STORE_WB(LayoutBase *, self->_layout, param1);
+	AS3_STORE_FIELD(LayoutBase *, self, self->_layout, param1);
 	if (self->_layout != NULL) {
 		LayoutBase_set_target(self->_layout, self);
 		OnDemandEventDispatcher_addEventListener((OnDemandEventDispatcher *)self->_layout, PropertyChangeEvent_PROPERTY_CHANGE, any_fn(self, (void *)GroupBase_redispatchLayoutEvent), false, 0, false);
@@ -769,7 +769,7 @@ DisplayLayer *GroupBase_get_overlay(GroupBase *self)
 {
 	AS3_SELF(self);
 	if (!(self->_overlay != NULL)) {
-		AS3_STORE_WB(DisplayLayer *, self->_overlay, DisplayLayer_new());
+		AS3_STORE_FIELD(DisplayLayer *, self, self->_overlay, DisplayLayer_new());
 		V_EventDispatcher_addEventListener(self->_overlay, DisplayLayerObjectExistenceEvent_OBJECT_ADD, any_fn(self, (void *)GroupBase_overlay_objectAdd), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_overlay, DisplayLayerObjectExistenceEvent_OBJECT_REMOVE, any_fn(self, (void *)GroupBase_overlay_objectRemove), false, 0, false);
 		UIComponent_invalidateProperties((UIComponent *)self);
@@ -798,7 +798,7 @@ void GroupBase_destroyOverlay(GroupBase *self)
 	AS3_SELF(self);
 	V_EventDispatcher_removeEventListener(self->_overlay, DisplayLayerObjectExistenceEvent_OBJECT_ADD, any_fn(self, (void *)GroupBase_overlay_objectAdd), false);
 	V_EventDispatcher_removeEventListener(self->_overlay, DisplayLayerObjectExistenceEvent_OBJECT_REMOVE, any_fn(self, (void *)GroupBase_overlay_objectRemove), false);
-	AS3_STORE_WB(DisplayLayer *, self->_overlay, NULL);
+	AS3_STORE_FIELD(DisplayLayer *, self, self->_overlay, NULL);
 }
 
 const char *GroupBase_get_resizeMode(GroupBase *self)
@@ -817,7 +817,7 @@ void GroupBase_set_resizeMode(GroupBase *self, const char *param1)
 	if (as3_streq(self->_resizeMode, ResizeMode_SCALE)) {
 		UIComponent_setStretchXY((UIComponent *)self, 1, 1);
 	}
-	AS3_STORE_WB(const char *, self->_resizeMode, param1);
+	AS3_STORE_FIELD(const char *, self, self->_resizeMode, param1);
 	V_UIComponent_invalidateSize(self);
 	V_UIComponent_invalidateDisplayList(self);
 }
@@ -1061,7 +1061,7 @@ void GroupBase_updateDisplayList(GroupBase *self, Number param1, Number param2)
 		if (self->GroupBase___mask != NULL) {
 			if (as3_streq(self->_maskType, MaskType_CLIP)) {
 				AS3_NN(DisplayObject *, self->GroupBase___mask)->cacheAsBitmap = false;
-				AS3_STORE_WB(As3List *, self->originalMaskFilters, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters);
+				AS3_STORE_FIELD(As3List *, self, self->originalMaskFilters, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters);
 				AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, List_new());
 			} else if (as3_streq(self->_maskType, MaskType_ALPHA)) {
 				AS3_NN(DisplayObject *, self->GroupBase___mask)->cacheAsBitmap = true;
@@ -1278,11 +1278,11 @@ void GroupBase_set_focusPane(GroupBase *self, Sprite *param1)
 		DisplayLayer_addDisplayObject((DisplayLayer *)(GroupBase_get_overlay(self)), (DisplayObject *)param1, OverlayDepth_FOCUS_PANE);
 		AS3_NN(Sprite *, param1)->x = 0;
 		AS3_NN(Sprite *, param1)->y = 0;
-		AS3_STORE_WB(Rectangle *, AS3_NN(Sprite *, param1)->scrollRect, NULL);
-		AS3_STORE_WB(Sprite *, self->GroupBase___focusPane, param1);
+		AS3_STORE_FIELD(Rectangle *, AS3_NN(Sprite *, param1), AS3_NN(Sprite *, param1)->scrollRect, NULL);
+		AS3_STORE_FIELD(Sprite *, self, self->GroupBase___focusPane, param1);
 	} else {
 		DisplayLayer_removeDisplayObject((DisplayLayer *)(GroupBase_get_overlay(self)), (DisplayObject *)self->GroupBase___focusPane);
-		AS3_STORE_WB(Sprite *, self->GroupBase___focusPane, NULL);
+		AS3_STORE_FIELD(Sprite *, self, self->GroupBase___focusPane, NULL);
 	}
 }
 
@@ -1328,7 +1328,7 @@ void GroupBase_set_mask(GroupBase *self, DisplayObject *param1)
 		if ((self->GroupBase___mask != NULL) && ((void *)V_DisplayObject_get_parent(self->GroupBase___mask) == (void *)self)) {
 			DisplayLayer_removeDisplayObject((DisplayLayer *)(GroupBase_get_overlay(self)), self->GroupBase___mask);
 		}
-		AS3_STORE_WB(DisplayObject *, self->GroupBase___mask, param1);
+		AS3_STORE_FIELD(DisplayObject *, self, self->GroupBase___mask, param1);
 		self->maskChanged = true;
 		V_UIComponent_invalidateDisplayList(self);
 	}
@@ -1346,7 +1346,7 @@ void GroupBase_set_maskType(GroupBase *self, const char *param1)
 {
 	AS3_SELF(self);
 	if (!as3_streq(self->_maskType, param1)) {
-		AS3_STORE_WB(const char *, self->_maskType, param1);
+		AS3_STORE_FIELD(const char *, self, self->_maskType, param1);
 		self->maskTypeChanged = true;
 		V_UIComponent_invalidateDisplayList(self);
 	}

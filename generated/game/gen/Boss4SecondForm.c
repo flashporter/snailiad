@@ -154,7 +154,7 @@ void Boss4SecondForm_ctor(Boss4SecondForm *self, int32_t param1, int32_t param2)
 	param1 -= 20;
 	SUPER(Boss_ctor((Boss *)self, param1, param2, Boss4SecondForm_MAX_HP, Boss4SecondForm_DEFENSE, Boss4SecondForm_OFFENSE, true));
 	self->_decisionTableIndex = AS3_INT(as3_mod(AS3_INT(AS3_NN(Player *, PlayState_player)->x), AS3_NN(As3List *, Boss4SecondForm_DECISION_TABLE)->length));
-	AS3_STORE_WB(As3List *, self->_zzz, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_zzz, List_new());
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4SecondForm_)), true, true, AS3_UINT(Boss4SecondForm_IMG_WIDTH), AS3_UINT(Boss4SecondForm_IMG_HEIGHT), false);
 	self->width = Boss4SecondForm_IMG_WIDTH;
 	self->height = Boss4SecondForm_IMG_HEIGHT;
@@ -169,13 +169,13 @@ void Boss4SecondForm_ctor(Boss4SecondForm *self, int32_t param1, int32_t param2)
 	Boss4SecondForm_playAnim((Boss4SecondForm *)self, "shell");
 	(Music_inited ? (void)0 : Music_static_init()), Music_playNone();
 	self->_noParalyze = false;
-	AS3_STORE_WB(Boss4SecondFormBulletGroups *, self->_bulletGroups, PlayState_boss4SecondFormBulletGroups);
+	AS3_STORE_FIELD(Boss4SecondFormBulletGroups *, self, self->_bulletGroups, PlayState_boss4SecondFormBulletGroups);
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
 		self->_bossSpeed += 0.2;
 	}
 	FlxSprite_set_alpha((FlxSprite *)self, 0);
 	V_FlxObject_set_solid((FlxSprite *)self, false);
-	AS3_STORE_WB(Boss4SecondFormBg *, self->bg, Boss4SecondFormBg_new());
+	AS3_STORE_FIELD(Boss4SecondFormBg *, self, self->bg, Boss4SecondFormBg_new());
 	FlxGroup_add((FlxGroup *)PlayState_bossBgLayer, (FlxObject *)self->bg, false);
 }
 
@@ -192,9 +192,9 @@ void Boss4SecondForm_blank(Boss4SecondForm *self, int32_t param1, int32_t param2
 void Boss4SecondForm_destroy(Boss4SecondForm *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Boss4SecondFormBg *, self->bg, NULL);
-	AS3_STORE_WB(Boss4SecondFormBulletGroups *, self->_bulletGroups, NULL);
-	AS3_STORE_WB(As3List *, self->_zzz, NULL);
+	AS3_STORE_FIELD(Boss4SecondFormBg *, self, self->bg, NULL);
+	AS3_STORE_FIELD(Boss4SecondFormBulletGroups *, self, self->_bulletGroups, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_zzz, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 
@@ -294,7 +294,7 @@ void Boss4SecondForm_playAnim(Boss4SecondForm *self, const char *param1)
 		AS3_NN(FlxPoint *, self->offset)->x = 0;
 	}
 	FlxSprite_play((FlxSprite *)self, AS3_CAT(param1, as3_num_toString(self->_attackPhase, 10)), false);
-	AS3_STORE_WB(const char *, self->_lastAnim, param1);
+	AS3_STORE_FIELD(const char *, self, self->_lastAnim, param1);
 }
 
 void Boss4SecondForm_shootWave(Boss4SecondForm *self)

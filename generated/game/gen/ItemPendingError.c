@@ -32,7 +32,7 @@ void ItemPendingError_addResponder(ItemPendingError *self, void *param1)
 {
 	AS3_SELF(self);
 	if (!(self->_responders != NULL)) {
-		AS3_STORE_WB(As3List *, self->_responders, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->_responders, List_new());
 	}
 	List_push(AS3_NN(As3List *, self->_responders), any_obj(param1));
 }

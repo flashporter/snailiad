@@ -24,7 +24,7 @@ EvalBindingResponder *EvalBindingResponder_new(Binding *param1, Any param2)
 void EvalBindingResponder_ctor(EvalBindingResponder *self, Binding *param1, Any param2)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(Binding *, self->binding, param1);
+	AS3_STORE_FIELD(Binding *, self, self->binding, param1);
 	AS3_STORE_WB_ANY(self->object, param2);
 }
 

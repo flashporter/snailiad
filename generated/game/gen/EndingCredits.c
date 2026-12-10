@@ -147,13 +147,13 @@ void EndingCredits_ctor(EndingCredits *self)
 	self->createY += 70;
 	EndingCredits_addEnemy((EndingCredits *)self, 0, EndingEnemy_TYPE_NONE, AS3_CAT("AND YOU\n\n\n", "BECAUSE SERIOUSLY, WHY NOT\n\n\n", "ALL THE OTHER GAMES\n", "PUT \"AND YOU\" IN THE CREDITS\n", "SO I FIGURE, \"AND YOU\" MUST BE\n", "SOMEONE PRETTY COOL\n\n\n", "THANKS, AND YOU!!"));
 	self->createY += 40;
-	AS3_STORE_WB(FlxObject *, self->_theEnd, EndingCredits_addEnemy((EndingCredits *)self, 0, EndingEnemy_TYPE_THE_END, ""));
+	AS3_STORE_FIELD(FlxObject *, self, self->_theEnd, EndingCredits_addEnemy((EndingCredits *)self, 0, EndingEnemy_TYPE_THE_END, ""));
 }
 
 void EndingCredits_destroy(EndingCredits *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxObject *, self->_theEnd, NULL);
+	AS3_STORE_FIELD(FlxObject *, self, self->_theEnd, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

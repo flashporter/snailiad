@@ -23,7 +23,7 @@ void OrderedObject_ctor(OrderedObject *self, Any param1)
 		param1 = any_obj(Dict_new());
 	}
 	AS3_STORE_WB_ANY(self->_item, param1);
-	AS3_STORE_WB(As3List *, self->propertyList, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->propertyList, List_new());
 }
 
 Any OrderedObject_getObjectProperty(OrderedObject *self, Any param1)

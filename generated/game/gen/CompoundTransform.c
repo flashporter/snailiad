@@ -448,7 +448,7 @@ Matrix *CompoundTransform_get_matrix(CompoundTransform *self)
 	}
 	_loc1_ = self->_matrix;
 	if (_loc1_ == NULL) {
-		_loc1_ = (AS3_STORE_WB(Matrix *, self->_matrix, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix))));
+		_loc1_ = (AS3_STORE_FIELD(Matrix *, self, self->_matrix, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix))));
 	} else {
 		Matrix_identity((Matrix *)_loc1_);
 	}
@@ -462,7 +462,7 @@ void CompoundTransform_set_matrix(CompoundTransform *self, Matrix *param1)
 {
 	AS3_SELF(self);
 	if (self->_matrix == NULL) {
-		AS3_STORE_WB(Matrix *, self->_matrix, Matrix_clone((Matrix *)param1));
+		AS3_STORE_FIELD(Matrix *, self, self->_matrix, Matrix_clone((Matrix *)param1));
 	} else {
 		Matrix_identity((Matrix *)self->_matrix);
 		Matrix_concat((Matrix *)self->_matrix, (const Matrix *)param1);
@@ -524,7 +524,7 @@ Matrix3D *CompoundTransform_get_matrix3D(CompoundTransform *self)
 	}
 	_loc1_ = self->_matrix3D;
 	if (_loc1_ == NULL) {
-		_loc1_ = (AS3_STORE_WB(Matrix3D *, self->_matrix3D, Matrix3D_new(NULL)));
+		_loc1_ = (AS3_STORE_FIELD(Matrix3D *, self, self->_matrix3D, Matrix3D_new(NULL)));
 	} else {
 		Matrix3D_identity((Matrix3D *)_loc1_);
 	}
@@ -538,7 +538,7 @@ void CompoundTransform_set_matrix3D(CompoundTransform *self, Matrix3D *param1)
 {
 	AS3_SELF(self);
 	if (self->_matrix3D == NULL) {
-		AS3_STORE_WB(Matrix3D *, self->_matrix3D, Matrix3D_clone((Matrix3D *)param1));
+		AS3_STORE_FIELD(Matrix3D *, self, self->_matrix3D, Matrix3D_clone((Matrix3D *)param1));
 	} else {
 		Matrix3D_identity((Matrix3D *)self->_matrix3D);
 		Matrix3D_append((Matrix3D *)self->_matrix3D, param1);

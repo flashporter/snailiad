@@ -51,7 +51,7 @@ ContextMenu *ContextMenu_clone(ContextMenu *self)
 	ContextMenu *c = NULL;
 	AS3_SELF(self);
 	c = ContextMenu_new();
-	AS3_STORE_WB(As3List *, AS3_NN(ContextMenu *, c)->customItems, List_slice(AS3_NN(As3List *, self->customItems), 0, 16777215));
+	AS3_STORE_FIELD(As3List *, AS3_NN(ContextMenu *, c), AS3_NN(ContextMenu *, c)->customItems, List_slice(AS3_NN(As3List *, self->customItems), 0, 16777215));
 	return c;
 	return NULL;
 }
@@ -59,9 +59,9 @@ ContextMenu *ContextMenu_clone(ContextMenu *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void ContextMenu_fields(ContextMenu *self)
 {
-	AS3_STORE_WB(As3List *, self->customItems, List_new());
-	AS3_STORE_WB(ContextMenuBuiltInItems *, self->builtInItems, ContextMenuBuiltInItems_new());
-	AS3_STORE_WB(As3List *, self->items, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->customItems, List_new());
+	AS3_STORE_FIELD(ContextMenuBuiltInItems *, self, self->builtInItems, ContextMenuBuiltInItems_new());
+	AS3_STORE_FIELD(As3List *, self, self->items, List_new());
 }
 
 void ContextMenu_static_init(void)

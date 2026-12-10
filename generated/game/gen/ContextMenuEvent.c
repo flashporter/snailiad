@@ -25,8 +25,8 @@ ContextMenuEvent *ContextMenuEvent_new(const char *type, bool bubbles, bool canc
 void ContextMenuEvent_ctor(ContextMenuEvent *self, const char *type, bool bubbles, bool cancelable, InteractiveObject *mouseTarget, InteractiveObject *contextMenuOwner)
 {
 	SUPER(Event_ctor((Event *)self, type, bubbles, cancelable));
-	AS3_STORE_WB(InteractiveObject *, self->mouseTarget, mouseTarget);
-	AS3_STORE_WB(InteractiveObject *, self->contextMenuOwner, contextMenuOwner);
+	AS3_STORE_FIELD(InteractiveObject *, self, self->mouseTarget, mouseTarget);
+	AS3_STORE_FIELD(InteractiveObject *, self, self->contextMenuOwner, contextMenuOwner);
 }
 
 Event *ContextMenuEvent_clone(ContextMenuEvent *self)

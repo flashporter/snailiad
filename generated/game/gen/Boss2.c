@@ -163,7 +163,7 @@ void Boss2_ctor(Boss2 *self, int32_t param1, int32_t param2)
 	FlxObject *_t8;
 	As3List *_t9;
 	FlxObject *_t10;
-	AS3_STORE_WB(As3List *, self->TIMEOUTS, List_ofNums(_table2, 60));
+	AS3_STORE_FIELD(As3List *, self, self->TIMEOUTS, List_ofNums(_table2, 60));
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_insaneMode) {
 		self->_bossSpeed = 1;
 		_t1 = ((Number)self->MAX_HP * 2), self->MAX_HP = AS3_INT(_t1), _t1;
@@ -179,15 +179,15 @@ void Boss2_ctor(Boss2 *self, int32_t param1, int32_t param2)
 	self->lfooty = Boss2_RAISED_Y;
 	self->rfooty = Boss2_RAISED_Y;
 	V_FlxObject_set_solid((FlxSprite *)self, false);
-	AS3_STORE_WB(Boss2Foot *, self->lfoot, Boss2Foot_new(AS3_INT((self->x + Boss2_LFOOT_OFS_X)), AS3_INT((self->y + self->lfooty)), true));
-	AS3_STORE_WB(Boss2Foot *, self->rfoot, Boss2Foot_new(AS3_INT(self->x), AS3_INT((self->y + self->rfooty)), false));
+	AS3_STORE_FIELD(Boss2Foot *, self, self->lfoot, Boss2Foot_new(AS3_INT((self->x + Boss2_LFOOT_OFS_X)), AS3_INT((self->y + self->lfooty)), true));
+	AS3_STORE_FIELD(Boss2Foot *, self, self->rfoot, Boss2Foot_new(AS3_INT(self->x), AS3_INT((self->y + self->rfooty)), false));
 	FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->lfoot, false);
 	FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->rfoot, false);
-	AS3_STORE_WB(Boss2Eye *, self->leye, Boss2Eye_new(AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->x + Boss2_LEYE_OFS_X)), AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->y + Boss2_LEYE_OFS_Y)), true));
-	AS3_STORE_WB(Boss2Eye *, self->reye, Boss2Eye_new(AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->x + Boss2_REYE_OFS_X)), AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->y + Boss2_REYE_OFS_Y)), false));
+	AS3_STORE_FIELD(Boss2Eye *, self, self->leye, Boss2Eye_new(AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->x + Boss2_LEYE_OFS_X)), AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->y + Boss2_LEYE_OFS_Y)), true));
+	AS3_STORE_FIELD(Boss2Eye *, self, self->reye, Boss2Eye_new(AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->x + Boss2_REYE_OFS_X)), AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->y + Boss2_REYE_OFS_Y)), false));
 	FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->leye, false);
 	FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->reye, false);
-	AS3_STORE_WB(As3List *, self->cannons, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->cannons, List_new());
 	_t3 = self->cannons, _t4 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x - 160) - 32)), AS3_INT((self->y - 25))), false), List_set(_t3, 0, any_obj(_t4));
 	_t5 = self->cannons, _t6 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x + 160) - 32)), AS3_INT((self->y - 25))), false), List_set(_t5, 1, any_obj(_t6));
 	_t7 = self->cannons, _t8 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x - 256) - 32)), AS3_INT((self->y - 25))), false), List_set(_t7, 2, any_obj(_t8));
@@ -213,11 +213,11 @@ void Boss2_destroy(Boss2 *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&Boss2_class, any_obj(self->cannons), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->cannons, NULL);
-	AS3_STORE_WB(Boss2Foot *, self->lfoot, NULL);
-	AS3_STORE_WB(Boss2Foot *, self->rfoot, NULL);
-	AS3_STORE_WB(Boss2Eye *, self->leye, NULL);
-	AS3_STORE_WB(Boss2Eye *, self->reye, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->cannons, NULL);
+	AS3_STORE_FIELD(Boss2Foot *, self, self->lfoot, NULL);
+	AS3_STORE_FIELD(Boss2Foot *, self, self->rfoot, NULL);
+	AS3_STORE_FIELD(Boss2Eye *, self, self->leye, NULL);
+	AS3_STORE_FIELD(Boss2Eye *, self, self->reye, NULL);
 	PlayState_boss2 = NULL;
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }

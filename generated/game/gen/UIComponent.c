@@ -510,7 +510,7 @@ UIComponent *UIComponent_new(void)
 	self->oldScaleX = 1;
 	self->oldScaleY = 1;
 	self->hasFontContextBeenSaved = false;
-	AS3_STORE_WB(void *, self->oldEmbeddedFontContext, NULL);
+	AS3_STORE_FIELD(void *, self, self->oldEmbeddedFontContext, NULL);
 	self->effectOverlayReferenceCount = 0;
 	self->saveBorderColor = true;
 	self->origBorderColor = NAN;
@@ -522,12 +522,12 @@ UIComponent *UIComponent_new(void)
 	self->_scaleY = 1;
 	self->_visible = true;
 	self->_alpha = 1;
-	AS3_STORE_WB(const char *, self->_blendMode, "normal");
+	AS3_STORE_FIELD(const char *, self, self->_blendMode, "normal");
 	self->_enabled = false;
 	self->_systemManagerDirty = false;
 	self->_nestLevel = 0;
 	AS3_STORE_WB_ANY(self->_document, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_cachePolicy, "auto");
+	AS3_STORE_FIELD(const char *, self, self->_cachePolicy, "auto");
 	self->cacheAsBitmapCount = 0;
 	self->_focusEnabled = true;
 	self->_hasFocusableChildren = false;
@@ -547,12 +547,12 @@ UIComponent *UIComponent_new(void)
 	self->_explicitHeight = NAN;
 	self->_hasComplexLayoutMatrix = false;
 	self->_includeInLayout = true;
-	AS3_STORE_WB(const char *, self->oldLayoutDirection, "ltr");
+	AS3_STORE_FIELD(const char *, self, self->oldLayoutDirection, "ltr");
 	self->playStateTransition = true;
 	AS3_STORE_WB_ANY(self->_styleName, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_automationName, NULL);
+	AS3_STORE_FIELD(const char *, self, self->_automationName, NULL);
 	self->_showInAutomationHierarchy = true;
-	AS3_STORE_WB(const char *, self->_errorString, "");
+	AS3_STORE_FIELD(const char *, self, self->_errorString, "");
 	self->errorStringChanged = false;
 	self->lastUnscaledWidth = NAN;
 	self->lastUnscaledHeight = NAN;
@@ -565,15 +565,15 @@ UIComponent *UIComponent_new(void)
 
 void UIComponent_ctor(UIComponent *self)
 {
-	AS3_STORE_WB(As3List *, self->methodQueue, List_new());
-	AS3_STORE_WB(void *, self->_resourceManager, ResourceManager_getInstance());
+	AS3_STORE_FIELD(As3List *, self, self->methodQueue, List_new());
+	AS3_STORE_FIELD(void *, self, self->_resourceManager, ResourceManager_getInstance());
 	AS3_STORE_WB_ANY(self->_inheritingStyles, (*((StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), &StyleProtoChain_STYLE_UNINITIALIZED)));
 	AS3_STORE_WB_ANY(self->_nonInheritingStyles, (*((StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), &StyleProtoChain_STYLE_UNINITIALIZED)));
-	AS3_STORE_WB(As3List *, self->_states, List_new());
-	AS3_STORE_WB(As3List *, self->_transitions, List_new());
-	AS3_STORE_WB(As3List *, self->_effectsStarted, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_states, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_transitions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_effectsStarted, List_new());
 	AS3_STORE_WB_ANY(self->_affectedProperties, any_obj(Dict_new()));
-	AS3_STORE_WB(As3List *, self->_endingEffectInstances, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_endingEffectInstances, List_new());
 	SUPER(FlexSprite_ctor((FlexSprite *)self));
 	AS3_STORE_WB_ANY(self->focusRect, any_bool(false));
 	self->tabEnabled = as3_is_IFocusManagerComponent((void *)self);
@@ -804,7 +804,7 @@ DisplayObjectContainer *UIComponent_get_owner(UIComponent *self)
 void UIComponent_set_owner(UIComponent *self, DisplayObjectContainer *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(DisplayObjectContainer *, self->_owner, param1);
+	AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_owner, param1);
 }
 
 DisplayObjectContainer *UIComponent_get_parent(UIComponent *self)
@@ -1334,7 +1334,7 @@ void UIComponent_set_blendMode(UIComponent *self, const char *param1)
 {
 	AS3_SELF(self);
 	if (!as3_streq(self->_blendMode, param1)) {
-		AS3_STORE_WB(const char *, self->_blendMode, param1);
+		AS3_STORE_FIELD(const char *, self, self->_blendMode, param1);
 		self->blendModeChanged = true;
 		if (((((((as3_streq(param1, "colordodge") || as3_streq(param1, "colorburn")) || as3_streq(param1, "exclusion")) || as3_streq(param1, "softlight")) || as3_streq(param1, "hue")) || as3_streq(param1, "saturation")) || as3_streq(param1, "color")) || as3_streq(param1, "luminosity")) {
 			self->blendShaderChanged = true;
@@ -1387,7 +1387,7 @@ void UIComponent_set_enabled(UIComponent *self, bool param1)
 {
 	AS3_SELF(self);
 	self->_enabled = param1;
-	AS3_STORE_WB(UITextFormat *, self->cachedTextFormat, NULL);
+	AS3_STORE_FIELD(UITextFormat *, self, self->cachedTextFormat, NULL);
 	V_UIComponent_invalidateDisplayList(self);
 	V_EventDispatcher_dispatchEvent(self, Event_new("enabledChanged", false, false));
 }
@@ -1428,7 +1428,7 @@ void UIComponent_set_filters(UIComponent *self, As3List *param1)
 			_loc3_++;
 		}
 	}
-	AS3_STORE_WB(As3List *, self->_filters, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_filters, param1);
 	_loc5_ = List_new();
 	if (self->_filters != NULL) {
 		_loc2_ = (int32_t)(AS3_NN(As3List *, self->_filters)->length);
@@ -1462,7 +1462,7 @@ void UIComponent_set_designLayer(UIComponent *self, DesignLayer *param1)
 	if (self->_designLayer != NULL) {
 		V_EventDispatcher_removeEventListener(self->_designLayer, "layerPropertyChange", any_fn(self, (void *)UIComponent_layer_PropertyChange), false);
 	}
-	AS3_STORE_WB(DesignLayer *, self->_designLayer, param1);
+	AS3_STORE_FIELD(DesignLayer *, self, self->_designLayer, param1);
 	if (self->_designLayer != NULL) {
 		V_EventDispatcher_addEventListener(self->_designLayer, "layerPropertyChange", any_fn(self, (void *)UIComponent_layer_PropertyChange), false, 0, true);
 	}
@@ -1598,7 +1598,7 @@ As3List *UIComponent_get_tweeningProperties(UIComponent *self)
 void UIComponent_set_tweeningProperties(UIComponent *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_tweeningProperties, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_tweeningProperties, param1);
 }
 
 void *UIComponent_get_cursorManager(UIComponent *self)
@@ -1640,7 +1640,7 @@ void *UIComponent_get_focusManager(UIComponent *self)
 void UIComponent_set_focusManager(UIComponent *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_focusManager, param1);
+	AS3_STORE_FIELD(void *, self, self->_focusManager, param1);
 	V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_ADD_FOCUS_MANAGER, false, false));
 }
 
@@ -1671,19 +1671,19 @@ void *UIComponent_get_systemManager(UIComponent *self)
 		_loc1_ = DisplayObject_get_root((DisplayObject *)self);
 		if (!(((self->_systemManager != NULL) && V_ISystemManager_get_isProxy(self->_systemManager)))) {
 			if ((_loc1_ != NULL) && !(as3_is((void *)_loc1_, &Stage_class))) {
-				AS3_STORE_WB(void *, self->_systemManager, (void *)as3_as_ISystemManager((void *)_loc1_));
+				AS3_STORE_FIELD(void *, self, self->_systemManager, (void *)as3_as_ISystemManager((void *)_loc1_));
 			} else if (_loc1_ != NULL) {
-				AS3_STORE_WB(void *, self->_systemManager, (void *)as3_as_ISystemManager((void *)V_DisplayObjectContainer_getChildAt(((Stage *)as3_cast((void *)_loc1_, &Stage_class)), 0)));
+				AS3_STORE_FIELD(void *, self, self->_systemManager, (void *)as3_as_ISystemManager((void *)V_DisplayObjectContainer_getChildAt(((Stage *)as3_cast((void *)_loc1_, &Stage_class)), 0)));
 			} else {
 				_loc2_ = V_DisplayObject_get_parent(self);
 				while (_loc2_ != NULL) {
 					_loc3_ = (void *)as3_as_IUIComponent((void *)_loc2_);
 					if (_loc3_ != NULL) {
-						AS3_STORE_WB(void *, self->_systemManager, V_IUIComponent_get_systemManager(_loc3_));
+						AS3_STORE_FIELD(void *, self, self->_systemManager, V_IUIComponent_get_systemManager(_loc3_));
 						break;
 					}
 					if (as3_is_ISystemManager((void *)_loc2_)) {
-						AS3_STORE_WB(void *, self->_systemManager, (void *)as3_as_ISystemManager((void *)_loc2_));
+						AS3_STORE_FIELD(void *, self, self->_systemManager, (void *)as3_as_ISystemManager((void *)_loc2_));
 						break;
 					}
 					_loc2_ = V_DisplayObject_get_parent(_loc2_);
@@ -1699,7 +1699,7 @@ void *UIComponent_get_systemManager(UIComponent *self)
 void UIComponent_set_systemManager(UIComponent *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_systemManager, param1);
+	AS3_STORE_FIELD(void *, self, self->_systemManager, param1);
 	self->_systemManagerDirty = false;
 }
 
@@ -1795,7 +1795,7 @@ UIComponentDescriptor *UIComponent_get_descriptor(UIComponent *self)
 void UIComponent_set_descriptor(UIComponent *self, UIComponentDescriptor *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(UIComponentDescriptor *, self->_descriptor, param1);
+	AS3_STORE_FIELD(UIComponentDescriptor *, self, self->_descriptor, param1);
 }
 
 Any UIComponent_get_document(UIComponent *self)
@@ -1843,7 +1843,7 @@ const char *UIComponent_get_id(UIComponent *self)
 void UIComponent_set_id(UIComponent *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->_id, param1);
 }
 
 bool UIComponent_get_isDocument(UIComponent *self)
@@ -1924,7 +1924,7 @@ void UIComponent_set_moduleFactory(UIComponent *self, void *param1)
 		}
 		_loc3_++;
 	}
-	AS3_STORE_WB(void *, self->_moduleFactory, param1);
+	AS3_STORE_FIELD(void *, self, self->_moduleFactory, param1);
 	UIComponent_setDeferredStyles((UIComponent *)self);
 }
 
@@ -1964,7 +1964,7 @@ CSSStyleDeclaration *UIComponent_get_styleDeclaration(UIComponent *self)
 void UIComponent_set_styleDeclaration(UIComponent *self, CSSStyleDeclaration *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(CSSStyleDeclaration *, self->_styleDeclaration, param1);
+	AS3_STORE_FIELD(CSSStyleDeclaration *, self, self->_styleDeclaration, param1);
 }
 
 const char *UIComponent_get_cachePolicy(UIComponent *self)
@@ -1978,7 +1978,7 @@ void UIComponent_set_cachePolicy(UIComponent *self, const char *param1)
 {
 	AS3_SELF(self);
 	if (!as3_streq(self->_cachePolicy, param1)) {
-		AS3_STORE_WB(const char *, self->_cachePolicy, param1);
+		AS3_STORE_FIELD(const char *, self, self->_cachePolicy, param1);
 		if (as3_streq(param1, UIComponentCachePolicy_OFF)) {
 			self->cacheAsBitmap = false;
 		} else if (as3_streq(param1, UIComponentCachePolicy_ON)) {
@@ -2016,12 +2016,12 @@ void UIComponent_set_focusPane(UIComponent *self, Sprite *param1)
 		V_DisplayObjectContainer_addChild(self, (DisplayObject *)param1);
 		AS3_NN(Sprite *, param1)->x = 0;
 		AS3_NN(Sprite *, param1)->y = 0;
-		AS3_STORE_WB(Rectangle *, AS3_NN(Sprite *, param1)->scrollRect, NULL);
-		AS3_STORE_WB(Sprite *, self->_focusPane, param1);
+		AS3_STORE_FIELD(Rectangle *, AS3_NN(Sprite *, param1), AS3_NN(Sprite *, param1)->scrollRect, NULL);
+		AS3_STORE_FIELD(Sprite *, self, self->_focusPane, param1);
 	} else {
 		V_DisplayObjectContainer_removeChild(self, (DisplayObject *)self->_focusPane);
 		V_DisplayObject_set_mask((DisplayObject *)self->_focusPane, NULL);
-		AS3_STORE_WB(Sprite *, self->_focusPane, NULL);
+		AS3_STORE_FIELD(Sprite *, self, self->_focusPane, NULL);
 	}
 }
 
@@ -2436,7 +2436,7 @@ As3List *UIComponent_get_instanceIndices(UIComponent *self)
 void UIComponent_set_instanceIndices(UIComponent *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_instanceIndices, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_instanceIndices, param1);
 }
 
 void *UIComponent_get_repeater(UIComponent *self)
@@ -2456,7 +2456,7 @@ As3List *UIComponent_get_repeaters(UIComponent *self)
 void UIComponent_set_repeaters(UIComponent *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_repeaters, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_repeaters, param1);
 }
 
 int32_t UIComponent_get_repeaterIndex(UIComponent *self)
@@ -2476,7 +2476,7 @@ As3List *UIComponent_get_repeaterIndices(UIComponent *self)
 void UIComponent_set_repeaterIndices(UIComponent *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_repeaterIndices, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_repeaterIndices, param1);
 }
 
 const char *UIComponent_get_currentState(UIComponent *self)
@@ -2502,7 +2502,7 @@ const char *UIComponent_get_currentStateDeferred(UIComponent *self)
 void UIComponent_set_currentStateDeferred(UIComponent *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_currentStateDeferred, param1);
+	AS3_STORE_FIELD(const char *, self, self->_currentStateDeferred, param1);
 	if (param1 != NULL) {
 		UIComponent_invalidateProperties((UIComponent *)self);
 	}
@@ -2518,7 +2518,7 @@ As3List *UIComponent_get_states(UIComponent *self)
 void UIComponent_set_states(UIComponent *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_states, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_states, param1);
 }
 
 As3List *UIComponent_get_transitions(UIComponent *self)
@@ -2531,7 +2531,7 @@ As3List *UIComponent_get_transitions(UIComponent *self)
 void UIComponent_set_transitions(UIComponent *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_transitions, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_transitions, param1);
 }
 
 Number UIComponent_get_baselinePosition(UIComponent *self)
@@ -2576,7 +2576,7 @@ void UIComponent_set_flexContextMenu(UIComponent *self, void *param1)
 	if (self->_flexContextMenu != NULL) {
 		V_IFlexContextMenu_unsetContextMenu(self->_flexContextMenu, (InteractiveObject *)self);
 	}
-	AS3_STORE_WB(void *, self->_flexContextMenu, param1);
+	AS3_STORE_FIELD(void *, self, self->_flexContextMenu, param1);
 	if (param1 != NULL) {
 		V_IFlexContextMenu_setContextMenu(self->_flexContextMenu, (InteractiveObject *)self);
 	}
@@ -2617,7 +2617,7 @@ void UIComponent_set_toolTip(UIComponent *self, const char *param1)
 	const char *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = self->_toolTip;
-	AS3_STORE_WB(const char *, self->_toolTip, param1);
+	AS3_STORE_FIELD(const char *, self, self->_toolTip, param1);
 	ToolTipManager_registerToolTip((DisplayObject *)self, _loc2_, param1);
 	V_EventDispatcher_dispatchEvent(self, Event_new("toolTipChanged", false, false));
 }
@@ -2626,7 +2626,7 @@ const char *UIComponent_get_uid(UIComponent *self)
 {
 	AS3_SELF(self);
 	if (!(as3_str_truthy(self->_uid))) {
-		AS3_STORE_WB(const char *, self->_uid, FlexSprite_toString((FlexSprite *)self));
+		AS3_STORE_FIELD(const char *, self, self->_uid, FlexSprite_toString((FlexSprite *)self));
 	}
 	return self->_uid;
 	return NULL;
@@ -2635,7 +2635,7 @@ const char *UIComponent_get_uid(UIComponent *self)
 void UIComponent_set_uid(UIComponent *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_uid, param1);
+	AS3_STORE_FIELD(const char *, self, self->_uid, param1);
 }
 
 const char *UIComponent_get_indexedID(UIComponent *self)
@@ -2676,7 +2676,7 @@ Any UIComponent_get_automationDelegate(UIComponent *self)
 void UIComponent_set_automationDelegate(UIComponent *self, Any param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_automationDelegate, (void *)as3_as_IAutomationObject(any_to_inst(param1)));
+	AS3_STORE_FIELD(void *, self, self->_automationDelegate, (void *)as3_as_IAutomationObject(any_to_inst(param1)));
 }
 
 const char *UIComponent_get_automationName(UIComponent *self)
@@ -2695,7 +2695,7 @@ const char *UIComponent_get_automationName(UIComponent *self)
 void UIComponent_set_automationName(UIComponent *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_automationName, param1);
+	AS3_STORE_FIELD(const char *, self, self->_automationName, param1);
 }
 
 As3List *UIComponent_get_automationValue(UIComponent *self)
@@ -2733,7 +2733,7 @@ void UIComponent_set_errorString(UIComponent *self, const char *param1)
 	const char *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = self->_errorString;
-	AS3_STORE_WB(const char *, self->_errorString, param1);
+	AS3_STORE_FIELD(const char *, self, self->_errorString, param1);
 	ToolTipManager_registerErrorString((DisplayObject *)self, _loc2_, param1);
 	self->errorStringChanged = true;
 	UIComponent_invalidateProperties((UIComponent *)self);
@@ -2775,7 +2775,7 @@ const char *UIComponent_get_validationSubField(UIComponent *self)
 void UIComponent_set_validationSubField(UIComponent *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_validationSubField, param1);
+	AS3_STORE_FIELD(const char *, self, self->_validationSubField, param1);
 }
 
 DisplayObject *UIComponent_addChild(UIComponent *self, DisplayObject *param1)
@@ -2915,14 +2915,14 @@ void UIComponent_parentChanged(UIComponent *self, DisplayObjectContainer *param1
 {
 	AS3_SELF(self);
 	if (!(param1 != NULL)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, NULL);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, NULL);
 		self->_nestLevel = 0;
 	} else if (as3_is_IStyleClient((void *)param1)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, param1);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, param1);
 	} else if (as3_is_ISystemManager((void *)param1)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, param1);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, param1);
 	} else {
-		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, V_DisplayObject_get_parent(param1));
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, V_DisplayObject_get_parent(param1));
 	}
 	self->parentChangedFlag = true;
 }
@@ -3058,9 +3058,9 @@ void UIComponent_initializeRepeaterArrays(UIComponent *self, void *param1)
 {
 	AS3_SELF(self);
 	if ((((param1 != NULL) && (V_IRepeaterClient_get_instanceIndices(param1) != NULL)) && ((!(V_IRepeaterClient_get_isDocument(param1)) || !any_eq(any_obj(param1), AS3_NN(UIComponentDescriptor *, UIComponent_get_descriptor(self))->document)))) && !(self->_instanceIndices != NULL)) {
-		AS3_STORE_WB(As3List *, self->_instanceIndices, V_IRepeaterClient_get_instanceIndices(param1));
-		AS3_STORE_WB(As3List *, self->_repeaters, V_IRepeaterClient_get_repeaters(param1));
-		AS3_STORE_WB(As3List *, self->_repeaterIndices, V_IRepeaterClient_get_repeaterIndices(param1));
+		AS3_STORE_FIELD(As3List *, self, self->_instanceIndices, V_IRepeaterClient_get_instanceIndices(param1));
+		AS3_STORE_FIELD(As3List *, self, self->_repeaters, V_IRepeaterClient_get_repeaters(param1));
+		AS3_STORE_FIELD(As3List *, self, self->_repeaterIndices, V_IRepeaterClient_get_repeaterIndices(param1));
 	}
 }
 
@@ -3359,7 +3359,7 @@ void UIComponent_commitProperties(UIComponent *self)
 	} else {
 		if (self->_currentStateDeferred != NULL) {
 			_loc3_ = self->_currentStateDeferred;
-			AS3_STORE_WB(const char *, self->_currentStateDeferred, NULL);
+			AS3_STORE_FIELD(const char *, self, self->_currentStateDeferred, NULL);
 			UIComponent_set_currentState(self, _loc3_);
 		}
 		self->oldScaleX = V_DisplayObject_get_scaleX(self);
@@ -3714,7 +3714,7 @@ void UIComponent_validateMatrix(UIComponent *self)
 	if (self->_maintainProjectionCenter) {
 		_loc1_ = V_Transform_get_perspectiveProjection(DisplayObject_get_transform((DisplayObject *)self));
 		if (_loc1_ != NULL) {
-			AS3_STORE_WB(Point *, AS3_NN(PerspectiveProjection *, _loc1_)->projectionCenter, Point_alloc(((Number)(UIComponent_get_unscaledWidth(self)) / 2), ((Number)(UIComponent_get_unscaledHeight(self)) / 2)));
+			AS3_STORE_FIELD(Point *, AS3_NN(PerspectiveProjection *, _loc1_), AS3_NN(PerspectiveProjection *, _loc1_)->projectionCenter, Point_alloc(((Number)(UIComponent_get_unscaledWidth(self)) / 2), ((Number)(UIComponent_get_unscaledHeight(self)) / 2)));
 		}
 	}
 }
@@ -3729,7 +3729,7 @@ void UIComponent_validateDisplayList(UIComponent *self)
 	_loc1_ = NULL;
 	_loc2_ = NAN;
 	_loc3_ = NAN;
-	AS3_STORE_WB(const char *, self->oldLayoutDirection, UIComponent_get_layoutDirection(self));
+	AS3_STORE_FIELD(const char *, self, self->oldLayoutDirection, UIComponent_get_layoutDirection(self));
 	if (self->invalidateDisplayListFlag) {
 		_loc1_ = (void *)as3_as_ISystemManager((void *)V_DisplayObject_get_parent(self));
 		if (_loc1_ != NULL) {
@@ -4145,7 +4145,7 @@ void UIComponent_drawFocus(UIComponent *self, bool param1)
 		}
 		if (!(_loc2_ != NULL)) {
 			_loc2_ = ((DisplayObject *)any_to_obj(as3_newv(_loc5_, 0, NULL)));
-			AS3_STORE_WB(const char *, AS3_NN(DisplayObject *, _loc2_)->name, "focus");
+			AS3_STORE_FIELD(const char *, AS3_NN(DisplayObject *, _loc2_), AS3_NN(DisplayObject *, _loc2_)->name, "focus");
 			V_DisplayObjectContainer_addChild(_loc3_, _loc2_);
 		}
 		if (as3_is_ILayoutManagerClient((void *)_loc2_)) {
@@ -4350,7 +4350,7 @@ void UIComponent_setCurrentState(UIComponent *self, const char *param1, bool par
 	AS3_SELF(self);
 	param1 = (UIComponent_isBaseState((UIComponent *)self, param1) ? UIComponent_getDefaultState((UIComponent *)self) : param1);
 	if (!as3_streq(param1, UIComponent_get_currentState(self)) && !((UIComponent_isBaseState((UIComponent *)self, param1) && UIComponent_isBaseState((UIComponent *)self, UIComponent_get_currentState(self))))) {
-		AS3_STORE_WB(const char *, self->requestedCurrentState, param1);
+		AS3_STORE_FIELD(const char *, self, self->requestedCurrentState, param1);
 		self->playStateTransition = ((as3_is_IStateClient2((void *)self) && UIComponent_isBaseState((UIComponent *)self, UIComponent_get_currentState(self))) ? false : param2);
 		if (UIComponent_get_initialized(self)) {
 			UIComponent_commitCurrentState((UIComponent *)self);
@@ -4415,15 +4415,15 @@ void UIComponent_commitCurrentState(UIComponent *self)
 	}
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, StateChangeEvent_CURRENT_STATE_CHANGING)) {
 		_loc3_ = StateChangeEvent_new(StateChangeEvent_CURRENT_STATE_CHANGING, false, false, NULL, NULL);
-		AS3_STORE_WB(const char *, AS3_NN(StateChangeEvent *, _loc3_)->oldState, _loc4_);
-		AS3_STORE_WB(const char *, AS3_NN(StateChangeEvent *, _loc3_)->newState, (as3_str_truthy(self->requestedCurrentState) ? self->requestedCurrentState : ""));
+		AS3_STORE_FIELD(const char *, AS3_NN(StateChangeEvent *, _loc3_), AS3_NN(StateChangeEvent *, _loc3_)->oldState, _loc4_);
+		AS3_STORE_FIELD(const char *, AS3_NN(StateChangeEvent *, _loc3_), AS3_NN(StateChangeEvent *, _loc3_)->newState, (as3_str_truthy(self->requestedCurrentState) ? self->requestedCurrentState : ""));
 		V_EventDispatcher_dispatchEvent(self, (Event *)_loc3_);
 	}
 	if (UIComponent_isBaseState((UIComponent *)self, self->_currentState) && EventDispatcher_hasEventListener((EventDispatcher *)self, FlexEvent_EXIT_STATE)) {
 		V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_EXIT_STATE, false, false));
 	}
 	UIComponent_removeState((UIComponent *)self, self->_currentState, _loc2_);
-	AS3_STORE_WB(const char *, self->_currentState, self->requestedCurrentState);
+	AS3_STORE_FIELD(const char *, self, self->_currentState, self->requestedCurrentState);
 	UIComponent_stateChanged((UIComponent *)self, _loc4_, self->_currentState, true);
 	if (UIComponent_isBaseState((UIComponent *)self, UIComponent_get_currentState(self))) {
 		if (EventDispatcher_hasEventListener((EventDispatcher *)self, FlexEvent_ENTER_STATE)) {
@@ -4434,15 +4434,15 @@ void UIComponent_commitCurrentState(UIComponent *self)
 	}
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, StateChangeEvent_CURRENT_STATE_CHANGE)) {
 		_loc3_ = StateChangeEvent_new(StateChangeEvent_CURRENT_STATE_CHANGE, false, false, NULL, NULL);
-		AS3_STORE_WB(const char *, AS3_NN(StateChangeEvent *, _loc3_)->oldState, _loc4_);
-		AS3_STORE_WB(const char *, AS3_NN(StateChangeEvent *, _loc3_)->newState, (as3_str_truthy(self->_currentState) ? self->_currentState : ""));
+		AS3_STORE_FIELD(const char *, AS3_NN(StateChangeEvent *, _loc3_), AS3_NN(StateChangeEvent *, _loc3_)->oldState, _loc4_);
+		AS3_STORE_FIELD(const char *, AS3_NN(StateChangeEvent *, _loc3_), AS3_NN(StateChangeEvent *, _loc3_)->newState, (as3_str_truthy(self->_currentState) ? self->_currentState : ""));
 		V_EventDispatcher_dispatchEvent(self, (Event *)_loc3_);
 	}
 	if (_loc1_ != NULL) {
 		V_ILayoutManager_validateNow(UIComponentGlobals_layoutManager);
-		AS3_STORE_WB(Transition *, self->_currentTransition, _loc1_);
-		AS3_STORE_WB(const char *, self->transitionFromState, _loc4_);
-		AS3_STORE_WB(const char *, self->transitionToState, self->_currentState);
+		AS3_STORE_FIELD(Transition *, self, self->_currentTransition, _loc1_);
+		AS3_STORE_FIELD(const char *, self, self->transitionFromState, _loc4_);
+		AS3_STORE_FIELD(const char *, self, self->transitionToState, self->_currentState);
 		V_IEventDispatcher_addEventListener(AS3_NN(Transition *, _loc1_)->effect, EffectEvent_EFFECT_END, any_fn(self, (void *)UIComponent_transition_effectEndHandler), false, 0, false);
 		V_IEffect_play(AS3_NN(Transition *, _loc1_)->effect, NULL, false);
 		if (!(isnan(_loc6_)) && (V_IEffect_get_duration(AS3_NN(Transition *, _loc1_)->effect) != 0)) {
@@ -4482,7 +4482,7 @@ Number UIComponent_getTotalDuration(UIComponent *self, void *param1)
 void UIComponent_transition_effectEndHandler(UIComponent *self, EffectEvent *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Transition *, self->_currentTransition, NULL);
+	AS3_STORE_FIELD(Transition *, self, self->_currentTransition, NULL);
 }
 
 State *UIComponent_getState(UIComponent *self, const char *param1, bool param2)
@@ -4806,7 +4806,7 @@ void UIComponent_notifyStyleChangeInChildren(UIComponent *self, const char *para
 	void *_t1;
 	AS3_SELF(self);
 	_loc5_ = NULL;
-	AS3_STORE_WB(UITextFormat *, self->cachedTextFormat, NULL);
+	AS3_STORE_FIELD(UITextFormat *, self, self->cachedTextFormat, NULL);
 	_loc3_ = V_DisplayObjectContainer_get_numChildren(self);
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
@@ -4944,10 +4944,10 @@ UITextFormat *UIComponent_determineTextFormatFromStyles(UIComponent *self)
 		} else if (as3_streq(_loc3_, "end")) {
 			_loc3_ = TextFormatAlign_RIGHT;
 		}
-		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->align, _loc3_);
+		AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->align, _loc3_);
 		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->bold, any_bool(as3_streq(any_to_str(dyn_get_site(&_dx51, &UIComponent_class, self->_inheritingStyles, "fontWeight")), "bold")));
 		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->color, (UIComponent_get_enabled(self) ? dyn_get_site(&_dx52, &UIComponent_class, self->_inheritingStyles, "color") : dyn_get_site(&_dx53, &UIComponent_class, self->_inheritingStyles, "disabledColor")));
-		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->font, _loc2_);
+		AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->font, _loc2_);
 		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->indent, dyn_get_site(&_dx54, &UIComponent_class, self->_inheritingStyles, "textIndent"));
 		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->italic, any_bool(as3_streq(any_to_str(dyn_get_site(&_dx55, &UIComponent_class, self->_inheritingStyles, "fontStyle")), "italic")));
 		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->kerning, dyn_get_site(&_dx56, &UIComponent_class, self->_inheritingStyles, "kerning"));
@@ -4957,16 +4957,16 @@ UITextFormat *UIComponent_determineTextFormatFromStyles(UIComponent *self)
 		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->rightMargin, dyn_get_site(&_dx60, &UIComponent_class, self->_nonInheritingStyles, "paddingRight"));
 		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->size, dyn_get_site(&_dx61, &UIComponent_class, self->_inheritingStyles, "fontSize"));
 		AS3_STORE_WB_ANY(AS3_NN(UITextFormat *, _loc1_)->underline, any_bool(as3_streq(any_to_str(dyn_get_site(&_dx62, &UIComponent_class, self->_nonInheritingStyles, "textDecoration")), "underline")));
-		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->antiAliasType, any_coerce_str(dyn_get_site(&_dx63, &UIComponent_class, self->_inheritingStyles, "fontAntiAliasType")));
-		AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->gridFitType, any_coerce_str(dyn_get_site(&_dx64, &UIComponent_class, self->_inheritingStyles, "fontGridFitType")));
+		AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->antiAliasType, any_coerce_str(dyn_get_site(&_dx63, &UIComponent_class, self->_inheritingStyles, "fontAntiAliasType")));
+		AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->gridFitType, any_coerce_str(dyn_get_site(&_dx64, &UIComponent_class, self->_inheritingStyles, "fontGridFitType")));
 		AS3_NN(UITextFormat *, _loc1_)->sharpness = any_to_num(dyn_get_site(&_dx65, &UIComponent_class, self->_inheritingStyles, "fontSharpness"));
 		AS3_NN(UITextFormat *, _loc1_)->thickness = any_to_num(dyn_get_site(&_dx66, &UIComponent_class, self->_inheritingStyles, "fontThickness"));
 		AS3_NN(UITextFormat *, _loc1_)->useFTE = (as3_streq(UIComponent_getTextFieldClassName((UIComponent *)self), "mx.core::UIFTETextField") || as3_streq(UIComponent_getTextInputClassName((UIComponent *)self), "mx.controls::MXFTETextInput"));
 		if (AS3_NN(UITextFormat *, _loc1_)->useFTE) {
-			AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->direction, any_coerce_str(dyn_get_site(&_dx67, &UIComponent_class, self->_inheritingStyles, "direction")));
-			AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->locale, any_coerce_str(dyn_get_site(&_dx68, &UIComponent_class, self->_inheritingStyles, "locale")));
+			AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->direction, any_coerce_str(dyn_get_site(&_dx67, &UIComponent_class, self->_inheritingStyles, "direction")));
+			AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->locale, any_coerce_str(dyn_get_site(&_dx68, &UIComponent_class, self->_inheritingStyles, "locale")));
 		}
-		AS3_STORE_WB(UITextFormat *, self->cachedTextFormat, _loc1_);
+		AS3_STORE_FIELD(UITextFormat *, self, self->cachedTextFormat, _loc1_);
 	}
 	return _loc1_;
 	return NULL;
@@ -5003,7 +5003,7 @@ void UIComponent_addOverlay(UIComponent *self, uint32_t param1, RoundedRectangle
 	AS3_SELF(self);
 	if (!(self->effectOverlay != NULL)) {
 		self->effectOverlayColor = param1;
-		AS3_STORE_WB(UIComponent *, self->effectOverlay, UIComponent_new());
+		AS3_STORE_FIELD(UIComponent *, self, self->effectOverlay, UIComponent_new());
 		AS3_STORE_WB(const char *, AS3_NN(UIComponent *, self->effectOverlay)->name, "overlay");
 		UIComponent_set_$visible(self->effectOverlay, true);
 		UIComponent_fillOverlay((UIComponent *)self, self->effectOverlay, param1, param2);
@@ -5049,7 +5049,7 @@ void UIComponent_removeOverlay(UIComponent *self)
 		if (SUPER(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self, "overlay")) != NULL) {
 			UIComponent_$removeChild((UIComponent *)self, (DisplayObject *)self->effectOverlay);
 		}
-		AS3_STORE_WB(UIComponent *, self->effectOverlay, NULL);
+		AS3_STORE_FIELD(UIComponent *, self, self->effectOverlay, NULL);
 	}
 }
 
@@ -5123,7 +5123,7 @@ void UIComponent_updateCompleteHandler(UIComponent *self, FlexEvent *param1)
 	AS3_SELF(self);
 	V_IEventDispatcher_removeEventListener(UIComponentGlobals_layoutManager, FlexEvent_UPDATE_COMPLETE, any_fn(self, (void *)UIComponent_updateCompleteHandler), false);
 	UIComponent_processEffectFinished((UIComponent *)self, self->_endingEffectInstances);
-	AS3_STORE_WB(As3List *, self->_endingEffectInstances, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_endingEffectInstances, List_new());
 }
 
 void UIComponent_processEffectFinished(UIComponent *self, As3List *param1)
@@ -5378,7 +5378,7 @@ void UIComponent_callLaterDispatcher2(UIComponent *self, Event *param1)
 		self->listeningForRender = false;
 	}
 	_loc3_ = self->methodQueue;
-	AS3_STORE_WB(As3List *, self->methodQueue, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->methodQueue, List_new());
 	_loc4_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
@@ -5577,8 +5577,8 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 	_loc4_ = NULL;
 	_loc5_ = 0;
 	if (self->errorObjectArray == NULL) {
-		AS3_STORE_WB(As3List *, self->errorObjectArray, List_new());
-		AS3_STORE_WB(As3List *, self->errorArray, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->errorObjectArray, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->errorArray, List_new());
 	}
 	_loc2_ = List_indexOf(AS3_NN(As3List *, self->errorObjectArray), AS3_NN(ValidationResultEvent *, param1)->target);
 	if (as3_streq(AS3_NN(ValidationResultEvent *, param1)->type, ValidationResultEvent_VALID)) {
@@ -5716,7 +5716,7 @@ Any UIComponent_createInFontContext(UIComponent *self, const void *param1)
 			param1 = any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)(ApplicationDomain_get_currentDomain()), _loc7_));
 		}
 	}
-	AS3_STORE_WB(void *, self->oldEmbeddedFontContext, UIComponent_getFontContext((UIComponent *)self, _loc2_, _loc5_, _loc6_, any_bool(as3_streq(_loc7_, "mx.core::UIFTETextField"))));
+	AS3_STORE_FIELD(void *, self, self->oldEmbeddedFontContext, UIComponent_getFontContext((UIComponent *)self, _loc2_, _loc5_, _loc6_, any_bool(as3_streq(_loc7_, "mx.core::UIFTETextField"))));
 	_loc8_ = ((self->oldEmbeddedFontContext != NULL) ? self->oldEmbeddedFontContext : UIComponent_get_moduleFactory(self));
 	_loc9_ = UIComponent_createInModuleContext((UIComponent *)self, _loc8_, _loc7_);
 	if (any_is_null(_loc9_)) {
@@ -5987,7 +5987,7 @@ void UIComponent_initAdvancedLayoutFeatures(UIComponent *self)
 	AdvancedLayoutFeatures_set_layoutY(_loc1_, V_DisplayObject_get_y(self));
 	AdvancedLayoutFeatures_set_layoutZ(_loc1_, V_DisplayObject_get_z(self));
 	AdvancedLayoutFeatures_set_layoutWidth(_loc1_, V_DisplayObject_get_width(self));
-	AS3_STORE_WB(AdvancedLayoutFeatures *, self->_layoutFeatures, _loc1_);
+	AS3_STORE_FIELD(AdvancedLayoutFeatures *, self, self->_layoutFeatures, _loc1_);
 	UIComponent_invalidateTransform((UIComponent *)self);
 }
 
@@ -6004,7 +6004,7 @@ void UIComponent_setTransform(UIComponent *self, Transform *param1)
 	if (_loc3_ != NULL) {
 		mx_geom_Transform_set_target(_loc3_, (void *)self);
 	}
-	AS3_STORE_WB(Transform *, self->_transform, param1);
+	AS3_STORE_FIELD(Transform *, self, self->_transform, param1);
 }
 
 Transform *UIComponent_get_$transform(UIComponent *self)

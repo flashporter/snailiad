@@ -410,7 +410,7 @@ UITextField *UITextField_new(void)
 	TextField_fields((TextField *)self);
 	self->invalidateDisplayListFlag = true;
 	self->styleChangedFlag = true;
-	AS3_STORE_WB(const char *, self->explicitHTMLText, NULL);
+	AS3_STORE_FIELD(const char *, self, self->explicitHTMLText, NULL);
 	self->explicitColor = 4294967295u;
 	self->mirror = false;
 	self->_x = 0;
@@ -419,7 +419,7 @@ UITextField *UITextField_new(void)
 	self->_explicitHeight = NAN;
 	self->_explicitWidth = NAN;
 	self->_ignorePadding = true;
-	AS3_STORE_WB(const char *, self->_imeMode, NULL);
+	AS3_STORE_FIELD(const char *, self, self->_imeMode, NULL);
 	self->_includeInLayout = true;
 	self->_initialized = false;
 	self->_nestLevel = 0;
@@ -432,7 +432,7 @@ UITextField *UITextField_new(void)
 
 void UITextField_ctor(UITextField *self)
 {
-	AS3_STORE_WB(void *, self->resourceManager, ResourceManager_getInstance());
+	AS3_STORE_FIELD(void *, self, self->resourceManager, ResourceManager_getInstance());
 	AS3_STORE_WB_ANY(self->_inheritingStyles, (*((StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), &StyleProtoChain_STYLE_UNINITIALIZED)));
 	AS3_STORE_WB_ANY(self->_nonInheritingStyles, (*((StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), &StyleProtoChain_STYLE_UNINITIALIZED)));
 	SUPER(FlexTextField_ctor((FlexTextField *)self));
@@ -517,7 +517,7 @@ void UITextField_set_htmlText(UITextField *self, const char *param1)
 		TextField_set_defaultTextFormat((TextField *)self, self->cachedTextFormat);
 	}
 	TextField_set_htmlText((TextField *)self, param1);
-	AS3_STORE_WB(const char *, self->explicitHTMLText, param1);
+	AS3_STORE_FIELD(const char *, self, self->explicitHTMLText, param1);
 	if (self->invalidateDisplayListFlag) {
 		UITextField_validateNow((UITextField *)self);
 	}
@@ -540,7 +540,7 @@ void UITextField_set_text(UITextField *self, const char *param1)
 		return;
 	}
 	TextField_set_text((TextField *)self, param1);
-	AS3_STORE_WB(const char *, self->explicitHTMLText, NULL);
+	AS3_STORE_FIELD(const char *, self, self->explicitHTMLText, NULL);
 	if (self->invalidateDisplayListFlag) {
 		UITextField_validateNow((UITextField *)self);
 	}
@@ -562,7 +562,7 @@ Any UITextField_get_automationDelegate(UITextField *self)
 void UITextField_set_automationDelegate(UITextField *self, Any param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_automationDelegate, (void *)as3_as_IAutomationObject(any_to_inst(param1)));
+	AS3_STORE_FIELD(void *, self, self->_automationDelegate, (void *)as3_as_IAutomationObject(any_to_inst(param1)));
 }
 
 const char *UITextField_get_automationName(UITextField *self)
@@ -581,7 +581,7 @@ const char *UITextField_get_automationName(UITextField *self)
 void UITextField_set_automationName(UITextField *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_automationName, param1);
+	AS3_STORE_FIELD(const char *, self, self->_automationName, param1);
 }
 
 As3List *UITextField_get_automationValue(UITextField *self)
@@ -775,7 +775,7 @@ const char *UITextField_get_imeMode(UITextField *self)
 void UITextField_set_imeMode(UITextField *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_imeMode, param1);
+	AS3_STORE_FIELD(const char *, self, self->_imeMode, param1);
 }
 
 bool UITextField_get_includeInLayout(UITextField *self)
@@ -933,7 +933,7 @@ void *UITextField_get_moduleFactory(UITextField *self)
 void UITextField_set_moduleFactory(UITextField *self, void *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(void *, self->_moduleFactory, param1);
+	AS3_STORE_FIELD(void *, self, self->_moduleFactory, param1);
 }
 
 int32_t UITextField_get_nestLevel(UITextField *self)
@@ -1093,7 +1093,7 @@ void UITextField_set_toolTip(UITextField *self, const char *param1)
 	const char *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = self->_toolTip;
-	AS3_STORE_WB(const char *, self->_toolTip, param1);
+	AS3_STORE_FIELD(const char *, self, self->_toolTip, param1);
 	ToolTipManager_registerToolTip((DisplayObject *)self, _loc2_, param1);
 }
 
@@ -1185,8 +1185,8 @@ UITextFormat *UITextField_getUITextFormat(UITextField *self)
 	_loc1_ = UITextFormat_new(UITextField_creatingSystemManager((UITextField *)self), NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 	UITextFormat_set_moduleFactory(_loc1_, UITextField_get_moduleFactory(self));
 	UITextFormat_copyFrom((UITextFormat *)_loc1_, TextField_getTextFormat((TextField *)self, (-1), (-1)));
-	AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->antiAliasType, self->antiAliasType);
-	AS3_STORE_WB(const char *, AS3_NN(UITextFormat *, _loc1_)->gridFitType, self->gridFitType);
+	AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->antiAliasType, self->antiAliasType);
+	AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->gridFitType, self->gridFitType);
 	AS3_NN(UITextFormat *, _loc1_)->sharpness = self->sharpness;
 	AS3_NN(UITextFormat *, _loc1_)->thickness = self->thickness;
 	return _loc1_;
@@ -1236,14 +1236,14 @@ void UITextField_parentChanged(UITextField *self, DisplayObjectContainer *param1
 {
 	AS3_SELF(self);
 	if (!(param1 != NULL)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, NULL);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, NULL);
 		self->_nestLevel = 0;
 	} else if (as3_is_IStyleClient((void *)param1)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, param1);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, param1);
 	} else if (as3_is((void *)param1, &SystemManager_class)) {
-		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, param1);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, param1);
 	} else {
-		AS3_STORE_WB(DisplayObjectContainer *, self->_parent, V_DisplayObject_get_parent(param1));
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, V_DisplayObject_get_parent(param1));
 	}
 }
 
@@ -1299,8 +1299,8 @@ void UITextField_validateNow(UITextField *self)
 			self->embedFonts = any_to_bool(UITextField_getStyle((UITextField *)self, "embedFonts"));
 		}
 		if (!any_eq(UITextField_getStyle((UITextField *)self, "fontAntiAliasType"), ANY_UNDEF)) {
-			AS3_STORE_WB(const char *, self->antiAliasType, any_coerce_str(UITextField_getStyle((UITextField *)self, "fontAntiAliasType")));
-			AS3_STORE_WB(const char *, self->gridFitType, any_coerce_str(UITextField_getStyle((UITextField *)self, "fontGridFitType")));
+			AS3_STORE_FIELD(const char *, self, self->antiAliasType, any_coerce_str(UITextField_getStyle((UITextField *)self, "fontAntiAliasType")));
+			AS3_STORE_FIELD(const char *, self, self->gridFitType, any_coerce_str(UITextField_getStyle((UITextField *)self, "fontGridFitType")));
 			self->sharpness = any_to_num(UITextField_getStyle((UITextField *)self, "fontSharpness"));
 			self->thickness = any_to_num(UITextField_getStyle((UITextField *)self, "fontThickness"));
 		}
@@ -1352,7 +1352,7 @@ TextFormat *UITextField_getTextStyles(UITextField *self)
 	} else if (as3_streq(_loc2_, "justify") && as3_streq(_loc3_, "rtl")) {
 		_loc2_ = TextFormatAlign_RIGHT;
 	}
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc1_)->align, _loc2_);
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc1_), AS3_NN(TextFormat *, _loc1_)->align, _loc2_);
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->bold, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "fontWeight")), "bold")));
 	if (UITextField_get_enabled(self)) {
 		if (self->explicitColor == StyleManager_NOT_A_COLOR) {
@@ -1363,7 +1363,7 @@ TextFormat *UITextField_getTextStyles(UITextField *self)
 	} else {
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->color, UITextField_getStyle((UITextField *)self, "disabledColor"));
 	}
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc1_)->font, (_t1 = any_coerce_str(UITextField_getStyle((UITextField *)self, "fontFamily")), StringUtil_trimArrayElements(_t1, ",")));
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc1_), AS3_NN(TextFormat *, _loc1_)->font, (_t1 = any_coerce_str(UITextField_getStyle((UITextField *)self, "fontFamily")), StringUtil_trimArrayElements(_t1, ",")));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->indent, UITextField_getStyle((UITextField *)self, "textIndent"));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->italic, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "fontStyle")), "italic")));
 	_loc4_ = UITextField_getStyle((UITextField *)self, "kerning");
@@ -1379,7 +1379,7 @@ TextFormat *UITextField_getTextStyles(UITextField *self)
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->rightMargin, (UITextField_get_ignorePadding(self) ? any_num(0) : UITextField_getStyle((UITextField *)self, "paddingRight")));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->size, UITextField_getStyle((UITextField *)self, "fontSize"));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->underline, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "textDecoration")), "underline")));
-	AS3_STORE_WB(TextFormat *, self->cachedTextFormat, _loc1_);
+	AS3_STORE_FIELD(TextFormat *, self, self->cachedTextFormat, _loc1_);
 	return _loc1_;
 	return NULL;
 }
@@ -1422,7 +1422,7 @@ bool UITextField_truncateToFit(UITextField *self, const char *param1)
 	}
 	UITextField_validateNow((UITextField *)self);
 	_loc2_ = TextField_get_text((TextField *)self);
-	AS3_STORE_WB(const char *, self->untruncatedText, _loc2_);
+	AS3_STORE_FIELD(const char *, self, self->untruncatedText, _loc2_);
 	_loc3_ = V_DisplayObject_get_width(self);
 	if (!as3_streq(_loc2_, "") && ((TextField_get_textWidth((TextField *)self) + UITextField_TEXT_WIDTH_PADDING) > (_loc3_ + 1e-14))) {
 		_loc4_ = (TextField_set_text((TextField *)self, _loc2_), _loc2_);
@@ -1440,7 +1440,7 @@ bool UITextField_truncateToFit(UITextField *self, const char *param1)
 void UITextField_changeHandler(UITextField *self, Event *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->explicitHTMLText, NULL);
+	AS3_STORE_FIELD(const char *, self, self->explicitHTMLText, NULL);
 }
 
 void UITextField_textFieldStyleChangeHandler(UITextField *self, Event *param1)
@@ -1478,7 +1478,7 @@ DisplayObjectContainer *UITextField_get_owner(UITextField *self)
 void UITextField_set_owner(UITextField *self, DisplayObjectContainer *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(DisplayObjectContainer *, self->_owner, param1);
+	AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_owner, param1);
 }
 
 void *UITextField_creatingSystemManager(UITextField *self)

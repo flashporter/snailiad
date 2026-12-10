@@ -27,8 +27,8 @@ void ResourceBundle_ctor(ResourceBundle *self, const char *param1, const char *p
 {
 	AS3_STORE_WB_ANY(self->_content, any_obj(Dict_new()));
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->_locale, param1);
-	AS3_STORE_WB(const char *, self->_bundleName, param2);
+	AS3_STORE_FIELD(const char *, self, self->_locale, param1);
+	AS3_STORE_FIELD(const char *, self, self->_bundleName, param2);
 	AS3_STORE_WB_ANY(self->_content, ResourceBundle_getContent((ResourceBundle *)self));
 }
 

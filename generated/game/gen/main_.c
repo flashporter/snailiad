@@ -107,7 +107,7 @@ main_ *main__new(void)
 	InteractiveObject_fields((InteractiveObject *)self);
 	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
 	Sprite_fields((Sprite *)self);
-	AS3_STORE_WB(const char *, self->junk, "FlxGame_junk");
+	AS3_STORE_FIELD(const char *, self, self->junk, "FlxGame_junk");
 	self->_elapsed = NAN;
 	self->_soundTrayTimer = NAN;
 	main__ctor(self);
@@ -127,7 +127,7 @@ void main__ctor(main_ *self)
 		_loc2_ = 240;
 		_loc3_ = 2;
 		SUPER(FlxGame_ctor((FlxGame *)self, _loc1_, _loc2_, &PlayState_class, _loc3_));
-		AS3_STORE_WB(FlxGroup *, self->pause, (FlxGroup *)PauseLayer_new());
+		AS3_STORE_FIELD(FlxGroup *, self, self->pause, (FlxGroup *)PauseLayer_new());
 		FlxState_bgColor = 4278190080u;
 		FlxG_set_framerate(120);
 		FlxG_showBounds = false;

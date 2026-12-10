@@ -72,7 +72,7 @@ EnemyBalloonGenerator *EnemyBalloonGenerator_new(int32_t param1, int32_t param2)
 
 void EnemyBalloonGenerator_ctor(EnemyBalloonGenerator *self, int32_t param1, int32_t param2)
 {
-	AS3_STORE_WB(As3List *, self->TIMEOUTS, List_ofNums(_table14, 60));
+	AS3_STORE_FIELD(As3List *, self, self->TIMEOUTS, List_ofNums(_table14, 60));
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 9999, 0, 0, false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->visible = false;

@@ -31,7 +31,7 @@ ContextMenuItem *ContextMenuItem_new(const char *caption, bool separatorBefore, 
 void ContextMenuItem_ctor(ContextMenuItem *self, const char *caption, bool separatorBefore, bool enabled, bool visible)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(const char *, self->caption, caption);
+	AS3_STORE_FIELD(const char *, self, self->caption, caption);
 	self->separatorBefore = separatorBefore;
 	self->enabled = enabled;
 	self->visible = visible;

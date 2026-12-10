@@ -25,7 +25,7 @@ LayoutBase *LayoutBase_new(void)
 	self->_horizontalScrollPosition = 0;
 	self->_verticalScrollPosition = 0;
 	self->_clipAndEnableScrolling = false;
-	AS3_STORE_WB(void *, self->_typicalLayoutElement, NULL);
+	AS3_STORE_FIELD(void *, self, self->_typicalLayoutElement, NULL);
 	self->dragScrollRegionSizeHorizontal = 20;
 	self->dragScrollRegionSizeVertical = 20;
 	self->dragScrollSpeed = 5;
@@ -55,7 +55,7 @@ void LayoutBase_set_target(LayoutBase *self, GroupBase *param1)
 		return;
 	}
 	LayoutBase_clearVirtualLayoutCache((LayoutBase *)self);
-	AS3_STORE_WB(GroupBase *, self->_target, param1);
+	AS3_STORE_FIELD(GroupBase *, self, self->_target, param1);
 }
 
 bool LayoutBase_get_useVirtualLayout(LayoutBase *self)
@@ -145,7 +145,7 @@ void *LayoutBase_get_typicalLayoutElement(LayoutBase *self)
 {
 	AS3_SELF(self);
 	if ((!(self->_typicalLayoutElement != NULL) && (LayoutBase_get_target(self) != NULL)) && (V_GroupBase_get_numElements(LayoutBase_get_target(self)) > 0)) {
-		AS3_STORE_WB(void *, self->_typicalLayoutElement, V_GroupBase_getElementAt(LayoutBase_get_target(self), 0));
+		AS3_STORE_FIELD(void *, self, self->_typicalLayoutElement, V_GroupBase_getElementAt(LayoutBase_get_target(self), 0));
 	}
 	return self->_typicalLayoutElement;
 	return NULL;
@@ -158,7 +158,7 @@ void LayoutBase_set_typicalLayoutElement(LayoutBase *self, void *param1)
 	if (self->_typicalLayoutElement == param1) {
 		return;
 	}
-	AS3_STORE_WB(void *, self->_typicalLayoutElement, param1);
+	AS3_STORE_FIELD(void *, self, self->_typicalLayoutElement, param1);
 	_loc2_ = LayoutBase_get_target(self);
 	if (_loc2_ != NULL) {
 		V_UIComponent_invalidateSize(_loc2_);
@@ -181,7 +181,7 @@ void LayoutBase_set_dropIndicator(LayoutBase *self, DisplayObject *param1)
 	if (self->_dropIndicator != NULL) {
 		DisplayLayer_removeDisplayObject((DisplayLayer *)(GroupBase_get_overlay(LayoutBase_get_target(self))), self->_dropIndicator);
 	}
-	AS3_STORE_WB(DisplayObject *, self->_dropIndicator, param1);
+	AS3_STORE_FIELD(DisplayObject *, self, self->_dropIndicator, param1);
 	if (self->_dropIndicator != NULL) {
 		AS3_NN(DisplayObject *, self->_dropIndicator)->visible = false;
 		DisplayLayer_addDisplayObject((DisplayLayer *)(GroupBase_get_overlay(LayoutBase_get_target(self))), self->_dropIndicator, OverlayDepth_DROP_INDICATOR);
@@ -583,8 +583,8 @@ DropLocation *LayoutBase_calculateDropLocation(LayoutBase *self, DragEvent *para
 		return NULL;
 	}
 	_loc4_ = DropLocation_new();
-	AS3_STORE_WB(DragEvent *, AS3_NN(DropLocation *, _loc4_)->dragEvent, param1);
-	AS3_STORE_WB(Point *, AS3_NN(DropLocation *, _loc4_)->dropPoint, _loc2_);
+	AS3_STORE_FIELD(DragEvent *, AS3_NN(DropLocation *, _loc4_), AS3_NN(DropLocation *, _loc4_)->dragEvent, param1);
+	AS3_STORE_FIELD(Point *, AS3_NN(DropLocation *, _loc4_), AS3_NN(DropLocation *, _loc4_)->dropPoint, _loc2_);
 	AS3_NN(DropLocation *, _loc4_)->dropIndex = _loc3_;
 	return _loc4_;
 	return NULL;
@@ -606,9 +606,9 @@ void LayoutBase_showDropIndicator(LayoutBase *self, DropLocation *param1)
 	if (self->_dragScrollTimer != NULL) {
 		_loc2_ = AS3_INT((Timer_get_currentCount(self->_dragScrollTimer) * Timer_get_delay(self->_dragScrollTimer)));
 	}
-	AS3_STORE_WB(Point *, self->_dragScrollDelta, LayoutBase_calculateDragScrollDelta((LayoutBase *)self, param1, _loc2_));
+	AS3_STORE_FIELD(Point *, self, self->_dragScrollDelta, LayoutBase_calculateDragScrollDelta((LayoutBase *)self, param1, _loc2_));
 	if (self->_dragScrollDelta != NULL) {
-		AS3_STORE_WB(DragEvent *, self->_dragScrollEvent, AS3_NN(DropLocation *, param1)->dragEvent);
+		AS3_STORE_FIELD(DragEvent *, self, self->_dragScrollEvent, AS3_NN(DropLocation *, param1)->dragEvent);
 		if (!(LayoutBase_dragScrollingInProgress((LayoutBase *)self))) {
 			LayoutBase_startDragScrolling((LayoutBase *)self);
 			return;
@@ -744,7 +744,7 @@ void LayoutBase_startDragScrolling(LayoutBase *self)
 	if (self->_dragScrollTimer != NULL) {
 		return;
 	}
-	AS3_STORE_WB(Timer *, self->_dragScrollTimer, Timer_new(self->dragScrollInterval, 0));
+	AS3_STORE_FIELD(Timer *, self, self->_dragScrollTimer, Timer_new(self->dragScrollInterval, 0));
 	V_EventDispatcher_addEventListener(self->_dragScrollTimer, TimerEvent_TIMER, any_fn(self, (void *)LayoutBase_dragScroll), false, 0, false);
 	Timer_start((Timer *)self->_dragScrollTimer);
 	LayoutBase_dragScroll((LayoutBase *)self, NULL);
@@ -771,10 +771,10 @@ void LayoutBase_stopDragScrolling(LayoutBase *self)
 	if (self->_dragScrollTimer != NULL) {
 		Timer_stop((Timer *)self->_dragScrollTimer);
 		V_EventDispatcher_removeEventListener(self->_dragScrollTimer, TimerEvent_TIMER, any_fn(self, (void *)LayoutBase_dragScroll), false);
-		AS3_STORE_WB(Timer *, self->_dragScrollTimer, NULL);
+		AS3_STORE_FIELD(Timer *, self, self->_dragScrollTimer, NULL);
 	}
-	AS3_STORE_WB(DragEvent *, self->_dragScrollEvent, NULL);
-	AS3_STORE_WB(Point *, self->_dragScrollDelta, NULL);
+	AS3_STORE_FIELD(DragEvent *, self, self->_dragScrollEvent, NULL);
+	AS3_STORE_FIELD(Point *, self, self->_dragScrollDelta, NULL);
 }
 
 Point *LayoutBase_globalToLocal(LayoutBase *self, Number param1, Number param2)

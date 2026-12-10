@@ -18,7 +18,7 @@ void MethodQueueElement_ctor(MethodQueueElement *self, Any param1, As3List *para
 {
 	/* super() */ (void)0;
 	AS3_STORE_WB_ANY(self->method, param1);
-	AS3_STORE_WB(As3List *, self->args, param2);
+	AS3_STORE_FIELD(As3List *, self, self->args, param2);
 }
 
 void MethodQueueElement_static_init(void)

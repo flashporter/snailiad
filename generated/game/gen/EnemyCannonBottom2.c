@@ -82,7 +82,7 @@ void EnemyCannonBottom2_ctor(EnemyCannonBottom2 *self, int32_t param1, int32_t p
 	param2 -= EnemyCannonBottom2_IMG_OFS_Y;
 	self->originX = param1;
 	self->originY = param2;
-	AS3_STORE_WB(FlxObject *, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon2_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
+	AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon2_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
@@ -91,7 +91,7 @@ void EnemyCannonBottom2_ctor(EnemyCannonBottom2 *self, int32_t param1, int32_t p
 void EnemyCannonBottom2_destroy(EnemyCannonBottom2 *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxObject *, self->actualCannon, NULL);
+	AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

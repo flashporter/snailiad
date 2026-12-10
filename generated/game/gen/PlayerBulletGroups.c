@@ -68,9 +68,9 @@ void PlayerBulletGroups_ctor(PlayerBulletGroups *self)
 	Any _t7;
 	int32_t _t8;
 	PlayerBullet *_t9;
-	AS3_STORE_WB(As3List *, self->groups, List_new());
-	AS3_STORE_WB(As3List *, self->bulletLists, List_new());
-	AS3_STORE_WB(As3List *, self->MAX_BULLET, LIST(any_num(4), any_num(20), any_num(60), any_num(20), any_num(20), any_num(60)));
+	AS3_STORE_FIELD(As3List *, self, self->groups, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->bulletLists, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->MAX_BULLET, LIST(any_num(4), any_num(20), any_num(60), any_num(20), any_num(20), any_num(60)));
 	_loc2_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	_loc1_ = 0;
@@ -106,8 +106,8 @@ void PlayerBulletGroups_destroy(PlayerBulletGroups *self)
 		_loc1_ = any_coerce_str(List_get(_l2, _i2));
 		dyn_index_set_in(&PlayerBulletGroups_class, any_obj(self->bulletLists), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->groups, NULL);
-	AS3_STORE_WB(As3List *, self->bulletLists, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->groups, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->bulletLists, NULL);
 }
 
 void PlayerBulletGroups_destroyAll(PlayerBulletGroups *self)

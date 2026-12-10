@@ -108,8 +108,8 @@ MedalPopup *MedalPopup_new(void)
 
 void MedalPopup_ctor(MedalPopup *self)
 {
-	AS3_STORE_WB(As3List *, self->_medalQueue, List_new());
-	AS3_STORE_WB(Timer *, self->_popDelay, Timer_new(3000, 1));
+	AS3_STORE_FIELD(As3List *, self, self->_medalQueue, List_new());
+	AS3_STORE_FIELD(Timer *, self, self->_popDelay, Timer_new(3000, 1));
 	SUPER(MovieClip_ctor((MovieClip *)self));
 	MovieClip_addFrameScript((MovieClip *)self, LIST(any_num(0), any_fn(self, (void *)MedalPopup_frame1), any_num(9), any_fn(self, (void *)MedalPopup_frame10), any_num(18), any_fn(self, (void *)MedalPopup_frame19)));
 	if ((V_DisplayObject_get_parent(self) != NULL) && as3_streq(any_className(any_obj(V_DisplayObject_get_parent(self))), "fl.livepreview::LivePreviewParent")) {
@@ -149,7 +149,7 @@ void MedalPopup_enterFrameHandler(MedalPopup *self, Event *volatile param1)
 	topIndex = 0;
 	event = param1;
 	if ((AS3_NN(As3List *, self->_medalQueue)->length != 0) && !self->visible) {
-		AS3_STORE_WB(Medal *, self->_medal, ((Medal *)any_to_obj(List_pop(AS3_NN(As3List *, self->_medalQueue)))));
+		AS3_STORE_FIELD(Medal *, self, self->_medal, ((Medal *)any_to_obj(List_pop(AS3_NN(As3List *, self->_medalQueue)))));
 		Timer_start((Timer *)self->_popDelay);
 		MovieClip_gotoAndPlay((MovieClip *)self, any_str("medal_show"), NULL);
 		self->visible = true;
@@ -194,7 +194,7 @@ void MedalPopup_showMedalInfo(MedalPopup *self)
 		return;
 	}
 	if (self->medalContainer != NULL) {
-		AS3_STORE_WB(Bitmap *, self->_medalIcon, Medal_createIconBitmap((Medal *)self->_medal));
+		AS3_STORE_FIELD(Bitmap *, self, self->_medalIcon, Medal_createIconBitmap((Medal *)self->_medal));
 		V_DisplayObjectContainer_addChild(self->medalContainer, (DisplayObject *)self->_medalIcon);
 	}
 	if (self->medalNameText != NULL) {
@@ -212,7 +212,7 @@ void MedalPopup_timerHandler(MedalPopup *self, TimerEvent *param1)
 	AS3_SELF(self);
 	if ((self->_medalIcon != NULL) && (V_DisplayObject_get_parent(self->_medalIcon) != NULL)) {
 		V_DisplayObjectContainer_removeChild(V_DisplayObject_get_parent(self->_medalIcon), (DisplayObject *)self->_medalIcon);
-		AS3_STORE_WB(Bitmap *, self->_medalIcon, NULL);
+		AS3_STORE_FIELD(Bitmap *, self, self->_medalIcon, NULL);
 	}
 	MovieClip_gotoAndPlay((MovieClip *)self, any_str("medal_hide"), NULL);
 	Timer_stop((Timer *)self->_popDelay);

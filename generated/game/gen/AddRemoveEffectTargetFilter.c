@@ -25,7 +25,7 @@ AddRemoveEffectTargetFilter *AddRemoveEffectTargetFilter_new(void)
 void AddRemoveEffectTargetFilter_ctor(AddRemoveEffectTargetFilter *self)
 {
 	SUPER(EffectTargetFilter_ctor((EffectTargetFilter *)self));
-	AS3_STORE_WB(As3List *, self->filterProperties, LIST(any_str("parent")));
+	AS3_STORE_FIELD(As3List *, self, self->filterProperties, LIST(any_str("parent")));
 }
 
 bool AddRemoveEffectTargetFilter_defaultFilterFunction(AddRemoveEffectTargetFilter *self, As3List *param1, Any param2)

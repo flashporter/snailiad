@@ -44,7 +44,7 @@ ModuleInfoProxy *ModuleInfoProxy_new(ModuleInfo *param1)
 void ModuleInfoProxy_ctor(ModuleInfoProxy *self, ModuleInfo *param1)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(ModuleInfo *, self->info, param1);
+	AS3_STORE_FIELD(ModuleInfo *, self, self->info, param1);
 	V_EventDispatcher_addEventListener(param1, ModuleEvent_SETUP, any_fn(self, (void *)ModuleInfoProxy_moduleEventHandler), false, 0, true);
 	V_EventDispatcher_addEventListener(param1, ModuleEvent_PROGRESS, any_fn(self, (void *)ModuleInfoProxy_moduleEventHandler), false, 0, true);
 	V_EventDispatcher_addEventListener(param1, ModuleEvent_READY, any_fn(self, (void *)ModuleInfoProxy_moduleEventHandler), false, 0, true);

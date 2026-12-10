@@ -42,7 +42,7 @@ void MaskUtil_applyLuminositySettings(DisplayObject *param1, const char *param2,
 	if (_loc6_ != NULL) {
 		LuminosityMaskShader_set_mode(((LuminosityMaskShader *)as3_cast((void *)(AS3_NN(ShaderFilter *, _loc6_)->shader), &LuminosityMaskShader_class)), MaskUtil_calculateLuminositySettings(param3, param4));
 		List_set(AS3_NN(DisplayObject *, param1)->filters, _loc5_, any_obj(_loc6_));
-		AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, param1)->filters, AS3_NN(DisplayObject *, param1)->filters);
+		AS3_STORE_FIELD(As3List *, AS3_NN(DisplayObject *, param1), AS3_NN(DisplayObject *, param1)->filters, AS3_NN(DisplayObject *, param1)->filters);
 	}
 }
 
@@ -76,7 +76,7 @@ void MaskUtil_applyMaskType(DisplayObject *param1, const char *param2, bool para
 	}
 	if (as3_streq(param2, MaskType_CLIP)) {
 		AS3_NN(DisplayObject *, param1)->cacheAsBitmap = false;
-		AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, param1)->filters, List_new());
+		AS3_STORE_FIELD(As3List *, AS3_NN(DisplayObject *, param1), AS3_NN(DisplayObject *, param1)->filters, List_new());
 	} else if (as3_streq(param2, MaskType_ALPHA)) {
 		AS3_NN(DisplayObject *, param1)->cacheAsBitmap = true;
 		AS3_NN(DisplayObject *, param5)->cacheAsBitmap = true;
@@ -86,7 +86,7 @@ void MaskUtil_applyMaskType(DisplayObject *param1, const char *param2, bool para
 		_loc6_ = LuminosityMaskShader_new();
 		LuminosityMaskShader_set_mode(_loc6_, MaskUtil_calculateLuminositySettings(param3, param4));
 		_loc7_ = ShaderFilter_new((Shader *)_loc6_);
-		AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, param1)->filters, LIST(any_obj(_loc7_)));
+		AS3_STORE_FIELD(As3List *, AS3_NN(DisplayObject *, param1), AS3_NN(DisplayObject *, param1)->filters, LIST(any_obj(_loc7_)));
 	}
 }
 

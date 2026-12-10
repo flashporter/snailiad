@@ -41,7 +41,7 @@ PriorityQueue *PriorityQueue_new(void)
 
 void PriorityQueue_ctor(PriorityQueue *self)
 {
-	AS3_STORE_WB(As3List *, self->arrayOfDictionaries, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->arrayOfDictionaries, List_new());
 	/* super() */ (void)0;
 }
 

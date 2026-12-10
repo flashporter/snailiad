@@ -30,8 +30,8 @@ void Binding_ctor(Binding *self, Any param1, Any param2, Any param3, const char 
 	AS3_STORE_WB_ANY(self->document, param1);
 	AS3_STORE_WB_ANY(self->srcFunc, param2);
 	AS3_STORE_WB_ANY(self->destFunc, param3);
-	AS3_STORE_WB(const char *, self->destString, param4);
-	AS3_STORE_WB(const char *, self->srcString, param5);
+	AS3_STORE_FIELD(const char *, self, self->destString, param4);
+	AS3_STORE_FIELD(const char *, self, self->srcString, param5);
 	if (any_is_null(self->srcFunc)) {
 		AS3_STORE_WB_ANY(self->srcFunc, any_fn(self, (void *)Binding_defaultSrcFunc));
 	}
@@ -149,7 +149,7 @@ void Binding_registerDisabledExecute(Binding *self, Any param1)
 {
 	AS3_SELF(self);
 	if (!any_is_null(param1)) {
-		AS3_STORE_WB(As3Dict *, self->disabledRequests, ((self->disabledRequests != NULL) ? self->disabledRequests : Dict_newWeak(true)));
+		AS3_STORE_FIELD(As3Dict *, self, self->disabledRequests, ((self->disabledRequests != NULL) ? self->disabledRequests : Dict_newWeak(true)));
 		Dict_set(self->disabledRequests, param1, any_bool(true));
 	}
 }
@@ -166,7 +166,7 @@ void Binding_processDisabledRequests(Binding *self)
 			_loc1_ = List_get(_l1, _i1);
 			Binding_execute((Binding *)self, _loc1_);
 		}
-		AS3_STORE_WB(As3Dict *, self->disabledRequests, NULL);
+		AS3_STORE_FIELD(As3Dict *, self, self->disabledRequests, NULL);
 	}
 }
 

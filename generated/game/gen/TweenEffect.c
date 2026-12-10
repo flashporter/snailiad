@@ -88,7 +88,7 @@ TweenEffect *TweenEffect_new(Any param1)
 void TweenEffect_ctor(TweenEffect *self, Any param1)
 {
 	SUPER(Effect_ctor((Effect *)self, param1));
-	AS3_STORE_WB(const void *, self->instanceClass, &TweenEffectInstance_class);
+	AS3_STORE_FIELD(const void *, self, self->instanceClass, &TweenEffectInstance_class);
 }
 
 void TweenEffect_initInstance(TweenEffect *self, void *param1)

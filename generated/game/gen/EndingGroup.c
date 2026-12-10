@@ -53,8 +53,8 @@ EndingGroup *EndingGroup_new(int32_t param1)
 void EndingGroup_ctor(EndingGroup *self, int32_t param1)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_WB(EndingPicture *, self->picture, EndingPicture_new(param1));
-	AS3_STORE_WB(EndingBg *, self->bg, EndingBg_new());
+	AS3_STORE_FIELD(EndingPicture *, self, self->picture, EndingPicture_new(param1));
+	AS3_STORE_FIELD(EndingBg *, self, self->bg, EndingBg_new());
 	EndingGroup_updatePositions((EndingGroup *)self);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg, false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->picture, false);
@@ -65,8 +65,8 @@ void EndingGroup_destroy(EndingGroup *self)
 {
 	AS3_SELF(self);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
-	AS3_STORE_WB(EndingPicture *, self->picture, NULL);
-	AS3_STORE_WB(EndingBg *, self->bg, NULL);
+	AS3_STORE_FIELD(EndingPicture *, self, self->picture, NULL);
+	AS3_STORE_FIELD(EndingBg *, self, self->bg, NULL);
 }
 
 void EndingGroup_updatePositions(EndingGroup *self)

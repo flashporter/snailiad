@@ -54,7 +54,7 @@ SnowLayer *SnowLayer_new(void)
 
 void SnowLayer_ctor(SnowLayer *self)
 {
-	AS3_STORE_WB(As3List *, self->snows, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->snows, List_new());
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 }
 
@@ -70,7 +70,7 @@ void SnowLayer_destroy(SnowLayer *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&SnowLayer_class, any_obj(self->snows), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->snows, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->snows, NULL);
 }
 
 void SnowLayer_destroyAll(SnowLayer *self)

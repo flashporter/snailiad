@@ -149,7 +149,7 @@ FlxPause_ImgKeyP *FlxPause_ImgKeyP_new(void)
 	DisplayObject_fields((DisplayObject *)self);
 	Bitmap_fields((Bitmap *)self);
 	self->_height = NAN;
-	AS3_STORE_WB(const char *, self->_layoutDirection, "ltr");
+	AS3_STORE_FIELD(const char *, self, self->_layoutDirection, "ltr");
 	FlxPause_ImgKeyP_ctor(self);
 	return self;
 }

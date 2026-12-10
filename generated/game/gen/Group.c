@@ -433,7 +433,7 @@ Group *Group_new(void)
 	self->oldScaleX = 1;
 	self->oldScaleY = 1;
 	self->hasFontContextBeenSaved = false;
-	AS3_STORE_WB(void *, self->oldEmbeddedFontContext, NULL);
+	AS3_STORE_FIELD(void *, self, self->oldEmbeddedFontContext, NULL);
 	self->effectOverlayReferenceCount = 0;
 	self->saveBorderColor = true;
 	self->origBorderColor = NAN;
@@ -445,12 +445,12 @@ Group *Group_new(void)
 	self->_scaleY = 1;
 	self->_visible = true;
 	self->_alpha = 1;
-	AS3_STORE_WB(const char *, self->_blendMode, "normal");
+	AS3_STORE_FIELD(const char *, self, self->_blendMode, "normal");
 	self->_enabled = false;
 	self->_systemManagerDirty = false;
 	self->_nestLevel = 0;
 	AS3_STORE_WB_ANY(self->_document, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_cachePolicy, "auto");
+	AS3_STORE_FIELD(const char *, self, self->_cachePolicy, "auto");
 	self->cacheAsBitmapCount = 0;
 	self->_focusEnabled = true;
 	self->_hasFocusableChildren = false;
@@ -470,12 +470,12 @@ Group *Group_new(void)
 	self->_explicitHeight = NAN;
 	self->_hasComplexLayoutMatrix = false;
 	self->_includeInLayout = true;
-	AS3_STORE_WB(const char *, self->oldLayoutDirection, "ltr");
+	AS3_STORE_FIELD(const char *, self, self->oldLayoutDirection, "ltr");
 	self->playStateTransition = true;
 	AS3_STORE_WB_ANY(self->_styleName, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_automationName, NULL);
+	AS3_STORE_FIELD(const char *, self, self->_automationName, NULL);
 	self->_showInAutomationHierarchy = true;
-	AS3_STORE_WB(const char *, self->_errorString, "");
+	AS3_STORE_FIELD(const char *, self, self->_errorString, "");
 	self->errorStringChanged = false;
 	self->lastUnscaledWidth = NAN;
 	self->lastUnscaledHeight = NAN;
@@ -491,18 +491,18 @@ Group *Group_new(void)
 	self->clipAndEnableScrollingExplicitlySet = false;
 	self->_scrollRectSet = false;
 	self->_autoLayout = true;
-	AS3_STORE_WB(const char *, self->_resizeMode, "noScale");
+	AS3_STORE_FIELD(const char *, self, self->_resizeMode, "noScale");
 	self->_mouseEnabledWhereTransparent = true;
 	self->_hasMouseListeners = false;
 	self->_contentWidth = 0;
 	self->_contentHeight = 0;
-	AS3_STORE_WB(const char *, self->_maskType, "clip");
+	AS3_STORE_FIELD(const char *, self, self->_maskType, "clip");
 	self->_luminosityInvert = false;
 	self->_luminosityClip = false;
 	self->needsDisplayObjectAssignment = false;
 	self->layeringMode = 0;
 	self->numGraphicElements = 0;
-	AS3_STORE_WB(const char *, self->Group___blendMode, "auto");
+	AS3_STORE_FIELD(const char *, self, self->Group___blendMode, "auto");
 	self->mxmlContentChanged = false;
 	self->scaleGridChanged = false;
 	self->createChildrenCalled = false;
@@ -603,13 +603,13 @@ void Group_set_blendMode(Group *self, const char *param1)
 	UIComponent_invalidateProperties((UIComponent *)self);
 	self->Group__blendModeChanged = true;
 	if (as3_streq(param1, "auto")) {
-		AS3_STORE_WB(const char *, self->Group___blendMode, param1);
+		AS3_STORE_FIELD(const char *, self, self->Group___blendMode, param1);
 		if ((((V_DisplayObject_get_alpha(self) > 0) && (V_DisplayObject_get_alpha(self) < 1)) && !as3_streq(UIComponent_get_blendMode((UIComponent *)self), BlendMode_LAYER)) || ((((V_DisplayObject_get_alpha(self) == 1) || (V_DisplayObject_get_alpha(self) == 0))) && !as3_streq(UIComponent_get_blendMode((UIComponent *)self), BlendMode_NORMAL))) {
 			Group_invalidateDisplayObjectOrdering((Group *)self);
 		}
 	} else {
 		_loc2_ = self->Group___blendMode;
-		AS3_STORE_WB(const char *, self->Group___blendMode, param1);
+		AS3_STORE_FIELD(const char *, self, self->Group___blendMode, param1);
 		if (Group_isAIMBlendMode((Group *)self, param1)) {
 			self->Group__blendShaderChanged = true;
 		}
@@ -626,7 +626,7 @@ void Group_set_mxmlContent(Group *self, As3List *param1)
 		Group_setMXMLContent((Group *)self, param1);
 	} else {
 		self->mxmlContentChanged = true;
-		AS3_STORE_WB(As3List *, self->_mxmlContent, param1);
+		AS3_STORE_FIELD(As3List *, self, self->_mxmlContent, param1);
 	}
 }
 
@@ -656,7 +656,7 @@ void Group_setMXMLContent(Group *self, As3List *param1)
 			_loc2_--;
 		}
 	}
-	AS3_STORE_WB(As3List *, self->_mxmlContent, ((param1 != NULL) ? List_slice(AS3_NN(As3List *, param1), 0, 0x7fffffff) : NULL));
+	AS3_STORE_FIELD(As3List *, self, self->_mxmlContent, ((param1 != NULL) ? List_slice(AS3_NN(As3List *, param1), 0, 0x7fffffff) : NULL));
 	if (self->_mxmlContent != NULL) {
 		_loc3_ = (int32_t)(AS3_NN(As3List *, self->_mxmlContent)->length);
 		_loc2_ = 0;
@@ -701,7 +701,7 @@ void Group_set_scaleGridBottom(Group *self, Number param1)
 {
 	AS3_SELF(self);
 	if (!(self->scaleGridStorageVariable != NULL)) {
-		AS3_STORE_WB(Rectangle *, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
+		AS3_STORE_FIELD(Rectangle *, self, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
 	}
 	if (param1 != self->scaleGridStorageVariable->height) {
 		self->scaleGridStorageVariable->height = param1;
@@ -725,7 +725,7 @@ void Group_set_scaleGridLeft(Group *self, Number param1)
 {
 	AS3_SELF(self);
 	if (!(self->scaleGridStorageVariable != NULL)) {
-		AS3_STORE_WB(Rectangle *, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
+		AS3_STORE_FIELD(Rectangle *, self, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
 	}
 	if (param1 != self->scaleGridStorageVariable->x) {
 		self->scaleGridStorageVariable->x = param1;
@@ -749,7 +749,7 @@ void Group_set_scaleGridRight(Group *self, Number param1)
 {
 	AS3_SELF(self);
 	if (!(self->scaleGridStorageVariable != NULL)) {
-		AS3_STORE_WB(Rectangle *, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
+		AS3_STORE_FIELD(Rectangle *, self, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
 	}
 	if (param1 != self->scaleGridStorageVariable->width) {
 		self->scaleGridStorageVariable->width = param1;
@@ -773,7 +773,7 @@ void Group_set_scaleGridTop(Group *self, Number param1)
 {
 	AS3_SELF(self);
 	if (!(self->scaleGridStorageVariable != NULL)) {
-		AS3_STORE_WB(Rectangle *, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
+		AS3_STORE_FIELD(Rectangle *, self, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
 	}
 	if (param1 != self->scaleGridStorageVariable->y) {
 		self->scaleGridStorageVariable->y = param1;
@@ -1119,7 +1119,7 @@ void *Group_addElementAt(Group *self, void *param1, int32_t param2)
 		V_IVisualElementContainer_removeElement((_t1 = (void *)_loc3_, _t1 == NULL || as3_is_IVisualElementContainer(_t1) ? (IVisualElementContainer *)_t1 : (IVisualElementContainer *)as3_cast_fail(any_obj(_t1), "IVisualElementContainer")), param1);
 	}
 	if (self->_mxmlContent == NULL) {
-		AS3_STORE_WB(As3List *, self->_mxmlContent, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->_mxmlContent, List_new());
 	}
 	List_spliceDrop(AS3_NN(As3List *, self->_mxmlContent), param2, 0, LIST(any_obj(param1)));
 	if (!self->mxmlContentChanged) {

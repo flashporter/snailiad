@@ -32,7 +32,7 @@ DesignLayer *DesignLayer_new(void)
 
 void DesignLayer_ctor(DesignLayer *self)
 {
-	AS3_STORE_WB(As3List *, self->layerChildren, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->layerChildren, List_new());
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
 }
 
@@ -46,7 +46,7 @@ const char *DesignLayer_get_id(DesignLayer *self)
 void DesignLayer_set_id(DesignLayer *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->_id, param1);
 }
 
 DesignLayer *DesignLayer_get_parent(DesignLayer *self)
@@ -62,7 +62,7 @@ void DesignLayer_parentChanged(DesignLayer *self, DesignLayer *param1)
 	if ((self->_parent != NULL) && (param1 != NULL)) {
 		DesignLayer_removeLayer((DesignLayer *)self->_parent, self);
 	}
-	AS3_STORE_WB(DesignLayer *, self->_parent, param1);
+	AS3_STORE_FIELD(DesignLayer *, self, self->_parent, param1);
 	DesignLayer_effectiveVisibilityChanged((DesignLayer *)self, self->_visible);
 	DesignLayer_effectiveAlphaChanged((DesignLayer *)self, self->_alpha);
 }

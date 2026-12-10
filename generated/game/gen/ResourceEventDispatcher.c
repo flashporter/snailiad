@@ -42,7 +42,7 @@ void ResourceEventDispatcher_moduleInfo_errorHandler(ResourceEventDispatcher *se
 	_loc2_ = ResourceEvent_new(ResourceEvent_ERROR, AS3_NN(ModuleEvent *, param1)->bubbles, AS3_NN(ModuleEvent *, param1)->cancelable, 0, 0, NULL);
 	AS3_NN(ResourceEvent *, _loc2_)->bytesLoaded = AS3_NN(ModuleEvent *, param1)->bytesLoaded;
 	AS3_NN(ResourceEvent *, _loc2_)->bytesTotal = AS3_NN(ModuleEvent *, param1)->bytesTotal;
-	AS3_STORE_WB(const char *, AS3_NN(ResourceEvent *, _loc2_)->errorText, AS3_NN(ModuleEvent *, param1)->errorText);
+	AS3_STORE_FIELD(const char *, AS3_NN(ResourceEvent *, _loc2_), AS3_NN(ResourceEvent *, _loc2_)->errorText, AS3_NN(ModuleEvent *, param1)->errorText);
 	V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_);
 }
 

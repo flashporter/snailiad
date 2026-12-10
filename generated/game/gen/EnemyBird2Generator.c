@@ -72,7 +72,7 @@ EnemyBird2Generator *EnemyBird2Generator_new(int32_t param1, int32_t param2)
 
 void EnemyBird2Generator_ctor(EnemyBird2Generator *self, int32_t param1, int32_t param2)
 {
-	AS3_STORE_WB(As3List *, self->TIMEOUTS, List_ofNums(_table15, 60));
+	AS3_STORE_FIELD(As3List *, self, self->TIMEOUTS, List_ofNums(_table15, 60));
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 9999, 0, 0, false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->visible = false;

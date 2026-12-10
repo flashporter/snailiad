@@ -31,7 +31,7 @@ ResourceModuleRSLItem *ResourceModuleRSLItem_new(const char *param1, Application
 void ResourceModuleRSLItem_ctor(ResourceModuleRSLItem *self, const char *param1, ApplicationDomain *param2)
 {
 	SUPER(RSLItem_ctor((RSLItem *)self, param1, NULL, NULL));
-	AS3_STORE_WB(ApplicationDomain *, self->appDomain, param2);
+	AS3_STORE_FIELD(ApplicationDomain *, self, self->appDomain, param2);
 }
 
 void ResourceModuleRSLItem_load(ResourceModuleRSLItem *self, Any param1, Any param2, Any param3, Any param4, Any param5)
@@ -64,7 +64,7 @@ void ResourceModuleRSLItem_resourceErrorHandler(ResourceModuleRSLItem *self, Res
 	IOErrorEvent *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, "", 0);
-	AS3_STORE_WB(const char *, AS3_NN(IOErrorEvent *, _loc2_)->text, AS3_NN(ResourceEvent *, param1)->errorText);
+	AS3_STORE_FIELD(const char *, AS3_NN(IOErrorEvent *, _loc2_), AS3_NN(IOErrorEvent *, _loc2_)->text, AS3_NN(ResourceEvent *, param1)->errorText);
 	SUPER(RSLItem_itemErrorHandler((RSLItem *)self, (ErrorEvent *)_loc2_));
 }
 

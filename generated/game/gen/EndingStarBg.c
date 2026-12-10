@@ -67,7 +67,7 @@ EndingStarBg *EndingStarBg_new(void)
 void EndingStarBg_ctor(EndingStarBg *self)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_WB(FlxSprite *, self->_bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
 	FlxSprite_createGraphic((FlxSprite *)self->_bg, FlxG_width, FlxG_height, 4278190080u, false, NULL);
 	FlxSprite_set_alpha(self->_bg, 1);
@@ -76,7 +76,7 @@ void EndingStarBg_ctor(EndingStarBg *self)
 	self->g = 0;
 	self->b = 0;
 	EndingStarBg_setTargetRgb((EndingStarBg *)self, 0, 0, 0);
-	AS3_STORE_WB(StarOutwardLayer *, self->_stars, StarOutwardLayer_new());
+	AS3_STORE_FIELD(StarOutwardLayer *, self, self->_stars, StarOutwardLayer_new());
 	StarOutwardLayer_makeStars((StarOutwardLayer *)self->_stars);
 	StarOutwardLayer_setAlpha((StarOutwardLayer *)self->_stars, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_stars, false);
@@ -188,8 +188,8 @@ void EndingStarBg_update(EndingStarBg *self)
 void EndingStarBg_destroy(EndingStarBg *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->_bg, NULL);
-	AS3_STORE_WB(StarOutwardLayer *, self->_stars, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, NULL);
+	AS3_STORE_FIELD(StarOutwardLayer *, self, self->_stars, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

@@ -25,7 +25,7 @@ ElementExistenceEvent *ElementExistenceEvent_new(const char *param1, bool param2
 void ElementExistenceEvent_ctor(ElementExistenceEvent *self, const char *param1, bool param2, bool param3, void *param4, int32_t param5)
 {
 	SUPER(Event_ctor((Event *)self, param1, param2, param3));
-	AS3_STORE_WB(void *, self->element, param4);
+	AS3_STORE_FIELD(void *, self, self->element, param4);
 	self->index_ = param5;
 }
 

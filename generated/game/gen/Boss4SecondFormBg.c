@@ -67,12 +67,12 @@ Boss4SecondFormBg *Boss4SecondFormBg_new(void)
 void Boss4SecondFormBg_ctor(Boss4SecondFormBg *self)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_WB(FlxSprite *, self->_bg, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
 	FlxSprite_createGraphic((FlxSprite *)self->_bg, FlxG_width, FlxG_height, 4278190080u, false, NULL);
 	FlxSprite_set_alpha(self->_bg, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bg, false);
-	AS3_STORE_WB(StarInwardLayer *, self->_stars, StarInwardLayer_new());
+	AS3_STORE_FIELD(StarInwardLayer *, self, self->_stars, StarInwardLayer_new());
 	StarInwardLayer_makeStars((StarInwardLayer *)self->_stars);
 	StarInwardLayer_setAlpha((StarInwardLayer *)self->_stars, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_stars, false);
@@ -189,8 +189,8 @@ void Boss4SecondFormBg_update(Boss4SecondFormBg *self)
 void Boss4SecondFormBg_destroy(Boss4SecondFormBg *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->_bg, NULL);
-	AS3_STORE_WB(StarInwardLayer *, self->_stars, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, NULL);
+	AS3_STORE_FIELD(StarInwardLayer *, self, self->_stars, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

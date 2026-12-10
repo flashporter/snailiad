@@ -25,8 +25,8 @@ EffectTargetFilter *EffectTargetFilter_new(void)
 
 void EffectTargetFilter_ctor(EffectTargetFilter *self)
 {
-	AS3_STORE_WB(As3List *, self->filterProperties, List_new());
-	AS3_STORE_WB(As3List *, self->filterStyles, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->filterProperties, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->filterStyles, List_new());
 	AS3_STORE_WB_ANY(self->filterFunction, any_fn(self, (void *)EffectTargetFilter_defaultFilterFunctionEx));
 	/* super() */ (void)0;
 }

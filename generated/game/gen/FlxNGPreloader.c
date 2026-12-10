@@ -107,9 +107,9 @@ FlxNGPreloader *FlxNGPreloader_new(void)
 
 void FlxNGPreloader_ctor(FlxNGPreloader *self)
 {
-	AS3_STORE_WB(Sprite *, self->_preloader, Sprite_new());
-	AS3_STORE_WB(Sprite *, self->_adContainer, Sprite_new());
-	AS3_STORE_WB(Shape *, self->_loadBarMask, Shape_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_preloader, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_adContainer, Sprite_new());
+	AS3_STORE_FIELD(Shape *, self, self->_loadBarMask, Shape_new());
 	SUPER(MovieClip_ctor((MovieClip *)self));
 	V_EventDispatcher_addEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)FlxNGPreloader_enterFrameHandler), false, 0, false);
 }
@@ -148,7 +148,7 @@ void FlxNGPreloader_create(FlxNGPreloader *self)
 	AS3_NN(Shape *, self->_loadBarMask)->scaleX = 0;
 	AS3_NN(Shape *, self->_loadBarMask)->y = AS3_NN(Bitmap *, _loc1_)->y;
 	V_DisplayObjectContainer_addChild(self->_preloader, (DisplayObject *)self->_loadBarMask);
-	AS3_STORE_WB(Bitmap *, self->_loadBar, Bitmap_new((BitmapData *)FlxLoaderBar_new(0, 0), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->_loadBar, Bitmap_new((BitmapData *)FlxLoaderBar_new(0, 0), "auto", false));
 	AS3_NN(Bitmap *, self->_loadBar)->y = AS3_NN(Bitmap *, _loc1_)->y;
 	V_DisplayObjectContainer_addChild(self->_preloader, (DisplayObject *)self->_loadBar);
 	V_DisplayObject_set_mask((DisplayObject *)self->_loadBar, (DisplayObject *)self->_loadBarMask);
@@ -216,10 +216,10 @@ void FlxNGPreloader_startGame(FlxNGPreloader *self)
 	if (self->_ad != NULL) {
 		FlashAd_removeAd((FlashAd *)self->_ad);
 	}
-	AS3_STORE_WB(FlashAd *, self->_ad, NULL);
-	AS3_STORE_WB(Sprite *, self->_adContainer, NULL);
-	AS3_STORE_WB(Shape *, self->_loadBarMask, NULL);
-	AS3_STORE_WB(Sprite *, self->_preloader, NULL);
+	AS3_STORE_FIELD(FlashAd *, self, self->_ad, NULL);
+	AS3_STORE_FIELD(Sprite *, self, self->_adContainer, NULL);
+	AS3_STORE_FIELD(Shape *, self, self->_loadBarMask, NULL);
+	AS3_STORE_FIELD(Sprite *, self, self->_preloader, NULL);
 }
 
 void FlxNGPreloader_adsApprovedHandler(FlxNGPreloader *self, APIEvent *param1)
@@ -227,7 +227,7 @@ void FlxNGPreloader_adsApprovedHandler(FlxNGPreloader *self, APIEvent *param1)
 	AS3_SELF(self);
 	(API_inited ? (void)0 : API_static_init()), API_removeEventListener(APIEvent_ADS_APPROVED, any_fn(self, (void *)FlxNGPreloader_adsApprovedHandler), false);
 	if (self->_adContainer != NULL) {
-		AS3_STORE_WB(FlashAd *, self->_ad, FlashAd_new(false));
+		AS3_STORE_FIELD(FlashAd *, self, self->_ad, FlashAd_new(false));
 		V_DisplayObjectContainer_addChild(self->_adContainer, (DisplayObject *)self->_ad);
 		V_DisplayObjectContainer_addChild(self->_preloader, (DisplayObject *)self->_adContainer);
 		AS3_NN(Sprite *, self->_adContainer)->visible = true;

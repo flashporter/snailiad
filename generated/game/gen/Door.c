@@ -92,7 +92,7 @@ void Door_ctor(Door *self, int32_t param1, int32_t param2, int32_t param3, int32
 	_loc9_ = 0;
 	SUPER(Item_ctor((Item *)self, param1, param2, false));
 	self->_doorType = param4;
-	AS3_STORE_WB(FixBlocks *, self->fixBlocks, FixBlocks_new());
+	AS3_STORE_FIELD(FixBlocks *, self, self->fixBlocks, FixBlocks_new());
 	self->_bossNum = param5;
 	if ((self->_bossNum != 0) && ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(self->_bossNum))) {
 		self->_doorType = 0;
@@ -213,7 +213,7 @@ void Door_blank(Door *self, int32_t param1, int32_t param2)
 void Door_destroy(Door *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FixBlocks *, self->fixBlocks, NULL);
+	AS3_STORE_FIELD(FixBlocks *, self, self->fixBlocks, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

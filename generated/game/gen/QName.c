@@ -19,11 +19,11 @@ void QName_ctor(QName *self, Any a, Any b)
 	QName *q = NULL;
 	if (any_strict_eq(b, ANY_UNDEF)) {
 		q = AS3_AS(any_to_inst(a), QName);
-		AS3_STORE_WB(const char *, self->uri, ((q != NULL) ? AS3_NN(QName *, q)->uri : ""));
-		AS3_STORE_WB(const char *, self->localName, ((q != NULL) ? AS3_NN(QName *, q)->localName : ((any_is_null(a) ? "" : any_String(a)))));
+		AS3_STORE_FIELD(const char *, self, self->uri, ((q != NULL) ? AS3_NN(QName *, q)->uri : ""));
+		AS3_STORE_FIELD(const char *, self, self->localName, ((q != NULL) ? AS3_NN(QName *, q)->localName : ((any_is_null(a) ? "" : any_String(a)))));
 	} else {
-		AS3_STORE_WB(const char *, self->uri, (any_is_null(a) ? NULL : any_String((as3_is(any_to_inst(a), &QName_class) ? any_str(AS3_NN(QName *, ((QName *)any_cast(a, &QName_class)))->uri) : a))));
-		AS3_STORE_WB(const char *, self->localName, (as3_is(any_to_inst(b), &QName_class) ? AS3_NN(QName *, ((QName *)any_cast(b, &QName_class)))->localName : any_String(b)));
+		AS3_STORE_FIELD(const char *, self, self->uri, (any_is_null(a) ? NULL : any_String((as3_is(any_to_inst(a), &QName_class) ? any_str(AS3_NN(QName *, ((QName *)any_cast(a, &QName_class)))->uri) : a))));
+		AS3_STORE_FIELD(const char *, self, self->localName, (as3_is(any_to_inst(b), &QName_class) ? AS3_NN(QName *, ((QName *)any_cast(b, &QName_class)))->localName : any_String(b)));
 	}
 }
 

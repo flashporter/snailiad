@@ -91,11 +91,11 @@ void Ending_ctor(Ending *self)
 	FlxMouse_hide((FlxMouse *)FlxG_mouse);
 	FlxG_noPause = true;
 	Ending_setMode((Ending *)self, Ending_MODE_WAIT_START);
-	AS3_STORE_WB(As3List *, self->_targetAlpha, List_new());
-	AS3_STORE_WB(As3List *, self->_moonSprite, List_new());
-	AS3_STORE_WB(EndingStarBg *, self->bg, EndingStarBg_new());
+	AS3_STORE_FIELD(As3List *, self, self->_targetAlpha, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_moonSprite, List_new());
+	AS3_STORE_FIELD(EndingStarBg *, self, self->bg, EndingStarBg_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg, false);
-	AS3_STORE_WB(EndingDialogue *, self->_dialogueLayer, EndingDialogue_new());
+	AS3_STORE_FIELD(EndingDialogue *, self, self->_dialogueLayer, EndingDialogue_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_dialogueLayer, false);
 	FlxFade_stop((FlxFade *)FlxG_fade);
 	FlxFlash_start((FlxFlash *)FlxG_flash, 4278190080u, 1.4, any_obj(NULL), false);
@@ -112,15 +112,15 @@ void Ending_ctor(Ending *self)
 void Ending_destroy(Ending *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(EndingStarBg *, self->bg, NULL);
-	AS3_STORE_WB(FlxGroup *, self->pictureLayer, NULL);
-	AS3_STORE_WB(As3List *, self->_targetAlpha, NULL);
-	AS3_STORE_WB(As3List *, self->_moonSprite, NULL);
-	AS3_STORE_WB(EndingDialogue *, self->_dialogueLayer, NULL);
-	AS3_STORE_WB(EndingSunSnail *, self->_sunSnailSprite, NULL);
-	AS3_STORE_WB(EndingCredits *, self->_credits, NULL);
-	AS3_STORE_WB(EndingZzz *, self->_zzz, NULL);
-	AS3_STORE_WB(FlxText *, self->_finalText, NULL);
+	AS3_STORE_FIELD(EndingStarBg *, self, self->bg, NULL);
+	AS3_STORE_FIELD(FlxGroup *, self, self->pictureLayer, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_targetAlpha, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_moonSprite, NULL);
+	AS3_STORE_FIELD(EndingDialogue *, self, self->_dialogueLayer, NULL);
+	AS3_STORE_FIELD(EndingSunSnail *, self, self->_sunSnailSprite, NULL);
+	AS3_STORE_FIELD(EndingCredits *, self, self->_credits, NULL);
+	AS3_STORE_FIELD(EndingZzz *, self, self->_zzz, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->_finalText, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 
@@ -153,7 +153,7 @@ void Ending_makeSunSnail(Ending *self)
 	FlxFade_stop((FlxFade *)FlxG_fade);
 	FlxFlash_start((FlxFlash *)FlxG_flash, 4294967295u, 1.4, any_obj(NULL), false);
 	EndingStarBg_setTargetRgb((EndingStarBg *)self->bg, 228, 0, 96);
-	AS3_STORE_WB(EndingSunSnail *, self->_sunSnailSprite, EndingSunSnail_new(264, 140));
+	AS3_STORE_FIELD(EndingSunSnail *, self, self->_sunSnailSprite, EndingSunSnail_new(264, 140));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_sunSnailSprite, false);
 }
 
@@ -206,7 +206,7 @@ void Ending_updateEndingDialogue(Ending *self)
 			dyn_callv_site(&_dx8, &Ending_class, List_get(self->_moonSprite, 2), "setTargetAlpha", 1, (Any[]){any_num(0)});
 			dyn_callv_site(&_dx9, &Ending_class, List_get(self->_moonSprite, 3), "setTargetAlpha", 1, (Any[]){any_num(1)});
 			if (any_eq(dyn_get_site(&_dx10, &Ending_class, List_get(self->_moonSprite, 3), "alpha"), any_num(1)) && !(self->_zzz != NULL)) {
-				AS3_STORE_WB(EndingZzz *, self->_zzz, EndingZzz_new(277, 155));
+				AS3_STORE_FIELD(EndingZzz *, self, self->_zzz, EndingZzz_new(277, 155));
 				AS3_NN(FlxPoint *, AS3_NN(EndingZzz *, self->_zzz)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(EndingZzz *, self->_zzz)->scrollFactor)->y = 0);
 				FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_zzz, false);
 			}
@@ -304,9 +304,9 @@ void Ending_updateEndingCredits(Ending *self)
 		}
 		if (self->_zzz != NULL) {
 			FlxGroup_remove((FlxGroup *)self, (FlxObject *)self->_zzz, false);
-			AS3_STORE_WB(EndingZzz *, self->_zzz, NULL);
+			AS3_STORE_FIELD(EndingZzz *, self, self->_zzz, NULL);
 		}
-		AS3_STORE_WB(EndingCredits *, self->_credits, EndingCredits_new());
+		AS3_STORE_FIELD(EndingCredits *, self, self->_credits, EndingCredits_new());
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_credits, false);
 		self->_creditsDoneTimer = Ending_CREDITS_DONE_TIME;
 	}
@@ -343,15 +343,15 @@ void Ending_updateEndingPicture(Ending *self)
 		self->_modeInitialized = true;
 		if (self->_credits != NULL) {
 			FlxGroup_remove((FlxGroup *)self, (FlxObject *)self->_credits, false);
-			AS3_STORE_WB(EndingCredits *, self->_credits, NULL);
+			AS3_STORE_FIELD(EndingCredits *, self, self->_credits, NULL);
 		}
-		AS3_STORE_WB(FlxGroup *, self->pictureLayer, (FlxGroup *)EndingGroup_new(PlayState_endingNum));
+		AS3_STORE_FIELD(FlxGroup *, self, self->pictureLayer, (FlxGroup *)EndingGroup_new(PlayState_endingNum));
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->pictureLayer, false);
 		FlxFade_stop((FlxFade *)FlxG_fade);
 		FlxFlash_start((FlxFlash *)FlxG_flash, 4278190080u, 1.4, any_obj(NULL), false);
 	}
 	if ((self->_modeElapsed > 3) && !(self->_finalText != NULL)) {
-		AS3_STORE_WB(FlxText *, self->_finalText, FlxText_new((-4), (((Number)FlxG_height / 2) - 30), FlxG_width, NULL, true));
+		AS3_STORE_FIELD(FlxText *, self, self->_finalText, FlxText_new((-4), (((Number)FlxG_height / 2) - 30), FlxG_width, NULL, true));
 		FlxText_set_font(self->_finalText, Fonts_normal);
 		FlxText_set_size(self->_finalText, 20);
 		V_FlxSprite_set_color(self->_finalText, 16777215);

@@ -19,9 +19,9 @@ void ValidationResult_ctor(ValidationResult *self, bool param1, const char *para
 {
 	/* super() */ (void)0;
 	self->isError = param1;
-	AS3_STORE_WB(const char *, self->subField, param2);
-	AS3_STORE_WB(const char *, self->errorMessage, param4);
-	AS3_STORE_WB(const char *, self->errorCode, param3);
+	AS3_STORE_FIELD(const char *, self, self->subField, param2);
+	AS3_STORE_FIELD(const char *, self, self->errorMessage, param4);
+	AS3_STORE_FIELD(const char *, self, self->errorCode, param3);
 }
 
 void ValidationResult_static_init(void)

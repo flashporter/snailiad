@@ -172,7 +172,7 @@ void TweenEffectInstance_end(TweenEffectInstance *self)
 	}
 	if (self->tween != NULL) {
 		Tween_endTween((Tween *)self->tween);
-		AS3_STORE_WB(Tween *, self->tween, NULL);
+		AS3_STORE_FIELD(Tween *, self, self->tween, NULL);
 	}
 }
 
@@ -218,7 +218,7 @@ void TweenEffectInstance_onTweenEnd(TweenEffectInstance *self, Any param1)
 {
 	AS3_SELF(self);
 	V_TweenEffectInstance_onTweenUpdate(self, param1);
-	AS3_STORE_WB(Tween *, self->tween, NULL);
+	AS3_STORE_FIELD(Tween *, self, self->tween, NULL);
 	if (self->needToLayout) {
 		V_ILayoutManager_validateNow(UIComponentGlobals_layoutManager);
 	}

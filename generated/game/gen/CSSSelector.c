@@ -16,9 +16,9 @@ CSSSelector *CSSSelector_new(const char *param1, As3List *param2, CSSSelector *p
 void CSSSelector_ctor(CSSSelector *self, const char *param1, As3List *param2, CSSSelector *param3)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->_subject, param1);
-	AS3_STORE_WB(As3List *, self->_conditions, param2);
-	AS3_STORE_WB(CSSSelector *, self->_ancestor, param3);
+	AS3_STORE_FIELD(const char *, self, self->_subject, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_conditions, param2);
+	AS3_STORE_FIELD(CSSSelector *, self, self->_ancestor, param3);
 }
 
 CSSSelector *CSSSelector_get_ancestor(CSSSelector *self)

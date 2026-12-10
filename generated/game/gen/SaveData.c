@@ -34,7 +34,7 @@ void SaveData_ctor(SaveData *self)
 void SaveData_destroy(SaveData *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3Xml *, self->xml, NULL);
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, NULL);
 }
 
 bool SaveData_isVarSet(SaveData *self, const char *param1)
@@ -186,7 +186,7 @@ void SaveData_eraseMostHard(SaveData *self)
 	SaveData_loadAll((SaveData *)self);
 	_loc1_ = SaveData_initVars((SaveData *)self);
 	Xml_appendChild(_loc1_, any_obj(Xml_parse("<hardMode>true</hardMode>")));
-	AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 	Xml_appendChild(self->xml, any_obj(_loc1_));
 	SaveData_saveAll((SaveData *)self);
 }
@@ -199,7 +199,7 @@ void SaveData_eraseMostInsane(SaveData *self)
 	_loc1_ = SaveData_initVars((SaveData *)self);
 	Xml_appendChild(_loc1_, any_obj(Xml_parse("<hardMode>true</hardMode>")));
 	Xml_appendChild(_loc1_, any_obj(Xml_parse("<insaneMode>true</insaneMode>")));
-	AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 	Xml_appendChild(self->xml, any_obj(_loc1_));
 	SaveData_saveAll((SaveData *)self);
 }
@@ -211,7 +211,7 @@ void SaveData_eraseMostEasy(SaveData *self)
 	SaveData_loadAll((SaveData *)self);
 	_loc1_ = SaveData_initVars((SaveData *)self);
 	Xml_appendChild(_loc1_, any_obj(Xml_parse("<easyMode>true</easyMode>")));
-	AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 	Xml_appendChild(self->xml, any_obj(_loc1_));
 	SaveData_saveAll((SaveData *)self);
 }
@@ -222,7 +222,7 @@ void SaveData_eraseMost(SaveData *self)
 	AS3_SELF(self);
 	SaveData_loadAll((SaveData *)self);
 	_loc1_ = SaveData_initVars((SaveData *)self);
-	AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 	Xml_appendChild(self->xml, any_obj(_loc1_));
 	SaveData_saveAll((SaveData *)self);
 }
@@ -256,13 +256,13 @@ void SaveData_loadAll(SaveData *self)
 	newsum = NULL;
 	data = FlxSave_read((FlxSave *)self, "z");
 	if ((any_is_null(data) || !(as3_is(any_to_inst(data), &ByteArray_class))) || !(dyn_bool_site(&_dx6, NULL, data, "length"))) {
-		AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 		Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 		return;
 	}
 	checksumdata = FlxSave_read((FlxSave *)self, "y");
 	if ((any_is_null(checksumdata) || !(any_is_str(checksumdata))) || !(dyn_bool_site(&_dx7, NULL, checksumdata, "length"))) {
-		AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+		AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 		Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 		return;
 	}
@@ -277,12 +277,12 @@ void SaveData_loadAll(SaveData *self)
 			newsum = ((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_MD5(xmlStr));
 			if (!as3_streq(newsum, oldsum)) {
 				FlxG_log(any_str("Checksum failure"));
-				AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+				AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 				Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 				as3_try_leave();
 				return;
 			}
-			AS3_STORE_WB(As3Xml *, self->xml, Xml_parse(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_uncompress(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_cipherString(As3Bytes_toString(ba)))))));
+			AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_parse(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_uncompress(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_cipherString(As3Bytes_toString(ba)))))));
 			if (!(dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->xml), any_str("vars")))) {
 				Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 			}
@@ -291,7 +291,7 @@ void SaveData_loadAll(SaveData *self)
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
 			Error *error = ((Error *)any_to_obj(_try1.error));
 			(void)error;
-			AS3_STORE_WB(As3Xml *, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+			AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 			Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 			FlxG_log(any_str(AS3_CAT("Caught error \"", AS3_NN(Error *, error)->message, "\", creating new empty XML ", Xml_toString(self->xml))));
 		}

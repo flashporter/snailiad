@@ -57,8 +57,8 @@ void FlxGroup_ctor(FlxGroup *self)
 	SUPER(FlxObject_ctor((FlxObject *)self, 0, 0, 0, 0));
 	self->_group = true;
 	V_FlxObject_set_solid((FlxObject *)self, false);
-	AS3_STORE_WB(As3List *, self->members, List_new());
-	AS3_STORE_WB(FlxPoint *, self->_last, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(As3List *, self, self->members, List_new());
+	AS3_STORE_FIELD(FlxPoint *, self, self->_last, FlxPoint_new(0, 0));
 	self->_first = true;
 }
 
@@ -69,7 +69,7 @@ FlxObject *FlxGroup_add(FlxGroup *self, FlxObject *param1, bool param2)
 		List_set(self->members, (int32_t)(AS3_NN(As3List *, self->members)->length), any_obj(param1));
 	}
 	if (param2) {
-		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxObject *, param1)->scrollFactor, self->scrollFactor);
+		AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, param1), AS3_NN(FlxObject *, param1)->scrollFactor, self->scrollFactor);
 	}
 	return param1;
 	return NULL;
@@ -108,7 +108,7 @@ FlxObject *FlxGroup_remove(FlxGroup *self, FlxObject *param1, bool param2)
 void FlxGroup_sort(FlxGroup *self, const char *param1, int32_t param2)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_sortIndex, param1);
+	AS3_STORE_FIELD(const char *, self, self->_sortIndex, param1);
 	self->_sortOrder = param2;
 	List_sort(AS3_NN(As3List *, self->members), 1, any_fn(self, (void *)FlxGroup_sortHandler));
 }
@@ -488,7 +488,7 @@ void FlxGroup_destroy(FlxGroup *self)
 {
 	AS3_SELF(self);
 	FlxGroup_destroyMembers((FlxGroup *)self);
-	AS3_STORE_WB(FlxPoint *, self->_last, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->_last, NULL);
 	SUPER(FlxObject_destroy((FlxObject *)self));
 }
 

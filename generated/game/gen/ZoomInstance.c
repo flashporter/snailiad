@@ -251,7 +251,7 @@ void ZoomInstance_play(ZoomInstance *self)
 	if (!(isnan(self->origPercentHeight))) {
 		dyn_set_site(&_dx20, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height", dyn_get_site(&_dx19, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height"));
 	}
-	AS3_STORE_WB(Tween *, self->tween, TweenEffectInstance_createTween((TweenEffectInstance *)self, any_obj(self), any_obj(LIST(any_num(self->zoomWidthFrom), any_num(self->zoomHeightFrom))), any_obj(LIST(any_num(self->zoomWidthTo), any_num(self->zoomHeightTo))), EffectInstance_get_duration((EffectInstance *)self), (-1)));
+	AS3_STORE_FIELD(Tween *, self, self->tween, TweenEffectInstance_createTween((TweenEffectInstance *)self, any_obj(self), any_obj(LIST(any_num(self->zoomWidthFrom), any_num(self->zoomHeightFrom))), any_obj(LIST(any_num(self->zoomWidthTo), any_num(self->zoomHeightTo))), EffectInstance_get_duration((EffectInstance *)self), (-1)));
 	if (self->captureRollEvents) {
 		dyn_callv_site(&_dx21, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "addEventListener", 3, (Any[]){any_str(MouseEvent_ROLL_OVER), any_fn(self, (void *)ZoomInstance_mouseEventHandler), any_bool(false)});
 		dyn_callv_site(&_dx22, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "addEventListener", 3, (Any[]){any_str(MouseEvent_ROLL_OUT), any_fn(self, (void *)ZoomInstance_mouseEventHandler), any_bool(false)});

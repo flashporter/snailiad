@@ -174,7 +174,7 @@ void mx_geom_Transform_set_target(mx_geom_Transform *self, void *param1)
 {
 	AS3_SELF(self);
 	if (param1 != self->_target) {
-		AS3_STORE_WB(void *, self->_target, param1);
+		AS3_STORE_FIELD(void *, self, self->_target, param1);
 	}
 }
 

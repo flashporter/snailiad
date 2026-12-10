@@ -188,7 +188,7 @@ Boss4 *Boss4_new(int32_t param1, int32_t param2)
 	self->framesRight = (-1);
 	self->framesJump = (-1);
 	self->_snailType = 1;
-	AS3_STORE_WB(const char *, self->_snailTypePrefix, "snail1_");
+	AS3_STORE_FIELD(const char *, self, self->_snailTypePrefix, "snail1_");
 	self->_turboMultiplier = 0.5;
 	self->_hasTurbo = false;
 	self->_weaponTimeout = 0;
@@ -216,7 +216,7 @@ void Boss4_ctor(Boss4 *self, int32_t param1, int32_t param2)
 	As3List *_t12;
 	int32_t _t13;
 	Boss4ShadowBall *_t14;
-	AS3_STORE_WB(As3List *, self->_hasWeapon, LIST(any_bool(true), any_bool(true), any_bool(true)));
+	AS3_STORE_FIELD(As3List *, self, self->_hasWeapon, LIST(any_bool(true), any_bool(true), any_bool(true)));
 	SUPER(Boss_ctor((Boss *)self, param1, param2, Boss4_MAX_HP, Boss4_DEFENSE, Boss4_OFFENSE, false));
 	self->_originX = param1;
 	self->_originY = param2;
@@ -244,7 +244,7 @@ void Boss4_ctor(Boss4 *self, int32_t param1, int32_t param2)
 	}
 	AS3_NN(FlxPoint *, self->maxVelocity)->x = (Number)(self->_maxSpeed);
 	AS3_NN(FlxPoint *, self->maxVelocity)->y = (Number)(self->_maxSpeed);
-	AS3_STORE_WB(As3List *, self->_shadowBall, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_shadowBall, List_new());
 	_loc3_ = 0;
 	while (_loc3_ < self->SHADOW_BALL_NUM) {
 		_t12 = self->_shadowBall, _t13 = _loc3_, _t14 = Boss4ShadowBall_new(), List_set(_t12, _t13, any_obj(_t14));
@@ -254,7 +254,7 @@ void Boss4_ctor(Boss4 *self, int32_t param1, int32_t param2)
 	Boss4_setGravityDir((Boss4 *)self, Boss4_GRAV_DOWN);
 	Boss4_setFaceDir((Boss4 *)self, Boss4_FACE_FLOOR_RIGHT, true);
 	Boss4_playAnim((Boss4 *)self, "floor_right_move");
-	AS3_STORE_WB(Boss4BulletGroups *, self->_bulletGroups, PlayState_boss4BulletGroups);
+	AS3_STORE_FIELD(Boss4BulletGroups *, self, self->_bulletGroups, PlayState_boss4BulletGroups);
 	AS3_NN(Player *, PlayState_player)->x -= 40;
 	(Music_inited ? (void)0 : Music_static_init()), Music_playBoss1();
 	Player_setFaceDir((Player *)PlayState_player, Player_FACE_FLOOR_LEFT, false, false);
@@ -925,13 +925,13 @@ void Boss4_destroy(Boss4 *self)
 	As3List *_l1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
-	AS3_STORE_WB(Boss4BulletGroups *, self->_bulletGroups, NULL);
-	AS3_STORE_WB(As3List *, self->_hasWeapon, NULL);
+	AS3_STORE_FIELD(Boss4BulletGroups *, self, self->_bulletGroups, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_hasWeapon, NULL);
 	for (_l1 = any_keys(any_obj(self->_shadowBall)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&Boss4_class, any_obj(self->_shadowBall), any_str(_loc1_), any_obj(NULL));
 	}
-	AS3_STORE_WB(As3List *, self->_shadowBall, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_shadowBall, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 
@@ -1731,7 +1731,7 @@ void Boss4_checkInput_move(Boss4 *self)
 void Boss4_playAnim(Boss4 *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_lastAnim, param1);
+	AS3_STORE_FIELD(const char *, self, self->_lastAnim, param1);
 	FlxSprite_play((FlxSprite *)self, AS3_CAT(self->_snailTypePrefix, param1), false);
 }
 
@@ -1759,7 +1759,7 @@ void Boss4_hurt(Boss4 *self, Number param1)
 	if ((self->_hp <= (Boss4_MAX_HP * 0.5)) && (self->_attackPhase < 1)) {
 		self->_bossSpeed += 0.3;
 		self->_attackPhase = 1;
-		AS3_STORE_WB(const char *, self->_snailTypePrefix, "snail2_");
+		AS3_STORE_FIELD(const char *, self, self->_snailTypePrefix, "snail2_");
 		Boss4_playAnim((Boss4 *)self, self->_lastAnim);
 	}
 	SUPER(Boss_hurt((Boss *)self, param1));

@@ -28,7 +28,7 @@ PropertyChangeEvent *PropertyChangeEvent_new(const char *param1, bool param2, bo
 void PropertyChangeEvent_ctor(PropertyChangeEvent *self, const char *param1, bool param2, bool param3, const char *param4, Any param5, Any param6, Any param7, Any param8)
 {
 	SUPER(Event_ctor((Event *)self, param1, param2, param3));
-	AS3_STORE_WB(const char *, self->kind, param4);
+	AS3_STORE_FIELD(const char *, self, self->kind, param4);
 	AS3_STORE_WB_ANY(self->property, param5);
 	AS3_STORE_WB_ANY(self->oldValue, param6);
 	AS3_STORE_WB_ANY(self->newValue, param7);
@@ -39,7 +39,7 @@ PropertyChangeEvent *PropertyChangeEvent_createUpdateEvent(Any param1, Any param
 {
 	PropertyChangeEvent *_loc5_ = NULL;
 	_loc5_ = PropertyChangeEvent_new(PropertyChangeEvent_PROPERTY_CHANGE, false, false, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
-	AS3_STORE_WB(const char *, AS3_NN(PropertyChangeEvent *, _loc5_)->kind, PropertyChangeEventKind_UPDATE);
+	AS3_STORE_FIELD(const char *, AS3_NN(PropertyChangeEvent *, _loc5_), AS3_NN(PropertyChangeEvent *, _loc5_)->kind, PropertyChangeEventKind_UPDATE);
 	AS3_STORE_WB_ANY(AS3_NN(PropertyChangeEvent *, _loc5_)->oldValue, param3);
 	AS3_STORE_WB_ANY(AS3_NN(PropertyChangeEvent *, _loc5_)->newValue, param4);
 	AS3_STORE_WB_ANY(AS3_NN(PropertyChangeEvent *, _loc5_)->source, param1);

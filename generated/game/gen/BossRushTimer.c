@@ -61,7 +61,7 @@ BossRushTimer *BossRushTimer_new(void)
 void BossRushTimer_ctor(BossRushTimer *self)
 {
 	SUPER(FlxText_ctor((FlxText *)self, 0, 4, (uint32_t)(((int64_t)FlxG_width - 4)), NULL, true));
-	AS3_STORE_WB(ShadowNumber *, self->now, ShadowNumber_new(0));
+	AS3_STORE_FIELD(ShadowNumber *, self, self->now, ShadowNumber_new(0));
 	FlxText_set_font((FlxText *)self, Fonts_normal);
 	FlxText_set_size((FlxText *)self, 20);
 	V_FlxSprite_set_color((FlxText *)self, 16777215);
@@ -77,7 +77,7 @@ void BossRushTimer_ctor(BossRushTimer *self)
 void BossRushTimer_destroy(BossRushTimer *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(ShadowNumber *, self->now, NULL);
+	AS3_STORE_FIELD(ShadowNumber *, self, self->now, NULL);
 	SUPER(FlxText_destroy((FlxText *)self));
 }
 

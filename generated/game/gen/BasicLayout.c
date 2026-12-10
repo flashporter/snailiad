@@ -25,7 +25,7 @@ BasicLayout *BasicLayout_new(void)
 	self->_horizontalScrollPosition = 0;
 	self->_verticalScrollPosition = 0;
 	self->_clipAndEnableScrolling = false;
-	AS3_STORE_WB(void *, self->_typicalLayoutElement, NULL);
+	AS3_STORE_FIELD(void *, self, self->_typicalLayoutElement, NULL);
 	self->dragScrollRegionSizeHorizontal = 20;
 	self->dragScrollRegionSizeVertical = 20;
 	self->dragScrollSpeed = 5;

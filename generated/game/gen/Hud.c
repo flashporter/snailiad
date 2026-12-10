@@ -52,29 +52,29 @@ Hud *Hud_new(void)
 void Hud_ctor(Hud *self)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_WB(HeartHud *, self->heartHud, HeartHud_new());
+	AS3_STORE_FIELD(HeartHud *, self, self->heartHud, HeartHud_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->heartHud, false);
-	AS3_STORE_WB(BossBarHud *, self->bossBarHud, BossBarHud_new());
+	AS3_STORE_FIELD(BossBarHud *, self, self->bossBarHud, BossBarHud_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bossBarHud, false);
-	AS3_STORE_WB(AreaName *, self->areaName, AreaName_new());
+	AS3_STORE_FIELD(AreaName *, self, self->areaName, AreaName_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->areaName, false);
-	AS3_STORE_WB(ItemName *, self->itemName, ItemName_new());
+	AS3_STORE_FIELD(ItemName *, self, self->itemName, ItemName_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->itemName, false);
-	AS3_STORE_WB(ItemRate *, self->itemRate, ItemRate_new());
+	AS3_STORE_FIELD(ItemRate *, self, self->itemRate, ItemRate_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->itemRate, false);
-	AS3_STORE_WB(Radar *, self->radar, Radar_new());
+	AS3_STORE_FIELD(Radar *, self, self->radar, Radar_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->radar, false);
 }
 
 void Hud_destroy(Hud *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(HeartHud *, self->heartHud, NULL);
-	AS3_STORE_WB(BossBarHud *, self->bossBarHud, NULL);
-	AS3_STORE_WB(AreaName *, self->areaName, NULL);
-	AS3_STORE_WB(ItemName *, self->itemName, NULL);
-	AS3_STORE_WB(ItemRate *, self->itemRate, NULL);
-	AS3_STORE_WB(Radar *, self->radar, NULL);
+	AS3_STORE_FIELD(HeartHud *, self, self->heartHud, NULL);
+	AS3_STORE_FIELD(BossBarHud *, self, self->bossBarHud, NULL);
+	AS3_STORE_FIELD(AreaName *, self, self->areaName, NULL);
+	AS3_STORE_FIELD(ItemName *, self, self->itemName, NULL);
+	AS3_STORE_FIELD(ItemRate *, self, self->itemRate, NULL);
+	AS3_STORE_FIELD(Radar *, self, self->radar, NULL);
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
 }
 

@@ -97,7 +97,7 @@ Zoom *Zoom_new(Any param1)
 void Zoom_ctor(Zoom *self, Any param1)
 {
 	SUPER(TweenEffect_ctor((TweenEffect *)self, param1));
-	AS3_STORE_WB(const void *, self->instanceClass, &ZoomInstance_class);
+	AS3_STORE_FIELD(const void *, self, self->instanceClass, &ZoomInstance_class);
 	self->applyActualDimensions = false;
 	Effect_set_relevantProperties((Effect *)self, LIST(any_str("scaleX"), any_str("scaleY"), any_str("width"), any_str("height"), any_str("visible")));
 }

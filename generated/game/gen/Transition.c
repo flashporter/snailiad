@@ -11,8 +11,8 @@ Transition *Transition_new(void)
 {
 	Transition *self = as3_alloc_obj(sizeof *self);
 	self->klass = &Transition_class;
-	AS3_STORE_WB(const char *, self->fromState, "*");
-	AS3_STORE_WB(const char *, self->toState, "*");
+	AS3_STORE_FIELD(const char *, self, self->fromState, "*");
+	AS3_STORE_FIELD(const char *, self, self->toState, "*");
 	self->autoReverse = false;
 	Transition_ctor(self);
 	return self;

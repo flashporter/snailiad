@@ -123,7 +123,7 @@ GraphicElement *GraphicElement_new(void)
 	self->_effectiveAlpha = 1;
 	self->alphaChanged = false;
 	AS3_STORE_WB_ANY(self->_baseline, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_blendMode, "auto");
+	AS3_STORE_FIELD(const char *, self, self->_blendMode, "auto");
 	self->blendModeExplicitlySet = false;
 	AS3_STORE_WB_ANY(self->_bottom, ANY_NULL);
 	self->_explicitHeight = NAN;
@@ -131,7 +131,7 @@ GraphicElement *GraphicElement_new(void)
 	self->_height = 0;
 	AS3_STORE_WB_ANY(self->_horizontalCenter, ANY_NULL);
 	AS3_STORE_WB_ANY(self->_left, ANY_NULL);
-	AS3_STORE_WB(const char *, self->_maskType, "clip");
+	AS3_STORE_FIELD(const char *, self, self->_maskType, "clip");
 	self->_luminosityInvert = false;
 	self->_luminosityClip = false;
 	self->_maxHeight = NAN;
@@ -151,14 +151,14 @@ GraphicElement *GraphicElement_new(void)
 	self->_visible = true;
 	self->_effectiveVisibility = true;
 	self->_includeInLayout = true;
-	AS3_STORE_WB(const char *, self->_layoutDirection, NULL);
+	AS3_STORE_FIELD(const char *, self, self->_layoutDirection, NULL);
 	GraphicElement_ctor(self);
 	return self;
 }
 
 void GraphicElement_ctor(GraphicElement *self)
 {
-	AS3_STORE_WB(As3List *, self->_filters, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_filters, List_new());
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
 }
 
@@ -190,7 +190,7 @@ void GraphicElement_allocateLayoutFeatures(GraphicElement *self)
 	if (self->layoutFeatures != NULL) {
 		return;
 	}
-	AS3_STORE_WB(AdvancedLayoutFeatures *, self->layoutFeatures, AdvancedLayoutFeatures_new());
+	AS3_STORE_FIELD(AdvancedLayoutFeatures *, self, self->layoutFeatures, AdvancedLayoutFeatures_new());
 	AdvancedLayoutFeatures_set_layoutX(self->layoutFeatures, self->_x);
 	AdvancedLayoutFeatures_set_layoutY(self->layoutFeatures, self->_y);
 	AdvancedLayoutFeatures_set_layoutWidth(self->layoutFeatures, self->_width);
@@ -297,7 +297,7 @@ void GraphicElement_set_blendMode(GraphicElement *self, const char *param1)
 		return;
 	}
 	_loc2_ = self->_blendMode;
-	AS3_STORE_WB(const char *, self->_blendMode, param1);
+	AS3_STORE_FIELD(const char *, self, self->_blendMode, param1);
 	self->blendModeChanged = true;
 	if (GraphicElement_isAIMBlendMode((GraphicElement *)self, param1)) {
 		self->blendShaderChanged = true;
@@ -335,7 +335,7 @@ DisplayObjectContainer *GraphicElement_get_owner(GraphicElement *self)
 void GraphicElement_set_owner(GraphicElement *self, DisplayObjectContainer *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(DisplayObjectContainer *, self->_owner, param1);
+	AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_owner, param1);
 }
 
 DesignLayer *GraphicElement_get_designLayer(GraphicElement *self)
@@ -351,7 +351,7 @@ void GraphicElement_set_designLayer(GraphicElement *self, DesignLayer *param1)
 	if (self->_designLayer != NULL) {
 		V_EventDispatcher_removeEventListener(self->_designLayer, "layerPropertyChange", any_fn(self, (void *)GraphicElement_layer_PropertyChange), false);
 	}
-	AS3_STORE_WB(DesignLayer *, self->_designLayer, param1);
+	AS3_STORE_FIELD(DesignLayer *, self, self->_designLayer, param1);
 	if (self->_designLayer != NULL) {
 		V_EventDispatcher_addEventListener(self->_designLayer, "layerPropertyChange", any_fn(self, (void *)GraphicElement_layer_PropertyChange), false, 0, true);
 	}
@@ -372,7 +372,7 @@ DisplayObjectContainer *GraphicElement_get_parent(GraphicElement *self)
 void GraphicElement_parentChanged(GraphicElement *self, Group *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(DisplayObjectContainer *, self->_parent, (DisplayObjectContainer *)param1);
+	AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, (DisplayObjectContainer *)param1);
 	GraphicElement_invalidateLayoutDirection((GraphicElement *)self);
 }
 
@@ -502,11 +502,11 @@ void GraphicElement_set_filters(GraphicElement *self, As3List *param1)
 		_loc2_++;
 	}
 	_loc6_ = GraphicElement_get_needsDisplayObject(self);
-	AS3_STORE_WB(As3List *, self->_filters, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_filters, param1);
 	if (_loc6_ != GraphicElement_get_needsDisplayObject(self)) {
 		GraphicElement_invalidateDisplayObjectSharing((GraphicElement *)self);
 	}
-	AS3_STORE_WB(As3List *, self->_clonedFilters, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_clonedFilters, List_new());
 	_loc2_ = 0;
 	while (_loc2_ < _loc4_) {
 		if (as3_is_IBitmapFilter(any_to_inst(List_get(param1, _loc2_)))) {
@@ -572,7 +572,7 @@ const char *GraphicElement_get_id(GraphicElement *self)
 void GraphicElement_set_id(GraphicElement *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->_id, param1);
 }
 
 Any GraphicElement_get_left(GraphicElement *self)
@@ -609,7 +609,7 @@ void GraphicElement_set_mask(GraphicElement *self, DisplayObject *param1)
 	}
 	_loc2_ = AS3_AS((void *)self->_mask, UIComponent);
 	_loc3_ = GraphicElement_get_needsDisplayObject(self);
-	AS3_STORE_WB(DisplayObject *, self->_mask, param1);
+	AS3_STORE_FIELD(DisplayObject *, self, self->_mask, param1);
 	if ((_loc2_ != NULL) && ((void *)UIComponent_get_$parent(_loc2_) == (void *)GraphicElement_get_displayObject(self))) {
 		if (as3_is((void *)V_DisplayObject_get_parent(_loc2_), &UIComponent_class)) {
 			UIComponent_childRemoved((UIComponent *)((UIComponent *)as3_cast((void *)(V_DisplayObject_get_parent(_loc2_)), &UIComponent_class)), (DisplayObject *)_loc2_);
@@ -624,7 +624,7 @@ void GraphicElement_set_mask(GraphicElement *self, DisplayObject *param1)
 			if (V_DisplayObject_get_parent(self->_drawnDisplayObject) != NULL) {
 				V_DisplayObjectContainer_removeChild(V_DisplayObject_get_parent(self->_drawnDisplayObject), (DisplayObject *)self->_drawnDisplayObject);
 			}
-			AS3_STORE_WB(InvalidatingSprite *, self->_drawnDisplayObject, NULL);
+			AS3_STORE_FIELD(InvalidatingSprite *, self, self->_drawnDisplayObject, NULL);
 		}
 	}
 	self->maskChanged = true;
@@ -649,7 +649,7 @@ void GraphicElement_set_maskType(GraphicElement *self, const char *param1)
 	if (as3_streq(self->_maskType, param1)) {
 		return;
 	}
-	AS3_STORE_WB(const char *, self->_maskType, param1);
+	AS3_STORE_FIELD(const char *, self, self->_maskType, param1);
 	self->maskTypeChanged = true;
 	GraphicElement_invalidateProperties((GraphicElement *)self);
 }
@@ -1077,7 +1077,7 @@ void GraphicElement_setTransform(GraphicElement *self, Transform *param1)
 	if (_loc3_ != NULL) {
 		mx_geom_Transform_set_target(_loc3_, (void *)self);
 	}
-	AS3_STORE_WB(Transform *, self->_transform, param1);
+	AS3_STORE_FIELD(Transform *, self, self->_transform, param1);
 }
 
 void GraphicElement_setColorTransform(GraphicElement *self, ColorTransform *param1)
@@ -1093,7 +1093,7 @@ void GraphicElement_applyColorTransform(GraphicElement *self, ColorTransform *pa
 	_loc3_ = false;
 	if (self->_colorTransform != param1) {
 		_loc3_ = GraphicElement_get_needsDisplayObject(self);
-		AS3_STORE_WB(ColorTransform *, self->_colorTransform, as3_copy((ColorTransform[]){{param1->redMultiplier, param1->greenMultiplier, param1->blueMultiplier, param1->alphaMultiplier, param1->redOffset, param1->greenOffset, param1->blueOffset, param1->alphaOffset}}, sizeof(ColorTransform)));
+		AS3_STORE_FIELD(ColorTransform *, self, self->_colorTransform, as3_copy((ColorTransform[]){{param1->redMultiplier, param1->greenMultiplier, param1->blueMultiplier, param1->alphaMultiplier, param1->redOffset, param1->greenOffset, param1->blueOffset, param1->alphaOffset}}, sizeof(ColorTransform)));
 		if (param2) {
 			self->_alpha = param1->alphaMultiplier;
 			self->_effectiveAlpha = self->_alpha;
@@ -1401,7 +1401,7 @@ void GraphicElement_setDisplayObject(GraphicElement *self, DisplayObject *param1
 	if ((_loc2_ != NULL) && as3_streq(GraphicElement_get_displayObjectSharingMode(self), DisplayObjectSharingMode_OWNS_UNSHARED_OBJECT)) {
 		V_Transform_set_matrix3D(V_DisplayObject_get_transform(_loc2_), NULL);
 	}
-	AS3_STORE_WB(DisplayObject *, self->_displayObject, param1);
+	AS3_STORE_FIELD(DisplayObject *, self, self->_displayObject, param1);
 	GraphicElement_dispatchPropertyChangeEvent((GraphicElement *)self, "displayObject", any_obj(_loc2_), any_obj(param1));
 	self->displayObjectChanged = true;
 	GraphicElement_invalidateProperties((GraphicElement *)self);
@@ -1468,7 +1468,7 @@ void GraphicElement_set_displayObjectSharingMode(GraphicElement *self, const cha
 		self->displayObjectChanged = true;
 		GraphicElement_invalidateProperties((GraphicElement *)self);
 	}
-	AS3_STORE_WB(const char *, self->_displayObjectSharingMode, param1);
+	AS3_STORE_FIELD(const char *, self, self->_displayObjectSharingMode, param1);
 }
 
 const char *GraphicElement_get_displayObjectSharingMode(GraphicElement *self)
@@ -1496,7 +1496,7 @@ void GraphicElement_set_layoutDirection(GraphicElement *self, const char *param1
 	if (as3_streq(self->_layoutDirection, param1)) {
 		return;
 	}
-	AS3_STORE_WB(const char *, self->_layoutDirection, param1);
+	AS3_STORE_FIELD(const char *, self, self->_layoutDirection, param1);
 	GraphicElement_invalidateLayoutDirection((GraphicElement *)self);
 }
 
@@ -1947,7 +1947,7 @@ void GraphicElement_commitProperties(GraphicElement *self)
 						} else if (as3_is((void *)GraphicElement_get_displayObject(self), &Shape_class)) {
 							Graphics_clear((Graphics *)(Shape_get_graphics(((Shape *)as3_cast((void *)(GraphicElement_get_displayObject(self)), &Shape_class)))));
 						}
-						AS3_STORE_WB(InvalidatingSprite *, self->_drawnDisplayObject, InvalidatingSprite_new());
+						AS3_STORE_FIELD(InvalidatingSprite *, self, self->_drawnDisplayObject, InvalidatingSprite_new());
 						V_DisplayObjectContainer_addChild(((Sprite *)as3_cast((void *)(GraphicElement_get_displayObject(self)), &Sprite_class)), (DisplayObject *)self->_drawnDisplayObject);
 					}
 				}

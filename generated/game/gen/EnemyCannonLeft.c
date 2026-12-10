@@ -86,10 +86,10 @@ void EnemyCannonLeft_ctor(EnemyCannonLeft *self, int32_t param1, int32_t param2,
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	if (param3) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
-		AS3_STORE_WB(FlxObject *, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
+		AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	} else {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_RIGHT);
-		AS3_STORE_WB(FlxObject *, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
+		AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	}
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->active = true;
@@ -98,7 +98,7 @@ void EnemyCannonLeft_ctor(EnemyCannonLeft *self, int32_t param1, int32_t param2,
 void EnemyCannonLeft_destroy(EnemyCannonLeft *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxObject *, self->actualCannon, NULL);
+	AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 

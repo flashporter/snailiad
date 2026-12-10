@@ -29,8 +29,8 @@ ModuleEvent *ModuleEvent_new(const char *param1, bool param2, bool param3, uint3
 void ModuleEvent_ctor(ModuleEvent *self, const char *param1, bool param2, bool param3, uint32_t param4, uint32_t param5, const char *param6, void *param7)
 {
 	SUPER(ProgressEvent_ctor((ProgressEvent *)self, param1, param2, param3, (Number)(param4), (Number)(param5)));
-	AS3_STORE_WB(const char *, self->errorText, param6);
-	AS3_STORE_WB(void *, self->_module, param7);
+	AS3_STORE_FIELD(const char *, self, self->errorText, param6);
+	AS3_STORE_FIELD(void *, self, self->_module, param7);
 }
 
 void *ModuleEvent_get_module(ModuleEvent *self)

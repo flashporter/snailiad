@@ -30,7 +30,7 @@ void OnDemandEventDispatcher_addEventListener(OnDemandEventDispatcher *self, con
 {
 	AS3_SELF(self);
 	if (self->_dispatcher == NULL) {
-		AS3_STORE_WB(EventDispatcher *, self->_dispatcher, EventDispatcher_new((void *)self));
+		AS3_STORE_FIELD(EventDispatcher *, self, self->_dispatcher, EventDispatcher_new((void *)self));
 	}
 	V_EventDispatcher_addEventListener(self->_dispatcher, param1, param2, param3, param4, param5);
 }
