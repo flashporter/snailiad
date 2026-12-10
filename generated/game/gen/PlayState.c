@@ -543,6 +543,7 @@ int32_t PlayState_remainingItemsInArea(void)
 void PlayState_setArea(int32_t param1)
 {
 	As3List *_loc2_ = NULL;
+	Any _t1;
 	switch (param1) {
 	case 0:
 		(Music_inited ? (void)0 : Music_static_init()), Music_playTown();
@@ -584,7 +585,7 @@ void PlayState_setArea(int32_t param1)
 		return;
 	}
 	PlayState_area = param1;
-	_loc2_ = LIST(any_str("SNAIL TOWN"), any_str("MARE CARELIA"), any_str("SPIRALIS SILERE"), any_str("AMASTRIDA ABYSSUS"), any_str("LUX LIRATA"), any_str("???"), any_str("SHRINE OF IRIS"), any_str("BOSS RUSH"));
+	_loc2_ = (_t1 = any_str(NativeText_lang("PlayState.setArea#1", "SNAIL TOWN")), LIST(_t1, any_str("MARE CARELIA"), any_str("SPIRALIS SILERE"), any_str("AMASTRIDA ABYSSUS"), any_str("LUX LIRATA"), any_str("???"), any_str("SHRINE OF IRIS"), any_str("BOSS RUSH")));
 	AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), any_coerce_str(List_get(_loc2_, PlayState_area)));
 	Radar_setNumber((Radar *)(AS3_NN(Hud *, PlayState_hud)->radar));
 }
@@ -594,7 +595,7 @@ void PlayState_showBossName(int32_t param1, bool param2)
 	As3List *_loc3_ = NULL;
 	const char *_loc4_ = NULL;
 	_loc3_ = LIST(any_str("there is no boss #0"), any_str("SHELLBREAKER"), any_str("STOMPY"), any_str("SPACE BOX"), any_str("MOON SNAIL"));
-	_loc4_ = AS3_CAT(as3_any_add_str(List_get(_loc3_, param1), ((param2 ? " DEFEATED!" : ""))));
+	_loc4_ = AS3_CAT(as3_any_add_str(List_get(_loc3_, param1), ((param2 ? NativeText_lang("PlayState.showBossName#6", " DEFEATED!") : ""))));
 	if (param2 && (param1 == 4)) {
 		if (AS3_NN(Player *, PlayState_player)->_insaneMode) {
 			if ((ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime) == 0) || (ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime) > ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime))) {
@@ -612,7 +613,7 @@ void PlayState_showBossName(int32_t param1, bool param2)
 				_loc4_ = AS3_CAT(_loc4_, AS3_CAT("\nNEW BEST 100% TIME - ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime)))));
 			}
 		} else if (AS3_NN(Player *, PlayState_player)->_easyMode) {
-			AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT(as3_any_add_str(List_get(_loc3_, param1), ((param2 ? " DEFEATED!" : "")))));
+			AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT(as3_any_add_str(List_get(_loc3_, param1), ((param2 ? NativeText_lang("PlayState.showBossName#11", " DEFEATED!") : "")))));
 		} else {
 			if ((ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestMainTime) == 0) || (ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestMainTime) > ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime))) {
 				ShadowNumber_set_value(AS3_NN(Player *, PlayState_player)->bestMainTime, ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->gameTime));
@@ -623,7 +624,7 @@ void PlayState_showBossName(int32_t param1, bool param2)
 				_loc4_ = AS3_CAT(_loc4_, AS3_CAT("\nNEW BEST TIME - 100% ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(ShadowNumber_get_value(AS3_NN(Player *, PlayState_player)->bestInsaneTime)))));
 			}
 			if (!(AS3_NN(Player *, PlayState_player)->hasWonGame)) {
-				_loc4_ = AS3_CAT(_loc4_, "\nBOSS RUSH UNLOCKED!");
+				_loc4_ = AS3_CAT(_loc4_, NativeText_lang("PlayState.showBossName#15", "\nBOSS RUSH UNLOCKED!"));
 				AS3_NN(Player *, PlayState_player)->hasWonGame = true;
 			}
 		}
@@ -635,7 +636,7 @@ void PlayState_showBossRushName(int32_t param1, bool param2)
 {
 	As3List *_loc3_ = NULL;
 	_loc3_ = LIST(any_str("there is no boss #0"), any_str("SUPER SHELLBREAKER"), any_str("VIS VIRES"), any_str("TIME CUBE"), any_str("SUN SNAIL"));
-	AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT(as3_any_add_str(List_get(_loc3_, param1), ((param2 ? " DEFEATED!" : "")))));
+	AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT(as3_any_add_str(List_get(_loc3_, param1), ((param2 ? NativeText_lang("PlayState.showBossRushName#6", " DEFEATED!") : "")))));
 }
 
 void PlayState_bossRushComplete(void)
@@ -647,7 +648,7 @@ void PlayState_bossRushComplete(void)
 	if (!(SaveData_isVarTrue((SaveData *)_loc1_, "hasWonBossRush"))) {
 		dyn_delete(any_obj(Xml_child(AS3_NN(SaveData *, _loc1_)->xml, "vars")), any_str("hasWonBossRush"));
 		Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), any_obj(Xml_parse("<hasWonBossRush>true</hasWonBossRush>")));
-		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT("BOSS RUSH COMPLETE - ", BossRushTimer_getTimeExact((BossRushTimer *)PlayState_bossRushTimer), "\nSLUG MODE UNLOCKED!"));
+		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT("BOSS RUSH COMPLETE - ", BossRushTimer_getTimeExact((BossRushTimer *)PlayState_bossRushTimer), NativeText_lang("PlayState.bossRushComplete#3", "\nSLUG MODE UNLOCKED!")));
 		AreaName_increaseTimer((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), 5);
 	} else {
 		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT("BOSS RUSH COMPLETE - ", BossRushTimer_getTimeExact((BossRushTimer *)PlayState_bossRushTimer)));

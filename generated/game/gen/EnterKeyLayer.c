@@ -83,7 +83,7 @@ void EnterKeyLayer_show(EnterKeyLayer *self)
 	FlxText_set_font(self->enterKeyText, Fonts_normal);
 	FlxText_setShadowDistance((FlxText *)self->enterKeyText, 1);
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterKeyText)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterKeyText)->scrollFactor)->y = 0);
-	FlxText_set_text(self->enterKeyText, "PRESS A KEY");
+	FlxText_set_text(self->enterKeyText, NativeText_lang("EnterKeyLayer.show#2", "PRESS A KEY"));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->enterKeyText, false);
 }
 

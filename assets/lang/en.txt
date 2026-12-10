@@ -1,0 +1,12 @@
+EnterKeyLayer.show#2	PRESS A BUTTON
+Intro.Intro#2	START TO SKIP
+SnailNpc.touch#124	{1}, it's dangerous to go\nalone!  Take this Pea Shooter!\nPress "B" to shoot with it!!\n
+SnailNpc.touch#129	Don't forget!\nPress "B" to shoot your\nweapon at stuff!!\n
+SnailNpc.touch#18	Hiya, {1}!  Did you know you\ncan jump?  Just press "A"!\n
+SnailNpc.touch#184	You found the super secret\nboomerang!  Way to go!\nPress "B" to shoot with it!\n
+SnailNpc.touch#186	Don't forget!\nPress "B" to shoot your\nweapon at stuff!!\n
+SnailNpc.touch#202	By the way, you can switch\nweapons by pressing X!\n
+SnailNpc.touch#206	Hey, if you get stuck, just hit\nSTART and load your game from\ntown!  You won't lose any items!\n
+SnailNpc.touch#213	The whole map is on the\nlower screen!  Oh, and\npress START for the menu!\n
+SnailNpc.touch#217	{1}, if you need to see the\ncontrols again, they are in\nthe menu on the lower screen!\n
+SnailNpc.touch#401	Have you tried holding\nL or R yet?  It lets you\nshoot while holding still!\n

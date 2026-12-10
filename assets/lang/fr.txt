@@ -1,0 +1,165 @@
+Intro.Intro#2	START POUR PASSER
+Intro.updateIntroStory#1	  TOUT ÉTAIT CALME À SNAIL TOWN...\n
+Intro.updateIntroStory#2	 JUSQU'AU JOUR OÙ...\n     MOON SNAIL PARTIT EN VOYAGE
+Intro.updateIntroStory#3	 PEU APRÈS...\n     LES ESCARGOTS DISPARURENT\n                   UN PAR UN
+Intro.updateIntroStory#4	QUELQU'UN VA-T-IL AIDER ?  QUI SAUVERA\n        LES ESCARGOTS DISPARUS ??\n
+Intro.updateIntroStory#7	TU PEUX LE FAIRE, 
+Intro.updateIntroStory#9	        TOUT DÉPEND DE TOI !!  BONNE CHANCE !!\n
+MainMenu.addOption#2	CHARGER LA PARTIE
+MainMenu.addOption#3	RETOUR AU JEU
+MainMenu.confirmBossRush#1	TU ES SÛR ?
+MainMenu.confirmBossRush#2	LE BOSS RUSH EST TRÈS DUR !!
+MainMenu.confirmBossRush#4	OUI, JE SUIS PRÊT !!
+MainMenu.confirmBossRush#5	NON, J'AI PEUR :(
+MainMenu.confirmEraseSave#1	VRAIMENT ??
+MainMenu.confirmEraseSave#3	OUI, EFFACE TOUT !
+MainMenu.confirmEraseSave#4	JAMAIS, J'AIME MA PARTIE !
+MainMenu.confirmLoadGame#1	OK, D'OÙ VEUX-TU
+MainMenu.confirmLoadGame#2	RECOMMENCER ?
+MainMenu.confirmLoadGame#4	DU POINT DE SAUVEGARDE
+MainMenu.confirmLoadGame#5	DE SNAIL TOWN
+MainMenu.confirmNewGame#1	VRAIMENT RECOMMENCER ?
+MainMenu.confirmNewGame#3	OUI, JE VEUX RECOMMENCER !
+MainMenu.confirmNewGame#4	JAMAIS, J'AIME MA PARTIE !
+MainMenu.controlMenu#31	COMMANDES PAR DÉFAUT
+MainMenu.controlMenu#33	RETOUR AUX OPTIONS
+MainMenu.displayOptionsMenu#1	MINI-CARTE : 
+MainMenu.displayOptionsMenu#2	CACHÉE
+MainMenu.displayOptionsMenu#3	VISIBLE
+MainMenu.displayOptionsMenu#4	TOUCHES EN BAS : 
+MainMenu.displayOptionsMenu#5	CACHÉES
+MainMenu.displayOptionsMenu#6	VISIBLES
+MainMenu.displayOptionsMenu#8	RETOUR AUX OPTIONS
+MainMenu.makeMainOptions#1	QUITTER LE BOSS RUSH
+MainMenu.makeMainOptions#11	OPTIONS
+MainMenu.makeMainOptions#12	CRÉDITS
+MainMenu.makeMainOptions#13	RECORDS
+MainMenu.makeMainOptions#14	GALERIE
+MainMenu.makeMainOptions#2	RETOUR AU JEU
+MainMenu.makeMainOptions#3	NOUVELLE PARTIE
+MainMenu.makeMainOptions#4	CHARGER LA PARTIE
+MainMenu.makeMainOptions#5	NOUVELLE PARTIE
+MainMenu.makeMainOptions#6	CHARGER LA PARTIE
+MainMenu.makeMainOptions#7	NOUVELLE PARTIE
+MainMenu.makeMainOptions#8	RELANCER LE BOSS RUSH
+MainMenu.makeMainOptions#9	BOSS RUSH
+MainMenu.makeOptionsMenu#1	OPTIONS SONORES
+MainMenu.makeOptionsMenu#10	RETOUR AU MENU
+MainMenu.makeOptionsMenu#2	OPTIONS D'AFFICHAGE
+MainMenu.makeOptionsMenu#3	COMMANDES
+MainMenu.makeOptionsMenu#4	TIR : 
+MainMenu.makeOptionsMenu#5	NORMAL
+MainMenu.makeOptionsMenu#6	BASCULE
+MainMenu.makeOptionsMenu#8	EFFACER LA SAUVEGARDE
+MainMenu.selectNewGameMode#1	CHOISIS UNE DIFFICULTÉ :
+MainMenu.selectNewGameMode#3	FACILE
+MainMenu.selectNewGameMode#4	NORMAL
+MainMenu.selectNewGameMode#5	LIMACE
+MainMenu.showCredits#1	SNAILIAD - UN JEU D'ESCARGOT
+MainMenu.showCredits#2	PAR CRYSTAL JACOBS (AURIPLANE)
+MainMenu.showCredits#4	SPONSORISÉ PAR NEWGROUNDS
+MainMenu.showCredits#7	PAGE SUIVANTE
+MainMenu.showCreditsPageTwo#1	MERCI À
+MainMenu.showCreditsPageTwo#4	NEWSTARSHIPSMELL (TESTS)
+MainMenu.showCreditsPageTwo#5	XDANOND (GRAPHISMES)
+MainMenu.showCreditsPageTwo#7	RETOUR AU MENU
+MainMenu.showEndingsMenu#1	FIN NORMALE
+MainMenu.showEndingsMenu#2	FIN BOSS RUSH
+MainMenu.showEndingsMenu#3	FIN LIMACE
+MainMenu.showEndingsMenu#4	FIN < 30 MIN
+MainMenu.showEndingsMenu#5	FIN 100%
+MainMenu.showEndingsMenu#7	RETOUR AU MENU
+MainMenu.showHighScores#1	TES MEILLEURS TEMPS
+MainMenu.showHighScores#3	NORMAL        
+MainMenu.showHighScores#4	100%          
+MainMenu.showHighScores#5	LIMACE        
+MainMenu.showHighScores#6	BOSS RUSH     
+MainMenu.showHighScores#8	RETOUR AU MENU
+MainMenu.soundOptionsMenu#3	NON
+MainMenu.soundOptionsMenu#4	OUI
+MainMenu.soundOptionsMenu#6	RETOUR AUX OPTIONS
+MainMenu.toggleHideMiniMap#3	MINI-CARTE : 
+MainMenu.toggleHideMiniMap#4	CACHÉE
+MainMenu.toggleHideMiniMap#5	VISIBLE
+MainMenu.toggleHideTab#3	TOUCHES EN BAS : 
+MainMenu.toggleHideTab#4	CACHÉES
+MainMenu.toggleHideTab#5	VISIBLES
+MainMenu.toggleShootingMode#1	TIR : 
+MainMenu.toggleShootingMode#2	NORMAL
+MainMenu.toggleShootingMode#3	BASCULE
+PauseLayer.PauseLayer#2	- PAUSE -
+PlayState.bossRushComplete#3	\nMODE LIMACE DÉBLOQUÉ !
+PlayState.setArea#1	SNAIL TOWN
+PlayState.showBossName#11	 VAINCU !
+PlayState.showBossName#15	\nBOSS RUSH DÉBLOQUÉ !
+PlayState.showBossName#6	 VAINCU !
+PlayState.showBossRushName#6	 VAINCU !
+SkillText.updateText#1	NIVEAU\n
+SkillText.updateText#2	DÉMENT
+SkillText.updateText#3	DIFFICILE
+SkillText.updateText#4	FACILE
+SkillText.updateText#5	NORMAL
+Subscreen.Subscreen#10	LIMACE GRAVITÉ
+Subscreen.Subscreen#11	LIMACE PUISSANTE
+Subscreen.Subscreen#12	SUPER SAUT
+Subscreen.Subscreen#13	TIR RAPIDE
+Subscreen.Subscreen#14	DÉVASTATEUR
+Subscreen.Subscreen#15	ONDE DE GRAVITÉ
+Subscreen.Subscreen#17	COQUILLE NORMALE
+Subscreen.Subscreen#18	COQUILLE DE GLACE
+Subscreen.Subscreen#19	COQUILLE GRAVITÉ
+Subscreen.Subscreen#20	COQUILLE BLINDÉE
+Subscreen.Subscreen#21	BOUCLIER COQUILLE
+Subscreen.Subscreen#22	SUPER SAUT
+Subscreen.Subscreen#23	TIR RAPIDE
+Subscreen.Subscreen#24	DÉVASTATEUR
+Subscreen.Subscreen#25	ONDE DE GRAVITÉ
+Subscreen.Subscreen#5	PISTOLET À POIS
+Subscreen.Subscreen#6	BOOMERANG
+Subscreen.Subscreen#7	ONDE ARC-EN-CIEL
+Subscreen.Subscreen#8	LIMACE NORMALE
+Subscreen.Subscreen#9	LIMACE DE GLACE
+Subscreen.show#2	        OBJETS DE LA ZONE : 
+port.area0	SNAIL TOWN
+port.area6	SANCTUAIRE D'IRIS
+port.back	RETOUR
+port.boss_rush	BOSS RUSH
+port.cancel	ANNULER
+port.controls	COMMANDES
+port.devastator	DÉVASTATEUR
+port.full_metal_shell	COQUILLE BLINDÉE
+port.full_power_slug	LIMACE PUISSANTE
+port.gravity_shell	COQUILLE GRAVITÉ
+port.gravity_shock	ONDE DE GRAVITÉ
+port.gravity_slug	LIMACE GRAVITÉ
+port.helix	HÉLICE %d
+port.high_jump	SUPER SAUT
+port.ice_shell	COQUILLE DE GLACE
+port.ice_slug	LIMACE DE GLACE
+port.items	OBJETS %d%%
+port.key_down	BAS
+port.key_jump	SAUT
+port.key_left	GAUCHE
+port.key_next	ARME SUIVANTE
+port.key_right	DROITE
+port.key_shoot	TIR
+port.key_stand	IMMOBILE
+port.key_up	HAUT
+port.keys_hide	A SAUT   BAS CACHER
+port.keys_shoot	A SAUT   B TIR
+port.keys_weapon	R IMMOBILE   X ARME
+port.map	CARTE %d%%
+port.map_hidden	LA CARTE EST CACHÉE
+port.menu	MENU
+port.normal_shell	COQUILLE NORMALE
+port.normal_slug	LIMACE NORMALE
+port.press_button	APPUIE SUR UN BOUTON
+port.rapid_fire	TIR RAPIDE
+port.shell_shield	BOUCLIER COQUILLE
+port.sluggy	SLUGGY SLUG
+port.snaily	SNAILY SNAIL
+port.touch_to_play	TOUCHE POUR JOUER !
+port.touch_to_skip	TOUCHE POUR PASSER
+port.weapon_boomerang	BOOMERANG
+port.weapon_pea	PISTOLET À POIS
+port.weapon_rainbow	ONDE ARC-EN-CIEL

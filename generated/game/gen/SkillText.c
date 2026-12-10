@@ -78,15 +78,15 @@ void SkillText_updateText(SkillText *self)
 	if (!(PlayState_player != NULL)) {
 		return;
 	}
-	FlxText_set_text((FlxText *)self, "SKILL\n");
+	FlxText_set_text((FlxText *)self, NativeText_lang("SkillText.updateText#1", "SKILL\n"));
 	if (AS3_NN(Player *, PlayState_player)->_insaneMode) {
-		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), "INSANE"));
+		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), NativeText_lang("SkillText.updateText#2", "INSANE")));
 	} else if (AS3_NN(Player *, PlayState_player)->_hardMode) {
-		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), "HARD"));
+		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), NativeText_lang("SkillText.updateText#3", "HARD")));
 	} else if (AS3_NN(Player *, PlayState_player)->_easyMode) {
-		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), "EASY"));
+		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), NativeText_lang("SkillText.updateText#4", "EASY")));
 	} else {
-		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), "NORMAL"));
+		FlxText_set_text((FlxText *)self, AS3_CAT(FlxText_get_text((FlxText *)self), NativeText_lang("SkillText.updateText#5", "NORMAL")));
 	}
 }
 

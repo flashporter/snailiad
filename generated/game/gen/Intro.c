@@ -78,7 +78,7 @@ void Intro_ctor(Intro *self)
 	FlxText_set_shadow(_loc1_, 1);
 	FlxText_set_alignment(_loc1_, "right");
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
-	FlxText_set_text(_loc1_, "ESC TO SKIP");
+	FlxText_set_text(_loc1_, NativeText_lang("Intro.Intro#2", "ESC TO SKIP"));
 	FlxSprite_set_alpha((FlxSprite *)_loc1_, 0);
 	AS3_STORE_FIELD(FlxText *, self, self->_skipText, _loc1_);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_skipText, false);
@@ -136,7 +136,7 @@ void Intro_updateIntroStory(Intro *self)
 		if (FlxSprite_get_alpha((FlxSprite *)self->_picture) > 0.7) {
 			++self->_dialogueMode;
 			self->_modeElapsed = 0;
-			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, "  ALL WAS PEACEFUL IN SNAIL TOWN...\n", 1, 1);
+			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, NativeText_lang("Intro.updateIntroStory#1", "  ALL WAS PEACEFUL IN SNAIL TOWN...\n"), 1, 1);
 		}
 		break;
 	case 1:
@@ -158,7 +158,7 @@ void Intro_updateIntroStory(Intro *self)
 		if (FlxSprite_get_alpha((FlxSprite *)self->_picture) >= 0.1) {
 			++self->_dialogueMode;
 			self->_modeElapsed = 0;
-			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, AS3_CAT(" UNTIL ONE DAY...\n", "     MOON SNAIL LEFT ON A JOURNEY"), 1, 1);
+			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, NativeText_lang("Intro.updateIntroStory#2", AS3_CAT(" UNTIL ONE DAY...\n", "     MOON SNAIL LEFT ON A JOURNEY")), 1, 1);
 		}
 		break;
 	case 4:
@@ -179,7 +179,7 @@ void Intro_updateIntroStory(Intro *self)
 		if (FlxSprite_get_alpha((FlxSprite *)self->_picture) > 0.1) {
 			++self->_dialogueMode;
 			self->_modeElapsed = 0;
-			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, AS3_CAT(" SOON AFTER...\n", "     THE SNAILS BEGAN TO DISAPPEAR\n", "                   ONE BY ONE"), 1, 1);
+			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, NativeText_lang("Intro.updateIntroStory#3", AS3_CAT(" SOON AFTER...\n", "     THE SNAILS BEGAN TO DISAPPEAR\n", "                   ONE BY ONE")), 1, 1);
 		}
 		break;
 	case 7:
@@ -200,7 +200,7 @@ void Intro_updateIntroStory(Intro *self)
 		if (self->_modeElapsed >= 8.5) {
 			++self->_dialogueMode;
 			self->_modeElapsed = 0;
-			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, AS3_CAT("WILL ANYONE HELP?  CAN ANYONE\n", "        RESCUE THE MISSING SNAILS??\n"), 1, 1);
+			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, NativeText_lang("Intro.updateIntroStory#4", AS3_CAT("WILL ANYONE HELP?  CAN ANYONE\n", "        RESCUE THE MISSING SNAILS??\n")), 1, 1);
 		}
 		break;
 	case 10:
@@ -224,7 +224,7 @@ void Intro_updateIntroStory(Intro *self)
 			++self->_dialogueMode;
 			self->_modeElapsed = 0;
 			_loc1_ = (PlayState_introSlugMode ? "SLUGGY SLUG" : "SNAILY SNAIL");
-			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, AS3_CAT("YOU CAN DO IT, ", _loc1_, "!!\n", "        IT'S UP TO YOU!!  GOOD LUCK!!\n"), 1, 1);
+			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, AS3_CAT(NativeText_lang("Intro.updateIntroStory#7", "YOU CAN DO IT, "), _loc1_, "!!\n", NativeText_lang("Intro.updateIntroStory#9", "        IT'S UP TO YOU!!  GOOD LUCK!!\n")), 1, 1);
 		}
 		break;
 	case 13:

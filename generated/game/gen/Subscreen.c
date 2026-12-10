@@ -100,6 +100,46 @@ Subscreen *Subscreen_new(void)
 void Subscreen_ctor(Subscreen *self)
 {
 	int32_t _loc1_ = 0;
+	int32_t _t1;
+	int32_t _t2;
+	int32_t _t3;
+	int32_t _t4;
+	int32_t _t5;
+	int32_t _t6;
+	int32_t _t7;
+	int32_t _t8;
+	int32_t _t9;
+	int32_t _t10;
+	int32_t _t11;
+	int32_t _t12;
+	int32_t _t13;
+	int32_t _t14;
+	int32_t _t15;
+	int32_t _t16;
+	int32_t _t17;
+	int32_t _t18;
+	int32_t _t19;
+	int32_t _t20;
+	int32_t _t21;
+	int32_t _t22;
+	int32_t _t23;
+	int32_t _t24;
+	int32_t _t25;
+	int32_t _t26;
+	int32_t _t27;
+	int32_t _t28;
+	int32_t _t29;
+	int32_t _t30;
+	int32_t _t31;
+	int32_t _t32;
+	int32_t _t33;
+	int32_t _t34;
+	int32_t _t35;
+	int32_t _t36;
+	int32_t _t37;
+	int32_t _t38;
+	int32_t _t39;
+	int32_t _t40;
 	self->WEAPON_BASE_X = (int32_t)(uint32_t)(((int64_t)FlxG_width - 56));
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	Subscreen_hide((Subscreen *)self);
@@ -140,29 +180,29 @@ void Subscreen_ctor(Subscreen *self)
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->panel, false);
 	AS3_STORE_FIELD(As3List *, self, self->texts, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->textY, List_new());
-	Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GUN1, Subscreen_GROUP_WEAPON, 0, "PEA SHOOTER");
-	Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GUN2, Subscreen_GROUP_WEAPON, 1, "BOOMERANG");
-	Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GUN3, Subscreen_GROUP_WEAPON, 2, "RAINBOW WAVE");
+	_t1 = Subscreen_TEXT_GUN1, _t2 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t1, _t2, 0, NativeText_lang("Subscreen.Subscreen#5", "PEA SHOOTER"));
+	_t3 = Subscreen_TEXT_GUN2, _t4 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t3, _t4, 1, NativeText_lang("Subscreen.Subscreen#6", "BOOMERANG"));
+	_t5 = Subscreen_TEXT_GUN3, _t6 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t5, _t6, 2, NativeText_lang("Subscreen.Subscreen#7", "RAINBOW WAVE"));
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_NORMAL, Subscreen_GROUP_SHELL, 0, "NORMAL SLUG");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_ICE, Subscreen_GROUP_SHELL, 1, "ICE SLUG");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GRAVITY, Subscreen_GROUP_SHELL, 2, "GRAVITY SLUG");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_ARMOR, Subscreen_GROUP_SHELL, 3, "FULL POWER SLUG");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_HIGHJUMP, Subscreen_GROUP_ABILITY, 0, "HIGH JUMP");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_RAPIDFIRE, Subscreen_GROUP_ABILITY, 1, "RAPID FIRE");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_DEVASTATOR, Subscreen_GROUP_ABILITY, 2, "DEVASTATOR");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GRAVITYSHOCK, Subscreen_GROUP_ABILITY, 3, "GRAVITY SHOCK");
+		_t7 = Subscreen_TEXT_NORMAL, _t8 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t7, _t8, 0, NativeText_lang("Subscreen.Subscreen#8", "NORMAL SLUG"));
+		_t9 = Subscreen_TEXT_ICE, _t10 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t9, _t10, 1, NativeText_lang("Subscreen.Subscreen#9", "ICE SLUG"));
+		_t11 = Subscreen_TEXT_GRAVITY, _t12 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t11, _t12, 2, NativeText_lang("Subscreen.Subscreen#10", "GRAVITY SLUG"));
+		_t13 = Subscreen_TEXT_ARMOR, _t14 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t13, _t14, 3, NativeText_lang("Subscreen.Subscreen#11", "FULL POWER SLUG"));
+		_t15 = Subscreen_TEXT_HIGHJUMP, _t16 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t15, _t16, 0, NativeText_lang("Subscreen.Subscreen#12", "HIGH JUMP"));
+		_t17 = Subscreen_TEXT_RAPIDFIRE, _t18 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t17, _t18, 1, NativeText_lang("Subscreen.Subscreen#13", "RAPID FIRE"));
+		_t19 = Subscreen_TEXT_DEVASTATOR, _t20 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t19, _t20, 2, NativeText_lang("Subscreen.Subscreen#14", "DEVASTATOR"));
+		_t21 = Subscreen_TEXT_GRAVITYSHOCK, _t22 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t21, _t22, 3, NativeText_lang("Subscreen.Subscreen#15", "GRAVITY SHOCK"));
 		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_SHELLSHIELD, Subscreen_GROUP_ABILITY, 4, "");
 	} else {
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_NORMAL, Subscreen_GROUP_SHELL, 0, "NORMAL SHELL");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_ICE, Subscreen_GROUP_SHELL, 1, "ICE SHELL");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GRAVITY, Subscreen_GROUP_SHELL, 2, "GRAVITY SHELL");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_ARMOR, Subscreen_GROUP_SHELL, 3, "FULL METAL SHELL");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_SHELLSHIELD, Subscreen_GROUP_ABILITY, 0, "SHELL SHIELD");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_HIGHJUMP, Subscreen_GROUP_ABILITY, 1, "HIGH JUMP");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_RAPIDFIRE, Subscreen_GROUP_ABILITY, 2, "RAPID FIRE");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_DEVASTATOR, Subscreen_GROUP_ABILITY, 3, "DEVASTATOR");
-		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_GRAVITYSHOCK, Subscreen_GROUP_ABILITY, 4, "GRAVITY SHOCK");
+		_t23 = Subscreen_TEXT_NORMAL, _t24 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t23, _t24, 0, NativeText_lang("Subscreen.Subscreen#17", "NORMAL SHELL"));
+		_t25 = Subscreen_TEXT_ICE, _t26 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t25, _t26, 1, NativeText_lang("Subscreen.Subscreen#18", "ICE SHELL"));
+		_t27 = Subscreen_TEXT_GRAVITY, _t28 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t27, _t28, 2, NativeText_lang("Subscreen.Subscreen#19", "GRAVITY SHELL"));
+		_t29 = Subscreen_TEXT_ARMOR, _t30 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t29, _t30, 3, NativeText_lang("Subscreen.Subscreen#20", "FULL METAL SHELL"));
+		_t31 = Subscreen_TEXT_SHELLSHIELD, _t32 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t31, _t32, 0, NativeText_lang("Subscreen.Subscreen#21", "SHELL SHIELD"));
+		_t33 = Subscreen_TEXT_HIGHJUMP, _t34 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t33, _t34, 1, NativeText_lang("Subscreen.Subscreen#22", "HIGH JUMP"));
+		_t35 = Subscreen_TEXT_RAPIDFIRE, _t36 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t35, _t36, 2, NativeText_lang("Subscreen.Subscreen#23", "RAPID FIRE"));
+		_t37 = Subscreen_TEXT_DEVASTATOR, _t38 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t37, _t38, 3, NativeText_lang("Subscreen.Subscreen#24", "DEVASTATOR"));
+		_t39 = Subscreen_TEXT_GRAVITYSHOCK, _t40 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t39, _t40, 4, NativeText_lang("Subscreen.Subscreen#25", "GRAVITY SHOCK"));
 	}
 	AS3_STORE_FIELD(As3List *, self, self->weaponText, List_new());
 	_loc1_ = 0;
@@ -311,7 +351,7 @@ void Subscreen_show(Subscreen *self)
 	AS3_NN(FlxText *, self->helixText)->visible = true;
 	FlxText_set_text(self->helixText, AS3_CAT("x ", as3_num_toString(Player_getHelixFragments((Player *)PlayState_player), 10)));
 	if ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4)) {
-		FlxText_set_text(self->helixText, AS3_CAT(FlxText_get_text(self->helixText), AS3_CAT("        AREA ITEMS FOUND: ", as3_num_str(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), "/", as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10))));
+		FlxText_set_text(self->helixText, AS3_CAT(FlxText_get_text(self->helixText), AS3_CAT(as3_str_or_empty(NativeText_lang("Subscreen.show#2", "        AREA ITEMS FOUND: ")), as3_num_str(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), "/", as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10))));
 	}
 	dyn_set_site(&_dx2, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN1), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 0)));
 	dyn_set_site(&_dx3, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN2), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 1)));

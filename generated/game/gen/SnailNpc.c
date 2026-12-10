@@ -159,7 +159,7 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			break;
 		case 1:
 			if ((!PlayState_hasJumped && !(Player_hasWeapon((Player *)PlayState_player, 0))) && !(Player_hasWeapon((Player *)PlayState_player, 1))) {
-				_loc9_ = AS3_CAT("Hiya, ", _loc3_, "!  Did you know you\n", "can jump?  Just press \"", (*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY)), "\"!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#18", any_obj(LIST(any_str("Hiya, "), any_str(_loc3_), any_str("!  Did you know you\n"), any_str("can jump?  Just press \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_JUMP_KEY))), any_str("\"!\n"))), "LVLLVL");
 			} else if (!(Player_hasWeapon((Player *)PlayState_player, 0))) {
 				_loc9_ = AS3_CAT("", _loc3_, ", some snails are missing!\n", "Do you think you could go look\n", "for them?  I'm getting worried!\n");
 			} else if (_loc6_ < 100) {
@@ -259,9 +259,9 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			break;
 		case 11:
 			if (!(Player_hasWeapon((Player *)PlayState_player, 0))) {
-				_loc9_ = AS3_CAT("", _loc3_, ", it's dangerous to go\n", "alone!  Take this Pea Shooter!\n", "Press \"", (*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)), "\" to shoot with it!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#124", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", it's dangerous to go\n"), any_str("alone!  Take this Pea Shooter!\n"), any_str("Press \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY))), any_str("\" to shoot with it!!\n"))), "LVLLLVL");
 			} else {
-				_loc9_ = AS3_CAT("Don't forget!\n", "Press \"", (*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)), "\" to shoot your\n", "weapon at stuff!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#129", any_obj(LIST(any_str("Don't forget!\n"), any_str("Press \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY))), any_str("\" to shoot your\n"), any_str("weapon at stuff!!\n"))), "LLVLL");
 			}
 			break;
 		case 12:
@@ -318,9 +318,9 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			break;
 		case 18:
 			if (any_to_bool(any_callv(AS3_NN(FlxTilemap *, AS3_NN(WorldMap *, PlayState_worldMap)->spmap)->getTile, 2, (Any[]){any_num(215), any_num(140)}))) {
-				_loc9_ = AS3_CAT("You found the super secret\n", "boomerang!  Way to go!\n", "Press \"", (*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)), "\" to shoot with it!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#184", any_obj(LIST(any_str("You found the super secret\n"), any_str("boomerang!  Way to go!\n"), any_str("Press \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY))), any_str("\" to shoot with it!\n"))), "LLLVL");
 			} else {
-				_loc9_ = AS3_CAT("Don't forget!\n", "Press \"", (*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY)), "\" to shoot your\n", "weapon at stuff!!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#186", any_obj(LIST(any_str("Don't forget!\n"), any_str("Press \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_SHOOT_KEY))), any_str("\" to shoot your\n"), any_str("weapon at stuff!!\n"))), "LLVLL");
 			}
 			break;
 		case 19:
@@ -343,7 +343,7 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			if (!(Player_hasWeapon((Player *)PlayState_player, 1))) {
 				_loc9_ = AS3_CAT("Yay, ", _loc3_, ", it's you!!\n", "Take this boomerang and break\n", "some walls open!!\n");
 			} else {
-				_loc9_ = "By the way, you can switch\nweapons by pressing X!\n";
+				_loc9_ = NativeText_lang("SnailNpc.touch#202", AS3_CAT("By the way, you can switch\n", "weapons by pressing numbers,\n", "like \"1\" or \"2\"!\n"));
 			}
 			break;
 		case 22:
@@ -358,7 +358,7 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			if ((_loc6_ < 100) && !SnailNpc_talkedToCaveSnail) {
 				_loc9_ = AS3_CAT("Cave Snail scares me!\n", "I'm staying over here!\n");
 			} else if (_loc6_ < 60) {
-				_loc9_ = "Hey, if you get stuck, just hit\nSTART and load your game from\ntown!  You won't lose any items!\n";
+				_loc9_ = NativeText_lang("SnailNpc.touch#206", AS3_CAT("Hey, if you get stuck, just hit\n", "ESCAPE and load your game from\n", "town!  You won't lose any items!\n"));
 			} else {
 				_loc9_ = AS3_CAT("Do you think Cave Snail\n", "is single?\n");
 			}
@@ -372,9 +372,9 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			break;
 		case 25:
 			if (Player_hasWeapon((Player *)PlayState_player, 0)) {
-				_loc9_ = AS3_CAT("Have you tried hitting \"", (*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY)), "\"\n", "yet?  It makes the map big!  Oh,\n", "and hit \"ESC\" for the menu!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#213", any_obj(LIST(any_str("Have you tried hitting \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY))), any_str("\"\n"), any_str("yet?  It makes the map big!  Oh,\n"), any_str("and hit \"ESC\" for the menu!\n"))), "LVLLL");
 			} else if (_loc6_ < 60) {
-				_loc9_ = AS3_CAT("", _loc3_, ", if you need to see the\n", "controls again, just press \"F1\"!\n", "By the way, try hitting \"", (*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY)), "\"!\n");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#217", any_obj(LIST(any_str(""), any_str(_loc3_), any_str(", if you need to see the\n"), any_str("controls again, just press \"F1\"!\n"), any_str("By the way, try hitting \""), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY))), any_str("\"!\n"))), "LVLLLVL");
 			} else {
 				_loc9_ = AS3_CAT("Hey ", _loc3_, ", I'm hungry!  Know\n", "any good plants around town?\n");
 			}
@@ -567,7 +567,7 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			_loc9_ = AS3_CAT("zzzzz...  4,978,213...  zzzzz...\n", "7,723,297...  zzzzz...  6,017,093...\n", "zzzzz...  2,425,991...  zzzzz...\n");
 			break;
 		case 50:
-			_loc9_ = AS3_CAT("Have you tried hitting the\n", (*((Player_inited ? (void)0 : Player_static_init()), &Player_STRAFE_KEY)), " key yet?  It lets you\n", "shoot while holding still!\n");
+			_loc9_ = NativeText_langParts("SnailNpc.touch#401", any_obj(LIST(any_str("Have you tried hitting the\n"), any_str((*((Player_inited ? (void)0 : Player_static_init()), &Player_STRAFE_KEY))), any_str(" key yet?  It lets you\n"), any_str("shoot while holding still!\n"))), "LVLL");
 			;
 		}
 		Dialogue_start((Dialogue *)PlayState_dialogue, _loc9_, _loc2_, _loc8_, self->_speed, self->_snailNum);

@@ -74,7 +74,7 @@ void PauseLayer_ctor(PauseLayer *self)
 	FlxText_set_font(self->pauseText, Fonts_normal);
 	FlxText_setShadowDistance((FlxText *)self->pauseText, 1);
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->pauseText)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->pauseText)->scrollFactor)->y = 0);
-	FlxText_set_text(self->pauseText, "- GAME PAUSED -");
+	FlxText_set_text(self->pauseText, NativeText_lang("PauseLayer.PauseLayer#2", "- GAME PAUSED -"));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->pauseText, false);
 }
 

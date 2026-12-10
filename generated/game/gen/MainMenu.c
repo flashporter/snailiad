@@ -325,10 +325,10 @@ int32_t MainMenu_addOption(MainMenu *self, const char *param1, Any param2, bool 
 	FlxText_set_text(_loc5_, param1);
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self->textGroup, (FlxObject *)_loc5_, false);
-	if (as3_streq(param1, "LOAD GAME")) {
+	if (as3_streq(param1, NativeText_lang("MainMenu.addOption#2", "LOAD GAME"))) {
 		self->loadGameOption = self->optionNum;
 	}
-	if (as3_streq(param1, "RETURN TO GAME")) {
+	if (as3_streq(param1, NativeText_lang("MainMenu.addOption#3", "RETURN TO GAME"))) {
 		self->returnToGameOption = self->optionNum;
 	}
 	List_set(self->optionTextWidth, self->optionNum, any_num(FlxText_get_realWidth(_loc5_)));
@@ -628,16 +628,19 @@ void MainMenu_doNothing(MainMenu *self)
 
 void MainMenu_confirmEraseSave(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	self->oldOptionsMenuOption = self->curOption;
-	MainMenu_addOption((MainMenu *)self, "ARE YOU SURE??", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.confirmEraseSave#1", "ARE YOU SURE??"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "YES, ERASE EVERYTHING!", any_fn(self, (void *)MainMenu_eraseFade), false, 0);
-	MainMenu_addOption((MainMenu *)self, "NO WAY, I LIKE MY GAME!", any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
+	_t2 = NativeText_lang("MainMenu.confirmEraseSave#3", "YES, ERASE EVERYTHING!"), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_eraseFade), false, 0);
+	_t3 = NativeText_lang("MainMenu.confirmEraseSave#4", "NO WAY, I LIKE MY GAME!"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
 	self->curOption = 2;
 	MainMenu_centerMenu((MainMenu *)self);
 }
@@ -1012,6 +1015,8 @@ void MainMenu_resetControls(MainMenu *self)
 void MainMenu_controlMenu(MainMenu *self)
 {
 	Number _loc1_ = NAN;
+	const char *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->oldOptionsMenuOption = self->curOption;
@@ -1051,26 +1056,30 @@ void MainMenu_controlMenu(MainMenu *self)
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	MainMenu_addKeyOption((MainMenu *)self, "OPEN MINIMAP && ", (*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY)), any_fn(self, (void *)MainMenu_setKeyMap));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "RESET CONTROLS TO DEFAULTS", any_fn(self, (void *)MainMenu_resetControls), false, 0);
+	_t1 = NativeText_lang("MainMenu.controlMenu#31", "RESET CONTROLS TO DEFAULTS"), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_resetControls), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BACK TO OPTIONS", any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
+	_t2 = NativeText_lang("MainMenu.controlMenu#33", "BACK TO OPTIONS"), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
 	self->curOption = 2;
 	MainMenu_centerMenu((MainMenu *)self);
 }
 
 void MainMenu_confirmBossRush(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	self->oldMenuOption = self->curOption;
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, "ARE YOU SURE?", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BOSS RUSH IS REALLY HARD!!", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.confirmBossRush#1", "ARE YOU SURE?"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
+	_t2 = NativeText_lang("MainMenu.confirmBossRush#2", "BOSS RUSH IS REALLY HARD!!"), MainMenu_addOption((MainMenu *)self, _t2, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "YES, I'M READY!!", any_fn(NULL, (void *)PlayState_startBossRush), true, 0);
-	MainMenu_addOption((MainMenu *)self, "NO, I'M AFRAID:(", any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
+	_t3 = NativeText_lang("MainMenu.confirmBossRush#4", "YES, I'M READY!!"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(NULL, (void *)PlayState_startBossRush), true, 0);
+	(_t4 = NativeText_lang("MainMenu.confirmBossRush#5", "NO, I'M AFRAID:("), MainMenu_addOption((MainMenu *)self, _t4, any_fn(self, (void *)MainMenu_makeMainOptions), false, 0));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	self->curOption = 3;
@@ -1079,33 +1088,40 @@ void MainMenu_confirmBossRush(MainMenu *self)
 
 void MainMenu_confirmNewGame(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	self->oldMenuOption = self->curOption;
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, "REALLY START A NEW GAME?", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.confirmNewGame#1", "REALLY START A NEW GAME?"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "YES, I WANT TO START OVER!", any_fn(self, (void *)MainMenu_selectNewGameMode), false, 0);
-	MainMenu_addOption((MainMenu *)self, "NO WAY, I LIKE MY GAME!", any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
+	_t2 = NativeText_lang("MainMenu.confirmNewGame#3", "YES, I WANT TO START OVER!"), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_selectNewGameMode), false, 0);
+	_t3 = NativeText_lang("MainMenu.confirmNewGame#4", "NO WAY, I LIKE MY GAME!"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
 	self->curOption = 2;
 	MainMenu_centerMenu((MainMenu *)self);
 }
 
 void MainMenu_selectNewGameMode(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, "SELECT A DIFFICULTY:", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.selectNewGameMode#1", "SELECT A DIFFICULTY:"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "EASY", any_fn(NULL, (void *)PlayState_startEasyNewGame), false, 0);
-	MainMenu_addOption((MainMenu *)self, "NORMAL", any_fn(NULL, (void *)PlayState_startNewGame), false, 0);
+	_t2 = NativeText_lang("MainMenu.selectNewGameMode#3", "EASY"), MainMenu_addOption((MainMenu *)self, _t2, any_fn(NULL, (void *)PlayState_startEasyNewGame), false, 0);
+	_t3 = NativeText_lang("MainMenu.selectNewGameMode#4", "NORMAL"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(NULL, (void *)PlayState_startNewGame), false, 0);
 	if (MainMenu_TESTING_ALL_MODES_AVAILABLE || self->hasHardMode) {
-		MainMenu_addOption((MainMenu *)self, "SLUG", any_fn(self, (void *)MainMenu_justinSnailyAnim), false, 0);
+		_t4 = NativeText_lang("MainMenu.selectNewGameMode#5", "SLUG"), MainMenu_addOption((MainMenu *)self, _t4, any_fn(self, (void *)MainMenu_justinSnailyAnim), false, 0);
 	}
 	self->curOption = 3;
 	MainMenu_centerMenu((MainMenu *)self);
@@ -1141,6 +1157,8 @@ void MainMenu_selectNewGameModeSetOldOption(MainMenu *self)
 void MainMenu_soundOptionsMenu(MainMenu *self, int32_t param1, bool param2)
 {
 	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToOptions = true;
@@ -1150,9 +1168,9 @@ void MainMenu_soundOptionsMenu(MainMenu *self, int32_t param1, bool param2)
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
 	self->soundVolOption = (_t1 = AS3_CAT("VOLUME: ", as3_num_toString(AS3_INT(((FlxG_get_volume() * 10) + 0.0001)), 10)), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_doNothing), false, 0));
-	self->musicVolOption = MainMenu_addOption((MainMenu *)self, AS3_CAT("MUSIC: ", (((FlxG_get_musicVolume() == 0) ? "OFF" : "ON"))), any_fn(self, (void *)MainMenu_toggleMusicVol), false, 0);
+	self->musicVolOption = (_t2 = AS3_CAT("MUSIC: ", (((FlxG_get_musicVolume() == 0) ? NativeText_lang("MainMenu.soundOptionsMenu#3", "OFF") : NativeText_lang("MainMenu.soundOptionsMenu#4", "ON")))), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_toggleMusicVol), false, 0));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BACK TO OPTIONS", any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
+	_t3 = NativeText_lang("MainMenu.soundOptionsMenu#6", "BACK TO OPTIONS"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
 	self->curOption = param1;
 	MainMenu_centerMenu((MainMenu *)self);
 }
@@ -1163,6 +1181,8 @@ void MainMenu_toggleHideMiniMap(MainMenu *self)
 	SaveData *_loc1_ = NULL;
 	As3List *_t1;
 	int32_t _t2;
+	int32_t _t3;
+	const char *_t4;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	PlayState_hideMiniMap = !PlayState_hideMiniMap;
@@ -1179,7 +1199,7 @@ void MainMenu_toggleHideMiniMap(MainMenu *self)
 	}
 	Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), any_obj(Xml_parse(AS3_CAT("<hideMiniMap>", Xml_value(any_bool(PlayState_hideMiniMap), false), "</hideMiniMap>"))));
 	SaveData_saveAll((SaveData *)_loc1_);
-	MainMenu_changeOption((MainMenu *)self, self->curOption, AS3_CAT("HIDE MINIMAP: ", ((PlayState_hideMiniMap ? "HIDE" : "SHOW"))), any_fn(self, (void *)MainMenu_toggleHideMiniMap), 0);
+	_t3 = self->curOption, _t4 = AS3_CAT(NativeText_lang("MainMenu.toggleHideMiniMap#3", "HIDE MINIMAP: "), ((PlayState_hideMiniMap ? NativeText_lang("MainMenu.toggleHideMiniMap#4", "HIDE") : NativeText_lang("MainMenu.toggleHideMiniMap#5", "SHOW")))), MainMenu_changeOption((MainMenu *)self, _t3, _t4, any_fn(self, (void *)MainMenu_toggleHideMiniMap), 0);
 }
 
 void MainMenu_toggleHideTab(MainMenu *self)
@@ -1188,6 +1208,8 @@ void MainMenu_toggleHideTab(MainMenu *self)
 	SaveData *_loc1_ = NULL;
 	As3List *_t1;
 	int32_t _t2;
+	int32_t _t3;
+	const char *_t4;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	PlayState_hideTab = !PlayState_hideTab;
@@ -1204,11 +1226,14 @@ void MainMenu_toggleHideTab(MainMenu *self)
 	}
 	Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), any_obj(Xml_parse(AS3_CAT("<hideTab>", Xml_value(any_bool(PlayState_hideTab), false), "</hideTab>"))));
 	SaveData_saveAll((SaveData *)_loc1_);
-	MainMenu_changeOption((MainMenu *)self, self->curOption, AS3_CAT("HIDE BOTTOM KEYS: ", ((PlayState_hideTab ? "HIDE" : "SHOW"))), any_fn(self, (void *)MainMenu_toggleHideTab), 0);
+	_t3 = self->curOption, _t4 = AS3_CAT(NativeText_lang("MainMenu.toggleHideTab#3", "HIDE BOTTOM KEYS: "), ((PlayState_hideTab ? NativeText_lang("MainMenu.toggleHideTab#4", "HIDE") : NativeText_lang("MainMenu.toggleHideTab#5", "SHOW")))), MainMenu_changeOption((MainMenu *)self, _t3, _t4, any_fn(self, (void *)MainMenu_toggleHideTab), 0);
 }
 
 void MainMenu_displayOptionsMenu(MainMenu *self, int32_t param1, bool param2)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToOptions = true;
@@ -1217,10 +1242,10 @@ void MainMenu_displayOptionsMenu(MainMenu *self, int32_t param1, bool param2)
 	}
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, AS3_CAT("HIDE MINIMAP: ", ((PlayState_hideMiniMap ? "HIDE" : "SHOW"))), any_fn(self, (void *)MainMenu_toggleHideMiniMap), false, 0);
-	MainMenu_addOption((MainMenu *)self, AS3_CAT("HIDE BOTTOM KEYS: ", ((PlayState_hideTab ? "HIDE" : "SHOW"))), any_fn(self, (void *)MainMenu_toggleHideTab), false, 0);
+	_t1 = AS3_CAT(NativeText_lang("MainMenu.displayOptionsMenu#1", "HIDE MINIMAP: "), ((PlayState_hideMiniMap ? NativeText_lang("MainMenu.displayOptionsMenu#2", "HIDE") : NativeText_lang("MainMenu.displayOptionsMenu#3", "SHOW")))), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_toggleHideMiniMap), false, 0);
+	_t2 = AS3_CAT(NativeText_lang("MainMenu.displayOptionsMenu#4", "HIDE BOTTOM KEYS: "), ((PlayState_hideTab ? NativeText_lang("MainMenu.displayOptionsMenu#5", "HIDE") : NativeText_lang("MainMenu.displayOptionsMenu#6", "SHOW")))), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_toggleHideTab), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BACK TO OPTIONS", any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
+	_t3 = NativeText_lang("MainMenu.displayOptionsMenu#8", "BACK TO OPTIONS"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
 	self->curOption = param1;
 	MainMenu_centerMenu((MainMenu *)self);
 }
@@ -1234,37 +1259,45 @@ void MainMenu_makeOptionsMenuPreserveOption(MainMenu *self)
 
 void MainMenu_showCredits(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	self->oldMenuOption = self->curOption;
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, "SNAILIAD - A SNAILY GAME", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BY CRYSTAL JACOBS (AURIPLANE)", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.showCredits#1", "SNAILIAD - A SNAILY GAME"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
+	_t2 = NativeText_lang("MainMenu.showCredits#2", "BY CRYSTAL JACOBS (AURIPLANE)"), MainMenu_addOption((MainMenu *)self, _t2, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "SPONSORED BY NEWGROUNDS", any_obj(NULL), false, 0);
+	_t3 = NativeText_lang("MainMenu.showCredits#4", "SPONSORED BY NEWGROUNDS"), MainMenu_addOption((MainMenu *)self, _t3, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "NEXT PAGE", any_fn(self, (void *)MainMenu_showCreditsPageTwo), false, 0);
+	_t4 = NativeText_lang("MainMenu.showCredits#7", "NEXT PAGE"), MainMenu_addOption((MainMenu *)self, _t4, any_fn(self, (void *)MainMenu_showCreditsPageTwo), false, 0);
 	self->curOption = 6;
 	MainMenu_centerMenu((MainMenu *)self);
 }
 
 void MainMenu_showCreditsPageTwo(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, "SPECIAL THANKS TO", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.showCreditsPageTwo#1", "SPECIAL THANKS TO"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "ADAMATOMIC (FLIXEL)", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "NEWSTARSHIPSMELL (TESTING)", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "XDANOND (ADDITIONAL ART)", any_obj(NULL), false, 0);
+	_t2 = NativeText_lang("MainMenu.showCreditsPageTwo#4", "NEWSTARSHIPSMELL (TESTING)"), MainMenu_addOption((MainMenu *)self, _t2, any_obj(NULL), false, 0);
+	_t3 = NativeText_lang("MainMenu.showCreditsPageTwo#5", "XDANOND (ADDITIONAL ART)"), MainMenu_addOption((MainMenu *)self, _t3, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BACK TO MAIN MENU", any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
+	_t4 = NativeText_lang("MainMenu.showCreditsPageTwo#7", "BACK TO MAIN MENU"), MainMenu_addOption((MainMenu *)self, _t4, any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
 	self->curOption = 6;
 	MainMenu_centerMenu((MainMenu *)self);
 }
@@ -1275,28 +1308,30 @@ void MainMenu_showHighScores(MainMenu *self)
 	const char *_t2;
 	const char *_t3;
 	const char *_t4;
+	const char *_t5;
+	const char *_t6;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	self->oldMenuOption = self->curOption;
 	SponsorMoreGames_show((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, "YOUR BEST CLEAR TIMES", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.showHighScores#1", "YOUR BEST CLEAR TIMES"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	if (self->bestNormalTime > 0) {
-		_t1 = AS3_CAT("NORMAL MODE   ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(self->bestNormalTime))), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
+		_t2 = AS3_CAT(NativeText_lang("MainMenu.showHighScores#3", "NORMAL MODE   "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(self->bestNormalTime))), MainMenu_addOption((MainMenu *)self, _t2, any_obj(NULL), false, 0);
 	}
 	if (self->bestInsaneTime > 0) {
-		_t2 = AS3_CAT("100% CLEAR    ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(self->bestInsaneTime))), MainMenu_addOption((MainMenu *)self, _t2, any_obj(NULL), false, 0);
+		_t3 = AS3_CAT(NativeText_lang("MainMenu.showHighScores#4", "100% CLEAR    "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(self->bestInsaneTime))), MainMenu_addOption((MainMenu *)self, _t3, any_obj(NULL), false, 0);
 	}
 	if (self->bestHardTime > 0) {
-		_t3 = AS3_CAT("SLUG MODE     ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(self->bestHardTime))), MainMenu_addOption((MainMenu *)self, _t3, any_obj(NULL), false, 0);
+		_t4 = AS3_CAT(NativeText_lang("MainMenu.showHighScores#5", "SLUG MODE     "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(self->bestHardTime))), MainMenu_addOption((MainMenu *)self, _t4, any_obj(NULL), false, 0);
 	}
 	if (self->bestBossRushTime > 0) {
-		_t4 = AS3_CAT("BOSS RUSH     ", ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(self->bestBossRushTime))), MainMenu_addOption((MainMenu *)self, _t4, any_obj(NULL), false, 0);
+		_t5 = AS3_CAT(NativeText_lang("MainMenu.showHighScores#6", "BOSS RUSH     "), ((GameTimeDisplay_inited ? (void)0 : GameTimeDisplay_static_init()), GameTimeDisplay_formatExact(self->bestBossRushTime))), MainMenu_addOption((MainMenu *)self, _t5, any_obj(NULL), false, 0);
 	}
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BACK TO MAIN MENU", any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
+	_t6 = NativeText_lang("MainMenu.showHighScores#8", "BACK TO MAIN MENU"), MainMenu_addOption((MainMenu *)self, _t6, any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
 	self->curOption = (int32_t)(uint32_t)(((int64_t)self->optionNum - 1));
 	MainMenu_centerMenu((MainMenu *)self);
 }
@@ -1349,6 +1384,11 @@ void MainMenu_showEnding5(MainMenu *self)
 void MainMenu_showEndingsMenu(MainMenu *self)
 {
 	As3List *_loc1_ = NULL;
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	const char *_t5;
 	AS3_SELF(self);
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
@@ -1366,7 +1406,7 @@ void MainMenu_showEndingsMenu(MainMenu *self)
 		V_FlxObject_destroy(self->endingGroup);
 		AS3_STORE_FIELD(EndingGroup *, self, self->endingGroup, NULL);
 	}
-	_loc1_ = LIST(any_str("REGULAR CLEAR"), any_str("BOSS RUSH CLEAR"), any_str("SLUG MODE CLEAR"), any_str("CLEAR < 30 MIN"), any_str("100% CLEAR"));
+	_loc1_ = (_t1 = any_str(NativeText_lang("MainMenu.showEndingsMenu#1", "REGULAR CLEAR")), _t2 = any_str(NativeText_lang("MainMenu.showEndingsMenu#2", "BOSS RUSH CLEAR")), _t3 = any_str(NativeText_lang("MainMenu.showEndingsMenu#3", "SLUG MODE CLEAR")), _t4 = any_str(NativeText_lang("MainMenu.showEndingsMenu#4", "CLEAR < 30 MIN")), LIST(_t1, _t2, _t3, _t4, any_str(NativeText_lang("MainMenu.showEndingsMenu#5", "100% CLEAR"))));
 	if (any_to_bool(List_get(self->hasEnding, 0))) {
 		MainMenu_addOption((MainMenu *)self, any_coerce_str(List_get(_loc1_, 0)), any_fn(self, (void *)MainMenu_showEnding1), false, 0);
 	}
@@ -1383,7 +1423,7 @@ void MainMenu_showEndingsMenu(MainMenu *self)
 		MainMenu_addOption((MainMenu *)self, any_coerce_str(List_get(_loc1_, 2)), any_fn(self, (void *)MainMenu_showEnding5), false, 0);
 	}
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BACK TO MAIN MENU", any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
+	_t5 = NativeText_lang("MainMenu.showEndingsMenu#7", "BACK TO MAIN MENU"), MainMenu_addOption((MainMenu *)self, _t5, any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
 	if (self->endingOption != (-1)) {
 		self->curOption = self->endingOption;
 	} else {
@@ -1398,19 +1438,21 @@ void MainMenu_toggleShootingMode(MainMenu *self)
 	As3List *_loc3_ = NULL;
 	const char *_loc1_ = NULL;
 	SaveData *_loc2_ = NULL;
-	As3List *_t1;
-	int32_t _t2;
+	int32_t _t1;
+	const char *_t2;
+	As3List *_t3;
+	int32_t _t4;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	(*((Player_inited ? (void)0 : Player_static_init()), &Player_firingMode)) = ((*((Player_inited ? (void)0 : Player_static_init()), &Player_firingMode)) ^ 1);
-	MainMenu_changeOption((MainMenu *)self, self->curOption, AS3_CAT("SHOOTING: ", ((((*((Player_inited ? (void)0 : Player_static_init()), &Player_firingMode)) == Player_FIRING_MODE_NORMAL) ? "NORMAL" : "TOGGLE"))), any_fn(self, (void *)MainMenu_toggleShootingMode), 0);
+	_t1 = self->curOption, _t2 = AS3_CAT(NativeText_lang("MainMenu.toggleShootingMode#1", "SHOOTING: "), ((((*((Player_inited ? (void)0 : Player_static_init()), &Player_firingMode)) == Player_FIRING_MODE_NORMAL) ? NativeText_lang("MainMenu.toggleShootingMode#2", "NORMAL") : NativeText_lang("MainMenu.toggleShootingMode#3", "TOGGLE")))), MainMenu_changeOption((MainMenu *)self, _t1, _t2, any_fn(self, (void *)MainMenu_toggleShootingMode), 0);
 	_loc1_ = "toggleFire";
 	_loc2_ = SaveData_new();
 	SaveData_loadAll((SaveData *)_loc2_);
 	if (SaveData_isVarSet((SaveData *)_loc2_, _loc1_)) {
 		_loc3_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx15, &MainMenu_class, any_obj(Xml_child(AS3_NN(SaveData *, _loc2_)->xml, "vars")), "child", 1, (Any[]){any_str(_loc1_)})));
 		if (_loc3_ != NULL) {
-			_t1 = Xml_child(Xml_parent(Xml_first(_loc3_)), "*"), _t2 = Xml_childIndex(Xml_first(_loc3_)), dyn_delete(any_obj(_t1), any_num(_t2));
+			_t3 = Xml_child(Xml_parent(Xml_first(_loc3_)), "*"), _t4 = Xml_childIndex(Xml_first(_loc3_)), dyn_delete(any_obj(_t3), any_num(_t4));
 		}
 	}
 	if ((*((Player_inited ? (void)0 : Player_static_init()), &Player_firingMode)) == Player_FIRING_MODE_TOGGLE) {
@@ -1421,6 +1463,12 @@ void MainMenu_toggleShootingMode(MainMenu *self)
 
 void MainMenu_makeOptionsMenu(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
+	const char *_t5;
+	const char *_t6;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
@@ -1428,37 +1476,54 @@ void MainMenu_makeOptionsMenu(MainMenu *self)
 	self->soundVolOption = (-1);
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, "SOUND OPTIONS", any_fn(self, (void *)MainMenu_soundOptionsMenu), false, 0);
-	MainMenu_addOption((MainMenu *)self, "DISPLAY OPTIONS", any_fn(self, (void *)MainMenu_displayOptionsMenu), false, 0);
-	MainMenu_addOption((MainMenu *)self, "SET CONTROLS", any_fn(self, (void *)MainMenu_controlMenu), false, 0);
-	MainMenu_addOption((MainMenu *)self, AS3_CAT("SHOOTING: ", ((((*((Player_inited ? (void)0 : Player_static_init()), &Player_firingMode)) == Player_FIRING_MODE_NORMAL) ? "NORMAL" : "TOGGLE"))), any_fn(self, (void *)MainMenu_toggleShootingMode), false, 0);
+	_t1 = NativeText_lang("MainMenu.makeOptionsMenu#1", "SOUND OPTIONS"), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_soundOptionsMenu), false, 0);
+	_t2 = NativeText_lang("MainMenu.makeOptionsMenu#2", "DISPLAY OPTIONS"), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_displayOptionsMenu), false, 0);
+	_t3 = NativeText_lang("MainMenu.makeOptionsMenu#3", "SET CONTROLS"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_controlMenu), false, 0);
+	_t4 = AS3_CAT(NativeText_lang("MainMenu.makeOptionsMenu#4", "SHOOTING: "), ((((*((Player_inited ? (void)0 : Player_static_init()), &Player_firingMode)) == Player_FIRING_MODE_NORMAL) ? NativeText_lang("MainMenu.makeOptionsMenu#5", "NORMAL") : NativeText_lang("MainMenu.makeOptionsMenu#6", "TOGGLE")))), MainMenu_addOption((MainMenu *)self, _t4, any_fn(self, (void *)MainMenu_toggleShootingMode), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "ERASE SAVE DATA", any_fn(self, (void *)MainMenu_confirmEraseSave), false, 0);
+	_t5 = NativeText_lang("MainMenu.makeOptionsMenu#8", "ERASE SAVE DATA"), MainMenu_addOption((MainMenu *)self, _t5, any_fn(self, (void *)MainMenu_confirmEraseSave), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "BACK TO MAIN MENU", any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
+	_t6 = NativeText_lang("MainMenu.makeOptionsMenu#10", "BACK TO MAIN MENU"), MainMenu_addOption((MainMenu *)self, _t6, any_fn(self, (void *)MainMenu_makeMainOptions), false, 0);
 	MainMenu_setOption((MainMenu *)self, self->oldOptionsMenuOption, true);
 	MainMenu_centerMenu((MainMenu *)self);
 }
 
 void MainMenu_confirmLoadGame(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	self->oldMenuOption = self->curOption;
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	MainMenu_addOption((MainMenu *)self, "OKAY, WHERE WOULD YOU", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "LIKE TO START FROM?", any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.confirmLoadGame#1", "OKAY, WHERE WOULD YOU"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
+	_t2 = NativeText_lang("MainMenu.confirmLoadGame#2", "LIKE TO START FROM?"), MainMenu_addOption((MainMenu *)self, _t2, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "START FROM SAVE POINT", any_fn(NULL, (void *)PlayState_loadGame), true, 0);
-	MainMenu_addOption((MainMenu *)self, "START FROM SNAIL TOWN", any_fn(NULL, (void *)PlayState_loadGameFromTown), true, 0);
+	_t3 = NativeText_lang("MainMenu.confirmLoadGame#4", "START FROM SAVE POINT"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(NULL, (void *)PlayState_loadGame), true, 0);
+	_t4 = NativeText_lang("MainMenu.confirmLoadGame#5", "START FROM SNAIL TOWN"), MainMenu_addOption((MainMenu *)self, _t4, any_fn(NULL, (void *)PlayState_loadGameFromTown), true, 0);
 	self->curOption = 3;
 	MainMenu_centerMenu((MainMenu *)self);
 }
 
 void MainMenu_makeMainOptions(MainMenu *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
+	const char *_t5;
+	const char *_t6;
+	const char *_t7;
+	const char *_t8;
+	const char *_t9;
+	const char *_t10;
+	const char *_t11;
+	const char *_t12;
+	const char *_t13;
 	AS3_SELF(self);
 	self->curOption = 0;
 	SponsorMoreGames_show((SponsorMoreGames *)self->sponsorMoreGames);
@@ -1469,38 +1534,38 @@ void MainMenu_makeMainOptions(MainMenu *self)
 	self->isWaitingForControls = false;
 	if (PlayState_startedGame && !self->erasedSave) {
 		if (PlayState_bossRush) {
-			MainMenu_addOption((MainMenu *)self, "EXIT BOSS RUSH", any_fn(self, (void *)MainMenu_resetMenu), true, 0);
+			_t1 = NativeText_lang("MainMenu.makeMainOptions#1", "EXIT BOSS RUSH"), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_resetMenu), true, 0);
 		}
-		MainMenu_addOption((MainMenu *)self, "RETURN TO GAME", any_fn(NULL, (void *)PlayState_returnToGame), false, 0);
+		_t2 = NativeText_lang("MainMenu.makeMainOptions#2", "RETURN TO GAME"), MainMenu_addOption((MainMenu *)self, _t2, any_fn(NULL, (void *)PlayState_returnToGame), false, 0);
 		if (!PlayState_bossRush) {
-			MainMenu_addOption((MainMenu *)self, "NEW GAME", any_fn(self, (void *)MainMenu_confirmNewGame), false, 0);
+			_t3 = NativeText_lang("MainMenu.makeMainOptions#3", "NEW GAME"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_confirmNewGame), false, 0);
 		}
 		if (self->hasSave) {
-			MainMenu_addOption((MainMenu *)self, "LOAD GAME", any_fn(self, (void *)MainMenu_confirmLoadGame), false, 0);
+			_t4 = NativeText_lang("MainMenu.makeMainOptions#4", "LOAD GAME"), MainMenu_addOption((MainMenu *)self, _t4, any_fn(self, (void *)MainMenu_confirmLoadGame), false, 0);
 		}
 	} else if (self->hasSave) {
 		if (!PlayState_bossRush) {
-			MainMenu_addOption((MainMenu *)self, "NEW GAME", any_fn(self, (void *)MainMenu_confirmNewGame), false, 0);
+			_t5 = NativeText_lang("MainMenu.makeMainOptions#5", "NEW GAME"), MainMenu_addOption((MainMenu *)self, _t5, any_fn(self, (void *)MainMenu_confirmNewGame), false, 0);
 		}
-		MainMenu_addOption((MainMenu *)self, "LOAD GAME", any_fn(self, (void *)MainMenu_confirmLoadGame), false, 0);
+		_t6 = NativeText_lang("MainMenu.makeMainOptions#6", "LOAD GAME"), MainMenu_addOption((MainMenu *)self, _t6, any_fn(self, (void *)MainMenu_confirmLoadGame), false, 0);
 	} else if (!PlayState_bossRush) {
-		MainMenu_addOption((MainMenu *)self, "NEW GAME", any_fn(self, (void *)MainMenu_selectNewGameModeSetOldOption), false, 0);
+		_t7 = NativeText_lang("MainMenu.makeMainOptions#7", "NEW GAME"), MainMenu_addOption((MainMenu *)self, _t7, any_fn(self, (void *)MainMenu_selectNewGameModeSetOldOption), false, 0);
 	}
 	if (MainMenu_TESTING_ALL_MODES_AVAILABLE || self->hasBossRush) {
 		if (PlayState_bossRush) {
-			MainMenu_addOption((MainMenu *)self, "RESTART BOSS RUSH", any_fn(NULL, (void *)PlayState_startBossRush), true, 0);
+			_t8 = NativeText_lang("MainMenu.makeMainOptions#8", "RESTART BOSS RUSH"), MainMenu_addOption((MainMenu *)self, _t8, any_fn(NULL, (void *)PlayState_startBossRush), true, 0);
 		} else {
-			MainMenu_addOption((MainMenu *)self, "BOSS RUSH", any_fn(self, (void *)MainMenu_confirmBossRush), false, 0);
+			_t9 = NativeText_lang("MainMenu.makeMainOptions#9", "BOSS RUSH"), MainMenu_addOption((MainMenu *)self, _t9, any_fn(self, (void *)MainMenu_confirmBossRush), false, 0);
 		}
 	}
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	MainMenu_addOption((MainMenu *)self, "OPTIONS", any_fn(self, (void *)MainMenu_makeOptionsMenuPreserveOption), false, 0);
-	MainMenu_addOption((MainMenu *)self, "CREDITS", any_fn(self, (void *)MainMenu_showCredits), false, 0);
+	_t10 = NativeText_lang("MainMenu.makeMainOptions#11", "OPTIONS"), MainMenu_addOption((MainMenu *)self, _t10, any_fn(self, (void *)MainMenu_makeOptionsMenuPreserveOption), false, 0);
+	_t11 = NativeText_lang("MainMenu.makeMainOptions#12", "CREDITS"), MainMenu_addOption((MainMenu *)self, _t11, any_fn(self, (void *)MainMenu_showCredits), false, 0);
 	if (self->hasScores && !self->erasedSave) {
-		MainMenu_addOption((MainMenu *)self, "RECORDS", any_fn(self, (void *)MainMenu_showHighScores), false, 0);
+		_t12 = NativeText_lang("MainMenu.makeMainOptions#13", "RECORDS"), MainMenu_addOption((MainMenu *)self, _t12, any_fn(self, (void *)MainMenu_showHighScores), false, 0);
 	}
 	if ((((((any_to_bool(List_get(self->hasEnding, 0)) || any_to_bool(List_get(self->hasEnding, 1))) || any_to_bool(List_get(self->hasEnding, 2))) || any_to_bool(List_get(self->hasEnding, 3))) || any_to_bool(List_get(self->hasEnding, 4)))) && !self->erasedSave) {
-		MainMenu_addOption((MainMenu *)self, "GALLERY", any_fn(self, (void *)MainMenu_showEndingsMenu), false, 0);
+		_t13 = NativeText_lang("MainMenu.makeMainOptions#14", "GALLERY"), MainMenu_addOption((MainMenu *)self, _t13, any_fn(self, (void *)MainMenu_showEndingsMenu), false, 0);
 	}
 	self->curOption = self->oldMenuOption;
 	MainMenu_centerMenu((MainMenu *)self);
