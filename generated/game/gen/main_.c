@@ -32,6 +32,7 @@ static const GameVT main__gvt = {
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,

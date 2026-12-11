@@ -22,6 +22,7 @@ static const GameVT Group_gvt = {
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_get_mask = (void *)GroupBase_get_mask,
 	.DisplayObject_set_mask = (void *)GroupBase_set_mask,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
 	.EventDispatcher_addEventListener = (void *)GroupBase_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)GroupBase_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)UIComponent_get_mouseX,
