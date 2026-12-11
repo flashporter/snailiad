@@ -59,7 +59,7 @@ RSLItem *RSLListLoader_getItem(RSLListLoader *self, int32_t param1)
 	if ((param1 < 0) || ((int64_t)param1 >= (int64_t)(AS3_NN(As3List *, self->rslList)->length))) {
 		return NULL;
 	}
-	return ((RSLItem *)List_getObj(self->rslList, param1));
+	return AS3_ITEM_TO(RSLItem *, List_get(self->rslList, param1), List_getObj(self->rslList, param1), &RSLItem_class);
 	return NULL;
 }
 

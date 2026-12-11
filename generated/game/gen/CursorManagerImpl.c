@@ -241,7 +241,7 @@ void CursorManagerImpl_removeCursor(CursorManagerImpl *self, int32_t param1)
 	}
 	for (_l1 = any_keys(any_obj(self->cursorList)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc2_ = List_get(_l1, _i1);
-		_loc3_ = ((CursorQueueItem *)any_to_obj(dyn_index_in(&CursorManagerImpl_class, any_obj(self->cursorList), _loc2_)));
+		_loc3_ = AS3_ANY_TO(CursorQueueItem *, dyn_index_in(&CursorManagerImpl_class, any_obj(self->cursorList), _loc2_), &CursorQueueItem_class);
 		if (AS3_NN(CursorQueueItem *, _loc3_)->cursorID == param1) {
 			List_spliceDrop(AS3_NN(As3List *, self->cursorList), AS3_INT(any_to_num(_loc2_)), 1, NULL);
 			CursorManagerImpl_showCurrentCursor((CursorManagerImpl *)self);
@@ -323,7 +323,7 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 				V_IChildList_addChild(V_ISystemManager_get_cursorChildren(self->systemManager), (DisplayObject *)self->cursorHolder);
 			}
 		}
-		_loc1_ = ((CursorQueueItem *)List_getObj(self->cursorList, 0));
+		_loc1_ = AS3_ITEM_TO(CursorQueueItem *, List_get(self->cursorList, 0), List_getObj(self->cursorList, 0), &CursorQueueItem_class);
 		if (CursorManagerImpl_get_currentCursorID(self) == CursorManager_NO_CURSOR) {
 			Mouse_hide();
 		}
@@ -331,7 +331,7 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 			if (V_DisplayObjectContainer_get_numChildren(self->cursorHolder) > 0) {
 				V_DisplayObjectContainer_removeChildAt(self->cursorHolder, 0);
 			}
-			AS3_STORE_FIELD(DisplayObject *, self, self->currentCursor, ((DisplayObject *)any_to_obj(as3_newv(AS3_NN(CursorQueueItem *, _loc1_)->cursorClass, 0, NULL))));
+			AS3_STORE_FIELD(DisplayObject *, self, self->currentCursor, AS3_ANY_TO(DisplayObject *, as3_newv(AS3_NN(CursorQueueItem *, _loc1_)->cursorClass, 0, NULL), &DisplayObject_class));
 			if (self->currentCursor != NULL) {
 				if (as3_is((void *)self->currentCursor, &InteractiveObject_class)) {
 					AS3_NN(InteractiveObject *, ((InteractiveObject *)as3_cast((void *)self->currentCursor, &InteractiveObject_class)))->mouseEnabled = false;

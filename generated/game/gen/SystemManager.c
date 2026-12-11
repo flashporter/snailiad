@@ -312,7 +312,7 @@ DisplayObject *SystemManager_getSWFRoot(Any volatile param1)
 	for (_l1 = any_keys(any_obj(SystemManager_allSystemManagers)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		p = List_get(_l1, _i1);
 		sm = (void *)as3_as_ISystemManager(any_to_inst(p));
-		domain = ((ApplicationDomain *)any_to_obj(AS3_NN(LoaderInfo *, V_ISystemManager_get_loaderInfo(sm))->applicationDomain));
+		domain = AS3_ANY_TO(ApplicationDomain *, AS3_NN(LoaderInfo *, V_ISystemManager_get_loaderInfo(sm))->applicationDomain, &ApplicationDomain_class);
 		{
 			As3Try _try2;
 			bool _try2_pass = false;
@@ -327,7 +327,7 @@ DisplayObject *SystemManager_getSWFRoot(Any volatile param1)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try2.error));
+				Error *e = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 				(void)e;
 			}
 			else
@@ -357,7 +357,7 @@ int32_t SystemManager_getChildListIndex(void *volatile param1, Any volatile para
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &ArgumentError_class)) {
-			ArgumentError *e = ((ArgumentError *)any_to_obj(_try1.error));
+			ArgumentError *e = AS3_ANY_TO(ArgumentError *, _try1.error, &ArgumentError_class);
 			(void)e;
 		}
 		else
@@ -790,7 +790,7 @@ bool SystemManager_get_childAllowsParent(SystemManager *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else
@@ -816,7 +816,7 @@ bool SystemManager_get_parentAllowsChild(SystemManager *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else
@@ -855,7 +855,7 @@ void SystemManager_addEventListener(SystemManager *self, const char *volatile pa
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-				SecurityError *error = ((SecurityError *)any_to_obj(_try1.error));
+				SecurityError *error = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 				(void)error;
 			}
 			else
@@ -889,7 +889,7 @@ void SystemManager_addEventListener(SystemManager *self, const char *volatile pa
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &SecurityError_class)) {
-				SecurityError *error = ((SecurityError *)any_to_obj(_try2.error));
+				SecurityError *error = AS3_ANY_TO(SecurityError *, _try2.error, &SecurityError_class);
 				(void)error;
 				SUPER(DisplayObject_addEventListener((DisplayObject *)self, Event_MOUSE_LEAVE, any_fn(self, (void *)SystemManager_mouseLeaveHandler), false, 0, true));
 			}
@@ -918,7 +918,7 @@ void SystemManager_addEventListener(SystemManager *self, const char *volatile pa
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try3.error), &SecurityError_class)) {
-				SecurityError *error = ((SecurityError *)any_to_obj(_try3.error));
+				SecurityError *error = AS3_ANY_TO(SecurityError *, _try3.error, &SecurityError_class);
 				(void)error;
 				SUPER(DisplayObject_addEventListener((DisplayObject *)self, type, listener, useCapture, priority, useWeakReference));
 			}
@@ -985,7 +985,7 @@ void SystemManager_removeEventListener(SystemManager *self, const char *volatile
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-				SecurityError *error = ((SecurityError *)any_to_obj(_try1.error));
+				SecurityError *error = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 				(void)error;
 			}
 			else
@@ -1020,7 +1020,7 @@ void SystemManager_removeEventListener(SystemManager *self, const char *volatile
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try2.error), &SecurityError_class)) {
-					SecurityError *error = ((SecurityError *)any_to_obj(_try2.error));
+					SecurityError *error = AS3_ANY_TO(SecurityError *, _try2.error, &SecurityError_class);
 					(void)error;
 				}
 				else
@@ -1043,7 +1043,7 @@ void SystemManager_removeEventListener(SystemManager *self, const char *volatile
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try3.error), &SecurityError_class)) {
-					SecurityError *error = ((SecurityError *)any_to_obj(_try3.error));
+					SecurityError *error = AS3_ANY_TO(SecurityError *, _try3.error, &SecurityError_class);
 					(void)error;
 				}
 				else
@@ -1315,7 +1315,7 @@ void SystemManager_initialize(SystemManager *self)
 	}
 	_loc8_ = any_coerce_str(dyn_index_in(&SystemManager_class, AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->parameters, any_str("resourceModuleURLs")));
 	_loc9_ = (as3_str_truthy(_loc8_) ? as3_str_split(AS3_NN(const char *, _loc8_), ",", 0x7fffffff) : NULL);
-	_loc10_ = ((ApplicationDomain *)any_to_obj(((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : any_obj(AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain)))));
+	_loc10_ = AS3_ANY_TO(ApplicationDomain *, ((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : any_obj(AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain))), &ApplicationDomain_class);
 	dyn_callv_site(&_dx10, &SystemManager_class, any_obj(self->preloader), "initialize", 13, (Any[]){any_bool(_loc3_), any_classref(_loc4_), any_num(SystemManager_get_preloaderBackgroundColor(self)), any_num(SystemManager_get_preloaderBackgroundAlpha(self)), SystemManager_get_preloaderBackgroundImage(self), any_str(SystemManager_get_preloaderBackgroundSize(self)), any_num((self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width)), any_num((self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageHeight : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->height)), any_obj(NULL), any_obj(NULL), any_obj(_loc5_), any_obj(_loc9_), any_obj(_loc10_)});
 }
 
@@ -1458,7 +1458,7 @@ Any SystemManager_getDefinitionByName(SystemManager *self, const char *param1)
 	ApplicationDomain *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc3_ = any_obj(NULL);
-	_loc2_ = ((ApplicationDomain *)any_to_obj(((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : any_obj(AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain)))));
+	_loc2_ = AS3_ANY_TO(ApplicationDomain *, ((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : any_obj(AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain))), &ApplicationDomain_class);
 	if (ApplicationDomain_hasDefinition((ApplicationDomain *)_loc2_, param1)) {
 		_loc3_ = ApplicationDomain_getDefinition((ApplicationDomain *)_loc2_, param1);
 	}
@@ -1555,7 +1555,7 @@ void SystemManager_resizeMouseCatcher(SystemManager *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-				SecurityError *e = ((SecurityError *)any_to_obj(_try1.error));
+				SecurityError *e = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 				(void)e;
 			}
 			else
@@ -1585,7 +1585,7 @@ void SystemManager_initHandler(SystemManager *self, Event *volatile param1)
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-					Error *e = ((Error *)any_to_obj(_try1.error));
+					Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 					(void)e;
 				}
 				else
@@ -1941,7 +1941,7 @@ void SystemManager_Stage_resizeHandler(SystemManager *self, Event *volatile para
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			if (!(self->_screen != NULL)) {
 				AS3_STORE_FIELD(Rectangle *, self, self->_screen, Rectangle_alloc(0, 0, 0, 0));
@@ -1967,7 +1967,7 @@ void SystemManager_Stage_resizeHandler(SystemManager *self, Event *volatile para
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try2.error), &SecurityError_class)) {
-			SecurityError *error = ((SecurityError *)any_to_obj(_try2.error));
+			SecurityError *error = AS3_ANY_TO(SecurityError *, _try2.error, &SecurityError_class);
 			(void)error;
 			if (EventDispatcher_hasEventListener((EventDispatcher *)self, "getScreen")) {
 				V_EventDispatcher_dispatchEvent(self, Event_new("getScreen", false, false));
@@ -2101,7 +2101,7 @@ DisplayObjectContainer *SystemManager_get_parent(SystemManager *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-			SecurityError *e = ((SecurityError *)any_to_obj(_try1.error));
+			SecurityError *e = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 			(void)e;
 		}
 		else
@@ -2145,7 +2145,7 @@ DisplayObject *SystemManager_getTopLevelRoot(SystemManager *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-			SecurityError *error = ((SecurityError *)any_to_obj(_try1.error));
+			SecurityError *error = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 			(void)error;
 		}
 		else
@@ -2218,7 +2218,7 @@ DisplayObject *SystemManager_getSandboxRoot(SystemManager *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else
@@ -2455,7 +2455,7 @@ static void SystemManager__IFlexDisplayObject_set_scale9Grid(void *self, Rectang
 }
 static AccessibilityProperties *SystemManager__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void SystemManager__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v)
 {

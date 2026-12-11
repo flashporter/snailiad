@@ -207,7 +207,7 @@ bool CSSStyleDeclaration_isAdvanced(CSSStyleDeclaration *self)
 			for (_l1 = CSSSelector_get_conditions(CSSStyleDeclaration_get_selector(self)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				if (!list_has_item(_l1, _i1))
 					continue;
-				_loc1_ = ((CSSCondition *)List_getObj(_l1, _i1));
+				_loc1_ = AS3_ITEM_TO(CSSCondition *, List_get(_l1, _i1), List_getObj(_l1, _i1), &CSSCondition_class);
 				if (!as3_streq(CSSCondition_get_kind(_loc1_), CSSConditionKind_CLASS)) {
 					return true;
 				}

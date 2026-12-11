@@ -51,7 +51,7 @@ int32_t CSSSelector_get_specificity(CSSSelector *self)
 		for (_l1 = CSSSelector_get_conditions(self), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			_loc2_ = ((CSSCondition *)List_getObj(_l1, _i1));
+			_loc2_ = AS3_ITEM_TO(CSSCondition *, List_get(_l1, _i1), List_getObj(_l1, _i1), &CSSCondition_class);
 			_loc1_ += CSSCondition_get_specificity(_loc2_);
 		}
 	}
@@ -87,7 +87,7 @@ bool CSSSelector_matchesStyleClient(CSSSelector *self, void *param1)
 			for (_l1 = CSSSelector_get_conditions(self), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				if (!list_has_item(_l1, _i1))
 					continue;
-				_loc3_ = ((CSSCondition *)List_getObj(_l1, _i1));
+				_loc3_ = AS3_ITEM_TO(CSSCondition *, List_get(_l1, _i1), List_getObj(_l1, _i1), &CSSCondition_class);
 				_loc2_ = CSSCondition_matchesStyleClient((CSSCondition *)_loc3_, param1);
 				if (!_loc2_) {
 					return false;
@@ -113,7 +113,7 @@ bool CSSSelector_matchesStyleClient(CSSSelector *self, void *param1)
 			for (_l2 = CSSSelector_get_conditions(self), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 				if (!list_has_item(_l2, _i2))
 					continue;
-				_loc3_ = ((CSSCondition *)List_getObj(_l2, _i2));
+				_loc3_ = AS3_ITEM_TO(CSSCondition *, List_get(_l2, _i2), List_getObj(_l2, _i2), &CSSCondition_class);
 				_loc2_ = CSSCondition_matchesStyleClient((CSSCondition *)_loc3_, param1);
 				if (!_loc2_) {
 					return false;
@@ -138,7 +138,7 @@ const char *CSSSelector_getPseudoCondition(CSSSelector *self)
 		for (_l1 = CSSSelector_get_conditions(self), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			_loc2_ = ((CSSCondition *)List_getObj(_l1, _i1));
+			_loc2_ = AS3_ITEM_TO(CSSCondition *, List_get(_l1, _i1), List_getObj(_l1, _i1), &CSSCondition_class);
 			if (as3_streq(CSSCondition_get_kind(_loc2_), CSSConditionKind_PSEUDO)) {
 				_loc1_ = CSSCondition_get_value(_loc2_);
 				break;
@@ -168,7 +168,7 @@ const char *CSSSelector_toString(CSSSelector *self)
 		for (_l1 = CSSSelector_get_conditions(self), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			_loc2_ = ((CSSCondition *)List_getObj(_l1, _i1));
+			_loc2_ = AS3_ITEM_TO(CSSCondition *, List_get(_l1, _i1), List_getObj(_l1, _i1), &CSSCondition_class);
 			_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, CSSCondition_toString((CSSCondition *)_loc2_));
 		}
 	}

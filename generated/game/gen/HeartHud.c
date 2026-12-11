@@ -81,7 +81,7 @@ void HeartHud_ctor(HeartHud *self)
 		_loc2_ = AS3_INT((HeartHud_POS_X + (as3_mod(_loc1_, HeartHud_HEARTS_PER_ROW) * HeartHud_HEART_WIDTH)));
 		_loc3_ = AS3_INT((_t1 = HeartHud_POS_Y, (_t1 + ((Number)(AS3_INT(((Number)_loc1_ / HeartHud_HEARTS_PER_ROW))) * HeartHud_HEART_HEIGHT))));
 		_t2 = self->_hearts, _t3 = _loc1_, _t4 = HeartHudSingle_new(_loc2_, _loc3_), List_set(_t2, _t3, any_obj(_t4));
-		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->_hearts, _loc1_)), false);
+		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->_hearts, _loc1_), List_getObj(self->_hearts, _loc1_), &FlxObject_class), false);
 		_loc1_++;
 	}
 	HeartHud_setMaxHp((HeartHud *)self, 6, NULL);

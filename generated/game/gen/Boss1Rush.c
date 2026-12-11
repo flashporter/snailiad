@@ -131,7 +131,7 @@ void Boss1Rush_ctor(Boss1Rush *self, int32_t param1, int32_t param2)
 		List_set(self->_handThetaCur, _loc3_, any_num(((Number)(2 * Math_PI) / self->HAND_NUM)));
 		List_set(self->_handThetaSpeed, _loc3_, any_num((2.5 + (_loc3_ * 0.75))));
 		_t1 = self->_hand, _t2 = _loc3_, _t3 = Boss1RushHand_new(AS3_INT(self->x), AS3_INT(self->y)), List_set(_t1, _t2, any_obj(_t3));
-		FlxGroup_add((FlxGroup *)PlayState_enemies, ((FlxObject *)List_getObj(self->_hand, _loc3_)), false);
+		FlxGroup_add((FlxGroup *)PlayState_enemies, AS3_ITEM_TO(FlxObject *, List_get(self->_hand, _loc3_), List_getObj(self->_hand, _loc3_), &FlxObject_class), false);
 		_loc3_++;
 	}
 	AS3_NN(Player *, PlayState_player)->x += 28;

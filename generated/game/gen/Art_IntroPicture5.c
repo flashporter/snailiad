@@ -243,7 +243,7 @@ static void Art_IntroPicture5__IFlexDisplayObject_set_scale9Grid(void *self, Rec
 }
 static AccessibilityProperties *Art_IntroPicture5__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void Art_IntroPicture5__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v)
 {

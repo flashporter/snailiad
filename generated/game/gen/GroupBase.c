@@ -1044,7 +1044,7 @@ void GroupBase_updateDisplayList(GroupBase *self, Number param1, Number param2)
 			_loc4_ = 0;
 			while (_loc4_ < _loc5_) {
 				if (as3_is(any_to_inst(List_get(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_)), &ShaderFilter_class) && as3_is((void *)AS3_NN(ShaderFilter *, ((ShaderFilter *)any_cast(List_get(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_), &ShaderFilter_class)))->shader, &LuminosityMaskShader_class)) {
-					_loc3_ = ((ShaderFilter *)List_getObj(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_));
+					_loc3_ = AS3_ITEM_TO(ShaderFilter *, List_get(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_), List_getObj(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_), &ShaderFilter_class);
 					break;
 				}
 				_loc4_++;
@@ -1453,7 +1453,7 @@ static void GroupBase__IFlexDisplayObject_set_scale9Grid(void *self, Rectangle *
 }
 static AccessibilityProperties *GroupBase__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void GroupBase__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v)
 {

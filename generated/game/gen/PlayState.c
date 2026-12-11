@@ -799,8 +799,8 @@ void PlayState_update(PlayState *self)
 			V_FlxObject_kill(PlayState_intro);
 			PlayState_intro = NULL;
 		}
-		(FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_collide((FlxObject *)AS3_NN(WorldMap *, PlayState_worldMap)->bgmap, ((FlxObject *)List_getObj(AS3_NN(PlayerBulletGroups *, PlayState_playerBulletGroups)->groups, 0)));
-		(FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_collide((FlxObject *)AS3_NN(WorldMap *, PlayState_worldMap)->bgmap, ((FlxObject *)List_getObj(AS3_NN(EnemyBulletPool *, PlayState_enemyBulletPool)->groups, 1)));
+		(FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_collide((FlxObject *)AS3_NN(WorldMap *, PlayState_worldMap)->bgmap, AS3_ITEM_TO(FlxObject *, List_get(AS3_NN(PlayerBulletGroups *, PlayState_playerBulletGroups)->groups, 0), List_getObj(AS3_NN(PlayerBulletGroups *, PlayState_playerBulletGroups)->groups, 0), &FlxObject_class));
+		(FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_collide((FlxObject *)AS3_NN(WorldMap *, PlayState_worldMap)->bgmap, AS3_ITEM_TO(FlxObject *, List_get(AS3_NN(EnemyBulletPool *, PlayState_enemyBulletPool)->groups, 1), List_getObj(AS3_NN(EnemyBulletPool *, PlayState_enemyBulletPool)->groups, 1), &FlxObject_class));
 		if (!(AS3_NN(Player *, PlayState_player)->noCollide)) {
 			(FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_collide((FlxObject *)AS3_NN(WorldMap *, PlayState_worldMap)->bgmap, (FlxObject *)PlayState_player);
 		}

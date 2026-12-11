@@ -289,7 +289,7 @@ void SaveData_loadAll(SaveData *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 			Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));

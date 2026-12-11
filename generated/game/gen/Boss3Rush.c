@@ -262,7 +262,7 @@ void Boss3Rush_createChildren(Boss3Rush *self)
 	_loc1_ = 0;
 	while (_loc1_ < Boss3Rush_SHIELDS_REALMAX) {
 		_t1 = self->_shields, _t2 = _loc1_, _t3 = Boss3RushShield_new(), List_set(_t1, _t2, any_obj(_t3));
-		FlxGroup_add((FlxGroup *)PlayState_enemiesNoCollide, ((FlxObject *)List_getObj(self->_shields, _loc1_)), false);
+		FlxGroup_add((FlxGroup *)PlayState_enemiesNoCollide, AS3_ITEM_TO(FlxObject *, List_get(self->_shields, _loc1_), List_getObj(self->_shields, _loc1_), &FlxObject_class), false);
 		_loc1_++;
 	}
 	Boss3Rush_updateShieldPositions((Boss3Rush *)self);

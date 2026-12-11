@@ -113,7 +113,7 @@ Preloader *Preloader_new(void)
 void Preloader_ctor(Preloader *self)
 {
 	AS3_STORE_FIELD(const void *, self, self->LoadBg, &Preloader_LoadBg_class);
-	Preloader_bg = ((Bitmap *)any_to_obj(as3_newv(self->LoadBg, 0, NULL)));
+	Preloader_bg = AS3_ANY_TO(Bitmap *, as3_newv(self->LoadBg, 0, NULL), &Bitmap_class);
 	V_DisplayObject_set_width((DisplayObject *)Preloader_bg, 800);
 	V_DisplayObject_set_height((DisplayObject *)Preloader_bg, 480);
 	V_DisplayObjectContainer_addChild(self, (DisplayObject *)Preloader_bg);

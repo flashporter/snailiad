@@ -243,7 +243,7 @@ static void FlxPause_ImgKey0__IFlexDisplayObject_set_scale9Grid(void *self, Rect
 }
 static AccessibilityProperties *FlxPause_ImgKey0__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void FlxPause_ImgKey0__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v)
 {

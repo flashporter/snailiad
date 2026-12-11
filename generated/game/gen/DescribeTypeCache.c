@@ -43,7 +43,7 @@ DescribeTypeCacheRecord *DescribeTypeCache_describeType(Any param1)
 		_loc3_ = AS3_CAT(_loc3_, "$");
 	}
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, DescribeTypeCache_typeCache, any_str(_loc3_))) {
-		return ((DescribeTypeCacheRecord *)any_to_obj(dyn_index_in(&DescribeTypeCache_class, DescribeTypeCache_typeCache, any_str(_loc3_))));
+		return AS3_ANY_TO(DescribeTypeCacheRecord *, dyn_index_in(&DescribeTypeCache_class, DescribeTypeCache_typeCache, any_str(_loc3_)), &DescribeTypeCacheRecord_class);
 	}
 	if (any_is_str(param1)) {
 		param1 = any_raw(as3_getDefinitionByName(any_to_str(param1)));

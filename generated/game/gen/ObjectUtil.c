@@ -267,7 +267,7 @@ const char *ObjectUtil_internalToString(Any volatile param1, int32_t volatile pa
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try3.error));
+				Error *e = AS3_ANY_TO(Error *, _try3.error, &Error_class);
 				(void)e;
 				return any_String(value);
 			}
@@ -314,7 +314,7 @@ const char *ObjectUtil_internalToString(Any volatile param1, int32_t volatile pa
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try4.error), &Error_class)) {
-					Error *e = ((Error *)any_to_obj(_try4.error));
+					Error *e = AS3_ANY_TO(Error *, _try4.error, &Error_class);
 					(void)e;
 					str = AS3_CAT(str, "?");
 				}
@@ -446,7 +446,7 @@ int32_t ObjectUtil_internalCompare(Any param1, Any param2, int32_t param3, int32
 				}
 				_loc18_ = 0;
 				while ((int64_t)_loc18_ < (int64_t)(AS3_NN(As3List *, _loc12_)->length)) {
-					_loc15_ = ((QName *)List_getObj(_loc12_, _loc18_));
+					_loc15_ = AS3_ITEM_TO(QName *, List_get(_loc12_, _loc18_), List_getObj(_loc12_, _loc18_), &QName_class);
 					_loc16_ = dyn_index_in(&ObjectUtil_class, param1, any_obj(_loc15_));
 					_loc17_ = dyn_index_in(&ObjectUtil_class, param2, any_obj(_loc15_));
 					_loc8_ = ObjectUtil_internalCompare(_loc16_, _loc17_, (int32_t)(uint32_t)(((int64_t)param3 + 1)), _loc9_, param5);
@@ -649,7 +649,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 										as3_try_leave();
 									}
 									else if (as3_is(any_to_inst(_try13.error), &Error_class)) {
-										Error *e = ((Error *)any_to_obj(_try13.error));
+										Error *e = AS3_ANY_TO(Error *, _try13.error, &Error_class);
 										(void)e;
 									}
 									else
@@ -673,7 +673,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 												as3_try_leave();
 											}
 											else if (as3_is(any_to_inst(_try14.error), &Error_class)) {
-												Error *e = ((Error *)any_to_obj(_try14.error));
+												Error *e = AS3_ANY_TO(Error *, _try14.error, &Error_class);
 												(void)e;
 											}
 											else
@@ -697,7 +697,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 									as3_try_leave();
 								}
 								else if (as3_is(any_to_inst(_try15.error), &Error_class)) {
-									Error *e = ((Error *)any_to_obj(_try15.error));
+									Error *e = AS3_ANY_TO(Error *, _try15.error, &Error_class);
 									(void)e;
 								}
 								else
@@ -754,7 +754,7 @@ bool ObjectUtil_isDynamicObject(Any volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			return false;
 		}
@@ -875,7 +875,7 @@ Any ObjectUtil_recordMetadata(As3List *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 		}
 		else

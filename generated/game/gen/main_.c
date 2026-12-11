@@ -245,7 +245,7 @@ static void main__fn1(main__createContextMenu_env *_penv, ContextMenuEvent *para
 static Any main__fn1_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	main__fn1(_penv, (argc > 0 ? ((ContextMenuEvent *)any_to_obj(argv[0])) : ((ContextMenuEvent *)any_to_obj(ANY_UNDEF))));
+	main__fn1(_penv, (argc > 0 ? AS3_ANY_TO(ContextMenuEvent *, argv[0], &ContextMenuEvent_class) : AS3_ANY_TO(ContextMenuEvent *, ANY_UNDEF, &ContextMenuEvent_class)));
 	return ANY_UNDEF;
 }
 

@@ -82,7 +82,7 @@ void EnemyBulletPool_ctor(EnemyBulletPool *self)
 			dyn_callv_site(&_dx1, &EnemyBulletPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_))});
 			_loc2_++;
 		}
-		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->groups, _loc1_)), false);
+		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->groups, _loc1_), List_getObj(self->groups, _loc1_), &FlxObject_class), false);
 		_loc1_++;
 	}
 }
@@ -158,7 +158,7 @@ EnemyBullet *EnemyBulletPool_makeBullet(EnemyBulletPool *self, int32_t param1)
 EnemyBullet *EnemyBulletPool_getBullet(EnemyBulletPool *self, int32_t param1)
 {
 	AS3_SELF(self);
-	return ((EnemyBullet *)any_to_obj(dyn_callv_site(&_dx3, &EnemyBulletPool_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL)));
+	return AS3_ANY_TO(EnemyBullet *, dyn_callv_site(&_dx3, &EnemyBulletPool_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL), &EnemyBullet_class);
 	return NULL;
 }
 

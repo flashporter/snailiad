@@ -107,7 +107,7 @@ void DesignLayer_effectiveVisibilityChanged(DesignLayer *self, bool param1)
 	V_EventDispatcher_dispatchEvent(self, (Event *)PropertyChangeEvent_new("layerPropertyChange", false, false, PropertyChangeEventKind_UPDATE, any_str("effectiveVisibility"), any_bool(!(DesignLayer_get_effectiveVisibility(self))), any_bool(DesignLayer_get_effectiveVisibility(self)), any_obj(NULL)));
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->layerChildren)->length)) {
-		_loc3_ = ((DesignLayer *)List_getObj(self->layerChildren, _loc2_));
+		_loc3_ = AS3_ITEM_TO(DesignLayer *, List_get(self->layerChildren, _loc2_), List_getObj(self->layerChildren, _loc2_), &DesignLayer_class);
 		if (DesignLayer_get_visible(_loc3_)) {
 			DesignLayer_effectiveVisibilityChanged((DesignLayer *)_loc3_, param1);
 		}
@@ -158,7 +158,7 @@ void DesignLayer_effectiveAlphaChanged(DesignLayer *self, Number param1)
 	V_EventDispatcher_dispatchEvent(self, (Event *)PropertyChangeEvent_new("layerPropertyChange", false, false, PropertyChangeEventKind_UPDATE, any_str("effectiveAlpha"), any_num(param1), any_num(DesignLayer_get_effectiveAlpha(self)), any_obj(NULL)));
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->layerChildren)->length)) {
-		_loc3_ = ((DesignLayer *)List_getObj(self->layerChildren, _loc2_));
+		_loc3_ = AS3_ITEM_TO(DesignLayer *, List_get(self->layerChildren, _loc2_), List_getObj(self->layerChildren, _loc2_), &DesignLayer_class);
 		DesignLayer_effectiveAlphaChanged((DesignLayer *)_loc3_, DesignLayer_get_alpha(_loc3_));
 		_loc2_++;
 	}
@@ -181,7 +181,7 @@ void DesignLayer_addLayer(DesignLayer *self, DesignLayer *param1)
 DesignLayer *DesignLayer_getLayerAt(DesignLayer *self, int32_t param1)
 {
 	AS3_SELF(self);
-	return ((DesignLayer *)any_to_obj(((((int64_t)param1 < (int64_t)(AS3_NN(As3List *, self->layerChildren)->length)) && (param1 >= 0)) ? List_get(self->layerChildren, param1) : any_obj(NULL))));
+	return AS3_ANY_TO(DesignLayer *, ((((int64_t)param1 < (int64_t)(AS3_NN(As3List *, self->layerChildren)->length)) && (param1 >= 0)) ? List_get(self->layerChildren, param1) : any_obj(NULL)), &DesignLayer_class);
 	return NULL;
 }
 

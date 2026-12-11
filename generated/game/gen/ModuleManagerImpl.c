@@ -71,7 +71,7 @@ void *ModuleManagerImpl_getAssociatedFactory(ModuleManagerImpl *self, Any volati
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-					Error *error = ((Error *)any_to_obj(_try2.error));
+					Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 					(void)error;
 					continue;
 				}

@@ -134,7 +134,7 @@ void EmbeddedFontRegistry_registerFonts(Any volatile param1, void *volatile para
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			(Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_registerClass("mx.core::IEmbeddedFontRegistry", &EmbeddedFontRegistry_class);
 			fontRegistry = (void *)(_t3 = ((void *)any_to_obj(((Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_getInstance("mx.core::IEmbeddedFontRegistry")))), _t3 == NULL || as3_is_IEmbeddedFontRegistry(_t3) ? (IEmbeddedFontRegistry *)_t3 : (IEmbeddedFontRegistry *)as3_cast_fail(any_obj(_t3), "IEmbeddedFontRegistry"));
@@ -287,7 +287,7 @@ void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self
 	_loc12_ = any_obj(NULL);
 	_loc13_ = false;
 	_loc14_ = NULL;
-	_loc8_ = ((EmbeddedFont *)any_to_obj(Dict_get(EmbeddedFontRegistry_cachedFontsForObjects, param4)));
+	_loc8_ = AS3_ANY_TO(EmbeddedFont *, Dict_get(EmbeddedFontRegistry_cachedFontsForObjects, param4), &EmbeddedFont_class);
 	if (!(_loc8_ != NULL)) {
 		_loc8_ = EmbeddedFont_new(param1, param2, param3);
 		Dict_set(EmbeddedFontRegistry_cachedFontsForObjects, param4, any_obj(_loc8_));

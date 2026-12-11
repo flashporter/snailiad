@@ -36,7 +36,7 @@ void *FTETextUtil_get_embeddedFontRegistry(void)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 				FTETextUtil_noEmbeddedFonts = true;
 			}
@@ -100,7 +100,7 @@ Number FTETextUtil_calculateFontBaseline(void *param1, Number param2, void *para
 	AS3_STORE_FIELD(TextElement *, AS3_NN(TextBlock *, _loc9_), AS3_NN(TextBlock *, _loc9_)->content, _loc8_);
 	if (_loc5_ != NULL) {
 		_loc11_ = (void *)(_t1 = _loc5_, _t1 == NULL || as3_is_ISWFContext(_t1) ? (ISWFContext *)_t1 : (ISWFContext *)as3_cast_fail(any_obj(_t1), "ISWFContext"));
-		_loc10_ = ((TextLine *)any_to_obj(V_ISWFContext_callInContext(_loc11_, any_fn(_loc9_, (void *)TextBlock_createTextLine), any_obj(_loc9_), LIST(any_obj(NULL), any_num(1000)), true)));
+		_loc10_ = AS3_ANY_TO(TextLine *, V_ISWFContext_callInContext(_loc11_, any_fn(_loc9_, (void *)TextBlock_createTextLine), any_obj(_loc9_), LIST(any_obj(NULL), any_num(1000)), true), &TextLine_class);
 	} else {
 		_loc10_ = TextBlock_createTextLine((TextBlock *)_loc9_, NULL, 1000, 0, false);
 	}

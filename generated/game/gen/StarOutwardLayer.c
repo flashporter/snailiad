@@ -84,7 +84,7 @@ void StarOutwardLayer_destroyAll(StarOutwardLayer *self)
 	_loc1_ = 0;
 	while (_loc1_ < self->MAX_STARS) {
 		dyn_callv_site(&_dx1, &StarOutwardLayer_class, List_get(self->stars, _loc1_), "kill", 0, NULL);
-		FlxGroup_remove((FlxGroup *)self, ((FlxObject *)List_getObj(self->stars, _loc1_)), true);
+		FlxGroup_remove((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->stars, _loc1_), List_getObj(self->stars, _loc1_), &FlxObject_class), true);
 		_loc1_++;
 	}
 }
@@ -110,7 +110,7 @@ void StarOutwardLayer_makeStars(StarOutwardLayer *self)
 	_loc1_ = 0;
 	while (_loc1_ < self->MAX_STARS) {
 		_t1 = self->stars, _t2 = _loc1_, _t3 = StarOutward_new(), List_set(_t1, _t2, any_obj(_t3));
-		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->stars, _loc1_)), false);
+		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->stars, _loc1_), List_getObj(self->stars, _loc1_), &FlxObject_class), false);
 		_loc1_++;
 	}
 }

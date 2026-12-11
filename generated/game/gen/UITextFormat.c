@@ -55,7 +55,7 @@ void *UITextFormat_get_embeddedFontRegistry(void)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 				UITextFormat_noEmbeddedFonts = true;
 			}
@@ -144,7 +144,7 @@ TextLineMetrics *UITextFormat_measure(UITextFormat *self, const char *param1, bo
 	} else {
 		dyn_set_site(&_dx12, &UITextFormat_class, _loc6_, "text", any_str(param1));
 	}
-	_loc7_ = ((TextLineMetrics *)any_to_obj(dyn_callv_site(&_dx13, &UITextFormat_class, _loc6_, "getLineMetrics", 1, (Any[]){any_num(0)})));
+	_loc7_ = AS3_ANY_TO(TextLineMetrics *, dyn_callv_site(&_dx13, &UITextFormat_class, _loc6_, "getLineMetrics", 1, (Any[]){any_num(0)}), &TextLineMetrics_class);
 	if (!any_is_null(self->indent)) {
 		AS3_NN(TextLineMetrics *, _loc7_)->width = any_to_num(any_add(any_num(AS3_NN(TextLineMetrics *, _loc7_)->width), self->indent));
 	}

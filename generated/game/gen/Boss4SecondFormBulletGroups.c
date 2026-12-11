@@ -83,7 +83,7 @@ void Boss4SecondFormBulletGroups_ctor(Boss4SecondFormBulletGroups *self)
 			dyn_callv_site(&_dx1, &Boss4SecondFormBulletGroups_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&Boss4SecondFormBulletGroups_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_))});
 			_loc2_++;
 		}
-		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->groups, _loc1_)), false);
+		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->groups, _loc1_), List_getObj(self->groups, _loc1_), &FlxObject_class), false);
 		_loc1_++;
 	}
 }
@@ -145,7 +145,7 @@ Boss4Bullet *Boss4SecondFormBulletGroups_makeBullet(Boss4SecondFormBulletGroups 
 Boss4Bullet *Boss4SecondFormBulletGroups_getBullet(Boss4SecondFormBulletGroups *self, int32_t param1)
 {
 	AS3_SELF(self);
-	return ((Boss4Bullet *)any_to_obj(dyn_callv_site(&_dx3, &Boss4SecondFormBulletGroups_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL)));
+	return AS3_ANY_TO(Boss4Bullet *, dyn_callv_site(&_dx3, &Boss4SecondFormBulletGroups_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL), &Boss4Bullet_class);
 	return NULL;
 }
 

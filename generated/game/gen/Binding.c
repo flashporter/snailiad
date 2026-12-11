@@ -121,7 +121,7 @@ void Binding_execute(Binding *self, Any volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			As3Try _try1_c;
 			as3_try_enter(&_try1_c);
@@ -197,7 +197,7 @@ Any Binding_wrapFunctionCall(Binding *self, Any volatile param1, Any volatile pa
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &ItemPendingError_class)) {
-			ItemPendingError *itemPendingError = ((ItemPendingError *)any_to_obj(_try1.error));
+			ItemPendingError *itemPendingError = AS3_ANY_TO(ItemPendingError *, _try1.error, &ItemPendingError_class);
 			(void)itemPendingError;
 			ItemPendingError_addResponder((ItemPendingError *)itemPendingError, (void *)EvalBindingResponder_new(self, object));
 			if (any_to_bool(dyn_index_in(&Binding_class, (*((BindingManager_inited ? (void)0 : BindingManager_static_init()), &BindingManager_debugDestinationStrings)), any_str(self->destString)))) {
@@ -205,14 +205,14 @@ Any Binding_wrapFunctionCall(Binding *self, Any volatile param1, Any volatile pa
 			}
 		}
 		else if (as3_is(any_to_inst(_try1.error), &RangeError_class)) {
-			RangeError *rangeError = ((RangeError *)any_to_obj(_try1.error));
+			RangeError *rangeError = AS3_ANY_TO(RangeError *, _try1.error, &RangeError_class);
 			(void)rangeError;
 			if (any_to_bool(dyn_index_in(&Binding_class, (*((BindingManager_inited ? (void)0 : BindingManager_static_init()), &BindingManager_debugDestinationStrings)), any_str(self->destString)))) {
 				As3_traceOn ? as3_trace(AS3_CAT("Binding: destString = ", self->destString, ", error = ", as3_obj_str(rangeError))) : (void)0;
 			}
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			if (((((Error_get_errorID(error) != 1006) && (Error_get_errorID(error) != 1009)) && (Error_get_errorID(error) != 1010)) && (Error_get_errorID(error) != 1055)) && (Error_get_errorID(error) != 1069)) {
 				as3_throw(any_obj(error));

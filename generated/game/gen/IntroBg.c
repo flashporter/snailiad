@@ -83,7 +83,7 @@ void IntroBg_ctor(IntroBg *self)
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_spirals)->length)) {
 		dyn_set_site(&_dx1, &IntroBg_class, List_get(self->_spirals, _loc2_), "alpha", any_num(((Number)(FlxSprite_get_alpha(self->_bg)) / 7)));
-		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->_spirals, _loc2_)), false);
+		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->_spirals, _loc2_), List_getObj(self->_spirals, _loc2_), &FlxObject_class), false);
 		_loc2_++;
 	}
 }

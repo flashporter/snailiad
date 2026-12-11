@@ -121,7 +121,7 @@ Vector3D *AdvancedLayoutFeatures_initTransformVectorFunction(Matrix3D *param1, V
 	} else {
 		AdvancedLayoutFeatures_transformVector = any_fn(NULL, (void *)AdvancedLayoutFeatures_pre10_0_22_87_transformVector);
 	}
-	return ((Vector3D *)any_to_obj(any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(param1), any_obj(param2)})));
+	return AS3_ANY_TO(Vector3D *, any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(param1), any_obj(param2)}), &Vector3D_class);
 	return NULL;
 }
 
@@ -593,7 +593,7 @@ void AdvancedLayoutFeatures_transformPointToParent(AdvancedLayoutFeatures *self,
 	AdvancedLayoutFeatures_tempLocalPosition = ((param2 != NULL) ? Vector3D_clone((Vector3D *)param2) : Vector3D_new(0, 0, 0, 0));
 	if (AdvancedLayoutFeatures_get_is3D(self) || param1) {
 		if (param3 != NULL) {
-			_loc5_ = ((Vector3D *)any_to_obj(any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(AdvancedLayoutFeatures_get_layoutMatrix3D(self)), any_obj(AdvancedLayoutFeatures_tempLocalPosition)})));
+			_loc5_ = AS3_ANY_TO(Vector3D *, any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(AdvancedLayoutFeatures_get_layoutMatrix3D(self)), any_obj(AdvancedLayoutFeatures_tempLocalPosition)}), &Vector3D_class);
 			AS3_NN(Vector3D *, param3)->x = AS3_NN(Vector3D *, _loc5_)->x;
 			AS3_NN(Vector3D *, param3)->y = AS3_NN(Vector3D *, _loc5_)->y;
 			AS3_NN(Vector3D *, param3)->z = AS3_NN(Vector3D *, _loc5_)->z;
@@ -601,7 +601,7 @@ void AdvancedLayoutFeatures_transformPointToParent(AdvancedLayoutFeatures *self,
 		if (param4 != NULL) {
 			AS3_NN(Vector3D *, AdvancedLayoutFeatures_tempLocalPosition)->x /= AdvancedLayoutFeatures_get_stretchX(self);
 			AS3_NN(Vector3D *, AdvancedLayoutFeatures_tempLocalPosition)->y /= AdvancedLayoutFeatures_get_stretchY(self);
-			_loc5_ = ((Vector3D *)any_to_obj(any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(AdvancedLayoutFeatures_get_computedMatrix3D(self)), any_obj(AdvancedLayoutFeatures_tempLocalPosition)})));
+			_loc5_ = AS3_ANY_TO(Vector3D *, any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(AdvancedLayoutFeatures_get_computedMatrix3D(self)), any_obj(AdvancedLayoutFeatures_tempLocalPosition)}), &Vector3D_class);
 			AS3_NN(Vector3D *, param4)->x = AS3_NN(Vector3D *, _loc5_)->x;
 			AS3_NN(Vector3D *, param4)->y = AS3_NN(Vector3D *, _loc5_)->y;
 			AS3_NN(Vector3D *, param4)->z = AS3_NN(Vector3D *, _loc5_)->z;
@@ -642,7 +642,7 @@ void AdvancedLayoutFeatures_completeTransformCenterAdjustment(AdvancedLayoutFeat
 	_loc10_ = NULL;
 	if (AdvancedLayoutFeatures_get_is3D(self) || param1) {
 		if (param3 != NULL) {
-			_loc5_ = ((Vector3D *)any_to_obj(any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(AdvancedLayoutFeatures_get_layoutMatrix3D(self)), any_obj(param2)})));
+			_loc5_ = AS3_ANY_TO(Vector3D *, any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(AdvancedLayoutFeatures_get_layoutMatrix3D(self)), any_obj(param2)}), &Vector3D_class);
 			if (Vector3D_equals((Vector3D *)_loc5_, param3, false) == false) {
 				CompoundTransform_translateBy((CompoundTransform *)self->layout, (AS3_NN(Vector3D *, param3)->x - AS3_NN(Vector3D *, _loc5_)->x), (AS3_NN(Vector3D *, param3)->y - AS3_NN(Vector3D *, _loc5_)->y), (AS3_NN(Vector3D *, param3)->z - AS3_NN(Vector3D *, _loc5_)->z));
 				AdvancedLayoutFeatures_invalidate((AdvancedLayoutFeatures *)self);
@@ -652,7 +652,7 @@ void AdvancedLayoutFeatures_completeTransformCenterAdjustment(AdvancedLayoutFeat
 			_loc6_ = Vector3D_new(AS3_NN(Vector3D *, param2)->x, AS3_NN(Vector3D *, param2)->y, AS3_NN(Vector3D *, param2)->z, 0);
 			AS3_NN(Vector3D *, _loc6_)->x /= AdvancedLayoutFeatures_get_stretchX(self);
 			AS3_NN(Vector3D *, _loc6_)->y /= AdvancedLayoutFeatures_get_stretchY(self);
-			_loc7_ = ((Vector3D *)any_to_obj(any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(AdvancedLayoutFeatures_get_computedMatrix3D(self)), any_obj(_loc6_)})));
+			_loc7_ = AS3_ANY_TO(Vector3D *, any_callv(AdvancedLayoutFeatures_transformVector, 2, (Any[]){any_obj(AdvancedLayoutFeatures_get_computedMatrix3D(self)), any_obj(_loc6_)}), &Vector3D_class);
 			if (Vector3D_equals((Vector3D *)_loc7_, param4, false) == false) {
 				TransformOffsets_set_x(AdvancedLayoutFeatures_get_postLayoutTransformOffsets(self), (TransformOffsets_get_x(AdvancedLayoutFeatures_get_postLayoutTransformOffsets(self)) + (AS3_NN(Vector3D *, param4)->x - AS3_NN(Vector3D *, _loc7_)->x)));
 				TransformOffsets_set_y(AdvancedLayoutFeatures_get_postLayoutTransformOffsets(self), (TransformOffsets_get_y(AdvancedLayoutFeatures_get_postLayoutTransformOffsets(self)) + (AS3_NN(Vector3D *, param4)->y - AS3_NN(Vector3D *, _loc7_)->y)));

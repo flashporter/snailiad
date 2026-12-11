@@ -180,7 +180,7 @@ void Ending_updateEndingDialogue(Ending *self)
 		_loc1_ = 0;
 		while (_loc1_ < 4) {
 			_t1 = self->_moonSprite, _t2 = _loc1_, _t3 = EndingMoonSnail_new(AS3_INT((((Number)FlxG_width / 2) + 30)), AS3_INT((((Number)FlxG_height / 2) + 10)), _loc1_), List_set(_t1, _t2, any_obj(_t3));
-			FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->_moonSprite, _loc1_)), false);
+			FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->_moonSprite, _loc1_), List_getObj(self->_moonSprite, _loc1_), &FlxObject_class), false);
 			_loc1_++;
 		}
 	}
@@ -298,7 +298,7 @@ void Ending_updateEndingCredits(Ending *self)
 		FlxFlash_start((FlxFlash *)FlxG_flash, 4278190080u, 1.4, any_obj(NULL), false);
 		_loc2_ = 0;
 		while (_loc2_ < 4) {
-			FlxGroup_remove((FlxGroup *)self, ((FlxObject *)List_getObj(self->_moonSprite, _loc2_)), false);
+			FlxGroup_remove((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->_moonSprite, _loc2_), List_getObj(self->_moonSprite, _loc2_), &FlxObject_class), false);
 			List_set(self->_moonSprite, _loc2_, any_obj(NULL));
 			_loc2_++;
 		}

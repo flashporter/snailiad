@@ -94,7 +94,7 @@ void TitleText_ctor(TitleText *self, bool param1)
 	List_push(AS3_NN(As3List *, self->_letters), any_obj(TitleLetter_new("D")));
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_letters)->length)) {
-		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->_letters, _loc2_)), false);
+		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->_letters, _loc2_), List_getObj(self->_letters, _loc2_), &FlxObject_class), false);
 		self->_totalWidth = AS3_INT(any_to_num(any_add(any_num(self->_totalWidth), dyn_get_site(&_dx1, &TitleText_class, List_get(self->_letters, _loc2_), "width"))));
 		_loc2_++;
 	}

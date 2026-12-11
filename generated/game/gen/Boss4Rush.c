@@ -248,7 +248,7 @@ void Boss4Rush_ctor(Boss4Rush *self, int32_t param1, int32_t param2)
 	_loc3_ = 0;
 	while (_loc3_ < self->SHADOW_BALL_NUM) {
 		_t12 = self->_shadowBall, _t13 = _loc3_, _t14 = Boss4ShadowBall_new(), List_set(_t12, _t13, any_obj(_t14));
-		FlxGroup_add((FlxGroup *)PlayState_enemies, ((FlxObject *)List_getObj(self->_shadowBall, _loc3_)), false);
+		FlxGroup_add((FlxGroup *)PlayState_enemies, AS3_ITEM_TO(FlxObject *, List_get(self->_shadowBall, _loc3_), List_getObj(self->_shadowBall, _loc3_), &FlxObject_class), false);
 		_loc3_++;
 	}
 	Boss4Rush_setGravityDir((Boss4Rush *)self, Boss4Rush_GRAV_DOWN);

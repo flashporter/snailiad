@@ -533,7 +533,7 @@ void *Effect_createInstance(Effect *self, Any param1)
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				if (any_eq(dyn_get_site(&_dx11, &Effect_class, List_get(self->propertyChangesArray, _loc7_), "target"), param1)) {
-					V_IEffectInstance_set_propertyChanges(_loc2_, ((PropertyChanges *)List_getObj(self->propertyChangesArray, _loc7_)));
+					V_IEffectInstance_set_propertyChanges(_loc2_, AS3_ITEM_TO(PropertyChanges *, List_get(self->propertyChangesArray, _loc7_), List_getObj(self->propertyChangesArray, _loc7_), &PropertyChanges_class));
 				}
 				_loc7_++;
 			}
@@ -1020,7 +1020,7 @@ void Effect_applyValueToTarget(Effect *self, Any volatile param1, const char *vo
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 			}
 			else

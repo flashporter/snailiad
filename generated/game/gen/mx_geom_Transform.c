@@ -148,10 +148,10 @@ PerspectiveProjection *mx_geom_Transform_get_perspectiveProjection(mx_geom_Trans
 {
 	AS3_SELF(self);
 	if ((mx_geom_Transform_get_target(self) != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform"))) {
-		return ((PerspectiveProjection *)any_to_obj(dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform")), any_str("perspectiveProjection"))));
+		return AS3_ANY_TO(PerspectiveProjection *, dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform")), any_str("perspectiveProjection")), &PerspectiveProjection_class);
 	}
 	if (((mx_geom_Transform_get_target(self) != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject"))) && !any_is_null(dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")))) {
-		return ((PerspectiveProjection *)any_to_obj(dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")), any_str("transform")), any_str("perspectiveProjection"))));
+		return AS3_ANY_TO(PerspectiveProjection *, dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")), any_str("transform")), any_str("perspectiveProjection")), &PerspectiveProjection_class);
 	}
 	return Transform_get_perspectiveProjection((Transform *)self);
 	return NULL;
@@ -189,10 +189,10 @@ Matrix3D *mx_geom_Transform_getRelativeMatrix3D(mx_geom_Transform *self, Display
 {
 	AS3_SELF(self);
 	if ((mx_geom_Transform_get_target(self) != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform"))) {
-		return ((Matrix3D *)any_to_obj(dyn_call_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform")), any_str("getRelativeMatrix3D"), 1, (Any[]){any_obj(param1)})));
+		return AS3_ANY_TO(Matrix3D *, dyn_call_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform")), any_str("getRelativeMatrix3D"), 1, (Any[]){any_obj(param1)}), &Matrix3D_class);
 	}
 	if (((mx_geom_Transform_get_target(self) != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject"))) && !any_is_null(dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")))) {
-		return ((Matrix3D *)any_to_obj(dyn_call_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")), any_str("transform")), any_str("getRelativeMatrix3D"), 1, (Any[]){any_obj(param1)})));
+		return AS3_ANY_TO(Matrix3D *, dyn_call_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")), any_str("transform")), any_str("getRelativeMatrix3D"), 1, (Any[]){any_obj(param1)}), &Matrix3D_class);
 	}
 	return SUPER(Transform_getRelativeMatrix3D((Transform *)self, param1));
 	return NULL;

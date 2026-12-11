@@ -27,14 +27,14 @@ void XMLNode_ctor(XMLNode *self, uint32_t type, const char *value)
 XMLNode *XMLNode_get_firstChild(XMLNode *self)
 {
 	AS3_SELF(self);
-	return ((XMLNode *)any_to_obj((((int64_t)(AS3_NN(As3List *, self->childNodes)->length) > (int64_t)0) ? List_get(self->childNodes, 0) : any_obj(NULL))));
+	return AS3_ANY_TO(XMLNode *, (((int64_t)(AS3_NN(As3List *, self->childNodes)->length) > (int64_t)0) ? List_get(self->childNodes, 0) : any_obj(NULL)), &XMLNode_class);
 	return NULL;
 }
 
 XMLNode *XMLNode_get_lastChild(XMLNode *self)
 {
 	AS3_SELF(self);
-	return ((XMLNode *)any_to_obj((((int64_t)(AS3_NN(As3List *, self->childNodes)->length) > (int64_t)0) ? List_get(self->childNodes, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->childNodes)->length) - 1))) : any_obj(NULL))));
+	return AS3_ANY_TO(XMLNode *, (((int64_t)(AS3_NN(As3List *, self->childNodes)->length) > (int64_t)0) ? List_get(self->childNodes, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->childNodes)->length) - 1))) : any_obj(NULL)), &XMLNode_class);
 	return NULL;
 }
 

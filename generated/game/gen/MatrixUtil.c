@@ -786,7 +786,7 @@ Matrix *MatrixUtil_getConcatenatedMatrixHelper(DisplayObject *param1, bool param
 		if (any_to_bool(MatrixUtil_usesMarshalling) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("moduleFactory"))) {
 			_loc6_ = dyn_index_in(&MatrixUtil_class, any_obj(param1), any_str("moduleFactory"));
 			if (((any_to_bool(_loc6_)) && !any_strict_eq(_loc6_, MatrixUtil_lastModuleFactory)) && dyn_has_in(AS3_SCOPE_PUBLIC, _loc6_, any_str("info"))) {
-				_loc7_ = ((ApplicationDomain *)any_to_obj(dyn_index_in(&MatrixUtil_class, dyn_call_index_in(&MatrixUtil_class, _loc6_, any_str("info"), 0, NULL), any_str("currentDomain"))));
+				_loc7_ = AS3_ANY_TO(ApplicationDomain *, dyn_index_in(&MatrixUtil_class, dyn_call_index_in(&MatrixUtil_class, _loc6_, any_str("info"), 0, NULL), any_str("currentDomain")), &ApplicationDomain_class);
 				if (((_loc7_ != NULL)) && ApplicationDomain_hasDefinition((ApplicationDomain *)_loc7_, "mx.core.UIComponent")) {
 					MatrixUtil_uiComponentClass = any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)_loc7_, "mx.core.UIComponent"));
 				}

@@ -607,7 +607,7 @@ void *UIComponent_get_embeddedFontRegistry(void)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 				UIComponent_noEmbeddedFonts = true;
 			}
@@ -821,7 +821,7 @@ DisplayObjectContainer *UIComponent_get_parent(UIComponent *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-			SecurityError *e = ((SecurityError *)any_to_obj(_try1.error));
+			SecurityError *e = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 			(void)e;
 		}
 		else
@@ -3214,7 +3214,7 @@ bool UIComponent_isOnDisplayList(UIComponent *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-			SecurityError *e = ((SecurityError *)any_to_obj(_try1.error));
+			SecurityError *e = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 			(void)e;
 			return true;
 		}
@@ -4144,7 +4144,7 @@ void UIComponent_drawFocus(UIComponent *self, bool param1)
 			_loc2_ = NULL;
 		}
 		if (!(_loc2_ != NULL)) {
-			_loc2_ = ((DisplayObject *)any_to_obj(as3_newv(_loc5_, 0, NULL)));
+			_loc2_ = AS3_ANY_TO(DisplayObject *, as3_newv(_loc5_, 0, NULL), &DisplayObject_class);
 			AS3_STORE_FIELD(const char *, AS3_NN(DisplayObject *, _loc2_), AS3_NN(DisplayObject *, _loc2_)->name, "focus");
 			V_DisplayObjectContainer_addChild(_loc3_, _loc2_);
 		}
@@ -4497,7 +4497,7 @@ State *UIComponent_getState(UIComponent *self, const char *param1, bool param2)
 	_loc3_ = 0;
 	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, UIComponent_get_states(self))->length)) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx43, &UIComponent_class, List_get(UIComponent_get_states(self), _loc3_), "name")), param1)) {
-			return ((State *)List_getObj(UIComponent_get_states(self), _loc3_));
+			return AS3_ITEM_TO(State *, List_get(UIComponent_get_states(self), _loc3_), List_getObj(UIComponent_get_states(self), _loc3_), &State_class);
 		}
 		_loc3_++;
 	}
@@ -4641,7 +4641,7 @@ Transition *UIComponent_getTransition(UIComponent *self, const char *param1, con
 	}
 	_loc5_ = 0;
 	while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, UIComponent_get_transitions(self))->length)) {
-		_loc6_ = ((Transition *)List_getObj(UIComponent_get_transitions(self), _loc5_));
+		_loc6_ = AS3_ITEM_TO(Transition *, List_get(UIComponent_get_transitions(self), _loc5_), List_getObj(UIComponent_get_transitions(self), _loc5_), &Transition_class);
 		if ((as3_streq(AS3_NN(Transition *, _loc6_)->fromState, "*") && as3_streq(AS3_NN(Transition *, _loc6_)->toState, "*")) && (_loc4_ < 1)) {
 			_loc3_ = _loc6_;
 			_loc4_ = 1;
@@ -4857,7 +4857,7 @@ bool UIComponent_initThemeColor(UIComponent *self)
 			_loc6_ = ((StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), StyleProtoChain_getMatchingStyleDeclarations((void *)self, NULL));
 			_loc5_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc6_)->length) - 1));
 			while (_loc5_ >= 0) {
-				_loc7_ = ((CSSStyleDeclaration *)List_getObj(_loc6_, AS3_INT(_loc5_)));
+				_loc7_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc6_, AS3_INT(_loc5_)), List_getObj(_loc6_, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
 				if (_loc7_ != NULL) {
 					_loc2_ = CSSStyleDeclaration_getStyle((CSSStyleDeclaration *)_loc7_, "themeColor");
 					_loc3_ = any_to_num(CSSStyleDeclaration_getStyle((CSSStyleDeclaration *)_loc7_, "rollOverColor"));
@@ -4882,7 +4882,7 @@ bool UIComponent_initThemeColor(UIComponent *self)
 			_loc9_ = UIComponent_getClassStyleDeclarations((UIComponent *)self);
 			_loc5_ = 0;
 			while (_loc5_ < AS3_NN(As3List *, _loc9_)->length) {
-				_loc10_ = ((CSSStyleDeclaration *)List_getObj(_loc9_, AS3_INT(_loc5_)));
+				_loc10_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc9_, AS3_INT(_loc5_)), List_getObj(_loc9_, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
 				if (_loc10_ != NULL) {
 					_loc2_ = CSSStyleDeclaration_getStyle((CSSStyleDeclaration *)_loc10_, "themeColor");
 					_loc3_ = any_to_num(CSSStyleDeclaration_getStyle((CSSStyleDeclaration *)_loc10_, "rollOverColor"));
@@ -5343,7 +5343,7 @@ void UIComponent_callLaterDispatcher(UIComponent *self, Event *volatile param1)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 				callLaterErrorEvent = DynamicEvent_new("callLaterError", false, false);
 				dyn_set_site(&_dx79, &UIComponent_class, any_obj(callLaterErrorEvent), "error", any_obj(e));
@@ -5415,7 +5415,7 @@ void UIComponent_focusInHandler(UIComponent *self, FocusEvent *param1)
 		if ((_loc2_ != NULL) && V_IFocusManager_get_showFocusIndicator(_loc2_)) {
 			UIComponent_drawFocus((UIComponent *)self, true);
 		}
-		ContainerGlobals_checkFocus(((InteractiveObject *)any_to_obj(AS3_NN(FocusEvent *, param1)->relatedObject)), (InteractiveObject *)self);
+		ContainerGlobals_checkFocus(AS3_ANY_TO(InteractiveObject *, AS3_NN(FocusEvent *, param1)->relatedObject, &InteractiveObject_class), (InteractiveObject *)self);
 	}
 }
 
@@ -5449,7 +5449,7 @@ void UIComponent_addedHandler(UIComponent *self, Event *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-			SecurityError *error = ((SecurityError *)any_to_obj(_try1.error));
+			SecurityError *error = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 			(void)error;
 		}
 		else
@@ -5481,7 +5481,7 @@ void UIComponent_removedHandler(UIComponent *self, Event *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-			SecurityError *error = ((SecurityError *)any_to_obj(_try1.error));
+			SecurityError *error = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 			(void)error;
 		}
 		else
@@ -5594,7 +5594,7 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 		if (((UIComponent_get_validationSubField(self) != NULL) && !as3_streq(UIComponent_get_validationSubField(self), "")) && (AS3_NN(ValidationResultEvent *, param1)->results != NULL)) {
 			_loc5_ = 0;
 			while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, AS3_NN(ValidationResultEvent *, param1)->results)->length)) {
-				_loc4_ = ((ValidationResult *)List_getObj(AS3_NN(ValidationResultEvent *, param1)->results, _loc5_));
+				_loc4_ = AS3_ITEM_TO(ValidationResult *, List_get(AS3_NN(ValidationResultEvent *, param1)->results, _loc5_), List_getObj(AS3_NN(ValidationResultEvent *, param1)->results, _loc5_), &ValidationResult_class);
 				if (as3_streq(AS3_NN(ValidationResult *, _loc4_)->subField, UIComponent_get_validationSubField(self))) {
 					if (AS3_NN(ValidationResult *, _loc4_)->isError) {
 						_loc3_ = AS3_NN(ValidationResult *, _loc4_)->errorMessage;
@@ -5666,7 +5666,7 @@ bool UIComponent_owns(UIComponent *self, DisplayObject *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try3.error), &SecurityError_class)) {
-			SecurityError *e = ((SecurityError *)any_to_obj(_try3.error));
+			SecurityError *e = AS3_ANY_TO(SecurityError *, _try3.error, &SecurityError_class);
 			(void)e;
 			return false;
 		}
@@ -6555,7 +6555,7 @@ static void UIComponent__IFlexDisplayObject_set_scale9Grid(void *self, Rectangle
 }
 static AccessibilityProperties *UIComponent__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void UIComponent__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v)
 {

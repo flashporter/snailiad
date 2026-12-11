@@ -768,7 +768,7 @@ void ToolTipManagerImpl_toolTipMouseOverHandler(ToolTipManagerImpl *self, MouseE
 void ToolTipManagerImpl_toolTipMouseOutHandler(ToolTipManagerImpl *self, MouseEvent *param1)
 {
 	AS3_SELF(self);
-	ToolTipManagerImpl_checkIfTargetChanged((ToolTipManagerImpl *)self, ((DisplayObject *)any_to_obj(AS3_NN(MouseEvent *, param1)->relatedObject)));
+	ToolTipManagerImpl_checkIfTargetChanged((ToolTipManagerImpl *)self, AS3_ANY_TO(DisplayObject *, AS3_NN(MouseEvent *, param1)->relatedObject, &DisplayObject_class));
 }
 
 void ToolTipManagerImpl_errorTipMouseOverHandler(ToolTipManagerImpl *self, MouseEvent *param1)
@@ -780,7 +780,7 @@ void ToolTipManagerImpl_errorTipMouseOverHandler(ToolTipManagerImpl *self, Mouse
 void ToolTipManagerImpl_errorTipMouseOutHandler(ToolTipManagerImpl *self, MouseEvent *param1)
 {
 	AS3_SELF(self);
-	ToolTipManagerImpl_checkIfTargetChanged((ToolTipManagerImpl *)self, ((DisplayObject *)any_to_obj(AS3_NN(MouseEvent *, param1)->relatedObject)));
+	ToolTipManagerImpl_checkIfTargetChanged((ToolTipManagerImpl *)self, AS3_ANY_TO(DisplayObject *, AS3_NN(MouseEvent *, param1)->relatedObject, &DisplayObject_class));
 }
 
 void ToolTipManagerImpl_showTimer_timerHandler(ToolTipManagerImpl *self, TimerEvent *param1)

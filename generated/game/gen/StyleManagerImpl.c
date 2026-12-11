@@ -383,7 +383,7 @@ CSSStyleDeclaration *StyleManagerImpl_getStyleDeclaration(StyleManagerImpl *self
 			}
 		}
 	}
-	return ((CSSStyleDeclaration *)any_to_obj(dyn_index_in(&StyleManagerImpl_class, self->_selectors, any_str(param1))));
+	return AS3_ANY_TO(CSSStyleDeclaration *, dyn_index_in(&StyleManagerImpl_class, self->_selectors, any_str(param1)), &CSSStyleDeclaration_class);
 	return NULL;
 }
 
@@ -491,7 +491,7 @@ void StyleManagerImpl_clearStyleDeclaration(StyleManagerImpl *self, const char *
 		if (_loc4_ != NULL) {
 			_loc5_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1));
 			while (_loc5_ >= 0) {
-				_loc6_ = ((CSSStyleDeclaration *)List_getObj(_loc4_, AS3_INT(_loc5_)));
+				_loc6_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc4_, AS3_INT(_loc5_)), List_getObj(_loc4_, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
 				if (((_loc6_ != NULL)) && as3_streq(CSSStyleDeclaration_get_selectorString(_loc6_), param1)) {
 					if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) == (int64_t)1) {
 						dyn_delete(self->_subjects, any_str(CSSStyleDeclaration_get_subject(_loc3_)));
@@ -511,7 +511,7 @@ void StyleManagerImpl_clearStyleDeclaration(StyleManagerImpl *self, const char *
 			if (_loc4_ != NULL) {
 				_loc5_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1));
 				while (_loc5_ >= 0) {
-					_loc6_ = ((CSSStyleDeclaration *)List_getObj(_loc4_, AS3_INT(_loc5_)));
+					_loc6_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc4_, AS3_INT(_loc5_)), List_getObj(_loc4_, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
 					if (((_loc6_ != NULL)) && as3_streq(CSSStyleDeclaration_get_selectorString(_loc6_), param1)) {
 						_loc7_ = true;
 						if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) == (int64_t)1) {
@@ -804,7 +804,7 @@ void StyleManagerImpl_unloadStyleDeclarations(StyleManagerImpl *self, const char
 	StyleModuleInfo *_loc3_ = NULL;
 	AS3_SELF(self);
 	_loc4_ = NULL;
-	_loc3_ = ((StyleModuleInfo *)any_to_obj(dyn_index_in(&StyleManagerImpl_class, self->styleModules, any_str(param1))));
+	_loc3_ = AS3_ANY_TO(StyleModuleInfo *, dyn_index_in(&StyleManagerImpl_class, self->styleModules, any_str(param1)), &StyleModuleInfo_class);
 	if (_loc3_ != NULL) {
 		V_IStyleModule_unload(AS3_NN(StyleModuleInfo *, _loc3_)->styleModule);
 		_loc4_ = AS3_NN(StyleModuleInfo *, _loc3_)->module;
@@ -865,7 +865,7 @@ static void StyleManagerImpl_fn1(StyleManagerImpl_loadStyleDeclarations2_env *_p
 static Any StyleManagerImpl_fn1_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	StyleManagerImpl_fn1(_penv, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	StyleManagerImpl_fn1(_penv, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -892,7 +892,7 @@ static void StyleManagerImpl_fn2(StyleManagerImpl_loadStyleDeclarations2_env *_p
 static Any StyleManagerImpl_fn2_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	StyleManagerImpl_fn2(_penv, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	StyleManagerImpl_fn2(_penv, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -909,7 +909,7 @@ static void StyleManagerImpl_fn3(StyleManagerImpl_loadStyleDeclarations2_env *_p
 static Any StyleManagerImpl_fn3_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	StyleManagerImpl_fn3(_penv, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	StyleManagerImpl_fn3(_penv, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 

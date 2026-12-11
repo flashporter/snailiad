@@ -214,7 +214,7 @@ void ModuleInfo_clearLoader(ModuleInfo *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try1.error));
+				Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)error;
 			}
 			else
@@ -232,7 +232,7 @@ void ModuleInfo_clearLoader(ModuleInfo *self)
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-					Error *error = ((Error *)any_to_obj(_try2.error));
+					Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 					(void)error;
 				}
 				else
@@ -250,7 +250,7 @@ void ModuleInfo_clearLoader(ModuleInfo *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try3.error));
+				Error *error = AS3_ANY_TO(Error *, _try3.error, &Error_class);
 				(void)error;
 			}
 			else
@@ -330,7 +330,7 @@ void ModuleInfo_initHandler(ModuleInfo *self, Event *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else
@@ -354,11 +354,11 @@ void ModuleInfo_initHandler(ModuleInfo *self, Event *volatile param1)
 		bool _try2_pass = false;
 		as3_try_enter(&_try2);
 		if (setjmp(_try2.jb) == 0) {
-			AS3_STORE_WB(ApplicationDomain *, AS3_NN(FactoryInfo *, self->factoryInfo)->applicationDomain, ((ApplicationDomain *)any_to_obj(AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(self->loader))->applicationDomain)));
+			AS3_STORE_WB(ApplicationDomain *, AS3_NN(FactoryInfo *, self->factoryInfo)->applicationDomain, AS3_ANY_TO(ApplicationDomain *, AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(self->loader))->applicationDomain, &ApplicationDomain_class));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try2.error));
+			Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 			(void)error;
 		}
 		else

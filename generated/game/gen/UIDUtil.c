@@ -281,7 +281,7 @@ const char *UIDUtil_getUID(Any volatile param1)
 								as3_try_leave();
 							}
 							else if (as3_is(any_to_inst(_try8.error), &Error_class)) {
-								Error *e = ((Error *)any_to_obj(_try8.error));
+								Error *e = AS3_ANY_TO(Error *, _try8.error, &Error_class);
 								(void)e;
 								Dict_set(UIDUtil_uidDictionary, item, any_str(result));
 							}
@@ -295,7 +295,7 @@ const char *UIDUtil_getUID(Any volatile param1)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try5.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try5.error));
+				Error *e = AS3_ANY_TO(Error *, _try5.error, &Error_class);
 				(void)e;
 				result = any_to_str(item);
 			}

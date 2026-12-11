@@ -38,7 +38,7 @@ bool HideShowEffectTargetFilter_defaultFilterFunction(HideShowEffectTargetFilter
 	_loc3_ = (int32_t)(AS3_NN(As3List *, param1)->length);
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
-		_loc5_ = ((PropertyChanges *)List_getObj(param1, _loc4_));
+		_loc5_ = AS3_ITEM_TO(PropertyChanges *, List_get(param1, _loc4_), List_getObj(param1, _loc4_), &PropertyChanges_class);
 		if (any_eq(AS3_NN(PropertyChanges *, _loc5_)->target, param2)) {
 			return any_eq(dyn_index_in(NULL, AS3_NN(PropertyChanges *, _loc5_)->end, any_str("visible")), any_bool(self->show));
 		}

@@ -129,14 +129,14 @@ static Any thunk_API_hasUserEmail(void *self, int argc, const Any *argv)
 static Any thunk_API_connectionTimeOut(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_connectionTimeOut((argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	API_connectionTimeOut((argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_API_connect(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_connect((argc > 0 ? ((LoaderInfo *)any_to_obj(argv[0])) : ((LoaderInfo *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : NULL));
+	API_connect((argc > 0 ? AS3_ANY_TO(LoaderInfo *, argv[0], &LoaderInfo_class) : AS3_ANY_TO(LoaderInfo *, ANY_UNDEF, &LoaderInfo_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -337,7 +337,7 @@ static Any thunk_API_getCurrentSaveFile(void *self, int argc, const Any *argv)
 static Any thunk_API_setCurrentSaveFile(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return API_setCurrentSaveFile((argc > 0 ? ((SaveFile *)any_to_obj(argv[0])) : ((SaveFile *)any_to_obj(ANY_UNDEF))));
+	return API_setCurrentSaveFile((argc > 0 ? AS3_ANY_TO(SaveFile *, argv[0], &SaveFile_class) : AS3_ANY_TO(SaveFile *, ANY_UNDEF, &SaveFile_class)));
 }
 
 static Any thunk_API_newSaveQuery(void *self, int argc, const Any *argv)
@@ -349,21 +349,21 @@ static Any thunk_API_newSaveQuery(void *self, int argc, const Any *argv)
 static Any thunk_API_executeSaveQuery(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_executeSaveQuery((argc > 0 ? ((SaveGroupQuery *)any_to_obj(argv[0])) : ((SaveGroupQuery *)any_to_obj(ANY_UNDEF))));
+	API_executeSaveQuery((argc > 0 ? AS3_ANY_TO(SaveGroupQuery *, argv[0], &SaveGroupQuery_class) : AS3_ANY_TO(SaveGroupQuery *, ANY_UNDEF, &SaveGroupQuery_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_API_lookupSaveFiles(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_lookupSaveFiles((argc > 0 ? ((SaveGroup *)any_to_obj(argv[0])) : ((SaveGroup *)any_to_obj(ANY_UNDEF))));
+	API_lookupSaveFiles((argc > 0 ? AS3_ANY_TO(SaveGroup *, argv[0], &SaveGroup_class) : AS3_ANY_TO(SaveGroup *, ANY_UNDEF, &SaveGroup_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_API_checkFilePrivledges(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_checkFilePrivledges((argc > 0 ? ((SaveFile *)any_to_obj(argv[0])) : ((SaveFile *)any_to_obj(ANY_UNDEF))));
+	API_checkFilePrivledges((argc > 0 ? AS3_ANY_TO(SaveFile *, argv[0], &SaveFile_class) : AS3_ANY_TO(SaveFile *, ANY_UNDEF, &SaveFile_class)));
 	return ANY_UNDEF;
 }
 
@@ -376,14 +376,14 @@ static Any thunk_API_newSaveFile(void *self, int argc, const Any *argv)
 static Any thunk_API_saveFile(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_saveFile((argc > 0 ? ((SaveFile *)any_to_obj(argv[0])) : ((SaveFile *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false));
+	API_saveFile((argc > 0 ? AS3_ANY_TO(SaveFile *, argv[0], &SaveFile_class) : AS3_ANY_TO(SaveFile *, ANY_UNDEF, &SaveFile_class)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false));
 	return ANY_UNDEF;
 }
 
 static Any thunk_API_rateSaveFile(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_rateSaveFile((argc > 0 ? ((SaveFile *)any_to_obj(argv[0])) : ((SaveFile *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((SaveRating *)any_to_obj(argv[1])) : ((SaveRating *)any_to_obj(ANY_UNDEF))), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)));
+	API_rateSaveFile((argc > 0 ? AS3_ANY_TO(SaveFile *, argv[0], &SaveFile_class) : AS3_ANY_TO(SaveFile *, ANY_UNDEF, &SaveFile_class)), (argc > 1 ? AS3_ANY_TO(SaveRating *, argv[1], &SaveRating_class) : AS3_ANY_TO(SaveRating *, ANY_UNDEF, &SaveRating_class)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -450,7 +450,7 @@ static Any thunk_API_removeEventListener(void *self, int argc, const Any *argv)
 static Any thunk_API_dispatchEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_dispatchEvent((argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	API_dispatchEvent((argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -494,7 +494,7 @@ static Any thunk_API_getPeriodAlias(void *self, int argc, const Any *argv)
 static Any thunk_API_sendError(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_sendError((argc > 0 ? argv[0] : ANY_UNDEF), (argc > 1 ? ((APIError *)any_to_obj(argv[1])) : ((APIError *)any_to_obj(ANY_UNDEF))));
+	API_sendError((argc > 0 ? argv[0] : ANY_UNDEF), (argc > 1 ? AS3_ANY_TO(APIError *, argv[1], &APIError_class) : AS3_ANY_TO(APIError *, ANY_UNDEF, &APIError_class)));
 	return ANY_UNDEF;
 }
 
@@ -542,14 +542,14 @@ static Any thunk_API_stopPendingCommands(void *self, int argc, const Any *argv)
 static Any thunk_API_onCommandComplete(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_onCommandComplete((argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	API_onCommandComplete((argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_API_onCommandError(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	API_onCommandError((argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	API_onCommandError((argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -895,19 +895,19 @@ static const As3MethodInfo methods_AddRemoveEffectTargetFilter[] = {
 static Any thunk_AdvancedLayoutFeatures_pre10_0_22_87_transformVector(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(AdvancedLayoutFeatures_pre10_0_22_87_transformVector((argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(AdvancedLayoutFeatures_pre10_0_22_87_transformVector((argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_AdvancedLayoutFeatures_nativeTransformVector(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(AdvancedLayoutFeatures_nativeTransformVector((argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(AdvancedLayoutFeatures_nativeTransformVector((argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_AdvancedLayoutFeatures_initTransformVectorFunction(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(AdvancedLayoutFeatures_initTransformVectorFunction((argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(AdvancedLayoutFeatures_initTransformVectorFunction((argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_AdvancedLayoutFeatures_build2DMatrix(void *self, int argc, const Any *argv)
@@ -920,7 +920,7 @@ static Any thunk_AdvancedLayoutFeatures_build2DMatrix(void *self, int argc, cons
 static Any thunk_AdvancedLayoutFeatures_build3DMatrix(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	AdvancedLayoutFeatures_build3DMatrix((argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? any_to_num(argv[5]) : any_to_num(ANY_UNDEF)), (argc > 6 ? any_to_num(argv[6]) : any_to_num(ANY_UNDEF)), (argc > 7 ? any_to_num(argv[7]) : any_to_num(ANY_UNDEF)), (argc > 8 ? any_to_num(argv[8]) : any_to_num(ANY_UNDEF)), (argc > 9 ? any_to_num(argv[9]) : any_to_num(ANY_UNDEF)), (argc > 10 ? any_to_num(argv[10]) : any_to_num(ANY_UNDEF)), (argc > 11 ? any_to_num(argv[11]) : any_to_num(ANY_UNDEF)), (argc > 12 ? any_to_num(argv[12]) : any_to_num(ANY_UNDEF)));
+	AdvancedLayoutFeatures_build3DMatrix((argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? any_to_num(argv[5]) : any_to_num(ANY_UNDEF)), (argc > 6 ? any_to_num(argv[6]) : any_to_num(ANY_UNDEF)), (argc > 7 ? any_to_num(argv[7]) : any_to_num(ANY_UNDEF)), (argc > 8 ? any_to_num(argv[8]) : any_to_num(ANY_UNDEF)), (argc > 9 ? any_to_num(argv[9]) : any_to_num(ANY_UNDEF)), (argc > 10 ? any_to_num(argv[10]) : any_to_num(ANY_UNDEF)), (argc > 11 ? any_to_num(argv[11]) : any_to_num(ANY_UNDEF)), (argc > 12 ? any_to_num(argv[12]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -1109,7 +1109,7 @@ static Any thunk_AdvancedLayoutFeatures_get_layoutMatrix(void *self, int argc, c
 static Any thunk_AdvancedLayoutFeatures_set_layoutMatrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	AdvancedLayoutFeatures_set_layoutMatrix3D((AdvancedLayoutFeatures *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))));
+	AdvancedLayoutFeatures_set_layoutMatrix3D((AdvancedLayoutFeatures *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -1134,7 +1134,7 @@ static Any thunk_AdvancedLayoutFeatures_get_layoutIs3D(void *self, int argc, con
 static Any thunk_AdvancedLayoutFeatures_set_postLayoutTransformOffsets(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	AdvancedLayoutFeatures_set_postLayoutTransformOffsets((AdvancedLayoutFeatures *)self, (argc > 0 ? ((TransformOffsets *)any_to_obj(argv[0])) : ((TransformOffsets *)any_to_obj(ANY_UNDEF))));
+	AdvancedLayoutFeatures_set_postLayoutTransformOffsets((AdvancedLayoutFeatures *)self, (argc > 0 ? AS3_ANY_TO(TransformOffsets *, argv[0], &TransformOffsets_class) : AS3_ANY_TO(TransformOffsets *, ANY_UNDEF, &TransformOffsets_class)));
 	return ANY_UNDEF;
 }
 
@@ -1147,7 +1147,7 @@ static Any thunk_AdvancedLayoutFeatures_get_postLayoutTransformOffsets(void *sel
 static Any thunk_AdvancedLayoutFeatures_postLayoutTransformOffsetsChangedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	AdvancedLayoutFeatures_postLayoutTransformOffsetsChangedHandler((AdvancedLayoutFeatures *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	AdvancedLayoutFeatures_postLayoutTransformOffsetsChangedHandler((AdvancedLayoutFeatures *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -1212,21 +1212,21 @@ static Any thunk_AdvancedLayoutFeatures_get_computedMatrix3D(void *self, int arg
 static Any thunk_AdvancedLayoutFeatures_transformPointToParent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	AdvancedLayoutFeatures_transformPointToParent((AdvancedLayoutFeatures *)self, (argc > 0 ? any_to_bool(argv[0]) : any_to_bool(ANY_UNDEF)), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 3 ? ((Vector3D *)any_to_obj(argv[3])) : ((Vector3D *)any_to_obj(ANY_UNDEF))));
+	AdvancedLayoutFeatures_transformPointToParent((AdvancedLayoutFeatures *)self, (argc > 0 ? any_to_bool(argv[0]) : any_to_bool(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 3 ? AS3_ANY_TO(Vector3D *, argv[3], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_AdvancedLayoutFeatures_completeTransformCenterAdjustment(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	AdvancedLayoutFeatures_completeTransformCenterAdjustment((AdvancedLayoutFeatures *)self, (argc > 0 ? any_to_bool(argv[0]) : any_to_bool(ANY_UNDEF)), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 3 ? ((Vector3D *)any_to_obj(argv[3])) : ((Vector3D *)any_to_obj(ANY_UNDEF))));
+	AdvancedLayoutFeatures_completeTransformCenterAdjustment((AdvancedLayoutFeatures *)self, (argc > 0 ? any_to_bool(argv[0]) : any_to_bool(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 3 ? AS3_ANY_TO(Vector3D *, argv[3], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_AdvancedLayoutFeatures_transformAround(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	AdvancedLayoutFeatures_transformAround((AdvancedLayoutFeatures *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 3 ? ((Vector3D *)any_to_obj(argv[3])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 4 ? ((Vector3D *)any_to_obj(argv[4])) : NULL), (argc > 5 ? ((Vector3D *)any_to_obj(argv[5])) : NULL), (argc > 6 ? ((Vector3D *)any_to_obj(argv[6])) : NULL));
+	AdvancedLayoutFeatures_transformAround((AdvancedLayoutFeatures *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 3 ? AS3_ANY_TO(Vector3D *, argv[3], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 4 ? AS3_ANY_TO(Vector3D *, argv[4], &Vector3D_class) : NULL), (argc > 5 ? AS3_ANY_TO(Vector3D *, argv[5], &Vector3D_class) : NULL), (argc > 6 ? AS3_ANY_TO(Vector3D *, argv[6], &Vector3D_class) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -1452,7 +1452,7 @@ static Any thunk_ApplicationDomain_getQualifiedDefinitionNames(void *self, int a
 static Any thunk_ApplicationDomain_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ApplicationDomain_new((argc > 0 ? ((ApplicationDomain *)any_to_obj(argv[0])) : NULL)));
+	return any_obj(ApplicationDomain_new((argc > 0 ? AS3_ANY_TO(ApplicationDomain *, argv[0], &ApplicationDomain_class) : NULL)));
 }
 
 static const As3FieldInfo fields_ApplicationDomain[] = {
@@ -1522,7 +1522,7 @@ static const As3MethodInfo methods_ArgumentError[] = {
 static Any thunk_Armor_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Armor_touch((Armor *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Armor_touch((Armor *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -3507,7 +3507,7 @@ static const As3MethodInfo methods_Binding[] = {
 static Any thunk_BindingManager_addBinding(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	BindingManager_addBinding((argc > 0 ? argv[0] : ANY_UNDEF), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? ((Binding *)any_to_obj(argv[2])) : ((Binding *)any_to_obj(ANY_UNDEF))));
+	BindingManager_addBinding((argc > 0 ? argv[0] : ANY_UNDEF), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? AS3_ANY_TO(Binding *, argv[2], &Binding_class) : AS3_ANY_TO(Binding *, ANY_UNDEF, &Binding_class)));
 	return ANY_UNDEF;
 }
 
@@ -3797,7 +3797,7 @@ static Any thunk_BitmapAsset_setActualSize(void *self, int argc, const Any *argv
 static Any thunk_BitmapAsset_addedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	BitmapAsset_addedHandler((BitmapAsset *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	BitmapAsset_addedHandler((BitmapAsset *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -3980,7 +3980,7 @@ static Any thunk_Boss_resetStartTime(void *self, int argc, const Any *argv)
 static Any thunk_Boss_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss_touch((Boss *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss_touch((Boss *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4047,7 +4047,7 @@ static Any thunk_Boss1_now(void *self, int argc, const Any *argv)
 static Any thunk_Boss1_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss1_touch((Boss1 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss1_touch((Boss1 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4145,7 +4145,7 @@ static Any thunk_Boss1Boomerang_shoot(void *self, int argc, const Any *argv)
 static Any thunk_Boss1Boomerang_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss1Boomerang_hitPlayer((Boss1Boomerang *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss1Boomerang_hitPlayer((Boss1Boomerang *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4177,7 +4177,7 @@ static const As3MethodInfo methods_Boss1Boomerang[] = {
 static Any thunk_Boss1Eyes_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss1Eyes_touch((Boss1Eyes *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss1Eyes_touch((Boss1Eyes *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4219,7 +4219,7 @@ static const As3MethodInfo methods_Boss1Eyes[] = {
 static Any thunk_Boss1Hand_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss1Hand_touch((Boss1Hand *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss1Hand_touch((Boss1Hand *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4274,7 +4274,7 @@ static Any thunk_Boss1Rush_now(void *self, int argc, const Any *argv)
 static Any thunk_Boss1Rush_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss1Rush_touch((Boss1Rush *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss1Rush_touch((Boss1Rush *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4366,7 +4366,7 @@ static const As3MethodInfo methods_Boss1Rush[] = {
 static Any thunk_Boss1RushHand_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss1RushHand_touch((Boss1RushHand *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss1RushHand_touch((Boss1RushHand *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4422,7 +4422,7 @@ static Any thunk_Boss2_moveChildren(void *self, int argc, const Any *argv)
 static Any thunk_Boss2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2_touch((Boss2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2_touch((Boss2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4585,7 +4585,7 @@ static Any thunk_Boss2Eye_shoot(void *self, int argc, const Any *argv)
 static Any thunk_Boss2Eye_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2Eye_touch((Boss2Eye *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2Eye_touch((Boss2Eye *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4676,7 +4676,7 @@ static Any thunk_Boss2Eyelid_playBlink(void *self, int argc, const Any *argv)
 static Any thunk_Boss2Eyelid_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2Eyelid_touch((Boss2Eyelid *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2Eyelid_touch((Boss2Eyelid *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4719,7 +4719,7 @@ static const As3MethodInfo methods_Boss2Eyelid[] = {
 static Any thunk_Boss2Foot_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2Foot_touch((Boss2Foot *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2Foot_touch((Boss2Foot *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4760,7 +4760,7 @@ static const As3MethodInfo methods_Boss2Foot[] = {
 static Any thunk_Boss2Pupil_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2Pupil_touch((Boss2Pupil *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2Pupil_touch((Boss2Pupil *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4814,7 +4814,7 @@ static Any thunk_Boss2Rush_moveChildren(void *self, int argc, const Any *argv)
 static Any thunk_Boss2Rush_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2Rush_touch((Boss2Rush *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2Rush_touch((Boss2Rush *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -4977,7 +4977,7 @@ static Any thunk_Boss2RushEye_shoot(void *self, int argc, const Any *argv)
 static Any thunk_Boss2RushEye_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2RushEye_touch((Boss2RushEye *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2RushEye_touch((Boss2RushEye *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5068,7 +5068,7 @@ static Any thunk_Boss2RushEyelid_playBlink(void *self, int argc, const Any *argv
 static Any thunk_Boss2RushEyelid_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2RushEyelid_touch((Boss2RushEyelid *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2RushEyelid_touch((Boss2RushEyelid *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5111,7 +5111,7 @@ static const As3MethodInfo methods_Boss2RushEyelid[] = {
 static Any thunk_Boss2RushFoot_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2RushFoot_touch((Boss2RushFoot *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2RushFoot_touch((Boss2RushFoot *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5152,7 +5152,7 @@ static const As3MethodInfo methods_Boss2RushFoot[] = {
 static Any thunk_Boss2RushPupil_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss2RushPupil_touch((Boss2RushPupil *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss2RushPupil_touch((Boss2RushPupil *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5228,28 +5228,28 @@ static Any thunk_Boss3_stomp(void *self, int argc, const Any *argv)
 static Any thunk_Boss3_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3_hitSide((Boss3 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3_hitSide((Boss3 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3_hitBottom((Boss3 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3_hitBottom((Boss3 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3_hitTop((Boss3 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3_hitTop((Boss3 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3_touch((Boss3 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss3_touch((Boss3 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5491,28 +5491,28 @@ static Any thunk_Boss3Rush_stomp(void *self, int argc, const Any *argv)
 static Any thunk_Boss3Rush_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Rush_hitSide((Boss3Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3Rush_hitSide((Boss3Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3Rush_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Rush_hitBottom((Boss3Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3Rush_hitBottom((Boss3Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3Rush_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Rush_hitTop((Boss3Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3Rush_hitTop((Boss3Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3Rush_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Rush_touch((Boss3Rush *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss3Rush_touch((Boss3Rush *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5730,7 +5730,7 @@ static Any thunk_Boss3RushShield_create(void *self, int argc, const Any *argv)
 static Any thunk_Boss3RushShield_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3RushShield_touch((Boss3RushShield *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss3RushShield_touch((Boss3RushShield *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5785,28 +5785,28 @@ static Any thunk_Boss3RushSpawn_makeBlue(void *self, int argc, const Any *argv)
 static Any thunk_Boss3RushSpawn_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3RushSpawn_hitSide((Boss3RushSpawn *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3RushSpawn_hitSide((Boss3RushSpawn *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3RushSpawn_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3RushSpawn_hitBottom((Boss3RushSpawn *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3RushSpawn_hitBottom((Boss3RushSpawn *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3RushSpawn_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3RushSpawn_hitTop((Boss3RushSpawn *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3RushSpawn_hitTop((Boss3RushSpawn *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3RushSpawn_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3RushSpawn_touch((Boss3RushSpawn *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss3RushSpawn_touch((Boss3RushSpawn *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5919,7 +5919,7 @@ static Any thunk_Boss3Shield_create(void *self, int argc, const Any *argv)
 static Any thunk_Boss3Shield_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Shield_touch((Boss3Shield *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss3Shield_touch((Boss3Shield *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -5974,28 +5974,28 @@ static Any thunk_Boss3Spawn_makeBlue(void *self, int argc, const Any *argv)
 static Any thunk_Boss3Spawn_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Spawn_hitSide((Boss3Spawn *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3Spawn_hitSide((Boss3Spawn *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3Spawn_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Spawn_hitBottom((Boss3Spawn *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3Spawn_hitBottom((Boss3Spawn *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3Spawn_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Spawn_hitTop((Boss3Spawn *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss3Spawn_hitTop((Boss3Spawn *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss3Spawn_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss3Spawn_touch((Boss3Spawn *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss3Spawn_touch((Boss3Spawn *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -6295,14 +6295,14 @@ static Any thunk_Boss4_update(void *self, int argc, const Any *argv)
 static Any thunk_Boss4_hitLeft(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4_hitLeft((Boss4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4_hitLeft((Boss4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4_hitRight(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4_hitRight((Boss4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4_hitRight((Boss4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -6316,14 +6316,14 @@ static Any thunk_Boss4_moveSnailCheckBounds(void *self, int argc, const Any *arg
 static Any thunk_Boss4_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4_hitBottom((Boss4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4_hitBottom((Boss4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4_hitTop((Boss4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4_hitTop((Boss4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -6337,7 +6337,7 @@ static Any thunk_Boss4_destroy(void *self, int argc, const Any *argv)
 static Any thunk_Boss4_overlapPlayerBulletBoss4Bullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4_overlapPlayerBulletBoss4Bullet((Boss4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	Boss4_overlapPlayerBulletBoss4Bullet((Boss4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -6358,7 +6358,7 @@ static Any thunk_Boss4_hideInShell(void *self, int argc, const Any *argv)
 static Any thunk_Boss4_overlapPlayerBoss4Bullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4_overlapPlayerBoss4Bullet((Boss4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	Boss4_overlapPlayerBoss4Bullet((Boss4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -6474,7 +6474,7 @@ static Any thunk_Boss4_pressedJump(void *self, int argc, const Any *argv)
 static Any thunk_Boss4_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4_touch((Boss4 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4_touch((Boss4 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -6708,7 +6708,7 @@ static const As3MethodInfo methods_Boss4[] = {
 static Any thunk_Boss4Bullet_hitPlayerBullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Bullet_hitPlayerBullet((Boss4Bullet *)self, (argc > 0 ? ((PlayerBullet *)any_to_obj(argv[0])) : ((PlayerBullet *)any_to_obj(ANY_UNDEF))));
+	Boss4Bullet_hitPlayerBullet((Boss4Bullet *)self, (argc > 0 ? AS3_ANY_TO(PlayerBullet *, argv[0], &PlayerBullet_class) : AS3_ANY_TO(PlayerBullet *, ANY_UNDEF, &PlayerBullet_class)));
 	return ANY_UNDEF;
 }
 
@@ -6743,14 +6743,14 @@ static Any thunk_Boss4Bullet4_shoot(void *self, int argc, const Any *argv)
 static Any thunk_Boss4Bullet4_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Bullet4_hitPlayer((Boss4Bullet4 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4Bullet4_hitPlayer((Boss4Bullet4 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4Bullet4_hitPlayerBullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Bullet4_hitPlayerBullet((Boss4Bullet4 *)self, (argc > 0 ? ((PlayerBullet *)any_to_obj(argv[0])) : ((PlayerBullet *)any_to_obj(ANY_UNDEF))));
+	Boss4Bullet4_hitPlayerBullet((Boss4Bullet4 *)self, (argc > 0 ? AS3_ANY_TO(PlayerBullet *, argv[0], &PlayerBullet_class) : AS3_ANY_TO(PlayerBullet *, ANY_UNDEF, &PlayerBullet_class)));
 	return ANY_UNDEF;
 }
 
@@ -6792,7 +6792,7 @@ static Any thunk_Boss4Bullet5_shoot(void *self, int argc, const Any *argv)
 static Any thunk_Boss4Bullet5_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Bullet5_hitPlayer((Boss4Bullet5 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4Bullet5_hitPlayer((Boss4Bullet5 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -6831,7 +6831,7 @@ static Any thunk_Boss4Bullet6_shoot(void *self, int argc, const Any *argv)
 static Any thunk_Boss4Bullet6_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Bullet6_hitPlayer((Boss4Bullet6 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4Bullet6_hitPlayer((Boss4Bullet6 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -6863,7 +6863,7 @@ static const As3MethodInfo methods_Boss4Bullet6[] = {
 static Any thunk_Boss4Bullet7_hitPlayerBullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Bullet7_hitPlayerBullet((Boss4Bullet7 *)self, (argc > 0 ? ((PlayerBullet *)any_to_obj(argv[0])) : ((PlayerBullet *)any_to_obj(ANY_UNDEF))));
+	Boss4Bullet7_hitPlayerBullet((Boss4Bullet7 *)self, (argc > 0 ? AS3_ANY_TO(PlayerBullet *, argv[0], &PlayerBullet_class) : AS3_ANY_TO(PlayerBullet *, ANY_UNDEF, &PlayerBullet_class)));
 	return ANY_UNDEF;
 }
 
@@ -6877,7 +6877,7 @@ static Any thunk_Boss4Bullet7_shoot(void *self, int argc, const Any *argv)
 static Any thunk_Boss4Bullet7_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Bullet7_hitPlayer((Boss4Bullet7 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4Bullet7_hitPlayer((Boss4Bullet7 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -6998,7 +6998,7 @@ static Any thunk_Boss4RingCenter_kill(void *self, int argc, const Any *argv)
 static Any thunk_Boss4RingCenter_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4RingCenter_touch((Boss4RingCenter *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4RingCenter_touch((Boss4RingCenter *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -7235,14 +7235,14 @@ static Any thunk_Boss4Rush_update(void *self, int argc, const Any *argv)
 static Any thunk_Boss4Rush_hitLeft(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Rush_hitLeft((Boss4Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4Rush_hitLeft((Boss4Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4Rush_hitRight(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Rush_hitRight((Boss4Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4Rush_hitRight((Boss4Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -7256,14 +7256,14 @@ static Any thunk_Boss4Rush_moveSnailCheckBounds(void *self, int argc, const Any 
 static Any thunk_Boss4Rush_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Rush_hitBottom((Boss4Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4Rush_hitBottom((Boss4Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4Rush_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Rush_hitTop((Boss4Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4Rush_hitTop((Boss4Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -7277,7 +7277,7 @@ static Any thunk_Boss4Rush_destroy(void *self, int argc, const Any *argv)
 static Any thunk_Boss4Rush_overlapPlayerBulletBoss4Bullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Rush_overlapPlayerBulletBoss4Bullet((Boss4Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	Boss4Rush_overlapPlayerBulletBoss4Bullet((Boss4Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -7298,7 +7298,7 @@ static Any thunk_Boss4Rush_hideInShell(void *self, int argc, const Any *argv)
 static Any thunk_Boss4Rush_overlapPlayerBoss4Bullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Rush_overlapPlayerBoss4Bullet((Boss4Rush *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	Boss4Rush_overlapPlayerBoss4Bullet((Boss4Rush *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -7414,7 +7414,7 @@ static Any thunk_Boss4Rush_pressedJump(void *self, int argc, const Any *argv)
 static Any thunk_Boss4Rush_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4Rush_touch((Boss4Rush *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4Rush_touch((Boss4Rush *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -7668,14 +7668,14 @@ static Any thunk_Boss4RushSecondForm_getDecision(void *self, int argc, const Any
 static Any thunk_Boss4RushSecondForm_hitLeft(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4RushSecondForm_hitLeft((Boss4RushSecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4RushSecondForm_hitLeft((Boss4RushSecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4RushSecondForm_hitRight(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4RushSecondForm_hitRight((Boss4RushSecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4RushSecondForm_hitRight((Boss4RushSecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -7689,21 +7689,21 @@ static Any thunk_Boss4RushSecondForm_stomp(void *self, int argc, const Any *argv
 static Any thunk_Boss4RushSecondForm_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4RushSecondForm_hitBottom((Boss4RushSecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4RushSecondForm_hitBottom((Boss4RushSecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4RushSecondForm_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4RushSecondForm_hitTop((Boss4RushSecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4RushSecondForm_hitTop((Boss4RushSecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4RushSecondForm_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4RushSecondForm_touch((Boss4RushSecondForm *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4RushSecondForm_touch((Boss4RushSecondForm *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -7731,7 +7731,7 @@ static Any thunk_Boss4RushSecondForm_setMode(void *self, int argc, const Any *ar
 static Any thunk_Boss4RushSecondForm_overlapPlayerBulletBoss4Bullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4RushSecondForm_overlapPlayerBulletBoss4Bullet((Boss4RushSecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	Boss4RushSecondForm_overlapPlayerBulletBoss4Bullet((Boss4RushSecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -7822,7 +7822,7 @@ static Any thunk_Boss4RushSecondForm_update(void *self, int argc, const Any *arg
 static Any thunk_Boss4RushSecondForm_overlapPlayerBoss4Bullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4RushSecondForm_overlapPlayerBoss4Bullet((Boss4RushSecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	Boss4RushSecondForm_overlapPlayerBoss4Bullet((Boss4RushSecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -7973,14 +7973,14 @@ static Any thunk_Boss4SecondForm_getDecision(void *self, int argc, const Any *ar
 static Any thunk_Boss4SecondForm_hitLeft(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4SecondForm_hitLeft((Boss4SecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4SecondForm_hitLeft((Boss4SecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4SecondForm_hitRight(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4SecondForm_hitRight((Boss4SecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4SecondForm_hitRight((Boss4SecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -7994,21 +7994,21 @@ static Any thunk_Boss4SecondForm_stomp(void *self, int argc, const Any *argv)
 static Any thunk_Boss4SecondForm_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4SecondForm_hitBottom((Boss4SecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4SecondForm_hitBottom((Boss4SecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4SecondForm_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4SecondForm_hitTop((Boss4SecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Boss4SecondForm_hitTop((Boss4SecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Boss4SecondForm_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4SecondForm_touch((Boss4SecondForm *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4SecondForm_touch((Boss4SecondForm *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -8036,7 +8036,7 @@ static Any thunk_Boss4SecondForm_setMode(void *self, int argc, const Any *argv)
 static Any thunk_Boss4SecondForm_overlapPlayerBulletBoss4Bullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4SecondForm_overlapPlayerBulletBoss4Bullet((Boss4SecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	Boss4SecondForm_overlapPlayerBulletBoss4Bullet((Boss4SecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -8127,7 +8127,7 @@ static Any thunk_Boss4SecondForm_update(void *self, int argc, const Any *argv)
 static Any thunk_Boss4SecondForm_overlapPlayerBoss4Bullet(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4SecondForm_overlapPlayerBoss4Bullet((Boss4SecondForm *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	Boss4SecondForm_overlapPlayerBoss4Bullet((Boss4SecondForm *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -8392,7 +8392,7 @@ static const As3MethodInfo methods_Boss4SecondFormBulletGroups[] = {
 static Any thunk_Boss4ShadowBall_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Boss4ShadowBall_touch((Boss4ShadowBall *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Boss4ShadowBall_touch((Boss4ShadowBall *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -8575,7 +8575,7 @@ static Any thunk_BossZzz_kill(void *self, int argc, const Any *argv)
 static Any thunk_BossZzz_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	BossZzz_touch((BossZzz *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	BossZzz_touch((BossZzz *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -8675,7 +8675,7 @@ static Any thunk_Bridge_scrubParameters(void *self, int argc, const Any *argv)
 static Any thunk_Bridge_onStatus(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Bridge_onStatus((Bridge *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	Bridge_onStatus((Bridge *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -8731,7 +8731,7 @@ static Any thunk_Bubble_triggerAi3(void *self, int argc, const Any *argv)
 static Any thunk_Bubble_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Bubble_touch((Bubble *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Bubble_touch((Bubble *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -8800,7 +8800,7 @@ static Any thunk_BubbleGenerator_collideTerrain(void *self, int argc, const Any 
 static Any thunk_BubbleGenerator_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	BubbleGenerator_touch((BubbleGenerator *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	BubbleGenerator_touch((BubbleGenerator *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -8979,13 +8979,13 @@ static Any thunk_CSSMergedStyleDeclaration_setStyle(void *self, int argc, const 
 static Any thunk_CSSMergedStyleDeclaration_addStyleToProtoChain(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return CSSMergedStyleDeclaration_addStyleToProtoChain((CSSMergedStyleDeclaration *)self, (argc > 0 ? argv[0] : ANY_UNDEF), (argc > 1 ? ((DisplayObject *)any_to_obj(argv[1])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 2 ? argv[2] : any_obj(NULL)));
+	return CSSMergedStyleDeclaration_addStyleToProtoChain((CSSMergedStyleDeclaration *)self, (argc > 0 ? argv[0] : ANY_UNDEF), (argc > 1 ? AS3_ANY_TO(DisplayObject *, argv[1], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 2 ? argv[2] : any_obj(NULL)));
 }
 
 static Any thunk_CSSMergedStyleDeclaration_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(CSSMergedStyleDeclaration_new((argc > 0 ? ((CSSStyleDeclaration *)any_to_obj(argv[0])) : ((CSSStyleDeclaration *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((CSSStyleDeclaration *)any_to_obj(argv[1])) : ((CSSStyleDeclaration *)any_to_obj(ANY_UNDEF))), (argc > 2 ? argv[2] : any_obj(NULL)), (argc > 3 ? ((void *)any_to_obj(argv[3])) : NULL), (argc > 4 ? any_to_bool(argv[4]) : false)));
+	return any_obj(CSSMergedStyleDeclaration_new((argc > 0 ? AS3_ANY_TO(CSSStyleDeclaration *, argv[0], &CSSStyleDeclaration_class) : AS3_ANY_TO(CSSStyleDeclaration *, ANY_UNDEF, &CSSStyleDeclaration_class)), (argc > 1 ? AS3_ANY_TO(CSSStyleDeclaration *, argv[1], &CSSStyleDeclaration_class) : AS3_ANY_TO(CSSStyleDeclaration *, ANY_UNDEF, &CSSStyleDeclaration_class)), (argc > 2 ? argv[2] : any_obj(NULL)), (argc > 3 ? ((void *)any_to_obj(argv[3])) : NULL), (argc > 4 ? any_to_bool(argv[4]) : false)));
 }
 
 static const As3FieldInfo fields_CSSMergedStyleDeclaration[] = {
@@ -9052,7 +9052,7 @@ static Any thunk_CSSSelector_toString(void *self, int argc, const Any *argv)
 static Any thunk_CSSSelector_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(CSSSelector_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : NULL), (argc > 2 ? ((CSSSelector *)any_to_obj(argv[2])) : NULL)));
+	return any_obj(CSSSelector_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : NULL), (argc > 2 ? AS3_ANY_TO(CSSSelector *, argv[2], &CSSSelector_class) : NULL)));
 }
 
 static const As3FieldInfo fields_CSSSelector[] = {
@@ -9118,7 +9118,7 @@ static Any thunk_CSSStyleDeclaration_get_selector(void *self, int argc, const An
 static Any thunk_CSSStyleDeclaration_set_selector(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	CSSStyleDeclaration_set_selector((CSSStyleDeclaration *)self, (argc > 0 ? ((CSSSelector *)any_to_obj(argv[0])) : ((CSSSelector *)any_to_obj(ANY_UNDEF))));
+	CSSStyleDeclaration_set_selector((CSSStyleDeclaration *)self, (argc > 0 ? AS3_ANY_TO(CSSSelector *, argv[0], &CSSSelector_class) : AS3_ANY_TO(CSSSelector *, ANY_UNDEF, &CSSSelector_class)));
 	return ANY_UNDEF;
 }
 
@@ -9168,7 +9168,7 @@ static Any thunk_CSSStyleDeclaration_matchesStyleClient(void *self, int argc, co
 static Any thunk_CSSStyleDeclaration_equals(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(CSSStyleDeclaration_equals((CSSStyleDeclaration *)self, (argc > 0 ? ((CSSStyleDeclaration *)any_to_obj(argv[0])) : ((CSSStyleDeclaration *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(CSSStyleDeclaration_equals((CSSStyleDeclaration *)self, (argc > 0 ? AS3_ANY_TO(CSSStyleDeclaration *, argv[0], &CSSStyleDeclaration_class) : AS3_ANY_TO(CSSStyleDeclaration *, ANY_UNDEF, &CSSStyleDeclaration_class))));
 }
 
 static Any thunk_CSSStyleDeclaration_getStyle(void *self, int argc, const Any *argv)
@@ -9207,7 +9207,7 @@ static Any thunk_CSSStyleDeclaration_createProtoChainRoot(void *self, int argc, 
 static Any thunk_CSSStyleDeclaration_addStyleToProtoChain(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return CSSStyleDeclaration_addStyleToProtoChain((CSSStyleDeclaration *)self, (argc > 0 ? argv[0] : ANY_UNDEF), (argc > 1 ? ((DisplayObject *)any_to_obj(argv[1])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 2 ? argv[2] : any_obj(NULL)));
+	return CSSStyleDeclaration_addStyleToProtoChain((CSSStyleDeclaration *)self, (argc > 0 ? argv[0] : ANY_UNDEF), (argc > 1 ? AS3_ANY_TO(DisplayObject *, argv[1], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 2 ? argv[2] : any_obj(NULL)));
 }
 
 static Any thunk_CSSStyleDeclaration_clearOverride(void *self, int argc, const Any *argv)
@@ -9363,7 +9363,7 @@ static Any thunk_ChildExistenceChangedEvent_clone(void *self, int argc, const An
 static Any thunk_ChildExistenceChangedEvent_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ChildExistenceChangedEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? ((DisplayObject *)any_to_obj(argv[3])) : NULL)));
+	return any_obj(ChildExistenceChangedEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? AS3_ANY_TO(DisplayObject *, argv[3], &DisplayObject_class) : NULL)));
 }
 
 static const As3FieldInfo fields_ChildExistenceChangedEvent[] = {
@@ -9890,7 +9890,7 @@ static Any thunk_CompoundTransform_get_matrix3D(void *self, int argc, const Any 
 static Any thunk_CompoundTransform_set_matrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	CompoundTransform_set_matrix3D((CompoundTransform *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))));
+	CompoundTransform_set_matrix3D((CompoundTransform *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -10016,7 +10016,7 @@ static const As3MethodInfo methods_Configurable_configXmlFile[] = {
 static Any thunk_ContainerGlobals_checkFocus(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ContainerGlobals_checkFocus((argc > 0 ? ((InteractiveObject *)any_to_obj(argv[0])) : ((InteractiveObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((InteractiveObject *)any_to_obj(argv[1])) : ((InteractiveObject *)any_to_obj(ANY_UNDEF))));
+	ContainerGlobals_checkFocus((argc > 0 ? AS3_ANY_TO(InteractiveObject *, argv[0], &InteractiveObject_class) : AS3_ANY_TO(InteractiveObject *, ANY_UNDEF, &InteractiveObject_class)), (argc > 1 ? AS3_ANY_TO(InteractiveObject *, argv[1], &InteractiveObject_class) : AS3_ANY_TO(InteractiveObject *, ANY_UNDEF, &InteractiveObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -10081,7 +10081,7 @@ static Any thunk_Context3D_createTexture(void *self, int argc, const Any *argv)
 static Any thunk_Context3D_setProgram(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Context3D_setProgram((Context3D *)self, (argc > 0 ? ((Program3D *)any_to_obj(argv[0])) : ((Program3D *)any_to_obj(ANY_UNDEF))));
+	Context3D_setProgram((Context3D *)self, (argc > 0 ? AS3_ANY_TO(Program3D *, argv[0], &Program3D_class) : AS3_ANY_TO(Program3D *, ANY_UNDEF, &Program3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -10095,21 +10095,21 @@ static Any thunk_Context3D_setProgramConstantsFromVector(void *self, int argc, c
 static Any thunk_Context3D_setProgramConstantsFromMatrix(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Context3D_setProgramConstantsFromMatrix((Context3D *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? ((Matrix3D *)any_to_obj(argv[2])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 3 ? any_to_bool(argv[3]) : false));
+	Context3D_setProgramConstantsFromMatrix((Context3D *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_ANY_TO(Matrix3D *, argv[2], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 3 ? any_to_bool(argv[3]) : false));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Context3D_setVertexBufferAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Context3D_setVertexBufferAt((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? ((VertexBuffer3D *)any_to_obj(argv[1])) : ((VertexBuffer3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : 0), (argc > 3 ? any_coerce_str(argv[3]) : "float4"));
+	Context3D_setVertexBufferAt((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(VertexBuffer3D *, argv[1], &VertexBuffer3D_class) : AS3_ANY_TO(VertexBuffer3D *, ANY_UNDEF, &VertexBuffer3D_class)), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : 0), (argc > 3 ? any_coerce_str(argv[3]) : "float4"));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Context3D_setTextureAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Context3D_setTextureAt((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? ((Texture *)any_to_obj(argv[1])) : ((Texture *)any_to_obj(ANY_UNDEF))));
+	Context3D_setTextureAt((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(Texture *, argv[1], &Texture_class) : AS3_ANY_TO(Texture *, ANY_UNDEF, &Texture_class)));
 	return ANY_UNDEF;
 }
 
@@ -10150,14 +10150,14 @@ static Any thunk_Context3D_setScissorRectangle(void *self, int argc, const Any *
 static Any thunk_Context3D_drawTriangles(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Context3D_drawTriangles((Context3D *)self, (argc > 0 ? ((IndexBuffer3D *)any_to_obj(argv[0])) : ((IndexBuffer3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : 0), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : (-1)));
+	Context3D_drawTriangles((Context3D *)self, (argc > 0 ? AS3_ANY_TO(IndexBuffer3D *, argv[0], &IndexBuffer3D_class) : AS3_ANY_TO(IndexBuffer3D *, ANY_UNDEF, &IndexBuffer3D_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : 0), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : (-1)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Context3D_setRenderToTexture(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Context3D_setRenderToTexture((Context3D *)self, (argc > 0 ? ((Texture *)any_to_obj(argv[0])) : ((Texture *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : 0), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : 0));
+	Context3D_setRenderToTexture((Context3D *)self, (argc > 0 ? AS3_ANY_TO(Texture *, argv[0], &Texture_class) : AS3_ANY_TO(Texture *, ANY_UNDEF, &Texture_class)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : 0), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : 0));
 	return ANY_UNDEF;
 }
 
@@ -10197,7 +10197,7 @@ static Any thunk_Context3D_dispose(void *self, int argc, const Any *argv)
 static Any thunk_Context3D_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Context3D_new((argc > 0 ? ((Stage3D *)any_to_obj(argv[0])) : NULL)));
+	return any_obj(Context3D_new((argc > 0 ? AS3_ANY_TO(Stage3D *, argv[0], &Stage3D_class) : NULL)));
 }
 
 static const As3FieldInfo fields_Context3D[] = {
@@ -10373,7 +10373,7 @@ static Any thunk_ContextMenuEvent_clone(void *self, int argc, const Any *argv)
 static Any thunk_ContextMenuEvent_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ContextMenuEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? ((InteractiveObject *)any_to_obj(argv[3])) : NULL), (argc > 4 ? ((InteractiveObject *)any_to_obj(argv[4])) : NULL)));
+	return any_obj(ContextMenuEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? AS3_ANY_TO(InteractiveObject *, argv[3], &InteractiveObject_class) : NULL), (argc > 4 ? AS3_ANY_TO(InteractiveObject *, argv[4], &InteractiveObject_class) : NULL)));
 }
 
 static const As3FieldInfo fields_ContextMenuEvent[] = {
@@ -10727,7 +10727,7 @@ static Any thunk_CursorManagerImpl_setCursor(void *self, int argc, const Any *ar
 static Any thunk_CursorManagerImpl_priorityCompare(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(CursorManagerImpl_priorityCompare((CursorManagerImpl *)self, (argc > 0 ? ((CursorQueueItem *)any_to_obj(argv[0])) : ((CursorQueueItem *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((CursorQueueItem *)any_to_obj(argv[1])) : ((CursorQueueItem *)any_to_obj(ANY_UNDEF)))));
+	return any_num(CursorManagerImpl_priorityCompare((CursorManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(CursorQueueItem *, argv[0], &CursorQueueItem_class) : AS3_ANY_TO(CursorQueueItem *, ANY_UNDEF, &CursorQueueItem_class)), (argc > 1 ? AS3_ANY_TO(CursorQueueItem *, argv[1], &CursorQueueItem_class) : AS3_ANY_TO(CursorQueueItem *, ANY_UNDEF, &CursorQueueItem_class))));
 }
 
 static Any thunk_CursorManagerImpl_removeCursor(void *self, int argc, const Any *argv)
@@ -10796,14 +10796,14 @@ static Any thunk_CursorManagerImpl_unRegisterToUseBusyCursor(void *self, int arg
 static Any thunk_CursorManagerImpl_contextMenu_menuSelectHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	CursorManagerImpl_contextMenu_menuSelectHandler((CursorManagerImpl *)self, (argc > 0 ? ((ContextMenuEvent *)any_to_obj(argv[0])) : ((ContextMenuEvent *)any_to_obj(ANY_UNDEF))));
+	CursorManagerImpl_contextMenu_menuSelectHandler((CursorManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(ContextMenuEvent *, argv[0], &ContextMenuEvent_class) : AS3_ANY_TO(ContextMenuEvent *, ANY_UNDEF, &ContextMenuEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_CursorManagerImpl_mouseOverHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	CursorManagerImpl_mouseOverHandler((CursorManagerImpl *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	CursorManagerImpl_mouseOverHandler((CursorManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -10816,28 +10816,28 @@ static Any thunk_CursorManagerImpl_findSource(void *self, int argc, const Any *a
 static Any thunk_CursorManagerImpl_mouseOutHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	CursorManagerImpl_mouseOutHandler((CursorManagerImpl *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	CursorManagerImpl_mouseOutHandler((CursorManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_CursorManagerImpl_mouseMoveHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	CursorManagerImpl_mouseMoveHandler((CursorManagerImpl *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	CursorManagerImpl_mouseMoveHandler((CursorManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_CursorManagerImpl_progressHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	CursorManagerImpl_progressHandler((CursorManagerImpl *)self, (argc > 0 ? ((ProgressEvent *)any_to_obj(argv[0])) : ((ProgressEvent *)any_to_obj(ANY_UNDEF))));
+	CursorManagerImpl_progressHandler((CursorManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(ProgressEvent *, argv[0], &ProgressEvent_class) : AS3_ANY_TO(ProgressEvent *, ANY_UNDEF, &ProgressEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_CursorManagerImpl_completeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	CursorManagerImpl_completeHandler((CursorManagerImpl *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	CursorManagerImpl_completeHandler((CursorManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -11747,13 +11747,13 @@ static Any thunk_DescribeTypeCache_registerCacheHandler(void *self, int argc, co
 static Any thunk_DescribeTypeCache_extractValue(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return DescribeTypeCache_extractValue((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((DescribeTypeCacheRecord *)any_to_obj(argv[1])) : ((DescribeTypeCacheRecord *)any_to_obj(ANY_UNDEF))));
+	return DescribeTypeCache_extractValue((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(DescribeTypeCacheRecord *, argv[1], &DescribeTypeCacheRecord_class) : AS3_ANY_TO(DescribeTypeCacheRecord *, ANY_UNDEF, &DescribeTypeCacheRecord_class)));
 }
 
 static Any thunk_DescribeTypeCache_bindabilityInfoHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return DescribeTypeCache_bindabilityInfoHandler((argc > 0 ? ((DescribeTypeCacheRecord *)any_to_obj(argv[0])) : ((DescribeTypeCacheRecord *)any_to_obj(ANY_UNDEF))));
+	return DescribeTypeCache_bindabilityInfoHandler((argc > 0 ? AS3_ANY_TO(DescribeTypeCacheRecord *, argv[0], &DescribeTypeCacheRecord_class) : AS3_ANY_TO(DescribeTypeCacheRecord *, ANY_UNDEF, &DescribeTypeCacheRecord_class)));
 }
 
 static Any thunk_DescribeTypeCache_new(void *self, int argc, const Any *argv)
@@ -11824,7 +11824,7 @@ static Any thunk_DesignLayer_get_parent(void *self, int argc, const Any *argv)
 static Any thunk_DesignLayer_parentChanged(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DesignLayer_parentChanged((DesignLayer *)self, (argc > 0 ? ((DesignLayer *)any_to_obj(argv[0])) : ((DesignLayer *)any_to_obj(ANY_UNDEF))));
+	DesignLayer_parentChanged((DesignLayer *)self, (argc > 0 ? AS3_ANY_TO(DesignLayer *, argv[0], &DesignLayer_class) : AS3_ANY_TO(DesignLayer *, ANY_UNDEF, &DesignLayer_class)));
 	return ANY_UNDEF;
 }
 
@@ -11889,7 +11889,7 @@ static Any thunk_DesignLayer_get_numLayers(void *self, int argc, const Any *argv
 static Any thunk_DesignLayer_addLayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DesignLayer_addLayer((DesignLayer *)self, (argc > 0 ? ((DesignLayer *)any_to_obj(argv[0])) : ((DesignLayer *)any_to_obj(ANY_UNDEF))));
+	DesignLayer_addLayer((DesignLayer *)self, (argc > 0 ? AS3_ANY_TO(DesignLayer *, argv[0], &DesignLayer_class) : AS3_ANY_TO(DesignLayer *, ANY_UNDEF, &DesignLayer_class)));
 	return ANY_UNDEF;
 }
 
@@ -11909,7 +11909,7 @@ static Any thunk_DesignLayer_initialized(void *self, int argc, const Any *argv)
 static Any thunk_DesignLayer_removeLayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DesignLayer_removeLayer((DesignLayer *)self, (argc > 0 ? ((DesignLayer *)any_to_obj(argv[0])) : ((DesignLayer *)any_to_obj(ANY_UNDEF))));
+	DesignLayer_removeLayer((DesignLayer *)self, (argc > 0 ? AS3_ANY_TO(DesignLayer *, argv[0], &DesignLayer_class) : AS3_ANY_TO(DesignLayer *, ANY_UNDEF, &DesignLayer_class)));
 	return ANY_UNDEF;
 }
 
@@ -11949,7 +11949,7 @@ static const As3MethodInfo methods_DesignLayer[] = {
 static Any thunk_Devastator_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Devastator_touch((Devastator *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Devastator_touch((Devastator *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -12058,19 +12058,19 @@ static Any thunk_DisplayLayer_getDisplayObjectAt(void *self, int argc, const Any
 static Any thunk_DisplayLayer_getDisplayObjectDepth(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(DisplayLayer_getDisplayObjectDepth((DisplayLayer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_num(DisplayLayer_getDisplayObjectDepth((DisplayLayer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayLayer_addDisplayObject(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(DisplayLayer_addDisplayObject((DisplayLayer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : 10000)));
+	return any_obj(DisplayLayer_addDisplayObject((DisplayLayer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_to_num(argv[1]) : 10000)));
 }
 
 static Any thunk_DisplayLayer_removeDisplayObject(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(DisplayLayer_removeDisplayObject((DisplayLayer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(DisplayLayer_removeDisplayObject((DisplayLayer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayLayer_new(void *self, int argc, const Any *argv)
@@ -12100,7 +12100,7 @@ static Any thunk_DisplayLayerObjectExistenceEvent_clone(void *self, int argc, co
 static Any thunk_DisplayLayerObjectExistenceEvent_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(DisplayLayerObjectExistenceEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? ((DisplayObject *)any_to_obj(argv[3])) : NULL), (argc > 4 ? AS3_INT(any_to_num(argv[4])) : (-1))));
+	return any_obj(DisplayLayerObjectExistenceEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? AS3_ANY_TO(DisplayObject *, argv[3], &DisplayObject_class) : NULL), (argc > 4 ? AS3_INT(any_to_num(argv[4])) : (-1))));
 }
 
 static const As3FieldInfo fields_DisplayLayerObjectExistenceEvent[] = {
@@ -12123,7 +12123,7 @@ static Any thunk_DisplayObject_get_mask(void *self, int argc, const Any *argv)
 static Any thunk_DisplayObject_set_mask(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DisplayObject_set_mask((DisplayObject *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	DisplayObject_set_mask((DisplayObject *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -12181,7 +12181,7 @@ static Any thunk_DisplayObject_get_mouseY(void *self, int argc, const Any *argv)
 static Any thunk_DisplayObject_set_blendShader(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DisplayObject_set_blendShader((DisplayObject *)self, (argc > 0 ? ((Shader *)any_to_obj(argv[0])) : ((Shader *)any_to_obj(ANY_UNDEF))));
+	DisplayObject_set_blendShader((DisplayObject *)self, (argc > 0 ? AS3_ANY_TO(Shader *, argv[0], &Shader_class) : AS3_ANY_TO(Shader *, ANY_UNDEF, &Shader_class)));
 	return ANY_UNDEF;
 }
 
@@ -12352,13 +12352,13 @@ static Any thunk_DisplayObject_unionBounds(void *self, int argc, const Any *argv
 static Any thunk_DisplayObject_getBounds(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_rect(DisplayObject_getBounds((DisplayObject *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_rect(DisplayObject_getBounds((DisplayObject *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayObject_getRect(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_rect(DisplayObject_getRect((DisplayObject *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_rect(DisplayObject_getRect((DisplayObject *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayObject_get_width(void *self, int argc, const Any *argv)
@@ -12504,7 +12504,7 @@ static Any thunk_DisplayObject_get_transform(void *self, int argc, const Any *ar
 static Any thunk_DisplayObject_set_transform(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DisplayObject_set_transform((DisplayObject *)self, (argc > 0 ? ((Transform *)any_to_obj(argv[0])) : ((Transform *)any_to_obj(ANY_UNDEF))));
+	DisplayObject_set_transform((DisplayObject *)self, (argc > 0 ? AS3_ANY_TO(Transform *, argv[0], &Transform_class) : AS3_ANY_TO(Transform *, ANY_UNDEF, &Transform_class)));
 	return ANY_UNDEF;
 }
 
@@ -12518,7 +12518,7 @@ static Any thunk_DisplayObject_drawOnto(void *self, int argc, const Any *argv)
 static Any thunk_DisplayObject_hitTestObject(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(DisplayObject_hitTestObject((DisplayObject *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(DisplayObject_hitTestObject((DisplayObject *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayObject_new(void *self, int argc, const Any *argv)
@@ -12683,33 +12683,33 @@ static Any thunk_DisplayObjectContainer_getObjectsUnderPoint(void *self, int arg
 static Any thunk_DisplayObjectContainer_adoptDocument(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DisplayObjectContainer_adoptDocument((DisplayObjectContainer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	DisplayObjectContainer_adoptDocument((DisplayObjectContainer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_DisplayObjectContainer_addChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayObjectContainer_addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_DisplayObjectContainer_broadcastTree(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DisplayObjectContainer_broadcastTree((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)));
+	DisplayObjectContainer_broadcastTree((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_DisplayObjectContainer_removeChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayObjectContainer_removeChildAt(void *self, int argc, const Any *argv)
@@ -12740,13 +12740,13 @@ static Any thunk_DisplayObjectContainer_getChildByName(void *self, int argc, con
 static Any thunk_DisplayObjectContainer_getChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_num(DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayObjectContainer_setChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DisplayObjectContainer_setChildIndex((DisplayObjectContainer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	DisplayObjectContainer_setChildIndex((DisplayObjectContainer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -12760,14 +12760,14 @@ static Any thunk_DisplayObjectContainer_swapChildrenAt(void *self, int argc, con
 static Any thunk_DisplayObjectContainer_swapChildren(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	DisplayObjectContainer_swapChildren((DisplayObjectContainer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((DisplayObject *)any_to_obj(argv[1])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	DisplayObjectContainer_swapChildren((DisplayObjectContainer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_ANY_TO(DisplayObject *, argv[1], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_DisplayObjectContainer_contains(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(DisplayObjectContainer_contains((DisplayObjectContainer *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(DisplayObjectContainer_contains((DisplayObjectContainer *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_DisplayObjectContainer_renderTree(void *self, int argc, const Any *argv)
@@ -12848,7 +12848,7 @@ static Any thunk_Door_destroy(void *self, int argc, const Any *argv)
 static Any thunk_Door_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Door_touch((Door *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Door_touch((Door *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -12862,7 +12862,7 @@ static Any thunk_Door_update(void *self, int argc, const Any *argv)
 static Any thunk_Door_hitRight(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Door_hitRight((Door *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Door_hitRight((Door *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -12928,7 +12928,7 @@ static Any thunk_DragEvent_clone(void *self, int argc, const Any *argv)
 static Any thunk_DragEvent_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(DragEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : true), (argc > 3 ? ((void *)any_to_obj(argv[3])) : NULL), (argc > 4 ? ((DragSource *)any_to_obj(argv[4])) : NULL), (argc > 5 ? any_coerce_str(argv[5]) : NULL), (argc > 6 ? any_to_bool(argv[6]) : false), (argc > 7 ? any_to_bool(argv[7]) : false), (argc > 8 ? any_to_bool(argv[8]) : false)));
+	return any_obj(DragEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : true), (argc > 3 ? ((void *)any_to_obj(argv[3])) : NULL), (argc > 4 ? AS3_ANY_TO(DragSource *, argv[4], &DragSource_class) : NULL), (argc > 5 ? any_coerce_str(argv[5]) : NULL), (argc > 6 ? any_to_bool(argv[6]) : false), (argc > 7 ? any_to_bool(argv[7]) : false), (argc > 8 ? any_to_bool(argv[8]) : false)));
 }
 
 static const As3FieldInfo fields_DragEvent[] = {
@@ -13133,7 +13133,7 @@ static Any thunk_Effect_get_customFilter(void *self, int argc, const Any *argv)
 static Any thunk_Effect_set_customFilter(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Effect_set_customFilter((Effect *)self, (argc > 0 ? ((EffectTargetFilter *)any_to_obj(argv[0])) : ((EffectTargetFilter *)any_to_obj(ANY_UNDEF))));
+	Effect_set_customFilter((Effect *)self, (argc > 0 ? AS3_ANY_TO(EffectTargetFilter *, argv[0], &EffectTargetFilter_class) : AS3_ANY_TO(EffectTargetFilter *, ANY_UNDEF, &EffectTargetFilter_class)));
 	return ANY_UNDEF;
 }
 
@@ -13269,7 +13269,7 @@ static Any thunk_Effect_get_triggerEvent(void *self, int argc, const Any *argv)
 static Any thunk_Effect_set_triggerEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Effect_set_triggerEvent((Effect *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	Effect_set_triggerEvent((Effect *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -13422,21 +13422,21 @@ static Any thunk_Effect_applyValueToTarget(void *self, int argc, const Any *argv
 static Any thunk_Effect_effectStartHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Effect_effectStartHandler((Effect *)self, (argc > 0 ? ((EffectEvent *)any_to_obj(argv[0])) : ((EffectEvent *)any_to_obj(ANY_UNDEF))));
+	Effect_effectStartHandler((Effect *)self, (argc > 0 ? AS3_ANY_TO(EffectEvent *, argv[0], &EffectEvent_class) : AS3_ANY_TO(EffectEvent *, ANY_UNDEF, &EffectEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Effect_effectStopHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Effect_effectStopHandler((Effect *)self, (argc > 0 ? ((EffectEvent *)any_to_obj(argv[0])) : ((EffectEvent *)any_to_obj(ANY_UNDEF))));
+	Effect_effectStopHandler((Effect *)self, (argc > 0 ? AS3_ANY_TO(EffectEvent *, argv[0], &EffectEvent_class) : AS3_ANY_TO(EffectEvent *, ANY_UNDEF, &EffectEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Effect_effectEndHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Effect_effectEndHandler((Effect *)self, (argc > 0 ? ((EffectEvent *)any_to_obj(argv[0])) : ((EffectEvent *)any_to_obj(ANY_UNDEF))));
+	Effect_effectEndHandler((Effect *)self, (argc > 0 ? AS3_ANY_TO(EffectEvent *, argv[0], &EffectEvent_class) : AS3_ANY_TO(EffectEvent *, ANY_UNDEF, &EffectEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -13655,7 +13655,7 @@ static Any thunk_EffectInstance_get_propertyChanges(void *self, int argc, const 
 static Any thunk_EffectInstance_set_propertyChanges(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectInstance_set_propertyChanges((EffectInstance *)self, (argc > 0 ? ((PropertyChanges *)any_to_obj(argv[0])) : ((PropertyChanges *)any_to_obj(ANY_UNDEF))));
+	EffectInstance_set_propertyChanges((EffectInstance *)self, (argc > 0 ? AS3_ANY_TO(PropertyChanges *, argv[0], &PropertyChanges_class) : AS3_ANY_TO(PropertyChanges *, ANY_UNDEF, &PropertyChanges_class)));
 	return ANY_UNDEF;
 }
 
@@ -13733,14 +13733,14 @@ static Any thunk_EffectInstance_get_triggerEvent(void *self, int argc, const Any
 static Any thunk_EffectInstance_set_triggerEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectInstance_set_triggerEvent((EffectInstance *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	EffectInstance_set_triggerEvent((EffectInstance *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EffectInstance_initEffect(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectInstance_initEffect((EffectInstance *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	EffectInstance_initEffect((EffectInstance *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -13817,14 +13817,14 @@ static Any thunk_EffectInstance_playWithNoDuration(void *self, int argc, const A
 static Any thunk_EffectInstance_eventHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectInstance_eventHandler((EffectInstance *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	EffectInstance_eventHandler((EffectInstance *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EffectInstance_delayTimerHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectInstance_delayTimerHandler((EffectInstance *)self, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	EffectInstance_delayTimerHandler((EffectInstance *)self, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -13904,7 +13904,7 @@ static const As3MethodInfo methods_EffectInstance[] = {
 static Any thunk_EffectManager_set_lastEffectCreated(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectManager_set_lastEffectCreated((argc > 0 ? ((Effect *)any_to_obj(argv[0])) : ((Effect *)any_to_obj(ANY_UNDEF))));
+	EffectManager_set_lastEffectCreated((argc > 0 ? AS3_ANY_TO(Effect *, argv[0], &Effect_class) : AS3_ANY_TO(Effect *, ANY_UNDEF, &Effect_class)));
 	return ANY_UNDEF;
 }
 
@@ -13957,7 +13957,7 @@ static Any thunk_EffectManager_createEffectForType(void *self, int argc, const A
 static Any thunk_EffectManager_animateSameProperty(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(EffectManager_animateSameProperty((argc > 0 ? ((Effect *)any_to_obj(argv[0])) : ((Effect *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Effect *)any_to_obj(argv[1])) : ((Effect *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((EffectInstance *)any_to_obj(argv[2])) : ((EffectInstance *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(EffectManager_animateSameProperty((argc > 0 ? AS3_ANY_TO(Effect *, argv[0], &Effect_class) : AS3_ANY_TO(Effect *, ANY_UNDEF, &Effect_class)), (argc > 1 ? AS3_ANY_TO(Effect *, argv[1], &Effect_class) : AS3_ANY_TO(Effect *, ANY_UNDEF, &Effect_class)), (argc > 2 ? AS3_ANY_TO(EffectInstance *, argv[2], &EffectInstance_class) : AS3_ANY_TO(EffectInstance *, ANY_UNDEF, &EffectInstance_class))));
 }
 
 static Any thunk_EffectManager_startBitmapEffect(void *self, int argc, const Any *argv)
@@ -14011,42 +14011,42 @@ static Any thunk_EffectManager_getEventForEffectTrigger(void *self, int argc, co
 static Any thunk_EffectManager_eventHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectManager_eventHandler((argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	EffectManager_eventHandler((argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EffectManager_createAndPlayEffect(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectManager_createAndPlayEffect((argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))), (argc > 1 ? argv[1] : ANY_UNDEF));
+	EffectManager_createAndPlayEffect((argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)), (argc > 1 ? argv[1] : ANY_UNDEF));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EffectManager_removedEffectHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectManager_removedEffectHandler((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((DisplayObjectContainer *)any_to_obj(argv[1])) : ((DisplayObjectContainer *)any_to_obj(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 3 ? ((Event *)any_to_obj(argv[3])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	EffectManager_removedEffectHandler((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_ANY_TO(DisplayObjectContainer *, argv[1], &DisplayObjectContainer_class) : AS3_ANY_TO(DisplayObjectContainer *, ANY_UNDEF, &DisplayObjectContainer_class)), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 3 ? AS3_ANY_TO(Event *, argv[3], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EffectManager_effectEndHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectManager_effectEndHandler((argc > 0 ? ((EffectEvent *)any_to_obj(argv[0])) : ((EffectEvent *)any_to_obj(ANY_UNDEF))));
+	EffectManager_effectEndHandler((argc > 0 ? AS3_ANY_TO(EffectEvent *, argv[0], &EffectEvent_class) : AS3_ANY_TO(EffectEvent *, ANY_UNDEF, &EffectEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EffectManager_effectStarted(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectManager_effectStarted((argc > 0 ? ((EffectInstance *)any_to_obj(argv[0])) : ((EffectInstance *)any_to_obj(ANY_UNDEF))));
+	EffectManager_effectStarted((argc > 0 ? AS3_ANY_TO(EffectInstance *, argv[0], &EffectInstance_class) : AS3_ANY_TO(EffectInstance *, ANY_UNDEF, &EffectInstance_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EffectManager_effectFinished(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EffectManager_effectFinished((argc > 0 ? ((EffectInstance *)any_to_obj(argv[0])) : ((EffectInstance *)any_to_obj(ANY_UNDEF))));
+	EffectManager_effectFinished((argc > 0 ? AS3_ANY_TO(EffectInstance *, argv[0], &EffectInstance_class) : AS3_ANY_TO(EffectInstance *, ANY_UNDEF, &EffectInstance_class)));
 	return ANY_UNDEF;
 }
 
@@ -14102,7 +14102,7 @@ static const As3MethodInfo methods_EffectManager[] = {
 static Any thunk_EffectNode_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(EffectNode_new((argc > 0 ? ((Effect *)any_to_obj(argv[0])) : ((Effect *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((EffectInstance *)any_to_obj(argv[1])) : ((EffectInstance *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(EffectNode_new((argc > 0 ? AS3_ANY_TO(Effect *, argv[0], &Effect_class) : AS3_ANY_TO(Effect *, ANY_UNDEF, &Effect_class)), (argc > 1 ? AS3_ANY_TO(EffectInstance *, argv[1], &EffectInstance_class) : AS3_ANY_TO(EffectInstance *, ANY_UNDEF, &EffectInstance_class))));
 }
 
 static const As3FieldInfo fields_EffectNode[] = {
@@ -14175,7 +14175,7 @@ static const As3MethodInfo methods_ElementExistenceEvent[] = {
 static Any thunk_ElementFormat_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ElementFormat_new((argc > 0 ? ((FontDescription *)any_to_obj(argv[0])) : NULL), (argc > 1 ? any_to_num(argv[1]) : 12), (argc > 2 ? AS3_UINT(any_to_num(argv[2])) : 0)));
+	return any_obj(ElementFormat_new((argc > 0 ? AS3_ANY_TO(FontDescription *, argv[0], &FontDescription_class) : NULL), (argc > 1 ? any_to_num(argv[1]) : 12), (argc > 2 ? AS3_UINT(any_to_num(argv[2])) : 0)));
 }
 
 static const As3FieldInfo fields_ElementFormat[] = {
@@ -14250,7 +14250,7 @@ static Any thunk_EmbeddedFontRegistry_getInstance(void *self, int argc, const An
 static Any thunk_EmbeddedFontRegistry_createFontKey(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_str(EmbeddedFontRegistry_createFontKey((argc > 0 ? ((EmbeddedFont *)any_to_obj(argv[0])) : ((EmbeddedFont *)any_to_obj(ANY_UNDEF)))));
+	return any_str(EmbeddedFontRegistry_createFontKey((argc > 0 ? AS3_ANY_TO(EmbeddedFont *, argv[0], &EmbeddedFont_class) : AS3_ANY_TO(EmbeddedFont *, ANY_UNDEF, &EmbeddedFont_class))));
 }
 
 static Any thunk_EmbeddedFontRegistry_createEmbeddedFont(void *self, int argc, const Any *argv)
@@ -14287,21 +14287,21 @@ static Any thunk_EmbeddedFontRegistry_getFontStyle(void *self, int argc, const A
 static Any thunk_EmbeddedFontRegistry_registerFont(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EmbeddedFontRegistry_registerFont((EmbeddedFontRegistry *)self, (argc > 0 ? ((EmbeddedFont *)any_to_obj(argv[0])) : ((EmbeddedFont *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((void *)any_to_obj(argv[1])) : ((void *)any_to_obj(ANY_UNDEF))));
+	EmbeddedFontRegistry_registerFont((EmbeddedFontRegistry *)self, (argc > 0 ? AS3_ANY_TO(EmbeddedFont *, argv[0], &EmbeddedFont_class) : AS3_ANY_TO(EmbeddedFont *, ANY_UNDEF, &EmbeddedFont_class)), (argc > 1 ? ((void *)any_to_obj(argv[1])) : ((void *)any_to_obj(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EmbeddedFontRegistry_deregisterFont(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EmbeddedFontRegistry_deregisterFont((EmbeddedFontRegistry *)self, (argc > 0 ? ((EmbeddedFont *)any_to_obj(argv[0])) : ((EmbeddedFont *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((void *)any_to_obj(argv[1])) : ((void *)any_to_obj(ANY_UNDEF))));
+	EmbeddedFontRegistry_deregisterFont((EmbeddedFontRegistry *)self, (argc > 0 ? AS3_ANY_TO(EmbeddedFont *, argv[0], &EmbeddedFont_class) : AS3_ANY_TO(EmbeddedFont *, ANY_UNDEF, &EmbeddedFont_class)), (argc > 1 ? ((void *)any_to_obj(argv[1])) : ((void *)any_to_obj(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EmbeddedFontRegistry_isFontRegistered(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(EmbeddedFontRegistry_isFontRegistered((EmbeddedFontRegistry *)self, (argc > 0 ? ((EmbeddedFont *)any_to_obj(argv[0])) : ((EmbeddedFont *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((void *)any_to_obj(argv[1])) : ((void *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(EmbeddedFontRegistry_isFontRegistered((EmbeddedFontRegistry *)self, (argc > 0 ? AS3_ANY_TO(EmbeddedFont *, argv[0], &EmbeddedFont_class) : AS3_ANY_TO(EmbeddedFont *, ANY_UNDEF, &EmbeddedFont_class)), (argc > 1 ? ((void *)any_to_obj(argv[1])) : ((void *)any_to_obj(ANY_UNDEF)))));
 }
 
 static Any thunk_EmbeddedFontRegistry_getFonts(void *self, int argc, const Any *argv)
@@ -14912,7 +14912,7 @@ static const As3MethodInfo methods_EndingZzz[] = {
 static Any thunk_Enemy_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Enemy_touch((Enemy *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Enemy_touch((Enemy *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15009,14 +15009,14 @@ static const As3MethodInfo methods_Enemy[] = {
 static Any thunk_EnemyBabyfish_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBabyfish_hitSide((EnemyBabyfish *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBabyfish_hitSide((EnemyBabyfish *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyBabyfish_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBabyfish_touch((EnemyBabyfish *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBabyfish_touch((EnemyBabyfish *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15064,14 +15064,14 @@ static const As3MethodInfo methods_EnemyBabyfish[] = {
 static Any thunk_EnemyBabyfish2_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBabyfish2_hitSide((EnemyBabyfish2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBabyfish2_hitSide((EnemyBabyfish2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyBabyfish2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBabyfish2_touch((EnemyBabyfish2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBabyfish2_touch((EnemyBabyfish2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15119,7 +15119,7 @@ static const As3MethodInfo methods_EnemyBabyfish2[] = {
 static Any thunk_EnemyBalloon_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBalloon_touch((EnemyBalloon *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBalloon_touch((EnemyBalloon *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15191,7 +15191,7 @@ static Any thunk_EnemyBalloonGenerator_collideTerrain(void *self, int argc, cons
 static Any thunk_EnemyBalloonGenerator_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBalloonGenerator_touch((EnemyBalloonGenerator *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBalloonGenerator_touch((EnemyBalloonGenerator *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15231,7 +15231,7 @@ static const As3MethodInfo methods_EnemyBalloonGenerator[] = {
 static Any thunk_EnemyBat_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBat_touch((EnemyBat *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBat_touch((EnemyBat *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15283,7 +15283,7 @@ static Any thunk_EnemyBird_collideTerrain(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBird_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBird_touch((EnemyBird *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBird_touch((EnemyBird *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15350,7 +15350,7 @@ static Any thunk_EnemyBird2_collideTerrain(void *self, int argc, const Any *argv
 static Any thunk_EnemyBird2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBird2_touch((EnemyBird2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBird2_touch((EnemyBird2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15405,7 +15405,7 @@ static Any thunk_EnemyBird2Generator_collideTerrain(void *self, int argc, const 
 static Any thunk_EnemyBird2Generator_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBird2Generator_touch((EnemyBird2Generator *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBird2Generator_touch((EnemyBird2Generator *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15451,7 +15451,7 @@ static Any thunk_EnemyBirdGenerator_collideTerrain(void *self, int argc, const A
 static Any thunk_EnemyBirdGenerator_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBirdGenerator_touch((EnemyBirdGenerator *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBirdGenerator_touch((EnemyBirdGenerator *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15491,7 +15491,7 @@ static const As3MethodInfo methods_EnemyBirdGenerator[] = {
 static Any thunk_EnemyBlob_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob_touch((EnemyBlob *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBlob_touch((EnemyBlob *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15505,14 +15505,14 @@ static Any thunk_EnemyBlob_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBlob_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob_hitBottom((EnemyBlob *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBlob_hitBottom((EnemyBlob *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyBlob_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob_hitSide((EnemyBlob *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBlob_hitSide((EnemyBlob *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -15553,7 +15553,7 @@ static const As3MethodInfo methods_EnemyBlob[] = {
 static Any thunk_EnemyBlob2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob2_touch((EnemyBlob2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBlob2_touch((EnemyBlob2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15567,14 +15567,14 @@ static Any thunk_EnemyBlob2_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBlob2_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob2_hitBottom((EnemyBlob2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBlob2_hitBottom((EnemyBlob2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyBlob2_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob2_hitSide((EnemyBlob2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBlob2_hitSide((EnemyBlob2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -15615,7 +15615,7 @@ static const As3MethodInfo methods_EnemyBlob2[] = {
 static Any thunk_EnemyBlob3_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob3_touch((EnemyBlob3 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBlob3_touch((EnemyBlob3 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15629,14 +15629,14 @@ static Any thunk_EnemyBlob3_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBlob3_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob3_hitBottom((EnemyBlob3 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBlob3_hitBottom((EnemyBlob3 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyBlob3_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob3_hitSide((EnemyBlob3 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBlob3_hitSide((EnemyBlob3 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -15681,7 +15681,7 @@ static const As3MethodInfo methods_EnemyBlob3[] = {
 static Any thunk_EnemyBlob4_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob4_touch((EnemyBlob4 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBlob4_touch((EnemyBlob4 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15695,14 +15695,14 @@ static Any thunk_EnemyBlob4_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBlob4_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob4_hitBottom((EnemyBlob4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBlob4_hitBottom((EnemyBlob4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyBlob4_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBlob4_hitSide((EnemyBlob4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBlob4_hitSide((EnemyBlob4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -15760,7 +15760,7 @@ static Any thunk_EnemyBullet_collideTerrain(void *self, int argc, const Any *arg
 static Any thunk_EnemyBullet_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBullet_hitPlayer((EnemyBullet *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBullet_hitPlayer((EnemyBullet *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15774,21 +15774,21 @@ static Any thunk_EnemyBullet_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBullet_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBullet_hitSide((EnemyBullet *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBullet_hitSide((EnemyBullet *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyBullet_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBullet_hitBottom((EnemyBullet *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBullet_hitBottom((EnemyBullet *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyBullet_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBullet_hitTop((EnemyBullet *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyBullet_hitTop((EnemyBullet *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -15831,7 +15831,7 @@ static Any thunk_EnemyBulletDonut_shoot(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBulletDonut_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBulletDonut_hitPlayer((EnemyBulletDonut *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBulletDonut_hitPlayer((EnemyBulletDonut *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15877,7 +15877,7 @@ static Any thunk_EnemyBulletDonut2_shoot(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBulletDonut2_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBulletDonut2_hitPlayer((EnemyBulletDonut2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBulletDonut2_hitPlayer((EnemyBulletDonut2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15923,7 +15923,7 @@ static Any thunk_EnemyBulletFire_shoot(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBulletFire_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBulletFire_hitPlayer((EnemyBulletFire *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBulletFire_hitPlayer((EnemyBulletFire *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -15969,7 +15969,7 @@ static Any thunk_EnemyBulletLaser_shoot(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBulletLaser_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBulletLaser_hitPlayer((EnemyBulletLaser *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBulletLaser_hitPlayer((EnemyBulletLaser *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16015,7 +16015,7 @@ static Any thunk_EnemyBulletPea_shoot(void *self, int argc, const Any *argv)
 static Any thunk_EnemyBulletPea_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBulletPea_hitPlayer((EnemyBulletPea *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBulletPea_hitPlayer((EnemyBulletPea *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16114,7 +16114,7 @@ static Any thunk_EnemyBulletRotaryPea_shootRotary(void *self, int argc, const An
 static Any thunk_EnemyBulletRotaryPea_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBulletRotaryPea_hitPlayer((EnemyBulletRotaryPea *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBulletRotaryPea_hitPlayer((EnemyBulletRotaryPea *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16166,7 +16166,7 @@ static Any thunk_EnemyBulletSpikeBall_shoot(void *self, int argc, const Any *arg
 static Any thunk_EnemyBulletSpikeBall_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBulletSpikeBall_hitPlayer((EnemyBulletSpikeBall *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBulletSpikeBall_hitPlayer((EnemyBulletSpikeBall *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16212,7 +16212,7 @@ static Any thunk_EnemyBulletSpikeBall2_shoot(void *self, int argc, const Any *ar
 static Any thunk_EnemyBulletSpikeBall2_hitPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyBulletSpikeBall2_hitPlayer((EnemyBulletSpikeBall2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyBulletSpikeBall2_hitPlayer((EnemyBulletSpikeBall2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16258,7 +16258,7 @@ static Any thunk_EnemyCannon_aimCannon(void *self, int argc, const Any *argv)
 static Any thunk_EnemyCannon_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannon_touch((EnemyCannon *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannon_touch((EnemyCannon *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16325,7 +16325,7 @@ static Any thunk_EnemyCannon2_aimCannon(void *self, int argc, const Any *argv)
 static Any thunk_EnemyCannon2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannon2_touch((EnemyCannon2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannon2_touch((EnemyCannon2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16392,7 +16392,7 @@ static Any thunk_EnemyCannonBossRush_aimCannonBossRush(void *self, int argc, con
 static Any thunk_EnemyCannonBossRush_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannonBossRush_touch((EnemyCannonBossRush *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannonBossRush_touch((EnemyCannonBossRush *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16459,7 +16459,7 @@ static Any thunk_EnemyCannonBottom_destroy(void *self, int argc, const Any *argv
 static Any thunk_EnemyCannonBottom_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannonBottom_touch((EnemyCannonBottom *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannonBottom_touch((EnemyCannonBottom *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16522,7 +16522,7 @@ static Any thunk_EnemyCannonBottom2_destroy(void *self, int argc, const Any *arg
 static Any thunk_EnemyCannonBottom2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannonBottom2_touch((EnemyCannonBottom2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannonBottom2_touch((EnemyCannonBottom2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16585,7 +16585,7 @@ static Any thunk_EnemyCannonLeft_destroy(void *self, int argc, const Any *argv)
 static Any thunk_EnemyCannonLeft_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannonLeft_touch((EnemyCannonLeft *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannonLeft_touch((EnemyCannonLeft *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16648,7 +16648,7 @@ static Any thunk_EnemyCannonLeft2_destroy(void *self, int argc, const Any *argv)
 static Any thunk_EnemyCannonLeft2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannonLeft2_touch((EnemyCannonLeft2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannonLeft2_touch((EnemyCannonLeft2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16711,7 +16711,7 @@ static Any thunk_EnemyCannonTop_destroy(void *self, int argc, const Any *argv)
 static Any thunk_EnemyCannonTop_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannonTop_touch((EnemyCannonTop *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannonTop_touch((EnemyCannonTop *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16774,7 +16774,7 @@ static Any thunk_EnemyCannonTop2_destroy(void *self, int argc, const Any *argv)
 static Any thunk_EnemyCannonTop2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannonTop2_touch((EnemyCannonTop2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannonTop2_touch((EnemyCannonTop2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16837,7 +16837,7 @@ static Any thunk_EnemyCannonTopBossRush_destroy(void *self, int argc, const Any 
 static Any thunk_EnemyCannonTopBossRush_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyCannonTopBossRush_touch((EnemyCannonTopBossRush *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyCannonTopBossRush_touch((EnemyCannonTopBossRush *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16893,7 +16893,7 @@ static const As3MethodInfo methods_EnemyCannonTopBossRush[] = {
 static Any thunk_EnemyDandelion_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyDandelion_touch((EnemyDandelion *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyDandelion_touch((EnemyDandelion *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16945,7 +16945,7 @@ static Any thunk_EnemyDandelionGenerator_collideTerrain(void *self, int argc, co
 static Any thunk_EnemyDandelionGenerator_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyDandelionGenerator_touch((EnemyDandelionGenerator *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyDandelionGenerator_touch((EnemyDandelionGenerator *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -16991,7 +16991,7 @@ static Any thunk_EnemyDrone_normalizedSigmoid(void *self, int argc, const Any *a
 static Any thunk_EnemyDrone_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyDrone_touch((EnemyDrone *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyDrone_touch((EnemyDrone *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17073,7 +17073,7 @@ static const As3MethodInfo methods_EnemyDrone[] = {
 static Any thunk_EnemyFireball_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyFireball_touch((EnemyFireball *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyFireball_touch((EnemyFireball *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17087,7 +17087,7 @@ static Any thunk_EnemyFireball_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyFireball_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyFireball_hitBottom((EnemyFireball *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyFireball_hitBottom((EnemyFireball *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17128,7 +17128,7 @@ static const As3MethodInfo methods_EnemyFireball[] = {
 static Any thunk_EnemyFireball2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyFireball2_touch((EnemyFireball2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyFireball2_touch((EnemyFireball2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17142,7 +17142,7 @@ static Any thunk_EnemyFireball2_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyFireball2_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyFireball2_hitBottom((EnemyFireball2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyFireball2_hitBottom((EnemyFireball2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17183,7 +17183,7 @@ static const As3MethodInfo methods_EnemyFireball2[] = {
 static Any thunk_EnemyFloatSpike_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyFloatSpike_touch((EnemyFloatSpike *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyFloatSpike_touch((EnemyFloatSpike *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17219,7 +17219,7 @@ static const As3MethodInfo methods_EnemyFloatSpike[] = {
 static Any thunk_EnemyFloatSpike2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyFloatSpike2_touch((EnemyFloatSpike2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyFloatSpike2_touch((EnemyFloatSpike2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17262,7 +17262,7 @@ static Any thunk_EnemyGear_startMoving(void *self, int argc, const Any *argv)
 static Any thunk_EnemyGear_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyGear_touch((EnemyGear *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyGear_touch((EnemyGear *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17309,7 +17309,7 @@ static const As3MethodInfo methods_EnemyGear[] = {
 static Any thunk_EnemyGravTurtle_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyGravTurtle_touch((EnemyGravTurtle *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyGravTurtle_touch((EnemyGravTurtle *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17330,14 +17330,14 @@ static Any thunk_EnemyGravTurtle_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyGravTurtle_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyGravTurtle_hitBottom((EnemyGravTurtle *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyGravTurtle_hitBottom((EnemyGravTurtle *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyGravTurtle_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyGravTurtle_hitTop((EnemyGravTurtle *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyGravTurtle_hitTop((EnemyGravTurtle *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17379,7 +17379,7 @@ static const As3MethodInfo methods_EnemyGravTurtle[] = {
 static Any thunk_EnemyGravTurtle2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyGravTurtle2_touch((EnemyGravTurtle2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyGravTurtle2_touch((EnemyGravTurtle2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17400,14 +17400,14 @@ static Any thunk_EnemyGravTurtle2_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyGravTurtle2_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyGravTurtle2_hitBottom((EnemyGravTurtle2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyGravTurtle2_hitBottom((EnemyGravTurtle2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyGravTurtle2_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyGravTurtle2_hitTop((EnemyGravTurtle2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyGravTurtle2_hitTop((EnemyGravTurtle2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17449,7 +17449,7 @@ static const As3MethodInfo methods_EnemyGravTurtle2[] = {
 static Any thunk_EnemyKitty_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyKitty_touch((EnemyKitty *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyKitty_touch((EnemyKitty *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17470,14 +17470,14 @@ static Any thunk_EnemyKitty_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyKitty_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyKitty_hitBottom((EnemyKitty *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyKitty_hitBottom((EnemyKitty *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyKitty_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyKitty_hitSide((EnemyKitty *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyKitty_hitSide((EnemyKitty *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17527,7 +17527,7 @@ static const As3MethodInfo methods_EnemyKitty[] = {
 static Any thunk_EnemyKitty2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyKitty2_touch((EnemyKitty2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyKitty2_touch((EnemyKitty2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17548,14 +17548,14 @@ static Any thunk_EnemyKitty2_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyKitty2_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyKitty2_hitBottom((EnemyKitty2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyKitty2_hitBottom((EnemyKitty2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyKitty2_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyKitty2_hitSide((EnemyKitty2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyKitty2_hitSide((EnemyKitty2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17605,7 +17605,7 @@ static const As3MethodInfo methods_EnemyKitty2[] = {
 static Any thunk_EnemyKurage_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyKurage_touch((EnemyKurage *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyKurage_touch((EnemyKurage *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17660,7 +17660,7 @@ static const As3MethodInfo methods_EnemyKurage[] = {
 static Any thunk_EnemyMoth_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyMoth_touch((EnemyMoth *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyMoth_touch((EnemyMoth *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17702,7 +17702,7 @@ static const As3MethodInfo methods_EnemyMoth[] = {
 static Any thunk_EnemyPincer_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyPincer_touch((EnemyPincer *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyPincer_touch((EnemyPincer *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17723,14 +17723,14 @@ static Any thunk_EnemyPincer_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyPincer_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyPincer_hitBottom((EnemyPincer *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyPincer_hitBottom((EnemyPincer *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyPincer_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyPincer_hitSide((EnemyPincer *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyPincer_hitSide((EnemyPincer *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17770,7 +17770,7 @@ static const As3MethodInfo methods_EnemyPincer[] = {
 static Any thunk_EnemyPincer2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyPincer2_touch((EnemyPincer2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyPincer2_touch((EnemyPincer2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17791,14 +17791,14 @@ static Any thunk_EnemyPincer2_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemyPincer2_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyPincer2_hitTop((EnemyPincer2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyPincer2_hitTop((EnemyPincer2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemyPincer2_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyPincer2_hitSide((EnemyPincer2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemyPincer2_hitSide((EnemyPincer2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17844,7 +17844,7 @@ static Any thunk_EnemySeahorse_normalizedSigmoid(void *self, int argc, const Any
 static Any thunk_EnemySeahorse_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySeahorse_touch((EnemySeahorse *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySeahorse_touch((EnemySeahorse *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17914,7 +17914,7 @@ static const As3MethodInfo methods_EnemySeahorse[] = {
 static Any thunk_EnemySnake_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake_touch((EnemySnake *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySnake_touch((EnemySnake *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17928,14 +17928,14 @@ static Any thunk_EnemySnake_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemySnake_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake_hitBottom((EnemySnake *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnake_hitBottom((EnemySnake *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemySnake_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake_hitSide((EnemySnake *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnake_hitSide((EnemySnake *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -17969,7 +17969,7 @@ static const As3MethodInfo methods_EnemySnake[] = {
 static Any thunk_EnemySnake2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake2_touch((EnemySnake2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySnake2_touch((EnemySnake2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -17990,14 +17990,14 @@ static Any thunk_EnemySnake2_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemySnake2_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake2_hitBottom((EnemySnake2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnake2_hitBottom((EnemySnake2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemySnake2_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake2_hitSide((EnemySnake2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnake2_hitSide((EnemySnake2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -18034,7 +18034,7 @@ static const As3MethodInfo methods_EnemySnake2[] = {
 static Any thunk_EnemySnake3_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake3_touch((EnemySnake3 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySnake3_touch((EnemySnake3 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18055,21 +18055,21 @@ static Any thunk_EnemySnake3_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemySnake3_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake3_hitTop((EnemySnake3 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnake3_hitTop((EnemySnake3 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemySnake3_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake3_hitBottom((EnemySnake3 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnake3_hitBottom((EnemySnake3 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemySnake3_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnake3_hitSide((EnemySnake3 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnake3_hitSide((EnemySnake3 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -18111,7 +18111,7 @@ static const As3MethodInfo methods_EnemySnake3[] = {
 static Any thunk_EnemySnelk_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnelk_touch((EnemySnelk *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySnelk_touch((EnemySnelk *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18132,14 +18132,14 @@ static Any thunk_EnemySnelk_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemySnelk_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnelk_hitBottom((EnemySnelk *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnelk_hitBottom((EnemySnelk *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EnemySnelk_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySnelk_hitSide((EnemySnelk *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySnelk_hitSide((EnemySnelk *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -18173,7 +18173,7 @@ static const As3MethodInfo methods_EnemySnelk[] = {
 static Any thunk_EnemySpider_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySpider_touch((EnemySpider *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySpider_touch((EnemySpider *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18213,7 +18213,7 @@ static const As3MethodInfo methods_EnemySpider[] = {
 static Any thunk_EnemySpider2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySpider2_touch((EnemySpider2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySpider2_touch((EnemySpider2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18253,7 +18253,7 @@ static const As3MethodInfo methods_EnemySpider2[] = {
 static Any thunk_EnemySpike_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySpike_touch((EnemySpike *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySpike_touch((EnemySpike *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18287,7 +18287,7 @@ static const As3MethodInfo methods_EnemySpike[] = {
 static Any thunk_EnemySpikey_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySpikey_touch((EnemySpikey *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySpikey_touch((EnemySpikey *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18301,7 +18301,7 @@ static Any thunk_EnemySpikey_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemySpikey_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySpikey_hitBottom((EnemySpikey *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySpikey_hitBottom((EnemySpikey *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -18342,7 +18342,7 @@ static const As3MethodInfo methods_EnemySpikey[] = {
 static Any thunk_EnemySpikey2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySpikey2_touch((EnemySpikey2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemySpikey2_touch((EnemySpikey2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18363,7 +18363,7 @@ static Any thunk_EnemySpikey2_update(void *self, int argc, const Any *argv)
 static Any thunk_EnemySpikey2_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemySpikey2_hitBottom((EnemySpikey2 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	EnemySpikey2_hitBottom((EnemySpikey2 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -18411,7 +18411,7 @@ static const As3MethodInfo methods_EnemySpikey2[] = {
 static Any thunk_EnemyTallfish_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyTallfish_touch((EnemyTallfish *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyTallfish_touch((EnemyTallfish *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18463,7 +18463,7 @@ static const As3MethodInfo methods_EnemyTallfish[] = {
 static Any thunk_EnemyTallfish2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyTallfish2_touch((EnemyTallfish2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyTallfish2_touch((EnemyTallfish2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18522,7 +18522,7 @@ static Any thunk_EnemyWalleye_destroy(void *self, int argc, const Any *argv)
 static Any thunk_EnemyWalleye_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EnemyWalleye_touch((EnemyWalleye *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	EnemyWalleye_touch((EnemyWalleye *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -18667,7 +18667,7 @@ static Any thunk_EvalBindingResponder_fault(void *self, int argc, const Any *arg
 static Any thunk_EvalBindingResponder_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(EvalBindingResponder_new((argc > 0 ? ((Binding *)any_to_obj(argv[0])) : ((Binding *)any_to_obj(ANY_UNDEF))), (argc > 1 ? argv[1] : ANY_UNDEF)));
+	return any_obj(EvalBindingResponder_new((argc > 0 ? AS3_ANY_TO(Binding *, argv[0], &Binding_class) : AS3_ANY_TO(Binding *, ANY_UNDEF, &Binding_class)), (argc > 1 ? argv[1] : ANY_UNDEF)));
 }
 
 static const As3FieldInfo fields_EvalBindingResponder[] = {
@@ -18808,21 +18808,21 @@ static Any thunk_EventDispatcher_eventParent(void *self, int argc, const Any *ar
 static Any thunk_EventDispatcher_fireListeners(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EventDispatcher_fireListeners((EventDispatcher *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF)));
+	EventDispatcher_fireListeners((EventDispatcher *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EventDispatcher_fireOne(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	EventDispatcher_fireOne((EventDispatcher *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((ListenerEntry *)any_to_obj(argv[1])) : ((ListenerEntry *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Event *)any_to_obj(argv[2])) : ((Event *)any_to_obj(ANY_UNDEF))), (argc > 3 ? any_to_bool(argv[3]) : any_to_bool(ANY_UNDEF)));
+	EventDispatcher_fireOne((EventDispatcher *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(ListenerEntry *, argv[1], &ListenerEntry_class) : AS3_ANY_TO(ListenerEntry *, ANY_UNDEF, &ListenerEntry_class)), (argc > 2 ? AS3_ANY_TO(Event *, argv[2], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)), (argc > 3 ? any_to_bool(argv[3]) : any_to_bool(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_EventDispatcher_dispatchEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(EventDispatcher_dispatchEvent((EventDispatcher *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(EventDispatcher_dispatchEvent((EventDispatcher *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class))));
 }
 
 static Any thunk_EventDispatcher_hasEventListener(void *self, int argc, const Any *argv)
@@ -19216,14 +19216,14 @@ static Any thunk_File_createDirectory(void *self, int argc, const Any *argv)
 static Any thunk_File_copyTo(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	File_copyTo((File *)self, (argc > 0 ? ((FileReference *)any_to_obj(argv[0])) : ((FileReference *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false));
+	File_copyTo((File *)self, (argc > 0 ? AS3_ANY_TO(FileReference *, argv[0], &FileReference_class) : AS3_ANY_TO(FileReference *, ANY_UNDEF, &FileReference_class)), (argc > 1 ? any_to_bool(argv[1]) : false));
 	return ANY_UNDEF;
 }
 
 static Any thunk_File_moveTo(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	File_moveTo((File *)self, (argc > 0 ? ((FileReference *)any_to_obj(argv[0])) : ((FileReference *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false));
+	File_moveTo((File *)self, (argc > 0 ? AS3_ANY_TO(FileReference *, argv[0], &FileReference_class) : AS3_ANY_TO(FileReference *, ANY_UNDEF, &FileReference_class)), (argc > 1 ? any_to_bool(argv[1]) : false));
 	return ANY_UNDEF;
 }
 
@@ -19325,14 +19325,14 @@ static Any thunk_FileReference_save(void *self, int argc, const Any *argv)
 static Any thunk_FileReference_download(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FileReference_download((FileReference *)self, (argc > 0 ? ((URLRequest *)any_to_obj(argv[0])) : ((URLRequest *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : NULL));
+	FileReference_download((FileReference *)self, (argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : AS3_ANY_TO(URLRequest *, ANY_UNDEF, &URLRequest_class)), (argc > 1 ? any_coerce_str(argv[1]) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FileReference_upload(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FileReference_upload((FileReference *)self, (argc > 0 ? ((URLRequest *)any_to_obj(argv[0])) : ((URLRequest *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : "Filedata"), (argc > 2 ? any_to_bool(argv[2]) : false));
+	FileReference_upload((FileReference *)self, (argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : AS3_ANY_TO(URLRequest *, ANY_UNDEF, &URLRequest_class)), (argc > 1 ? any_coerce_str(argv[1]) : "Filedata"), (argc > 2 ? any_to_bool(argv[2]) : false));
 	return ANY_UNDEF;
 }
 
@@ -19379,7 +19379,7 @@ static const As3MethodInfo methods_FileReference[] = {
 static Any thunk_Fire_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Fire_touch((Fire *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Fire_touch((Fire *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -19467,7 +19467,7 @@ static Any thunk_FlashAd_removeAd(void *self, int argc, const Any *argv)
 static Any thunk_FlashAd_onAdsApproved(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlashAd_onAdsApproved((FlashAd *)self, (argc > 0 ? ((APIEvent *)any_to_obj(argv[0])) : ((APIEvent *)any_to_obj(ANY_UNDEF))));
+	FlashAd_onAdsApproved((FlashAd *)self, (argc > 0 ? AS3_ANY_TO(APIEvent *, argv[0], &APIEvent_class) : AS3_ANY_TO(APIEvent *, ANY_UNDEF, &APIEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -19488,35 +19488,35 @@ static Any thunk_FlashAd_loadAd(void *self, int argc, const Any *argv)
 static Any thunk_FlashAd_onAdFeedLoaded(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlashAd_onAdFeedLoaded((FlashAd *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlashAd_onAdFeedLoaded((FlashAd *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlashAd_onAdFeedError(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlashAd_onAdFeedError((FlashAd *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlashAd_onAdFeedError((FlashAd *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlashAd_onAdError(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlashAd_onAdError((FlashAd *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlashAd_onAdError((FlashAd *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlashAd_onAdLoaded(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlashAd_onAdLoaded((FlashAd *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlashAd_onAdLoaded((FlashAd *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlashAd_onRemovedFromStage(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlashAd_onRemovedFromStage((FlashAd *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlashAd_onRemovedFromStage((FlashAd *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -19529,7 +19529,7 @@ static Any thunk_FlashAd_get_hasAdElapsed(void *self, int argc, const Any *argv)
 static Any thunk_FlashAd_linkClickHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlashAd_linkClickHandler((FlashAd *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	FlashAd_linkClickHandler((FlashAd *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -19813,13 +19813,13 @@ static const As3MethodInfo methods_FlxAnim[] = {
 static Any thunk_FlxButton_loadGraphic(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxButton_loadGraphic((FlxButton *)self, (argc > 0 ? ((FlxSprite *)any_to_obj(argv[0])) : ((FlxSprite *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxSprite *)any_to_obj(argv[1])) : NULL)));
+	return any_obj(FlxButton_loadGraphic((FlxButton *)self, (argc > 0 ? AS3_ANY_TO(FlxSprite *, argv[0], &FlxSprite_class) : AS3_ANY_TO(FlxSprite *, ANY_UNDEF, &FlxSprite_class)), (argc > 1 ? AS3_ANY_TO(FlxSprite *, argv[1], &FlxSprite_class) : NULL)));
 }
 
 static Any thunk_FlxButton_loadText(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxButton_loadText((FlxButton *)self, (argc > 0 ? ((FlxText *)any_to_obj(argv[0])) : ((FlxText *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxText *)any_to_obj(argv[1])) : NULL)));
+	return any_obj(FlxButton_loadText((FlxButton *)self, (argc > 0 ? AS3_ANY_TO(FlxText *, argv[0], &FlxText_class) : AS3_ANY_TO(FlxText *, ANY_UNDEF, &FlxText_class)), (argc > 1 ? AS3_ANY_TO(FlxText *, argv[1], &FlxText_class) : NULL)));
 }
 
 static Any thunk_FlxButton_update(void *self, int argc, const Any *argv)
@@ -19859,7 +19859,7 @@ static Any thunk_FlxButton_visibility(void *self, int argc, const Any *argv)
 static Any thunk_FlxButton_onMouseUp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxButton_onMouseUp((FlxButton *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	FlxButton_onMouseUp((FlxButton *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -20196,7 +20196,7 @@ static Any thunk_FlxG_addBitmap(void *self, int argc, const Any *argv)
 static Any thunk_FlxG_follow(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxG_follow((argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : 1), (argc > 2 ? any_to_bool(argv[2]) : true));
+	FlxG_follow((argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : 1), (argc > 2 ? any_to_bool(argv[2]) : true));
 	return ANY_UNDEF;
 }
 
@@ -20229,7 +20229,7 @@ static Any thunk_FlxG_get_state(void *self, int argc, const Any *argv)
 static Any thunk_FlxG_set_state(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxG_set_state((argc > 0 ? ((FlxState *)any_to_obj(argv[0])) : ((FlxState *)any_to_obj(ANY_UNDEF))));
+	FlxG_set_state((argc > 0 ? AS3_ANY_TO(FlxState *, argv[0], &FlxState_class) : AS3_ANY_TO(FlxState *, ANY_UNDEF, &FlxState_class)));
 	return ANY_UNDEF;
 }
 
@@ -20243,7 +20243,7 @@ static Any thunk_FlxG_unfollow(void *self, int argc, const Any *argv)
 static Any thunk_FlxG_setGameData(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxG_setGameData((argc > 0 ? ((FlxGame *)any_to_obj(argv[0])) : ((FlxGame *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_UINT(any_to_num(argv[2])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 3 ? AS3_UINT(any_to_num(argv[3])) : AS3_UINT(any_to_num(ANY_UNDEF))));
+	FlxG_setGameData((argc > 0 ? AS3_ANY_TO(FlxGame *, argv[0], &FlxGame_class) : AS3_ANY_TO(FlxGame *, ANY_UNDEF, &FlxGame_class)), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_UINT(any_to_num(argv[2])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 3 ? AS3_UINT(any_to_num(argv[3])) : AS3_UINT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -20371,35 +20371,35 @@ static Any thunk_FlxGame_showSoundTray(void *self, int argc, const Any *argv)
 static Any thunk_FlxGame_switchState(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxGame_switchState((FlxGame *)self, (argc > 0 ? ((FlxState *)any_to_obj(argv[0])) : ((FlxState *)any_to_obj(ANY_UNDEF))));
+	FlxGame_switchState((FlxGame *)self, (argc > 0 ? AS3_ANY_TO(FlxState *, argv[0], &FlxState_class) : AS3_ANY_TO(FlxState *, ANY_UNDEF, &FlxState_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxGame_onKeyUp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxGame_onKeyUp((FlxGame *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	FlxGame_onKeyUp((FlxGame *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxGame_onKeyDown(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxGame_onKeyDown((FlxGame *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	FlxGame_onKeyDown((FlxGame *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxGame_onFocus(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxGame_onFocus((FlxGame *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	FlxGame_onFocus((FlxGame *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxGame_onFocusLost(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxGame_onFocusLost((FlxGame *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	FlxGame_onFocusLost((FlxGame *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -20420,14 +20420,14 @@ static Any thunk_FlxGame_pauseGame(void *self, int argc, const Any *argv)
 static Any thunk_FlxGame_update(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxGame_update((FlxGame *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlxGame_update((FlxGame *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxGame_create(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxGame_create((FlxGame *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlxGame_create((FlxGame *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -20520,19 +20520,19 @@ static const As3MethodInfo methods_FlxGamepad[] = {
 static Any thunk_FlxGroup_add(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxGroup_add((FlxGroup *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false)));
+	return any_obj(FlxGroup_add((FlxGroup *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_bool(argv[1]) : false)));
 }
 
 static Any thunk_FlxGroup_replace(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxGroup_replace((FlxGroup *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(FlxGroup_replace((FlxGroup *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class))));
 }
 
 static Any thunk_FlxGroup_remove(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxGroup_remove((FlxGroup *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false)));
+	return any_obj(FlxGroup_remove((FlxGroup *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_bool(argv[1]) : false)));
 }
 
 static Any thunk_FlxGroup_sort(void *self, int argc, const Any *argv)
@@ -20682,7 +20682,7 @@ static Any thunk_FlxGroup_reset(void *self, int argc, const Any *argv)
 static Any thunk_FlxGroup_sortHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(FlxGroup_sortHandler((FlxGroup *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF)))));
+	return any_num(FlxGroup_sortHandler((FlxGroup *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class))));
 }
 
 static Any thunk_FlxGroup_new(void *self, int argc, const Any *argv)
@@ -20778,7 +20778,7 @@ static Any thunk_FlxInput_justReleased(void *self, int argc, const Any *argv)
 static Any thunk_FlxInput_handleKeyDown(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxInput_handleKeyDown((FlxInput *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	FlxInput_handleKeyDown((FlxInput *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -20791,7 +20791,7 @@ static Any thunk_FlxInput_getLastKeys(void *self, int argc, const Any *argv)
 static Any thunk_FlxInput_handleKeyUp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxInput_handleKeyUp((FlxInput *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	FlxInput_handleKeyUp((FlxInput *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -20937,7 +20937,7 @@ static Any thunk_FlxKong_init(void *self, int argc, const Any *argv)
 static Any thunk_FlxKong_APILoaded(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxKong_APILoaded((FlxKong *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlxKong_APILoaded((FlxKong *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -21093,35 +21093,35 @@ static Any thunk_FlxMouse_justReleased(void *self, int argc, const Any *argv)
 static Any thunk_FlxMouse_handleMouseDown(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxMouse_handleMouseDown((FlxMouse *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	FlxMouse_handleMouseDown((FlxMouse *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxMouse_handleMouseUp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxMouse_handleMouseUp((FlxMouse *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	FlxMouse_handleMouseUp((FlxMouse *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxMouse_handleMouseOut(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxMouse_handleMouseOut((FlxMouse *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	FlxMouse_handleMouseOut((FlxMouse *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxMouse_handleMouseOver(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxMouse_handleMouseOver((FlxMouse *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	FlxMouse_handleMouseOver((FlxMouse *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxMouse_handleMouseWheel(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxMouse_handleMouseWheel((FlxMouse *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	FlxMouse_handleMouseWheel((FlxMouse *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -21188,7 +21188,7 @@ static Any thunk_FlxNGPreloader_createMedalPopup(void *self, int argc, const Any
 static Any thunk_FlxNGPreloader_enterFrameHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxNGPreloader_enterFrameHandler((FlxNGPreloader *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlxNGPreloader_enterFrameHandler((FlxNGPreloader *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -21202,14 +21202,14 @@ static Any thunk_FlxNGPreloader_startGame(void *self, int argc, const Any *argv)
 static Any thunk_FlxNGPreloader_adsApprovedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxNGPreloader_adsApprovedHandler((FlxNGPreloader *)self, (argc > 0 ? ((APIEvent *)any_to_obj(argv[0])) : ((APIEvent *)any_to_obj(ANY_UNDEF))));
+	FlxNGPreloader_adsApprovedHandler((FlxNGPreloader *)self, (argc > 0 ? AS3_ANY_TO(APIEvent *, argv[0], &APIEvent_class) : AS3_ANY_TO(APIEvent *, ANY_UNDEF, &APIEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxNGPreloader_playButtonClickHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxNGPreloader_playButtonClickHandler((FlxNGPreloader *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	FlxNGPreloader_playButtonClickHandler((FlxNGPreloader *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -21312,7 +21312,7 @@ static Any thunk_FlxObject_render(void *self, int argc, const Any *argv)
 static Any thunk_FlxObject_overlaps(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxObject_overlaps((FlxObject *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(FlxObject_overlaps((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class))));
 }
 
 static Any thunk_FlxObject_overlapsPoint(void *self, int argc, const Any *argv)
@@ -21324,48 +21324,48 @@ static Any thunk_FlxObject_overlapsPoint(void *self, int argc, const Any *argv)
 static Any thunk_FlxObject_collide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxObject_collide((FlxObject *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : NULL)));
+	return any_bool(FlxObject_collide((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : NULL)));
 }
 
 static Any thunk_FlxObject_preCollide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxObject_preCollide((FlxObject *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	FlxObject_preCollide((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxObject_hitLeft(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxObject_hitLeft((FlxObject *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	FlxObject_hitLeft((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxObject_hitRight(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxObject_hitRight((FlxObject *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	FlxObject_hitRight((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxObject_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxObject_hitSide((FlxObject *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	FlxObject_hitSide((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxObject_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxObject_hitTop((FlxObject *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	FlxObject_hitTop((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxObject_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxObject_hitBottom((FlxObject *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	FlxObject_hitBottom((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -21399,7 +21399,7 @@ static Any thunk_FlxObject_flickering(void *self, int argc, const Any *argv)
 static Any thunk_FlxObject_getScreenXY(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxObject_getScreenXY((FlxObject *)self, (argc > 0 ? ((FlxPoint *)any_to_obj(argv[0])) : NULL)));
+	return any_obj(FlxObject_getScreenXY((FlxObject *)self, (argc > 0 ? AS3_ANY_TO(FlxPoint *, argv[0], &FlxPoint_class) : NULL)));
 }
 
 static Any thunk_FlxObject_onScreen(void *self, int argc, const Any *argv)
@@ -21766,7 +21766,7 @@ static const As3MethodInfo methods_FlxPoint[] = {
 static Any thunk_FlxQuadTree_add(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxQuadTree_add((FlxQuadTree *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))));
+	FlxQuadTree_add((FlxQuadTree *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -21793,13 +21793,13 @@ static Any thunk_FlxQuadTree_overlap(void *self, int argc, const Any *argv)
 static Any thunk_FlxQuadTree_overlapNode(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxQuadTree_overlapNode((FlxQuadTree *)self, (argc > 0 ? ((FlxList *)any_to_obj(argv[0])) : NULL)));
+	return any_bool(FlxQuadTree_overlapNode((FlxQuadTree *)self, (argc > 0 ? AS3_ANY_TO(FlxList *, argv[0], &FlxList_class) : NULL)));
 }
 
 static Any thunk_FlxQuadTree_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxQuadTree_new((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? ((FlxQuadTree *)any_to_obj(argv[4])) : NULL)));
+	return any_obj(FlxQuadTree_new((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? AS3_ANY_TO(FlxQuadTree *, argv[4], &FlxQuadTree_class) : NULL)));
 }
 
 static const As3FieldInfo fields_FlxQuadTree[] = {
@@ -22009,7 +22009,7 @@ static Any thunk_FlxSound_loadStream(void *self, int argc, const Any *argv)
 static Any thunk_FlxSound_proximity(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxSound_proximity((FlxSound *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? ((FlxObject *)any_to_obj(argv[2])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_bool(argv[4]) : true)));
+	return any_obj(FlxSound_proximity((FlxSound *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? AS3_ANY_TO(FlxObject *, argv[2], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_bool(argv[4]) : true)));
 }
 
 static Any thunk_FlxSound_play(void *self, int argc, const Any *argv)
@@ -22091,21 +22091,21 @@ static Any thunk_FlxSound_updateTransform(void *self, int argc, const Any *argv)
 static Any thunk_FlxSound_looped(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxSound_looped((FlxSound *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	FlxSound_looped((FlxSound *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxSound_stopped(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxSound_stopped((FlxSound *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	FlxSound_stopped((FlxSound *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_FlxSound_gotID3(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxSound_gotID3((FlxSound *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	FlxSound_gotID3((FlxSound *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -22267,7 +22267,7 @@ static Any thunk_FlxSprite_flashColor(void *self, int argc, const Any *argv)
 static Any thunk_FlxSprite_draw(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxSprite_draw((FlxSprite *)self, (argc > 0 ? ((FlxSprite *)any_to_obj(argv[0])) : ((FlxSprite *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : 0), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : 0));
+	FlxSprite_draw((FlxSprite *)self, (argc > 0 ? AS3_ANY_TO(FlxSprite *, argv[0], &FlxSprite_class) : AS3_ANY_TO(FlxSprite *, ANY_UNDEF, &FlxSprite_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : 0), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : 0));
 	return ANY_UNDEF;
 }
 
@@ -22370,7 +22370,7 @@ static Any thunk_FlxSprite_set_frame(void *self, int argc, const Any *argv)
 static Any thunk_FlxSprite_getScreenXY(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxSprite_getScreenXY((FlxSprite *)self, (argc > 0 ? ((FlxPoint *)any_to_obj(argv[0])) : NULL)));
+	return any_obj(FlxSprite_getScreenXY((FlxSprite *)self, (argc > 0 ? AS3_ANY_TO(FlxPoint *, argv[0], &FlxPoint_class) : NULL)));
 }
 
 static Any thunk_FlxSprite_calcFrame(void *self, int argc, const Any *argv)
@@ -22492,7 +22492,7 @@ static Any thunk_FlxState_create(void *self, int argc, const Any *argv)
 static Any thunk_FlxState_add(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxState_add((FlxState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(FlxState_add((FlxState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class))));
 }
 
 static Any thunk_FlxState_preProcess(void *self, int argc, const Any *argv)
@@ -22817,7 +22817,7 @@ static Any thunk_FlxTilemap_set_fixed(void *self, int argc, const Any *argv)
 static Any thunk_FlxTilemap_overlaps(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxTilemap_overlaps((FlxTilemap *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(FlxTilemap_overlaps((FlxTilemap *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class))));
 }
 
 static Any thunk_FlxTilemap_overlapsPoint(void *self, int argc, const Any *argv)
@@ -22836,7 +22836,7 @@ static Any thunk_FlxTilemap_refreshHulls(void *self, int argc, const Any *argv)
 static Any thunk_FlxTilemap_preCollide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	FlxTilemap_preCollide((FlxTilemap *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	FlxTilemap_preCollide((FlxTilemap *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -22930,7 +22930,7 @@ static Any thunk_FlxTilemap_follow(void *self, int argc, const Any *argv)
 static Any thunk_FlxTilemap_ray(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxTilemap_ray((FlxTilemap *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? ((FlxPoint *)any_to_obj(argv[4])) : ((FlxPoint *)any_to_obj(ANY_UNDEF))), (argc > 5 ? any_to_num(argv[5]) : 1)));
+	return any_bool(FlxTilemap_ray((FlxTilemap *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? AS3_ANY_TO(FlxPoint *, argv[4], &FlxPoint_class) : AS3_ANY_TO(FlxPoint *, ANY_UNDEF, &FlxPoint_class)), (argc > 5 ? any_to_num(argv[5]) : 1)));
 }
 
 static Any thunk_FlxTilemap_autoTile(void *self, int argc, const Any *argv)
@@ -23111,7 +23111,7 @@ static Any thunk_FlxU_endProfile(void *self, int argc, const Any *argv)
 static Any thunk_FlxU_rotatePoint(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(FlxU_rotatePoint((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? ((FlxPoint *)any_to_obj(argv[5])) : NULL)));
+	return any_obj(FlxU_rotatePoint((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? AS3_ANY_TO(FlxPoint *, argv[5], &FlxPoint_class) : NULL)));
 }
 
 static Any thunk_FlxU_getAngle(void *self, int argc, const Any *argv)
@@ -23172,25 +23172,25 @@ static Any thunk_FlxU_setWorldBounds(void *self, int argc, const Any *argv)
 static Any thunk_FlxU_overlap(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxU_overlap((argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 2 ? argv[2] : any_obj(NULL))));
+	return any_bool(FlxU_overlap((argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 2 ? argv[2] : any_obj(NULL))));
 }
 
 static Any thunk_FlxU_collide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxU_collide((argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(FlxU_collide((argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class))));
 }
 
 static Any thunk_FlxU_solveXCollision(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxU_solveXCollision((argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(FlxU_solveXCollision((argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class))));
 }
 
 static Any thunk_FlxU_solveYCollision(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(FlxU_solveYCollision((argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(FlxU_solveYCollision((argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class))));
 }
 
 static Any thunk_FlxU_new(void *self, int argc, const Any *argv)
@@ -23429,7 +23429,7 @@ static const As3MethodInfo methods_GameTimeDisplay[] = {
 static Any thunk_GiantBlock1_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GiantBlock1_touch((GiantBlock1 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	GiantBlock1_touch((GiantBlock1 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -23493,7 +23493,7 @@ static Any thunk_GraphicElement_get_postLayoutTransformOffsets(void *self, int a
 static Any thunk_GraphicElement_set_postLayoutTransformOffsets(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_set_postLayoutTransformOffsets((GraphicElement *)self, (argc > 0 ? ((TransformOffsets *)any_to_obj(argv[0])) : ((TransformOffsets *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_set_postLayoutTransformOffsets((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(TransformOffsets *, argv[0], &TransformOffsets_class) : AS3_ANY_TO(TransformOffsets *, ANY_UNDEF, &TransformOffsets_class)));
 	return ANY_UNDEF;
 }
 
@@ -23514,7 +23514,7 @@ static Any thunk_GraphicElement_invalidateTransform(void *self, int argc, const 
 static Any thunk_GraphicElement_transformOffsetsChangedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_transformOffsetsChangedHandler((GraphicElement *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_transformOffsetsChangedHandler((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -23585,7 +23585,7 @@ static Any thunk_GraphicElement_get_owner(void *self, int argc, const Any *argv)
 static Any thunk_GraphicElement_set_owner(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_set_owner((GraphicElement *)self, (argc > 0 ? ((DisplayObjectContainer *)any_to_obj(argv[0])) : ((DisplayObjectContainer *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_set_owner((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(DisplayObjectContainer *, argv[0], &DisplayObjectContainer_class) : AS3_ANY_TO(DisplayObjectContainer *, ANY_UNDEF, &DisplayObjectContainer_class)));
 	return ANY_UNDEF;
 }
 
@@ -23598,7 +23598,7 @@ static Any thunk_GraphicElement_get_designLayer(void *self, int argc, const Any 
 static Any thunk_GraphicElement_set_designLayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_set_designLayer((GraphicElement *)self, (argc > 0 ? ((DesignLayer *)any_to_obj(argv[0])) : ((DesignLayer *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_set_designLayer((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(DesignLayer *, argv[0], &DesignLayer_class) : AS3_ANY_TO(DesignLayer *, ANY_UNDEF, &DesignLayer_class)));
 	return ANY_UNDEF;
 }
 
@@ -23611,7 +23611,7 @@ static Any thunk_GraphicElement_get_parent(void *self, int argc, const Any *argv
 static Any thunk_GraphicElement_parentChanged(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_parentChanged((GraphicElement *)self, (argc > 0 ? ((Group *)any_to_obj(argv[0])) : ((Group *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_parentChanged((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(Group *, argv[0], &Group_class) : AS3_ANY_TO(Group *, ANY_UNDEF, &Group_class)));
 	return ANY_UNDEF;
 }
 
@@ -23767,7 +23767,7 @@ static Any thunk_GraphicElement_get_mask(void *self, int argc, const Any *argv)
 static Any thunk_GraphicElement_set_mask(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_set_mask((GraphicElement *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_set_mask((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -24066,14 +24066,14 @@ static Any thunk_GraphicElement_get_transform(void *self, int argc, const Any *a
 static Any thunk_GraphicElement_set_transform(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_set_transform((GraphicElement *)self, (argc > 0 ? ((Transform *)any_to_obj(argv[0])) : ((Transform *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_set_transform((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(Transform *, argv[0], &Transform_class) : AS3_ANY_TO(Transform *, ANY_UNDEF, &Transform_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_GraphicElement_setTransform(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_setTransform((GraphicElement *)self, (argc > 0 ? ((Transform *)any_to_obj(argv[0])) : ((Transform *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_setTransform((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(Transform *, argv[0], &Transform_class) : AS3_ANY_TO(Transform *, ANY_UNDEF, &Transform_class)));
 	return ANY_UNDEF;
 }
 
@@ -24100,14 +24100,14 @@ static Any thunk_GraphicElement_isAIMBlendMode(void *self, int argc, const Any *
 static Any thunk_GraphicElement_transformAround(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_transformAround((GraphicElement *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : NULL), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((Vector3D *)any_to_obj(argv[3])) : NULL), (argc > 4 ? ((Vector3D *)any_to_obj(argv[4])) : NULL), (argc > 5 ? ((Vector3D *)any_to_obj(argv[5])) : NULL), (argc > 6 ? ((Vector3D *)any_to_obj(argv[6])) : NULL), (argc > 7 ? any_to_bool(argv[7]) : true));
+	GraphicElement_transformAround((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : NULL), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : NULL), (argc > 3 ? AS3_ANY_TO(Vector3D *, argv[3], &Vector3D_class) : NULL), (argc > 4 ? AS3_ANY_TO(Vector3D *, argv[4], &Vector3D_class) : NULL), (argc > 5 ? AS3_ANY_TO(Vector3D *, argv[5], &Vector3D_class) : NULL), (argc > 6 ? AS3_ANY_TO(Vector3D *, argv[6], &Vector3D_class) : NULL), (argc > 7 ? any_to_bool(argv[7]) : true));
 	return ANY_UNDEF;
 }
 
 static Any thunk_GraphicElement_transformPointToParent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_transformPointToParent((GraphicElement *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : ((Vector3D *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_transformPointToParent((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -24250,7 +24250,7 @@ static Any thunk_GraphicElement_get_displayObject(void *self, int argc, const An
 static Any thunk_GraphicElement_setDisplayObject(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_setDisplayObject((GraphicElement *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_setDisplayObject((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -24359,7 +24359,7 @@ static Any thunk_GraphicElement_get_needsDisplayObject(void *self, int argc, con
 static Any thunk_GraphicElement_setSharedDisplayObject(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(GraphicElement_setSharedDisplayObject((GraphicElement *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(GraphicElement_setSharedDisplayObject((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_GraphicElement_canShareWithPrevious(void *self, int argc, const Any *argv)
@@ -24395,7 +24395,7 @@ static Any thunk_GraphicElement_get3DSnapshot(void *self, int argc, const Any *a
 static Any thunk_GraphicElement_layer_PropertyChange(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_layer_PropertyChange((GraphicElement *)self, (argc > 0 ? ((PropertyChangeEvent *)any_to_obj(argv[0])) : ((PropertyChangeEvent *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_layer_PropertyChange((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(PropertyChangeEvent *, argv[0], &PropertyChangeEvent_class) : AS3_ANY_TO(PropertyChangeEvent *, ANY_UNDEF, &PropertyChangeEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -24660,7 +24660,7 @@ static Any thunk_GraphicElement_getLayoutMatrix3D(void *self, int argc, const An
 static Any thunk_GraphicElement_setLayoutMatrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_setLayoutMatrix3D((GraphicElement *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF)));
+	GraphicElement_setLayoutMatrix3D((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -24686,7 +24686,7 @@ static Any thunk_GraphicElement_getStrokeExtents(void *self, int argc, const Any
 static Any thunk_GraphicElement_filterChangedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicElement_filterChangedHandler((GraphicElement *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	GraphicElement_filterChangedHandler((GraphicElement *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -25102,7 +25102,7 @@ static Any thunk_Graphics_drawGraphicsData(void *self, int argc, const Any *argv
 static Any thunk_Graphics_copyFrom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Graphics_copyFrom((Graphics *)self, (argc > 0 ? ((Graphics *)any_to_obj(argv[0])) : ((Graphics *)any_to_obj(ANY_UNDEF))));
+	Graphics_copyFrom((Graphics *)self, (argc > 0 ? AS3_ANY_TO(Graphics *, argv[0], &Graphics_class) : AS3_ANY_TO(Graphics *, ANY_UNDEF, &Graphics_class)));
 	return ANY_UNDEF;
 }
 
@@ -25304,14 +25304,14 @@ static const As3MethodInfo methods_GraphicsStroke[] = {
 static Any thunk_GraphicsUtil_drawRoundRectComplex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicsUtil_drawRoundRectComplex((argc > 0 ? ((Graphics *)any_to_obj(argv[0])) : ((Graphics *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? any_to_num(argv[5]) : any_to_num(ANY_UNDEF)), (argc > 6 ? any_to_num(argv[6]) : any_to_num(ANY_UNDEF)), (argc > 7 ? any_to_num(argv[7]) : any_to_num(ANY_UNDEF)), (argc > 8 ? any_to_num(argv[8]) : any_to_num(ANY_UNDEF)));
+	GraphicsUtil_drawRoundRectComplex((argc > 0 ? AS3_ANY_TO(Graphics *, argv[0], &Graphics_class) : AS3_ANY_TO(Graphics *, ANY_UNDEF, &Graphics_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? any_to_num(argv[5]) : any_to_num(ANY_UNDEF)), (argc > 6 ? any_to_num(argv[6]) : any_to_num(ANY_UNDEF)), (argc > 7 ? any_to_num(argv[7]) : any_to_num(ANY_UNDEF)), (argc > 8 ? any_to_num(argv[8]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_GraphicsUtil_drawRoundRectComplex2(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GraphicsUtil_drawRoundRectComplex2((argc > 0 ? ((Graphics *)any_to_obj(argv[0])) : ((Graphics *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? any_to_num(argv[5]) : any_to_num(ANY_UNDEF)), (argc > 6 ? any_to_num(argv[6]) : any_to_num(ANY_UNDEF)), (argc > 7 ? any_to_num(argv[7]) : any_to_num(ANY_UNDEF)), (argc > 8 ? any_to_num(argv[8]) : any_to_num(ANY_UNDEF)), (argc > 9 ? any_to_num(argv[9]) : any_to_num(ANY_UNDEF)), (argc > 10 ? any_to_num(argv[10]) : any_to_num(ANY_UNDEF)), (argc > 11 ? any_to_num(argv[11]) : any_to_num(ANY_UNDEF)), (argc > 12 ? any_to_num(argv[12]) : any_to_num(ANY_UNDEF)), (argc > 13 ? any_to_num(argv[13]) : any_to_num(ANY_UNDEF)), (argc > 14 ? any_to_num(argv[14]) : any_to_num(ANY_UNDEF)));
+	GraphicsUtil_drawRoundRectComplex2((argc > 0 ? AS3_ANY_TO(Graphics *, argv[0], &Graphics_class) : AS3_ANY_TO(Graphics *, ANY_UNDEF, &Graphics_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? any_to_num(argv[5]) : any_to_num(ANY_UNDEF)), (argc > 6 ? any_to_num(argv[6]) : any_to_num(ANY_UNDEF)), (argc > 7 ? any_to_num(argv[7]) : any_to_num(ANY_UNDEF)), (argc > 8 ? any_to_num(argv[8]) : any_to_num(ANY_UNDEF)), (argc > 9 ? any_to_num(argv[9]) : any_to_num(ANY_UNDEF)), (argc > 10 ? any_to_num(argv[10]) : any_to_num(ANY_UNDEF)), (argc > 11 ? any_to_num(argv[11]) : any_to_num(ANY_UNDEF)), (argc > 12 ? any_to_num(argv[12]) : any_to_num(ANY_UNDEF)), (argc > 13 ? any_to_num(argv[13]) : any_to_num(ANY_UNDEF)), (argc > 14 ? any_to_num(argv[14]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -25332,7 +25332,7 @@ static const As3MethodInfo methods_GraphicsUtil[] = {
 static Any thunk_Grass_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Grass_touch((Grass *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Grass_touch((Grass *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -25370,7 +25370,7 @@ static const As3MethodInfo methods_Grass[] = {
 static Any thunk_GravJump_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GravJump_touch((GravJump *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	GravJump_touch((GravJump *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -25416,7 +25416,7 @@ static const As3MethodInfo methods_GravJump[] = {
 static Any thunk_GravityShock_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GravityShock_touch((GravityShock *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	GravityShock_touch((GravityShock *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -25800,14 +25800,14 @@ static Any thunk_Group_assignDisplayObjectTo(void *self, int argc, const Any *ar
 static Any thunk_Group_invalidateAfterAssignment(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Group_invalidateAfterAssignment((Group *)self, (argc > 0 ? ((void *)any_to_obj(argv[0])) : ((void *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? ((DisplayObject *)any_to_obj(argv[2])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	Group_invalidateAfterAssignment((Group *)self, (argc > 0 ? ((void *)any_to_obj(argv[0])) : ((void *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? AS3_ANY_TO(DisplayObject *, argv[2], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Group_addDisplayObjectToDisplayList(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Group_addDisplayObjectToDisplayList((Group *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : (-1)));
+	Group_addDisplayObjectToDisplayList((Group *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : (-1)));
 	return ANY_UNDEF;
 }
 
@@ -25842,19 +25842,19 @@ static Any thunk_Group_invalidateGraphicElementSharing(void *self, int argc, con
 static Any thunk_Group_addChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Group_addChild((Group *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Group_addChild((Group *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_Group_addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Group_addChildAt((Group *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(Group_addChildAt((Group *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_Group_removeChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Group_removeChild((Group *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Group_removeChild((Group *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_Group_removeChildAt(void *self, int argc, const Any *argv)
@@ -25866,14 +25866,14 @@ static Any thunk_Group_removeChildAt(void *self, int argc, const Any *argv)
 static Any thunk_Group_setChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Group_setChildIndex((Group *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	Group_setChildIndex((Group *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Group_swapChildren(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Group_swapChildren((Group *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((DisplayObject *)any_to_obj(argv[1])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	Group_swapChildren((Group *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_ANY_TO(DisplayObject *, argv[1], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -26046,14 +26046,14 @@ static Any thunk_GroupBase_get_layout(void *self, int argc, const Any *argv)
 static Any thunk_GroupBase_set_layout(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GroupBase_set_layout((GroupBase *)self, (argc > 0 ? ((LayoutBase *)any_to_obj(argv[0])) : ((LayoutBase *)any_to_obj(ANY_UNDEF))));
+	GroupBase_set_layout((GroupBase *)self, (argc > 0 ? AS3_ANY_TO(LayoutBase *, argv[0], &LayoutBase_class) : AS3_ANY_TO(LayoutBase *, ANY_UNDEF, &LayoutBase_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_GroupBase_redispatchLayoutEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GroupBase_redispatchLayoutEvent((GroupBase *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	GroupBase_redispatchLayoutEvent((GroupBase *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -26131,14 +26131,14 @@ static Any thunk_GroupBase_get_overlay(void *self, int argc, const Any *argv)
 static Any thunk_GroupBase_overlay_objectAdd(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GroupBase_overlay_objectAdd((GroupBase *)self, (argc > 0 ? ((DisplayLayerObjectExistenceEvent *)any_to_obj(argv[0])) : ((DisplayLayerObjectExistenceEvent *)any_to_obj(ANY_UNDEF))));
+	GroupBase_overlay_objectAdd((GroupBase *)self, (argc > 0 ? AS3_ANY_TO(DisplayLayerObjectExistenceEvent *, argv[0], &DisplayLayerObjectExistenceEvent_class) : AS3_ANY_TO(DisplayLayerObjectExistenceEvent *, ANY_UNDEF, &DisplayLayerObjectExistenceEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_GroupBase_overlay_objectRemove(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GroupBase_overlay_objectRemove((GroupBase *)self, (argc > 0 ? ((DisplayLayerObjectExistenceEvent *)any_to_obj(argv[0])) : ((DisplayLayerObjectExistenceEvent *)any_to_obj(ANY_UNDEF))));
+	GroupBase_overlay_objectRemove((GroupBase *)self, (argc > 0 ? AS3_ANY_TO(DisplayLayerObjectExistenceEvent *, argv[0], &DisplayLayerObjectExistenceEvent_class) : AS3_ANY_TO(DisplayLayerObjectExistenceEvent *, ANY_UNDEF, &DisplayLayerObjectExistenceEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -26378,7 +26378,7 @@ static Any thunk_GroupBase_get_focusPane(void *self, int argc, const Any *argv)
 static Any thunk_GroupBase_set_focusPane(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GroupBase_set_focusPane((GroupBase *)self, (argc > 0 ? ((Sprite *)any_to_obj(argv[0])) : ((Sprite *)any_to_obj(ANY_UNDEF))));
+	GroupBase_set_focusPane((GroupBase *)self, (argc > 0 ? AS3_ANY_TO(Sprite *, argv[0], &Sprite_class) : AS3_ANY_TO(Sprite *, ANY_UNDEF, &Sprite_class)));
 	return ANY_UNDEF;
 }
 
@@ -26415,7 +26415,7 @@ static Any thunk_GroupBase_get_mask(void *self, int argc, const Any *argv)
 static Any thunk_GroupBase_set_mask(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	GroupBase_set_mask((GroupBase *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	GroupBase_set_mask((GroupBase *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -26584,7 +26584,7 @@ static const As3MethodInfo methods_GroupBase[] = {
 static Any thunk_Gun1_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Gun1_touch((Gun1 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Gun1_touch((Gun1 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -26615,7 +26615,7 @@ static const As3MethodInfo methods_Gun1[] = {
 static Any thunk_Gun2_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Gun2_touch((Gun2 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Gun2_touch((Gun2 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -26646,7 +26646,7 @@ static const As3MethodInfo methods_Gun2[] = {
 static Any thunk_Gun3_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Gun3_touch((Gun3 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Gun3_touch((Gun3 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -26701,7 +26701,7 @@ static const As3MethodInfo methods_HTTPStatusEvent[] = {
 static Any thunk_HeartContainer_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	HeartContainer_touch((HeartContainer *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	HeartContainer_touch((HeartContainer *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -26739,14 +26739,14 @@ static Any thunk_HeartHud_destroy(void *self, int argc, const Any *argv)
 static Any thunk_HeartHud_setMaxHp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	HeartHud_setMaxHp((HeartHud *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? ((Player *)any_to_obj(argv[1])) : NULL));
+	HeartHud_setMaxHp((HeartHud *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(Player *, argv[1], &Player_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_HeartHud_setCurHp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	HeartHud_setCurHp((HeartHud *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? ((Player *)any_to_obj(argv[1])) : NULL));
+	HeartHud_setCurHp((HeartHud *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(Player *, argv[1], &Player_class) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -26807,7 +26807,7 @@ static const As3MethodInfo methods_HeartHudSingle[] = {
 static Any thunk_HelixFragment_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	HelixFragment_touch((HelixFragment *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	HelixFragment_touch((HelixFragment *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -26853,7 +26853,7 @@ static const As3MethodInfo methods_HelixHud[] = {
 static Any thunk_HiJump_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	HiJump_touch((HiJump *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	HiJump_touch((HiJump *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -26991,7 +26991,7 @@ static const As3MethodInfo methods_IOErrorEvent[] = {
 static Any thunk_IceSnail_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	IceSnail_touch((IceSnail *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	IceSnail_touch((IceSnail *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -27022,7 +27022,7 @@ static const As3MethodInfo methods_IceSnail[] = {
 static Any thunk_IceSpike_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	IceSpike_touch((IceSpike *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	IceSpike_touch((IceSpike *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -27054,7 +27054,7 @@ static const As3MethodInfo methods_IceSpike[] = {
 static Any thunk_IceSpikeLeft_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	IceSpikeLeft_touch((IceSpikeLeft *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	IceSpikeLeft_touch((IceSpikeLeft *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -27086,7 +27086,7 @@ static const As3MethodInfo methods_IceSpikeLeft[] = {
 static Any thunk_IceSpikeTop_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	IceSpikeTop_touch((IceSpikeTop *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	IceSpikeTop_touch((IceSpikeTop *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -27502,7 +27502,7 @@ static const As3MethodInfo methods_InvalidatingSprite[] = {
 static Any thunk_Item_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Item_touch((Item *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Item_touch((Item *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -28128,7 +28128,7 @@ static Any thunk_JayIsGames_hide(void *self, int argc, const Any *argv)
 static Any thunk_JayIsGames_onMouseUp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	JayIsGames_onMouseUp((JayIsGames *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	JayIsGames_onMouseUp((JayIsGames *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -28442,7 +28442,7 @@ static Any thunk_LayoutBase_get_target(void *self, int argc, const Any *argv)
 static Any thunk_LayoutBase_set_target(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	LayoutBase_set_target((LayoutBase *)self, (argc > 0 ? ((GroupBase *)any_to_obj(argv[0])) : ((GroupBase *)any_to_obj(ANY_UNDEF))));
+	LayoutBase_set_target((LayoutBase *)self, (argc > 0 ? AS3_ANY_TO(GroupBase *, argv[0], &GroupBase_class) : AS3_ANY_TO(GroupBase *, ANY_UNDEF, &GroupBase_class)));
 	return ANY_UNDEF;
 }
 
@@ -28527,7 +28527,7 @@ static Any thunk_LayoutBase_get_dropIndicator(void *self, int argc, const Any *a
 static Any thunk_LayoutBase_set_dropIndicator(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	LayoutBase_set_dropIndicator((LayoutBase *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	LayoutBase_set_dropIndicator((LayoutBase *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -28642,13 +28642,13 @@ static Any thunk_LayoutBase_getScrollPositionDeltaToElementHelper(void *self, in
 static Any thunk_LayoutBase_calculateDropLocation(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(LayoutBase_calculateDropLocation((LayoutBase *)self, (argc > 0 ? ((DragEvent *)any_to_obj(argv[0])) : ((DragEvent *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(LayoutBase_calculateDropLocation((LayoutBase *)self, (argc > 0 ? AS3_ANY_TO(DragEvent *, argv[0], &DragEvent_class) : AS3_ANY_TO(DragEvent *, ANY_UNDEF, &DragEvent_class))));
 }
 
 static Any thunk_LayoutBase_showDropIndicator(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	LayoutBase_showDropIndicator((LayoutBase *)self, (argc > 0 ? ((DropLocation *)any_to_obj(argv[0])) : ((DropLocation *)any_to_obj(ANY_UNDEF))));
+	LayoutBase_showDropIndicator((LayoutBase *)self, (argc > 0 ? AS3_ANY_TO(DropLocation *, argv[0], &DropLocation_class) : AS3_ANY_TO(DropLocation *, ANY_UNDEF, &DropLocation_class)));
 	return ANY_UNDEF;
 }
 
@@ -28668,13 +28668,13 @@ static Any thunk_LayoutBase_calculateDropIndex(void *self, int argc, const Any *
 static Any thunk_LayoutBase_calculateDropIndicatorBounds(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_rect(LayoutBase_calculateDropIndicatorBounds((LayoutBase *)self, (argc > 0 ? ((DropLocation *)any_to_obj(argv[0])) : ((DropLocation *)any_to_obj(ANY_UNDEF)))));
+	return any_rect(LayoutBase_calculateDropIndicatorBounds((LayoutBase *)self, (argc > 0 ? AS3_ANY_TO(DropLocation *, argv[0], &DropLocation_class) : AS3_ANY_TO(DropLocation *, ANY_UNDEF, &DropLocation_class))));
 }
 
 static Any thunk_LayoutBase_calculateDragScrollDelta(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_point(LayoutBase_calculateDragScrollDelta((LayoutBase *)self, (argc > 0 ? ((DropLocation *)any_to_obj(argv[0])) : ((DropLocation *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+	return any_point(LayoutBase_calculateDragScrollDelta((LayoutBase *)self, (argc > 0 ? AS3_ANY_TO(DropLocation *, argv[0], &DropLocation_class) : AS3_ANY_TO(DropLocation *, ANY_UNDEF, &DropLocation_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
 }
 
 static Any thunk_LayoutBase_dragScrollingInProgress(void *self, int argc, const Any *argv)
@@ -28693,7 +28693,7 @@ static Any thunk_LayoutBase_startDragScrolling(void *self, int argc, const Any *
 static Any thunk_LayoutBase_dragScroll(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	LayoutBase_dragScroll((LayoutBase *)self, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	LayoutBase_dragScroll((LayoutBase *)self, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -29090,7 +29090,7 @@ static Any thunk_LayoutManager_isInvalid(void *self, int argc, const Any *argv)
 static Any thunk_LayoutManager_waitAFrame(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	LayoutManager_waitAFrame((LayoutManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	LayoutManager_waitAFrame((LayoutManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -29104,7 +29104,7 @@ static Any thunk_LayoutManager_attachListeners(void *self, int argc, const Any *
 static Any thunk_LayoutManager_doPhasedInstantiationCallback(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	LayoutManager_doPhasedInstantiationCallback((LayoutManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	LayoutManager_doPhasedInstantiationCallback((LayoutManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -29230,7 +29230,7 @@ static Any thunk_Loader_failSoon(void *self, int argc, const Any *argv)
 static Any thunk_Loader_load(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Loader_load((Loader *)self, (argc > 0 ? ((URLRequest *)any_to_obj(argv[0])) : ((URLRequest *)any_to_obj(ANY_UNDEF))), (argc > 1 ? argv[1] : any_obj(NULL)));
+	Loader_load((Loader *)self, (argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : AS3_ANY_TO(URLRequest *, ANY_UNDEF, &URLRequest_class)), (argc > 1 ? argv[1] : any_obj(NULL)));
 	return ANY_UNDEF;
 }
 
@@ -29274,7 +29274,7 @@ static Any thunk_Loader_swfFrames(void *self, int argc, const Any *argv)
 static Any thunk_Loader_finish(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Loader_finish((Loader *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : NULL));
+	Loader_finish((Loader *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -29335,7 +29335,7 @@ static const As3MethodInfo methods_Loader[] = {
 static Any thunk_LoaderContext_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(LoaderContext_new((argc > 0 ? any_to_bool(argv[0]) : false), (argc > 1 ? ((ApplicationDomain *)any_to_obj(argv[1])) : NULL), (argc > 2 ? argv[2] : any_obj(NULL))));
+	return any_obj(LoaderContext_new((argc > 0 ? any_to_bool(argv[0]) : false), (argc > 1 ? AS3_ANY_TO(ApplicationDomain *, argv[1], &ApplicationDomain_class) : NULL), (argc > 2 ? argv[2] : any_obj(NULL))));
 }
 
 static const As3FieldInfo fields_LoaderContext[] = {
@@ -29385,7 +29385,7 @@ static const As3MethodInfo methods_LoaderInfo[] = {
 static Any thunk_LoaderUtil_normalizeURL(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_str(LoaderUtil_normalizeURL((argc > 0 ? ((LoaderInfo *)any_to_obj(argv[0])) : ((LoaderInfo *)any_to_obj(ANY_UNDEF)))));
+	return any_str(LoaderUtil_normalizeURL((argc > 0 ? AS3_ANY_TO(LoaderInfo *, argv[0], &LoaderInfo_class) : AS3_ANY_TO(LoaderInfo *, ANY_UNDEF, &LoaderInfo_class))));
 }
 
 static Any thunk_LoaderUtil_createAbsoluteURL(void *self, int argc, const Any *argv)
@@ -29520,13 +29520,13 @@ static Any thunk_LocaleID_toString(void *self, int argc, const Any *argv)
 static Any thunk_LocaleID_equals(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(LocaleID_equals((LocaleID *)self, (argc > 0 ? ((LocaleID *)any_to_obj(argv[0])) : ((LocaleID *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(LocaleID_equals((LocaleID *)self, (argc > 0 ? AS3_ANY_TO(LocaleID *, argv[0], &LocaleID_class) : AS3_ANY_TO(LocaleID *, ANY_UNDEF, &LocaleID_class))));
 }
 
 static Any thunk_LocaleID_isSiblingOf(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(LocaleID_isSiblingOf((LocaleID *)self, (argc > 0 ? ((LocaleID *)any_to_obj(argv[0])) : ((LocaleID *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(LocaleID_isSiblingOf((LocaleID *)self, (argc > 0 ? AS3_ANY_TO(LocaleID *, argv[0], &LocaleID_class) : AS3_ANY_TO(LocaleID *, ANY_UNDEF, &LocaleID_class))));
 }
 
 static Any thunk_LocaleID_transformToParent(void *self, int argc, const Any *argv)
@@ -30721,21 +30721,21 @@ static const As3MethodInfo methods_MaskType[] = {
 static Any thunk_MaskUtil_applyLuminositySettings(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	MaskUtil_applyLuminositySettings((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF)), (argc > 3 ? any_to_bool(argv[3]) : any_to_bool(ANY_UNDEF)));
+	MaskUtil_applyLuminositySettings((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF)), (argc > 3 ? any_to_bool(argv[3]) : any_to_bool(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_MaskUtil_applyMask(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	MaskUtil_applyMask((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((DisplayObjectContainer *)any_to_obj(argv[1])) : ((DisplayObjectContainer *)any_to_obj(ANY_UNDEF))));
+	MaskUtil_applyMask((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_ANY_TO(DisplayObjectContainer *, argv[1], &DisplayObjectContainer_class) : AS3_ANY_TO(DisplayObjectContainer *, ANY_UNDEF, &DisplayObjectContainer_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_MaskUtil_applyMaskType(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	MaskUtil_applyMaskType((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF)), (argc > 3 ? any_to_bool(argv[3]) : any_to_bool(ANY_UNDEF)), (argc > 4 ? ((DisplayObject *)any_to_obj(argv[4])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	MaskUtil_applyMaskType((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF)), (argc > 3 ? any_to_bool(argv[3]) : any_to_bool(ANY_UNDEF)), (argc > 4 ? AS3_ANY_TO(DisplayObject *, argv[4], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -30783,7 +30783,7 @@ static Any thunk_Matrix3D_get_position(void *self, int argc, const Any *argv)
 static Any thunk_Matrix3D_set_position(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Matrix3D_set_position((Matrix3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))));
+	Matrix3D_set_position((Matrix3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -30809,7 +30809,7 @@ static Any thunk_Matrix3D_clone(void *self, int argc, const Any *argv)
 static Any thunk_Matrix3D_copyFrom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Matrix3D_copyFrom((Matrix3D *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))));
+	Matrix3D_copyFrom((Matrix3D *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -30836,14 +30836,14 @@ static Any thunk_Matrix3D_mul(void *self, int argc, const Any *argv)
 static Any thunk_Matrix3D_append(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Matrix3D_append((Matrix3D *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))));
+	Matrix3D_append((Matrix3D *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Matrix3D_prepend(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Matrix3D_prepend((Matrix3D *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))));
+	Matrix3D_prepend((Matrix3D *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -30862,7 +30862,7 @@ static Any thunk_Matrix3D_scaling(void *self, int argc, const Any *argv)
 static Any thunk_Matrix3D_rotation(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Matrix3D_rotation((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Matrix3D_rotation((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Matrix3D_appendTranslation(void *self, int argc, const Any *argv)
@@ -30896,34 +30896,34 @@ static Any thunk_Matrix3D_prependScale(void *self, int argc, const Any *argv)
 static Any thunk_Matrix3D_appendRotation(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Matrix3D_appendRotation((Matrix3D *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : NULL));
+	Matrix3D_appendRotation((Matrix3D *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Matrix3D_prependRotation(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Matrix3D_prependRotation((Matrix3D *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : NULL));
+	Matrix3D_prependRotation((Matrix3D *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Matrix3D_pointAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Matrix3D_pointAt((Matrix3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : NULL));
+	Matrix3D_pointAt((Matrix3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Matrix3D_transformVector(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Matrix3D_transformVector((Matrix3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Matrix3D_transformVector((Matrix3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Matrix3D_deltaTransformVector(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Matrix3D_deltaTransformVector((Matrix3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Matrix3D_deltaTransformVector((Matrix3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Matrix3D_transformVectors(void *self, int argc, const Any *argv)
@@ -31044,7 +31044,7 @@ static Any thunk_MatrixUtil_transformBounds(void *self, int argc, const Any *arg
 static Any thunk_MatrixUtil_projectBounds(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_rect(MatrixUtil_projectBounds((argc > 0 ? ((Rectangle *)any_to_obj(argv[0])) : ((Rectangle *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Matrix3D *)any_to_obj(argv[1])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((PerspectiveProjection *)any_to_obj(argv[2])) : ((PerspectiveProjection *)any_to_obj(ANY_UNDEF)))));
+	return any_rect(MatrixUtil_projectBounds((argc > 0 ? ((Rectangle *)any_to_obj(argv[0])) : ((Rectangle *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(Matrix3D *, argv[1], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 2 ? AS3_ANY_TO(PerspectiveProjection *, argv[2], &PerspectiveProjection_class) : AS3_ANY_TO(PerspectiveProjection *, ANY_UNDEF, &PerspectiveProjection_class))));
 }
 
 static Any thunk_MatrixUtil_isDeltaIdentity(void *self, int argc, const Any *argv)
@@ -31092,7 +31092,7 @@ static Any thunk_MatrixUtil_isEqual(void *self, int argc, const Any *argv)
 static Any thunk_MatrixUtil_isEqual3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(MatrixUtil_isEqual3D((argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Matrix3D *)any_to_obj(argv[1])) : ((Matrix3D *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(MatrixUtil_isEqual3D((argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? AS3_ANY_TO(Matrix3D *, argv[1], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class))));
 }
 
 static Any thunk_MatrixUtil_solveSystem(void *self, int argc, const Any *argv)
@@ -31104,19 +31104,19 @@ static Any thunk_MatrixUtil_solveSystem(void *self, int argc, const Any *argv)
 static Any thunk_MatrixUtil_getConcatenatedMatrix(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_raw(MatrixUtil_getConcatenatedMatrix((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_raw(MatrixUtil_getConcatenatedMatrix((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_MatrixUtil_getConcatenatedComputedMatrix(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_raw(MatrixUtil_getConcatenatedComputedMatrix((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_raw(MatrixUtil_getConcatenatedComputedMatrix((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_MatrixUtil_getConcatenatedMatrixHelper(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_raw(MatrixUtil_getConcatenatedMatrixHelper((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF))));
+	return any_raw(MatrixUtil_getConcatenatedMatrixHelper((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF))));
 }
 
 static Any thunk_MatrixUtil_new(void *self, int argc, const Any *argv)
@@ -31260,21 +31260,21 @@ static Any thunk_Medal_getDifficulty(void *self, int argc, const Any *argv)
 static Any thunk_Medal_onIconLoaderInit(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Medal_onIconLoaderInit((Medal *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	Medal_onIconLoaderInit((Medal *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Medal_onIconLoaderError(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Medal_onIconLoaderError((Medal *)self, (argc > 0 ? ((IOErrorEvent *)any_to_obj(argv[0])) : ((IOErrorEvent *)any_to_obj(ANY_UNDEF))));
+	Medal_onIconLoaderError((Medal *)self, (argc > 0 ? AS3_ANY_TO(IOErrorEvent *, argv[0], &IOErrorEvent_class) : AS3_ANY_TO(IOErrorEvent *, ANY_UNDEF, &IOErrorEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Medal_onIconLoaderComplete(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Medal_onIconLoaderComplete((Medal *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	Medal_onIconLoaderComplete((Medal *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -31356,14 +31356,14 @@ static Any thunk_MedalPopup_set_popupTime(void *self, int argc, const Any *argv)
 static Any thunk_MedalPopup_enterFrameHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	MedalPopup_enterFrameHandler((MedalPopup *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	MedalPopup_enterFrameHandler((MedalPopup *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_MedalPopup_onMedalUnlocked(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	MedalPopup_onMedalUnlocked((MedalPopup *)self, (argc > 0 ? ((APIEvent *)any_to_obj(argv[0])) : ((APIEvent *)any_to_obj(ANY_UNDEF))));
+	MedalPopup_onMedalUnlocked((MedalPopup *)self, (argc > 0 ? AS3_ANY_TO(APIEvent *, argv[0], &APIEvent_class) : AS3_ANY_TO(APIEvent *, ANY_UNDEF, &APIEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -31377,7 +31377,7 @@ static Any thunk_MedalPopup_showMedalInfo(void *self, int argc, const Any *argv)
 static Any thunk_MedalPopup_timerHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	MedalPopup_timerHandler((MedalPopup *)self, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	MedalPopup_timerHandler((MedalPopup *)self, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -31806,14 +31806,14 @@ static Any thunk_ModuleInfo_get_url(void *self, int argc, const Any *argv)
 static Any thunk_ModuleInfo_load(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_load((ModuleInfo *)self, (argc > 0 ? ((ApplicationDomain *)any_to_obj(argv[0])) : NULL), (argc > 1 ? ((SecurityDomain *)any_to_obj(argv[1])) : NULL), (argc > 2 ? ((As3Bytes *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((void *)any_to_obj(argv[3])) : NULL));
+	ModuleInfo_load((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(ApplicationDomain *, argv[0], &ApplicationDomain_class) : NULL), (argc > 1 ? AS3_ANY_TO(SecurityDomain *, argv[1], &SecurityDomain_class) : NULL), (argc > 2 ? ((As3Bytes *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((void *)any_to_obj(argv[3])) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ModuleInfo_loadBytes(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_loadBytes((ModuleInfo *)self, (argc > 0 ? ((ApplicationDomain *)any_to_obj(argv[0])) : ((ApplicationDomain *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3Bytes *)any_to_obj(argv[1])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))));
+	ModuleInfo_loadBytes((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(ApplicationDomain *, argv[0], &ApplicationDomain_class) : AS3_ANY_TO(ApplicationDomain *, ANY_UNDEF, &ApplicationDomain_class)), (argc > 1 ? ((As3Bytes *)any_to_obj(argv[1])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -31869,49 +31869,49 @@ static Any thunk_ModuleInfo_removeReference(void *self, int argc, const Any *arg
 static Any thunk_ModuleInfo_initHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_initHandler((ModuleInfo *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	ModuleInfo_initHandler((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ModuleInfo_progressHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_progressHandler((ModuleInfo *)self, (argc > 0 ? ((ProgressEvent *)any_to_obj(argv[0])) : ((ProgressEvent *)any_to_obj(ANY_UNDEF))));
+	ModuleInfo_progressHandler((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(ProgressEvent *, argv[0], &ProgressEvent_class) : AS3_ANY_TO(ProgressEvent *, ANY_UNDEF, &ProgressEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ModuleInfo_completeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_completeHandler((ModuleInfo *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	ModuleInfo_completeHandler((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ModuleInfo_errorHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_errorHandler((ModuleInfo *)self, (argc > 0 ? ((ErrorEvent *)any_to_obj(argv[0])) : ((ErrorEvent *)any_to_obj(ANY_UNDEF))));
+	ModuleInfo_errorHandler((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(ErrorEvent *, argv[0], &ErrorEvent_class) : AS3_ANY_TO(ErrorEvent *, ANY_UNDEF, &ErrorEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ModuleInfo_getFlexModuleFactoryRequestHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_getFlexModuleFactoryRequestHandler((ModuleInfo *)self, (argc > 0 ? ((Request *)any_to_obj(argv[0])) : ((Request *)any_to_obj(ANY_UNDEF))));
+	ModuleInfo_getFlexModuleFactoryRequestHandler((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(Request *, argv[0], &Request_class) : AS3_ANY_TO(Request *, ANY_UNDEF, &Request_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ModuleInfo_readyHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_readyHandler((ModuleInfo *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	ModuleInfo_readyHandler((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ModuleInfo_moduleErrorHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfo_moduleErrorHandler((ModuleInfo *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	ModuleInfo_moduleErrorHandler((ModuleInfo *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -32019,7 +32019,7 @@ static Any thunk_ModuleInfoProxy_publish(void *self, int argc, const Any *argv)
 static Any thunk_ModuleInfoProxy_load(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfoProxy_load((ModuleInfoProxy *)self, (argc > 0 ? ((ApplicationDomain *)any_to_obj(argv[0])) : NULL), (argc > 1 ? ((SecurityDomain *)any_to_obj(argv[1])) : NULL), (argc > 2 ? ((As3Bytes *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((void *)any_to_obj(argv[3])) : NULL));
+	ModuleInfoProxy_load((ModuleInfoProxy *)self, (argc > 0 ? AS3_ANY_TO(ApplicationDomain *, argv[0], &ApplicationDomain_class) : NULL), (argc > 1 ? AS3_ANY_TO(SecurityDomain *, argv[1], &SecurityDomain_class) : NULL), (argc > 2 ? ((As3Bytes *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((void *)any_to_obj(argv[3])) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -32040,14 +32040,14 @@ static Any thunk_ModuleInfoProxy_unload(void *self, int argc, const Any *argv)
 static Any thunk_ModuleInfoProxy_moduleEventHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ModuleInfoProxy_moduleEventHandler((ModuleInfoProxy *)self, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	ModuleInfoProxy_moduleEventHandler((ModuleInfoProxy *)self, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ModuleInfoProxy_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ModuleInfoProxy_new((argc > 0 ? ((ModuleInfo *)any_to_obj(argv[0])) : ((ModuleInfo *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(ModuleInfoProxy_new((argc > 0 ? AS3_ANY_TO(ModuleInfo *, argv[0], &ModuleInfo_class) : AS3_ANY_TO(ModuleInfo *, ANY_UNDEF, &ModuleInfo_class))));
 }
 
 static const As3FieldInfo fields_ModuleInfoProxy[] = {
@@ -32396,7 +32396,7 @@ static const As3MethodInfo methods_MovieClip[] = {
 static Any thunk_Muck_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Muck_touch((Muck *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Muck_touch((Muck *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -32652,7 +32652,7 @@ static Any thunk_NameUtil_createUniqueName(void *self, int argc, const Any *argv
 static Any thunk_NameUtil_displayObjectToString(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_str(NameUtil_displayObjectToString((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_str(NameUtil_displayObjectToString((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_NameUtil_getUnqualifiedClassName(void *self, int argc, const Any *argv)
@@ -32854,7 +32854,7 @@ static const As3MethodInfo methods_Nom[] = {
 static Any thunk_Npc_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Npc_touch((Npc *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Npc_touch((Npc *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -32891,7 +32891,7 @@ static Any thunk_ObjectProxy_get_type(void *self, int argc, const Any *argv)
 static Any thunk_ObjectProxy_set_type(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ObjectProxy_set_type((ObjectProxy *)self, (argc > 0 ? ((QName *)any_to_obj(argv[0])) : ((QName *)any_to_obj(ANY_UNDEF))));
+	ObjectProxy_set_type((ObjectProxy *)self, (argc > 0 ? AS3_ANY_TO(QName *, argv[0], &QName_class) : AS3_ANY_TO(QName *, ANY_UNDEF, &QName_class)));
 	return ANY_UNDEF;
 }
 
@@ -32994,7 +32994,7 @@ static Any thunk_ObjectProxy_removeEventListener(void *self, int argc, const Any
 static Any thunk_ObjectProxy_dispatchEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(ObjectProxy_dispatchEvent((ObjectProxy *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(ObjectProxy_dispatchEvent((ObjectProxy *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class))));
 }
 
 static Any thunk_ObjectProxy_hasEventListener(void *self, int argc, const Any *argv)
@@ -33012,7 +33012,7 @@ static Any thunk_ObjectProxy_willTrigger(void *self, int argc, const Any *argv)
 static Any thunk_ObjectProxy_propertyChangeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ObjectProxy_propertyChangeHandler((ObjectProxy *)self, (argc > 0 ? ((PropertyChangeEvent *)any_to_obj(argv[0])) : ((PropertyChangeEvent *)any_to_obj(ANY_UNDEF))));
+	ObjectProxy_propertyChangeHandler((ObjectProxy *)self, (argc > 0 ? AS3_ANY_TO(PropertyChangeEvent *, argv[0], &PropertyChangeEvent_class) : AS3_ANY_TO(PropertyChangeEvent *, ANY_UNDEF, &PropertyChangeEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -33111,7 +33111,7 @@ static Any thunk_ObjectUtil_stringCompare(void *self, int argc, const Any *argv)
 static Any thunk_ObjectUtil_dateCompare(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(ObjectUtil_dateCompare((argc > 0 ? ((Date *)any_to_obj(argv[0])) : ((Date *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Date *)any_to_obj(argv[1])) : ((Date *)any_to_obj(ANY_UNDEF)))));
+	return any_num(ObjectUtil_dateCompare((argc > 0 ? AS3_ANY_TO(Date *, argv[0], &Date_class) : AS3_ANY_TO(Date *, ANY_UNDEF, &Date_class)), (argc > 1 ? AS3_ANY_TO(Date *, argv[1], &Date_class) : AS3_ANY_TO(Date *, ANY_UNDEF, &Date_class))));
 }
 
 static Any thunk_ObjectUtil_toString(void *self, int argc, const Any *argv)
@@ -33245,7 +33245,7 @@ static Any thunk_OnDemandEventDispatcher_addEventListener(void *self, int argc, 
 static Any thunk_OnDemandEventDispatcher_dispatchEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(OnDemandEventDispatcher_dispatchEvent((OnDemandEventDispatcher *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(OnDemandEventDispatcher_dispatchEvent((OnDemandEventDispatcher *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class))));
 }
 
 static Any thunk_OnDemandEventDispatcher_hasEventListener(void *self, int argc, const Any *argv)
@@ -33474,7 +33474,7 @@ static const As3MethodInfo methods_PerspectiveProjection[] = {
 static Any thunk_Platform4_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Platform4_hitBottom((Platform4 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Platform4_hitBottom((Platform4 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -33495,7 +33495,7 @@ static Any thunk_Platform4_triggerAi2(void *self, int argc, const Any *argv)
 static Any thunk_Platform4_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Platform4_touch((Platform4 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Platform4_touch((Platform4 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -33547,7 +33547,7 @@ static const As3MethodInfo methods_Platform4[] = {
 static Any thunk_Platform4b_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Platform4b_hitBottom((Platform4b *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Platform4b_hitBottom((Platform4b *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -33568,7 +33568,7 @@ static Any thunk_Platform4b_triggerAi2(void *self, int argc, const Any *argv)
 static Any thunk_Platform4b_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Platform4b_touch((Platform4b *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Platform4b_touch((Platform4b *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -33620,7 +33620,7 @@ static const As3MethodInfo methods_Platform4b[] = {
 static Any thunk_Platform5_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Platform5_hitBottom((Platform5 *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Platform5_hitBottom((Platform5 *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -33641,7 +33641,7 @@ static Any thunk_Platform5_triggerAi2(void *self, int argc, const Any *argv)
 static Any thunk_Platform5_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Platform5_touch((Platform5 *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Platform5_touch((Platform5 *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -33693,7 +33693,7 @@ static const As3MethodInfo methods_Platform5[] = {
 static Any thunk_Platform5b_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Platform5b_hitBottom((Platform5b *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Platform5b_hitBottom((Platform5b *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -33714,7 +33714,7 @@ static Any thunk_Platform5b_triggerAi2(void *self, int argc, const Any *argv)
 static Any thunk_Platform5b_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Platform5b_touch((Platform5b *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Platform5b_touch((Platform5b *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -33957,56 +33957,56 @@ static Any thunk_PlayState_update(void *self, int argc, const Any *argv)
 static Any thunk_PlayState_overlapPlayerNpc(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayState_overlapPlayerNpc((PlayState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	PlayState_overlapPlayerNpc((PlayState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayState_overlapPlayerItem(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayState_overlapPlayerItem((PlayState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	PlayState_overlapPlayerItem((PlayState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayState_overlapBulletEnemies(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayState_overlapBulletEnemies((PlayState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	PlayState_overlapBulletEnemies((PlayState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayState_overlapEnemyBulletPlayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayState_overlapEnemyBulletPlayer((PlayState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	PlayState_overlapEnemyBulletPlayer((PlayState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayState_overlapPlayerEnemies(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayState_overlapPlayerEnemies((PlayState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	PlayState_overlapPlayerEnemies((PlayState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayState_overlapBulletItems(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayState_overlapBulletItems((PlayState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	PlayState_overlapBulletItems((PlayState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayState_overlapAiTriggersEnemies(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayState_overlapAiTriggersEnemies((PlayState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	PlayState_overlapAiTriggersEnemies((PlayState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayState_overlapAiTriggersSolidItems(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayState_overlapAiTriggersSolidItems((PlayState *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((FlxObject *)any_to_obj(argv[1])) : ((FlxObject *)any_to_obj(ANY_UNDEF))));
+	PlayState_overlapAiTriggersSolidItems((PlayState *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? AS3_ANY_TO(FlxObject *, argv[1], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -34262,28 +34262,28 @@ static Any thunk_Player_revive(void *self, int argc, const Any *argv)
 static Any thunk_Player_hitLeft(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Player_hitLeft((Player *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Player_hitLeft((Player *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Player_hitRight(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Player_hitRight((Player *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Player_hitRight((Player *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Player_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Player_hitBottom((Player *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Player_hitBottom((Player *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Player_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Player_hitTop((Player *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	Player_hitTop((Player *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -34822,7 +34822,7 @@ static Any thunk_Player_addArmor(void *self, int argc, const Any *argv)
 static Any thunk_Player_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Player_new((argc > 0 ? ((PlayerBulletGroups *)any_to_obj(argv[0])) : ((PlayerBulletGroups *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Player_new((argc > 0 ? AS3_ANY_TO(PlayerBulletGroups *, argv[0], &PlayerBulletGroups_class) : AS3_ANY_TO(PlayerBulletGroups *, ANY_UNDEF, &PlayerBulletGroups_class))));
 }
 
 static const As3FieldInfo fields_Player[] = {
@@ -35099,14 +35099,14 @@ static Any thunk_PlayerBullet_shoot(void *self, int argc, const Any *argv)
 static Any thunk_PlayerBullet_hitEnemy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet_hitEnemy((PlayerBullet *)self, (argc > 0 ? ((Enemy *)any_to_obj(argv[0])) : ((Enemy *)any_to_obj(ANY_UNDEF))));
+	PlayerBullet_hitEnemy((PlayerBullet *)self, (argc > 0 ? AS3_ANY_TO(Enemy *, argv[0], &Enemy_class) : AS3_ANY_TO(Enemy *, ANY_UNDEF, &Enemy_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayerBullet_hitItem(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet_hitItem((PlayerBullet *)self, (argc > 0 ? ((Item *)any_to_obj(argv[0])) : ((Item *)any_to_obj(ANY_UNDEF))));
+	PlayerBullet_hitItem((PlayerBullet *)self, (argc > 0 ? AS3_ANY_TO(Item *, argv[0], &Item_class) : AS3_ANY_TO(Item *, ANY_UNDEF, &Item_class)));
 	return ANY_UNDEF;
 }
 
@@ -35120,21 +35120,21 @@ static Any thunk_PlayerBullet_update(void *self, int argc, const Any *argv)
 static Any thunk_PlayerBullet_hitSide(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet_hitSide((PlayerBullet *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	PlayerBullet_hitSide((PlayerBullet *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayerBullet_hitBottom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet_hitBottom((PlayerBullet *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	PlayerBullet_hitBottom((PlayerBullet *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_PlayerBullet_hitTop(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet_hitTop((PlayerBullet *)self, (argc > 0 ? ((FlxObject *)any_to_obj(argv[0])) : ((FlxObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
+	PlayerBullet_hitTop((PlayerBullet *)self, (argc > 0 ? AS3_ANY_TO(FlxObject *, argv[0], &FlxObject_class) : AS3_ANY_TO(FlxObject *, ANY_UNDEF, &FlxObject_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -35177,7 +35177,7 @@ static Any thunk_PlayerBullet1_shoot(void *self, int argc, const Any *argv)
 static Any thunk_PlayerBullet1_hitEnemy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet1_hitEnemy((PlayerBullet1 *)self, (argc > 0 ? ((Enemy *)any_to_obj(argv[0])) : ((Enemy *)any_to_obj(ANY_UNDEF))));
+	PlayerBullet1_hitEnemy((PlayerBullet1 *)self, (argc > 0 ? AS3_ANY_TO(Enemy *, argv[0], &Enemy_class) : AS3_ANY_TO(Enemy *, ANY_UNDEF, &Enemy_class)));
 	return ANY_UNDEF;
 }
 
@@ -35223,7 +35223,7 @@ static Any thunk_PlayerBullet2_shoot(void *self, int argc, const Any *argv)
 static Any thunk_PlayerBullet2_hitEnemy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet2_hitEnemy((PlayerBullet2 *)self, (argc > 0 ? ((Enemy *)any_to_obj(argv[0])) : ((Enemy *)any_to_obj(ANY_UNDEF))));
+	PlayerBullet2_hitEnemy((PlayerBullet2 *)self, (argc > 0 ? AS3_ANY_TO(Enemy *, argv[0], &Enemy_class) : AS3_ANY_TO(Enemy *, ANY_UNDEF, &Enemy_class)));
 	return ANY_UNDEF;
 }
 
@@ -35261,7 +35261,7 @@ static Any thunk_PlayerBullet3_shoot(void *self, int argc, const Any *argv)
 static Any thunk_PlayerBullet3_hitEnemy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet3_hitEnemy((PlayerBullet3 *)self, (argc > 0 ? ((Enemy *)any_to_obj(argv[0])) : ((Enemy *)any_to_obj(ANY_UNDEF))));
+	PlayerBullet3_hitEnemy((PlayerBullet3 *)self, (argc > 0 ? AS3_ANY_TO(Enemy *, argv[0], &Enemy_class) : AS3_ANY_TO(Enemy *, ANY_UNDEF, &Enemy_class)));
 	return ANY_UNDEF;
 }
 
@@ -35299,7 +35299,7 @@ static Any thunk_PlayerBullet4_shoot(void *self, int argc, const Any *argv)
 static Any thunk_PlayerBullet4_hitEnemy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet4_hitEnemy((PlayerBullet4 *)self, (argc > 0 ? ((Enemy *)any_to_obj(argv[0])) : ((Enemy *)any_to_obj(ANY_UNDEF))));
+	PlayerBullet4_hitEnemy((PlayerBullet4 *)self, (argc > 0 ? AS3_ANY_TO(Enemy *, argv[0], &Enemy_class) : AS3_ANY_TO(Enemy *, ANY_UNDEF, &Enemy_class)));
 	return ANY_UNDEF;
 }
 
@@ -35339,7 +35339,7 @@ static Any thunk_PlayerBullet5_shoot(void *self, int argc, const Any *argv)
 static Any thunk_PlayerBullet5_hitEnemy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet5_hitEnemy((PlayerBullet5 *)self, (argc > 0 ? ((Enemy *)any_to_obj(argv[0])) : ((Enemy *)any_to_obj(ANY_UNDEF))));
+	PlayerBullet5_hitEnemy((PlayerBullet5 *)self, (argc > 0 ? AS3_ANY_TO(Enemy *, argv[0], &Enemy_class) : AS3_ANY_TO(Enemy *, ANY_UNDEF, &Enemy_class)));
 	return ANY_UNDEF;
 }
 
@@ -35377,7 +35377,7 @@ static Any thunk_PlayerBullet6_shoot(void *self, int argc, const Any *argv)
 static Any thunk_PlayerBullet6_hitEnemy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PlayerBullet6_hitEnemy((PlayerBullet6 *)self, (argc > 0 ? ((Enemy *)any_to_obj(argv[0])) : ((Enemy *)any_to_obj(ANY_UNDEF))));
+	PlayerBullet6_hitEnemy((PlayerBullet6 *)self, (argc > 0 ? AS3_ANY_TO(Enemy *, argv[0], &Enemy_class) : AS3_ANY_TO(Enemy *, ANY_UNDEF, &Enemy_class)));
 	return ANY_UNDEF;
 }
 
@@ -35461,7 +35461,7 @@ static const As3MethodInfo methods_PlayerBulletGroups[] = {
 static Any thunk_PowerGrass_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	PowerGrass_touch((PowerGrass *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	PowerGrass_touch((PowerGrass *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -35522,14 +35522,14 @@ static const As3MethodInfo methods_PowerNom[] = {
 static Any thunk_Preloader_onMouseUp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Preloader_onMouseUp((Preloader *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	Preloader_onMouseUp((Preloader *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Preloader_onHostBlocked(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Preloader_onHostBlocked((Preloader *)self, (argc > 0 ? ((APIEvent *)any_to_obj(argv[0])) : ((APIEvent *)any_to_obj(ANY_UNDEF))));
+	Preloader_onHostBlocked((Preloader *)self, (argc > 0 ? AS3_ANY_TO(APIEvent *, argv[0], &APIEvent_class) : AS3_ANY_TO(APIEvent *, ANY_UNDEF, &APIEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -35621,7 +35621,7 @@ static Any thunk_PriorityQueue_isEmpty(void *self, int argc, const Any *argv)
 static Any thunk_PriorityQueue_contains(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(PriorityQueue_contains((PriorityQueue *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((DisplayObject *)any_to_obj(argv[1])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(PriorityQueue_contains((PriorityQueue *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_ANY_TO(DisplayObject *, argv[1], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_PriorityQueue_new(void *self, int argc, const Any *argv)
@@ -35900,7 +35900,7 @@ static Any thunk_RSLEvent_clone(void *self, int argc, const Any *argv)
 static Any thunk_RSLEvent_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(RSLEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : (-1)), (argc > 4 ? AS3_INT(any_to_num(argv[4])) : (-1)), (argc > 5 ? AS3_INT(any_to_num(argv[5])) : (-1)), (argc > 6 ? AS3_INT(any_to_num(argv[6])) : (-1)), (argc > 7 ? ((URLRequest *)any_to_obj(argv[7])) : NULL), (argc > 8 ? any_coerce_str(argv[8]) : NULL), (argc > 9 ? any_to_bool(argv[9]) : false)));
+	return any_obj(RSLEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : (-1)), (argc > 4 ? AS3_INT(any_to_num(argv[4])) : (-1)), (argc > 5 ? AS3_INT(any_to_num(argv[5])) : (-1)), (argc > 6 ? AS3_INT(any_to_num(argv[6])) : (-1)), (argc > 7 ? AS3_ANY_TO(URLRequest *, argv[7], &URLRequest_class) : NULL), (argc > 8 ? any_coerce_str(argv[8]) : NULL), (argc > 9 ? any_to_bool(argv[9]) : false)));
 }
 
 static const As3FieldInfo fields_RSLEvent[] = {
@@ -35929,21 +35929,21 @@ static Any thunk_RSLItem_load(void *self, int argc, const Any *argv)
 static Any thunk_RSLItem_itemProgressHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	RSLItem_itemProgressHandler((RSLItem *)self, (argc > 0 ? ((ProgressEvent *)any_to_obj(argv[0])) : ((ProgressEvent *)any_to_obj(ANY_UNDEF))));
+	RSLItem_itemProgressHandler((RSLItem *)self, (argc > 0 ? AS3_ANY_TO(ProgressEvent *, argv[0], &ProgressEvent_class) : AS3_ANY_TO(ProgressEvent *, ANY_UNDEF, &ProgressEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_RSLItem_itemCompleteHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	RSLItem_itemCompleteHandler((RSLItem *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	RSLItem_itemCompleteHandler((RSLItem *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_RSLItem_itemErrorHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	RSLItem_itemErrorHandler((RSLItem *)self, (argc > 0 ? ((ErrorEvent *)any_to_obj(argv[0])) : ((ErrorEvent *)any_to_obj(ANY_UNDEF))));
+	RSLItem_itemErrorHandler((RSLItem *)self, (argc > 0 ? AS3_ANY_TO(ErrorEvent *, argv[0], &ErrorEvent_class) : AS3_ANY_TO(ErrorEvent *, ANY_UNDEF, &ErrorEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -36017,21 +36017,21 @@ static Any thunk_RSLListLoader_isDone(void *self, int argc, const Any *argv)
 static Any thunk_RSLListLoader_listCompleteHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	RSLListLoader_listCompleteHandler((RSLListLoader *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	RSLListLoader_listCompleteHandler((RSLListLoader *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_RSLListLoader_listIOErrorHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	RSLListLoader_listIOErrorHandler((RSLListLoader *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	RSLListLoader_listIOErrorHandler((RSLListLoader *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_RSLListLoader_listSecurityErrorHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	RSLListLoader_listSecurityErrorHandler((RSLListLoader *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	RSLListLoader_listSecurityErrorHandler((RSLListLoader *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -36307,19 +36307,19 @@ static Any thunk_RegExp_test(void *self, int argc, const Any *argv)
 static Any thunk_RegExp_stringMatch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(RegExp_stringMatch((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((RegExp *)any_to_obj(argv[1])) : ((RegExp *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(RegExp_stringMatch((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(RegExp *, argv[1], &RegExp_class) : AS3_ANY_TO(RegExp *, ANY_UNDEF, &RegExp_class))));
 }
 
 static Any thunk_RegExp_stringSearch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(RegExp_stringSearch((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((RegExp *)any_to_obj(argv[1])) : ((RegExp *)any_to_obj(ANY_UNDEF)))));
+	return any_num(RegExp_stringSearch((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(RegExp *, argv[1], &RegExp_class) : AS3_ANY_TO(RegExp *, ANY_UNDEF, &RegExp_class))));
 }
 
 static Any thunk_RegExp_stringReplace(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_str(RegExp_stringReplace((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((RegExp *)any_to_obj(argv[1])) : ((RegExp *)any_to_obj(ANY_UNDEF))), (argc > 2 ? argv[2] : ANY_UNDEF)));
+	return any_str(RegExp_stringReplace((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(RegExp *, argv[1], &RegExp_class) : AS3_ANY_TO(RegExp *, ANY_UNDEF, &RegExp_class)), (argc > 2 ? argv[2] : ANY_UNDEF)));
 }
 
 static Any thunk_RegExp_expand(void *self, int argc, const Any *argv)
@@ -36331,7 +36331,7 @@ static Any thunk_RegExp_expand(void *self, int argc, const Any *argv)
 static Any thunk_RegExp_stringSplit(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(RegExp_stringSplit((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((RegExp *)any_to_obj(argv[1])) : ((RegExp *)any_to_obj(ANY_UNDEF))), (argc > 2 ? AS3_UINT(any_to_num(argv[2])) : AS3_UINT(0x7FFFFFFF))));
+	return any_obj(RegExp_stringSplit((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(RegExp *, argv[1], &RegExp_class) : AS3_ANY_TO(RegExp *, ANY_UNDEF, &RegExp_class)), (argc > 2 ? AS3_UINT(any_to_num(argv[2])) : AS3_UINT(0x7FFFFFFF))));
 }
 
 static Any thunk_RegExp_new(void *self, int argc, const Any *argv)
@@ -36452,7 +36452,7 @@ static const As3MethodInfo methods_ResizeMode[] = {
 static Any thunk_ResourceBundle_getClassByName(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_classref(ResourceBundle_getClassByName((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((ApplicationDomain *)any_to_obj(argv[1])) : ((ApplicationDomain *)any_to_obj(ANY_UNDEF)))));
+	return any_classref(ResourceBundle_getClassByName((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(ApplicationDomain *, argv[1], &ApplicationDomain_class) : AS3_ANY_TO(ApplicationDomain *, ANY_UNDEF, &ApplicationDomain_class))));
 }
 
 static Any thunk_ResourceBundle_get_bundleName(void *self, int argc, const Any *argv)
@@ -36534,21 +36534,21 @@ static const As3MethodInfo methods_ResourceEvent[] = {
 static Any thunk_ResourceEventDispatcher_moduleInfo_errorHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ResourceEventDispatcher_moduleInfo_errorHandler((ResourceEventDispatcher *)self, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	ResourceEventDispatcher_moduleInfo_errorHandler((ResourceEventDispatcher *)self, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ResourceEventDispatcher_moduleInfo_progressHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ResourceEventDispatcher_moduleInfo_progressHandler((ResourceEventDispatcher *)self, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	ResourceEventDispatcher_moduleInfo_progressHandler((ResourceEventDispatcher *)self, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ResourceEventDispatcher_moduleInfo_readyHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ResourceEventDispatcher_moduleInfo_readyHandler((ResourceEventDispatcher *)self, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	ResourceEventDispatcher_moduleInfo_readyHandler((ResourceEventDispatcher *)self, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -36607,21 +36607,21 @@ static Any thunk_ResourceManagerImpl_set_localeChain(void *self, int argc, const
 static Any thunk_ResourceManagerImpl_installCompiledResourceBundles(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ResourceManagerImpl_installCompiledResourceBundles((ResourceManagerImpl *)self, (argc > 0 ? ((ApplicationDomain *)any_to_obj(argv[0])) : ((ApplicationDomain *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((As3List *)any_to_obj(argv[2])) : ((As3List *)any_to_obj(ANY_UNDEF))));
+	ResourceManagerImpl_installCompiledResourceBundles((ResourceManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(ApplicationDomain *, argv[0], &ApplicationDomain_class) : AS3_ANY_TO(ApplicationDomain *, ANY_UNDEF, &ApplicationDomain_class)), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((As3List *)any_to_obj(argv[2])) : ((As3List *)any_to_obj(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ResourceManagerImpl_installCompiledResourceBundle(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ResourceManagerImpl_installCompiledResourceBundle((ResourceManagerImpl *)self, (argc > 0 ? ((ApplicationDomain *)any_to_obj(argv[0])) : ((ApplicationDomain *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
+	ResourceManagerImpl_installCompiledResourceBundle((ResourceManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(ApplicationDomain *, argv[0], &ApplicationDomain_class) : AS3_ANY_TO(ApplicationDomain *, ANY_UNDEF, &ApplicationDomain_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ResourceManagerImpl_newChildApplicationHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ResourceManagerImpl_newChildApplicationHandler((ResourceManagerImpl *)self, (argc > 0 ? ((FocusEvent *)any_to_obj(argv[0])) : ((FocusEvent *)any_to_obj(ANY_UNDEF))));
+	ResourceManagerImpl_newChildApplicationHandler((ResourceManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(FocusEvent *, argv[0], &FocusEvent_class) : AS3_ANY_TO(FocusEvent *, ANY_UNDEF, &FocusEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -36642,7 +36642,7 @@ static Any thunk_ResourceManagerImpl_initializeLocaleChain(void *self, int argc,
 static Any thunk_ResourceManagerImpl_loadResourceModule(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ResourceManagerImpl_loadResourceModule((ResourceManagerImpl *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : true), (argc > 2 ? ((ApplicationDomain *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((SecurityDomain *)any_to_obj(argv[3])) : NULL)));
+	return any_obj(ResourceManagerImpl_loadResourceModule((ResourceManagerImpl *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : true), (argc > 2 ? AS3_ANY_TO(ApplicationDomain *, argv[2], &ApplicationDomain_class) : NULL), (argc > 3 ? AS3_ANY_TO(SecurityDomain *, argv[3], &SecurityDomain_class) : NULL)));
 }
 
 static Any thunk_ResourceManagerImpl_unloadResourceModule(void *self, int argc, const Any *argv)
@@ -36857,14 +36857,14 @@ static Any thunk_ResourceModuleRSLItem_load(void *self, int argc, const Any *arg
 static Any thunk_ResourceModuleRSLItem_resourceErrorHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ResourceModuleRSLItem_resourceErrorHandler((ResourceModuleRSLItem *)self, (argc > 0 ? ((ResourceEvent *)any_to_obj(argv[0])) : ((ResourceEvent *)any_to_obj(ANY_UNDEF))));
+	ResourceModuleRSLItem_resourceErrorHandler((ResourceModuleRSLItem *)self, (argc > 0 ? AS3_ANY_TO(ResourceEvent *, argv[0], &ResourceEvent_class) : AS3_ANY_TO(ResourceEvent *, ANY_UNDEF, &ResourceEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ResourceModuleRSLItem_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ResourceModuleRSLItem_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((ApplicationDomain *)any_to_obj(argv[1])) : ((ApplicationDomain *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(ResourceModuleRSLItem_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(ApplicationDomain *, argv[1], &ApplicationDomain_class) : AS3_ANY_TO(ApplicationDomain *, ANY_UNDEF, &ApplicationDomain_class))));
 }
 
 static const As3FieldInfo fields_ResourceModuleRSLItem[] = {
@@ -36914,7 +36914,7 @@ static const As3MethodInfo methods_SampleDataEvent[] = {
 static Any thunk_SandboxMouseEvent_marshal(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SandboxMouseEvent_marshal((argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SandboxMouseEvent_marshal((argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class))));
 }
 
 static Any thunk_SandboxMouseEvent_clone(void *self, int argc, const Any *argv)
@@ -37397,14 +37397,14 @@ static Any thunk_SaveFile_loadContents(void *self, int argc, const Any *argv)
 static Any thunk_SaveFile_onContentsError(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SaveFile_onContentsError((SaveFile *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SaveFile_onContentsError((SaveFile *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SaveFile_onContentsLoaded(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SaveFile_onContentsLoaded((SaveFile *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SaveFile_onContentsLoaded((SaveFile *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -37424,7 +37424,7 @@ static Any thunk_SaveFile_fileSaved(void *self, int argc, const Any *argv)
 static Any thunk_SaveFile_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SaveFile_new((argc > 0 ? ((SaveGroup *)any_to_obj(argv[0])) : ((SaveGroup *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SaveFile_new((argc > 0 ? AS3_ANY_TO(SaveGroup *, argv[0], &SaveGroup_class) : AS3_ANY_TO(SaveGroup *, ANY_UNDEF, &SaveGroup_class))));
 }
 
 static const As3FieldInfo fields_SaveFile[] = {
@@ -37561,7 +37561,7 @@ static Any thunk_SaveGroup_get_group_name(void *self, int argc, const Any *argv)
 static Any thunk_SaveGroup_addRating(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SaveGroup_addRating((SaveGroup *)self, (argc > 0 ? ((SaveRating *)any_to_obj(argv[0])) : ((SaveRating *)any_to_obj(ANY_UNDEF))));
+	SaveGroup_addRating((SaveGroup *)self, (argc > 0 ? AS3_ANY_TO(SaveRating *, argv[0], &SaveRating_class) : AS3_ANY_TO(SaveRating *, ANY_UNDEF, &SaveRating_class)));
 	return ANY_UNDEF;
 }
 
@@ -37586,7 +37586,7 @@ static Any thunk_SaveGroup_getRatingName(void *self, int argc, const Any *argv)
 static Any thunk_SaveGroup_addKey(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SaveGroup_addKey((SaveGroup *)self, (argc > 0 ? ((SaveKey *)any_to_obj(argv[0])) : ((SaveKey *)any_to_obj(ANY_UNDEF))));
+	SaveGroup_addKey((SaveGroup *)self, (argc > 0 ? AS3_ANY_TO(SaveKey *, argv[0], &SaveKey_class) : AS3_ANY_TO(SaveKey *, ANY_UNDEF, &SaveKey_class)));
 	return ANY_UNDEF;
 }
 
@@ -37957,7 +37957,7 @@ static Any thunk_SaveGroupQuery_toObject(void *self, int argc, const Any *argv)
 static Any thunk_SaveGroupQuery_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SaveGroupQuery_new((argc > 0 ? ((SaveGroup *)any_to_obj(argv[0])) : ((SaveGroup *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SaveGroupQuery_new((argc > 0 ? AS3_ANY_TO(SaveGroup *, argv[0], &SaveGroup_class) : AS3_ANY_TO(SaveGroup *, ANY_UNDEF, &SaveGroup_class))));
 }
 
 static const As3FieldInfo fields_SaveGroupQuery[] = {
@@ -38105,7 +38105,7 @@ static const As3MethodInfo methods_SaveKey[] = {
 static Any thunk_SavePoint_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SavePoint_touch((SavePoint *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	SavePoint_touch((SavePoint *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -38300,7 +38300,7 @@ static Any thunk_Score_get_tag(void *self, int argc, const Any *argv)
 static Any thunk_Score_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Score_new((argc > 0 ? ((ScoreBoard *)any_to_obj(argv[0])) : ((ScoreBoard *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)), (argc > 3 ? any_coerce_str(argv[3]) : any_coerce_str(ANY_UNDEF)), (argc > 4 ? AS3_UINT(any_to_num(argv[4])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 5 ? any_coerce_str(argv[5]) : any_coerce_str(ANY_UNDEF))));
+	return any_obj(Score_new((argc > 0 ? AS3_ANY_TO(ScoreBoard *, argv[0], &ScoreBoard_class) : AS3_ANY_TO(ScoreBoard *, ANY_UNDEF, &ScoreBoard_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)), (argc > 3 ? any_coerce_str(argv[3]) : any_coerce_str(ANY_UNDEF)), (argc > 4 ? AS3_UINT(any_to_num(argv[4])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 5 ? any_coerce_str(argv[5]) : any_coerce_str(ANY_UNDEF))));
 }
 
 static const As3FieldInfo fields_Score[] = {
@@ -39506,7 +39506,7 @@ static Any thunk_ShaderFilter_applyTo(void *self, int argc, const Any *argv)
 static Any thunk_ShaderFilter_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ShaderFilter_new((argc > 0 ? ((Shader *)any_to_obj(argv[0])) : NULL)));
+	return any_obj(ShaderFilter_new((argc > 0 ? AS3_ANY_TO(Shader *, argv[0], &Shader_class) : NULL)));
 }
 
 static const As3FieldInfo fields_ShaderFilter[] = {
@@ -39771,7 +39771,7 @@ static const As3MethodInfo methods_SharedObjectFlushStatus[] = {
 static Any thunk_ShellShield_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ShellShield_touch((ShellShield *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	ShellShield_touch((ShellShield *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -40003,35 +40003,35 @@ static Any thunk_SmartURLLoader_buildMultipartData(void *self, int argc, const A
 static Any thunk_SmartURLLoader_onComplete(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SmartURLLoader_onComplete((SmartURLLoader *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SmartURLLoader_onComplete((SmartURLLoader *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SmartURLLoader_onProgress(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SmartURLLoader_onProgress((SmartURLLoader *)self, (argc > 0 ? ((ProgressEvent *)any_to_obj(argv[0])) : ((ProgressEvent *)any_to_obj(ANY_UNDEF))));
+	SmartURLLoader_onProgress((SmartURLLoader *)self, (argc > 0 ? AS3_ANY_TO(ProgressEvent *, argv[0], &ProgressEvent_class) : AS3_ANY_TO(ProgressEvent *, ANY_UNDEF, &ProgressEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SmartURLLoader_onIOError(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SmartURLLoader_onIOError((SmartURLLoader *)self, (argc > 0 ? ((IOErrorEvent *)any_to_obj(argv[0])) : ((IOErrorEvent *)any_to_obj(ANY_UNDEF))));
+	SmartURLLoader_onIOError((SmartURLLoader *)self, (argc > 0 ? AS3_ANY_TO(IOErrorEvent *, argv[0], &IOErrorEvent_class) : AS3_ANY_TO(IOErrorEvent *, ANY_UNDEF, &IOErrorEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SmartURLLoader_onSecurityError(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SmartURLLoader_onSecurityError((SmartURLLoader *)self, (argc > 0 ? ((SecurityErrorEvent *)any_to_obj(argv[0])) : ((SecurityErrorEvent *)any_to_obj(ANY_UNDEF))));
+	SmartURLLoader_onSecurityError((SmartURLLoader *)self, (argc > 0 ? AS3_ANY_TO(SecurityErrorEvent *, argv[0], &SecurityErrorEvent_class) : AS3_ANY_TO(SecurityErrorEvent *, ANY_UNDEF, &SecurityErrorEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SmartURLLoader_onHTTPStatus(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SmartURLLoader_onHTTPStatus((SmartURLLoader *)self, (argc > 0 ? ((HTTPStatusEvent *)any_to_obj(argv[0])) : ((HTTPStatusEvent *)any_to_obj(ANY_UNDEF))));
+	SmartURLLoader_onHTTPStatus((SmartURLLoader *)self, (argc > 0 ? AS3_ANY_TO(HTTPStatusEvent *, argv[0], &HTTPStatusEvent_class) : AS3_ANY_TO(HTTPStatusEvent *, ANY_UNDEF, &HTTPStatusEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -40088,7 +40088,7 @@ static const As3MethodInfo methods_SmartURLLoader[] = {
 static Any thunk_Smoke_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Smoke_touch((Smoke *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Smoke_touch((Smoke *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -40119,7 +40119,7 @@ static const As3MethodInfo methods_Smoke[] = {
 static Any thunk_SnailNpc_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SnailNpc_touch((SnailNpc *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	SnailNpc_touch((SnailNpc *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -40282,7 +40282,7 @@ static Any thunk_Sound_loadEmbedded(void *self, int argc, const Any *argv)
 static Any thunk_Sound_load(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Sound_load((Sound *)self, (argc > 0 ? ((URLRequest *)any_to_obj(argv[0])) : ((URLRequest *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((SoundLoaderContext *)any_to_obj(argv[1])) : NULL));
+	Sound_load((Sound *)self, (argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : AS3_ANY_TO(URLRequest *, ANY_UNDEF, &URLRequest_class)), (argc > 1 ? AS3_ANY_TO(SoundLoaderContext *, argv[1], &SoundLoaderContext_class) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -40321,19 +40321,19 @@ static Any thunk_Sound_get_bytesTotal(void *self, int argc, const Any *argv)
 static Any thunk_Sound_play(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Sound_play((Sound *)self, (argc > 0 ? any_to_num(argv[0]) : 0), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : 0), (argc > 2 ? ((SoundTransform *)any_to_obj(argv[2])) : NULL)));
+	return any_obj(Sound_play((Sound *)self, (argc > 0 ? any_to_num(argv[0]) : 0), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : 0), (argc > 2 ? AS3_ANY_TO(SoundTransform *, argv[2], &SoundTransform_class) : NULL)));
 }
 
 static Any thunk_Sound_playSampled(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Sound_playSampled((Sound *)self, (argc > 0 ? ((As3Bytes *)any_to_obj(argv[0])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((SoundTransform *)any_to_obj(argv[1])) : ((SoundTransform *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Sound_playSampled((Sound *)self, (argc > 0 ? ((As3Bytes *)any_to_obj(argv[0])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(SoundTransform *, argv[1], &SoundTransform_class) : AS3_ANY_TO(SoundTransform *, ANY_UNDEF, &SoundTransform_class))));
 }
 
 static Any thunk_Sound_begin(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Sound_begin((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 3 ? ((SoundTransform *)any_to_obj(argv[3])) : ((SoundTransform *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Sound_begin((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 3 ? AS3_ANY_TO(SoundTransform *, argv[3], &SoundTransform_class) : AS3_ANY_TO(SoundTransform *, ANY_UNDEF, &SoundTransform_class))));
 }
 
 static Any thunk_Sound_close(void *self, int argc, const Any *argv)
@@ -40352,7 +40352,7 @@ static Any thunk_Sound_extract(void *self, int argc, const Any *argv)
 static Any thunk_Sound_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Sound_new((argc > 0 ? ((URLRequest *)any_to_obj(argv[0])) : NULL), (argc > 1 ? ((SoundLoaderContext *)any_to_obj(argv[1])) : NULL)));
+	return any_obj(Sound_new((argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : NULL), (argc > 1 ? AS3_ANY_TO(SoundLoaderContext *, argv[1], &SoundLoaderContext_class) : NULL)));
 }
 
 static const As3FieldInfo fields_Sound[] = {
@@ -40397,7 +40397,7 @@ static const As3MethodInfo methods_SoundAsset[] = {
 static Any thunk_SoundChannel_start(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SoundChannel_start((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? ((SoundTransform *)any_to_obj(argv[1])) : ((SoundTransform *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SoundChannel_start((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(SoundTransform *, argv[1], &SoundTransform_class) : AS3_ANY_TO(SoundTransform *, ANY_UNDEF, &SoundTransform_class))));
 }
 
 static Any thunk_SoundChannel_get_position(void *self, int argc, const Any *argv)
@@ -40415,7 +40415,7 @@ static Any thunk_SoundChannel_get_soundTransform(void *self, int argc, const Any
 static Any thunk_SoundChannel_set_soundTransform(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SoundChannel_set_soundTransform((SoundChannel *)self, (argc > 0 ? ((SoundTransform *)any_to_obj(argv[0])) : ((SoundTransform *)any_to_obj(ANY_UNDEF))));
+	SoundChannel_set_soundTransform((SoundChannel *)self, (argc > 0 ? AS3_ANY_TO(SoundTransform *, argv[0], &SoundTransform_class) : AS3_ANY_TO(SoundTransform *, ANY_UNDEF, &SoundTransform_class)));
 	return ANY_UNDEF;
 }
 
@@ -40495,7 +40495,7 @@ static Any thunk_SoundMixer_get_soundTransform(void *self, int argc, const Any *
 static Any thunk_SoundMixer_set_soundTransform(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SoundMixer_set_soundTransform((argc > 0 ? ((SoundTransform *)any_to_obj(argv[0])) : ((SoundTransform *)any_to_obj(ANY_UNDEF))));
+	SoundMixer_set_soundTransform((argc > 0 ? AS3_ANY_TO(SoundTransform *, argv[0], &SoundTransform_class) : AS3_ANY_TO(SoundTransform *, ANY_UNDEF, &SoundTransform_class)));
 	return ANY_UNDEF;
 }
 
@@ -40599,7 +40599,7 @@ static Any thunk_SponsorMoreGames_destroy(void *self, int argc, const Any *argv)
 static Any thunk_SponsorMoreGames_onMouseUp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SponsorMoreGames_onMouseUp((SponsorMoreGames *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	SponsorMoreGames_onMouseUp((SponsorMoreGames *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -41159,7 +41159,7 @@ static const As3MethodInfo methods_StatusEvent[] = {
 static Any thunk_Step_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Step_touch((Step *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	Step_touch((Step *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -41271,14 +41271,14 @@ static const As3MethodInfo methods_StyleEvent[] = {
 static Any thunk_StyleEventDispatcher_moduleInfo_progressHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	StyleEventDispatcher_moduleInfo_progressHandler((StyleEventDispatcher *)self, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	StyleEventDispatcher_moduleInfo_progressHandler((StyleEventDispatcher *)self, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_StyleEventDispatcher_moduleInfo_readyHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	StyleEventDispatcher_moduleInfo_readyHandler((StyleEventDispatcher *)self, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	StyleEventDispatcher_moduleInfo_readyHandler((StyleEventDispatcher *)self, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -41379,7 +41379,7 @@ static Any thunk_StyleManager_getStyleDeclaration(void *self, int argc, const An
 static Any thunk_StyleManager_setStyleDeclaration(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	StyleManager_setStyleDeclaration((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((CSSStyleDeclaration *)any_to_obj(argv[1])) : ((CSSStyleDeclaration *)any_to_obj(ANY_UNDEF))), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF)));
+	StyleManager_setStyleDeclaration((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(CSSStyleDeclaration *, argv[1], &CSSStyleDeclaration_class) : AS3_ANY_TO(CSSStyleDeclaration *, ANY_UNDEF, &CSSStyleDeclaration_class)), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -41490,7 +41490,7 @@ static Any thunk_StyleManager_isValidStyleValue(void *self, int argc, const Any 
 static Any thunk_StyleManager_loadStyleDeclarations(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(StyleManager_loadStyleDeclarations((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : true), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? ((ApplicationDomain *)any_to_obj(argv[3])) : NULL), (argc > 4 ? ((SecurityDomain *)any_to_obj(argv[4])) : NULL)));
+	return any_obj(StyleManager_loadStyleDeclarations((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : true), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? AS3_ANY_TO(ApplicationDomain *, argv[3], &ApplicationDomain_class) : NULL), (argc > 4 ? AS3_ANY_TO(SecurityDomain *, argv[4], &SecurityDomain_class) : NULL)));
 }
 
 static Any thunk_StyleManager_unloadStyleDeclarations(void *self, int argc, const Any *argv)
@@ -41676,7 +41676,7 @@ static Any thunk_StyleManagerImpl_getMergedStyleDeclaration(void *self, int argc
 static Any thunk_StyleManagerImpl_setStyleDeclaration(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	StyleManagerImpl_setStyleDeclaration((StyleManagerImpl *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? ((CSSStyleDeclaration *)any_to_obj(argv[1])) : ((CSSStyleDeclaration *)any_to_obj(ANY_UNDEF))), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF)));
+	StyleManagerImpl_setStyleDeclaration((StyleManagerImpl *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(CSSStyleDeclaration *, argv[1], &CSSStyleDeclaration_class) : AS3_ANY_TO(CSSStyleDeclaration *, ANY_UNDEF, &CSSStyleDeclaration_class)), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -41787,13 +41787,13 @@ static Any thunk_StyleManagerImpl_isValidStyleValue(void *self, int argc, const 
 static Any thunk_StyleManagerImpl_loadStyleDeclarations(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(StyleManagerImpl_loadStyleDeclarations((StyleManagerImpl *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : true), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? ((ApplicationDomain *)any_to_obj(argv[3])) : NULL), (argc > 4 ? ((SecurityDomain *)any_to_obj(argv[4])) : NULL)));
+	return any_obj(StyleManagerImpl_loadStyleDeclarations((StyleManagerImpl *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : true), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? AS3_ANY_TO(ApplicationDomain *, argv[3], &ApplicationDomain_class) : NULL), (argc > 4 ? AS3_ANY_TO(SecurityDomain *, argv[4], &SecurityDomain_class) : NULL)));
 }
 
 static Any thunk_StyleManagerImpl_loadStyleDeclarations2(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(StyleManagerImpl_loadStyleDeclarations2((StyleManagerImpl *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : true), (argc > 2 ? ((ApplicationDomain *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((SecurityDomain *)any_to_obj(argv[3])) : NULL)));
+	return any_obj(StyleManagerImpl_loadStyleDeclarations2((StyleManagerImpl *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : true), (argc > 2 ? AS3_ANY_TO(ApplicationDomain *, argv[2], &ApplicationDomain_class) : NULL), (argc > 3 ? AS3_ANY_TO(SecurityDomain *, argv[3], &SecurityDomain_class) : NULL)));
 }
 
 static Any thunk_StyleManagerImpl_unloadStyleDeclarations(void *self, int argc, const Any *argv)
@@ -41813,7 +41813,7 @@ static Any thunk_StyleManagerImpl_dispatchInheritingStylesChangeEvent(void *self
 static Any thunk_StyleManagerImpl_styleManagerChangeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	StyleManagerImpl_styleManagerChangeHandler((StyleManagerImpl *)self, (argc > 0 ? ((FlexChangeEvent *)any_to_obj(argv[0])) : ((FlexChangeEvent *)any_to_obj(ANY_UNDEF))));
+	StyleManagerImpl_styleManagerChangeHandler((StyleManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(FlexChangeEvent *, argv[0], &FlexChangeEvent_class) : AS3_ANY_TO(FlexChangeEvent *, ANY_UNDEF, &FlexChangeEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -41998,7 +41998,7 @@ static Any thunk_StyleProtoChain_getStyleManager(void *self, int argc, const Any
 static Any thunk_StyleProtoChain_getStyleManagerFromStyleProxy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(StyleProtoChain_getStyleManagerFromStyleProxy((argc > 0 ? ((StyleProxy *)any_to_obj(argv[0])) : ((StyleProxy *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(StyleProtoChain_getStyleManagerFromStyleProxy((argc > 0 ? AS3_ANY_TO(StyleProxy *, argv[0], &StyleProxy_class) : AS3_ANY_TO(StyleProxy *, ANY_UNDEF, &StyleProxy_class))));
 }
 
 static Any thunk_StyleProtoChain_new(void *self, int argc, const Any *argv)
@@ -42096,7 +42096,7 @@ static Any thunk_StyleProxy_get_styleDeclaration(void *self, int argc, const Any
 static Any thunk_StyleProxy_set_styleDeclaration(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	StyleProxy_set_styleDeclaration((StyleProxy *)self, (argc > 0 ? ((CSSStyleDeclaration *)any_to_obj(argv[0])) : ((CSSStyleDeclaration *)any_to_obj(ANY_UNDEF))));
+	StyleProxy_set_styleDeclaration((StyleProxy *)self, (argc > 0 ? AS3_ANY_TO(CSSStyleDeclaration *, argv[0], &CSSStyleDeclaration_class) : AS3_ANY_TO(CSSStyleDeclaration *, ANY_UNDEF, &CSSStyleDeclaration_class)));
 	return ANY_UNDEF;
 }
 
@@ -42373,7 +42373,7 @@ static const As3MethodInfo methods_Subscreen[] = {
 static Any thunk_SuperUniqueItem_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SuperUniqueItem_touch((SuperUniqueItem *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	SuperUniqueItem_touch((SuperUniqueItem *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -42496,19 +42496,19 @@ static Any thunk_SystemChildrenList_get_numChildren(void *self, int argc, const 
 static Any thunk_SystemChildrenList_addChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemChildrenList_addChild((SystemChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemChildrenList_addChild((SystemChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemChildrenList_addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemChildrenList_addChildAt((SystemChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(SystemChildrenList_addChildAt((SystemChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_SystemChildrenList_removeChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemChildrenList_removeChild((SystemChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemChildrenList_removeChild((SystemChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemChildrenList_removeChildAt(void *self, int argc, const Any *argv)
@@ -42532,13 +42532,13 @@ static Any thunk_SystemChildrenList_getChildByName(void *self, int argc, const A
 static Any thunk_SystemChildrenList_getChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(SystemChildrenList_getChildIndex((SystemChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_num(SystemChildrenList_getChildIndex((SystemChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemChildrenList_setChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemChildrenList_setChildIndex((SystemChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	SystemChildrenList_setChildIndex((SystemChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -42551,13 +42551,13 @@ static Any thunk_SystemChildrenList_getObjectsUnderPoint(void *self, int argc, c
 static Any thunk_SystemChildrenList_contains(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(SystemChildrenList_contains((SystemChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(SystemChildrenList_contains((SystemChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemChildrenList_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemChildrenList_new((argc > 0 ? ((SystemManager *)any_to_obj(argv[0])) : ((SystemManager *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((QName *)any_to_obj(argv[1])) : ((QName *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((QName *)any_to_obj(argv[2])) : ((QName *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemChildrenList_new((argc > 0 ? AS3_ANY_TO(SystemManager *, argv[0], &SystemManager_class) : AS3_ANY_TO(SystemManager *, ANY_UNDEF, &SystemManager_class)), (argc > 1 ? AS3_ANY_TO(QName *, argv[1], &QName_class) : AS3_ANY_TO(QName *, ANY_UNDEF, &QName_class)), (argc > 2 ? AS3_ANY_TO(QName *, argv[2], &QName_class) : AS3_ANY_TO(QName *, ANY_UNDEF, &QName_class))));
 }
 
 static const As3FieldInfo fields_SystemChildrenList[] = {
@@ -42715,7 +42715,7 @@ static Any thunk_SystemManager_get_focusPane(void *self, int argc, const Any *ar
 static Any thunk_SystemManager_set_focusPane(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_set_focusPane((SystemManager *)self, (argc > 0 ? ((Sprite *)any_to_obj(argv[0])) : ((Sprite *)any_to_obj(ANY_UNDEF))));
+	SystemManager_set_focusPane((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Sprite *, argv[0], &Sprite_class) : AS3_ANY_TO(Sprite *, ANY_UNDEF, &Sprite_class)));
 	return ANY_UNDEF;
 }
 
@@ -42898,19 +42898,19 @@ static Any thunk_SystemManager_removeEventListener(void *self, int argc, const A
 static Any thunk_SystemManager_addChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemManager_addChild((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemManager_addChild((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemManager_addChildAt((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(SystemManager_addChildAt((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_SystemManager_$addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemManager_$addChildAt((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(SystemManager_$addChildAt((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_SystemManager_$removeChildAt(void *self, int argc, const Any *argv)
@@ -42922,7 +42922,7 @@ static Any thunk_SystemManager_$removeChildAt(void *self, int argc, const Any *a
 static Any thunk_SystemManager_removeChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemManager_removeChild((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemManager_removeChild((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_removeChildAt(void *self, int argc, const Any *argv)
@@ -42946,13 +42946,13 @@ static Any thunk_SystemManager_getChildByName(void *self, int argc, const Any *a
 static Any thunk_SystemManager_getChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(SystemManager_getChildIndex((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_num(SystemManager_getChildIndex((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_setChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_setChildIndex((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	SystemManager_setChildIndex((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -42965,7 +42965,7 @@ static Any thunk_SystemManager_getObjectsUnderPoint(void *self, int argc, const 
 static Any thunk_SystemManager_contains(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(SystemManager_contains((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(SystemManager_contains((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_callInContext(void *self, int argc, const Any *argv)
@@ -42996,19 +42996,19 @@ static Any thunk_SystemManager_initialize(void *self, int argc, const Any *argv)
 static Any thunk_SystemManager_rawChildren_addChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemManager_rawChildren_addChild((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemManager_rawChildren_addChild((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_rawChildren_addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemManager_rawChildren_addChildAt((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(SystemManager_rawChildren_addChildAt((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_SystemManager_rawChildren_removeChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemManager_rawChildren_removeChild((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemManager_rawChildren_removeChild((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_rawChildren_removeChildAt(void *self, int argc, const Any *argv)
@@ -43032,13 +43032,13 @@ static Any thunk_SystemManager_rawChildren_getChildByName(void *self, int argc, 
 static Any thunk_SystemManager_rawChildren_getChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(SystemManager_rawChildren_getChildIndex((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_num(SystemManager_rawChildren_getChildIndex((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_rawChildren_setChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_rawChildren_setChildIndex((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	SystemManager_rawChildren_setChildIndex((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -43051,7 +43051,7 @@ static Any thunk_SystemManager_rawChildren_getObjectsUnderPoint(void *self, int 
 static Any thunk_SystemManager_rawChildren_contains(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(SystemManager_rawChildren_contains((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(SystemManager_rawChildren_contains((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_allowDomain(void *self, int argc, const Any *argv)
@@ -43115,13 +43115,13 @@ static Any thunk_SystemManager_isTopLevelRoot(void *self, int argc, const Any *a
 static Any thunk_SystemManager_isTopLevelWindow(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(SystemManager_isTopLevelWindow((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(SystemManager_isTopLevelWindow((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_isFontFaceEmbedded(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(SystemManager_isFontFaceEmbedded((SystemManager *)self, (argc > 0 ? ((TextFormat *)any_to_obj(argv[0])) : ((TextFormat *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(SystemManager_isFontFaceEmbedded((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(TextFormat *, argv[0], &TextFormat_class) : AS3_ANY_TO(TextFormat *, ANY_UNDEF, &TextFormat_class))));
 }
 
 static Any thunk_SystemManager_resizeMouseCatcher(void *self, int argc, const Any *argv)
@@ -43134,56 +43134,56 @@ static Any thunk_SystemManager_resizeMouseCatcher(void *self, int argc, const An
 static Any thunk_SystemManager_initHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_initHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_initHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_docFrameListener(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_docFrameListener((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_docFrameListener((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_extraFrameListener(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_extraFrameListener((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_extraFrameListener((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_preloader_preloaderDocFrameReadyHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_preloader_preloaderDocFrameReadyHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_preloader_preloaderDocFrameReadyHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_preloader_preloaderDoneHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_preloader_preloaderDoneHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_preloader_preloaderDoneHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_preloader_rslCompleteHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_preloader_rslCompleteHandler((SystemManager *)self, (argc > 0 ? ((RSLEvent *)any_to_obj(argv[0])) : ((RSLEvent *)any_to_obj(ANY_UNDEF))));
+	SystemManager_preloader_rslCompleteHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(RSLEvent *, argv[0], &RSLEvent_class) : AS3_ANY_TO(RSLEvent *, ANY_UNDEF, &RSLEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_docFrameHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_docFrameHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	SystemManager_docFrameHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_preloader_completeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_preloader_completeHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_preloader_completeHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -43197,42 +43197,42 @@ static Any thunk_SystemManager_kickOff(void *self, int argc, const Any *argv)
 static Any thunk_SystemManager_keyDownHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_keyDownHandler((SystemManager *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	SystemManager_keyDownHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_mouseWheelHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_mouseWheelHandler((SystemManager *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	SystemManager_mouseWheelHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_extraFrameHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_extraFrameHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	SystemManager_extraFrameHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_nextFrameTimerHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_nextFrameTimerHandler((SystemManager *)self, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	SystemManager_nextFrameTimerHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_initializeTopLevelWindow(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_initializeTopLevelWindow((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_initializeTopLevelWindow((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_appCreationCompleteHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_appCreationCompleteHandler((SystemManager *)self, (argc > 0 ? ((FlexEvent *)any_to_obj(argv[0])) : ((FlexEvent *)any_to_obj(ANY_UNDEF))));
+	SystemManager_appCreationCompleteHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(FlexEvent *, argv[0], &FlexEvent_class) : AS3_ANY_TO(FlexEvent *, ANY_UNDEF, &FlexEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -43246,28 +43246,28 @@ static Any thunk_SystemManager_invalidateParentSizeAndDisplayList(void *self, in
 static Any thunk_SystemManager_Stage_resizeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_Stage_resizeHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	SystemManager_Stage_resizeHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_mouseMoveHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_mouseMoveHandler((SystemManager *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	SystemManager_mouseMoveHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_mouseUpHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_mouseUpHandler((SystemManager *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	SystemManager_mouseUpHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_idleTimer_timerHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_idleTimer_timerHandler((SystemManager *)self, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	SystemManager_idleTimer_timerHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -43286,7 +43286,7 @@ static Any thunk_SystemManager_get_mouseY(void *self, int argc, const Any *argv)
 static Any thunk_SystemManager_getTopLevelSystemManager(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemManager_getTopLevelSystemManager((SystemManager *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemManager_getTopLevelSystemManager((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemManager_get_parent(void *self, int argc, const Any *argv)
@@ -43336,14 +43336,14 @@ static Any thunk_SystemManager_deployMouseShields(void *self, int argc, const An
 static Any thunk_SystemManager_stageEventHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_stageEventHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_stageEventHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_SystemManager_mouseLeaveHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemManager_mouseLeaveHandler((SystemManager *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	SystemManager_mouseLeaveHandler((SystemManager *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -43552,19 +43552,19 @@ static Any thunk_SystemRawChildrenList_getChildAt(void *self, int argc, const An
 static Any thunk_SystemRawChildrenList_addChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemRawChildrenList_addChild((SystemRawChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemRawChildrenList_addChild((SystemRawChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemRawChildrenList_addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemRawChildrenList_addChildAt((SystemRawChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(SystemRawChildrenList_addChildAt((SystemRawChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_SystemRawChildrenList_removeChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemRawChildrenList_removeChild((SystemRawChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemRawChildrenList_removeChild((SystemRawChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemRawChildrenList_removeChildAt(void *self, int argc, const Any *argv)
@@ -43582,13 +43582,13 @@ static Any thunk_SystemRawChildrenList_getChildByName(void *self, int argc, cons
 static Any thunk_SystemRawChildrenList_getChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(SystemRawChildrenList_getChildIndex((SystemRawChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_num(SystemRawChildrenList_getChildIndex((SystemRawChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemRawChildrenList_setChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	SystemRawChildrenList_setChildIndex((SystemRawChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	SystemRawChildrenList_setChildIndex((SystemRawChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -43601,13 +43601,13 @@ static Any thunk_SystemRawChildrenList_getObjectsUnderPoint(void *self, int argc
 static Any thunk_SystemRawChildrenList_contains(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(SystemRawChildrenList_contains((SystemRawChildrenList *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(SystemRawChildrenList_contains((SystemRawChildrenList *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_SystemRawChildrenList_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(SystemRawChildrenList_new((argc > 0 ? ((SystemManager *)any_to_obj(argv[0])) : ((SystemManager *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(SystemRawChildrenList_new((argc > 0 ? AS3_ANY_TO(SystemManager *, argv[0], &SystemManager_class) : AS3_ANY_TO(SystemManager *, ANY_UNDEF, &SystemManager_class))));
 }
 
 static const As3FieldInfo fields_SystemRawChildrenList[] = {
@@ -43631,20 +43631,20 @@ static const As3MethodInfo methods_SystemRawChildrenList[] = {
 static Any thunk_TextBlock_createTextLine(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(TextBlock_createTextLine((TextBlock *)self, (argc > 0 ? ((TextLine *)any_to_obj(argv[0])) : NULL), (argc > 1 ? any_to_num(argv[1]) : 1000000), (argc > 2 ? any_to_num(argv[2]) : 0), (argc > 3 ? any_to_bool(argv[3]) : false)));
+	return any_obj(TextBlock_createTextLine((TextBlock *)self, (argc > 0 ? AS3_ANY_TO(TextLine *, argv[0], &TextLine_class) : NULL), (argc > 1 ? any_to_num(argv[1]) : 1000000), (argc > 2 ? any_to_num(argv[2]) : 0), (argc > 3 ? any_to_bool(argv[3]) : false)));
 }
 
 static Any thunk_TextBlock_releaseLines(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TextBlock_releaseLines((TextBlock *)self, (argc > 0 ? ((TextLine *)any_to_obj(argv[0])) : ((TextLine *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((TextLine *)any_to_obj(argv[1])) : ((TextLine *)any_to_obj(ANY_UNDEF))));
+	TextBlock_releaseLines((TextBlock *)self, (argc > 0 ? AS3_ANY_TO(TextLine *, argv[0], &TextLine_class) : AS3_ANY_TO(TextLine *, ANY_UNDEF, &TextLine_class)), (argc > 1 ? AS3_ANY_TO(TextLine *, argv[1], &TextLine_class) : AS3_ANY_TO(TextLine *, ANY_UNDEF, &TextLine_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_TextBlock_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(TextBlock_new((argc > 0 ? ((TextElement *)any_to_obj(argv[0])) : NULL)));
+	return any_obj(TextBlock_new((argc > 0 ? AS3_ANY_TO(TextElement *, argv[0], &TextElement_class) : NULL)));
 }
 
 static const As3FieldInfo fields_TextBlock[] = {
@@ -43661,7 +43661,7 @@ static const As3MethodInfo methods_TextBlock[] = {
 static Any thunk_TextElement_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(TextElement_new((argc > 0 ? any_coerce_str(argv[0]) : NULL), (argc > 1 ? ((ElementFormat *)any_to_obj(argv[1])) : NULL)));
+	return any_obj(TextElement_new((argc > 0 ? any_coerce_str(argv[0]) : NULL), (argc > 1 ? AS3_ANY_TO(ElementFormat *, argv[1], &ElementFormat_class) : NULL)));
 }
 
 static const As3FieldInfo fields_TextElement[] = {
@@ -43701,14 +43701,14 @@ static Any thunk_TextField_get_defaultTextFormat(void *self, int argc, const Any
 static Any thunk_TextField_set_defaultTextFormat(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TextField_set_defaultTextFormat((TextField *)self, (argc > 0 ? ((TextFormat *)any_to_obj(argv[0])) : ((TextFormat *)any_to_obj(ANY_UNDEF))));
+	TextField_set_defaultTextFormat((TextField *)self, (argc > 0 ? AS3_ANY_TO(TextFormat *, argv[0], &TextFormat_class) : AS3_ANY_TO(TextFormat *, ANY_UNDEF, &TextFormat_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_TextField_setTextFormat(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TextField_setTextFormat((TextField *)self, (argc > 0 ? ((TextFormat *)any_to_obj(argv[0])) : ((TextFormat *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : (-1)), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : (-1)));
+	TextField_setTextFormat((TextField *)self, (argc > 0 ? AS3_ANY_TO(TextFormat *, argv[0], &TextFormat_class) : AS3_ANY_TO(TextFormat *, ANY_UNDEF, &TextFormat_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : (-1)), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : (-1)));
 	return ANY_UNDEF;
 }
 
@@ -44011,7 +44011,7 @@ static Any thunk_TextField_get_caretIndex(void *self, int argc, const Any *argv)
 static Any thunk_TextField_keyDown(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TextField_keyDown((TextField *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	TextField_keyDown((TextField *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -44043,21 +44043,21 @@ static Any thunk_TextField_indexAt(void *self, int argc, const Any *argv)
 static Any thunk_TextField_mouseDown(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TextField_mouseDown((TextField *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	TextField_mouseDown((TextField *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_TextField_mouseMove(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TextField_mouseMove((TextField *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	TextField_mouseMove((TextField *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_TextField_mouseUp(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TextField_mouseUp((TextField *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	TextField_mouseUp((TextField *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -44279,7 +44279,7 @@ static const As3MethodInfo methods_TextFieldType[] = {
 static Any thunk_TextFormat_mergeFrom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TextFormat_mergeFrom((TextFormat *)self, (argc > 0 ? ((TextFormat *)any_to_obj(argv[0])) : ((TextFormat *)any_to_obj(ANY_UNDEF))));
+	TextFormat_mergeFrom((TextFormat *)self, (argc > 0 ? AS3_ANY_TO(TextFormat *, argv[0], &TextFormat_class) : AS3_ANY_TO(TextFormat *, ANY_UNDEF, &TextFormat_class)));
 	return ANY_UNDEF;
 }
 
@@ -44341,7 +44341,7 @@ static const As3MethodInfo methods_TextFormatAlign[] = {
 static Any thunk_TextLine_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(TextLine_new((argc > 0 ? any_coerce_str(argv[0]) : ""), (argc > 1 ? ((ElementFormat *)any_to_obj(argv[1])) : NULL), (argc > 2 ? any_to_num(argv[2]) : 1000000)));
+	return any_obj(TextLine_new((argc > 0 ? any_coerce_str(argv[0]) : ""), (argc > 1 ? AS3_ANY_TO(ElementFormat *, argv[1], &ElementFormat_class) : NULL), (argc > 2 ? any_to_num(argv[2]) : 1000000)));
 }
 
 static const As3FieldInfo fields_TextLine[] = {
@@ -44796,7 +44796,7 @@ static Any thunk_ToolTipManager_get_currentTarget(void *self, int argc, const An
 static Any thunk_ToolTipManager_set_currentTarget(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManager_set_currentTarget((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	ToolTipManager_set_currentTarget((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -44907,14 +44907,14 @@ static Any thunk_ToolTipManager_set_toolTipClass(void *self, int argc, const Any
 static Any thunk_ToolTipManager_registerToolTip(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManager_registerToolTip((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
+	ToolTipManager_registerToolTip((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManager_registerErrorString(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManager_registerErrorString((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
+	ToolTipManager_registerErrorString((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
@@ -44991,7 +44991,7 @@ static Any thunk_ToolTipManagerImpl_get_currentTarget(void *self, int argc, cons
 static Any thunk_ToolTipManagerImpl_set_currentTarget(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_set_currentTarget((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_set_currentTarget((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -45109,48 +45109,48 @@ static Any thunk_ToolTipManagerImpl_initialize(void *self, int argc, const Any *
 static Any thunk_ToolTipManagerImpl_registerToolTip(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_registerToolTip((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
+	ToolTipManagerImpl_registerToolTip((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_registerErrorString(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_registerErrorString((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
+	ToolTipManagerImpl_registerErrorString((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_mouseIsOver(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(ToolTipManagerImpl_mouseIsOver((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(ToolTipManagerImpl_mouseIsOver((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_ToolTipManagerImpl_showImmediately(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_showImmediately((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_showImmediately((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_hideImmediately(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_hideImmediately((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_hideImmediately((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_checkIfTargetChanged(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_checkIfTargetChanged((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_checkIfTargetChanged((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_findTarget(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_findTarget((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_findTarget((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -45240,75 +45240,75 @@ static Any thunk_ToolTipManagerImpl_hideEffectEnded(void *self, int argc, const 
 static Any thunk_ToolTipManagerImpl_getSystemManager(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(ToolTipManagerImpl_getSystemManager((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(ToolTipManagerImpl_getSystemManager((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_ToolTipManagerImpl_getGlobalBounds(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_rect(ToolTipManagerImpl_getGlobalBounds((ToolTipManagerImpl *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((DisplayObject *)any_to_obj(argv[1])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF))));
+	return any_rect(ToolTipManagerImpl_getGlobalBounds((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_ANY_TO(DisplayObject *, argv[1], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 2 ? any_to_bool(argv[2]) : any_to_bool(ANY_UNDEF))));
 }
 
 static Any thunk_ToolTipManagerImpl_toolTipMouseOverHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_toolTipMouseOverHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_toolTipMouseOverHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_toolTipMouseOutHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_toolTipMouseOutHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_toolTipMouseOutHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_errorTipMouseOverHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_errorTipMouseOverHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_errorTipMouseOverHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_errorTipMouseOutHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_errorTipMouseOutHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_errorTipMouseOutHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_showTimer_timerHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_showTimer_timerHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_showTimer_timerHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_hideTimer_timerHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_hideTimer_timerHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_hideTimer_timerHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_effectEndHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_effectEndHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((EffectEvent *)any_to_obj(argv[0])) : ((EffectEvent *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_effectEndHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(EffectEvent *, argv[0], &EffectEvent_class) : AS3_ANY_TO(EffectEvent *, ANY_UNDEF, &EffectEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_systemManager_mouseDownHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_systemManager_mouseDownHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_systemManager_mouseDownHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_ToolTipManagerImpl_changeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ToolTipManagerImpl_changeHandler((ToolTipManagerImpl *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	ToolTipManagerImpl_changeHandler((ToolTipManagerImpl *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -45401,7 +45401,7 @@ static Any thunk_Transform_get_matrix3D(void *self, int argc, const Any *argv)
 static Any thunk_Transform_set_matrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Transform_set_matrix3D((Transform *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))));
+	Transform_set_matrix3D((Transform *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -45414,14 +45414,14 @@ static Any thunk_Transform_get_perspectiveProjection(void *self, int argc, const
 static Any thunk_Transform_set_perspectiveProjection(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Transform_set_perspectiveProjection((Transform *)self, (argc > 0 ? ((PerspectiveProjection *)any_to_obj(argv[0])) : ((PerspectiveProjection *)any_to_obj(ANY_UNDEF))));
+	Transform_set_perspectiveProjection((Transform *)self, (argc > 0 ? AS3_ANY_TO(PerspectiveProjection *, argv[0], &PerspectiveProjection_class) : AS3_ANY_TO(PerspectiveProjection *, ANY_UNDEF, &PerspectiveProjection_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Transform_getRelativeMatrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Transform_getRelativeMatrix3D((Transform *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Transform_getRelativeMatrix3D((Transform *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_Transform_get_matrix(void *self, int argc, const Any *argv)
@@ -45471,7 +45471,7 @@ static Any thunk_Transform_get_pixelBounds(void *self, int argc, const Any *argv
 static Any thunk_Transform_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Transform_new((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Transform_new((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static const As3FieldInfo fields_Transform[] = {
@@ -45696,7 +45696,7 @@ static const As3MethodInfo methods_Transition[] = {
 static Any thunk_TurboFire_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TurboFire_touch((TurboFire *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	TurboFire_touch((TurboFire *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -45727,7 +45727,7 @@ static const As3MethodInfo methods_TurboFire[] = {
 static Any thunk_TurtleNpc_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TurtleNpc_touch((TurtleNpc *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	TurtleNpc_touch((TurtleNpc *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -45777,7 +45777,7 @@ static const As3MethodInfo methods_TurtleNpc[] = {
 static Any thunk_Tween_addTween(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Tween_addTween((argc > 0 ? ((Tween *)any_to_obj(argv[0])) : ((Tween *)any_to_obj(ANY_UNDEF))));
+	Tween_addTween((argc > 0 ? AS3_ANY_TO(Tween *, argv[0], &Tween_class) : AS3_ANY_TO(Tween *, ANY_UNDEF, &Tween_class)));
 	return ANY_UNDEF;
 }
 
@@ -45791,14 +45791,14 @@ static Any thunk_Tween_removeTweenAt(void *self, int argc, const Any *argv)
 static Any thunk_Tween_removeTween(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Tween_removeTween((argc > 0 ? ((Tween *)any_to_obj(argv[0])) : ((Tween *)any_to_obj(ANY_UNDEF))));
+	Tween_removeTween((argc > 0 ? AS3_ANY_TO(Tween *, argv[0], &Tween_class) : AS3_ANY_TO(Tween *, ANY_UNDEF, &Tween_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Tween_timerHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Tween_timerHandler((argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	Tween_timerHandler((argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -45958,7 +45958,7 @@ static Any thunk_TweenEffect_initInstance(void *self, int argc, const Any *argv)
 static Any thunk_TweenEffect_tweenEventHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TweenEffect_tweenEventHandler((TweenEffect *)self, (argc > 0 ? ((TweenEvent *)any_to_obj(argv[0])) : ((TweenEvent *)any_to_obj(ANY_UNDEF))));
+	TweenEffect_tweenEventHandler((TweenEffect *)self, (argc > 0 ? AS3_ANY_TO(TweenEvent *, argv[0], &TweenEvent_class) : AS3_ANY_TO(TweenEvent *, ANY_UNDEF, &TweenEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -46048,7 +46048,7 @@ static Any thunk_TweenEffectInstance_applyTweenStartValues(void *self, int argc,
 static Any thunk_TweenEffectInstance_tweenEventHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	TweenEffectInstance_tweenEventHandler((TweenEffectInstance *)self, (argc > 0 ? ((TweenEvent *)any_to_obj(argv[0])) : ((TweenEvent *)any_to_obj(ANY_UNDEF))));
+	TweenEffectInstance_tweenEventHandler((TweenEffectInstance *)self, (argc > 0 ? AS3_ANY_TO(TweenEvent *, argv[0], &TweenEvent_class) : AS3_ANY_TO(TweenEvent *, ANY_UNDEF, &TweenEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -46253,7 +46253,7 @@ static Any thunk_UIComponent_get_owner(void *self, int argc, const Any *argv)
 static Any thunk_UIComponent_set_owner(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_owner((UIComponent *)self, (argc > 0 ? ((DisplayObjectContainer *)any_to_obj(argv[0])) : ((DisplayObjectContainer *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_owner((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObjectContainer *, argv[0], &DisplayObjectContainer_class) : AS3_ANY_TO(DisplayObjectContainer *, ANY_UNDEF, &DisplayObjectContainer_class)));
 	return ANY_UNDEF;
 }
 
@@ -46585,7 +46585,7 @@ static Any thunk_UIComponent_get_designLayer(void *self, int argc, const Any *ar
 static Any thunk_UIComponent_set_designLayer(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_designLayer((UIComponent *)self, (argc > 0 ? ((DesignLayer *)any_to_obj(argv[0])) : ((DesignLayer *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_designLayer((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DesignLayer *, argv[0], &DesignLayer_class) : AS3_ANY_TO(DesignLayer *, ANY_UNDEF, &DesignLayer_class)));
 	return ANY_UNDEF;
 }
 
@@ -46618,7 +46618,7 @@ static Any thunk_UIComponent_set_$blendMode(void *self, int argc, const Any *arg
 static Any thunk_UIComponent_set_$blendShader(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_$blendShader((UIComponent *)self, (argc > 0 ? ((Shader *)any_to_obj(argv[0])) : ((Shader *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_$blendShader((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Shader *, argv[0], &Shader_class) : AS3_ANY_TO(Shader *, ANY_UNDEF, &Shader_class)));
 	return ANY_UNDEF;
 }
 
@@ -46797,7 +46797,7 @@ static Any thunk_UIComponent_get_descriptor(void *self, int argc, const Any *arg
 static Any thunk_UIComponent_set_descriptor(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_descriptor((UIComponent *)self, (argc > 0 ? ((UIComponentDescriptor *)any_to_obj(argv[0])) : ((UIComponentDescriptor *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_descriptor((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(UIComponentDescriptor *, argv[0], &UIComponentDescriptor_class) : AS3_ANY_TO(UIComponentDescriptor *, ANY_UNDEF, &UIComponentDescriptor_class)));
 	return ANY_UNDEF;
 }
 
@@ -46905,7 +46905,7 @@ static Any thunk_UIComponent_get_styleDeclaration(void *self, int argc, const An
 static Any thunk_UIComponent_set_styleDeclaration(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_styleDeclaration((UIComponent *)self, (argc > 0 ? ((CSSStyleDeclaration *)any_to_obj(argv[0])) : ((CSSStyleDeclaration *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_styleDeclaration((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(CSSStyleDeclaration *, argv[0], &CSSStyleDeclaration_class) : AS3_ANY_TO(CSSStyleDeclaration *, ANY_UNDEF, &CSSStyleDeclaration_class)));
 	return ANY_UNDEF;
 }
 
@@ -46938,7 +46938,7 @@ static Any thunk_UIComponent_get_focusPane(void *self, int argc, const Any *argv
 static Any thunk_UIComponent_set_focusPane(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_focusPane((UIComponent *)self, (argc > 0 ? ((Sprite *)any_to_obj(argv[0])) : ((Sprite *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_focusPane((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Sprite *, argv[0], &Sprite_class) : AS3_ANY_TO(Sprite *, ANY_UNDEF, &Sprite_class)));
 	return ANY_UNDEF;
 }
 
@@ -47513,19 +47513,19 @@ static Any thunk_UIComponent_set_validationSubField(void *self, int argc, const 
 static Any thunk_UIComponent_addChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(UIComponent_addChild((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(UIComponent_addChild((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_UIComponent_addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(UIComponent_addChildAt((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(UIComponent_addChildAt((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_UIComponent_removeChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(UIComponent_removeChild((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(UIComponent_removeChild((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_UIComponent_removeChildAt(void *self, int argc, const Any *argv)
@@ -47537,7 +47537,7 @@ static Any thunk_UIComponent_removeChildAt(void *self, int argc, const Any *argv
 static Any thunk_UIComponent_setChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_setChildIndex((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	UIComponent_setChildIndex((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -47551,19 +47551,19 @@ static Any thunk_UIComponent_stopDrag(void *self, int argc, const Any *argv)
 static Any thunk_UIComponent_$addChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(UIComponent_$addChild((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(UIComponent_$addChild((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_UIComponent_$addChildAt(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(UIComponent_$addChildAt((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+	return any_obj(UIComponent_$addChildAt((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
 static Any thunk_UIComponent_$removeChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(UIComponent_$removeChild((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(UIComponent_$removeChild((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_UIComponent_$removeChildAt(void *self, int argc, const Any *argv)
@@ -47575,7 +47575,7 @@ static Any thunk_UIComponent_$removeChildAt(void *self, int argc, const Any *arg
 static Any thunk_UIComponent_$setChildIndex(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_$setChildIndex((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	UIComponent_$setChildIndex((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
@@ -47589,35 +47589,35 @@ static Any thunk_UIComponent_updateCallbacks(void *self, int argc, const Any *ar
 static Any thunk_UIComponent_parentChanged(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_parentChanged((UIComponent *)self, (argc > 0 ? ((DisplayObjectContainer *)any_to_obj(argv[0])) : ((DisplayObjectContainer *)any_to_obj(ANY_UNDEF))));
+	UIComponent_parentChanged((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObjectContainer *, argv[0], &DisplayObjectContainer_class) : AS3_ANY_TO(DisplayObjectContainer *, ANY_UNDEF, &DisplayObjectContainer_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_addingChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_addingChild((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	UIComponent_addingChild((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_childAdded(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_childAdded((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	UIComponent_childAdded((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_removingChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_removingChild((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	UIComponent_removingChild((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_childRemoved(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_childRemoved((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))));
+	UIComponent_childRemoved((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class)));
 	return ANY_UNDEF;
 }
 
@@ -47708,7 +47708,7 @@ static Any thunk_UIComponent_invalidateLayoutDirection(void *self, int argc, con
 static Any thunk_UIComponent_transformOffsetsChangedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_transformOffsetsChangedHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_transformOffsetsChangedHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -48079,7 +48079,7 @@ static Any thunk_UIComponent_drawFocus(void *self, int argc, const Any *argv)
 static Any thunk_UIComponent_adjustFocusRect(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_adjustFocusRect((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : NULL));
+	UIComponent_adjustFocusRect((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -48114,7 +48114,7 @@ static Any thunk_UIComponent_childXYChanged(void *self, int argc, const Any *arg
 static Any thunk_UIComponent_mapKeycodeForLayoutDirection(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(UIComponent_mapKeycodeForLayoutDirection((UIComponent *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false)));
+	return any_num(UIComponent_mapKeycodeForLayoutDirection((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)), (argc > 1 ? any_to_bool(argv[1]) : false)));
 }
 
 static Any thunk_UIComponent_setCurrentState(void *self, int argc, const Any *argv)
@@ -48158,7 +48158,7 @@ static Any thunk_UIComponent_getTotalDuration(void *self, int argc, const Any *a
 static Any thunk_UIComponent_transition_effectEndHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_transition_effectEndHandler((UIComponent *)self, (argc > 0 ? ((EffectEvent *)any_to_obj(argv[0])) : ((EffectEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_transition_effectEndHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(EffectEvent *, argv[0], &EffectEvent_class) : AS3_ANY_TO(EffectEvent *, ANY_UNDEF, &EffectEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -48177,7 +48177,7 @@ static Any thunk_UIComponent_findCommonBaseState(void *self, int argc, const Any
 static Any thunk_UIComponent_getBaseStates(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(UIComponent_getBaseStates((UIComponent *)self, (argc > 0 ? ((State *)any_to_obj(argv[0])) : ((State *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(UIComponent_getBaseStates((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(State *, argv[0], &State_class) : AS3_ANY_TO(State *, ANY_UNDEF, &State_class))));
 }
 
 static Any thunk_UIComponent_removeState(void *self, int argc, const Any *argv)
@@ -48328,7 +48328,7 @@ static Any thunk_UIComponent_registerEffects(void *self, int argc, const Any *ar
 static Any thunk_UIComponent_addOverlay(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_addOverlay((UIComponent *)self, (argc > 0 ? AS3_UINT(any_to_num(argv[0])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 1 ? ((RoundedRectangle *)any_to_obj(argv[1])) : NULL));
+	UIComponent_addOverlay((UIComponent *)self, (argc > 0 ? AS3_UINT(any_to_num(argv[0])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_ANY_TO(RoundedRectangle *, argv[1], &RoundedRectangle_class) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -48342,7 +48342,7 @@ static Any thunk_UIComponent_attachOverlay(void *self, int argc, const Any *argv
 static Any thunk_UIComponent_fillOverlay(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_fillOverlay((UIComponent *)self, (argc > 0 ? ((UIComponent *)any_to_obj(argv[0])) : ((UIComponent *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 2 ? ((RoundedRectangle *)any_to_obj(argv[2])) : NULL));
+	UIComponent_fillOverlay((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(UIComponent *, argv[0], &UIComponent_class) : AS3_ANY_TO(UIComponent *, ANY_UNDEF, &UIComponent_class)), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_ANY_TO(RoundedRectangle *, argv[2], &RoundedRectangle_class) : NULL));
 	return ANY_UNDEF;
 }
 
@@ -48356,7 +48356,7 @@ static Any thunk_UIComponent_removeOverlay(void *self, int argc, const Any *argv
 static Any thunk_UIComponent_overlay_resizeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_overlay_resizeHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_overlay_resizeHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -48397,7 +48397,7 @@ static Any thunk_UIComponent_endEffectsStarted(void *self, int argc, const Any *
 static Any thunk_UIComponent_updateCompleteHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_updateCompleteHandler((UIComponent *)self, (argc > 0 ? ((FlexEvent *)any_to_obj(argv[0])) : ((FlexEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_updateCompleteHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(FlexEvent *, argv[0], &FlexEvent_class) : AS3_ANY_TO(FlexEvent *, ANY_UNDEF, &FlexEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -48457,132 +48457,132 @@ static Any thunk_UIComponent_finishPrint(void *self, int argc, const Any *argv)
 static Any thunk_UIComponent_callLaterDispatcher(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_callLaterDispatcher((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_callLaterDispatcher((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_callLaterDispatcher2(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_callLaterDispatcher2((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_callLaterDispatcher2((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_keyDownHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_keyDownHandler((UIComponent *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_keyDownHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_keyUpHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_keyUpHandler((UIComponent *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_keyUpHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(KeyboardEvent *, argv[0], &KeyboardEvent_class) : AS3_ANY_TO(KeyboardEvent *, ANY_UNDEF, &KeyboardEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_isOurFocus(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(UIComponent_isOurFocus((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(UIComponent_isOurFocus((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_UIComponent_focusInHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_focusInHandler((UIComponent *)self, (argc > 0 ? ((FocusEvent *)any_to_obj(argv[0])) : ((FocusEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_focusInHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(FocusEvent *, argv[0], &FocusEvent_class) : AS3_ANY_TO(FocusEvent *, ANY_UNDEF, &FocusEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_focusOutHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_focusOutHandler((UIComponent *)self, (argc > 0 ? ((FocusEvent *)any_to_obj(argv[0])) : ((FocusEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_focusOutHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(FocusEvent *, argv[0], &FocusEvent_class) : AS3_ANY_TO(FocusEvent *, ANY_UNDEF, &FocusEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_addedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_addedHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_addedHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_removedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_removedHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_removedHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_setFocusLater(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_setFocusLater((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : NULL));
+	UIComponent_setFocusLater((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : NULL));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_focusObj_scrollHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_focusObj_scrollHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_focusObj_scrollHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_focusObj_moveHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_focusObj_moveHandler((UIComponent *)self, (argc > 0 ? ((MoveEvent *)any_to_obj(argv[0])) : ((MoveEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_focusObj_moveHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(MoveEvent *, argv[0], &MoveEvent_class) : AS3_ANY_TO(MoveEvent *, ANY_UNDEF, &MoveEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_focusObj_resizeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_focusObj_resizeHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_focusObj_resizeHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_focusObj_removedHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_focusObj_removedHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_focusObj_removedHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_layer_PropertyChange(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_layer_PropertyChange((UIComponent *)self, (argc > 0 ? ((PropertyChangeEvent *)any_to_obj(argv[0])) : ((PropertyChangeEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_layer_PropertyChange((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(PropertyChangeEvent *, argv[0], &PropertyChangeEvent_class) : AS3_ANY_TO(PropertyChangeEvent *, ANY_UNDEF, &PropertyChangeEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_validationResultHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_validationResultHandler((UIComponent *)self, (argc > 0 ? ((ValidationResultEvent *)any_to_obj(argv[0])) : ((ValidationResultEvent *)any_to_obj(ANY_UNDEF))));
+	UIComponent_validationResultHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(ValidationResultEvent *, argv[0], &ValidationResultEvent_class) : AS3_ANY_TO(ValidationResultEvent *, ANY_UNDEF, &ValidationResultEvent_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_resourceManager_changeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_resourceManager_changeHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_resourceManager_changeHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_filterChangeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_filterChangeHandler((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UIComponent_filterChangeHandler((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_owns(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(UIComponent_owns((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(UIComponent_owns((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_UIComponent_getFontContext(void *self, int argc, const Any *argv)
@@ -48690,19 +48690,19 @@ static Any thunk_UIComponent_get_automationVisible(void *self, int argc, const A
 static Any thunk_UIComponent_replayAutomatableEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(UIComponent_replayAutomatableEvent((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(UIComponent_replayAutomatableEvent((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class))));
 }
 
 static Any thunk_UIComponent_getVisibleRect(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_rect(UIComponent_getVisibleRect((UIComponent *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : NULL)));
+	return any_rect(UIComponent_getVisibleRect((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : NULL)));
 }
 
 static Any thunk_UIComponent_dispatchEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(UIComponent_dispatchEvent((UIComponent *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(UIComponent_dispatchEvent((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class))));
 }
 
 static Any thunk_UIComponent_get_mouseX(void *self, int argc, const Any *argv)
@@ -48727,7 +48727,7 @@ static Any thunk_UIComponent_initAdvancedLayoutFeatures(void *self, int argc, co
 static Any thunk_UIComponent_setTransform(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_setTransform((UIComponent *)self, (argc > 0 ? ((Transform *)any_to_obj(argv[0])) : ((Transform *)any_to_obj(ANY_UNDEF))));
+	UIComponent_setTransform((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Transform *, argv[0], &Transform_class) : AS3_ANY_TO(Transform *, ANY_UNDEF, &Transform_class)));
 	return ANY_UNDEF;
 }
 
@@ -48746,7 +48746,7 @@ static Any thunk_UIComponent_get_transform(void *self, int argc, const Any *argv
 static Any thunk_UIComponent_set_transform(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_transform((UIComponent *)self, (argc > 0 ? ((Transform *)any_to_obj(argv[0])) : ((Transform *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_transform((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Transform *, argv[0], &Transform_class) : AS3_ANY_TO(Transform *, ANY_UNDEF, &Transform_class)));
 	return ANY_UNDEF;
 }
 
@@ -48759,7 +48759,7 @@ static Any thunk_UIComponent_get_postLayoutTransformOffsets(void *self, int argc
 static Any thunk_UIComponent_set_postLayoutTransformOffsets(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_postLayoutTransformOffsets((UIComponent *)self, (argc > 0 ? ((TransformOffsets *)any_to_obj(argv[0])) : ((TransformOffsets *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_postLayoutTransformOffsets((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(TransformOffsets *, argv[0], &TransformOffsets_class) : AS3_ANY_TO(TransformOffsets *, ANY_UNDEF, &TransformOffsets_class)));
 	return ANY_UNDEF;
 }
 
@@ -48786,28 +48786,28 @@ static Any thunk_UIComponent_setLayoutMatrix(void *self, int argc, const Any *ar
 static Any thunk_UIComponent_setLayoutMatrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_setLayoutMatrix3D((UIComponent *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF)));
+	UIComponent_setLayoutMatrix3D((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_transformAround(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_transformAround((UIComponent *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : NULL), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((Vector3D *)any_to_obj(argv[3])) : NULL), (argc > 4 ? ((Vector3D *)any_to_obj(argv[4])) : NULL), (argc > 5 ? ((Vector3D *)any_to_obj(argv[5])) : NULL), (argc > 6 ? ((Vector3D *)any_to_obj(argv[6])) : NULL), (argc > 7 ? any_to_bool(argv[7]) : true));
+	UIComponent_transformAround((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : NULL), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : NULL), (argc > 3 ? AS3_ANY_TO(Vector3D *, argv[3], &Vector3D_class) : NULL), (argc > 4 ? AS3_ANY_TO(Vector3D *, argv[4], &Vector3D_class) : NULL), (argc > 5 ? AS3_ANY_TO(Vector3D *, argv[5], &Vector3D_class) : NULL), (argc > 6 ? AS3_ANY_TO(Vector3D *, argv[6], &Vector3D_class) : NULL), (argc > 7 ? any_to_bool(argv[7]) : true));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_transformPointToParent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_transformPointToParent((UIComponent *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : ((Vector3D *)any_to_obj(ANY_UNDEF))));
+	UIComponent_transformPointToParent((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UIComponent_set_layoutMatrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UIComponent_set_layoutMatrix3D((UIComponent *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))));
+	UIComponent_set_layoutMatrix3D((UIComponent *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -49904,7 +49904,7 @@ static Any thunk_UITextField_get_focusPane(void *self, int argc, const Any *argv
 static Any thunk_UITextField_set_focusPane(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UITextField_set_focusPane((UITextField *)self, (argc > 0 ? ((Sprite *)any_to_obj(argv[0])) : ((Sprite *)any_to_obj(ANY_UNDEF))));
+	UITextField_set_focusPane((UITextField *)self, (argc > 0 ? AS3_ANY_TO(Sprite *, argv[0], &Sprite_class) : AS3_ANY_TO(Sprite *, ANY_UNDEF, &Sprite_class)));
 	return ANY_UNDEF;
 }
 
@@ -50218,7 +50218,7 @@ static Any thunk_UITextField_set_updateCompletePendingFlag(void *self, int argc,
 static Any thunk_UITextField_setTextFormat(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UITextField_setTextFormat((UITextField *)self, (argc > 0 ? ((TextFormat *)any_to_obj(argv[0])) : ((TextFormat *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : (-1)), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : (-1)));
+	UITextField_setTextFormat((UITextField *)self, (argc > 0 ? AS3_ANY_TO(TextFormat *, argv[0], &TextFormat_class) : AS3_ANY_TO(TextFormat *, ANY_UNDEF, &TextFormat_class)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : (-1)), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : (-1)));
 	return ANY_UNDEF;
 }
 
@@ -50305,7 +50305,7 @@ static Any thunk_UITextField_setStyle(void *self, int argc, const Any *argv)
 static Any thunk_UITextField_parentChanged(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UITextField_parentChanged((UITextField *)self, (argc > 0 ? ((DisplayObjectContainer *)any_to_obj(argv[0])) : ((DisplayObjectContainer *)any_to_obj(ANY_UNDEF))));
+	UITextField_parentChanged((UITextField *)self, (argc > 0 ? AS3_ANY_TO(DisplayObjectContainer *, argv[0], &DisplayObjectContainer_class) : AS3_ANY_TO(DisplayObjectContainer *, ANY_UNDEF, &DisplayObjectContainer_class)));
 	return ANY_UNDEF;
 }
 
@@ -50373,28 +50373,28 @@ static Any thunk_UITextField_truncateToFit(void *self, int argc, const Any *argv
 static Any thunk_UITextField_changeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UITextField_changeHandler((UITextField *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UITextField_changeHandler((UITextField *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UITextField_textFieldStyleChangeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UITextField_textFieldStyleChangeHandler((UITextField *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UITextField_textFieldStyleChangeHandler((UITextField *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UITextField_resourceManager_changeHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UITextField_resourceManager_changeHandler((UITextField *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	UITextField_resourceManager_changeHandler((UITextField *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_UITextField_owns(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(UITextField_owns((UITextField *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(UITextField_owns((UITextField *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_UITextField_get_owner(void *self, int argc, const Any *argv)
@@ -50406,7 +50406,7 @@ static Any thunk_UITextField_get_owner(void *self, int argc, const Any *argv)
 static Any thunk_UITextField_set_owner(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UITextField_set_owner((UITextField *)self, (argc > 0 ? ((DisplayObjectContainer *)any_to_obj(argv[0])) : ((DisplayObjectContainer *)any_to_obj(ANY_UNDEF))));
+	UITextField_set_owner((UITextField *)self, (argc > 0 ? AS3_ANY_TO(DisplayObjectContainer *, argv[0], &DisplayObjectContainer_class) : AS3_ANY_TO(DisplayObjectContainer *, ANY_UNDEF, &DisplayObjectContainer_class)));
 	return ANY_UNDEF;
 }
 
@@ -50419,7 +50419,7 @@ static Any thunk_UITextField_creatingSystemManager(void *self, int argc, const A
 static Any thunk_UITextField_replayAutomatableEvent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(UITextField_replayAutomatableEvent((UITextField *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF)))));
+	return any_bool(UITextField_replayAutomatableEvent((UITextField *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class))));
 }
 
 static Any thunk_UITextField_createAutomationIDPart(void *self, int argc, const Any *argv)
@@ -50692,7 +50692,7 @@ static Any thunk_UITextFormat_measure(void *self, int argc, const Any *argv)
 static Any thunk_UITextFormat_copyFrom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UITextFormat_copyFrom((UITextFormat *)self, (argc > 0 ? ((TextFormat *)any_to_obj(argv[0])) : ((TextFormat *)any_to_obj(ANY_UNDEF))));
+	UITextFormat_copyFrom((UITextFormat *)self, (argc > 0 ? AS3_ANY_TO(TextFormat *, argv[0], &TextFormat_class) : AS3_ANY_TO(TextFormat *, ANY_UNDEF, &TextFormat_class)));
 	return ANY_UNDEF;
 }
 
@@ -50800,7 +50800,7 @@ static Any thunk_URLLoader_isLocal(void *self, int argc, const Any *argv)
 static Any thunk_URLLoader_load(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	URLLoader_load((URLLoader *)self, (argc > 0 ? ((URLRequest *)any_to_obj(argv[0])) : ((URLRequest *)any_to_obj(ANY_UNDEF))));
+	URLLoader_load((URLLoader *)self, (argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : AS3_ANY_TO(URLRequest *, ANY_UNDEF, &URLRequest_class)));
 	return ANY_UNDEF;
 }
 
@@ -50814,7 +50814,7 @@ static Any thunk_URLLoader_close(void *self, int argc, const Any *argv)
 static Any thunk_URLLoader_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(URLLoader_new((argc > 0 ? ((URLRequest *)any_to_obj(argv[0])) : NULL)));
+	return any_obj(URLLoader_new((argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : NULL)));
 }
 
 static const As3FieldInfo fields_URLLoader[] = {
@@ -50956,7 +50956,7 @@ static const As3MethodInfo methods_UniqueBlocks[] = {
 static Any thunk_UniqueItem_touch(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	UniqueItem_touch((UniqueItem *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	UniqueItem_touch((UniqueItem *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -51026,20 +51026,20 @@ static const As3MethodInfo methods_Utility[] = {
 static Any thunk_Utils3D_projectVector(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Utils3D_projectVector((argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Utils3D_projectVector((argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Utils3D_projectVectors(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Utils3D_projectVectors((argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((As3List *)any_to_obj(argv[2])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 3 ? ((As3List *)any_to_obj(argv[3])) : ((As3List *)any_to_obj(ANY_UNDEF))));
+	Utils3D_projectVectors((argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((As3List *)any_to_obj(argv[2])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 3 ? ((As3List *)any_to_obj(argv[3])) : ((As3List *)any_to_obj(ANY_UNDEF))));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Utils3D_pointTowards(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Utils3D_pointTowards((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? ((Matrix3D *)any_to_obj(argv[1])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 3 ? ((Vector3D *)any_to_obj(argv[3])) : NULL), (argc > 4 ? ((Vector3D *)any_to_obj(argv[4])) : NULL)));
+	return any_obj(Utils3D_pointTowards((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? AS3_ANY_TO(Matrix3D *, argv[1], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)), (argc > 2 ? AS3_ANY_TO(Vector3D *, argv[2], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 3 ? AS3_ANY_TO(Vector3D *, argv[3], &Vector3D_class) : NULL), (argc > 4 ? AS3_ANY_TO(Vector3D *, argv[4], &Vector3D_class) : NULL)));
 }
 
 static Any thunk_Utils3D_new(void *self, int argc, const Any *argv)
@@ -51115,25 +51115,25 @@ static Any thunk_Vector3D_get_lengthSquared(void *self, int argc, const Any *arg
 static Any thunk_Vector3D_add(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Vector3D_add((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Vector3D_add((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Vector3D_subtract(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Vector3D_subtract((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Vector3D_subtract((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Vector3D_dotProduct(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(Vector3D_dotProduct((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_num(Vector3D_dotProduct((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Vector3D_crossProduct(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(Vector3D_crossProduct((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(Vector3D_crossProduct((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Vector3D_clone(void *self, int argc, const Any *argv)
@@ -51145,7 +51145,7 @@ static Any thunk_Vector3D_clone(void *self, int argc, const Any *argv)
 static Any thunk_Vector3D_copyFrom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Vector3D_copyFrom((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))));
+	Vector3D_copyFrom((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -51159,26 +51159,26 @@ static Any thunk_Vector3D_setTo(void *self, int argc, const Any *argv)
 static Any thunk_Vector3D_equals(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(Vector3D_equals((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false)));
+	return any_bool(Vector3D_equals((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? any_to_bool(argv[1]) : false)));
 }
 
 static Any thunk_Vector3D_nearEquals(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_bool(Vector3D_nearEquals((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_bool(argv[2]) : false)));
+	return any_bool(Vector3D_nearEquals((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_bool(argv[2]) : false)));
 }
 
 static Any thunk_Vector3D_incrementBy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Vector3D_incrementBy((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))));
+	Vector3D_incrementBy((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)));
 	return ANY_UNDEF;
 }
 
 static Any thunk_Vector3D_decrementBy(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	Vector3D_decrementBy((Vector3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))));
+	Vector3D_decrementBy((Vector3D *)self, (argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -51212,13 +51212,13 @@ static Any thunk_Vector3D_project(void *self, int argc, const Any *argv)
 static Any thunk_Vector3D_angleBetween(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(Vector3D_angleBetween((argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_num(Vector3D_angleBetween((argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Vector3D_distance(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_num(Vector3D_distance((argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF)))));
+	return any_num(Vector3D_distance((argc > 0 ? AS3_ANY_TO(Vector3D *, argv[0], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class)), (argc > 1 ? AS3_ANY_TO(Vector3D *, argv[1], &Vector3D_class) : AS3_ANY_TO(Vector3D *, ANY_UNDEF, &Vector3D_class))));
 }
 
 static Any thunk_Vector3D_toString(void *self, int argc, const Any *argv)
@@ -51313,7 +51313,7 @@ static Any thunk_WorldMap_destroy(void *self, int argc, const Any *argv)
 static Any thunk_WorldMap_checkRoomBounds(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	WorldMap_checkRoomBounds((WorldMap *)self, (argc > 0 ? ((Player *)any_to_obj(argv[0])) : ((Player *)any_to_obj(ANY_UNDEF))));
+	WorldMap_checkRoomBounds((WorldMap *)self, (argc > 0 ? AS3_ANY_TO(Player *, argv[0], &Player_class) : AS3_ANY_TO(Player *, ANY_UNDEF, &Player_class)));
 	return ANY_UNDEF;
 }
 
@@ -51558,7 +51558,7 @@ static Any thunk_XMLNode_get_lastChild(void *self, int argc, const Any *argv)
 static Any thunk_XMLNode_appendChild(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	XMLNode_appendChild((XMLNode *)self, (argc > 0 ? ((XMLNode *)any_to_obj(argv[0])) : ((XMLNode *)any_to_obj(ANY_UNDEF))));
+	XMLNode_appendChild((XMLNode *)self, (argc > 0 ? AS3_ANY_TO(XMLNode *, argv[0], &XMLNode_class) : AS3_ANY_TO(XMLNode *, ANY_UNDEF, &XMLNode_class)));
 	return ANY_UNDEF;
 }
 
@@ -51632,7 +51632,7 @@ static Any thunk_XMLNotifier_unwatchXML(void *self, int argc, const Any *argv)
 static Any thunk_XMLNotifier_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(XMLNotifier_new((argc > 0 ? ((XMLNotifierSingleton *)any_to_obj(argv[0])) : ((XMLNotifierSingleton *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(XMLNotifier_new((argc > 0 ? AS3_ANY_TO(XMLNotifierSingleton *, argv[0], &XMLNotifierSingleton_class) : AS3_ANY_TO(XMLNotifierSingleton *, ANY_UNDEF, &XMLNotifierSingleton_class))));
 }
 
 static const As3FieldInfo fields_XMLNotifier[] = {
@@ -51693,7 +51693,7 @@ static const As3MethodInfo methods_Zoom[] = {
 static Any thunk_ZoomInstance_initEffect(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ZoomInstance_initEffect((ZoomInstance *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	ZoomInstance_initEffect((ZoomInstance *)self, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 
@@ -51747,7 +51747,7 @@ static Any thunk_ZoomInstance_getScaleFromHeight(void *self, int argc, const Any
 static Any thunk_ZoomInstance_mouseEventHandler(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	ZoomInstance_mouseEventHandler((ZoomInstance *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	ZoomInstance_mouseEventHandler((ZoomInstance *)self, (argc > 0 ? AS3_ANY_TO(MouseEvent *, argv[0], &MouseEvent_class) : AS3_ANY_TO(MouseEvent *, ANY_UNDEF, &MouseEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -51936,7 +51936,7 @@ static Any thunk_mx_geom_Transform_get_matrix(void *self, int argc, const Any *a
 static Any thunk_mx_geom_Transform_set_matrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	mx_geom_Transform_set_matrix3D((mx_geom_Transform *)self, (argc > 0 ? ((Matrix3D *)any_to_obj(argv[0])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))));
+	mx_geom_Transform_set_matrix3D((mx_geom_Transform *)self, (argc > 0 ? AS3_ANY_TO(Matrix3D *, argv[0], &Matrix3D_class) : AS3_ANY_TO(Matrix3D *, ANY_UNDEF, &Matrix3D_class)));
 	return ANY_UNDEF;
 }
 
@@ -51949,7 +51949,7 @@ static Any thunk_mx_geom_Transform_get_matrix3D(void *self, int argc, const Any 
 static Any thunk_mx_geom_Transform_set_perspectiveProjection(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	mx_geom_Transform_set_perspectiveProjection((mx_geom_Transform *)self, (argc > 0 ? ((PerspectiveProjection *)any_to_obj(argv[0])) : ((PerspectiveProjection *)any_to_obj(ANY_UNDEF))));
+	mx_geom_Transform_set_perspectiveProjection((mx_geom_Transform *)self, (argc > 0 ? AS3_ANY_TO(PerspectiveProjection *, argv[0], &PerspectiveProjection_class) : AS3_ANY_TO(PerspectiveProjection *, ANY_UNDEF, &PerspectiveProjection_class)));
 	return ANY_UNDEF;
 }
 
@@ -51981,13 +51981,13 @@ static Any thunk_mx_geom_Transform_get_target(void *self, int argc, const Any *a
 static Any thunk_mx_geom_Transform_getRelativeMatrix3D(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(mx_geom_Transform_getRelativeMatrix3D((mx_geom_Transform *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF)))));
+	return any_obj(mx_geom_Transform_getRelativeMatrix3D((mx_geom_Transform *)self, (argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : AS3_ANY_TO(DisplayObject *, ANY_UNDEF, &DisplayObject_class))));
 }
 
 static Any thunk_mx_geom_Transform_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	return any_obj(mx_geom_Transform_new((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : NULL)));
+	return any_obj(mx_geom_Transform_new((argc > 0 ? AS3_ANY_TO(DisplayObject *, argv[0], &DisplayObject_class) : NULL)));
 }
 
 static const As3FieldInfo fields_mx_geom_Transform[] = {
@@ -52242,7 +52242,7 @@ static const As3MethodInfo methods_pkgfn_mfence[] = {
 static Any thunk_pkgfn_navigateToURL_call(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
-	pkgfn_navigateToURL_call((argc > 0 ? ((URLRequest *)any_to_obj(argv[0])) : ((URLRequest *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : NULL));
+	pkgfn_navigateToURL_call((argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : AS3_ANY_TO(URLRequest *, ANY_UNDEF, &URLRequest_class)), (argc > 1 ? any_coerce_str(argv[1]) : NULL));
 	return ANY_UNDEF;
 }
 

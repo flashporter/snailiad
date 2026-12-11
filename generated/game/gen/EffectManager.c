@@ -96,7 +96,7 @@ Effect *EffectManager_get_lastEffectCreated(void)
 	_loc3_ = any_obj(EffectManager_weakKeys);
 	for (_l1 = any_keys(_loc3_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc1_ = List_get(_l1, _i1);
-		return ((Effect *)any_to_obj(_loc1_));
+		return AS3_ANY_TO(Effect *, _loc1_, &Effect_class);
 	}
 	return NULL;
 	return NULL;
@@ -130,7 +130,7 @@ void EffectManager_endEffectsForTarget(void *param1)
 	_loc2_ = (int32_t)(AS3_NN(As3List *, EffectManager_effectsPlaying)->length);
 	_loc3_ = (int32_t)(uint32_t)(((int64_t)_loc2_ - 1));
 	while (_loc3_ >= 0) {
-		_loc4_ = ((EffectInstance *)any_to_obj(dyn_get_site(&_dx1, &EffectManager_class, List_get(EffectManager_effectsPlaying, AS3_INT(_loc3_)), "instance")));
+		_loc4_ = AS3_ANY_TO(EffectInstance *, dyn_get_site(&_dx1, &EffectManager_class, List_get(EffectManager_effectsPlaying, AS3_INT(_loc3_)), "instance"), &EffectInstance_class);
 		if (any_eq(EffectInstance_get_target(_loc4_), any_obj(param1))) {
 			V_EffectInstance_end(_loc4_);
 		}
@@ -175,7 +175,7 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 	}
 	if (value.tag == ANY_T_CLASS) {
 		cls = any_to_classref(value);
-		return ((Effect *)any_to_obj(as3_newv(cls, 1, (Any[]){target})));
+		return AS3_ANY_TO(Effect *, as3_newv(cls, 1, (Any[]){target}), &Effect_class);
 	}
 	{
 		As3Try _try1;
@@ -187,7 +187,7 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 				if (!(any_to_bool(doc))) {
 					doc = FlexGlobals_topLevelApplication;
 				}
-				effectObj = ((Effect *)any_to_obj(dyn_index_in(&EffectManager_class, doc, value)));
+				effectObj = AS3_ANY_TO(Effect *, dyn_index_in(&EffectManager_class, doc, value), &Effect_class);
 			} else if (as3_is(any_to_inst(value), &Effect_class)) {
 				effectObj = ((Effect *)any_cast(value, &Effect_class));
 			}
@@ -200,7 +200,7 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 		}
 		else
@@ -209,7 +209,7 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 			as3_throw(_try1.error);
 	}
 	if (as3_is(any_to_inst(target), &UIComponent_class) && dyn_bool_site(&_dx5, &EffectManager_class, target, "moduleFactory")) {
-		appDomain = ((ApplicationDomain *)any_to_obj(dyn_index_in(&EffectManager_class, dyn_callv_site(&_dx7, &EffectManager_class, dyn_get_site(&_dx6, &EffectManager_class, target, "moduleFactory"), "info", 0, NULL), any_str("currentDomain"))));
+		appDomain = AS3_ANY_TO(ApplicationDomain *, dyn_index_in(&EffectManager_class, dyn_callv_site(&_dx7, &EffectManager_class, dyn_get_site(&_dx6, &EffectManager_class, target, "moduleFactory"), "info", 0, NULL), any_str("currentDomain")), &ApplicationDomain_class);
 		if (ApplicationDomain_hasDefinition((ApplicationDomain *)appDomain, AS3_CAT("mx.effects.", any_to_str(value)))) {
 			effectClass = any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)appDomain, AS3_CAT("mx.effects.", any_to_str(value))));
 		}
@@ -218,7 +218,7 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 		effectClass = any_to_classref(dyn_callv_site(&_dx9, &EffectManager_class, dyn_get_site(&_dx8, &EffectManager_class, target, "systemManager"), "getDefinitionByName", 1, (Any[]){any_str(AS3_CAT("mx.effects.", any_to_str(value)))}));
 	}
 	if (effectClass != NULL) {
-		return ((Effect *)any_to_obj(as3_newv(effectClass, 1, (Any[]){target})));
+		return AS3_ANY_TO(Effect *, as3_newv(effectClass, 1, (Any[]){target}), &Effect_class);
 	}
 	return NULL;
 	return NULL;
@@ -390,7 +390,7 @@ const char *EffectManager_getEventForEffectTrigger(const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			return "";
 		}
@@ -543,7 +543,7 @@ void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 				}
 				_loc7_ = 0;
 				while ((int64_t)_loc7_ < (int64_t)(AS3_NN(As3List *, _loc14_)->length)) {
-					_loc15_ = ((EffectInstance *)List_getObj(_loc14_, _loc7_));
+					_loc15_ = AS3_ITEM_TO(EffectInstance *, List_get(_loc14_, _loc7_), List_getObj(_loc14_, _loc7_), &EffectInstance_class);
 					if (as3_streq(AS3_NN(Event *, param1)->type, FlexEvent_SHOW) && AS3_NN(EffectInstance *, _loc15_)->hideOnEffectEnd) {
 						dyn_callv_site(&_dx28, &EffectManager_class, EffectInstance_get_target(_loc15_), "removeEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), any_fn(_loc15_, (void *)EffectInstance_eventHandler)});
 						AS3_NN(EffectInstance *, _loc15_)->hideOnEffectEnd = false;
@@ -562,7 +562,7 @@ void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 	_loc4_ = (int32_t)(AS3_NN(As3List *, _loc8_)->length);
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		List_push(AS3_NN(As3List *, EffectManager_effectsPlaying), any_obj(EffectNode_new(_loc3_, ((EffectInstance *)List_getObj(_loc8_, _loc5_)))));
+		List_push(AS3_NN(As3List *, EffectManager_effectsPlaying), any_obj(EffectNode_new(_loc3_, AS3_ITEM_TO(EffectInstance *, List_get(_loc8_, _loc5_), List_getObj(_loc8_, _loc5_), &EffectInstance_class))));
 		_loc5_++;
 	}
 	if (AS3_NN(Effect *, _loc3_)->suspendBackgroundProcessing) {

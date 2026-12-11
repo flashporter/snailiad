@@ -177,7 +177,7 @@ void StyleProtoChain_initProtoChain(void *param1)
 		_loc3_ = ((_loc13_ != NULL) ? (int32_t)(AS3_NN(As3List *, _loc13_)->length) : 0);
 		_loc4_ = 0;
 		while (_loc4_ < _loc3_) {
-			_loc7_ = ((CSSStyleDeclaration *)List_getObj(_loc13_, _loc4_));
+			_loc7_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc13_, _loc4_), List_getObj(_loc13_, _loc4_), &CSSStyleDeclaration_class);
 			_loc14_ = V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc14_, (DisplayObject *)_loc5_, any_obj(NULL));
 			_loc11_ = V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc11_, (DisplayObject *)_loc5_, any_obj(NULL));
 			if (AS3_NN(CSSStyleDeclaration *, _loc7_)->effects != NULL) {
@@ -204,7 +204,7 @@ void StyleProtoChain_initProtoChain(void *param1)
 		_loc3_ = ((_loc13_ != NULL) ? (int32_t)(AS3_NN(As3List *, _loc13_)->length) : 0);
 		_loc4_ = 0;
 		while (_loc4_ < _loc3_) {
-			_loc7_ = ((CSSStyleDeclaration *)List_getObj(_loc13_, _loc4_));
+			_loc7_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc13_, _loc4_), List_getObj(_loc13_, _loc4_), &CSSStyleDeclaration_class);
 			_loc14_ = V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc14_, (DisplayObject *)_loc5_, any_obj(NULL));
 			_loc11_ = V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc11_, (DisplayObject *)_loc5_, any_obj(NULL));
 			if (AS3_NN(CSSStyleDeclaration *, _loc7_)->effects != NULL) {
@@ -215,7 +215,7 @@ void StyleProtoChain_initProtoChain(void *param1)
 		_loc3_ = (int32_t)(AS3_NN(As3List *, _loc8_)->length);
 		_loc4_ = 0;
 		while (_loc4_ < _loc3_) {
-			_loc7_ = ((CSSStyleDeclaration *)List_getObj(_loc8_, _loc4_));
+			_loc7_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc8_, _loc4_), List_getObj(_loc8_, _loc4_), &CSSStyleDeclaration_class);
 			if (_loc7_ != NULL) {
 				_loc14_ = V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc14_, (DisplayObject *)_loc5_, any_obj(NULL));
 				_loc11_ = V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc11_, (DisplayObject *)_loc5_, any_obj(NULL));
@@ -268,7 +268,7 @@ void StyleProtoChain_initProtoChainForUIComponentStyleName(void *param1)
 	}
 	_loc9_ = 0;
 	while (_loc9_ < _loc8_) {
-		_loc10_ = ((CSSStyleDeclaration *)List_getObj(_loc7_, _loc9_));
+		_loc10_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc7_, _loc9_), List_getObj(_loc7_, _loc9_), &CSSStyleDeclaration_class);
 		_loc6_ = V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, _loc6_, _loc4_, any_obj(NULL));
 		_loc6_ = StyleProtoChain_addProperties(_loc6_, _loc3_, true);
 		_loc5_ = V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, _loc5_, _loc4_, any_obj(NULL));
@@ -324,7 +324,7 @@ Any StyleProtoChain_addProperties(Any param1, void *param2, bool param3)
 		_loc9_ = StyleProtoChain_getMatchingStyleDeclarations(_loc7_, _loc9_);
 		_loc13_ = 0;
 		while ((int64_t)_loc13_ < (int64_t)(AS3_NN(As3List *, _loc9_)->length)) {
-			_loc10_ = ((CSSStyleDeclaration *)List_getObj(_loc9_, _loc13_));
+			_loc10_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc9_, _loc13_), List_getObj(_loc9_, _loc13_), &CSSStyleDeclaration_class);
 			if (_loc10_ != NULL) {
 				param1 = V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, param1, _loc6_, _loc4_);
 				if (AS3_NN(CSSStyleDeclaration *, _loc10_)->effects != NULL) {
@@ -341,7 +341,7 @@ Any StyleProtoChain_addProperties(Any param1, void *param2, bool param3)
 		_loc12_ = (int32_t)(AS3_NN(As3List *, _loc9_)->length);
 		_loc13_ = 0;
 		while (_loc13_ < _loc12_) {
-			_loc10_ = ((CSSStyleDeclaration *)List_getObj(_loc9_, _loc13_));
+			_loc10_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc9_, _loc13_), List_getObj(_loc9_, _loc13_), &CSSStyleDeclaration_class);
 			param1 = V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, param1, _loc6_, _loc4_);
 			if (AS3_NN(CSSStyleDeclaration *, _loc10_)->effects != NULL) {
 				V_IStyleClient_registerEffects(param2, AS3_NN(CSSStyleDeclaration *, _loc10_)->effects);
@@ -368,7 +368,7 @@ Any StyleProtoChain_addProperties(Any param1, void *param2, bool param3)
 			}
 			_loc13_ = 0;
 			while ((int64_t)_loc13_ < (int64_t)(AS3_NN(As3List *, _loc9_)->length)) {
-				_loc10_ = ((CSSStyleDeclaration *)List_getObj(_loc9_, _loc13_));
+				_loc10_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc9_, _loc13_), List_getObj(_loc9_, _loc13_), &CSSStyleDeclaration_class);
 				if (_loc10_ != NULL) {
 					param1 = V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, param1, _loc6_, _loc4_);
 					if (AS3_NN(CSSStyleDeclaration *, _loc10_)->effects != NULL) {
@@ -443,7 +443,7 @@ void StyleProtoChain_initTextField(void *param1)
 	}
 	_loc7_ = 0;
 	while ((int64_t)_loc7_ < (int64_t)(AS3_NN(As3List *, _loc4_)->length)) {
-		_loc10_ = ((CSSStyleDeclaration *)List_getObj(_loc4_, _loc7_));
+		_loc10_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc4_, _loc7_), List_getObj(_loc4_, _loc7_), &CSSStyleDeclaration_class);
 		if (_loc10_ != NULL) {
 			_loc5_ = (_t8 = _loc5_, V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, _t8, ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), any_obj(NULL)));
 			_loc6_ = (_t9 = _loc6_, V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, _t9, ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), any_obj(NULL)));
@@ -583,7 +583,7 @@ OrderedObject *StyleProtoChain_getTypeHierarchy(void *volatile param1, bool vola
 			if (!(myRoot != NULL)) {
 				return hierarchy;
 			}
-			myApplicationDomain = ((ApplicationDomain *)any_to_obj(AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(myRoot))->applicationDomain));
+			myApplicationDomain = AS3_ANY_TO(ApplicationDomain *, AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(myRoot))->applicationDomain, &ApplicationDomain_class);
 		}
 		dyn_index_set_in(&StyleProtoChain_class, V_IStyleManager2_get_typeHierarchyCache(styleManager), any_str(className), any_obj(hierarchy));
 		while (!(StyleProtoChain_isStopClass(className))) {
@@ -602,7 +602,7 @@ OrderedObject *StyleProtoChain_getTypeHierarchy(void *volatile param1, bool vola
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try1.error), &ReferenceError_class)) {
-					ReferenceError *e = ((ReferenceError *)any_to_obj(_try1.error));
+					ReferenceError *e = AS3_ANY_TO(ReferenceError *, _try1.error, &ReferenceError_class);
 					(void)e;
 					className = NULL;
 				}
@@ -634,7 +634,7 @@ As3List *StyleProtoChain_matchStyleDeclarations(As3List *param1, void *param2)
 	for (_l1 = param1, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc4_ = ((CSSStyleDeclaration *)List_getObj(_l1, _i1));
+		_loc4_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_l1, _i1), List_getObj(_l1, _i1), &CSSStyleDeclaration_class);
 		if (CSSStyleDeclaration_matchesStyleClient((CSSStyleDeclaration *)_loc4_, param2)) {
 			List_push(AS3_NN(As3List *, _loc3_), any_obj(_loc4_));
 		}
@@ -662,7 +662,7 @@ As3List *StyleProtoChain_sortOnSpecificity(As3List *param1)
 			if (any_to_num(dyn_get_site(&_dx12, &StyleProtoChain_class, List_get(param1, AS3_INT(_loc5_)), "specificity")) >= any_to_num(dyn_get_site(&_dx13, &StyleProtoChain_class, List_get(param1, AS3_INT((_loc5_ - 1))), "specificity"))) {
 				break;
 			}
-			_loc3_ = ((CSSStyleDeclaration *)List_getObj(param1, AS3_INT(_loc5_)));
+			_loc3_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(param1, AS3_INT(_loc5_)), List_getObj(param1, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
 			List_set(param1, AS3_INT(_loc5_), List_get(param1, AS3_INT((_loc5_ - 1))));
 			List_set(param1, AS3_INT((_loc5_ - 1)), any_obj(_loc3_));
 			_loc5_--;

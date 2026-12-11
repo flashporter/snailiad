@@ -54,7 +54,7 @@ void RSLItem_load(RSLItem *self, Any param1, Any param2, Any param3, Any param4,
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc6_), IOErrorEvent_IO_ERROR, any_fn(self, (void *)RSLItem_itemErrorHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc6_), SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)RSLItem_itemErrorHandler), false, 0, false);
 	if (self->moduleFactory != NULL) {
-		AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _loc7_), AS3_NN(LoaderContext *, _loc7_)->applicationDomain, ((ApplicationDomain *)any_to_obj(dyn_index_in(&RSLItem_class, V_IFlexModuleFactory_info(self->moduleFactory), any_str("currentDomain")))));
+		AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _loc7_), AS3_NN(LoaderContext *, _loc7_)->applicationDomain, AS3_ANY_TO(ApplicationDomain *, dyn_index_in(&RSLItem_class, V_IFlexModuleFactory_info(self->moduleFactory), any_str("currentDomain")), &ApplicationDomain_class));
 	} else {
 		AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _loc7_), AS3_NN(LoaderContext *, _loc7_)->applicationDomain, ApplicationDomain_get_currentDomain());
 	}

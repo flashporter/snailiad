@@ -83,7 +83,7 @@ void SnowLayer_destroyAll(SnowLayer *self)
 	_loc1_ = 0;
 	while (_loc1_ < self->MAX_SNOWS) {
 		dyn_callv_site(&_dx1, &SnowLayer_class, List_get(self->snows, _loc1_), "kill", 0, NULL);
-		FlxGroup_remove((FlxGroup *)self, ((FlxObject *)List_getObj(self->snows, _loc1_)), true);
+		FlxGroup_remove((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->snows, _loc1_), List_getObj(self->snows, _loc1_), &FlxObject_class), true);
 		_loc1_++;
 	}
 }
@@ -98,7 +98,7 @@ void SnowLayer_makeSnows(SnowLayer *self)
 	_loc1_ = 0;
 	while (_loc1_ < self->MAX_SNOWS) {
 		_t1 = self->snows, _t2 = _loc1_, _t3 = Snow_new(), List_set(_t1, _t2, any_obj(_t3));
-		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->snows, _loc1_)), false);
+		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->snows, _loc1_), List_getObj(self->snows, _loc1_), &FlxObject_class), false);
 		_loc1_++;
 	}
 }

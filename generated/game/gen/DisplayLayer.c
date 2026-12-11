@@ -45,7 +45,7 @@ DisplayObject *DisplayLayer_getDisplayObjectAt(DisplayLayer *self, int32_t param
 	if ((!(self->_objects != NULL) || (param1 < 0)) || ((int64_t)param1 >= (int64_t)(AS3_NN(As3List *, self->_objects)->length))) {
 		as3_throw(any_obj(RangeError_new(V_IResourceManager_getString(ResourceManager_getInstance(), "components", "indexOutOfRange", LIST(any_num(param1)), NULL), 0)));
 	}
-	return ((DisplayObject *)List_getObj(self->_objects, param1));
+	return AS3_ITEM_TO(DisplayObject *, List_get(self->_objects, param1), List_getObj(self->_objects, param1), &DisplayObject_class);
 	return NULL;
 }
 

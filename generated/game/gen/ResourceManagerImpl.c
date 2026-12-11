@@ -216,7 +216,7 @@ void ResourceManagerImpl_processInfo(ResourceManagerImpl *self, Any param1)
 	if ((_loc3_ != NULL) && !as3_streq(_loc3_, "")) {
 		ResourceManagerImpl_set_localeChain(self, as3_str_split(AS3_NN(const char *, _loc3_), ",", 0x7fffffff));
 	}
-	_loc4_ = ((ApplicationDomain *)any_to_obj(dyn_index_in(&ResourceManagerImpl_class, param1, any_str("currentDomain"))));
+	_loc4_ = AS3_ANY_TO(ApplicationDomain *, dyn_index_in(&ResourceManagerImpl_class, param1, any_str("currentDomain")), &ApplicationDomain_class);
 	_loc5_ = ((As3List *)any_to_obj(dyn_index_in(&ResourceManagerImpl_class, param1, any_str("compiledResourceBundleNames"))));
 	ResourceManagerImpl_installCompiledResourceBundles((ResourceManagerImpl *)self, _loc4_, _loc2_, _loc5_);
 	if (!(ResourceManagerImpl_get_localeChain(self) != NULL)) {
@@ -288,7 +288,7 @@ void ResourceManagerImpl_unloadResourceModule(ResourceManagerImpl *self, const c
 	_loc6_ = 0;
 	_loc7_ = NULL;
 	_loc8_ = NULL;
-	_loc3_ = ((ResourceModuleInfo *)any_to_obj(dyn_index_in(&ResourceManagerImpl_class, self->resourceModules, any_str(param1))));
+	_loc3_ = AS3_ANY_TO(ResourceModuleInfo *, dyn_index_in(&ResourceManagerImpl_class, self->resourceModules, any_str(param1)), &ResourceModuleInfo_class);
 	if (!(_loc3_ != NULL)) {
 		return;
 	}
@@ -622,7 +622,7 @@ void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param
 	for (_l1 = any_values(dyn_get_site(&_dx7, &ResourceManagerImpl_class, param1, "resourceBundles")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((ResourceBundle *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(ResourceBundle *, List_get(_l1, _i1), List_getObj(_l1, _i1), &ResourceBundle_class);
 		As3_traceOn ? as3_trace(AS3_CAT(ResourceBundle_get_locale(_loc2_), " ", ResourceBundle_get_bundleName(_loc2_))) : (void)0;
 		for (_l2 = any_keys(ResourceBundle_get_content(_loc2_)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			_loc3_ = any_coerce_str(List_get(_l2, _i2));
@@ -650,7 +650,7 @@ static void ResourceManagerImpl_fn1(ResourceManagerImpl_loadResourceModule_env *
 static Any ResourceManagerImpl_fn1_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	ResourceManagerImpl_fn1(_penv, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	ResourceManagerImpl_fn1(_penv, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -677,7 +677,7 @@ static void ResourceManagerImpl_fn2(ResourceManagerImpl_loadResourceModule_env *
 static Any ResourceManagerImpl_fn2_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	ResourceManagerImpl_fn2(_penv, (argc > 0 ? ((ModuleEvent *)any_to_obj(argv[0])) : ((ModuleEvent *)any_to_obj(ANY_UNDEF))));
+	ResourceManagerImpl_fn2(_penv, (argc > 0 ? AS3_ANY_TO(ModuleEvent *, argv[0], &ModuleEvent_class) : AS3_ANY_TO(ModuleEvent *, ANY_UNDEF, &ModuleEvent_class)));
 	return ANY_UNDEF;
 }
 
@@ -694,7 +694,7 @@ static void ResourceManagerImpl_fn3(ResourceManagerImpl_loadResourceModule_env *
 static Any ResourceManagerImpl_fn3_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	ResourceManagerImpl_fn3(_penv, (argc > 0 ? ((TimerEvent *)any_to_obj(argv[0])) : ((TimerEvent *)any_to_obj(ANY_UNDEF))));
+	ResourceManagerImpl_fn3(_penv, (argc > 0 ? AS3_ANY_TO(TimerEvent *, argv[0], &TimerEvent_class) : AS3_ANY_TO(TimerEvent *, ANY_UNDEF, &TimerEvent_class)));
 	return ANY_UNDEF;
 }
 

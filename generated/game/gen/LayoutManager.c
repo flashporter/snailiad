@@ -108,7 +108,7 @@ void LayoutManager_set_usePhasedInstantiation(LayoutManager *self, bool volatile
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-				SecurityError *e = ((SecurityError *)any_to_obj(_try1.error));
+				SecurityError *e = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 				(void)e;
 			}
 			else
@@ -452,7 +452,7 @@ void LayoutManager_doPhasedInstantiationCallback(LayoutManager *self, Event *vol
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 				callLaterErrorEvent = DynamicEvent_new("callLaterError", false, false);
 				dyn_set_site(&_dx4, &LayoutManager_class, any_obj(callLaterErrorEvent), "error", any_obj(e));

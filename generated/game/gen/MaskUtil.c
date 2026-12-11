@@ -34,7 +34,7 @@ void MaskUtil_applyLuminositySettings(DisplayObject *param1, const char *param2,
 	_loc5_ = 0;
 	while (_loc5_ < _loc7_) {
 		if (as3_is(any_to_inst(List_get(AS3_NN(DisplayObject *, param1)->filters, _loc5_)), &ShaderFilter_class) && as3_is((void *)AS3_NN(ShaderFilter *, ((ShaderFilter *)any_cast(List_get(AS3_NN(DisplayObject *, param1)->filters, _loc5_), &ShaderFilter_class)))->shader, &LuminosityMaskShader_class)) {
-			_loc6_ = ((ShaderFilter *)List_getObj(AS3_NN(DisplayObject *, param1)->filters, _loc5_));
+			_loc6_ = AS3_ITEM_TO(ShaderFilter *, List_get(AS3_NN(DisplayObject *, param1)->filters, _loc5_), List_getObj(AS3_NN(DisplayObject *, param1)->filters, _loc5_), &ShaderFilter_class);
 			break;
 		}
 		_loc5_++;

@@ -82,7 +82,7 @@ void ExplosionPool_ctor(ExplosionPool *self)
 			dyn_callv_site(&_dx1, &ExplosionPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&ExplosionPool_class, List_get(self->explosionLists, _loc1_), any_num(_loc2_))});
 			_loc2_++;
 		}
-		FlxGroup_add((FlxGroup *)self, ((FlxObject *)List_getObj(self->groups, _loc1_)), false);
+		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->groups, _loc1_), List_getObj(self->groups, _loc1_), &FlxObject_class), false);
 		_loc1_++;
 	}
 }
@@ -147,7 +147,7 @@ void ExplosionPool_boom(ExplosionPool *self, int32_t param1, int32_t param2, int
 	_loc7_ = NULL;
 	_loc6_ = 0;
 	while (_loc6_ < param5) {
-		_loc7_ = ((Explosion *)any_to_obj(dyn_callv_site(&_dx2, &ExplosionPool_class, List_get(self->groups, param3), "getFirstAvail", 0, NULL)));
+		_loc7_ = AS3_ANY_TO(Explosion *, dyn_callv_site(&_dx2, &ExplosionPool_class, List_get(self->groups, param3), "getFirstAvail", 0, NULL), &Explosion_class);
 		if (_loc7_ != NULL) {
 			_t2 = AS3_INT(((_t1 = param1, (_t1 + ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * param4) * 2))) - param4)), V_Explosion_boom(_loc7_, _t2, AS3_INT(((_t3 = param2, (_t3 + ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * param4) * 2))) - param4)));
 		}
@@ -176,7 +176,7 @@ void ExplosionPool_boomRadial(ExplosionPool *self, int32_t param1, int32_t param
 	_loc11_ = 0;
 	_loc6_ = 0;
 	while (_loc6_ < param5) {
-		_loc7_ = ((Explosion *)any_to_obj(dyn_callv_site(&_dx3, &ExplosionPool_class, List_get(self->groups, param3), "getFirstAvail", 0, NULL)));
+		_loc7_ = AS3_ANY_TO(Explosion *, dyn_callv_site(&_dx3, &ExplosionPool_class, List_get(self->groups, param3), "getFirstAvail", 0, NULL), &Explosion_class);
 		if (_loc7_ != NULL) {
 			_loc8_ = AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * param4));
 			_loc9_ = AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 360));

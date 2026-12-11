@@ -480,21 +480,21 @@ void CompoundTransform_validatePropertiesFromMatrix(CompoundTransform *self)
 	_loc2_ = NULL;
 	if (self->sourceOfTruth == CompoundTransform_SOURCE_MATRIX3D) {
 		_loc1_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &CompoundTransform_class, any_obj(self->_matrix3D), "decompose", 0, NULL)));
-		self->_rotationX = ((Number)(AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 1)))->x) / CompoundTransform_RADIANS_PER_DEGREES);
-		self->_rotationY = ((Number)(AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 1)))->y) / CompoundTransform_RADIANS_PER_DEGREES);
-		self->_rotationZ = ((Number)(AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 1)))->z) / CompoundTransform_RADIANS_PER_DEGREES);
-		self->_scaleX = AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 2)))->x;
-		self->_scaleY = AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 2)))->y;
-		self->_scaleZ = AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 2)))->z;
+		self->_rotationX = ((Number)(AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 1), List_getObj(_loc1_, 1), &Vector3D_class))->x) / CompoundTransform_RADIANS_PER_DEGREES);
+		self->_rotationY = ((Number)(AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 1), List_getObj(_loc1_, 1), &Vector3D_class))->y) / CompoundTransform_RADIANS_PER_DEGREES);
+		self->_rotationZ = ((Number)(AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 1), List_getObj(_loc1_, 1), &Vector3D_class))->z) / CompoundTransform_RADIANS_PER_DEGREES);
+		self->_scaleX = AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 2), List_getObj(_loc1_, 2), &Vector3D_class))->x;
+		self->_scaleY = AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 2), List_getObj(_loc1_, 2), &Vector3D_class))->y;
+		self->_scaleZ = AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 2), List_getObj(_loc1_, 2), &Vector3D_class))->z;
 		if (((self->_transformX != 0) || (self->_transformY != 0)) || (self->_transformZ != 0)) {
 			_loc2_ = Matrix3D_transformVector((Matrix3D *)self->_matrix3D, Vector3D_new(self->_transformX, self->_transformY, self->_transformZ, 0));
 			self->_x = (AS3_NN(Vector3D *, _loc2_)->x - self->_transformX);
 			self->_y = (AS3_NN(Vector3D *, _loc2_)->y - self->_transformY);
 			self->_z = (AS3_NN(Vector3D *, _loc2_)->z - self->_transformZ);
 		} else {
-			self->_x = AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 0)))->x;
-			self->_y = AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 0)))->y;
-			self->_z = AS3_NN(Vector3D *, ((Vector3D *)List_getObj(_loc1_, 0)))->z;
+			self->_x = AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 0), List_getObj(_loc1_, 0), &Vector3D_class))->x;
+			self->_y = AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 0), List_getObj(_loc1_, 0), &Vector3D_class))->y;
+			self->_z = AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 0), List_getObj(_loc1_, 0), &Vector3D_class))->z;
 		}
 	} else if (self->sourceOfTruth == CompoundTransform_SOURCE_MATRIX) {
 		(MatrixUtil_inited ? (void)0 : MatrixUtil_static_init()), MatrixUtil_decomposeMatrix(CompoundTransform_decomposition, self->_matrix, self->_transformX, self->_transformY);
