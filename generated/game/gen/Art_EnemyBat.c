@@ -49,6 +49,7 @@ static const GameVT Art_EnemyBat_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,

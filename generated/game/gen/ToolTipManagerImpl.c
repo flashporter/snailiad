@@ -286,7 +286,7 @@ bool ToolTipManagerImpl_mouseIsOver(ToolTipManagerImpl *self, DisplayObject *par
 	if ((V_DisplayObject_get_mouseX(V_DisplayObject_get_stage(param1)) == 0) && (V_DisplayObject_get_mouseY(V_DisplayObject_get_stage(param1)) == 0)) {
 		return false;
 	}
-	return DisplayObject_hitTestPoint((DisplayObject *)param1, V_DisplayObject_get_mouseX(V_DisplayObject_get_stage(param1)), V_DisplayObject_get_mouseY(V_DisplayObject_get_stage(param1)), true);
+	return V_DisplayObject_hitTestPoint(param1, V_DisplayObject_get_mouseX(V_DisplayObject_get_stage(param1)), V_DisplayObject_get_mouseY(V_DisplayObject_get_stage(param1)), true);
 	return false;
 }
 

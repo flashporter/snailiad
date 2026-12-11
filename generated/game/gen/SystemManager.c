@@ -90,6 +90,7 @@ static const GameVT SystemManager_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)SystemManager_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
@@ -184,7 +185,7 @@ static const GameVT SystemManager_gvt = {
 	.IFlexDisplayObject_getRect = (void *)DisplayObject_getRect,
 	.IFlexDisplayObject_get_loaderInfo = (void *)DisplayObject_get_loaderInfo,
 	.IFlexDisplayObject_hitTestObject = (void *)DisplayObject_hitTestObject,
-	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.IFlexDisplayObject_get_accessibilityProperties = (void *)SystemManager__IFlexDisplayObject_get_accessibilityProperties,
 	.IFlexDisplayObject_set_accessibilityProperties = (void *)SystemManager__IFlexDisplayObject_set_accessibilityProperties,
 	.IFlexDisplayObject_get_measuredHeight = (void *)SystemManager_get_measuredHeight,
@@ -1807,8 +1808,8 @@ void SystemManager_extraFrameHandler(SystemManager *self, Event *param1)
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc2_ = dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("frames"));
-	if (any_to_bool(_loc2_) && any_to_bool(dyn_index_in(&SystemManager_class, _loc2_, any_str(self->currentLabel)))) {
-		_loc3_ = any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, any_coerce_str(dyn_index_in(&SystemManager_class, _loc2_, any_str(self->currentLabel)))));
+	if (any_to_bool(_loc2_) && any_to_bool(dyn_index_in(&SystemManager_class, _loc2_, any_str(MovieClip_get_currentLabel((MovieClip *)self))))) {
+		_loc3_ = any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, any_coerce_str(dyn_index_in(&SystemManager_class, _loc2_, any_str(MovieClip_get_currentLabel((MovieClip *)self))))));
 		dyn_call_index_in(&SystemManager_class, any_classref(_loc3_), any_str("frame"), 1, (Any[]){any_obj(self)});
 	}
 	SystemManager_deferredNextFrame((SystemManager *)self);

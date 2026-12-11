@@ -4,7 +4,6 @@
 static As3DynSite _dx1; /* a dynamic access's site */
 static As3DynSite _dx2; /* a dynamic access's site */
 static As3DynSite _dx3; /* a dynamic access's site */
-static As3DynSite _dx4; /* a dynamic access's site */
 
 const char *Tween_VERSION = "4.1.0.16076";
 As3List *Tween_activeTweens;
@@ -157,7 +156,7 @@ void Tween_timerHandler(TimerEvent *param1)
 	if (_loc2_) {
 		V_ILayoutManager_validateNow(UIComponentGlobals_layoutManager);
 	}
-	dyn_callv_site(&_dx1, &Tween_class, any_obj(param1), "updateAfterEvent", 0, NULL);
+	TimerEvent_updateAfterEvent((TimerEvent *)param1);
 }
 
 Number Tween_get_playheadTime(Tween *self)
@@ -205,7 +204,7 @@ void Tween_endTween(Tween *self)
 	if (!any_is_null(self->endFunction)) {
 		any_callv(self->endFunction, 1, (Any[]){_loc2_});
 	} else {
-		dyn_callv_site(&_dx2, &Tween_class, self->listener, "onTweenEnd", 1, (Any[]){_loc2_});
+		dyn_callv_site(&_dx1, &Tween_class, self->listener, "onTweenEnd", 1, (Any[]){_loc2_});
 	}
 	if (self->id >= 0) {
 		Tween_removeTweenAt(self->id);
@@ -245,7 +244,7 @@ bool Tween_doInterval(Tween *self)
 			if (!any_is_null(self->updateFunction)) {
 				any_callv(self->updateFunction, 1, (Any[]){_loc3_});
 			} else {
-				dyn_callv_site(&_dx3, &Tween_class, self->listener, "onTweenUpdate", 1, (Any[]){_loc3_});
+				dyn_callv_site(&_dx2, &Tween_class, self->listener, "onTweenUpdate", 1, (Any[]){_loc3_});
 			}
 		}
 		self->_doSeek = false;
@@ -275,7 +274,7 @@ Any Tween_getCurrentValue(Tween *self, Number param1)
 	}
 	if (self->arrayMode) {
 		_loc2_ = List_new();
-		_loc3_ = AS3_INT(any_to_num(dyn_get_site(&_dx4, &Tween_class, self->startValue, "length")));
+		_loc3_ = AS3_INT(any_to_num(dyn_get_site(&_dx3, &Tween_class, self->startValue, "length")));
 		_loc4_ = 0;
 		while (_loc4_ < _loc3_) {
 			_t1 = _loc2_, _t2 = _loc4_, _t3 = any_callv(self->userEquation, 4, (Any[]){any_num(param1), dyn_index_in(&Tween_class, self->startValue, any_num(_loc4_)), any_num((any_to_num(dyn_index_in(&Tween_class, self->endValue, any_num(_loc4_))) - any_to_num(dyn_index_in(&Tween_class, self->startValue, any_num(_loc4_))))), any_num(self->duration)}), List_set(_t1, _t2, _t3);
