@@ -30,6 +30,8 @@ const As3Class DesignLayer_class = {
 
 DesignLayer *DesignLayer_new(void)
 {
+	if (!DesignLayer_inited)
+		DesignLayer_static_init();
 	DesignLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DesignLayer_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -215,6 +217,11 @@ void DesignLayer_removeLayer(DesignLayer *self, DesignLayer *param1)
 	}
 }
 
+bool DesignLayer_inited;
 void DesignLayer_static_init(void)
 {
+	if (DesignLayer_inited)
+		return;
+	DesignLayer_inited = true;
+	EventDispatcher_static_init();
 }

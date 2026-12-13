@@ -986,6 +986,7 @@ typedef struct GameVT {
 	void *DisplayObject_contentCacheKey;
 	void *DisplayObject_pixelContent;
 	void *DisplayObject_contentRecordable;
+	void *DisplayObject_drawContent;
 	void *DisplayObject_get_transform;
 	void *DisplayObject_set_transform;
 	void *DisplayObjectContainer_get_numChildren;
@@ -2548,6 +2549,8 @@ typedef struct GameVT {
 	As3List *_fill; \
 	As3List *_line; \
 	As3List *_points; \
+	As3List *_freePaths; \
+	As3List *_freePoints; \
 	Number _x; \
 	Number _y; \
 	int32_t _version; \
@@ -8009,6 +8012,14 @@ extern Any DisplayObject__broadcastWeak;
 extern Number DisplayObject_pointerX;
 extern Number DisplayObject_pointerY;
 extern const char *DisplayObject_blendFromAbove;
+extern As3List *DisplayObject__rMPool;
+extern As3List *DisplayObject__rCTPool;
+extern int32_t DisplayObject__rDepth;
+extern Matrix *DisplayObject__scratchMx;
+extern ColorTransform *DisplayObject__scratchCt;
+extern Rectangle *DisplayObject__scratchRect;
+extern Point *DisplayObject__scratchPt;
+extern As3List *DisplayObject__scratchLm;
 extern Number DisplayObject_cA;
 extern Number DisplayObject_cB;
 extern Number DisplayObject_cC;
@@ -8069,6 +8080,9 @@ void DisplayObject_clearSkew(DisplayObject *self);
 void DisplayObject_setMatrix2x2(DisplayObject *self, Number a, Number b, Number c, Number d);
 As3List *DisplayObject_localMatrix(DisplayObject *self);
 As3List *DisplayObject_matrixIn(DisplayObject *self, As3List *m);
+As3List *DisplayObject_renderScratchM(int32_t d);
+As3List *DisplayObject_renderScratchCT(int32_t d);
+As3List *DisplayObject_matrixInTo(DisplayObject *self, As3List *m, As3List *dst);
 As3List *DisplayObject_concatMatrix(As3List *m1, As3List *m2);
 As3List *DisplayObject_invertMatrix(As3List *m);
 As3List *DisplayObject_concatenatedMatrix(DisplayObject *self);
@@ -8115,6 +8129,7 @@ As3List *DisplayObject_ownColorTransform(DisplayObject *self);
 void DisplayObject_setOwnColorTransform(DisplayObject *self, As3List *c);
 As3List *DisplayObject_composeCT(As3List *inner, As3List *outer);
 As3List *DisplayObject_childCT(DisplayObject *self, As3List *ct);
+As3List *DisplayObject_childCTTo(DisplayObject *self, As3List *ct, As3List *dst);
 Transform *DisplayObject_get_transform(DisplayObject *self);
 void DisplayObject_set_transform(DisplayObject *self, Transform *t);
 void DisplayObject_drawOnto(DisplayObject *self, BitmapData *target, bool hasMatrix, Matrix *matrix, bool hasColorTransform, ColorTransform *colorTransform, const char *blendMode, Rectangle *clipRect, bool smoothing);
@@ -8177,6 +8192,8 @@ struct Graphics {
 	GRAPHICS_FIELDS
 };
 extern const As3Class Graphics_class;
+extern As3List *Graphics__scratchPts;
+extern Rectangle *Graphics__scratchRect;
 extern int32_t Graphics_STROKE_RUNS;
 Graphics *Graphics_new(void);
 void Graphics_ctor(Graphics *self);
@@ -8215,6 +8232,7 @@ void Graphics_strokeRuns(BitmapData *target, int32_t x0, int32_t y0_, int32_t x1
 void Graphics_strokePolygon(BitmapData *target, As3List *pts, As3List *line, Number scale, As3List *ct);
 void Graphics_static_init(void);
 void Graphics_fields(Graphics *self);
+extern bool Graphics_inited;
 
 /* ---- flash/display/GraphicsBitmapFill.as ---- */
 struct GraphicsBitmapFill {
@@ -8330,6 +8348,7 @@ void KongregateOfflinePart_showSignInBox(KongregateOfflinePart *self, As3List *a
 void KongregateOfflinePart_showRegistrationBox(KongregateOfflinePart *self, As3List *args);
 void KongregateOfflinePart_static_init(void);
 void KongregateOfflinePart_fields(KongregateOfflinePart *self);
+extern bool KongregateOfflinePart_inited;
 
 /* ---- flash/display/Loader.as ---- */
 struct Loader {
@@ -8368,6 +8387,7 @@ LoaderInfo *LoaderInfo_new(void);
 void LoaderInfo_ctor(LoaderInfo *self);
 void LoaderInfo_static_init(void);
 void LoaderInfo_fields(LoaderInfo *self);
+extern bool LoaderInfo_inited;
 
 /* ---- flash/display/MovieClip.as ---- */
 struct MovieClip {
@@ -8455,6 +8475,7 @@ Sprite *Sprite_new(void);
 Graphics *Sprite_get_graphics(Sprite *self);
 Number Sprite_sigOf(Sprite *self, Number h);
 As3List *Sprite_contentRect(Sprite *self);
+void Sprite_drawContent(Sprite *self, BitmapData *target, As3List *m, As3List *ct);
 void Sprite_renderContent(Sprite *self, BitmapData *target, As3List *m, As3List *ct);
 bool Sprite_contentHitTest(Sprite *self, Number lx, Number ly);
 bool Sprite_pixelContent(Sprite *self);
@@ -8493,6 +8514,7 @@ void Stage3D_requestContext3D(Stage3D *self, const char *renderMode, const char 
 void Stage3D_requestContext3DMatchingProfiles(Stage3D *self, As3List *profiles);
 void Stage3D_static_init(void);
 void Stage3D_fields(Stage3D *self);
+extern bool Stage3D_inited;
 
 /* ---- flash/display/StageAlign.as ---- */
 struct StageAlign {
@@ -8559,6 +8581,7 @@ const char *Context3D_get_driverInfo(Context3D *self);
 void Context3D_dispose(Context3D *self);
 void Context3D_static_init(void);
 void Context3D_fields(Context3D *self);
+extern bool Context3D_inited;
 
 /* ---- flash/display3D/Context3DBlendFactor.as ---- */
 struct Context3DBlendFactor {
@@ -8774,7 +8797,9 @@ struct EventDispatcher {
 	EVENTDISPATCHER_FIELDS
 };
 extern const As3Class EventDispatcher_class;
+extern Any EventDispatcher__typeCounts;
 EventDispatcher *EventDispatcher_new(void *target);
+bool EventDispatcher_hasAnyListener(const char *type);
 void EventDispatcher_ctor(EventDispatcher *self, void *target);
 void EventDispatcher_addEventListener(EventDispatcher *self, const char *type, Any listener, bool useCapture, int32_t priority, bool useWeakReference);
 bool EventDispatcher_holdsMethodsWeakly(EventDispatcher *self);
@@ -8787,6 +8812,7 @@ bool EventDispatcher_hasEventListener(EventDispatcher *self, const char *type);
 bool EventDispatcher_willTrigger(EventDispatcher *self, const char *type);
 void EventDispatcher_static_init(void);
 void EventDispatcher_fields(EventDispatcher *self);
+extern bool EventDispatcher_inited;
 
 /* ---- flash/events/EventPhase.as ---- */
 struct EventPhase {
@@ -9278,6 +9304,7 @@ void FileReference_load(FileReference *self);
 void FileReference_cancel(FileReference *self);
 void FileReference_static_init(void);
 void FileReference_fields(FileReference *self);
+extern bool FileReference_inited;
 
 /* ---- flash/net/LocalConnection.as ---- */
 struct LocalConnection {
@@ -9295,6 +9322,7 @@ void LocalConnection_close(LocalConnection *self);
 void LocalConnection_send(LocalConnection *self, const char *connectionName, const char *methodName, As3List *args);
 void LocalConnection_static_init(void);
 void LocalConnection_fields(LocalConnection *self);
+extern bool LocalConnection_inited;
 
 /* ---- flash/net/navigateToURL.as ---- */
 struct pkgfn_navigateToURL {
@@ -9362,6 +9390,7 @@ void URLLoader_load(URLLoader *self, URLRequest *request);
 void URLLoader_close(URLLoader *self);
 void URLLoader_static_init(void);
 void URLLoader_fields(URLLoader *self);
+extern bool URLLoader_inited;
 
 /* ---- flash/net/URLLoaderDataFormat.as ---- */
 struct URLLoaderDataFormat {
@@ -9784,6 +9813,7 @@ void ContextMenu_hideBuiltInItems(ContextMenu *self);
 ContextMenu *ContextMenu_clone(ContextMenu *self);
 void ContextMenu_static_init(void);
 void ContextMenu_fields(ContextMenu *self);
+extern bool ContextMenu_inited;
 
 /* ---- flash/ui/ContextMenuBuiltInItems.as ---- */
 struct ContextMenuBuiltInItems {
@@ -9804,6 +9834,7 @@ ContextMenuItem *ContextMenuItem_new(const char *caption, bool separatorBefore, 
 void ContextMenuItem_ctor(ContextMenuItem *self, const char *caption, bool separatorBefore, bool enabled, bool visible);
 void ContextMenuItem_static_init(void);
 void ContextMenuItem_fields(ContextMenuItem *self);
+extern bool ContextMenuItem_inited;
 
 /* ---- flash/ui/Keyboard.as ---- */
 struct Keyboard {
@@ -9992,6 +10023,7 @@ void Timer_reset(Timer *self);
 void Timer_fire(Timer *self);
 void Timer_static_init(void);
 void Timer_fields(Timer *self);
+extern bool Timer_inited;
 
 /* ---- flash/utils/TimerQueue.as ---- */
 struct TimerQueue {
@@ -13968,6 +14000,7 @@ void SaveGroupQuery_setResults(SaveGroupQuery *self, As3List *param1);
 const char *SaveGroupQuery_toString(SaveGroupQuery *self);
 Any SaveGroupQuery_toObject(SaveGroupQuery *self);
 void SaveGroupQuery_static_init(void);
+extern bool SaveGroupQuery_inited;
 
 /* ---- com/newgrounds/SaveKey.as ---- */
 struct SaveKey {
@@ -14045,6 +14078,7 @@ void ScoreBoard_loadScores(ScoreBoard *self, const char *param1, uint32_t param2
 void ScoreBoard_loadScoresInRange(ScoreBoard *self, const char *param1, uint32_t param2, uint32_t param3);
 void ScoreBoard_setScores(ScoreBoard *self, As3List *param1, const char *param2, Number param3, Number param4, uint32_t param5);
 void ScoreBoard_static_init(void);
+extern bool ScoreBoard_inited;
 
 /* ---- com/newgrounds/ScoreBoardPeriod.as ---- */
 struct ScoreBoardPeriod {
@@ -17301,6 +17335,7 @@ DesignLayer *DesignLayer_getLayerAt(DesignLayer *self, int32_t param1);
 void DesignLayer_initialized(DesignLayer *self, Any param1, const char *param2);
 void DesignLayer_removeLayer(DesignLayer *self, DesignLayer *param1);
 void DesignLayer_static_init(void);
+extern bool DesignLayer_inited;
 
 /* ---- mx/core/DragSource.as ---- */
 struct DragSource {
@@ -18395,6 +18430,7 @@ void Effect_effectStartHandler(Effect *self, EffectEvent *param1);
 void Effect_effectStopHandler(Effect *self, EffectEvent *param1);
 void Effect_effectEndHandler(Effect *self, EffectEvent *param1);
 void Effect_static_init(void);
+extern bool Effect_inited;
 
 /* ---- mx/effects/effectClasses/AddRemoveEffectTargetFilter.as ---- */
 struct AddRemoveEffectTargetFilter {
@@ -18450,6 +18486,7 @@ void TweenEffectInstance_tweenEventHandler(TweenEffectInstance *self, TweenEvent
 void TweenEffectInstance_onTweenUpdate(TweenEffectInstance *self, Any param1);
 void TweenEffectInstance_onTweenEnd(TweenEffectInstance *self, Any param1);
 void TweenEffectInstance_static_init(void);
+extern bool TweenEffectInstance_inited;
 
 /* ---- mx/effects/effectClasses/ZoomInstance.as ---- */
 struct ZoomInstance {
@@ -18469,6 +18506,7 @@ Number ZoomInstance_getScaleFromWidth(ZoomInstance *self, Number param1);
 Number ZoomInstance_getScaleFromHeight(ZoomInstance *self, Number param1);
 void ZoomInstance_mouseEventHandler(ZoomInstance *self, MouseEvent *param1);
 void ZoomInstance_static_init(void);
+extern bool ZoomInstance_inited;
 
 /* ---- mx/effects/EffectInstance.as ---- */
 struct EffectInstance {
@@ -18520,6 +18558,7 @@ void EffectInstance_playWithNoDuration(EffectInstance *self);
 void EffectInstance_eventHandler(EffectInstance *self, Event *param1);
 void EffectInstance_delayTimerHandler(EffectInstance *self, TimerEvent *param1);
 void EffectInstance_static_init(void);
+extern bool EffectInstance_inited;
 
 /* ---- mx/effects/EffectManager.as ---- */
 struct EffectManager {
@@ -18637,6 +18676,7 @@ void TweenEffect_ctor(TweenEffect *self, Any param1);
 void TweenEffect_initInstance(TweenEffect *self, void *param1);
 void TweenEffect_tweenEventHandler(TweenEffect *self, TweenEvent *param1);
 void TweenEffect_static_init(void);
+extern bool TweenEffect_inited;
 
 /* ---- mx/effects/Zoom.as ---- */
 struct Zoom {
@@ -18982,6 +19022,7 @@ BaseFilter *BaseFilter_new(void *param1);
 void BaseFilter_ctor(BaseFilter *self, void *param1);
 void BaseFilter_notifyFilterChanged(BaseFilter *self);
 void BaseFilter_static_init(void);
+extern bool BaseFilter_inited;
 
 /* ---- mx/filters/IBitmapFilter.as ---- */
 
@@ -19108,6 +19149,7 @@ bool TransformOffsets_get_is3D(TransformOffsets *self);
 void TransformOffsets_invalidate(TransformOffsets *self, bool param1, bool param2);
 void TransformOffsets_update3DFlags(TransformOffsets *self);
 void TransformOffsets_static_init(void);
+extern bool TransformOffsets_inited;
 
 /* ---- mx/graphics/shaderClasses/ColorBurnShader.as ---- */
 struct ColorBurnShader {
@@ -19359,6 +19401,7 @@ void CursorManagerImpl_mouseMoveHandler(CursorManagerImpl *self, MouseEvent *par
 void CursorManagerImpl_progressHandler(CursorManagerImpl *self, ProgressEvent *param1);
 void CursorManagerImpl_completeHandler(CursorManagerImpl *self, Event *param1);
 void CursorManagerImpl_static_init(void);
+extern bool CursorManagerImpl_inited;
 
 /* ---- mx/managers/CursorManagerImpl.as ---- */
 struct CursorQueueItem {
@@ -19449,6 +19492,7 @@ void LayoutManager_attachListeners(LayoutManager *self, void *param1);
 void LayoutManager_doPhasedInstantiationCallback(LayoutManager *self, Event *param1);
 bool LayoutManager_usingBridge(LayoutManager *self, void *param1);
 void LayoutManager_static_init(void);
+extern bool LayoutManager_inited;
 
 /* ---- mx/managers/SystemChildrenList.as ---- */
 struct SystemChildrenList {
@@ -19678,6 +19722,7 @@ void ToolTipManager_sizeTip(void *param1);
 void *ToolTipManager_createToolTip(const char *param1, Number param2, Number param3, const char *param4, void *param5);
 void ToolTipManager_destroyToolTip(void *param1);
 void ToolTipManager_static_init(void);
+extern bool ToolTipManager_inited;
 
 /* ---- mx/managers/ToolTipManagerImpl.as ---- */
 struct ToolTipManagerImpl {
@@ -19740,6 +19785,7 @@ void ToolTipManagerImpl_effectEndHandler(ToolTipManagerImpl *self, EffectEvent *
 void ToolTipManagerImpl_systemManager_mouseDownHandler(ToolTipManagerImpl *self, MouseEvent *param1);
 void ToolTipManagerImpl_changeHandler(ToolTipManagerImpl *self, Event *param1);
 void ToolTipManagerImpl_static_init(void);
+extern bool ToolTipManagerImpl_inited;
 
 /* ---- mx/modules/IModule.as ---- */
 
@@ -19768,6 +19814,7 @@ void ModuleManagerImpl_ctor(ModuleManagerImpl *self);
 void *ModuleManagerImpl_getAssociatedFactory(ModuleManagerImpl *self, Any param1);
 void *ModuleManagerImpl_getModule(ModuleManagerImpl *self, const char *param1);
 void ModuleManagerImpl_static_init(void);
+extern bool ModuleManagerImpl_inited;
 
 /* ---- mx/modules/ModuleManager.as ---- */
 struct ModuleInfo {
@@ -19801,6 +19848,7 @@ void ModuleInfo_getFlexModuleFactoryRequestHandler(ModuleInfo *self, Request *pa
 void ModuleInfo_readyHandler(ModuleInfo *self, Event *param1);
 void ModuleInfo_moduleErrorHandler(ModuleInfo *self, Event *param1);
 void ModuleInfo_static_init(void);
+extern bool ModuleInfo_inited;
 
 /* ---- mx/modules/ModuleManager.as ---- */
 struct FactoryInfo {
@@ -19832,6 +19880,7 @@ void ModuleInfoProxy_release(ModuleInfoProxy *self);
 void ModuleInfoProxy_unload(ModuleInfoProxy *self);
 void ModuleInfoProxy_moduleEventHandler(ModuleInfoProxy *self, ModuleEvent *param1);
 void ModuleInfoProxy_static_init(void);
+extern bool ModuleInfoProxy_inited;
 
 /* ---- mx/modules/ModuleManagerGlobals.as ---- */
 struct ModuleManagerGlobals {
@@ -19979,6 +20028,7 @@ void ResourceManagerImpl_supportNonFrameworkApps(ResourceManagerImpl *self);
 As3List *ResourceManagerImpl_getSystemPreferredLocales(ResourceManagerImpl *self);
 void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param1);
 void ResourceManagerImpl_static_init(void);
+extern bool ResourceManagerImpl_inited;
 
 /* ---- mx/resources/ResourceManagerImpl.as ---- */
 struct ResourceModuleInfo {
@@ -20000,6 +20050,7 @@ void ResourceEventDispatcher_moduleInfo_errorHandler(ResourceEventDispatcher *se
 void ResourceEventDispatcher_moduleInfo_progressHandler(ResourceEventDispatcher *self, ModuleEvent *param1);
 void ResourceEventDispatcher_moduleInfo_readyHandler(ResourceEventDispatcher *self, ModuleEvent *param1);
 void ResourceEventDispatcher_static_init(void);
+extern bool ResourceEventDispatcher_inited;
 
 /* ---- mx/rpc/IResponder.as ---- */
 
@@ -20017,6 +20068,7 @@ void State_initialize(State *self);
 void State_dispatchEnterState(State *self);
 void State_dispatchExitState(State *self);
 void State_static_init(void);
+extern bool State_inited;
 
 /* ---- mx/states/Transition.as ---- */
 struct Transition {
@@ -20071,6 +20123,7 @@ void CSSMergedStyleDeclaration_set_overrides(CSSMergedStyleDeclaration *self, An
 void CSSMergedStyleDeclaration_setStyle(CSSMergedStyleDeclaration *self, const char *param1, Any param2);
 Any CSSMergedStyleDeclaration_addStyleToProtoChain(CSSMergedStyleDeclaration *self, Any param1, DisplayObject *param2, Any param3);
 void CSSMergedStyleDeclaration_static_init(void);
+extern bool CSSMergedStyleDeclaration_inited;
 
 /* ---- mx/styles/CSSSelector.as ---- */
 struct CSSSelector {
@@ -20124,6 +20177,7 @@ void CSSStyleDeclaration_clearOverride(CSSStyleDeclaration *self, const char *pa
 void CSSStyleDeclaration_clearStyleAttr(CSSStyleDeclaration *self, const char *param1);
 void CSSStyleDeclaration_updateClones(CSSStyleDeclaration *self, const char *param1, Any param2);
 void CSSStyleDeclaration_static_init(void);
+extern bool CSSStyleDeclaration_inited;
 
 /* ---- mx/styles/IAdvancedStyleClient.as ---- */
 
@@ -20235,6 +20289,7 @@ void StyleManagerImpl_unloadStyleDeclarations(StyleManagerImpl *self, const char
 void StyleManagerImpl_dispatchInheritingStylesChangeEvent(StyleManagerImpl *self);
 void StyleManagerImpl_styleManagerChangeHandler(StyleManagerImpl *self, FlexChangeEvent *param1);
 void StyleManagerImpl_static_init(void);
+extern bool StyleManagerImpl_inited;
 
 /* ---- mx/styles/StyleManagerImpl.as ---- */
 struct StyleEventDispatcher {
@@ -20246,6 +20301,7 @@ void StyleEventDispatcher_ctor(StyleEventDispatcher *self, void *param1);
 void StyleEventDispatcher_moduleInfo_progressHandler(StyleEventDispatcher *self, ModuleEvent *param1);
 void StyleEventDispatcher_moduleInfo_readyHandler(StyleEventDispatcher *self, ModuleEvent *param1);
 void StyleEventDispatcher_static_init(void);
+extern bool StyleEventDispatcher_inited;
 
 /* ---- mx/styles/StyleManagerImpl.as ---- */
 struct StyleModuleInfo {
@@ -22208,6 +22264,7 @@ Number DisplayLayer_getDisplayObjectDepth(DisplayLayer *self, DisplayObject *par
 DisplayObject *DisplayLayer_addDisplayObject(DisplayLayer *self, DisplayObject *param1, Number param2);
 DisplayObject *DisplayLayer_removeDisplayObject(DisplayLayer *self, DisplayObject *param1);
 void DisplayLayer_static_init(void);
+extern bool DisplayLayer_inited;
 
 /* ---- spark/components/supportClasses/GroupBase.as ---- */
 struct GroupBase {
@@ -23665,6 +23722,18 @@ static inline void *VF_DisplayObject_contentRecordable(const void *self)
 {
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->DisplayObject_contentRecordable != NULL ? t->DisplayObject_contentRecordable : (void *)DisplayObject_contentRecordable;
+}
+static inline void V_DisplayObject_drawContent(void *self, BitmapData *a0, As3List *a1, As3List *a2)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_drawContent != NULL) { ((void (*)(void *, BitmapData *, As3List *, As3List *))t->DisplayObject_drawContent)(self, a0, a1, a2); return; }
+	DisplayObject_drawContent((DisplayObject *)self, a0, a1, a2);
+}
+static inline void *VF_DisplayObject_drawContent(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_drawContent != NULL ? t->DisplayObject_drawContent : (void *)DisplayObject_drawContent;
 }
 static inline Transform * V_DisplayObject_get_transform(void *self)
 {

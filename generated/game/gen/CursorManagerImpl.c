@@ -65,6 +65,8 @@ const As3Class CursorManagerImpl_class = {
 
 CursorManagerImpl *CursorManagerImpl_new(void *param1)
 {
+	if (!CursorManagerImpl_inited)
+		CursorManagerImpl_static_init();
 	CursorManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CursorManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -585,6 +587,11 @@ void CursorManagerImpl_completeHandler(CursorManagerImpl *self, Event *param1)
 	}
 }
 
+bool CursorManagerImpl_inited;
 void CursorManagerImpl_static_init(void)
 {
+	if (CursorManagerImpl_inited)
+		return;
+	CursorManagerImpl_inited = true;
+	EventDispatcher_static_init();
 }

@@ -29,6 +29,8 @@ const As3Class ContextMenu_class = {
 
 ContextMenu *ContextMenu_new(void)
 {
+	if (!ContextMenu_inited)
+		ContextMenu_static_init();
 	ContextMenu *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ContextMenu_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -73,6 +75,11 @@ void ContextMenu_fields(ContextMenu *self)
 	AS3_STORE_FIELD(As3List *, self, self->items, List_new());
 }
 
+bool ContextMenu_inited;
 void ContextMenu_static_init(void)
 {
+	if (ContextMenu_inited)
+		return;
+	ContextMenu_inited = true;
+	EventDispatcher_static_init();
 }

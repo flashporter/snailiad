@@ -144,6 +144,8 @@ const As3Class ZoomInstance_class = {
 
 ZoomInstance *ZoomInstance_new(Any param1)
 {
+	if (!ZoomInstance_inited)
+		ZoomInstance_static_init();
 	ZoomInstance *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ZoomInstance_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -422,6 +424,11 @@ void ZoomInstance_mouseEventHandler(ZoomInstance *self, MouseEvent *param1)
 	}
 }
 
+bool ZoomInstance_inited;
 void ZoomInstance_static_init(void)
 {
+	if (ZoomInstance_inited)
+		return;
+	ZoomInstance_inited = true;
+	TweenEffectInstance_static_init();
 }

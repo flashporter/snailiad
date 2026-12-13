@@ -40,6 +40,8 @@ const As3Class ModuleInfoProxy_class = {
 
 ModuleInfoProxy *ModuleInfoProxy_new(ModuleInfo *param1)
 {
+	if (!ModuleInfoProxy_inited)
+		ModuleInfoProxy_static_init();
 	ModuleInfoProxy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModuleInfoProxy_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -175,6 +177,11 @@ void ModuleInfoProxy_moduleEventHandler(ModuleInfoProxy *self, ModuleEvent *para
 	V_EventDispatcher_dispatchEvent(self, (Event *)param1);
 }
 
+bool ModuleInfoProxy_inited;
 void ModuleInfoProxy_static_init(void)
 {
+	if (ModuleInfoProxy_inited)
+		return;
+	ModuleInfoProxy_inited = true;
+	EventDispatcher_static_init();
 }

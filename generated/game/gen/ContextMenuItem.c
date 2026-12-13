@@ -27,6 +27,8 @@ const As3Class ContextMenuItem_class = {
 
 ContextMenuItem *ContextMenuItem_new(const char *caption, bool separatorBefore, bool enabled, bool visible)
 {
+	if (!ContextMenuItem_inited)
+		ContextMenuItem_static_init();
 	ContextMenuItem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ContextMenuItem_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -49,6 +51,11 @@ void ContextMenuItem_fields(ContextMenuItem *self)
 {
 }
 
+bool ContextMenuItem_inited;
 void ContextMenuItem_static_init(void)
 {
+	if (ContextMenuItem_inited)
+		return;
+	ContextMenuItem_inited = true;
+	EventDispatcher_static_init();
 }

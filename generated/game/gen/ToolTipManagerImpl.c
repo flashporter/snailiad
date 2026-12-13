@@ -75,6 +75,8 @@ const As3Class ToolTipManagerImpl_class = {
 
 ToolTipManagerImpl *ToolTipManagerImpl_new(void)
 {
+	if (!ToolTipManagerImpl_inited)
+		ToolTipManagerImpl_static_init();
 	ToolTipManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ToolTipManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -310,10 +312,10 @@ void ToolTipManagerImpl_showImmediately(ToolTipManagerImpl *self, DisplayObject 
 {
 	Number _loc2_ = NAN;
 	AS3_SELF(self);
-	_loc2_ = ToolTipManager_get_showDelay();
-	ToolTipManager_set_showDelay(0);
+	_loc2_ = ((ToolTipManager_inited ? (void)0 : ToolTipManager_static_init()), ToolTipManager_get_showDelay());
+	(ToolTipManager_inited ? (void)0 : ToolTipManager_static_init()), ToolTipManager_set_showDelay(0);
 	ToolTipManagerImpl_checkIfTargetChanged((ToolTipManagerImpl *)self, param1);
-	ToolTipManager_set_showDelay(_loc2_);
+	(ToolTipManager_inited ? (void)0 : ToolTipManager_static_init()), ToolTipManager_set_showDelay(_loc2_);
 }
 
 void ToolTipManagerImpl_hideImmediately(ToolTipManagerImpl *self, DisplayObject *param1)
@@ -838,6 +840,11 @@ void ToolTipManagerImpl_changeHandler(ToolTipManagerImpl *self, Event *param1)
 	ToolTipManagerImpl_reset((ToolTipManagerImpl *)self);
 }
 
+bool ToolTipManagerImpl_inited;
 void ToolTipManagerImpl_static_init(void)
 {
+	if (ToolTipManagerImpl_inited)
+		return;
+	ToolTipManagerImpl_inited = true;
+	EventDispatcher_static_init();
 }

@@ -88,6 +88,8 @@ const As3Class EffectInstance_class = {
 
 EffectInstance *EffectInstance_new(Any param1)
 {
+	if (!EffectInstance_inited)
+		EffectInstance_static_init();
 	EffectInstance *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EffectInstance_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -475,6 +477,11 @@ void EffectInstance_delayTimerHandler(EffectInstance *self, TimerEvent *param1)
 	V_EffectInstance_play(self);
 }
 
+bool EffectInstance_inited;
 void EffectInstance_static_init(void)
 {
+	if (EffectInstance_inited)
+		return;
+	EffectInstance_inited = true;
+	EventDispatcher_static_init();
 }

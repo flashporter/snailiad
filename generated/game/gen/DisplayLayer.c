@@ -28,6 +28,8 @@ const As3Class DisplayLayer_class = {
 
 DisplayLayer *DisplayLayer_new(void)
 {
+	if (!DisplayLayer_inited)
+		DisplayLayer_static_init();
 	DisplayLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DisplayLayer_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -110,6 +112,11 @@ DisplayObject *DisplayLayer_removeDisplayObject(DisplayLayer *self, DisplayObjec
 	return NULL;
 }
 
+bool DisplayLayer_inited;
 void DisplayLayer_static_init(void)
 {
+	if (DisplayLayer_inited)
+		return;
+	DisplayLayer_inited = true;
+	EventDispatcher_static_init();
 }

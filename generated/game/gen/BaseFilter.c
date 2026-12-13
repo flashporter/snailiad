@@ -28,6 +28,8 @@ const As3Class BaseFilter_class = {
 
 BaseFilter *BaseFilter_new(void *param1)
 {
+	if (!BaseFilter_inited)
+		BaseFilter_static_init();
 	BaseFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BaseFilter_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -46,6 +48,11 @@ void BaseFilter_notifyFilterChanged(BaseFilter *self)
 	V_EventDispatcher_dispatchEvent(self, Event_new(BaseFilter_CHANGE, false, false));
 }
 
+bool BaseFilter_inited;
 void BaseFilter_static_init(void)
 {
+	if (BaseFilter_inited)
+		return;
+	BaseFilter_inited = true;
+	EventDispatcher_static_init();
 }

@@ -46,6 +46,7 @@ static const GameVT Bitmap_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
@@ -147,6 +148,7 @@ void Bitmap_renderContent(Bitmap *self, BitmapData *target, As3List *m, As3List 
 {
 	bool plain = false;
 	Matrix *mx = NULL;
+	ColorTransform *color = NULL;
 	const BitmapData *_t1;
 	const Matrix *_t2;
 	const char *_t3;
@@ -159,11 +161,26 @@ void Bitmap_renderContent(Bitmap *self, BitmapData *target, As3List *m, As3List 
 		return;
 	}
 	plain = (((((((any_eq(List_get(ct, 0), any_num(1)) && any_eq(List_get(ct, 1), any_num(1))) && any_eq(List_get(ct, 2), any_num(1))) && any_eq(List_get(ct, 3), any_num(1))) && any_eq(List_get(ct, 4), any_num(0))) && any_eq(List_get(ct, 5), any_num(0))) && any_eq(List_get(ct, 6), any_num(0))) && any_eq(List_get(ct, 7), any_num(0)));
-	mx = as3_copy((Matrix[]){{any_to_num(List_get(m, 0)), any_to_num(List_get(m, 1)), any_to_num(List_get(m, 2)), any_to_num(List_get(m, 3)), any_to_num(List_get(m, 4)), any_to_num(List_get(m, 5))}}, sizeof(Matrix));
+	mx = (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__scratchMx));
+	mx->a = any_to_num(List_get(m, 0));
+	mx->b = any_to_num(List_get(m, 1));
+	mx->c = any_to_num(List_get(m, 2));
+	mx->d = any_to_num(List_get(m, 3));
+	mx->tx = any_to_num(List_get(m, 4));
+	mx->ty = any_to_num(List_get(m, 5));
 	if (plain) {
 		_t1 = (const BitmapData *)self->bitmapData, _t2 = (const Matrix *)mx, _t3 = DisplayObject_drawBlend((DisplayObject *)self), BitmapData_draw((BitmapData *)target, _t1, _t2, NULL, _t3, NULL, self->smoothing);
 	} else {
-		_t4 = (const BitmapData *)self->bitmapData, _t5 = (const Matrix *)mx, _t6 = (const ColorTransform *)as3_copy((ColorTransform[]){{any_to_num(List_get(ct, 0)), any_to_num(List_get(ct, 1)), any_to_num(List_get(ct, 2)), any_to_num(List_get(ct, 3)), any_to_num(List_get(ct, 4)), any_to_num(List_get(ct, 5)), any_to_num(List_get(ct, 6)), any_to_num(List_get(ct, 7))}}, sizeof(ColorTransform)), _t7 = DisplayObject_drawBlend((DisplayObject *)self), BitmapData_draw((BitmapData *)target, _t4, _t5, _t6, _t7, NULL, self->smoothing);
+		color = (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__scratchCt));
+		color->redMultiplier = any_to_num(List_get(ct, 0));
+		color->greenMultiplier = any_to_num(List_get(ct, 1));
+		color->blueMultiplier = any_to_num(List_get(ct, 2));
+		color->alphaMultiplier = any_to_num(List_get(ct, 3));
+		color->redOffset = any_to_num(List_get(ct, 4));
+		color->greenOffset = any_to_num(List_get(ct, 5));
+		color->blueOffset = any_to_num(List_get(ct, 6));
+		color->alphaOffset = any_to_num(List_get(ct, 7));
+		_t4 = (const BitmapData *)self->bitmapData, _t5 = (const Matrix *)mx, _t6 = (const ColorTransform *)color, _t7 = DisplayObject_drawBlend((DisplayObject *)self), BitmapData_draw((BitmapData *)target, _t4, _t5, _t6, _t7, NULL, self->smoothing);
 	}
 }
 

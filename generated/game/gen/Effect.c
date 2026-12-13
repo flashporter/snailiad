@@ -132,6 +132,8 @@ const As3Class Effect_class = {
 
 Effect *Effect_new(Any param1)
 {
+	if (!Effect_inited)
+		Effect_static_init();
 	Effect *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Effect_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -613,14 +615,14 @@ As3List *Effect_play(Effect *self, As3List *param1, bool param2)
 	self->isPaused = false;
 	if ((param1 == NULL) && (self->propertyChangesArray != NULL)) {
 		if (self->_callValidateNow) {
-			LayoutManager_validateNow((LayoutManager *)(LayoutManager_getInstance()));
+			LayoutManager_validateNow((LayoutManager *)((LayoutManager_inited ? (void)0 : LayoutManager_static_init()), LayoutManager_getInstance()));
 		}
 		if (!self->endValuesCaptured) {
 			AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
 		}
 		AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_stripUnchangedValues(self->propertyChangesArray));
 		Effect_applyStartValues((Effect *)self, self->propertyChangesArray, Effect_get_targets(self));
-		LayoutManager_validateNow((LayoutManager *)(LayoutManager_getInstance()));
+		LayoutManager_validateNow((LayoutManager *)((LayoutManager_inited ? (void)0 : LayoutManager_static_init()), LayoutManager_getInstance()));
 		self->applyEndValuesWhenDone = true;
 	}
 	_loc3_ = Effect_createInstances((Effect *)self, param1);
@@ -1080,6 +1082,11 @@ void Effect_effectEndHandler(Effect *self, EffectEvent *param1)
 	}
 }
 
+bool Effect_inited;
 void Effect_static_init(void)
 {
+	if (Effect_inited)
+		return;
+	Effect_inited = true;
+	EventDispatcher_static_init();
 }

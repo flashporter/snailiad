@@ -49,6 +49,7 @@ static const GameVT Sprite_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
@@ -161,6 +162,15 @@ As3List *Sprite_contentRect(Sprite *self)
 	AS3_SELF(self);
 	return ((self->_graphics == NULL) ? NULL : Graphics_bounds((Graphics *)self->_graphics));
 	return NULL;
+}
+
+void Sprite_drawContent(Sprite *self, BitmapData *target, As3List *m, As3List *ct)
+{
+	AS3_SELF(self);
+	if ((self->_graphics == NULL) || !(Graphics_hasPaths((Graphics *)self->_graphics))) {
+		return;
+	}
+	SUPER(DisplayObject_drawContent((DisplayObject *)self, target, m, ct));
 }
 
 void Sprite_renderContent(Sprite *self, BitmapData *target, As3List *m, As3List *ct)

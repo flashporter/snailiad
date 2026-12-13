@@ -31,6 +31,8 @@ const As3Class ModuleInfo_class = {
 
 ModuleInfo *ModuleInfo_new(const char *param1)
 {
+	if (!ModuleInfo_inited)
+		ModuleInfo_static_init();
 	ModuleInfo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModuleInfo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -448,6 +450,11 @@ void ModuleInfo_moduleErrorHandler(ModuleInfo *self, Event *param1)
 	V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_);
 }
 
+bool ModuleInfo_inited;
 void ModuleInfo_static_init(void)
 {
+	if (ModuleInfo_inited)
+		return;
+	ModuleInfo_inited = true;
+	EventDispatcher_static_init();
 }

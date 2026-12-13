@@ -115,6 +115,8 @@ const As3Class StyleManagerImpl_class = {
 
 StyleManagerImpl *StyleManagerImpl_new(void *param1)
 {
+	if (!StyleManagerImpl_inited)
+		StyleManagerImpl_static_init();
 	StyleManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -865,8 +867,13 @@ void StyleManagerImpl_styleManagerChangeHandler(StyleManagerImpl *self, FlexChan
 	}
 }
 
+bool StyleManagerImpl_inited;
 void StyleManagerImpl_static_init(void)
 {
+	if (StyleManagerImpl_inited)
+		return;
+	StyleManagerImpl_inited = true;
+	EventDispatcher_static_init();
 }
 
 static void StyleManagerImpl_fn1(StyleManagerImpl_loadStyleDeclarations2_env *_penv, ModuleEvent *param1)

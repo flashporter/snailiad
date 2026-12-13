@@ -83,6 +83,8 @@ const As3Class ResourceManagerImpl_class = {
 
 ResourceManagerImpl *ResourceManagerImpl_new(void)
 {
+	if (!ResourceManagerImpl_inited)
+		ResourceManagerImpl_static_init();
 	ResourceManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -639,8 +641,13 @@ void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param
 	}
 }
 
+bool ResourceManagerImpl_inited;
 void ResourceManagerImpl_static_init(void)
 {
+	if (ResourceManagerImpl_inited)
+		return;
+	ResourceManagerImpl_inited = true;
+	EventDispatcher_static_init();
 }
 
 static void ResourceManagerImpl_fn1(ResourceManagerImpl_loadResourceModule_env *_penv, ModuleEvent *param1)

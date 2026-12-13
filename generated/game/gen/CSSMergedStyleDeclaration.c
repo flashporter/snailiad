@@ -68,6 +68,8 @@ const As3Class CSSMergedStyleDeclaration_class = {
 
 CSSMergedStyleDeclaration *CSSMergedStyleDeclaration_new(CSSStyleDeclaration *param1, CSSStyleDeclaration *param2, Any param3, void *param4, bool param5)
 {
+	if (!CSSMergedStyleDeclaration_inited)
+		CSSMergedStyleDeclaration_static_init();
 	CSSMergedStyleDeclaration *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CSSMergedStyleDeclaration_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -229,8 +231,13 @@ Any CSSMergedStyleDeclaration_addStyleToProtoChain(CSSMergedStyleDeclaration *se
 	return ANY_NULL;
 }
 
+bool CSSMergedStyleDeclaration_inited;
 void CSSMergedStyleDeclaration_static_init(void)
 {
+	if (CSSMergedStyleDeclaration_inited)
+		return;
+	CSSMergedStyleDeclaration_inited = true;
+	CSSStyleDeclaration_static_init();
 }
 
 static void CSSMergedStyleDeclaration_fn1(CSSMergedStyleDeclaration_get_defaultFactory_env *_penv, Any _this)

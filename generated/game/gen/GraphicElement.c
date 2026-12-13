@@ -2543,5 +2543,6 @@ void GraphicElement_static_init(void)
 	if (GraphicElement_inited)
 		return;
 	GraphicElement_inited = true;
+	EventDispatcher_static_init();
 	GraphicElement__strokeExtents = Rectangle_alloc(0, 0, 0, 0);
 }

@@ -67,6 +67,8 @@ const As3Class CSSStyleDeclaration_class = {
 
 CSSStyleDeclaration *CSSStyleDeclaration_new(Any param1, void *param2, bool param3)
 {
+	if (!CSSStyleDeclaration_inited)
+		CSSStyleDeclaration_static_init();
 	CSSStyleDeclaration *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CSSStyleDeclaration_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -576,8 +578,13 @@ void CSSStyleDeclaration_updateClones(CSSStyleDeclaration *self, const char *par
 	}
 }
 
+bool CSSStyleDeclaration_inited;
 void CSSStyleDeclaration_static_init(void)
 {
+	if (CSSStyleDeclaration_inited)
+		return;
+	CSSStyleDeclaration_inited = true;
+	EventDispatcher_static_init();
 }
 
 static void CSSStyleDeclaration_fn1(CSSStyleDeclaration_addStyleToProtoChain_env *_penv)

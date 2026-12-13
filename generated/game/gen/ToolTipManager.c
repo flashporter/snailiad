@@ -30,6 +30,8 @@ const As3Class ToolTipManager_class = {
 
 ToolTipManager *ToolTipManager_new(void)
 {
+	if (!ToolTipManager_inited)
+		ToolTipManager_static_init();
 	ToolTipManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ToolTipManager_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -178,6 +180,11 @@ void ToolTipManager_destroyToolTip(void *param1)
 	return;
 }
 
+bool ToolTipManager_inited;
 void ToolTipManager_static_init(void)
 {
+	if (ToolTipManager_inited)
+		return;
+	ToolTipManager_inited = true;
+	EventDispatcher_static_init();
 }

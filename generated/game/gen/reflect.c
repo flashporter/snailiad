@@ -12273,6 +12273,24 @@ static Any thunk_DisplayObject_matrixIn(void *self, int argc, const Any *argv)
 	return any_obj(DisplayObject_matrixIn((DisplayObject *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF)))));
 }
 
+static Any thunk_DisplayObject_renderScratchM(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(DisplayObject_renderScratchM((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_DisplayObject_renderScratchCT(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(DisplayObject_renderScratchCT((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_DisplayObject_matrixInTo(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(DisplayObject_matrixInTo((DisplayObject *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF)))));
+}
+
 static Any thunk_DisplayObject_concatMatrix(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -12564,6 +12582,12 @@ static Any thunk_DisplayObject_childCT(void *self, int argc, const Any *argv)
 	return any_obj(DisplayObject_childCT((DisplayObject *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF)))));
 }
 
+static Any thunk_DisplayObject_childCTTo(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(DisplayObject_childCTTo((DisplayObject *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF)))));
+}
+
 static Any thunk_DisplayObject_get_transform(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -12639,6 +12663,14 @@ static const As3FieldInfo fields_DisplayObject[] = {
 	{"rotationY", 'n', 0, offsetof(DisplayObject, rotationY), NULL, 0, NULL},
 	{"rotationZ", 'n', 0, offsetof(DisplayObject, rotationZ), NULL, 0, NULL},
 	{"scale9Grid", 'q', 0, offsetof(DisplayObject, scale9Grid), NULL, 0, "Rectangle"},
+	{"_rMPool", 'o', 0, 0, &DisplayObject__rMPool, 'p', NULL},
+	{"_rCTPool", 'o', 0, 0, &DisplayObject__rCTPool, 'p', NULL},
+	{"_rDepth", 'i', 0, 0, &DisplayObject__rDepth, 0, NULL},
+	{"_scratchMx", 'r', 0, 0, &DisplayObject__scratchMx, 0, NULL},
+	{"_scratchCt", 'r', 0, 0, &DisplayObject__scratchCt, 0, NULL},
+	{"_scratchRect", 'q', 0, 0, &DisplayObject__scratchRect, 'p', "Rectangle"},
+	{"_scratchPt", 'p', 0, 0, &DisplayObject__scratchPt, 'p', "Point"},
+	{"_scratchLm", 'o', 0, 0, &DisplayObject__scratchLm, 'p', NULL},
 	{"cA", 'n', 0, 0, &DisplayObject_cA, 'p', NULL},
 	{"cB", 'n', 0, 0, &DisplayObject_cB, 'p', NULL},
 	{"cC", 'n', 0, 0, &DisplayObject_cC, 'p', NULL},
@@ -12704,6 +12736,9 @@ static const As3MethodInfo methods_DisplayObject[] = {
 	{"setMatrix2x2", (void *)DisplayObject_setMatrix2x2, thunk_DisplayObject_setMatrix2x2, false, 4, 0},
 	{"localMatrix", (void *)DisplayObject_localMatrix, thunk_DisplayObject_localMatrix, false, 0, 0},
 	{"matrixIn", (void *)DisplayObject_matrixIn, thunk_DisplayObject_matrixIn, false, 1, 0},
+	{"renderScratchM", (void *)DisplayObject_renderScratchM, thunk_DisplayObject_renderScratchM, true, 1, 0},
+	{"renderScratchCT", (void *)DisplayObject_renderScratchCT, thunk_DisplayObject_renderScratchCT, true, 1, 0},
+	{"matrixInTo", (void *)DisplayObject_matrixInTo, thunk_DisplayObject_matrixInTo, false, 2, 0},
 	{"concatMatrix", (void *)DisplayObject_concatMatrix, thunk_DisplayObject_concatMatrix, true, 2, 0},
 	{"invertMatrix", (void *)DisplayObject_invertMatrix, thunk_DisplayObject_invertMatrix, true, 1, 0},
 	{"concatenatedMatrix", (void *)DisplayObject_concatenatedMatrix, thunk_DisplayObject_concatenatedMatrix, false, 0, 0},
@@ -12750,6 +12785,7 @@ static const As3MethodInfo methods_DisplayObject[] = {
 	{"setOwnColorTransform", (void *)DisplayObject_setOwnColorTransform, thunk_DisplayObject_setOwnColorTransform, false, 1, 0},
 	{"composeCT", (void *)DisplayObject_composeCT, thunk_DisplayObject_composeCT, true, 2, 0},
 	{"childCT", (void *)DisplayObject_childCT, thunk_DisplayObject_childCT, false, 1, 0},
+	{"childCTTo", (void *)DisplayObject_childCTTo, thunk_DisplayObject_childCTTo, false, 2, 0},
 	{"get_transform", (void *)DisplayObject_get_transform, thunk_DisplayObject_get_transform, false, 0, 0},
 	{"set_transform", (void *)DisplayObject_set_transform, thunk_DisplayObject_set_transform, false, 1, 0},
 	{"drawOnto", (void *)DisplayObject_drawOnto, thunk_DisplayObject_drawOnto, false, 8, 0},
@@ -18924,6 +18960,12 @@ static const As3MethodInfo methods_Event[] = {
 	{"toString", (void *)Event_toString, thunk_Event_toString, false, 0, 0},
 	{"$new", (void *)Event_new, thunk_Event_new, true, 0},
 };
+static Any thunk_EventDispatcher_hasAnyListener(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(EventDispatcher_hasAnyListener((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF))));
+}
+
 static Any thunk_EventDispatcher_addEventListener(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -18991,8 +19033,10 @@ static Any thunk_EventDispatcher_new(void *self, int argc, const Any *argv)
 static const As3FieldInfo fields_EventDispatcher[] = {
 	{"_listeners", 'a', 0, offsetof(EventDispatcher, _listeners), NULL, 'p', NULL},
 	{"_dispatchTarget", 'a', 0, offsetof(EventDispatcher, _dispatchTarget), NULL, 'p', NULL},
+	{"_typeCounts", 'a', 0, 0, &EventDispatcher__typeCounts, 'p', NULL},
 };
 static const As3MethodInfo methods_EventDispatcher[] = {
+	{"hasAnyListener", (void *)EventDispatcher_hasAnyListener, thunk_EventDispatcher_hasAnyListener, true, 1, 0},
 	{"addEventListener", (void *)EventDispatcher_addEventListener, thunk_EventDispatcher_addEventListener, false, 5, 0},
 	{"holdsMethodsWeakly", (void *)EventDispatcher_holdsMethodsWeakly, thunk_EventDispatcher_holdsMethodsWeakly, false, 0, 0},
 	{"removeEventListener", (void *)EventDispatcher_removeEventListener, thunk_EventDispatcher_removeEventListener, false, 3, 0},
@@ -25333,9 +25377,13 @@ static const As3FieldInfo fields_Graphics[] = {
 	{"_fill", 'o', 0, offsetof(Graphics, _fill), NULL, 'p', NULL},
 	{"_line", 'o', 0, offsetof(Graphics, _line), NULL, 'p', NULL},
 	{"_points", 'o', 0, offsetof(Graphics, _points), NULL, 'p', NULL},
+	{"_freePaths", 'o', 0, offsetof(Graphics, _freePaths), NULL, 'p', NULL},
+	{"_freePoints", 'o', 0, offsetof(Graphics, _freePoints), NULL, 'p', NULL},
 	{"_x", 'n', 0, offsetof(Graphics, _x), NULL, 'p', NULL},
 	{"_y", 'n', 0, offsetof(Graphics, _y), NULL, 'p', NULL},
 	{"_version", 'i', 0, offsetof(Graphics, _version), NULL, 'p', NULL},
+	{"_scratchPts", 'o', 0, 0, &Graphics__scratchPts, 'p', NULL},
+	{"_scratchRect", 'q', 0, 0, &Graphics__scratchRect, 'p', "Rectangle"},
 	{"_boundsVersion", 'i', 0, offsetof(Graphics, _boundsVersion), NULL, 'p', NULL},
 	{"_boundsKept", 'o', 0, offsetof(Graphics, _boundsKept), NULL, 'p', NULL},
 	{"STROKE_RUNS", 'i', 0, 0, &Graphics_STROKE_RUNS, 'p', NULL},
@@ -40930,6 +40978,13 @@ static Any thunk_Sprite_contentRect(void *self, int argc, const Any *argv)
 	return any_obj(Sprite_contentRect((Sprite *)self));
 }
 
+static Any thunk_Sprite_drawContent(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Sprite_drawContent((Sprite *)self, (argc > 0 ? ((BitmapData *)any_to_obj(argv[0])) : ((BitmapData *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((As3List *)any_to_obj(argv[2])) : ((As3List *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
 static Any thunk_Sprite_renderContent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -40993,6 +41048,7 @@ static const As3MethodInfo methods_Sprite[] = {
 	{"get_graphics", (void *)Sprite_get_graphics, thunk_Sprite_get_graphics, false, 0, 0},
 	{"sigOf", (void *)Sprite_sigOf, thunk_Sprite_sigOf, false, 1, 0},
 	{"contentRect", (void *)Sprite_contentRect, thunk_Sprite_contentRect, false, 0, 0},
+	{"drawContent", (void *)Sprite_drawContent, thunk_Sprite_drawContent, false, 3, 0},
 	{"renderContent", (void *)Sprite_renderContent, thunk_Sprite_renderContent, false, 3, 0},
 	{"contentHitTest", (void *)Sprite_contentHitTest, thunk_Sprite_contentHitTest, false, 2, 'o'},
 	{"pixelContent", (void *)Sprite_pixelContent, thunk_Sprite_pixelContent, false, 0, 0},
@@ -53000,7 +53056,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&Dialogue_class, fields_Dialogue, 15, methods_Dialogue, 6, 0, Dialogue_static_init},
 	{&DisplayLayer_class, fields_DisplayLayer, 2, methods_DisplayLayer, 6, 0, DisplayLayer_static_init},
 	{&DisplayLayerObjectExistenceEvent_class, fields_DisplayLayerObjectExistenceEvent, 5, methods_DisplayLayerObjectExistenceEvent, 2, 0, DisplayLayerObjectExistenceEvent_static_init},
-	{&DisplayObject_class, fields_DisplayObject, 80, methods_DisplayObject, 76, 0, DisplayObject_static_init},
+	{&DisplayObject_class, fields_DisplayObject, 88, methods_DisplayObject, 80, 0, DisplayObject_static_init},
 	{&DisplayObjectContainer_class, fields_DisplayObjectContainer, 4, methods_DisplayObjectContainer, 27, 0, DisplayObjectContainer_static_init},
 	{&DisplayObjectSharingMode_class, fields_DisplayObjectSharingMode, 3, methods_DisplayObjectSharingMode, 1, 0, DisplayObjectSharingMode_static_init},
 	{&Door_class, fields_Door, 21, methods_Door, 8, 0, Door_static_init},
@@ -53101,7 +53157,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&ErrorEvent_class, fields_ErrorEvent, 2, methods_ErrorEvent, 3, 0, ErrorEvent_static_init},
 	{&EvalBindingResponder_class, fields_EvalBindingResponder, 3, methods_EvalBindingResponder, 3, 0, EvalBindingResponder_static_init},
 	{&Event_class, fields_Event, 43, methods_Event, 7, 0, Event_static_init},
-	{&EventDispatcher_class, fields_EventDispatcher, 2, methods_EventDispatcher, 10, 0, EventDispatcher_static_init},
+	{&EventDispatcher_class, fields_EventDispatcher, 3, methods_EventDispatcher, 11, 0, EventDispatcher_static_init},
 	{&EventPhase_class, fields_EventPhase, 3, methods_EventPhase, 1, 0, EventPhase_static_init},
 	{&EventPriority_class, fields_EventPriority, 6, methods_EventPriority, 1, 0, EventPriority_static_init},
 	{&ExclusionShader_class, fields_ExclusionShader, 1, methods_ExclusionShader, 1, 0, ExclusionShader_static_init},
@@ -53186,7 +53242,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&GiantBlock1_class, fields_GiantBlock1, 10, methods_GiantBlock1, 4, 0, GiantBlock1_static_init},
 	{&GradientType_class, fields_GradientType, 2, methods_GradientType, 1, 0, GradientType_static_init},
 	{&GraphicElement_class, fields_GraphicElement, 67, methods_GraphicElement, 187, 0, GraphicElement_static_init},
-	{&Graphics_class, fields_Graphics, 10, methods_Graphics, 34, 0, Graphics_static_init},
+	{&Graphics_class, fields_Graphics, 14, methods_Graphics, 34, 0, Graphics_static_init},
 	{&GraphicsBitmapFill_class, fields_GraphicsBitmapFill, 4, methods_GraphicsBitmapFill, 1, 0, GraphicsBitmapFill_static_init},
 	{&GraphicsEndFill_class, NULL, 0, methods_GraphicsEndFill, 1, 0, GraphicsEndFill_static_init},
 	{&GraphicsPath_class, fields_GraphicsPath, 3, methods_GraphicsPath, 1, 0, GraphicsPath_static_init},
@@ -53456,7 +53512,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&SplashLayer_class, fields_SplashLayer, 6, methods_SplashLayer, 3, 0, SplashLayer_static_init},
 	{&SponsorMoreGames_class, fields_SponsorMoreGames, 3, methods_SponsorMoreGames, 6, 0, SponsorMoreGames_static_init},
 	{&SponsorSplash_class, fields_SponsorSplash, 2, methods_SponsorSplash, 1, 0, SponsorSplash_static_init},
-	{&Sprite_class, fields_Sprite, 6, methods_Sprite, 11, 0, Sprite_static_init},
+	{&Sprite_class, fields_Sprite, 6, methods_Sprite, 12, 0, Sprite_static_init},
 	{&Stage_class, fields_Stage, 27, methods_Stage, 5, 0, Stage_static_init},
 	{&Stage3D_class, fields_Stage3D, 4, methods_Stage3D, 3, 0, Stage3D_static_init},
 	{&StageAlign_class, fields_StageAlign, 8, methods_StageAlign, 1, 0, StageAlign_static_init},

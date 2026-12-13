@@ -360,6 +360,7 @@ void Tween_static_init(void)
 	if (Tween_inited)
 		return;
 	Tween_inited = true;
+	EventDispatcher_static_init();
 	Tween_activeTweens = List_new();
 	Tween_intervalTime = NAN;
 }

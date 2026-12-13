@@ -26,6 +26,8 @@ const As3Class StyleEventDispatcher_class = {
 
 StyleEventDispatcher *StyleEventDispatcher_new(void *param1)
 {
+	if (!StyleEventDispatcher_inited)
+		StyleEventDispatcher_static_init();
 	StyleEventDispatcher *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleEventDispatcher_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -60,6 +62,11 @@ void StyleEventDispatcher_moduleInfo_readyHandler(StyleEventDispatcher *self, Mo
 	V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_);
 }
 
+bool StyleEventDispatcher_inited;
 void StyleEventDispatcher_static_init(void)
 {
+	if (StyleEventDispatcher_inited)
+		return;
+	StyleEventDispatcher_inited = true;
+	EventDispatcher_static_init();
 }

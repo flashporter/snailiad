@@ -153,6 +153,7 @@ static const GameVT UIComponent_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)UIComponent_get_transform,
 	.DisplayObject_set_transform = (void *)UIComponent_set_transform,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
@@ -2699,7 +2700,7 @@ void UIComponent_set_toolTip(UIComponent *self, const char *param1)
 	AS3_SELF(self);
 	_loc2_ = self->_toolTip;
 	AS3_STORE_FIELD(const char *, self, self->_toolTip, param1);
-	ToolTipManager_registerToolTip((DisplayObject *)self, _loc2_, param1);
+	(ToolTipManager_inited ? (void)0 : ToolTipManager_static_init()), ToolTipManager_registerToolTip((DisplayObject *)self, _loc2_, param1);
 	V_EventDispatcher_dispatchEvent(self, Event_new("toolTipChanged", false, false));
 }
 
@@ -2815,7 +2816,7 @@ void UIComponent_set_errorString(UIComponent *self, const char *param1)
 	AS3_SELF(self);
 	_loc2_ = self->_errorString;
 	AS3_STORE_FIELD(const char *, self, self->_errorString, param1);
-	ToolTipManager_registerErrorString((DisplayObject *)self, _loc2_, param1);
+	(ToolTipManager_inited ? (void)0 : ToolTipManager_static_init()), ToolTipManager_registerErrorString((DisplayObject *)self, _loc2_, param1);
 	self->errorStringChanged = true;
 	UIComponent_invalidateProperties((UIComponent *)self);
 	V_EventDispatcher_dispatchEvent(self, Event_new("errorStringChanged", false, false));

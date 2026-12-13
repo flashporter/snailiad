@@ -32,6 +32,8 @@ const As3Class State_class = {
 
 State *State_new(Any param1)
 {
+	if (!State_inited)
+		State_static_init();
 	State *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &State_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -87,6 +89,11 @@ void State_dispatchExitState(State *self)
 	}
 }
 
+bool State_inited;
 void State_static_init(void)
 {
+	if (State_inited)
+		return;
+	State_inited = true;
+	EventDispatcher_static_init();
 }

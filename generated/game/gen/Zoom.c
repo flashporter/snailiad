@@ -150,5 +150,6 @@ void Zoom_static_init(void)
 	if (Zoom_inited)
 		return;
 	Zoom_inited = true;
+	TweenEffect_static_init();
 	Zoom_AFFECTED_PROPERTIES = LIST(any_str("scaleX"), any_str("scaleY"), any_str("x"), any_str("y"), any_str("width"), any_str("height"));
 }

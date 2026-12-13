@@ -135,6 +135,7 @@ static const GameVT UITextField_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
@@ -1144,7 +1145,7 @@ void UITextField_set_toolTip(UITextField *self, const char *param1)
 	AS3_SELF(self);
 	_loc2_ = self->_toolTip;
 	AS3_STORE_FIELD(const char *, self, self->_toolTip, param1);
-	ToolTipManager_registerToolTip((DisplayObject *)self, _loc2_, param1);
+	(ToolTipManager_inited ? (void)0 : ToolTipManager_static_init()), ToolTipManager_registerToolTip((DisplayObject *)self, _loc2_, param1);
 }
 
 As3List *UITextField_get_tweeningProperties(UITextField *self)

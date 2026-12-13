@@ -82,6 +82,8 @@ const As3Class TweenEffect_class = {
 
 TweenEffect *TweenEffect_new(Any param1)
 {
+	if (!TweenEffect_inited)
+		TweenEffect_static_init();
 	TweenEffect *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TweenEffect_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -126,6 +128,11 @@ void TweenEffect_tweenEventHandler(TweenEffect *self, TweenEvent *param1)
 	V_EventDispatcher_dispatchEvent(self, (Event *)param1);
 }
 
+bool TweenEffect_inited;
 void TweenEffect_static_init(void)
 {
+	if (TweenEffect_inited)
+		return;
+	TweenEffect_inited = true;
+	Effect_static_init();
 }

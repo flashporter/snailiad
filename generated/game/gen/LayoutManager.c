@@ -49,6 +49,8 @@ const As3Class LayoutManager_class = {
 
 LayoutManager *LayoutManager_new(void)
 {
+	if (!LayoutManager_inited)
+		LayoutManager_static_init();
 	LayoutManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LayoutManager_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -505,6 +507,11 @@ bool LayoutManager_usingBridge(LayoutManager *self, void *param1)
 	return false;
 }
 
+bool LayoutManager_inited;
 void LayoutManager_static_init(void)
 {
+	if (LayoutManager_inited)
+		return;
+	LayoutManager_inited = true;
+	EventDispatcher_static_init();
 }

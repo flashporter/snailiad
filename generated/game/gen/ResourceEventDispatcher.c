@@ -26,6 +26,8 @@ const As3Class ResourceEventDispatcher_class = {
 
 ResourceEventDispatcher *ResourceEventDispatcher_new(void *param1)
 {
+	if (!ResourceEventDispatcher_inited)
+		ResourceEventDispatcher_static_init();
 	ResourceEventDispatcher *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceEventDispatcher_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -70,6 +72,11 @@ void ResourceEventDispatcher_moduleInfo_readyHandler(ResourceEventDispatcher *se
 	V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_);
 }
 
+bool ResourceEventDispatcher_inited;
 void ResourceEventDispatcher_static_init(void)
 {
+	if (ResourceEventDispatcher_inited)
+		return;
+	ResourceEventDispatcher_inited = true;
+	EventDispatcher_static_init();
 }

@@ -31,6 +31,8 @@ const As3Class TransformOffsets_class = {
 
 TransformOffsets *TransformOffsets_new(void)
 {
+	if (!TransformOffsets_inited)
+		TransformOffsets_static_init();
 	TransformOffsets *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TransformOffsets_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -247,6 +249,11 @@ void TransformOffsets_update3DFlags(TransformOffsets *self)
 	}
 }
 
+bool TransformOffsets_inited;
 void TransformOffsets_static_init(void)
 {
+	if (TransformOffsets_inited)
+		return;
+	TransformOffsets_inited = true;
+	EventDispatcher_static_init();
 }

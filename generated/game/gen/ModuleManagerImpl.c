@@ -27,6 +27,8 @@ const As3Class ModuleManagerImpl_class = {
 
 ModuleManagerImpl *ModuleManagerImpl_new(void)
 {
+	if (!ModuleManagerImpl_inited)
+		ModuleManagerImpl_static_init();
 	ModuleManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModuleManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -106,6 +108,11 @@ void *ModuleManagerImpl_getModule(ModuleManagerImpl *self, const char *param1)
 	return NULL;
 }
 
+bool ModuleManagerImpl_inited;
 void ModuleManagerImpl_static_init(void)
 {
+	if (ModuleManagerImpl_inited)
+		return;
+	ModuleManagerImpl_inited = true;
+	EventDispatcher_static_init();
 }

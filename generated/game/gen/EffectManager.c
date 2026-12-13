@@ -667,6 +667,7 @@ void EffectManager_static_init(void)
 	if (EffectManager_inited)
 		return;
 	EffectManager_inited = true;
+	EventDispatcher_static_init();
 	EffectManager_effectsPlaying = List_new();
 	EffectManager_effectTriggersForEvent = any_obj(Dict_new());
 	EffectManager_eventsForEffectTriggers = any_obj(Dict_new());

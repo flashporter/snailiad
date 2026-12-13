@@ -27,6 +27,8 @@ const As3Class KongregateOfflinePart_class = {
 
 KongregateOfflinePart *KongregateOfflinePart_new(void)
 {
+	if (!KongregateOfflinePart_inited)
+		KongregateOfflinePart_static_init();
 	KongregateOfflinePart *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &KongregateOfflinePart_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -117,6 +119,11 @@ void KongregateOfflinePart_fields(KongregateOfflinePart *self)
 {
 }
 
+bool KongregateOfflinePart_inited;
 void KongregateOfflinePart_static_init(void)
 {
+	if (KongregateOfflinePart_inited)
+		return;
+	KongregateOfflinePart_inited = true;
+	EventDispatcher_static_init();
 }

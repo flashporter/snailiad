@@ -46,6 +46,7 @@ static const GameVT Shape_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Shape_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Shape_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Shape_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
