@@ -154,7 +154,6 @@ static const As3GcRef Art_Muck_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Muck, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Muck, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Muck, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_Muck, _cacheM), 0},
 	{(uint16_t)offsetof(Art_Muck, _ct), 0},
 	{(uint16_t)offsetof(Art_Muck, bitmapData), 0},
 	{(uint16_t)offsetof(Art_Muck, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_Muck_class = {
 	"Art_Muck", &BitmapAsset_class, (void *(*)(void))Art_Muck_new,
 	.gvt = &Art_Muck_gvt,
 	.gcRefs = Art_Muck_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_Muck *Art_Muck_new(void)

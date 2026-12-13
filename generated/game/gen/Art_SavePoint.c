@@ -154,7 +154,6 @@ static const As3GcRef Art_SavePoint_gcRefs[] = {
 	{(uint16_t)offsetof(Art_SavePoint, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_SavePoint, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_SavePoint, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_SavePoint, _cacheM), 0},
 	{(uint16_t)offsetof(Art_SavePoint, _ct), 0},
 	{(uint16_t)offsetof(Art_SavePoint, bitmapData), 0},
 	{(uint16_t)offsetof(Art_SavePoint, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_SavePoint_class = {
 	"Art_SavePoint", &BitmapAsset_class, (void *(*)(void))Art_SavePoint_new,
 	.gvt = &Art_SavePoint_gvt,
 	.gcRefs = Art_SavePoint_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_SavePoint *Art_SavePoint_new(void)

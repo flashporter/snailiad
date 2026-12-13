@@ -154,7 +154,6 @@ static const As3GcRef Art_ItemRapidFire_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemRapidFire, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemRapidFire, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ItemRapidFire, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_ItemRapidFire, _cacheM), 0},
 	{(uint16_t)offsetof(Art_ItemRapidFire, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemRapidFire, bitmapData), 0},
 	{(uint16_t)offsetof(Art_ItemRapidFire, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_ItemRapidFire_class = {
 	"Art_ItemRapidFire", &BitmapAsset_class, (void *(*)(void))Art_ItemRapidFire_new,
 	.gvt = &Art_ItemRapidFire_gvt,
 	.gcRefs = Art_ItemRapidFire_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_ItemRapidFire *Art_ItemRapidFire_new(void)

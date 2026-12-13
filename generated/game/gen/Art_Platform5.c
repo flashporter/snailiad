@@ -154,7 +154,6 @@ static const As3GcRef Art_Platform5_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Platform5, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Platform5, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Platform5, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_Platform5, _cacheM), 0},
 	{(uint16_t)offsetof(Art_Platform5, _ct), 0},
 	{(uint16_t)offsetof(Art_Platform5, bitmapData), 0},
 	{(uint16_t)offsetof(Art_Platform5, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_Platform5_class = {
 	"Art_Platform5", &BitmapAsset_class, (void *(*)(void))Art_Platform5_new,
 	.gvt = &Art_Platform5_gvt,
 	.gcRefs = Art_Platform5_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_Platform5 *Art_Platform5_new(void)

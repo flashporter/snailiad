@@ -154,7 +154,6 @@ static const As3GcRef Art_EndingPicture5_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EndingPicture5, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EndingPicture5, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EndingPicture5, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EndingPicture5, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EndingPicture5, _ct), 0},
 	{(uint16_t)offsetof(Art_EndingPicture5, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EndingPicture5, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EndingPicture5_class = {
 	"Art_EndingPicture5", &BitmapAsset_class, (void *(*)(void))Art_EndingPicture5_new,
 	.gvt = &Art_EndingPicture5_gvt,
 	.gcRefs = Art_EndingPicture5_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EndingPicture5 *Art_EndingPicture5_new(void)

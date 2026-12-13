@@ -154,7 +154,6 @@ static const As3GcRef Art_ItemGun1_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemGun1, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemGun1, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ItemGun1, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_ItemGun1, _cacheM), 0},
 	{(uint16_t)offsetof(Art_ItemGun1, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemGun1, bitmapData), 0},
 	{(uint16_t)offsetof(Art_ItemGun1, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_ItemGun1_class = {
 	"Art_ItemGun1", &BitmapAsset_class, (void *(*)(void))Art_ItemGun1_new,
 	.gvt = &Art_ItemGun1_gvt,
 	.gcRefs = Art_ItemGun1_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_ItemGun1 *Art_ItemGun1_new(void)

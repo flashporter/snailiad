@@ -154,7 +154,6 @@ static const As3GcRef Art_ItemHelixFragment_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemHelixFragment, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemHelixFragment, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ItemHelixFragment, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_ItemHelixFragment, _cacheM), 0},
 	{(uint16_t)offsetof(Art_ItemHelixFragment, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemHelixFragment, bitmapData), 0},
 	{(uint16_t)offsetof(Art_ItemHelixFragment, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_ItemHelixFragment_class = {
 	"Art_ItemHelixFragment", &BitmapAsset_class, (void *(*)(void))Art_ItemHelixFragment_new,
 	.gvt = &Art_ItemHelixFragment_gvt,
 	.gcRefs = Art_ItemHelixFragment_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_ItemHelixFragment *Art_ItemHelixFragment_new(void)

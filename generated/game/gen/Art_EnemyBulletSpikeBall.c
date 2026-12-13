@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemyBulletSpikeBall_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyBulletSpikeBall, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyBulletSpikeBall, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletSpikeBall, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemyBulletSpikeBall, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletSpikeBall, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletSpikeBall, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletSpikeBall, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemyBulletSpikeBall_class = {
 	"Art_EnemyBulletSpikeBall", &BitmapAsset_class, (void *(*)(void))Art_EnemyBulletSpikeBall_new,
 	.gvt = &Art_EnemyBulletSpikeBall_gvt,
 	.gcRefs = Art_EnemyBulletSpikeBall_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemyBulletSpikeBall *Art_EnemyBulletSpikeBall_new(void)

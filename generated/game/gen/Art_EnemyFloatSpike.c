@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemyFloatSpike_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyFloatSpike, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyFloatSpike, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyFloatSpike, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemyFloatSpike, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemyFloatSpike, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyFloatSpike, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyFloatSpike, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemyFloatSpike_class = {
 	"Art_EnemyFloatSpike", &BitmapAsset_class, (void *(*)(void))Art_EnemyFloatSpike_new,
 	.gvt = &Art_EnemyFloatSpike_gvt,
 	.gcRefs = Art_EnemyFloatSpike_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemyFloatSpike *Art_EnemyFloatSpike_new(void)

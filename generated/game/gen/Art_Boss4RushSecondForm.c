@@ -154,7 +154,6 @@ static const As3GcRef Art_Boss4RushSecondForm_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss4RushSecondForm, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss4RushSecondForm, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Boss4RushSecondForm, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_Boss4RushSecondForm, _cacheM), 0},
 	{(uint16_t)offsetof(Art_Boss4RushSecondForm, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss4RushSecondForm, bitmapData), 0},
 	{(uint16_t)offsetof(Art_Boss4RushSecondForm, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_Boss4RushSecondForm_class = {
 	"Art_Boss4RushSecondForm", &BitmapAsset_class, (void *(*)(void))Art_Boss4RushSecondForm_new,
 	.gvt = &Art_Boss4RushSecondForm_gvt,
 	.gcRefs = Art_Boss4RushSecondForm_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_Boss4RushSecondForm *Art_Boss4RushSecondForm_new(void)

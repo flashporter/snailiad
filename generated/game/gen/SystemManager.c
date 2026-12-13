@@ -252,7 +252,6 @@ static const As3GcRef SystemManager_gcRefs[] = {
 	{(uint16_t)offsetof(SystemManager, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SystemManager, scale9Grid), 0},
 	{(uint16_t)offsetof(SystemManager, _cacheBd), 0},
-	{(uint16_t)offsetof(SystemManager, _cacheM), 0},
 	{(uint16_t)offsetof(SystemManager, _ct), 0},
 	{(uint16_t)offsetof(SystemManager, focusRect), 1},
 	{(uint16_t)offsetof(SystemManager, contextMenu), 1},
@@ -291,7 +290,7 @@ const As3Class SystemManager_class = {
 	"SystemManager", &MovieClip_class, (void *(*)(void))SystemManager_new,
 	.gvt = &SystemManager_gvt,
 	.gcRefs = SystemManager_gcRefs,
-	.gcRefCount = 49,
+	.gcRefCount = 48,
 };
 
 SystemManager *SystemManager_new(void)

@@ -154,7 +154,6 @@ static const As3GcRef Art_Boss3Spawn_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss3Spawn, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss3Spawn, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Boss3Spawn, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_Boss3Spawn, _cacheM), 0},
 	{(uint16_t)offsetof(Art_Boss3Spawn, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss3Spawn, bitmapData), 0},
 	{(uint16_t)offsetof(Art_Boss3Spawn, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_Boss3Spawn_class = {
 	"Art_Boss3Spawn", &BitmapAsset_class, (void *(*)(void))Art_Boss3Spawn_new,
 	.gvt = &Art_Boss3Spawn_gvt,
 	.gcRefs = Art_Boss3Spawn_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_Boss3Spawn *Art_Boss3Spawn_new(void)

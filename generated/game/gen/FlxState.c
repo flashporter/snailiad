@@ -108,7 +108,6 @@ static const As3GcRef FlxState_gcRefs[] = {
 	{(uint16_t)offsetof(FlxState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxState, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxState, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxState, _cacheM), 0},
 	{(uint16_t)offsetof(FlxState, _ct), 0},
 	{(uint16_t)offsetof(FlxState, focusRect), 1},
 	{(uint16_t)offsetof(FlxState, contextMenu), 1},
@@ -122,7 +121,7 @@ const As3Class FlxState_class = {
 	"FlxState", &Sprite_class, (void *(*)(void))FlxState_new,
 	.gvt = &FlxState_gvt,
 	.gcRefs = FlxState_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 22,
 };
 
 FlxState *FlxState_new(void)

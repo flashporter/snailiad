@@ -154,7 +154,6 @@ static const As3GcRef Art_TheEnd_gcRefs[] = {
 	{(uint16_t)offsetof(Art_TheEnd, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_TheEnd, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_TheEnd, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_TheEnd, _cacheM), 0},
 	{(uint16_t)offsetof(Art_TheEnd, _ct), 0},
 	{(uint16_t)offsetof(Art_TheEnd, bitmapData), 0},
 	{(uint16_t)offsetof(Art_TheEnd, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_TheEnd_class = {
 	"Art_TheEnd", &BitmapAsset_class, (void *(*)(void))Art_TheEnd_new,
 	.gvt = &Art_TheEnd_gvt,
 	.gcRefs = Art_TheEnd_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_TheEnd *Art_TheEnd_new(void)

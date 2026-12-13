@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemyMoth_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyMoth, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyMoth, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyMoth, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemyMoth, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemyMoth, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyMoth, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyMoth, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemyMoth_class = {
 	"Art_EnemyMoth", &BitmapAsset_class, (void *(*)(void))Art_EnemyMoth_new,
 	.gvt = &Art_EnemyMoth_gvt,
 	.gcRefs = Art_EnemyMoth_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemyMoth *Art_EnemyMoth_new(void)

@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemyGravTurtle_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyGravTurtle, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyGravTurtle, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyGravTurtle, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemyGravTurtle, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemyGravTurtle, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyGravTurtle, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyGravTurtle, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemyGravTurtle_class = {
 	"Art_EnemyGravTurtle", &BitmapAsset_class, (void *(*)(void))Art_EnemyGravTurtle_new,
 	.gvt = &Art_EnemyGravTurtle_gvt,
 	.gcRefs = Art_EnemyGravTurtle_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemyGravTurtle *Art_EnemyGravTurtle_new(void)

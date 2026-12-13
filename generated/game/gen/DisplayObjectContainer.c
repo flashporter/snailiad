@@ -101,7 +101,6 @@ static const As3GcRef DisplayObjectContainer_gcRefs[] = {
 	{(uint16_t)offsetof(DisplayObjectContainer, accessibilityProperties), 1},
 	{(uint16_t)offsetof(DisplayObjectContainer, scale9Grid), 0},
 	{(uint16_t)offsetof(DisplayObjectContainer, _cacheBd), 0},
-	{(uint16_t)offsetof(DisplayObjectContainer, _cacheM), 0},
 	{(uint16_t)offsetof(DisplayObjectContainer, _ct), 0},
 	{(uint16_t)offsetof(DisplayObjectContainer, focusRect), 1},
 	{(uint16_t)offsetof(DisplayObjectContainer, contextMenu), 1},
@@ -111,7 +110,7 @@ const As3Class DisplayObjectContainer_class = {
 	"DisplayObjectContainer", &InteractiveObject_class, (void *(*)(void))DisplayObjectContainer_new,
 	.gvt = &DisplayObjectContainer_gvt,
 	.gcRefs = DisplayObjectContainer_gcRefs,
-	.gcRefCount = 19,
+	.gcRefCount = 18,
 };
 
 DisplayObjectContainer *DisplayObjectContainer_new(void)
@@ -568,7 +567,7 @@ As3List *DisplayObjectContainer_rangeBounds(DisplayObjectContainer *self, int32_
 	return NULL;
 }
 
-void DisplayObjectContainer_renderTree(DisplayObjectContainer *self, BitmapData *target, As3List *m, As3List *ct)
+void DisplayObjectContainer_renderTree(DisplayObjectContainer *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
 	const char *above = NULL;
 	AS3_SELF(self);
@@ -582,15 +581,15 @@ void DisplayObjectContainer_renderTree(DisplayObjectContainer *self, BitmapData 
 }
 
 /* the children from up to to, as renderTree draws them (the caller has set blendFromAbove) */
-void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData *target, As3List *m, As3List *ct, int32_t from, int32_t to)
+void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t from, int32_t to)
 {
 	int32_t depth = 0;
-	As3List *cm = NULL;
-	As3List *cct = NULL;
+	Matrix *cm = NULL;
+	ColorTransform *cct = NULL;
 	int32_t i = 0;
 	DisplayObject *c = NULL;
-	As3List *nm = NULL;
-	As3List *nct = NULL;
+	Matrix *nm = NULL;
+	ColorTransform *nct = NULL;
 	AS3_SELF(self);
 	if ((from >= to) || ((int64_t)from >= (int64_t)(AS3_NN(As3List *, self->_children)->length))) {
 		return;

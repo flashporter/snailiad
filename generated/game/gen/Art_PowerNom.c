@@ -154,7 +154,6 @@ static const As3GcRef Art_PowerNom_gcRefs[] = {
 	{(uint16_t)offsetof(Art_PowerNom, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_PowerNom, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_PowerNom, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_PowerNom, _cacheM), 0},
 	{(uint16_t)offsetof(Art_PowerNom, _ct), 0},
 	{(uint16_t)offsetof(Art_PowerNom, bitmapData), 0},
 	{(uint16_t)offsetof(Art_PowerNom, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_PowerNom_class = {
 	"Art_PowerNom", &BitmapAsset_class, (void *(*)(void))Art_PowerNom_new,
 	.gvt = &Art_PowerNom_gvt,
 	.gcRefs = Art_PowerNom_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_PowerNom *Art_PowerNom_new(void)

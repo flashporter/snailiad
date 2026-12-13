@@ -154,7 +154,6 @@ static const As3GcRef Art_Zzz_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Zzz, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Zzz, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Zzz, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_Zzz, _cacheM), 0},
 	{(uint16_t)offsetof(Art_Zzz, _ct), 0},
 	{(uint16_t)offsetof(Art_Zzz, bitmapData), 0},
 	{(uint16_t)offsetof(Art_Zzz, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_Zzz_class = {
 	"Art_Zzz", &BitmapAsset_class, (void *(*)(void))Art_Zzz_new,
 	.gvt = &Art_Zzz_gvt,
 	.gcRefs = Art_Zzz_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_Zzz *Art_Zzz_new(void)

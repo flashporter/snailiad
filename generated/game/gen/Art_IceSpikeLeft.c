@@ -154,7 +154,6 @@ static const As3GcRef Art_IceSpikeLeft_gcRefs[] = {
 	{(uint16_t)offsetof(Art_IceSpikeLeft, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_IceSpikeLeft, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_IceSpikeLeft, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_IceSpikeLeft, _cacheM), 0},
 	{(uint16_t)offsetof(Art_IceSpikeLeft, _ct), 0},
 	{(uint16_t)offsetof(Art_IceSpikeLeft, bitmapData), 0},
 	{(uint16_t)offsetof(Art_IceSpikeLeft, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_IceSpikeLeft_class = {
 	"Art_IceSpikeLeft", &BitmapAsset_class, (void *(*)(void))Art_IceSpikeLeft_new,
 	.gvt = &Art_IceSpikeLeft_gvt,
 	.gcRefs = Art_IceSpikeLeft_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_IceSpikeLeft *Art_IceSpikeLeft_new(void)

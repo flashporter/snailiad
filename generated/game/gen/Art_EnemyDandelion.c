@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemyDandelion_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyDandelion, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyDandelion, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyDandelion, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemyDandelion, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemyDandelion, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyDandelion, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyDandelion, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemyDandelion_class = {
 	"Art_EnemyDandelion", &BitmapAsset_class, (void *(*)(void))Art_EnemyDandelion_new,
 	.gvt = &Art_EnemyDandelion_gvt,
 	.gcRefs = Art_EnemyDandelion_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemyDandelion *Art_EnemyDandelion_new(void)

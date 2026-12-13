@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemyBulletFire_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyBulletFire, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyBulletFire, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletFire, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemyBulletFire, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletFire, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletFire, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletFire, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemyBulletFire_class = {
 	"Art_EnemyBulletFire", &BitmapAsset_class, (void *(*)(void))Art_EnemyBulletFire_new,
 	.gvt = &Art_EnemyBulletFire_gvt,
 	.gcRefs = Art_EnemyBulletFire_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemyBulletFire *Art_EnemyBulletFire_new(void)

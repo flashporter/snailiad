@@ -154,7 +154,6 @@ static const As3GcRef Art_ItemHeartContainer_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemHeartContainer, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemHeartContainer, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ItemHeartContainer, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_ItemHeartContainer, _cacheM), 0},
 	{(uint16_t)offsetof(Art_ItemHeartContainer, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemHeartContainer, bitmapData), 0},
 	{(uint16_t)offsetof(Art_ItemHeartContainer, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_ItemHeartContainer_class = {
 	"Art_ItemHeartContainer", &BitmapAsset_class, (void *(*)(void))Art_ItemHeartContainer_new,
 	.gvt = &Art_ItemHeartContainer_gvt,
 	.gcRefs = Art_ItemHeartContainer_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_ItemHeartContainer *Art_ItemHeartContainer_new(void)

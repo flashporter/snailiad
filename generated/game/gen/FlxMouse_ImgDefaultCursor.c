@@ -154,7 +154,6 @@ static const As3GcRef FlxMouse_ImgDefaultCursor_gcRefs[] = {
 	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _cacheM), 0},
 	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _ct), 0},
 	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, bitmapData), 0},
 	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class FlxMouse_ImgDefaultCursor_class = {
 	"FlxMouse_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))FlxMouse_ImgDefaultCursor_new,
 	.gvt = &FlxMouse_ImgDefaultCursor_gvt,
 	.gcRefs = FlxMouse_ImgDefaultCursor_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 FlxMouse_ImgDefaultCursor *FlxMouse_ImgDefaultCursor_new(void)

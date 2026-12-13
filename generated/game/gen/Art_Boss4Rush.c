@@ -154,7 +154,6 @@ static const As3GcRef Art_Boss4Rush_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss4Rush, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss4Rush, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Boss4Rush, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_Boss4Rush, _cacheM), 0},
 	{(uint16_t)offsetof(Art_Boss4Rush, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss4Rush, bitmapData), 0},
 	{(uint16_t)offsetof(Art_Boss4Rush, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_Boss4Rush_class = {
 	"Art_Boss4Rush", &BitmapAsset_class, (void *(*)(void))Art_Boss4Rush_new,
 	.gvt = &Art_Boss4Rush_gvt,
 	.gcRefs = Art_Boss4Rush_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_Boss4Rush *Art_Boss4Rush_new(void)

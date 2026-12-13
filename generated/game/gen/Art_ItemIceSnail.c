@@ -154,7 +154,6 @@ static const As3GcRef Art_ItemIceSnail_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemIceSnail, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemIceSnail, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ItemIceSnail, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_ItemIceSnail, _cacheM), 0},
 	{(uint16_t)offsetof(Art_ItemIceSnail, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemIceSnail, bitmapData), 0},
 	{(uint16_t)offsetof(Art_ItemIceSnail, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_ItemIceSnail_class = {
 	"Art_ItemIceSnail", &BitmapAsset_class, (void *(*)(void))Art_ItemIceSnail_new,
 	.gvt = &Art_ItemIceSnail_gvt,
 	.gcRefs = Art_ItemIceSnail_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_ItemIceSnail *Art_ItemIceSnail_new(void)

@@ -154,7 +154,6 @@ static const As3GcRef Art_Boss1RushHand_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss1RushHand, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss1RushHand, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Boss1RushHand, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_Boss1RushHand, _cacheM), 0},
 	{(uint16_t)offsetof(Art_Boss1RushHand, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss1RushHand, bitmapData), 0},
 	{(uint16_t)offsetof(Art_Boss1RushHand, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_Boss1RushHand_class = {
 	"Art_Boss1RushHand", &BitmapAsset_class, (void *(*)(void))Art_Boss1RushHand_new,
 	.gvt = &Art_Boss1RushHand_gvt,
 	.gcRefs = Art_Boss1RushHand_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_Boss1RushHand *Art_Boss1RushHand_new(void)

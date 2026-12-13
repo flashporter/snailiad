@@ -104,7 +104,6 @@ static const As3GcRef Sprite_gcRefs[] = {
 	{(uint16_t)offsetof(Sprite, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sprite, scale9Grid), 0},
 	{(uint16_t)offsetof(Sprite, _cacheBd), 0},
-	{(uint16_t)offsetof(Sprite, _cacheM), 0},
 	{(uint16_t)offsetof(Sprite, _ct), 0},
 	{(uint16_t)offsetof(Sprite, focusRect), 1},
 	{(uint16_t)offsetof(Sprite, contextMenu), 1},
@@ -117,7 +116,7 @@ const As3Class Sprite_class = {
 	"Sprite", &DisplayObjectContainer_class, (void *(*)(void))Sprite_new,
 	.gvt = &Sprite_gvt,
 	.gcRefs = Sprite_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 21,
 };
 
 Sprite *Sprite_new(void)
@@ -164,7 +163,7 @@ As3List *Sprite_contentRect(Sprite *self)
 	return NULL;
 }
 
-void Sprite_drawContent(Sprite *self, BitmapData *target, As3List *m, As3List *ct)
+void Sprite_drawContent(Sprite *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
 	AS3_SELF(self);
 	if ((self->_graphics == NULL) || !(Graphics_hasPaths((Graphics *)self->_graphics))) {
@@ -173,11 +172,13 @@ void Sprite_drawContent(Sprite *self, BitmapData *target, As3List *m, As3List *c
 	SUPER(DisplayObject_drawContent((DisplayObject *)self, target, m, ct));
 }
 
-void Sprite_renderContent(Sprite *self, BitmapData *target, As3List *m, As3List *ct)
+void Sprite_renderContent(Sprite *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
+	BitmapData *_t1;
+	As3List *_t2;
 	AS3_SELF(self);
 	if (self->_graphics != NULL) {
-		Graphics_render((Graphics *)self->_graphics, target, m, ct);
+		_t1 = target, _t2 = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_matrixToArr(m, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gM)))), Graphics_render((Graphics *)self->_graphics, _t1, _t2, ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_ctToArr(ct, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gCT)))));
 	}
 }
 
@@ -195,10 +196,12 @@ bool Sprite_pixelContent(Sprite *self)
 	return false;
 }
 
-bool Sprite_contentRecordable(Sprite *self, BitmapData *target, As3List *m, As3List *ct)
+bool Sprite_contentRecordable(Sprite *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
+	BitmapData *_t1;
+	As3List *_t2;
 	AS3_SELF(self);
-	return ((self->_graphics != NULL) && Graphics_recordableOn((Graphics *)self->_graphics, target, m, ct));
+	return ((self->_graphics != NULL) && (_t1 = target, _t2 = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_matrixToArr(m, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gM)))), Graphics_recordableOn((Graphics *)self->_graphics, _t1, _t2, ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_ctToArr(ct, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gCT)))))));
 	return false;
 }
 

@@ -154,7 +154,6 @@ static const As3GcRef Art_SleepyMoonSnail_gcRefs[] = {
 	{(uint16_t)offsetof(Art_SleepyMoonSnail, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_SleepyMoonSnail, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_SleepyMoonSnail, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_SleepyMoonSnail, _cacheM), 0},
 	{(uint16_t)offsetof(Art_SleepyMoonSnail, _ct), 0},
 	{(uint16_t)offsetof(Art_SleepyMoonSnail, bitmapData), 0},
 	{(uint16_t)offsetof(Art_SleepyMoonSnail, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_SleepyMoonSnail_class = {
 	"Art_SleepyMoonSnail", &BitmapAsset_class, (void *(*)(void))Art_SleepyMoonSnail_new,
 	.gvt = &Art_SleepyMoonSnail_gvt,
 	.gcRefs = Art_SleepyMoonSnail_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_SleepyMoonSnail *Art_SleepyMoonSnail_new(void)

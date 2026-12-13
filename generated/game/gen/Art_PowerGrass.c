@@ -154,7 +154,6 @@ static const As3GcRef Art_PowerGrass_gcRefs[] = {
 	{(uint16_t)offsetof(Art_PowerGrass, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_PowerGrass, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_PowerGrass, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_PowerGrass, _cacheM), 0},
 	{(uint16_t)offsetof(Art_PowerGrass, _ct), 0},
 	{(uint16_t)offsetof(Art_PowerGrass, bitmapData), 0},
 	{(uint16_t)offsetof(Art_PowerGrass, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_PowerGrass_class = {
 	"Art_PowerGrass", &BitmapAsset_class, (void *(*)(void))Art_PowerGrass_new,
 	.gvt = &Art_PowerGrass_gvt,
 	.gcRefs = Art_PowerGrass_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_PowerGrass *Art_PowerGrass_new(void)

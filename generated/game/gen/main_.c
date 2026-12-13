@@ -111,7 +111,6 @@ static const As3GcRef main__gcRefs[] = {
 	{(uint16_t)offsetof(main_, accessibilityProperties), 1},
 	{(uint16_t)offsetof(main_, scale9Grid), 0},
 	{(uint16_t)offsetof(main_, _cacheBd), 0},
-	{(uint16_t)offsetof(main_, _cacheM), 0},
 	{(uint16_t)offsetof(main_, _ct), 0},
 	{(uint16_t)offsetof(main_, focusRect), 1},
 	{(uint16_t)offsetof(main_, contextMenu), 1},
@@ -135,7 +134,7 @@ const As3Class main__class = {
 	"main", &FlxGame_class, (void *(*)(void))main__new,
 	.gvt = &main__gvt,
 	.gcRefs = main__gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 32,
 };
 
 main_ *main__new(void)

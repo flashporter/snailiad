@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemyBlob_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyBlob, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyBlob, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyBlob, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemyBlob, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemyBlob, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyBlob, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyBlob, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemyBlob_class = {
 	"Art_EnemyBlob", &BitmapAsset_class, (void *(*)(void))Art_EnemyBlob_new,
 	.gvt = &Art_EnemyBlob_gvt,
 	.gcRefs = Art_EnemyBlob_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemyBlob *Art_EnemyBlob_new(void)

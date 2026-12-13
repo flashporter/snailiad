@@ -104,7 +104,6 @@ static const As3GcRef InvalidatingSprite_gcRefs[] = {
 	{(uint16_t)offsetof(InvalidatingSprite, accessibilityProperties), 1},
 	{(uint16_t)offsetof(InvalidatingSprite, scale9Grid), 0},
 	{(uint16_t)offsetof(InvalidatingSprite, _cacheBd), 0},
-	{(uint16_t)offsetof(InvalidatingSprite, _cacheM), 0},
 	{(uint16_t)offsetof(InvalidatingSprite, _ct), 0},
 	{(uint16_t)offsetof(InvalidatingSprite, focusRect), 1},
 	{(uint16_t)offsetof(InvalidatingSprite, contextMenu), 1},
@@ -117,7 +116,7 @@ const As3Class InvalidatingSprite_class = {
 	"InvalidatingSprite", &Sprite_class, (void *(*)(void))InvalidatingSprite_new,
 	.gvt = &InvalidatingSprite_gvt,
 	.gcRefs = InvalidatingSprite_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 21,
 };
 
 InvalidatingSprite *InvalidatingSprite_new(void)

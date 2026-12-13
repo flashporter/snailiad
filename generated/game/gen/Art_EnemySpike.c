@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemySpike_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemySpike, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemySpike, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemySpike, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemySpike, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemySpike, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemySpike, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemySpike, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemySpike_class = {
 	"Art_EnemySpike", &BitmapAsset_class, (void *(*)(void))Art_EnemySpike_new,
 	.gvt = &Art_EnemySpike_gvt,
 	.gcRefs = Art_EnemySpike_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemySpike *Art_EnemySpike_new(void)

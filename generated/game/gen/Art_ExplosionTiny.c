@@ -154,7 +154,6 @@ static const As3GcRef Art_ExplosionTiny_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ExplosionTiny, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ExplosionTiny, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ExplosionTiny, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_ExplosionTiny, _cacheM), 0},
 	{(uint16_t)offsetof(Art_ExplosionTiny, _ct), 0},
 	{(uint16_t)offsetof(Art_ExplosionTiny, bitmapData), 0},
 	{(uint16_t)offsetof(Art_ExplosionTiny, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_ExplosionTiny_class = {
 	"Art_ExplosionTiny", &BitmapAsset_class, (void *(*)(void))Art_ExplosionTiny_new,
 	.gvt = &Art_ExplosionTiny_gvt,
 	.gcRefs = Art_ExplosionTiny_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_ExplosionTiny *Art_ExplosionTiny_new(void)

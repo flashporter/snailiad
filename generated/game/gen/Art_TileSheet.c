@@ -154,7 +154,6 @@ static const As3GcRef Art_TileSheet_gcRefs[] = {
 	{(uint16_t)offsetof(Art_TileSheet, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_TileSheet, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_TileSheet, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_TileSheet, _cacheM), 0},
 	{(uint16_t)offsetof(Art_TileSheet, _ct), 0},
 	{(uint16_t)offsetof(Art_TileSheet, bitmapData), 0},
 	{(uint16_t)offsetof(Art_TileSheet, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_TileSheet_class = {
 	"Art_TileSheet", &BitmapAsset_class, (void *(*)(void))Art_TileSheet_new,
 	.gvt = &Art_TileSheet_gvt,
 	.gcRefs = Art_TileSheet_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_TileSheet *Art_TileSheet_new(void)

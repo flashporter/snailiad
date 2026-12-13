@@ -154,7 +154,6 @@ static const As3GcRef Art_SubscreenSlug_gcRefs[] = {
 	{(uint16_t)offsetof(Art_SubscreenSlug, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_SubscreenSlug, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_SubscreenSlug, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_SubscreenSlug, _cacheM), 0},
 	{(uint16_t)offsetof(Art_SubscreenSlug, _ct), 0},
 	{(uint16_t)offsetof(Art_SubscreenSlug, bitmapData), 0},
 	{(uint16_t)offsetof(Art_SubscreenSlug, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_SubscreenSlug_class = {
 	"Art_SubscreenSlug", &BitmapAsset_class, (void *(*)(void))Art_SubscreenSlug_new,
 	.gvt = &Art_SubscreenSlug_gvt,
 	.gcRefs = Art_SubscreenSlug_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_SubscreenSlug *Art_SubscreenSlug_new(void)

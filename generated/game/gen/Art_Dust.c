@@ -154,7 +154,6 @@ static const As3GcRef Art_Dust_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Dust, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Dust, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Dust, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_Dust, _cacheM), 0},
 	{(uint16_t)offsetof(Art_Dust, _ct), 0},
 	{(uint16_t)offsetof(Art_Dust, bitmapData), 0},
 	{(uint16_t)offsetof(Art_Dust, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_Dust_class = {
 	"Art_Dust", &BitmapAsset_class, (void *(*)(void))Art_Dust_new,
 	.gvt = &Art_Dust_gvt,
 	.gcRefs = Art_Dust_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_Dust *Art_Dust_new(void)

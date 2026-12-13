@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemyKurage_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyKurage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyKurage, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemyKurage, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemyKurage_class = {
 	"Art_EnemyKurage", &BitmapAsset_class, (void *(*)(void))Art_EnemyKurage_new,
 	.gvt = &Art_EnemyKurage_gvt,
 	.gcRefs = Art_EnemyKurage_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemyKurage *Art_EnemyKurage_new(void)

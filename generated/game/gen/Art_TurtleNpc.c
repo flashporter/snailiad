@@ -154,7 +154,6 @@ static const As3GcRef Art_TurtleNpc_gcRefs[] = {
 	{(uint16_t)offsetof(Art_TurtleNpc, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_TurtleNpc, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_TurtleNpc, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_TurtleNpc, _cacheM), 0},
 	{(uint16_t)offsetof(Art_TurtleNpc, _ct), 0},
 	{(uint16_t)offsetof(Art_TurtleNpc, bitmapData), 0},
 	{(uint16_t)offsetof(Art_TurtleNpc, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_TurtleNpc_class = {
 	"Art_TurtleNpc", &BitmapAsset_class, (void *(*)(void))Art_TurtleNpc_new,
 	.gvt = &Art_TurtleNpc_gvt,
 	.gcRefs = Art_TurtleNpc_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_TurtleNpc *Art_TurtleNpc_new(void)

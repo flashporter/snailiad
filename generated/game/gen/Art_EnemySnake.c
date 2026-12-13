@@ -154,7 +154,6 @@ static const As3GcRef Art_EnemySnake_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemySnake, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemySnake, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemySnake, _cacheBd), 0},
-	{(uint16_t)offsetof(Art_EnemySnake, _cacheM), 0},
 	{(uint16_t)offsetof(Art_EnemySnake, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemySnake, bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemySnake, pixelSnapping), 0},
@@ -166,7 +165,7 @@ const As3Class Art_EnemySnake_class = {
 	"Art_EnemySnake", &BitmapAsset_class, (void *(*)(void))Art_EnemySnake_new,
 	.gvt = &Art_EnemySnake_gvt,
 	.gcRefs = Art_EnemySnake_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Art_EnemySnake *Art_EnemySnake_new(void)
