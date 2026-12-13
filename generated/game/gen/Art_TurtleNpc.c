@@ -50,6 +50,8 @@ static const GameVT Art_TurtleNpc_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_TurtleNpc_gvt = {
 	.DisplayObject_get_filters = (void *)Art_TurtleNpc__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_TurtleNpc__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_TurtleNpc_gcRefs[] = {
+	{(uint16_t)offsetof(Art_TurtleNpc, _listeners), 1},
+	{(uint16_t)offsetof(Art_TurtleNpc, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_TurtleNpc, name), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, _mask), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, _parent), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, loadedBy), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, blendMode), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, filters), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, scrollRect), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_TurtleNpc, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_TurtleNpc, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, _cacheM), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, _ct), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, bitmapData), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_TurtleNpc, _layoutDirection), 0},
+};
 const As3Class Art_TurtleNpc_class = {
 	"Art_TurtleNpc", &BitmapAsset_class, (void *(*)(void))Art_TurtleNpc_new,
 	.gvt = &Art_TurtleNpc_gvt,
+	.gcRefs = Art_TurtleNpc_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_TurtleNpc *Art_TurtleNpc_new(void)
 {
 	if (!Art_TurtleNpc_inited)
 		Art_TurtleNpc_static_init();
-	Art_TurtleNpc *self = as3_alloc_obj(sizeof *self);
+	Art_TurtleNpc *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_TurtleNpc_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

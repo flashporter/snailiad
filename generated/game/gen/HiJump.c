@@ -32,16 +32,47 @@ static const GameVT HiJump_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef HiJump_gcRefs[] = {
+	{(uint16_t)offsetof(HiJump, velocity), 0},
+	{(uint16_t)offsetof(HiJump, acceleration), 0},
+	{(uint16_t)offsetof(HiJump, drag), 0},
+	{(uint16_t)offsetof(HiJump, maxVelocity), 0},
+	{(uint16_t)offsetof(HiJump, origin), 0},
+	{(uint16_t)offsetof(HiJump, scrollFactor), 0},
+	{(uint16_t)offsetof(HiJump, _point), 0},
+	{(uint16_t)offsetof(HiJump, _rect), 0},
+	{(uint16_t)offsetof(HiJump, _flashPoint), 0},
+	{(uint16_t)offsetof(HiJump, colHullX), 0},
+	{(uint16_t)offsetof(HiJump, colHullY), 0},
+	{(uint16_t)offsetof(HiJump, colVector), 0},
+	{(uint16_t)offsetof(HiJump, colOffsets), 0},
+	{(uint16_t)offsetof(HiJump, offset), 0},
+	{(uint16_t)offsetof(HiJump, scale), 0},
+	{(uint16_t)offsetof(HiJump, blend), 0},
+	{(uint16_t)offsetof(HiJump, _animations), 0},
+	{(uint16_t)offsetof(HiJump, _curAnim), 0},
+	{(uint16_t)offsetof(HiJump, _callback), 1},
+	{(uint16_t)offsetof(HiJump, _flashRect), 0},
+	{(uint16_t)offsetof(HiJump, _flashRect2), 0},
+	{(uint16_t)offsetof(HiJump, _flashPointZero), 0},
+	{(uint16_t)offsetof(HiJump, _pixels), 0},
+	{(uint16_t)offsetof(HiJump, _framePixels), 0},
+	{(uint16_t)offsetof(HiJump, _ct), 0},
+	{(uint16_t)offsetof(HiJump, _mtx), 0},
+	{(uint16_t)offsetof(HiJump, _bbb), 0},
+};
 const As3Class HiJump_class = {
 	"HiJump", &UniqueItem_class, NULL,
 	.gvt = &HiJump_gvt,
+	.gcRefs = HiJump_gcRefs,
+	.gcRefCount = 27,
 };
 
 HiJump *HiJump_new(int32_t param1, int32_t param2)
 {
 	if (!HiJump_inited)
 		HiJump_static_init();
-	HiJump *self = as3_alloc_obj(sizeof *self);
+	HiJump *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HiJump_class;
 	self->x = NAN;
 	self->y = NAN;

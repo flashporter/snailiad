@@ -50,6 +50,8 @@ static const GameVT Art_EnemyBulletDonut_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyBulletDonut_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyBulletDonut__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyBulletDonut__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyBulletDonut_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, name), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _layoutDirection), 0},
+};
 const As3Class Art_EnemyBulletDonut_class = {
 	"Art_EnemyBulletDonut", &BitmapAsset_class, (void *(*)(void))Art_EnemyBulletDonut_new,
 	.gvt = &Art_EnemyBulletDonut_gvt,
+	.gcRefs = Art_EnemyBulletDonut_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyBulletDonut *Art_EnemyBulletDonut_new(void)
 {
 	if (!Art_EnemyBulletDonut_inited)
 		Art_EnemyBulletDonut_static_init();
-	Art_EnemyBulletDonut *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyBulletDonut *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyBulletDonut_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

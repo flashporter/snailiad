@@ -57,16 +57,35 @@ static const GameVT Zoom_gvt = {
 	.IEffect_captureMoreStartValues = (void *)Effect_captureMoreStartValues,
 	.IEffect_captureEndValues = (void *)Effect_captureEndValues,
 };
+static const As3GcRef Zoom_gcRefs[] = {
+	{(uint16_t)offsetof(Zoom, _listeners), 1},
+	{(uint16_t)offsetof(Zoom, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Zoom, _instances), 0},
+	{(uint16_t)offsetof(Zoom, filterObject), 0},
+	{(uint16_t)offsetof(Zoom, propertyChangesArray), 0},
+	{(uint16_t)offsetof(Zoom, parentCompositeEffect), 0},
+	{(uint16_t)offsetof(Zoom, _customFilter), 0},
+	{(uint16_t)offsetof(Zoom, _effectTargetHost), 0},
+	{(uint16_t)offsetof(Zoom, _filter), 0},
+	{(uint16_t)offsetof(Zoom, instanceClass), 0},
+	{(uint16_t)offsetof(Zoom, _relevantProperties), 0},
+	{(uint16_t)offsetof(Zoom, _relevantStyles), 0},
+	{(uint16_t)offsetof(Zoom, _targets), 0},
+	{(uint16_t)offsetof(Zoom, _triggerEvent), 0},
+	{(uint16_t)offsetof(Zoom, easingFunction), 1},
+};
 const As3Class Zoom_class = {
 	"Zoom", &TweenEffect_class, NULL,
 	.gvt = &Zoom_gvt,
+	.gcRefs = Zoom_gcRefs,
+	.gcRefCount = 15,
 };
 
 Zoom *Zoom_new(Any param1)
 {
 	if (!Zoom_inited)
 		Zoom_static_init();
-	Zoom *self = as3_alloc_obj(sizeof *self);
+	Zoom *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Zoom_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->applyEndValuesWhenDone = false;

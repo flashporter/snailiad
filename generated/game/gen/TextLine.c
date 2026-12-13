@@ -40,6 +40,8 @@ static const GameVT TextLine_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -83,16 +85,39 @@ static const GameVT TextLine_gvt = {
 	.DisplayObject_get_filters = (void *)TextLine__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)TextLine__DisplayObject_get_scrollRect,
 };
+static const As3GcRef TextLine_gcRefs[] = {
+	{(uint16_t)offsetof(TextLine, _listeners), 1},
+	{(uint16_t)offsetof(TextLine, _dispatchTarget), 1},
+	{(uint16_t)offsetof(TextLine, name), 0},
+	{(uint16_t)offsetof(TextLine, _mask), 0},
+	{(uint16_t)offsetof(TextLine, _maskOwner), 0},
+	{(uint16_t)offsetof(TextLine, _parent), 0},
+	{(uint16_t)offsetof(TextLine, loadedBy), 0},
+	{(uint16_t)offsetof(TextLine, blendMode), 0},
+	{(uint16_t)offsetof(TextLine, filters), 0},
+	{(uint16_t)offsetof(TextLine, scrollRect), 0},
+	{(uint16_t)offsetof(TextLine, opaqueBackground), 1},
+	{(uint16_t)offsetof(TextLine, accessibilityProperties), 1},
+	{(uint16_t)offsetof(TextLine, scale9Grid), 0},
+	{(uint16_t)offsetof(TextLine, _cacheBd), 0},
+	{(uint16_t)offsetof(TextLine, _cacheM), 0},
+	{(uint16_t)offsetof(TextLine, _ct), 0},
+	{(uint16_t)offsetof(TextLine, focusRect), 1},
+	{(uint16_t)offsetof(TextLine, contextMenu), 1},
+	{(uint16_t)offsetof(TextLine, _children), 0},
+};
 const As3Class TextLine_class = {
 	"TextLine", &DisplayObjectContainer_class, NULL,
 	.gvt = &TextLine_gvt,
+	.gcRefs = TextLine_gcRefs,
+	.gcRefCount = 19,
 };
 
 TextLine *TextLine_new(const char *text, ElementFormat *format, Number width)
 {
 	if (!TextLine_inited)
 		TextLine_static_init();
-	TextLine *self = as3_alloc_obj(sizeof *self);
+	TextLine *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TextLine_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

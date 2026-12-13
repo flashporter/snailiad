@@ -59,16 +59,24 @@ static const GameVT AdvancedLayoutFeatures_gvt = {
 	.IAssetLayoutFeatures_get_computedMatrix = (void *)AdvancedLayoutFeatures_get_computedMatrix,
 	.IAssetLayoutFeatures_get_computedMatrix3D = (void *)AdvancedLayoutFeatures_get_computedMatrix3D,
 };
+static const As3GcRef AdvancedLayoutFeatures_gcRefs[] = {
+	{(uint16_t)offsetof(AdvancedLayoutFeatures, _computedMatrix), 0},
+	{(uint16_t)offsetof(AdvancedLayoutFeatures, _computedMatrix3D), 0},
+	{(uint16_t)offsetof(AdvancedLayoutFeatures, layout), 0},
+	{(uint16_t)offsetof(AdvancedLayoutFeatures, _postLayoutTransformOffsets), 0},
+};
 const As3Class AdvancedLayoutFeatures_class = {
 	"AdvancedLayoutFeatures", NULL, (void *(*)(void))AdvancedLayoutFeatures_new,
 	.gvt = &AdvancedLayoutFeatures_gvt,
+	.gcRefs = AdvancedLayoutFeatures_gcRefs,
+	.gcRefCount = 4,
 };
 
 AdvancedLayoutFeatures *AdvancedLayoutFeatures_new(void)
 {
 	if (!AdvancedLayoutFeatures_inited)
 		AdvancedLayoutFeatures_static_init();
-	AdvancedLayoutFeatures *self = as3_alloc_obj(sizeof *self);
+	AdvancedLayoutFeatures *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AdvancedLayoutFeatures_class;
 	self->updatePending = false;
 	self->depth = 0;

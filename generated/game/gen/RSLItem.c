@@ -6,14 +6,28 @@ const char *RSLItem_VERSION = "4.1.0.16076";
 static const GameVT RSLItem_gvt = {
 	.RSLItem_load = (void *)RSLItem_load,
 };
+static const As3GcRef RSLItem_gcRefs[] = {
+	{(uint16_t)offsetof(RSLItem, urlRequest), 0},
+	{(uint16_t)offsetof(RSLItem, rootURL), 0},
+	{(uint16_t)offsetof(RSLItem, chainedProgressHandler), 1},
+	{(uint16_t)offsetof(RSLItem, chainedCompleteHandler), 1},
+	{(uint16_t)offsetof(RSLItem, chainedIOErrorHandler), 1},
+	{(uint16_t)offsetof(RSLItem, chainedSecurityErrorHandler), 1},
+	{(uint16_t)offsetof(RSLItem, chainedRSLErrorHandler), 1},
+	{(uint16_t)offsetof(RSLItem, errorText), 0},
+	{(uint16_t)offsetof(RSLItem, moduleFactory), 0},
+	{(uint16_t)offsetof(RSLItem, url), 0},
+};
 const As3Class RSLItem_class = {
 	"RSLItem", NULL, NULL,
 	.gvt = &RSLItem_gvt,
+	.gcRefs = RSLItem_gcRefs,
+	.gcRefCount = 10,
 };
 
 RSLItem *RSLItem_new(const char *param1, const char *param2, void *param3)
 {
-	RSLItem *self = as3_alloc_obj(sizeof *self);
+	RSLItem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &RSLItem_class;
 	self->total = 0;
 	self->loaded = 0;

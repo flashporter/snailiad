@@ -50,6 +50,8 @@ static const GameVT Art_HeartHudSingle_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_HeartHudSingle_gvt = {
 	.DisplayObject_get_filters = (void *)Art_HeartHudSingle__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_HeartHudSingle__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_HeartHudSingle_gcRefs[] = {
+	{(uint16_t)offsetof(Art_HeartHudSingle, _listeners), 1},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_HeartHudSingle, name), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _mask), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _parent), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, loadedBy), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, blendMode), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, filters), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, scrollRect), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_HeartHudSingle, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_HeartHudSingle, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _cacheM), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _ct), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, bitmapData), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _layoutDirection), 0},
+};
 const As3Class Art_HeartHudSingle_class = {
 	"Art_HeartHudSingle", &BitmapAsset_class, (void *(*)(void))Art_HeartHudSingle_new,
 	.gvt = &Art_HeartHudSingle_gvt,
+	.gcRefs = Art_HeartHudSingle_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_HeartHudSingle *Art_HeartHudSingle_new(void)
 {
 	if (!Art_HeartHudSingle_inited)
 		Art_HeartHudSingle_static_init();
-	Art_HeartHudSingle *self = as3_alloc_obj(sizeof *self);
+	Art_HeartHudSingle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_HeartHudSingle_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

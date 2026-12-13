@@ -7,14 +7,29 @@ const char *ResourceModuleRSLItem_VERSION = "4.1.0.16076";
 static const GameVT ResourceModuleRSLItem_gvt = {
 	.RSLItem_load = (void *)ResourceModuleRSLItem_load,
 };
+static const As3GcRef ResourceModuleRSLItem_gcRefs[] = {
+	{(uint16_t)offsetof(ResourceModuleRSLItem, urlRequest), 0},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, rootURL), 0},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, chainedProgressHandler), 1},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, chainedCompleteHandler), 1},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, chainedIOErrorHandler), 1},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, chainedSecurityErrorHandler), 1},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, chainedRSLErrorHandler), 1},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, errorText), 0},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, moduleFactory), 0},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, url), 0},
+	{(uint16_t)offsetof(ResourceModuleRSLItem, appDomain), 0},
+};
 const As3Class ResourceModuleRSLItem_class = {
 	"ResourceModuleRSLItem", &RSLItem_class, NULL,
 	.gvt = &ResourceModuleRSLItem_gvt,
+	.gcRefs = ResourceModuleRSLItem_gcRefs,
+	.gcRefCount = 11,
 };
 
 ResourceModuleRSLItem *ResourceModuleRSLItem_new(const char *param1, ApplicationDomain *param2)
 {
-	ResourceModuleRSLItem *self = as3_alloc_obj(sizeof *self);
+	ResourceModuleRSLItem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceModuleRSLItem_class;
 	self->total = 0;
 	self->loaded = 0;

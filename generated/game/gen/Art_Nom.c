@@ -50,6 +50,8 @@ static const GameVT Art_Nom_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Nom_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Nom__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Nom__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Nom_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Nom, _listeners), 1},
+	{(uint16_t)offsetof(Art_Nom, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Nom, name), 0},
+	{(uint16_t)offsetof(Art_Nom, _mask), 0},
+	{(uint16_t)offsetof(Art_Nom, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Nom, _parent), 0},
+	{(uint16_t)offsetof(Art_Nom, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Nom, blendMode), 0},
+	{(uint16_t)offsetof(Art_Nom, filters), 0},
+	{(uint16_t)offsetof(Art_Nom, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Nom, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Nom, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Nom, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Nom, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Nom, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Nom, _ct), 0},
+	{(uint16_t)offsetof(Art_Nom, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Nom, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Nom, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Nom, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Nom, _layoutDirection), 0},
+};
 const As3Class Art_Nom_class = {
 	"Art_Nom", &BitmapAsset_class, (void *(*)(void))Art_Nom_new,
 	.gvt = &Art_Nom_gvt,
+	.gcRefs = Art_Nom_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Nom *Art_Nom_new(void)
 {
 	if (!Art_Nom_inited)
 		Art_Nom_static_init();
-	Art_Nom *self = as3_alloc_obj(sizeof *self);
+	Art_Nom *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Nom_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

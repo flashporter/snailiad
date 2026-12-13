@@ -25,16 +25,39 @@ static const GameVT EnemyBulletPool_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef EnemyBulletPool_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBulletPool, velocity), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, drag), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, origin), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, _point), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, _rect), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, colVector), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, members), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, _last), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, _sortIndex), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, groups), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, bulletLists), 0},
+	{(uint16_t)offsetof(EnemyBulletPool, MAX_BULLET), 0},
+};
 const As3Class EnemyBulletPool_class = {
 	"EnemyBulletPool", &FlxGroup_class, (void *(*)(void))EnemyBulletPool_new,
 	.gvt = &EnemyBulletPool_gvt,
+	.gcRefs = EnemyBulletPool_gcRefs,
+	.gcRefCount = 19,
 };
 
 EnemyBulletPool *EnemyBulletPool_new(void)
 {
 	if (!EnemyBulletPool_inited)
 		EnemyBulletPool_static_init();
-	EnemyBulletPool *self = as3_alloc_obj(sizeof *self);
+	EnemyBulletPool *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBulletPool_class;
 	self->x = NAN;
 	self->y = NAN;

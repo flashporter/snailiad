@@ -47,16 +47,45 @@ static const GameVT Ending_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef Ending_gcRefs[] = {
+	{(uint16_t)offsetof(Ending, velocity), 0},
+	{(uint16_t)offsetof(Ending, acceleration), 0},
+	{(uint16_t)offsetof(Ending, drag), 0},
+	{(uint16_t)offsetof(Ending, maxVelocity), 0},
+	{(uint16_t)offsetof(Ending, origin), 0},
+	{(uint16_t)offsetof(Ending, scrollFactor), 0},
+	{(uint16_t)offsetof(Ending, _point), 0},
+	{(uint16_t)offsetof(Ending, _rect), 0},
+	{(uint16_t)offsetof(Ending, _flashPoint), 0},
+	{(uint16_t)offsetof(Ending, colHullX), 0},
+	{(uint16_t)offsetof(Ending, colHullY), 0},
+	{(uint16_t)offsetof(Ending, colVector), 0},
+	{(uint16_t)offsetof(Ending, colOffsets), 0},
+	{(uint16_t)offsetof(Ending, members), 0},
+	{(uint16_t)offsetof(Ending, _last), 0},
+	{(uint16_t)offsetof(Ending, _sortIndex), 0},
+	{(uint16_t)offsetof(Ending, pictureLayer), 0},
+	{(uint16_t)offsetof(Ending, bg), 0},
+	{(uint16_t)offsetof(Ending, _finalText), 0},
+	{(uint16_t)offsetof(Ending, _targetAlpha), 0},
+	{(uint16_t)offsetof(Ending, _moonSprite), 0},
+	{(uint16_t)offsetof(Ending, _dialogueLayer), 0},
+	{(uint16_t)offsetof(Ending, _zzz), 0},
+	{(uint16_t)offsetof(Ending, _sunSnailSprite), 0},
+	{(uint16_t)offsetof(Ending, _credits), 0},
+};
 const As3Class Ending_class = {
 	"Ending", &FlxGroup_class, (void *(*)(void))Ending_new,
 	.gvt = &Ending_gvt,
+	.gcRefs = Ending_gcRefs,
+	.gcRefCount = 25,
 };
 
 Ending *Ending_new(void)
 {
 	if (!Ending_inited)
 		Ending_static_init();
-	Ending *self = as3_alloc_obj(sizeof *self);
+	Ending *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Ending_class;
 	self->x = NAN;
 	self->y = NAN;

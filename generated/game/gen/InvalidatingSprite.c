@@ -40,6 +40,8 @@ static const GameVT InvalidatingSprite_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -86,16 +88,42 @@ static const GameVT InvalidatingSprite_gvt = {
 	.ISharedDisplayObject_get_redrawRequested = (void *)InvalidatingSprite_get_redrawRequested,
 	.ISharedDisplayObject_set_redrawRequested = (void *)InvalidatingSprite_set_redrawRequested,
 };
+static const As3GcRef InvalidatingSprite_gcRefs[] = {
+	{(uint16_t)offsetof(InvalidatingSprite, _listeners), 1},
+	{(uint16_t)offsetof(InvalidatingSprite, _dispatchTarget), 1},
+	{(uint16_t)offsetof(InvalidatingSprite, name), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, _mask), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, _maskOwner), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, _parent), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, loadedBy), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, blendMode), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, filters), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, scrollRect), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, opaqueBackground), 1},
+	{(uint16_t)offsetof(InvalidatingSprite, accessibilityProperties), 1},
+	{(uint16_t)offsetof(InvalidatingSprite, scale9Grid), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, _cacheBd), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, _cacheM), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, _ct), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, focusRect), 1},
+	{(uint16_t)offsetof(InvalidatingSprite, contextMenu), 1},
+	{(uint16_t)offsetof(InvalidatingSprite, _children), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, hitArea), 0},
+	{(uint16_t)offsetof(InvalidatingSprite, soundTransform), 1},
+	{(uint16_t)offsetof(InvalidatingSprite, _graphics), 0},
+};
 const As3Class InvalidatingSprite_class = {
 	"InvalidatingSprite", &Sprite_class, (void *(*)(void))InvalidatingSprite_new,
 	.gvt = &InvalidatingSprite_gvt,
+	.gcRefs = InvalidatingSprite_gcRefs,
+	.gcRefCount = 22,
 };
 
 InvalidatingSprite *InvalidatingSprite_new(void)
 {
 	if (!InvalidatingSprite_inited)
 		InvalidatingSprite_static_init();
-	InvalidatingSprite *self = as3_alloc_obj(sizeof *self);
+	InvalidatingSprite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &InvalidatingSprite_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

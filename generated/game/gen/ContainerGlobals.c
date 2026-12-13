@@ -5,11 +5,13 @@ InteractiveObject *ContainerGlobals_focusedContainer;
 
 const As3Class ContainerGlobals_class = {
 	"ContainerGlobals", NULL, (void *(*)(void))ContainerGlobals_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ContainerGlobals *ContainerGlobals_new(void)
 {
-	ContainerGlobals *self = as3_alloc_obj(sizeof *self);
+	ContainerGlobals *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ContainerGlobals_class;
 	ContainerGlobals_ctor(self);
 	return self;

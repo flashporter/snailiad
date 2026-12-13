@@ -13,14 +13,20 @@ static const GameVT StyleEventDispatcher_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef StyleEventDispatcher_gcRefs[] = {
+	{(uint16_t)offsetof(StyleEventDispatcher, _listeners), 1},
+	{(uint16_t)offsetof(StyleEventDispatcher, _dispatchTarget), 1},
+};
 const As3Class StyleEventDispatcher_class = {
 	"StyleEventDispatcher", &EventDispatcher_class, NULL,
 	.gvt = &StyleEventDispatcher_gvt,
+	.gcRefs = StyleEventDispatcher_gcRefs,
+	.gcRefCount = 2,
 };
 
 StyleEventDispatcher *StyleEventDispatcher_new(void *param1)
 {
-	StyleEventDispatcher *self = as3_alloc_obj(sizeof *self);
+	StyleEventDispatcher *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleEventDispatcher_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	StyleEventDispatcher_ctor(self, param1);

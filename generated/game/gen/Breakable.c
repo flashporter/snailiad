@@ -30,16 +30,47 @@ static const GameVT Breakable_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Breakable_gcRefs[] = {
+	{(uint16_t)offsetof(Breakable, velocity), 0},
+	{(uint16_t)offsetof(Breakable, acceleration), 0},
+	{(uint16_t)offsetof(Breakable, drag), 0},
+	{(uint16_t)offsetof(Breakable, maxVelocity), 0},
+	{(uint16_t)offsetof(Breakable, origin), 0},
+	{(uint16_t)offsetof(Breakable, scrollFactor), 0},
+	{(uint16_t)offsetof(Breakable, _point), 0},
+	{(uint16_t)offsetof(Breakable, _rect), 0},
+	{(uint16_t)offsetof(Breakable, _flashPoint), 0},
+	{(uint16_t)offsetof(Breakable, colHullX), 0},
+	{(uint16_t)offsetof(Breakable, colHullY), 0},
+	{(uint16_t)offsetof(Breakable, colVector), 0},
+	{(uint16_t)offsetof(Breakable, colOffsets), 0},
+	{(uint16_t)offsetof(Breakable, offset), 0},
+	{(uint16_t)offsetof(Breakable, scale), 0},
+	{(uint16_t)offsetof(Breakable, blend), 0},
+	{(uint16_t)offsetof(Breakable, _animations), 0},
+	{(uint16_t)offsetof(Breakable, _curAnim), 0},
+	{(uint16_t)offsetof(Breakable, _callback), 1},
+	{(uint16_t)offsetof(Breakable, _flashRect), 0},
+	{(uint16_t)offsetof(Breakable, _flashRect2), 0},
+	{(uint16_t)offsetof(Breakable, _flashPointZero), 0},
+	{(uint16_t)offsetof(Breakable, _pixels), 0},
+	{(uint16_t)offsetof(Breakable, _framePixels), 0},
+	{(uint16_t)offsetof(Breakable, _ct), 0},
+	{(uint16_t)offsetof(Breakable, _mtx), 0},
+	{(uint16_t)offsetof(Breakable, _bbb), 0},
+};
 const As3Class Breakable_class = {
 	"Breakable", &Enemy_class, NULL,
 	.gvt = &Breakable_gvt,
+	.gcRefs = Breakable_gcRefs,
+	.gcRefCount = 27,
 };
 
 Breakable *Breakable_new(int32_t param1, int32_t param2, int32_t param3, bool param4)
 {
 	if (!Breakable_inited)
 		Breakable_static_init();
-	Breakable *self = as3_alloc_obj(sizeof *self);
+	Breakable *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Breakable_class;
 	self->x = NAN;
 	self->y = NAN;

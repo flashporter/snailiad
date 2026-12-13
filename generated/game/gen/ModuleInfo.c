@@ -13,14 +13,25 @@ static const GameVT ModuleInfo_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef ModuleInfo_gcRefs[] = {
+	{(uint16_t)offsetof(ModuleInfo, _listeners), 1},
+	{(uint16_t)offsetof(ModuleInfo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ModuleInfo, factoryInfo), 0},
+	{(uint16_t)offsetof(ModuleInfo, limbo), 0},
+	{(uint16_t)offsetof(ModuleInfo, loader), 0},
+	{(uint16_t)offsetof(ModuleInfo, parentModuleFactory), 0},
+	{(uint16_t)offsetof(ModuleInfo, _url), 0},
+};
 const As3Class ModuleInfo_class = {
 	"ModuleInfo", &EventDispatcher_class, NULL,
 	.gvt = &ModuleInfo_gvt,
+	.gcRefs = ModuleInfo_gcRefs,
+	.gcRefCount = 7,
 };
 
 ModuleInfo *ModuleInfo_new(const char *param1)
 {
-	ModuleInfo *self = as3_alloc_obj(sizeof *self);
+	ModuleInfo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModuleInfo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->numReferences = 0;

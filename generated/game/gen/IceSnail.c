@@ -32,16 +32,47 @@ static const GameVT IceSnail_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef IceSnail_gcRefs[] = {
+	{(uint16_t)offsetof(IceSnail, velocity), 0},
+	{(uint16_t)offsetof(IceSnail, acceleration), 0},
+	{(uint16_t)offsetof(IceSnail, drag), 0},
+	{(uint16_t)offsetof(IceSnail, maxVelocity), 0},
+	{(uint16_t)offsetof(IceSnail, origin), 0},
+	{(uint16_t)offsetof(IceSnail, scrollFactor), 0},
+	{(uint16_t)offsetof(IceSnail, _point), 0},
+	{(uint16_t)offsetof(IceSnail, _rect), 0},
+	{(uint16_t)offsetof(IceSnail, _flashPoint), 0},
+	{(uint16_t)offsetof(IceSnail, colHullX), 0},
+	{(uint16_t)offsetof(IceSnail, colHullY), 0},
+	{(uint16_t)offsetof(IceSnail, colVector), 0},
+	{(uint16_t)offsetof(IceSnail, colOffsets), 0},
+	{(uint16_t)offsetof(IceSnail, offset), 0},
+	{(uint16_t)offsetof(IceSnail, scale), 0},
+	{(uint16_t)offsetof(IceSnail, blend), 0},
+	{(uint16_t)offsetof(IceSnail, _animations), 0},
+	{(uint16_t)offsetof(IceSnail, _curAnim), 0},
+	{(uint16_t)offsetof(IceSnail, _callback), 1},
+	{(uint16_t)offsetof(IceSnail, _flashRect), 0},
+	{(uint16_t)offsetof(IceSnail, _flashRect2), 0},
+	{(uint16_t)offsetof(IceSnail, _flashPointZero), 0},
+	{(uint16_t)offsetof(IceSnail, _pixels), 0},
+	{(uint16_t)offsetof(IceSnail, _framePixels), 0},
+	{(uint16_t)offsetof(IceSnail, _ct), 0},
+	{(uint16_t)offsetof(IceSnail, _mtx), 0},
+	{(uint16_t)offsetof(IceSnail, _bbb), 0},
+};
 const As3Class IceSnail_class = {
 	"IceSnail", &SuperUniqueItem_class, NULL,
 	.gvt = &IceSnail_gvt,
+	.gcRefs = IceSnail_gcRefs,
+	.gcRefCount = 27,
 };
 
 IceSnail *IceSnail_new(int32_t param1, int32_t param2)
 {
 	if (!IceSnail_inited)
 		IceSnail_static_init();
-	IceSnail *self = as3_alloc_obj(sizeof *self);
+	IceSnail *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IceSnail_class;
 	self->x = NAN;
 	self->y = NAN;

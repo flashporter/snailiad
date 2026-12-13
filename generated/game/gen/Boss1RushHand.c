@@ -35,16 +35,47 @@ static const GameVT Boss1RushHand_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss1RushHand_gcRefs[] = {
+	{(uint16_t)offsetof(Boss1RushHand, velocity), 0},
+	{(uint16_t)offsetof(Boss1RushHand, acceleration), 0},
+	{(uint16_t)offsetof(Boss1RushHand, drag), 0},
+	{(uint16_t)offsetof(Boss1RushHand, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss1RushHand, origin), 0},
+	{(uint16_t)offsetof(Boss1RushHand, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _point), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _rect), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss1RushHand, colHullX), 0},
+	{(uint16_t)offsetof(Boss1RushHand, colHullY), 0},
+	{(uint16_t)offsetof(Boss1RushHand, colVector), 0},
+	{(uint16_t)offsetof(Boss1RushHand, colOffsets), 0},
+	{(uint16_t)offsetof(Boss1RushHand, offset), 0},
+	{(uint16_t)offsetof(Boss1RushHand, scale), 0},
+	{(uint16_t)offsetof(Boss1RushHand, blend), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _animations), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _curAnim), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _callback), 1},
+	{(uint16_t)offsetof(Boss1RushHand, _flashRect), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _pixels), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _framePixels), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _ct), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _mtx), 0},
+	{(uint16_t)offsetof(Boss1RushHand, _bbb), 0},
+};
 const As3Class Boss1RushHand_class = {
 	"Boss1RushHand", &Enemy_class, NULL,
 	.gvt = &Boss1RushHand_gvt,
+	.gcRefs = Boss1RushHand_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss1RushHand *Boss1RushHand_new(int32_t param1, int32_t param2)
 {
 	if (!Boss1RushHand_inited)
 		Boss1RushHand_static_init();
-	Boss1RushHand *self = as3_alloc_obj(sizeof *self);
+	Boss1RushHand *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss1RushHand_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -18,11 +18,13 @@ const char *XMLNotifier_VERSION = "4.1.0.16076";
 
 const As3Class XMLNotifier_class = {
 	"XMLNotifier", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 XMLNotifier *XMLNotifier_new(XMLNotifierSingleton *param1)
 {
-	XMLNotifier *self = as3_alloc_obj(sizeof *self);
+	XMLNotifier *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &XMLNotifier_class;
 	XMLNotifier_ctor(self, param1);
 	return self;

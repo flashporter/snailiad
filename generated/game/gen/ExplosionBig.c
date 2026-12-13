@@ -30,16 +30,47 @@ static const GameVT ExplosionBig_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.Explosion_boom = (void *)ExplosionBig_boom,
 };
+static const As3GcRef ExplosionBig_gcRefs[] = {
+	{(uint16_t)offsetof(ExplosionBig, velocity), 0},
+	{(uint16_t)offsetof(ExplosionBig, acceleration), 0},
+	{(uint16_t)offsetof(ExplosionBig, drag), 0},
+	{(uint16_t)offsetof(ExplosionBig, maxVelocity), 0},
+	{(uint16_t)offsetof(ExplosionBig, origin), 0},
+	{(uint16_t)offsetof(ExplosionBig, scrollFactor), 0},
+	{(uint16_t)offsetof(ExplosionBig, _point), 0},
+	{(uint16_t)offsetof(ExplosionBig, _rect), 0},
+	{(uint16_t)offsetof(ExplosionBig, _flashPoint), 0},
+	{(uint16_t)offsetof(ExplosionBig, colHullX), 0},
+	{(uint16_t)offsetof(ExplosionBig, colHullY), 0},
+	{(uint16_t)offsetof(ExplosionBig, colVector), 0},
+	{(uint16_t)offsetof(ExplosionBig, colOffsets), 0},
+	{(uint16_t)offsetof(ExplosionBig, offset), 0},
+	{(uint16_t)offsetof(ExplosionBig, scale), 0},
+	{(uint16_t)offsetof(ExplosionBig, blend), 0},
+	{(uint16_t)offsetof(ExplosionBig, _animations), 0},
+	{(uint16_t)offsetof(ExplosionBig, _curAnim), 0},
+	{(uint16_t)offsetof(ExplosionBig, _callback), 1},
+	{(uint16_t)offsetof(ExplosionBig, _flashRect), 0},
+	{(uint16_t)offsetof(ExplosionBig, _flashRect2), 0},
+	{(uint16_t)offsetof(ExplosionBig, _flashPointZero), 0},
+	{(uint16_t)offsetof(ExplosionBig, _pixels), 0},
+	{(uint16_t)offsetof(ExplosionBig, _framePixels), 0},
+	{(uint16_t)offsetof(ExplosionBig, _ct), 0},
+	{(uint16_t)offsetof(ExplosionBig, _mtx), 0},
+	{(uint16_t)offsetof(ExplosionBig, _bbb), 0},
+};
 const As3Class ExplosionBig_class = {
 	"ExplosionBig", &Explosion_class, (void *(*)(void))ExplosionBig_new,
 	.gvt = &ExplosionBig_gvt,
+	.gcRefs = ExplosionBig_gcRefs,
+	.gcRefCount = 27,
 };
 
 ExplosionBig *ExplosionBig_new(void)
 {
 	if (!ExplosionBig_inited)
 		ExplosionBig_static_init();
-	ExplosionBig *self = as3_alloc_obj(sizeof *self);
+	ExplosionBig *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExplosionBig_class;
 	self->x = NAN;
 	self->y = NAN;

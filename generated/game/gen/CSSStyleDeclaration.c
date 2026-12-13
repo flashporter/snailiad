@@ -46,14 +46,28 @@ static const GameVT CSSStyleDeclaration_gvt = {
 	.CSSStyleDeclaration_setStyle = (void *)CSSStyleDeclaration_setStyle,
 	.CSSStyleDeclaration_addStyleToProtoChain = (void *)CSSStyleDeclaration_addStyleToProtoChain,
 };
+static const As3GcRef CSSStyleDeclaration_gcRefs[] = {
+	{(uint16_t)offsetof(CSSStyleDeclaration, _listeners), 1},
+	{(uint16_t)offsetof(CSSStyleDeclaration, _dispatchTarget), 1},
+	{(uint16_t)offsetof(CSSStyleDeclaration, clones), 0},
+	{(uint16_t)offsetof(CSSStyleDeclaration, effects), 0},
+	{(uint16_t)offsetof(CSSStyleDeclaration, styleManager), 0},
+	{(uint16_t)offsetof(CSSStyleDeclaration, _defaultFactory), 1},
+	{(uint16_t)offsetof(CSSStyleDeclaration, _factory), 1},
+	{(uint16_t)offsetof(CSSStyleDeclaration, _overrides), 1},
+	{(uint16_t)offsetof(CSSStyleDeclaration, _selector), 0},
+	{(uint16_t)offsetof(CSSStyleDeclaration, _selectorString), 0},
+};
 const As3Class CSSStyleDeclaration_class = {
 	"CSSStyleDeclaration", &EventDispatcher_class, NULL,
 	.gvt = &CSSStyleDeclaration_gvt,
+	.gcRefs = CSSStyleDeclaration_gcRefs,
+	.gcRefCount = 10,
 };
 
 CSSStyleDeclaration *CSSStyleDeclaration_new(Any param1, void *param2, bool param3)
 {
-	CSSStyleDeclaration *self = as3_alloc_obj(sizeof *self);
+	CSSStyleDeclaration *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CSSStyleDeclaration_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->selectorRefCount = 0;

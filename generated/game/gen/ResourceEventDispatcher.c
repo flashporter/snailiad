@@ -13,14 +13,20 @@ static const GameVT ResourceEventDispatcher_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef ResourceEventDispatcher_gcRefs[] = {
+	{(uint16_t)offsetof(ResourceEventDispatcher, _listeners), 1},
+	{(uint16_t)offsetof(ResourceEventDispatcher, _dispatchTarget), 1},
+};
 const As3Class ResourceEventDispatcher_class = {
 	"ResourceEventDispatcher", &EventDispatcher_class, NULL,
 	.gvt = &ResourceEventDispatcher_gvt,
+	.gcRefs = ResourceEventDispatcher_gcRefs,
+	.gcRefCount = 2,
 };
 
 ResourceEventDispatcher *ResourceEventDispatcher_new(void *param1)
 {
-	ResourceEventDispatcher *self = as3_alloc_obj(sizeof *self);
+	ResourceEventDispatcher *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceEventDispatcher_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	ResourceEventDispatcher_ctor(self, param1);

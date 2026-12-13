@@ -1,13 +1,20 @@
 /* org/flixel/data/FlxKeyboard.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef FlxKeyboard_gcRefs[] = {
+	{(uint16_t)offsetof(FlxKeyboard, _lookup), 1},
+	{(uint16_t)offsetof(FlxKeyboard, _map), 0},
+	{(uint16_t)offsetof(FlxKeyboard, _lastKeys), 0},
+};
 const As3Class FlxKeyboard_class = {
 	"FlxKeyboard", &FlxInput_class, (void *(*)(void))FlxKeyboard_new,
+	.gcRefs = FlxKeyboard_gcRefs,
+	.gcRefCount = 3,
 };
 
 FlxKeyboard *FlxKeyboard_new(void)
 {
-	FlxKeyboard *self = as3_alloc_obj(sizeof *self);
+	FlxKeyboard *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxKeyboard_class;
 	AS3_STORE_WB_ANY(self->_lookup, ANY_NULL);
 	self->_t = 256;

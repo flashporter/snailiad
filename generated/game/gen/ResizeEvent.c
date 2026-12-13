@@ -7,14 +7,21 @@ const char *ResizeEvent_RESIZE = "resize";
 static const GameVT ResizeEvent_gvt = {
 	.Event_clone = (void *)ResizeEvent_clone,
 };
+static const As3GcRef ResizeEvent_gcRefs[] = {
+	{(uint16_t)offsetof(ResizeEvent, type), 0},
+	{(uint16_t)offsetof(ResizeEvent, target), 1},
+	{(uint16_t)offsetof(ResizeEvent, currentTarget), 1},
+};
 const As3Class ResizeEvent_class = {
 	"ResizeEvent", &Event_class, NULL,
 	.gvt = &ResizeEvent_gvt,
+	.gcRefs = ResizeEvent_gcRefs,
+	.gcRefCount = 3,
 };
 
 ResizeEvent *ResizeEvent_new(const char *param1, bool param2, bool param3, Number param4, Number param5)
 {
-	ResizeEvent *self = as3_alloc_obj(sizeof *self);
+	ResizeEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResizeEvent_class;
 	Event_fields((Event *)self);
 	self->oldHeight = NAN;

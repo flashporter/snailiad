@@ -155,13 +155,15 @@ const void *Art_JayIsGames_;
 
 const As3Class Art_class = {
 	"Art", NULL, (void *(*)(void))Art_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Art *Art_new(void)
 {
 	if (!Art_inited)
 		Art_static_init();
-	Art *self = as3_alloc_obj(sizeof *self);
+	Art *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_class;
 	Art_ctor(self);
 	return self;

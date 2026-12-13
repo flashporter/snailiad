@@ -32,16 +32,47 @@ static const GameVT EnemyBulletDonut2_gvt = {
 	.EnemyBullet_hitPlayer = (void *)EnemyBulletDonut2_hitPlayer,
 	.EnemyBullet_collideTerrain = (void *)EnemyBulletDonut2_collideTerrain,
 };
+static const As3GcRef EnemyBulletDonut2_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBulletDonut2, velocity), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, drag), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, origin), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _point), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _rect), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, colVector), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, offset), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, scale), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, blend), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _animations), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _callback), 1},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _ct), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut2, _bbb), 0},
+};
 const As3Class EnemyBulletDonut2_class = {
 	"EnemyBulletDonut2", &EnemyBullet_class, (void *(*)(void))EnemyBulletDonut2_new,
 	.gvt = &EnemyBulletDonut2_gvt,
+	.gcRefs = EnemyBulletDonut2_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBulletDonut2 *EnemyBulletDonut2_new(void)
 {
 	if (!EnemyBulletDonut2_inited)
 		EnemyBulletDonut2_static_init();
-	EnemyBulletDonut2 *self = as3_alloc_obj(sizeof *self);
+	EnemyBulletDonut2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBulletDonut2_class;
 	self->x = NAN;
 	self->y = NAN;

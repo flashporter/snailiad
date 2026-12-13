@@ -50,6 +50,8 @@ static const GameVT Art_DoorHoriz_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_DoorHoriz_gvt = {
 	.DisplayObject_get_filters = (void *)Art_DoorHoriz__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_DoorHoriz__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_DoorHoriz_gcRefs[] = {
+	{(uint16_t)offsetof(Art_DoorHoriz, _listeners), 1},
+	{(uint16_t)offsetof(Art_DoorHoriz, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_DoorHoriz, name), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, _mask), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, _parent), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, loadedBy), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, blendMode), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, filters), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, scrollRect), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_DoorHoriz, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_DoorHoriz, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, _cacheM), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, _ct), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, bitmapData), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, _layoutDirection), 0},
+};
 const As3Class Art_DoorHoriz_class = {
 	"Art_DoorHoriz", &BitmapAsset_class, (void *(*)(void))Art_DoorHoriz_new,
 	.gvt = &Art_DoorHoriz_gvt,
+	.gcRefs = Art_DoorHoriz_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_DoorHoriz *Art_DoorHoriz_new(void)
 {
 	if (!Art_DoorHoriz_inited)
 		Art_DoorHoriz_static_init();
-	Art_DoorHoriz *self = as3_alloc_obj(sizeof *self);
+	Art_DoorHoriz *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_DoorHoriz_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

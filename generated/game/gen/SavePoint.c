@@ -32,16 +32,47 @@ static const GameVT SavePoint_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef SavePoint_gcRefs[] = {
+	{(uint16_t)offsetof(SavePoint, velocity), 0},
+	{(uint16_t)offsetof(SavePoint, acceleration), 0},
+	{(uint16_t)offsetof(SavePoint, drag), 0},
+	{(uint16_t)offsetof(SavePoint, maxVelocity), 0},
+	{(uint16_t)offsetof(SavePoint, origin), 0},
+	{(uint16_t)offsetof(SavePoint, scrollFactor), 0},
+	{(uint16_t)offsetof(SavePoint, _point), 0},
+	{(uint16_t)offsetof(SavePoint, _rect), 0},
+	{(uint16_t)offsetof(SavePoint, _flashPoint), 0},
+	{(uint16_t)offsetof(SavePoint, colHullX), 0},
+	{(uint16_t)offsetof(SavePoint, colHullY), 0},
+	{(uint16_t)offsetof(SavePoint, colVector), 0},
+	{(uint16_t)offsetof(SavePoint, colOffsets), 0},
+	{(uint16_t)offsetof(SavePoint, offset), 0},
+	{(uint16_t)offsetof(SavePoint, scale), 0},
+	{(uint16_t)offsetof(SavePoint, blend), 0},
+	{(uint16_t)offsetof(SavePoint, _animations), 0},
+	{(uint16_t)offsetof(SavePoint, _curAnim), 0},
+	{(uint16_t)offsetof(SavePoint, _callback), 1},
+	{(uint16_t)offsetof(SavePoint, _flashRect), 0},
+	{(uint16_t)offsetof(SavePoint, _flashRect2), 0},
+	{(uint16_t)offsetof(SavePoint, _flashPointZero), 0},
+	{(uint16_t)offsetof(SavePoint, _pixels), 0},
+	{(uint16_t)offsetof(SavePoint, _framePixels), 0},
+	{(uint16_t)offsetof(SavePoint, _ct), 0},
+	{(uint16_t)offsetof(SavePoint, _mtx), 0},
+	{(uint16_t)offsetof(SavePoint, _bbb), 0},
+};
 const As3Class SavePoint_class = {
 	"SavePoint", &Item_class, NULL,
 	.gvt = &SavePoint_gvt,
+	.gcRefs = SavePoint_gcRefs,
+	.gcRefCount = 27,
 };
 
 SavePoint *SavePoint_new(int32_t param1, int32_t param2)
 {
 	if (!SavePoint_inited)
 		SavePoint_static_init();
-	SavePoint *self = as3_alloc_obj(sizeof *self);
+	SavePoint *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SavePoint_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -32,16 +32,47 @@ static const GameVT HeartContainer_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef HeartContainer_gcRefs[] = {
+	{(uint16_t)offsetof(HeartContainer, velocity), 0},
+	{(uint16_t)offsetof(HeartContainer, acceleration), 0},
+	{(uint16_t)offsetof(HeartContainer, drag), 0},
+	{(uint16_t)offsetof(HeartContainer, maxVelocity), 0},
+	{(uint16_t)offsetof(HeartContainer, origin), 0},
+	{(uint16_t)offsetof(HeartContainer, scrollFactor), 0},
+	{(uint16_t)offsetof(HeartContainer, _point), 0},
+	{(uint16_t)offsetof(HeartContainer, _rect), 0},
+	{(uint16_t)offsetof(HeartContainer, _flashPoint), 0},
+	{(uint16_t)offsetof(HeartContainer, colHullX), 0},
+	{(uint16_t)offsetof(HeartContainer, colHullY), 0},
+	{(uint16_t)offsetof(HeartContainer, colVector), 0},
+	{(uint16_t)offsetof(HeartContainer, colOffsets), 0},
+	{(uint16_t)offsetof(HeartContainer, offset), 0},
+	{(uint16_t)offsetof(HeartContainer, scale), 0},
+	{(uint16_t)offsetof(HeartContainer, blend), 0},
+	{(uint16_t)offsetof(HeartContainer, _animations), 0},
+	{(uint16_t)offsetof(HeartContainer, _curAnim), 0},
+	{(uint16_t)offsetof(HeartContainer, _callback), 1},
+	{(uint16_t)offsetof(HeartContainer, _flashRect), 0},
+	{(uint16_t)offsetof(HeartContainer, _flashRect2), 0},
+	{(uint16_t)offsetof(HeartContainer, _flashPointZero), 0},
+	{(uint16_t)offsetof(HeartContainer, _pixels), 0},
+	{(uint16_t)offsetof(HeartContainer, _framePixels), 0},
+	{(uint16_t)offsetof(HeartContainer, _ct), 0},
+	{(uint16_t)offsetof(HeartContainer, _mtx), 0},
+	{(uint16_t)offsetof(HeartContainer, _bbb), 0},
+};
 const As3Class HeartContainer_class = {
 	"HeartContainer", &UniqueItem_class, NULL,
 	.gvt = &HeartContainer_gvt,
+	.gcRefs = HeartContainer_gcRefs,
+	.gcRefCount = 27,
 };
 
 HeartContainer *HeartContainer_new(int32_t param1, int32_t param2)
 {
 	if (!HeartContainer_inited)
 		HeartContainer_static_init();
-	HeartContainer *self = as3_alloc_obj(sizeof *self);
+	HeartContainer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HeartContainer_class;
 	self->x = NAN;
 	self->y = NAN;

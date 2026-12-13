@@ -23,16 +23,37 @@ static const GameVT SnowLayer_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef SnowLayer_gcRefs[] = {
+	{(uint16_t)offsetof(SnowLayer, velocity), 0},
+	{(uint16_t)offsetof(SnowLayer, acceleration), 0},
+	{(uint16_t)offsetof(SnowLayer, drag), 0},
+	{(uint16_t)offsetof(SnowLayer, maxVelocity), 0},
+	{(uint16_t)offsetof(SnowLayer, origin), 0},
+	{(uint16_t)offsetof(SnowLayer, scrollFactor), 0},
+	{(uint16_t)offsetof(SnowLayer, _point), 0},
+	{(uint16_t)offsetof(SnowLayer, _rect), 0},
+	{(uint16_t)offsetof(SnowLayer, _flashPoint), 0},
+	{(uint16_t)offsetof(SnowLayer, colHullX), 0},
+	{(uint16_t)offsetof(SnowLayer, colHullY), 0},
+	{(uint16_t)offsetof(SnowLayer, colVector), 0},
+	{(uint16_t)offsetof(SnowLayer, colOffsets), 0},
+	{(uint16_t)offsetof(SnowLayer, members), 0},
+	{(uint16_t)offsetof(SnowLayer, _last), 0},
+	{(uint16_t)offsetof(SnowLayer, _sortIndex), 0},
+	{(uint16_t)offsetof(SnowLayer, snows), 0},
+};
 const As3Class SnowLayer_class = {
 	"SnowLayer", &FlxGroup_class, (void *(*)(void))SnowLayer_new,
 	.gvt = &SnowLayer_gvt,
+	.gcRefs = SnowLayer_gcRefs,
+	.gcRefCount = 17,
 };
 
 SnowLayer *SnowLayer_new(void)
 {
 	if (!SnowLayer_inited)
 		SnowLayer_static_init();
-	SnowLayer *self = as3_alloc_obj(sizeof *self);
+	SnowLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SnowLayer_class;
 	self->x = NAN;
 	self->y = NAN;

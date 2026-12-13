@@ -32,16 +32,47 @@ static const GameVT Smoke_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Smoke_gcRefs[] = {
+	{(uint16_t)offsetof(Smoke, velocity), 0},
+	{(uint16_t)offsetof(Smoke, acceleration), 0},
+	{(uint16_t)offsetof(Smoke, drag), 0},
+	{(uint16_t)offsetof(Smoke, maxVelocity), 0},
+	{(uint16_t)offsetof(Smoke, origin), 0},
+	{(uint16_t)offsetof(Smoke, scrollFactor), 0},
+	{(uint16_t)offsetof(Smoke, _point), 0},
+	{(uint16_t)offsetof(Smoke, _rect), 0},
+	{(uint16_t)offsetof(Smoke, _flashPoint), 0},
+	{(uint16_t)offsetof(Smoke, colHullX), 0},
+	{(uint16_t)offsetof(Smoke, colHullY), 0},
+	{(uint16_t)offsetof(Smoke, colVector), 0},
+	{(uint16_t)offsetof(Smoke, colOffsets), 0},
+	{(uint16_t)offsetof(Smoke, offset), 0},
+	{(uint16_t)offsetof(Smoke, scale), 0},
+	{(uint16_t)offsetof(Smoke, blend), 0},
+	{(uint16_t)offsetof(Smoke, _animations), 0},
+	{(uint16_t)offsetof(Smoke, _curAnim), 0},
+	{(uint16_t)offsetof(Smoke, _callback), 1},
+	{(uint16_t)offsetof(Smoke, _flashRect), 0},
+	{(uint16_t)offsetof(Smoke, _flashRect2), 0},
+	{(uint16_t)offsetof(Smoke, _flashPointZero), 0},
+	{(uint16_t)offsetof(Smoke, _pixels), 0},
+	{(uint16_t)offsetof(Smoke, _framePixels), 0},
+	{(uint16_t)offsetof(Smoke, _ct), 0},
+	{(uint16_t)offsetof(Smoke, _mtx), 0},
+	{(uint16_t)offsetof(Smoke, _bbb), 0},
+};
 const As3Class Smoke_class = {
 	"Smoke", &Item_class, NULL,
 	.gvt = &Smoke_gvt,
+	.gcRefs = Smoke_gcRefs,
+	.gcRefCount = 27,
 };
 
 Smoke *Smoke_new(int32_t param1, int32_t param2)
 {
 	if (!Smoke_inited)
 		Smoke_static_init();
-	Smoke *self = as3_alloc_obj(sizeof *self);
+	Smoke *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Smoke_class;
 	self->x = NAN;
 	self->y = NAN;

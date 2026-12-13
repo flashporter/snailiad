@@ -32,16 +32,47 @@ static const GameVT EnemyBulletFire_gvt = {
 	.EnemyBullet_hitPlayer = (void *)EnemyBulletFire_hitPlayer,
 	.EnemyBullet_collideTerrain = (void *)EnemyBulletFire_collideTerrain,
 };
+static const As3GcRef EnemyBulletFire_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBulletFire, velocity), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, drag), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, origin), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _point), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _rect), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, colVector), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, offset), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, scale), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, blend), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _animations), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _callback), 1},
+	{(uint16_t)offsetof(EnemyBulletFire, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _ct), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBulletFire, _bbb), 0},
+};
 const As3Class EnemyBulletFire_class = {
 	"EnemyBulletFire", &EnemyBullet_class, (void *(*)(void))EnemyBulletFire_new,
 	.gvt = &EnemyBulletFire_gvt,
+	.gcRefs = EnemyBulletFire_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBulletFire *EnemyBulletFire_new(void)
 {
 	if (!EnemyBulletFire_inited)
 		EnemyBulletFire_static_init();
-	EnemyBulletFire *self = as3_alloc_obj(sizeof *self);
+	EnemyBulletFire *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBulletFire_class;
 	self->x = NAN;
 	self->y = NAN;

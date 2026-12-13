@@ -40,16 +40,47 @@ static const GameVT EnemyTallfish_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyTallfish_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyTallfish, velocity), 0},
+	{(uint16_t)offsetof(EnemyTallfish, acceleration), 0},
+	{(uint16_t)offsetof(EnemyTallfish, drag), 0},
+	{(uint16_t)offsetof(EnemyTallfish, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyTallfish, origin), 0},
+	{(uint16_t)offsetof(EnemyTallfish, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _point), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _rect), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyTallfish, colHullX), 0},
+	{(uint16_t)offsetof(EnemyTallfish, colHullY), 0},
+	{(uint16_t)offsetof(EnemyTallfish, colVector), 0},
+	{(uint16_t)offsetof(EnemyTallfish, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyTallfish, offset), 0},
+	{(uint16_t)offsetof(EnemyTallfish, scale), 0},
+	{(uint16_t)offsetof(EnemyTallfish, blend), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _animations), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _callback), 1},
+	{(uint16_t)offsetof(EnemyTallfish, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _pixels), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _ct), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _mtx), 0},
+	{(uint16_t)offsetof(EnemyTallfish, _bbb), 0},
+};
 const As3Class EnemyTallfish_class = {
 	"EnemyTallfish", &Enemy_class, NULL,
 	.gvt = &EnemyTallfish_gvt,
+	.gcRefs = EnemyTallfish_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyTallfish *EnemyTallfish_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyTallfish_inited)
 		EnemyTallfish_static_init();
-	EnemyTallfish *self = as3_alloc_obj(sizeof *self);
+	EnemyTallfish *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyTallfish_class;
 	self->x = NAN;
 	self->y = NAN;

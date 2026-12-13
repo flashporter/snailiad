@@ -21,16 +21,42 @@ static const GameVT Hud_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef Hud_gcRefs[] = {
+	{(uint16_t)offsetof(Hud, velocity), 0},
+	{(uint16_t)offsetof(Hud, acceleration), 0},
+	{(uint16_t)offsetof(Hud, drag), 0},
+	{(uint16_t)offsetof(Hud, maxVelocity), 0},
+	{(uint16_t)offsetof(Hud, origin), 0},
+	{(uint16_t)offsetof(Hud, scrollFactor), 0},
+	{(uint16_t)offsetof(Hud, _point), 0},
+	{(uint16_t)offsetof(Hud, _rect), 0},
+	{(uint16_t)offsetof(Hud, _flashPoint), 0},
+	{(uint16_t)offsetof(Hud, colHullX), 0},
+	{(uint16_t)offsetof(Hud, colHullY), 0},
+	{(uint16_t)offsetof(Hud, colVector), 0},
+	{(uint16_t)offsetof(Hud, colOffsets), 0},
+	{(uint16_t)offsetof(Hud, members), 0},
+	{(uint16_t)offsetof(Hud, _last), 0},
+	{(uint16_t)offsetof(Hud, _sortIndex), 0},
+	{(uint16_t)offsetof(Hud, heartHud), 0},
+	{(uint16_t)offsetof(Hud, bossBarHud), 0},
+	{(uint16_t)offsetof(Hud, areaName), 0},
+	{(uint16_t)offsetof(Hud, itemName), 0},
+	{(uint16_t)offsetof(Hud, itemRate), 0},
+	{(uint16_t)offsetof(Hud, radar), 0},
+};
 const As3Class Hud_class = {
 	"Hud", &FlxGroup_class, (void *(*)(void))Hud_new,
 	.gvt = &Hud_gvt,
+	.gcRefs = Hud_gcRefs,
+	.gcRefCount = 22,
 };
 
 Hud *Hud_new(void)
 {
 	if (!Hud_inited)
 		Hud_static_init();
-	Hud *self = as3_alloc_obj(sizeof *self);
+	Hud *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Hud_class;
 	self->x = NAN;
 	self->y = NAN;

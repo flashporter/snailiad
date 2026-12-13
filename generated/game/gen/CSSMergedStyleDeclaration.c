@@ -43,14 +43,32 @@ static const GameVT CSSMergedStyleDeclaration_gvt = {
 	.CSSStyleDeclaration_setStyle = (void *)CSSMergedStyleDeclaration_setStyle,
 	.CSSStyleDeclaration_addStyleToProtoChain = (void *)CSSMergedStyleDeclaration_addStyleToProtoChain,
 };
+static const As3GcRef CSSMergedStyleDeclaration_gcRefs[] = {
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, _listeners), 1},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, _dispatchTarget), 1},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, clones), 0},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, effects), 0},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, styleManager), 0},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, _defaultFactory), 1},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, _factory), 1},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, _overrides), 1},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, _selector), 0},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, _selectorString), 0},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, style), 0},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, parentStyle), 0},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, CSSMergedStyleDeclaration___defaultFactory), 1},
+	{(uint16_t)offsetof(CSSMergedStyleDeclaration, CSSMergedStyleDeclaration___factory), 1},
+};
 const As3Class CSSMergedStyleDeclaration_class = {
 	"CSSMergedStyleDeclaration", &CSSStyleDeclaration_class, NULL,
 	.gvt = &CSSMergedStyleDeclaration_gvt,
+	.gcRefs = CSSMergedStyleDeclaration_gcRefs,
+	.gcRefCount = 14,
 };
 
 CSSMergedStyleDeclaration *CSSMergedStyleDeclaration_new(CSSStyleDeclaration *param1, CSSStyleDeclaration *param2, Any param3, void *param4, bool param5)
 {
-	CSSMergedStyleDeclaration *self = as3_alloc_obj(sizeof *self);
+	CSSMergedStyleDeclaration *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CSSMergedStyleDeclaration_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->selectorRefCount = 0;

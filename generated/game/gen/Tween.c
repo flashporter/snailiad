@@ -23,16 +23,28 @@ static const GameVT Tween_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Tween_gcRefs[] = {
+	{(uint16_t)offsetof(Tween, _listeners), 1},
+	{(uint16_t)offsetof(Tween, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Tween, userEquation), 1},
+	{(uint16_t)offsetof(Tween, updateFunction), 1},
+	{(uint16_t)offsetof(Tween, endFunction), 1},
+	{(uint16_t)offsetof(Tween, endValue), 1},
+	{(uint16_t)offsetof(Tween, startValue), 1},
+	{(uint16_t)offsetof(Tween, listener), 1},
+};
 const As3Class Tween_class = {
 	"Tween", &EventDispatcher_class, NULL,
 	.gvt = &Tween_gvt,
+	.gcRefs = Tween_gcRefs,
+	.gcRefCount = 8,
 };
 
 Tween *Tween_new(Any param1, Any param2, Any param3, Number param4, Number param5, Any param6, Any param7)
 {
 	if (!Tween_inited)
 		Tween_static_init();
-	Tween *self = as3_alloc_obj(sizeof *self);
+	Tween *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Tween_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->needToLayout = false;

@@ -1,13 +1,20 @@
 /* flash/text/engine/TextBlock.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef TextBlock_gcRefs[] = {
+	{(uint16_t)offsetof(TextBlock, content), 0},
+	{(uint16_t)offsetof(TextBlock, firstLine), 0},
+	{(uint16_t)offsetof(TextBlock, lastLine), 0},
+};
 const As3Class TextBlock_class = {
 	"TextBlock", NULL, NULL,
+	.gcRefs = TextBlock_gcRefs,
+	.gcRefCount = 3,
 };
 
 TextBlock *TextBlock_new(TextElement *content)
 {
-	TextBlock *self = as3_alloc_obj(sizeof *self);
+	TextBlock *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TextBlock_class;
 	TextBlock_fields((TextBlock *)self);
 	TextBlock_ctor(self, content);

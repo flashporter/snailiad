@@ -34,16 +34,48 @@ static const GameVT EnemyBirdGenerator_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)EnemyBirdGenerator_collideTerrain,
 };
+static const As3GcRef EnemyBirdGenerator_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBirdGenerator, velocity), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, drag), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, origin), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _point), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _rect), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, colVector), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, offset), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, scale), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, blend), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _animations), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _callback), 1},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _ct), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, _bbb), 0},
+	{(uint16_t)offsetof(EnemyBirdGenerator, TIMEOUTS), 0},
+};
 const As3Class EnemyBirdGenerator_class = {
 	"EnemyBirdGenerator", &Enemy_class, NULL,
 	.gvt = &EnemyBirdGenerator_gvt,
+	.gcRefs = EnemyBirdGenerator_gcRefs,
+	.gcRefCount = 28,
 };
 
 EnemyBirdGenerator *EnemyBirdGenerator_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyBirdGenerator_inited)
 		EnemyBirdGenerator_static_init();
-	EnemyBirdGenerator *self = as3_alloc_obj(sizeof *self);
+	EnemyBirdGenerator *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBirdGenerator_class;
 	self->x = NAN;
 	self->y = NAN;

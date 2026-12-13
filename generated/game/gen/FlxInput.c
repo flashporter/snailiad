@@ -24,13 +24,20 @@ static As3DynSite _dx20; /* a dynamic access's site */
 static As3DynSite _dx21; /* a dynamic access's site */
 static As3DynSite _dx22; /* a dynamic access's site */
 
+static const As3GcRef FlxInput_gcRefs[] = {
+	{(uint16_t)offsetof(FlxInput, _lookup), 1},
+	{(uint16_t)offsetof(FlxInput, _map), 0},
+	{(uint16_t)offsetof(FlxInput, _lastKeys), 0},
+};
 const As3Class FlxInput_class = {
 	"FlxInput", NULL, (void *(*)(void))FlxInput_new,
+	.gcRefs = FlxInput_gcRefs,
+	.gcRefCount = 3,
 };
 
 FlxInput *FlxInput_new(void)
 {
-	FlxInput *self = as3_alloc_obj(sizeof *self);
+	FlxInput *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxInput_class;
 	AS3_STORE_WB_ANY(self->_lookup, ANY_NULL);
 	self->_t = 256;

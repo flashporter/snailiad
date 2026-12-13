@@ -7,14 +7,22 @@ const char *Request_GET_PARENT_FLEX_MODULE_FACTORY_REQUEST = "getParentFlexModul
 static const GameVT Request_gvt = {
 	.Event_clone = (void *)Request_clone,
 };
+static const As3GcRef Request_gcRefs[] = {
+	{(uint16_t)offsetof(Request, type), 0},
+	{(uint16_t)offsetof(Request, target), 1},
+	{(uint16_t)offsetof(Request, currentTarget), 1},
+	{(uint16_t)offsetof(Request, value), 1},
+};
 const As3Class Request_class = {
 	"Request", &Event_class, NULL,
 	.gvt = &Request_gvt,
+	.gcRefs = Request_gcRefs,
+	.gcRefCount = 4,
 };
 
 Request *Request_new(const char *param1, bool param2, bool param3, Any param4)
 {
-	Request *self = as3_alloc_obj(sizeof *self);
+	Request *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Request_class;
 	Event_fields((Event *)self);
 	AS3_STORE_WB_ANY(self->value, ANY_NULL);

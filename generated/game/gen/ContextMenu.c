@@ -13,14 +13,23 @@ static const GameVT ContextMenu_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef ContextMenu_gcRefs[] = {
+	{(uint16_t)offsetof(ContextMenu, _listeners), 1},
+	{(uint16_t)offsetof(ContextMenu, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ContextMenu, customItems), 0},
+	{(uint16_t)offsetof(ContextMenu, builtInItems), 0},
+	{(uint16_t)offsetof(ContextMenu, items), 0},
+};
 const As3Class ContextMenu_class = {
 	"ContextMenu", &EventDispatcher_class, (void *(*)(void))ContextMenu_new,
 	.gvt = &ContextMenu_gvt,
+	.gcRefs = ContextMenu_gcRefs,
+	.gcRefCount = 5,
 };
 
 ContextMenu *ContextMenu_new(void)
 {
-	ContextMenu *self = as3_alloc_obj(sizeof *self);
+	ContextMenu *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ContextMenu_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	ContextMenu_fields((ContextMenu *)self);

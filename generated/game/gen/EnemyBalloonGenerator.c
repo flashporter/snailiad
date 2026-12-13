@@ -34,16 +34,48 @@ static const GameVT EnemyBalloonGenerator_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)EnemyBalloonGenerator_collideTerrain,
 };
+static const As3GcRef EnemyBalloonGenerator_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBalloonGenerator, velocity), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, drag), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, origin), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _point), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _rect), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, colVector), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, offset), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, scale), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, blend), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _animations), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _callback), 1},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _ct), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, _bbb), 0},
+	{(uint16_t)offsetof(EnemyBalloonGenerator, TIMEOUTS), 0},
+};
 const As3Class EnemyBalloonGenerator_class = {
 	"EnemyBalloonGenerator", &Enemy_class, NULL,
 	.gvt = &EnemyBalloonGenerator_gvt,
+	.gcRefs = EnemyBalloonGenerator_gcRefs,
+	.gcRefCount = 28,
 };
 
 EnemyBalloonGenerator *EnemyBalloonGenerator_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyBalloonGenerator_inited)
 		EnemyBalloonGenerator_static_init();
-	EnemyBalloonGenerator *self = as3_alloc_obj(sizeof *self);
+	EnemyBalloonGenerator *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBalloonGenerator_class;
 	self->x = NAN;
 	self->y = NAN;

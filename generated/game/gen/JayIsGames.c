@@ -28,16 +28,47 @@ static const GameVT JayIsGames_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef JayIsGames_gcRefs[] = {
+	{(uint16_t)offsetof(JayIsGames, velocity), 0},
+	{(uint16_t)offsetof(JayIsGames, acceleration), 0},
+	{(uint16_t)offsetof(JayIsGames, drag), 0},
+	{(uint16_t)offsetof(JayIsGames, maxVelocity), 0},
+	{(uint16_t)offsetof(JayIsGames, origin), 0},
+	{(uint16_t)offsetof(JayIsGames, scrollFactor), 0},
+	{(uint16_t)offsetof(JayIsGames, _point), 0},
+	{(uint16_t)offsetof(JayIsGames, _rect), 0},
+	{(uint16_t)offsetof(JayIsGames, _flashPoint), 0},
+	{(uint16_t)offsetof(JayIsGames, colHullX), 0},
+	{(uint16_t)offsetof(JayIsGames, colHullY), 0},
+	{(uint16_t)offsetof(JayIsGames, colVector), 0},
+	{(uint16_t)offsetof(JayIsGames, colOffsets), 0},
+	{(uint16_t)offsetof(JayIsGames, offset), 0},
+	{(uint16_t)offsetof(JayIsGames, scale), 0},
+	{(uint16_t)offsetof(JayIsGames, blend), 0},
+	{(uint16_t)offsetof(JayIsGames, _animations), 0},
+	{(uint16_t)offsetof(JayIsGames, _curAnim), 0},
+	{(uint16_t)offsetof(JayIsGames, _callback), 1},
+	{(uint16_t)offsetof(JayIsGames, _flashRect), 0},
+	{(uint16_t)offsetof(JayIsGames, _flashRect2), 0},
+	{(uint16_t)offsetof(JayIsGames, _flashPointZero), 0},
+	{(uint16_t)offsetof(JayIsGames, _pixels), 0},
+	{(uint16_t)offsetof(JayIsGames, _framePixels), 0},
+	{(uint16_t)offsetof(JayIsGames, _ct), 0},
+	{(uint16_t)offsetof(JayIsGames, _mtx), 0},
+	{(uint16_t)offsetof(JayIsGames, _bbb), 0},
+};
 const As3Class JayIsGames_class = {
 	"JayIsGames", &FlxSprite_class, (void *(*)(void))JayIsGames_new,
 	.gvt = &JayIsGames_gvt,
+	.gcRefs = JayIsGames_gcRefs,
+	.gcRefCount = 27,
 };
 
 JayIsGames *JayIsGames_new(void)
 {
 	if (!JayIsGames_inited)
 		JayIsGames_static_init();
-	JayIsGames *self = as3_alloc_obj(sizeof *self);
+	JayIsGames *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JayIsGames_class;
 	self->x = NAN;
 	self->y = NAN;

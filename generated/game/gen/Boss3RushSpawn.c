@@ -41,16 +41,47 @@ static const GameVT Boss3RushSpawn_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss3RushSpawn_gcRefs[] = {
+	{(uint16_t)offsetof(Boss3RushSpawn, velocity), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, acceleration), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, drag), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, origin), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _point), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _rect), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, colHullX), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, colHullY), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, colVector), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, colOffsets), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, offset), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, scale), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, blend), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _animations), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _curAnim), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _callback), 1},
+	{(uint16_t)offsetof(Boss3RushSpawn, _flashRect), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _pixels), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _framePixels), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _ct), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _mtx), 0},
+	{(uint16_t)offsetof(Boss3RushSpawn, _bbb), 0},
+};
 const As3Class Boss3RushSpawn_class = {
 	"Boss3RushSpawn", &Enemy_class, NULL,
 	.gvt = &Boss3RushSpawn_gvt,
+	.gcRefs = Boss3RushSpawn_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss3RushSpawn *Boss3RushSpawn_new(int32_t param1, int32_t param2, int32_t param3, bool param4)
 {
 	if (!Boss3RushSpawn_inited)
 		Boss3RushSpawn_static_init();
-	Boss3RushSpawn *self = as3_alloc_obj(sizeof *self);
+	Boss3RushSpawn *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss3RushSpawn_class;
 	self->x = NAN;
 	self->y = NAN;

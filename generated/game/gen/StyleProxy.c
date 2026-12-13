@@ -27,14 +27,21 @@ static const GameVT StyleProxy_gvt = {
 	.IStyleClient_regenerateStyleCache = (void *)StyleProxy_regenerateStyleCache,
 	.IStyleClient_registerEffects = (void *)StyleProxy_registerEffects,
 };
+static const As3GcRef StyleProxy_gcRefs[] = {
+	{(uint16_t)offsetof(StyleProxy, _filterMap), 1},
+	{(uint16_t)offsetof(StyleProxy, _source), 0},
+	{(uint16_t)offsetof(StyleProxy, _advancedSource), 0},
+};
 const As3Class StyleProxy_class = {
 	"StyleProxy", NULL, NULL,
 	.gvt = &StyleProxy_gvt,
+	.gcRefs = StyleProxy_gcRefs,
+	.gcRefCount = 3,
 };
 
 StyleProxy *StyleProxy_new(void *param1, Any param2)
 {
-	StyleProxy *self = as3_alloc_obj(sizeof *self);
+	StyleProxy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleProxy_class;
 	AS3_STORE_WB_ANY(self->_filterMap, ANY_NULL);
 	StyleProxy_ctor(self, param1, param2);

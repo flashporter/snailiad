@@ -32,16 +32,48 @@ static const GameVT Radar_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef Radar_gcRefs[] = {
+	{(uint16_t)offsetof(Radar, velocity), 0},
+	{(uint16_t)offsetof(Radar, acceleration), 0},
+	{(uint16_t)offsetof(Radar, drag), 0},
+	{(uint16_t)offsetof(Radar, maxVelocity), 0},
+	{(uint16_t)offsetof(Radar, origin), 0},
+	{(uint16_t)offsetof(Radar, scrollFactor), 0},
+	{(uint16_t)offsetof(Radar, _point), 0},
+	{(uint16_t)offsetof(Radar, _rect), 0},
+	{(uint16_t)offsetof(Radar, _flashPoint), 0},
+	{(uint16_t)offsetof(Radar, colHullX), 0},
+	{(uint16_t)offsetof(Radar, colHullY), 0},
+	{(uint16_t)offsetof(Radar, colVector), 0},
+	{(uint16_t)offsetof(Radar, colOffsets), 0},
+	{(uint16_t)offsetof(Radar, offset), 0},
+	{(uint16_t)offsetof(Radar, scale), 0},
+	{(uint16_t)offsetof(Radar, blend), 0},
+	{(uint16_t)offsetof(Radar, _animations), 0},
+	{(uint16_t)offsetof(Radar, _curAnim), 0},
+	{(uint16_t)offsetof(Radar, _callback), 1},
+	{(uint16_t)offsetof(Radar, _flashRect), 0},
+	{(uint16_t)offsetof(Radar, _flashRect2), 0},
+	{(uint16_t)offsetof(Radar, _flashPointZero), 0},
+	{(uint16_t)offsetof(Radar, _pixels), 0},
+	{(uint16_t)offsetof(Radar, _framePixels), 0},
+	{(uint16_t)offsetof(Radar, _ct), 0},
+	{(uint16_t)offsetof(Radar, _mtx), 0},
+	{(uint16_t)offsetof(Radar, _bbb), 0},
+	{(uint16_t)offsetof(Radar, _tf), 0},
+};
 const As3Class Radar_class = {
 	"Radar", &FlxText_class, (void *(*)(void))Radar_new,
 	.gvt = &Radar_gvt,
+	.gcRefs = Radar_gcRefs,
+	.gcRefCount = 28,
 };
 
 Radar *Radar_new(void)
 {
 	if (!Radar_inited)
 		Radar_static_init();
-	Radar *self = as3_alloc_obj(sizeof *self);
+	Radar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Radar_class;
 	self->x = NAN;
 	self->y = NAN;

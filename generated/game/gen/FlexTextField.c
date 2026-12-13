@@ -42,6 +42,8 @@ static const GameVT FlexTextField_gvt = {
 	.DisplayObject_set_width = (void *)TextField_set_width,
 	.DisplayObject_get_height = (void *)TextField_get_height,
 	.DisplayObject_set_height = (void *)TextField_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -79,16 +81,48 @@ static const GameVT FlexTextField_gvt = {
 	.DisplayObject_get_filters = (void *)FlexTextField__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlexTextField__DisplayObject_get_scrollRect,
 };
+static const As3GcRef FlexTextField_gcRefs[] = {
+	{(uint16_t)offsetof(FlexTextField, _listeners), 1},
+	{(uint16_t)offsetof(FlexTextField, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlexTextField, name), 0},
+	{(uint16_t)offsetof(FlexTextField, _mask), 0},
+	{(uint16_t)offsetof(FlexTextField, _maskOwner), 0},
+	{(uint16_t)offsetof(FlexTextField, _parent), 0},
+	{(uint16_t)offsetof(FlexTextField, loadedBy), 0},
+	{(uint16_t)offsetof(FlexTextField, blendMode), 0},
+	{(uint16_t)offsetof(FlexTextField, filters), 0},
+	{(uint16_t)offsetof(FlexTextField, scrollRect), 0},
+	{(uint16_t)offsetof(FlexTextField, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlexTextField, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlexTextField, scale9Grid), 0},
+	{(uint16_t)offsetof(FlexTextField, _cacheBd), 0},
+	{(uint16_t)offsetof(FlexTextField, _cacheM), 0},
+	{(uint16_t)offsetof(FlexTextField, _ct), 0},
+	{(uint16_t)offsetof(FlexTextField, focusRect), 1},
+	{(uint16_t)offsetof(FlexTextField, contextMenu), 1},
+	{(uint16_t)offsetof(FlexTextField, antiAliasType), 0},
+	{(uint16_t)offsetof(FlexTextField, gridFitType), 0},
+	{(uint16_t)offsetof(FlexTextField, type), 0},
+	{(uint16_t)offsetof(FlexTextField, restrict_), 0},
+	{(uint16_t)offsetof(FlexTextField, styleSheet), 1},
+	{(uint16_t)offsetof(FlexTextField, _text), 0},
+	{(uint16_t)offsetof(FlexTextField, _format), 0},
+	{(uint16_t)offsetof(FlexTextField, _default), 0},
+	{(uint16_t)offsetof(FlexTextField, _autoSize), 0},
+	{(uint16_t)offsetof(FlexTextField, _lines), 0},
+};
 const As3Class FlexTextField_class = {
 	"FlexTextField", &TextField_class, (void *(*)(void))FlexTextField_new,
 	.gvt = &FlexTextField_gvt,
+	.gcRefs = FlexTextField_gcRefs,
+	.gcRefCount = 28,
 };
 
 FlexTextField *FlexTextField_new(void)
 {
 	if (!FlexTextField_inited)
 		FlexTextField_static_init();
-	FlexTextField *self = as3_alloc_obj(sizeof *self);
+	FlexTextField *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlexTextField_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

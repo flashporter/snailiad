@@ -40,6 +40,8 @@ static const GameVT FlxNGPreloader_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -84,16 +86,58 @@ static const GameVT FlxNGPreloader_gvt = {
 	.DisplayObject_get_filters = (void *)FlxNGPreloader__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlxNGPreloader__DisplayObject_get_scrollRect,
 };
+static const As3GcRef FlxNGPreloader_gcRefs[] = {
+	{(uint16_t)offsetof(FlxNGPreloader, _dyn), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _listeners), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, name), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _mask), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _parent), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, loadedBy), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, blendMode), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, filters), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, scrollRect), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _cacheM), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _ct), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, focusRect), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, contextMenu), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, _children), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, hitArea), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, soundTransform), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, _graphics), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _swfShow), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, _swfDraw), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, _labelNames), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _labelFrames), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _scripts), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, currentScene), 1},
+	{(uint16_t)offsetof(FlxNGPreloader, scenes), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, NewgroundsAPIId), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, NewgroundsAPIEncryptionKey), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, className), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _preloader), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _ad), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _adContainer), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _loadBarMask), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _loadBar), 0},
+};
 const As3Class FlxNGPreloader_class = {
 	"FlxNGPreloader", &MovieClip_class, (void *(*)(void))FlxNGPreloader_new,
 	.gvt = &FlxNGPreloader_gvt,
+	.gcRefs = FlxNGPreloader_gcRefs,
+	.gcRefCount = 38,
 };
 
 FlxNGPreloader *FlxNGPreloader_new(void)
 {
 	if (!FlxNGPreloader_inited)
 		FlxNGPreloader_static_init();
-	FlxNGPreloader *self = as3_alloc_obj(sizeof *self);
+	FlxNGPreloader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxNGPreloader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

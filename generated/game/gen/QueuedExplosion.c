@@ -26,16 +26,47 @@ static const GameVT QueuedExplosion_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef QueuedExplosion_gcRefs[] = {
+	{(uint16_t)offsetof(QueuedExplosion, velocity), 0},
+	{(uint16_t)offsetof(QueuedExplosion, acceleration), 0},
+	{(uint16_t)offsetof(QueuedExplosion, drag), 0},
+	{(uint16_t)offsetof(QueuedExplosion, maxVelocity), 0},
+	{(uint16_t)offsetof(QueuedExplosion, origin), 0},
+	{(uint16_t)offsetof(QueuedExplosion, scrollFactor), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _point), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _rect), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _flashPoint), 0},
+	{(uint16_t)offsetof(QueuedExplosion, colHullX), 0},
+	{(uint16_t)offsetof(QueuedExplosion, colHullY), 0},
+	{(uint16_t)offsetof(QueuedExplosion, colVector), 0},
+	{(uint16_t)offsetof(QueuedExplosion, colOffsets), 0},
+	{(uint16_t)offsetof(QueuedExplosion, offset), 0},
+	{(uint16_t)offsetof(QueuedExplosion, scale), 0},
+	{(uint16_t)offsetof(QueuedExplosion, blend), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _animations), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _curAnim), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _callback), 1},
+	{(uint16_t)offsetof(QueuedExplosion, _flashRect), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _flashRect2), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _flashPointZero), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _pixels), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _framePixels), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _ct), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _mtx), 0},
+	{(uint16_t)offsetof(QueuedExplosion, _bbb), 0},
+};
 const As3Class QueuedExplosion_class = {
 	"QueuedExplosion", &FlxSprite_class, NULL,
 	.gvt = &QueuedExplosion_gvt,
+	.gcRefs = QueuedExplosion_gcRefs,
+	.gcRefCount = 27,
 };
 
 QueuedExplosion *QueuedExplosion_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!QueuedExplosion_inited)
 		QueuedExplosion_static_init();
-	QueuedExplosion *self = as3_alloc_obj(sizeof *self);
+	QueuedExplosion *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &QueuedExplosion_class;
 	self->x = NAN;
 	self->y = NAN;

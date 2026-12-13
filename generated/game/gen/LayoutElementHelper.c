@@ -5,11 +5,13 @@ const char *LayoutElementHelper_VERSION = "4.1.0.16076";
 
 const As3Class LayoutElementHelper_class = {
 	"LayoutElementHelper", NULL, (void *(*)(void))LayoutElementHelper_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 LayoutElementHelper *LayoutElementHelper_new(void)
 {
-	LayoutElementHelper *self = as3_alloc_obj(sizeof *self);
+	LayoutElementHelper *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LayoutElementHelper_class;
 	LayoutElementHelper_ctor(self);
 	return self;

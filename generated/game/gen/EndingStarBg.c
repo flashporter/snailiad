@@ -23,16 +23,38 @@ static const GameVT EndingStarBg_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef EndingStarBg_gcRefs[] = {
+	{(uint16_t)offsetof(EndingStarBg, velocity), 0},
+	{(uint16_t)offsetof(EndingStarBg, acceleration), 0},
+	{(uint16_t)offsetof(EndingStarBg, drag), 0},
+	{(uint16_t)offsetof(EndingStarBg, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingStarBg, origin), 0},
+	{(uint16_t)offsetof(EndingStarBg, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingStarBg, _point), 0},
+	{(uint16_t)offsetof(EndingStarBg, _rect), 0},
+	{(uint16_t)offsetof(EndingStarBg, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingStarBg, colHullX), 0},
+	{(uint16_t)offsetof(EndingStarBg, colHullY), 0},
+	{(uint16_t)offsetof(EndingStarBg, colVector), 0},
+	{(uint16_t)offsetof(EndingStarBg, colOffsets), 0},
+	{(uint16_t)offsetof(EndingStarBg, members), 0},
+	{(uint16_t)offsetof(EndingStarBg, _last), 0},
+	{(uint16_t)offsetof(EndingStarBg, _sortIndex), 0},
+	{(uint16_t)offsetof(EndingStarBg, _bg), 0},
+	{(uint16_t)offsetof(EndingStarBg, _stars), 0},
+};
 const As3Class EndingStarBg_class = {
 	"EndingStarBg", &FlxGroup_class, (void *(*)(void))EndingStarBg_new,
 	.gvt = &EndingStarBg_gvt,
+	.gcRefs = EndingStarBg_gcRefs,
+	.gcRefCount = 18,
 };
 
 EndingStarBg *EndingStarBg_new(void)
 {
 	if (!EndingStarBg_inited)
 		EndingStarBg_static_init();
-	EndingStarBg *self = as3_alloc_obj(sizeof *self);
+	EndingStarBg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingStarBg_class;
 	self->x = NAN;
 	self->y = NAN;

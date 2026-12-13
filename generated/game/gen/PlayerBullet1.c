@@ -30,16 +30,47 @@ static const GameVT PlayerBullet1_gvt = {
 	.PlayerBullet_shoot = (void *)PlayerBullet1_shoot,
 	.PlayerBullet_hitEnemy = (void *)PlayerBullet1_hitEnemy,
 };
+static const As3GcRef PlayerBullet1_gcRefs[] = {
+	{(uint16_t)offsetof(PlayerBullet1, velocity), 0},
+	{(uint16_t)offsetof(PlayerBullet1, acceleration), 0},
+	{(uint16_t)offsetof(PlayerBullet1, drag), 0},
+	{(uint16_t)offsetof(PlayerBullet1, maxVelocity), 0},
+	{(uint16_t)offsetof(PlayerBullet1, origin), 0},
+	{(uint16_t)offsetof(PlayerBullet1, scrollFactor), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _point), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _rect), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _flashPoint), 0},
+	{(uint16_t)offsetof(PlayerBullet1, colHullX), 0},
+	{(uint16_t)offsetof(PlayerBullet1, colHullY), 0},
+	{(uint16_t)offsetof(PlayerBullet1, colVector), 0},
+	{(uint16_t)offsetof(PlayerBullet1, colOffsets), 0},
+	{(uint16_t)offsetof(PlayerBullet1, offset), 0},
+	{(uint16_t)offsetof(PlayerBullet1, scale), 0},
+	{(uint16_t)offsetof(PlayerBullet1, blend), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _animations), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _curAnim), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _callback), 1},
+	{(uint16_t)offsetof(PlayerBullet1, _flashRect), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _flashRect2), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _flashPointZero), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _pixels), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _framePixels), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _ct), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _mtx), 0},
+	{(uint16_t)offsetof(PlayerBullet1, _bbb), 0},
+};
 const As3Class PlayerBullet1_class = {
 	"PlayerBullet1", &PlayerBullet_class, (void *(*)(void))PlayerBullet1_new,
 	.gvt = &PlayerBullet1_gvt,
+	.gcRefs = PlayerBullet1_gcRefs,
+	.gcRefCount = 27,
 };
 
 PlayerBullet1 *PlayerBullet1_new(void)
 {
 	if (!PlayerBullet1_inited)
 		PlayerBullet1_static_init();
-	PlayerBullet1 *self = as3_alloc_obj(sizeof *self);
+	PlayerBullet1 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayerBullet1_class;
 	self->x = NAN;
 	self->y = NAN;

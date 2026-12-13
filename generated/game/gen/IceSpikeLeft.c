@@ -32,16 +32,47 @@ static const GameVT IceSpikeLeft_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef IceSpikeLeft_gcRefs[] = {
+	{(uint16_t)offsetof(IceSpikeLeft, velocity), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, acceleration), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, drag), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, maxVelocity), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, origin), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, scrollFactor), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _point), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _rect), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _flashPoint), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, colHullX), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, colHullY), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, colVector), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, colOffsets), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, offset), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, scale), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, blend), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _animations), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _curAnim), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _callback), 1},
+	{(uint16_t)offsetof(IceSpikeLeft, _flashRect), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _flashRect2), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _flashPointZero), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _pixels), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _framePixels), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _ct), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _mtx), 0},
+	{(uint16_t)offsetof(IceSpikeLeft, _bbb), 0},
+};
 const As3Class IceSpikeLeft_class = {
 	"IceSpikeLeft", &Item_class, NULL,
 	.gvt = &IceSpikeLeft_gvt,
+	.gcRefs = IceSpikeLeft_gcRefs,
+	.gcRefCount = 27,
 };
 
 IceSpikeLeft *IceSpikeLeft_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!IceSpikeLeft_inited)
 		IceSpikeLeft_static_init();
-	IceSpikeLeft *self = as3_alloc_obj(sizeof *self);
+	IceSpikeLeft *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IceSpikeLeft_class;
 	self->x = NAN;
 	self->y = NAN;

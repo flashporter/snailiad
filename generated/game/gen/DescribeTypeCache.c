@@ -7,13 +7,15 @@ Any DescribeTypeCache_cacheHandlers = {.tag = ANY_T_NULL};
 
 const As3Class DescribeTypeCache_class = {
 	"DescribeTypeCache", NULL, (void *(*)(void))DescribeTypeCache_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 DescribeTypeCache *DescribeTypeCache_new(void)
 {
 	if (!DescribeTypeCache_inited)
 		DescribeTypeCache_static_init();
-	DescribeTypeCache *self = as3_alloc_obj(sizeof *self);
+	DescribeTypeCache *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DescribeTypeCache_class;
 	DescribeTypeCache_ctor(self);
 	return self;

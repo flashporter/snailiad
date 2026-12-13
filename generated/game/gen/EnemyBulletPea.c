@@ -32,16 +32,47 @@ static const GameVT EnemyBulletPea_gvt = {
 	.EnemyBullet_hitPlayer = (void *)EnemyBulletPea_hitPlayer,
 	.EnemyBullet_collideTerrain = (void *)EnemyBulletPea_collideTerrain,
 };
+static const As3GcRef EnemyBulletPea_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBulletPea, velocity), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, drag), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, origin), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _point), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _rect), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, colVector), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, offset), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, scale), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, blend), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _animations), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _callback), 1},
+	{(uint16_t)offsetof(EnemyBulletPea, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _ct), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBulletPea, _bbb), 0},
+};
 const As3Class EnemyBulletPea_class = {
 	"EnemyBulletPea", &EnemyBullet_class, (void *(*)(void))EnemyBulletPea_new,
 	.gvt = &EnemyBulletPea_gvt,
+	.gcRefs = EnemyBulletPea_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBulletPea *EnemyBulletPea_new(void)
 {
 	if (!EnemyBulletPea_inited)
 		EnemyBulletPea_static_init();
-	EnemyBulletPea *self = as3_alloc_obj(sizeof *self);
+	EnemyBulletPea *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBulletPea_class;
 	self->x = NAN;
 	self->y = NAN;

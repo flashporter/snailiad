@@ -45,14 +45,27 @@ static const GameVT CursorManagerImpl_gvt = {
 	.ICursorManager_registerToUseBusyCursor = (void *)CursorManagerImpl_registerToUseBusyCursor,
 	.ICursorManager_unRegisterToUseBusyCursor = (void *)CursorManagerImpl_unRegisterToUseBusyCursor,
 };
+static const As3GcRef CursorManagerImpl_gcRefs[] = {
+	{(uint16_t)offsetof(CursorManagerImpl, _listeners), 1},
+	{(uint16_t)offsetof(CursorManagerImpl, _dispatchTarget), 1},
+	{(uint16_t)offsetof(CursorManagerImpl, cursorList), 0},
+	{(uint16_t)offsetof(CursorManagerImpl, busyCursorList), 0},
+	{(uint16_t)offsetof(CursorManagerImpl, cursorHolder), 0},
+	{(uint16_t)offsetof(CursorManagerImpl, currentCursor), 0},
+	{(uint16_t)offsetof(CursorManagerImpl, systemManager), 0},
+	{(uint16_t)offsetof(CursorManagerImpl, sandboxRoot), 0},
+	{(uint16_t)offsetof(CursorManagerImpl, sourceArray), 0},
+};
 const As3Class CursorManagerImpl_class = {
 	"CursorManagerImpl", &EventDispatcher_class, NULL,
 	.gvt = &CursorManagerImpl_gvt,
+	.gcRefs = CursorManagerImpl_gcRefs,
+	.gcRefCount = 9,
 };
 
 CursorManagerImpl *CursorManagerImpl_new(void *param1)
 {
-	CursorManagerImpl *self = as3_alloc_obj(sizeof *self);
+	CursorManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CursorManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->nextCursorID = 1;

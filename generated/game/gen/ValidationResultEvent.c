@@ -11,14 +11,23 @@ const char *ValidationResultEvent_VALID = "valid";
 static const GameVT ValidationResultEvent_gvt = {
 	.Event_clone = (void *)ValidationResultEvent_clone,
 };
+static const As3GcRef ValidationResultEvent_gcRefs[] = {
+	{(uint16_t)offsetof(ValidationResultEvent, type), 0},
+	{(uint16_t)offsetof(ValidationResultEvent, target), 1},
+	{(uint16_t)offsetof(ValidationResultEvent, currentTarget), 1},
+	{(uint16_t)offsetof(ValidationResultEvent, field), 0},
+	{(uint16_t)offsetof(ValidationResultEvent, results), 0},
+};
 const As3Class ValidationResultEvent_class = {
 	"ValidationResultEvent", &Event_class, NULL,
 	.gvt = &ValidationResultEvent_gvt,
+	.gcRefs = ValidationResultEvent_gcRefs,
+	.gcRefCount = 5,
 };
 
 ValidationResultEvent *ValidationResultEvent_new(const char *param1, bool param2, bool param3, const char *param4, As3List *param5)
 {
-	ValidationResultEvent *self = as3_alloc_obj(sizeof *self);
+	ValidationResultEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ValidationResultEvent_class;
 	Event_fields((Event *)self);
 	ValidationResultEvent_ctor(self, param1, param2, param3, param4, param5);

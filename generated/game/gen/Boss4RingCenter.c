@@ -35,16 +35,48 @@ static const GameVT Boss4RingCenter_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss4RingCenter_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4RingCenter, velocity), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, acceleration), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, drag), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, origin), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _point), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _rect), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, colHullX), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, colHullY), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, colVector), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, offset), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, scale), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, blend), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _animations), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _curAnim), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _callback), 1},
+	{(uint16_t)offsetof(Boss4RingCenter, _flashRect), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _pixels), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _framePixels), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _ct), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _mtx), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _bbb), 0},
+	{(uint16_t)offsetof(Boss4RingCenter, _rings), 0},
+};
 const As3Class Boss4RingCenter_class = {
 	"Boss4RingCenter", &Enemy_class, NULL,
 	.gvt = &Boss4RingCenter_gvt,
+	.gcRefs = Boss4RingCenter_gcRefs,
+	.gcRefCount = 28,
 };
 
 Boss4RingCenter *Boss4RingCenter_new(int32_t param1, int32_t param2)
 {
 	if (!Boss4RingCenter_inited)
 		Boss4RingCenter_static_init();
-	Boss4RingCenter *self = as3_alloc_obj(sizeof *self);
+	Boss4RingCenter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4RingCenter_class;
 	self->x = NAN;
 	self->y = NAN;

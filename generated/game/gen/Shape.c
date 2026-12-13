@@ -39,6 +39,8 @@ static const GameVT Shape_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Shape_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Shape_contentCacheKey,
@@ -68,16 +70,37 @@ static const GameVT Shape_gvt = {
 	.DisplayObject_get_filters = (void *)Shape__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Shape__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Shape_gcRefs[] = {
+	{(uint16_t)offsetof(Shape, _listeners), 1},
+	{(uint16_t)offsetof(Shape, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Shape, name), 0},
+	{(uint16_t)offsetof(Shape, _mask), 0},
+	{(uint16_t)offsetof(Shape, _maskOwner), 0},
+	{(uint16_t)offsetof(Shape, _parent), 0},
+	{(uint16_t)offsetof(Shape, loadedBy), 0},
+	{(uint16_t)offsetof(Shape, blendMode), 0},
+	{(uint16_t)offsetof(Shape, filters), 0},
+	{(uint16_t)offsetof(Shape, scrollRect), 0},
+	{(uint16_t)offsetof(Shape, opaqueBackground), 1},
+	{(uint16_t)offsetof(Shape, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Shape, scale9Grid), 0},
+	{(uint16_t)offsetof(Shape, _cacheBd), 0},
+	{(uint16_t)offsetof(Shape, _cacheM), 0},
+	{(uint16_t)offsetof(Shape, _ct), 0},
+	{(uint16_t)offsetof(Shape, _graphics), 0},
+};
 const As3Class Shape_class = {
 	"Shape", &DisplayObject_class, (void *(*)(void))Shape_new,
 	.gvt = &Shape_gvt,
+	.gcRefs = Shape_gcRefs,
+	.gcRefCount = 17,
 };
 
 Shape *Shape_new(void)
 {
 	if (!Shape_inited)
 		Shape_static_init();
-	Shape *self = as3_alloc_obj(sizeof *self);
+	Shape *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Shape_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
@@ -109,6 +132,13 @@ void Shape_renderContent(Shape *self, BitmapData *target, As3List *m, As3List *c
 {
 	AS3_SELF(self);
 	Graphics_render((Graphics *)self->_graphics, target, m, ct);
+}
+
+bool Shape_contentHitTest(Shape *self, Number lx, Number ly)
+{
+	AS3_SELF(self);
+	return ((self->_graphics != NULL) && Graphics_hitTestLocal((Graphics *)self->_graphics, lx, ly));
+	return false;
 }
 
 bool Shape_pixelContent(Shape *self)

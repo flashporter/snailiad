@@ -30,16 +30,47 @@ static const GameVT ExplosionHuge_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.Explosion_boom = (void *)ExplosionHuge_boom,
 };
+static const As3GcRef ExplosionHuge_gcRefs[] = {
+	{(uint16_t)offsetof(ExplosionHuge, velocity), 0},
+	{(uint16_t)offsetof(ExplosionHuge, acceleration), 0},
+	{(uint16_t)offsetof(ExplosionHuge, drag), 0},
+	{(uint16_t)offsetof(ExplosionHuge, maxVelocity), 0},
+	{(uint16_t)offsetof(ExplosionHuge, origin), 0},
+	{(uint16_t)offsetof(ExplosionHuge, scrollFactor), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _point), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _rect), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _flashPoint), 0},
+	{(uint16_t)offsetof(ExplosionHuge, colHullX), 0},
+	{(uint16_t)offsetof(ExplosionHuge, colHullY), 0},
+	{(uint16_t)offsetof(ExplosionHuge, colVector), 0},
+	{(uint16_t)offsetof(ExplosionHuge, colOffsets), 0},
+	{(uint16_t)offsetof(ExplosionHuge, offset), 0},
+	{(uint16_t)offsetof(ExplosionHuge, scale), 0},
+	{(uint16_t)offsetof(ExplosionHuge, blend), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _animations), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _curAnim), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _callback), 1},
+	{(uint16_t)offsetof(ExplosionHuge, _flashRect), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _flashRect2), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _flashPointZero), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _pixels), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _framePixels), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _ct), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _mtx), 0},
+	{(uint16_t)offsetof(ExplosionHuge, _bbb), 0},
+};
 const As3Class ExplosionHuge_class = {
 	"ExplosionHuge", &Explosion_class, (void *(*)(void))ExplosionHuge_new,
 	.gvt = &ExplosionHuge_gvt,
+	.gcRefs = ExplosionHuge_gcRefs,
+	.gcRefCount = 27,
 };
 
 ExplosionHuge *ExplosionHuge_new(void)
 {
 	if (!ExplosionHuge_inited)
 		ExplosionHuge_static_init();
-	ExplosionHuge *self = as3_alloc_obj(sizeof *self);
+	ExplosionHuge *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExplosionHuge_class;
 	self->x = NAN;
 	self->y = NAN;

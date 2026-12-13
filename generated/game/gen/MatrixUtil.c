@@ -12,13 +12,15 @@ Point *MatrixUtil_staticPoint;
 
 const As3Class MatrixUtil_class = {
 	"MatrixUtil", NULL, (void *(*)(void))MatrixUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MatrixUtil *MatrixUtil_new(void)
 {
 	if (!MatrixUtil_inited)
 		MatrixUtil_static_init();
-	MatrixUtil *self = as3_alloc_obj(sizeof *self);
+	MatrixUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MatrixUtil_class;
 	MatrixUtil_ctor(self);
 	return self;

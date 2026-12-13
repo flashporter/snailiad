@@ -23,16 +23,39 @@ static const GameVT PauseLayer_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef PauseLayer_gcRefs[] = {
+	{(uint16_t)offsetof(PauseLayer, velocity), 0},
+	{(uint16_t)offsetof(PauseLayer, acceleration), 0},
+	{(uint16_t)offsetof(PauseLayer, drag), 0},
+	{(uint16_t)offsetof(PauseLayer, maxVelocity), 0},
+	{(uint16_t)offsetof(PauseLayer, origin), 0},
+	{(uint16_t)offsetof(PauseLayer, scrollFactor), 0},
+	{(uint16_t)offsetof(PauseLayer, _point), 0},
+	{(uint16_t)offsetof(PauseLayer, _rect), 0},
+	{(uint16_t)offsetof(PauseLayer, _flashPoint), 0},
+	{(uint16_t)offsetof(PauseLayer, colHullX), 0},
+	{(uint16_t)offsetof(PauseLayer, colHullY), 0},
+	{(uint16_t)offsetof(PauseLayer, colVector), 0},
+	{(uint16_t)offsetof(PauseLayer, colOffsets), 0},
+	{(uint16_t)offsetof(PauseLayer, members), 0},
+	{(uint16_t)offsetof(PauseLayer, _last), 0},
+	{(uint16_t)offsetof(PauseLayer, _sortIndex), 0},
+	{(uint16_t)offsetof(PauseLayer, pauseText), 0},
+	{(uint16_t)offsetof(PauseLayer, bg1), 0},
+	{(uint16_t)offsetof(PauseLayer, bg2), 0},
+};
 const As3Class PauseLayer_class = {
 	"PauseLayer", &FlxGroup_class, (void *(*)(void))PauseLayer_new,
 	.gvt = &PauseLayer_gvt,
+	.gcRefs = PauseLayer_gcRefs,
+	.gcRefCount = 19,
 };
 
 PauseLayer *PauseLayer_new(void)
 {
 	if (!PauseLayer_inited)
 		PauseLayer_static_init();
-	PauseLayer *self = as3_alloc_obj(sizeof *self);
+	PauseLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PauseLayer_class;
 	self->x = NAN;
 	self->y = NAN;

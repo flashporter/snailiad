@@ -6,13 +6,15 @@ Any Singleton_classMap = {.tag = ANY_T_NULL};
 
 const As3Class Singleton_class = {
 	"Singleton", NULL, (void *(*)(void))Singleton_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Singleton *Singleton_new(void)
 {
 	if (!Singleton_inited)
 		Singleton_static_init();
-	Singleton *self = as3_alloc_obj(sizeof *self);
+	Singleton *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Singleton_class;
 	Singleton_ctor(self);
 	return self;

@@ -449,13 +449,15 @@ int32_t CheckBool__globalHashIndex = (-1);
 
 const As3Class CheckBool_class = {
 	"CheckBool", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 CheckBool *CheckBool_new(bool param1)
 {
 	if (!CheckBool_inited)
 		CheckBool_static_init();
-	CheckBool *self = as3_alloc_obj(sizeof *self);
+	CheckBool *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CheckBool_class;
 	CheckBool_ctor(self, param1);
 	return self;

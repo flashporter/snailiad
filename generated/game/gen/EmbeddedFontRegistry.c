@@ -20,16 +20,21 @@ static const GameVT EmbeddedFontRegistry_gvt = {
 	.IEmbeddedFontRegistry_getFonts = (void *)EmbeddedFontRegistry_getFonts,
 	.IEmbeddedFontRegistry_getFontStyle = (void *)EmbeddedFontRegistry_getFontStyle,
 };
+static const As3GcRef EmbeddedFontRegistry_gcRefs[] = {
+	{(uint16_t)offsetof(EmbeddedFontRegistry, _resourceManager), 0},
+};
 const As3Class EmbeddedFontRegistry_class = {
 	"EmbeddedFontRegistry", NULL, (void *(*)(void))EmbeddedFontRegistry_new,
 	.gvt = &EmbeddedFontRegistry_gvt,
+	.gcRefs = EmbeddedFontRegistry_gcRefs,
+	.gcRefCount = 1,
 };
 
 EmbeddedFontRegistry *EmbeddedFontRegistry_new(void)
 {
 	if (!EmbeddedFontRegistry_inited)
 		EmbeddedFontRegistry_static_init();
-	EmbeddedFontRegistry *self = as3_alloc_obj(sizeof *self);
+	EmbeddedFontRegistry *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EmbeddedFontRegistry_class;
 	EmbeddedFontRegistry_ctor(self);
 	return self;

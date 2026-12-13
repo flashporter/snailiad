@@ -27,16 +27,47 @@ static const GameVT Step_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Step_gcRefs[] = {
+	{(uint16_t)offsetof(Step, velocity), 0},
+	{(uint16_t)offsetof(Step, acceleration), 0},
+	{(uint16_t)offsetof(Step, drag), 0},
+	{(uint16_t)offsetof(Step, maxVelocity), 0},
+	{(uint16_t)offsetof(Step, origin), 0},
+	{(uint16_t)offsetof(Step, scrollFactor), 0},
+	{(uint16_t)offsetof(Step, _point), 0},
+	{(uint16_t)offsetof(Step, _rect), 0},
+	{(uint16_t)offsetof(Step, _flashPoint), 0},
+	{(uint16_t)offsetof(Step, colHullX), 0},
+	{(uint16_t)offsetof(Step, colHullY), 0},
+	{(uint16_t)offsetof(Step, colVector), 0},
+	{(uint16_t)offsetof(Step, colOffsets), 0},
+	{(uint16_t)offsetof(Step, offset), 0},
+	{(uint16_t)offsetof(Step, scale), 0},
+	{(uint16_t)offsetof(Step, blend), 0},
+	{(uint16_t)offsetof(Step, _animations), 0},
+	{(uint16_t)offsetof(Step, _curAnim), 0},
+	{(uint16_t)offsetof(Step, _callback), 1},
+	{(uint16_t)offsetof(Step, _flashRect), 0},
+	{(uint16_t)offsetof(Step, _flashRect2), 0},
+	{(uint16_t)offsetof(Step, _flashPointZero), 0},
+	{(uint16_t)offsetof(Step, _pixels), 0},
+	{(uint16_t)offsetof(Step, _framePixels), 0},
+	{(uint16_t)offsetof(Step, _ct), 0},
+	{(uint16_t)offsetof(Step, _mtx), 0},
+	{(uint16_t)offsetof(Step, _bbb), 0},
+};
 const As3Class Step_class = {
 	"Step", &Item_class, NULL,
 	.gvt = &Step_gvt,
+	.gcRefs = Step_gcRefs,
+	.gcRefCount = 27,
 };
 
 Step *Step_new(int32_t param1, int32_t param2, int32_t param3)
 {
 	if (!Step_inited)
 		Step_static_init();
-	Step *self = as3_alloc_obj(sizeof *self);
+	Step *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Step_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -50,6 +50,8 @@ static const GameVT Art_Dialogue_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Dialogue_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Dialogue__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Dialogue__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Dialogue_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Dialogue, _listeners), 1},
+	{(uint16_t)offsetof(Art_Dialogue, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Dialogue, name), 0},
+	{(uint16_t)offsetof(Art_Dialogue, _mask), 0},
+	{(uint16_t)offsetof(Art_Dialogue, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Dialogue, _parent), 0},
+	{(uint16_t)offsetof(Art_Dialogue, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Dialogue, blendMode), 0},
+	{(uint16_t)offsetof(Art_Dialogue, filters), 0},
+	{(uint16_t)offsetof(Art_Dialogue, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Dialogue, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Dialogue, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Dialogue, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Dialogue, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Dialogue, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Dialogue, _ct), 0},
+	{(uint16_t)offsetof(Art_Dialogue, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Dialogue, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Dialogue, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Dialogue, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Dialogue, _layoutDirection), 0},
+};
 const As3Class Art_Dialogue_class = {
 	"Art_Dialogue", &BitmapAsset_class, (void *(*)(void))Art_Dialogue_new,
 	.gvt = &Art_Dialogue_gvt,
+	.gcRefs = Art_Dialogue_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Dialogue *Art_Dialogue_new(void)
 {
 	if (!Art_Dialogue_inited)
 		Art_Dialogue_static_init();
-	Art_Dialogue *self = as3_alloc_obj(sizeof *self);
+	Art_Dialogue *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Dialogue_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

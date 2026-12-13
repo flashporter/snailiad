@@ -14,13 +14,15 @@ As3Dict *UIDUtil_uidDictionary;
 
 const As3Class UIDUtil_class = {
 	"UIDUtil", NULL, (void *(*)(void))UIDUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 UIDUtil *UIDUtil_new(void)
 {
 	if (!UIDUtil_inited)
 		UIDUtil_static_init();
-	UIDUtil *self = as3_alloc_obj(sizeof *self);
+	UIDUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &UIDUtil_class;
 	UIDUtil_ctor(self);
 	return self;

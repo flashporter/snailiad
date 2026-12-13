@@ -32,16 +32,47 @@ static const GameVT EnemyBulletSpikeBall_gvt = {
 	.EnemyBullet_hitPlayer = (void *)EnemyBulletSpikeBall_hitPlayer,
 	.EnemyBullet_collideTerrain = (void *)EnemyBulletSpikeBall_collideTerrain,
 };
+static const As3GcRef EnemyBulletSpikeBall_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, velocity), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, drag), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, origin), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _point), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _rect), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, colVector), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, offset), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, scale), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, blend), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _animations), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _callback), 1},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _ct), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBulletSpikeBall, _bbb), 0},
+};
 const As3Class EnemyBulletSpikeBall_class = {
 	"EnemyBulletSpikeBall", &EnemyBullet_class, (void *(*)(void))EnemyBulletSpikeBall_new,
 	.gvt = &EnemyBulletSpikeBall_gvt,
+	.gcRefs = EnemyBulletSpikeBall_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBulletSpikeBall *EnemyBulletSpikeBall_new(void)
 {
 	if (!EnemyBulletSpikeBall_inited)
 		EnemyBulletSpikeBall_static_init();
-	EnemyBulletSpikeBall *self = as3_alloc_obj(sizeof *self);
+	EnemyBulletSpikeBall *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBulletSpikeBall_class;
 	self->x = NAN;
 	self->y = NAN;

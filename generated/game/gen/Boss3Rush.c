@@ -80,16 +80,50 @@ static const GameVT Boss3Rush_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss3Rush_gcRefs[] = {
+	{(uint16_t)offsetof(Boss3Rush, velocity), 0},
+	{(uint16_t)offsetof(Boss3Rush, acceleration), 0},
+	{(uint16_t)offsetof(Boss3Rush, drag), 0},
+	{(uint16_t)offsetof(Boss3Rush, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss3Rush, origin), 0},
+	{(uint16_t)offsetof(Boss3Rush, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss3Rush, _point), 0},
+	{(uint16_t)offsetof(Boss3Rush, _rect), 0},
+	{(uint16_t)offsetof(Boss3Rush, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss3Rush, colHullX), 0},
+	{(uint16_t)offsetof(Boss3Rush, colHullY), 0},
+	{(uint16_t)offsetof(Boss3Rush, colVector), 0},
+	{(uint16_t)offsetof(Boss3Rush, colOffsets), 0},
+	{(uint16_t)offsetof(Boss3Rush, offset), 0},
+	{(uint16_t)offsetof(Boss3Rush, scale), 0},
+	{(uint16_t)offsetof(Boss3Rush, blend), 0},
+	{(uint16_t)offsetof(Boss3Rush, _animations), 0},
+	{(uint16_t)offsetof(Boss3Rush, _curAnim), 0},
+	{(uint16_t)offsetof(Boss3Rush, _callback), 1},
+	{(uint16_t)offsetof(Boss3Rush, _flashRect), 0},
+	{(uint16_t)offsetof(Boss3Rush, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss3Rush, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss3Rush, _pixels), 0},
+	{(uint16_t)offsetof(Boss3Rush, _framePixels), 0},
+	{(uint16_t)offsetof(Boss3Rush, _ct), 0},
+	{(uint16_t)offsetof(Boss3Rush, _mtx), 0},
+	{(uint16_t)offsetof(Boss3Rush, _bbb), 0},
+	{(uint16_t)offsetof(Boss3Rush, _shields), 0},
+	{(uint16_t)offsetof(Boss3Rush, _spawn), 0},
+	{(uint16_t)offsetof(Boss3Rush, _lastAnim), 0},
+};
 const As3Class Boss3Rush_class = {
 	"Boss3Rush", &Boss_class, NULL,
 	.gvt = &Boss3Rush_gvt,
+	.gcRefs = Boss3Rush_gcRefs,
+	.gcRefCount = 30,
 };
 
 Boss3Rush *Boss3Rush_new(int32_t param1, int32_t param2)
 {
 	if (!Boss3Rush_inited)
 		Boss3Rush_static_init();
-	Boss3Rush *self = as3_alloc_obj(sizeof *self);
+	Boss3Rush *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss3Rush_class;
 	self->x = NAN;
 	self->y = NAN;

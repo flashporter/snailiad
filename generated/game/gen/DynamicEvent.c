@@ -6,14 +6,22 @@ const char *DynamicEvent_VERSION = "4.1.0.16076";
 static const GameVT DynamicEvent_gvt = {
 	.Event_clone = (void *)DynamicEvent_clone,
 };
+static const As3GcRef DynamicEvent_gcRefs[] = {
+	{(uint16_t)offsetof(DynamicEvent, _dyn), 0},
+	{(uint16_t)offsetof(DynamicEvent, type), 0},
+	{(uint16_t)offsetof(DynamicEvent, target), 1},
+	{(uint16_t)offsetof(DynamicEvent, currentTarget), 1},
+};
 const As3Class DynamicEvent_class = {
 	"DynamicEvent", &Event_class, NULL,
 	.gvt = &DynamicEvent_gvt,
+	.gcRefs = DynamicEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 DynamicEvent *DynamicEvent_new(const char *param1, bool param2, bool param3)
 {
-	DynamicEvent *self = as3_alloc_obj(sizeof *self);
+	DynamicEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DynamicEvent_class;
 	Event_fields((Event *)self);
 	DynamicEvent_ctor(self, param1, param2, param3);

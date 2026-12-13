@@ -67,14 +67,23 @@ static const GameVT ResourceManagerImpl_gvt = {
 	.IResourceManager_installCompiledResourceBundles = (void *)ResourceManagerImpl_installCompiledResourceBundles,
 	.IResourceManager_initializeLocaleChain = (void *)ResourceManagerImpl_initializeLocaleChain,
 };
+static const As3GcRef ResourceManagerImpl_gcRefs[] = {
+	{(uint16_t)offsetof(ResourceManagerImpl, _listeners), 1},
+	{(uint16_t)offsetof(ResourceManagerImpl, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ResourceManagerImpl, localeMap), 1},
+	{(uint16_t)offsetof(ResourceManagerImpl, resourceModules), 1},
+	{(uint16_t)offsetof(ResourceManagerImpl, _localeChain), 0},
+};
 const As3Class ResourceManagerImpl_class = {
 	"ResourceManagerImpl", &EventDispatcher_class, (void *(*)(void))ResourceManagerImpl_new,
 	.gvt = &ResourceManagerImpl_gvt,
+	.gcRefs = ResourceManagerImpl_gcRefs,
+	.gcRefCount = 5,
 };
 
 ResourceManagerImpl *ResourceManagerImpl_new(void)
 {
-	ResourceManagerImpl *self = as3_alloc_obj(sizeof *self);
+	ResourceManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->initializedForNonFrameworkApp = false;

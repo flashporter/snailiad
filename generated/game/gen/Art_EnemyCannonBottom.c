@@ -50,6 +50,8 @@ static const GameVT Art_EnemyCannonBottom_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyCannonBottom_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyCannonBottom__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyCannonBottom__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyCannonBottom_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, name), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonBottom, _layoutDirection), 0},
+};
 const As3Class Art_EnemyCannonBottom_class = {
 	"Art_EnemyCannonBottom", &BitmapAsset_class, (void *(*)(void))Art_EnemyCannonBottom_new,
 	.gvt = &Art_EnemyCannonBottom_gvt,
+	.gcRefs = Art_EnemyCannonBottom_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyCannonBottom *Art_EnemyCannonBottom_new(void)
 {
 	if (!Art_EnemyCannonBottom_inited)
 		Art_EnemyCannonBottom_static_init();
-	Art_EnemyCannonBottom *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyCannonBottom *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyCannonBottom_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -63,14 +63,29 @@ static const GameVT TweenEffectInstance_gvt = {
 	.IEffectInstance_finishEffect = (void *)EffectInstance_finishEffect,
 	.IEffectInstance_finishRepeat = (void *)EffectInstance_finishRepeat,
 };
+static const As3GcRef TweenEffectInstance_gcRefs[] = {
+	{(uint16_t)offsetof(TweenEffectInstance, _listeners), 1},
+	{(uint16_t)offsetof(TweenEffectInstance, _dispatchTarget), 1},
+	{(uint16_t)offsetof(TweenEffectInstance, delayTimer), 0},
+	{(uint16_t)offsetof(TweenEffectInstance, parentCompositeEffectInstance), 0},
+	{(uint16_t)offsetof(TweenEffectInstance, _effect), 0},
+	{(uint16_t)offsetof(TweenEffectInstance, _effectTargetHost), 0},
+	{(uint16_t)offsetof(TweenEffectInstance, _propertyChanges), 0},
+	{(uint16_t)offsetof(TweenEffectInstance, _target), 1},
+	{(uint16_t)offsetof(TweenEffectInstance, _triggerEvent), 0},
+	{(uint16_t)offsetof(TweenEffectInstance, easingFunction), 1},
+	{(uint16_t)offsetof(TweenEffectInstance, tween), 0},
+};
 const As3Class TweenEffectInstance_class = {
 	"TweenEffectInstance", &EffectInstance_class, NULL,
 	.gvt = &TweenEffectInstance_gvt,
+	.gcRefs = TweenEffectInstance_gcRefs,
+	.gcRefCount = 11,
 };
 
 TweenEffectInstance *TweenEffectInstance_new(Any param1)
 {
-	TweenEffectInstance *self = as3_alloc_obj(sizeof *self);
+	TweenEffectInstance *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TweenEffectInstance_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->delayStartTime = 0;

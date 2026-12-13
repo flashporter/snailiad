@@ -7,11 +7,13 @@ const char *ResourceManager_VERSION = "4.1.0.16076";
 
 const As3Class ResourceManager_class = {
 	"ResourceManager", NULL, (void *(*)(void))ResourceManager_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ResourceManager *ResourceManager_new(void)
 {
-	ResourceManager *self = as3_alloc_obj(sizeof *self);
+	ResourceManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceManager_class;
 	ResourceManager_ctor(self);
 	return self;

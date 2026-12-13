@@ -35,16 +35,48 @@ static const GameVT EnemyCannonTop_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyCannonTop_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyCannonTop, velocity), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, acceleration), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, drag), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, origin), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _point), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _rect), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, colHullX), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, colHullY), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, colVector), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, offset), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, scale), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, blend), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _animations), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _callback), 1},
+	{(uint16_t)offsetof(EnemyCannonTop, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _pixels), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _ct), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _mtx), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, _bbb), 0},
+	{(uint16_t)offsetof(EnemyCannonTop, actualCannon), 0},
+};
 const As3Class EnemyCannonTop_class = {
 	"EnemyCannonTop", &Enemy_class, NULL,
 	.gvt = &EnemyCannonTop_gvt,
+	.gcRefs = EnemyCannonTop_gcRefs,
+	.gcRefCount = 28,
 };
 
 EnemyCannonTop *EnemyCannonTop_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyCannonTop_inited)
 		EnemyCannonTop_static_init();
-	EnemyCannonTop *self = as3_alloc_obj(sizeof *self);
+	EnemyCannonTop *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyCannonTop_class;
 	self->x = NAN;
 	self->y = NAN;

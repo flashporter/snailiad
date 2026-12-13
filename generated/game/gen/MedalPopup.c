@@ -43,6 +43,8 @@ static const GameVT MedalPopup_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -87,16 +89,57 @@ static const GameVT MedalPopup_gvt = {
 	.DisplayObject_get_filters = (void *)MedalPopup__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)MedalPopup__DisplayObject_get_scrollRect,
 };
+static const As3GcRef MedalPopup_gcRefs[] = {
+	{(uint16_t)offsetof(MedalPopup, _dyn), 0},
+	{(uint16_t)offsetof(MedalPopup, _listeners), 1},
+	{(uint16_t)offsetof(MedalPopup, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MedalPopup, name), 0},
+	{(uint16_t)offsetof(MedalPopup, _mask), 0},
+	{(uint16_t)offsetof(MedalPopup, _maskOwner), 0},
+	{(uint16_t)offsetof(MedalPopup, _parent), 0},
+	{(uint16_t)offsetof(MedalPopup, loadedBy), 0},
+	{(uint16_t)offsetof(MedalPopup, blendMode), 0},
+	{(uint16_t)offsetof(MedalPopup, filters), 0},
+	{(uint16_t)offsetof(MedalPopup, scrollRect), 0},
+	{(uint16_t)offsetof(MedalPopup, opaqueBackground), 1},
+	{(uint16_t)offsetof(MedalPopup, accessibilityProperties), 1},
+	{(uint16_t)offsetof(MedalPopup, scale9Grid), 0},
+	{(uint16_t)offsetof(MedalPopup, _cacheBd), 0},
+	{(uint16_t)offsetof(MedalPopup, _cacheM), 0},
+	{(uint16_t)offsetof(MedalPopup, _ct), 0},
+	{(uint16_t)offsetof(MedalPopup, focusRect), 1},
+	{(uint16_t)offsetof(MedalPopup, contextMenu), 1},
+	{(uint16_t)offsetof(MedalPopup, _children), 0},
+	{(uint16_t)offsetof(MedalPopup, hitArea), 0},
+	{(uint16_t)offsetof(MedalPopup, soundTransform), 1},
+	{(uint16_t)offsetof(MedalPopup, _graphics), 0},
+	{(uint16_t)offsetof(MedalPopup, _swfShow), 1},
+	{(uint16_t)offsetof(MedalPopup, _swfDraw), 1},
+	{(uint16_t)offsetof(MedalPopup, _labelNames), 0},
+	{(uint16_t)offsetof(MedalPopup, _labelFrames), 0},
+	{(uint16_t)offsetof(MedalPopup, _scripts), 1},
+	{(uint16_t)offsetof(MedalPopup, currentScene), 1},
+	{(uint16_t)offsetof(MedalPopup, scenes), 0},
+	{(uint16_t)offsetof(MedalPopup, medalNameText), 0},
+	{(uint16_t)offsetof(MedalPopup, medalValueText), 0},
+	{(uint16_t)offsetof(MedalPopup, medalContainer), 0},
+	{(uint16_t)offsetof(MedalPopup, _medal), 0},
+	{(uint16_t)offsetof(MedalPopup, _medalIcon), 0},
+	{(uint16_t)offsetof(MedalPopup, _medalQueue), 0},
+	{(uint16_t)offsetof(MedalPopup, _popDelay), 0},
+};
 const As3Class MedalPopup_class = {
 	"MedalPopup", &MovieClip_class, (void *(*)(void))MedalPopup_new,
 	.gvt = &MedalPopup_gvt,
+	.gcRefs = MedalPopup_gcRefs,
+	.gcRefCount = 37,
 };
 
 MedalPopup *MedalPopup_new(void)
 {
 	if (!MedalPopup_inited)
 		MedalPopup_static_init();
-	MedalPopup *self = as3_alloc_obj(sizeof *self);
+	MedalPopup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MedalPopup_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

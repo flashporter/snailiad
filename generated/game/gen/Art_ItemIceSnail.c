@@ -50,6 +50,8 @@ static const GameVT Art_ItemIceSnail_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ItemIceSnail_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ItemIceSnail__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ItemIceSnail__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ItemIceSnail_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ItemIceSnail, _listeners), 1},
+	{(uint16_t)offsetof(Art_ItemIceSnail, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ItemIceSnail, name), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, _mask), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, _parent), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, blendMode), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, filters), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ItemIceSnail, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ItemIceSnail, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, _ct), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ItemIceSnail, _layoutDirection), 0},
+};
 const As3Class Art_ItemIceSnail_class = {
 	"Art_ItemIceSnail", &BitmapAsset_class, (void *(*)(void))Art_ItemIceSnail_new,
 	.gvt = &Art_ItemIceSnail_gvt,
+	.gcRefs = Art_ItemIceSnail_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ItemIceSnail *Art_ItemIceSnail_new(void)
 {
 	if (!Art_ItemIceSnail_inited)
 		Art_ItemIceSnail_static_init();
-	Art_ItemIceSnail *self = as3_alloc_obj(sizeof *self);
+	Art_ItemIceSnail *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ItemIceSnail_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

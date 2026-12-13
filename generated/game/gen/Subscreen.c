@@ -65,16 +65,45 @@ static const GameVT Subscreen_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef Subscreen_gcRefs[] = {
+	{(uint16_t)offsetof(Subscreen, velocity), 0},
+	{(uint16_t)offsetof(Subscreen, acceleration), 0},
+	{(uint16_t)offsetof(Subscreen, drag), 0},
+	{(uint16_t)offsetof(Subscreen, maxVelocity), 0},
+	{(uint16_t)offsetof(Subscreen, origin), 0},
+	{(uint16_t)offsetof(Subscreen, scrollFactor), 0},
+	{(uint16_t)offsetof(Subscreen, _point), 0},
+	{(uint16_t)offsetof(Subscreen, _rect), 0},
+	{(uint16_t)offsetof(Subscreen, _flashPoint), 0},
+	{(uint16_t)offsetof(Subscreen, colHullX), 0},
+	{(uint16_t)offsetof(Subscreen, colHullY), 0},
+	{(uint16_t)offsetof(Subscreen, colVector), 0},
+	{(uint16_t)offsetof(Subscreen, colOffsets), 0},
+	{(uint16_t)offsetof(Subscreen, members), 0},
+	{(uint16_t)offsetof(Subscreen, _last), 0},
+	{(uint16_t)offsetof(Subscreen, _sortIndex), 0},
+	{(uint16_t)offsetof(Subscreen, panel), 0},
+	{(uint16_t)offsetof(Subscreen, bg), 0},
+	{(uint16_t)offsetof(Subscreen, texts), 0},
+	{(uint16_t)offsetof(Subscreen, textY), 0},
+	{(uint16_t)offsetof(Subscreen, helixSprite), 0},
+	{(uint16_t)offsetof(Subscreen, helixText), 0},
+	{(uint16_t)offsetof(Subscreen, weaponText), 0},
+	{(uint16_t)offsetof(Subscreen, tabText), 0},
+	{(uint16_t)offsetof(Subscreen, escText), 0},
+};
 const As3Class Subscreen_class = {
 	"Subscreen", &FlxGroup_class, (void *(*)(void))Subscreen_new,
 	.gvt = &Subscreen_gvt,
+	.gcRefs = Subscreen_gcRefs,
+	.gcRefCount = 25,
 };
 
 Subscreen *Subscreen_new(void)
 {
 	if (!Subscreen_inited)
 		Subscreen_static_init();
-	Subscreen *self = as3_alloc_obj(sizeof *self);
+	Subscreen *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Subscreen_class;
 	self->x = NAN;
 	self->y = NAN;

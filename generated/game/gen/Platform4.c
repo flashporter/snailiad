@@ -35,16 +35,47 @@ static const GameVT Platform4_gvt = {
 	.Item_triggerAi1 = (void *)Platform4_triggerAi1,
 	.Item_triggerAi2 = (void *)Platform4_triggerAi2,
 };
+static const As3GcRef Platform4_gcRefs[] = {
+	{(uint16_t)offsetof(Platform4, velocity), 0},
+	{(uint16_t)offsetof(Platform4, acceleration), 0},
+	{(uint16_t)offsetof(Platform4, drag), 0},
+	{(uint16_t)offsetof(Platform4, maxVelocity), 0},
+	{(uint16_t)offsetof(Platform4, origin), 0},
+	{(uint16_t)offsetof(Platform4, scrollFactor), 0},
+	{(uint16_t)offsetof(Platform4, _point), 0},
+	{(uint16_t)offsetof(Platform4, _rect), 0},
+	{(uint16_t)offsetof(Platform4, _flashPoint), 0},
+	{(uint16_t)offsetof(Platform4, colHullX), 0},
+	{(uint16_t)offsetof(Platform4, colHullY), 0},
+	{(uint16_t)offsetof(Platform4, colVector), 0},
+	{(uint16_t)offsetof(Platform4, colOffsets), 0},
+	{(uint16_t)offsetof(Platform4, offset), 0},
+	{(uint16_t)offsetof(Platform4, scale), 0},
+	{(uint16_t)offsetof(Platform4, blend), 0},
+	{(uint16_t)offsetof(Platform4, _animations), 0},
+	{(uint16_t)offsetof(Platform4, _curAnim), 0},
+	{(uint16_t)offsetof(Platform4, _callback), 1},
+	{(uint16_t)offsetof(Platform4, _flashRect), 0},
+	{(uint16_t)offsetof(Platform4, _flashRect2), 0},
+	{(uint16_t)offsetof(Platform4, _flashPointZero), 0},
+	{(uint16_t)offsetof(Platform4, _pixels), 0},
+	{(uint16_t)offsetof(Platform4, _framePixels), 0},
+	{(uint16_t)offsetof(Platform4, _ct), 0},
+	{(uint16_t)offsetof(Platform4, _mtx), 0},
+	{(uint16_t)offsetof(Platform4, _bbb), 0},
+};
 const As3Class Platform4_class = {
 	"Platform4", &Item_class, NULL,
 	.gvt = &Platform4_gvt,
+	.gcRefs = Platform4_gcRefs,
+	.gcRefCount = 27,
 };
 
 Platform4 *Platform4_new(int32_t param1, int32_t param2)
 {
 	if (!Platform4_inited)
 		Platform4_static_init();
-	Platform4 *self = as3_alloc_obj(sizeof *self);
+	Platform4 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Platform4_class;
 	self->x = NAN;
 	self->y = NAN;

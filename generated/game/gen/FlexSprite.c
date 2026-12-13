@@ -42,6 +42,8 @@ static const GameVT FlexSprite_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -86,16 +88,42 @@ static const GameVT FlexSprite_gvt = {
 	.DisplayObject_get_filters = (void *)FlexSprite__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlexSprite__DisplayObject_get_scrollRect,
 };
+static const As3GcRef FlexSprite_gcRefs[] = {
+	{(uint16_t)offsetof(FlexSprite, _listeners), 1},
+	{(uint16_t)offsetof(FlexSprite, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlexSprite, name), 0},
+	{(uint16_t)offsetof(FlexSprite, _mask), 0},
+	{(uint16_t)offsetof(FlexSprite, _maskOwner), 0},
+	{(uint16_t)offsetof(FlexSprite, _parent), 0},
+	{(uint16_t)offsetof(FlexSprite, loadedBy), 0},
+	{(uint16_t)offsetof(FlexSprite, blendMode), 0},
+	{(uint16_t)offsetof(FlexSprite, filters), 0},
+	{(uint16_t)offsetof(FlexSprite, scrollRect), 0},
+	{(uint16_t)offsetof(FlexSprite, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlexSprite, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlexSprite, scale9Grid), 0},
+	{(uint16_t)offsetof(FlexSprite, _cacheBd), 0},
+	{(uint16_t)offsetof(FlexSprite, _cacheM), 0},
+	{(uint16_t)offsetof(FlexSprite, _ct), 0},
+	{(uint16_t)offsetof(FlexSprite, focusRect), 1},
+	{(uint16_t)offsetof(FlexSprite, contextMenu), 1},
+	{(uint16_t)offsetof(FlexSprite, _children), 0},
+	{(uint16_t)offsetof(FlexSprite, hitArea), 0},
+	{(uint16_t)offsetof(FlexSprite, soundTransform), 1},
+	{(uint16_t)offsetof(FlexSprite, _graphics), 0},
+};
 const As3Class FlexSprite_class = {
 	"FlexSprite", &Sprite_class, (void *(*)(void))FlexSprite_new,
 	.gvt = &FlexSprite_gvt,
+	.gcRefs = FlexSprite_gcRefs,
+	.gcRefCount = 22,
 };
 
 FlexSprite *FlexSprite_new(void)
 {
 	if (!FlexSprite_inited)
 		FlexSprite_static_init();
-	FlexSprite *self = as3_alloc_obj(sizeof *self);
+	FlexSprite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlexSprite_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -33,16 +33,47 @@ static const GameVT Boss2RushFoot_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss2RushFoot_gcRefs[] = {
+	{(uint16_t)offsetof(Boss2RushFoot, velocity), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, acceleration), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, drag), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, origin), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _point), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _rect), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, colHullX), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, colHullY), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, colVector), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, colOffsets), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, offset), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, scale), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, blend), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _animations), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _curAnim), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _callback), 1},
+	{(uint16_t)offsetof(Boss2RushFoot, _flashRect), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _pixels), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _framePixels), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _ct), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _mtx), 0},
+	{(uint16_t)offsetof(Boss2RushFoot, _bbb), 0},
+};
 const As3Class Boss2RushFoot_class = {
 	"Boss2RushFoot", &Enemy_class, NULL,
 	.gvt = &Boss2RushFoot_gvt,
+	.gcRefs = Boss2RushFoot_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss2RushFoot *Boss2RushFoot_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!Boss2RushFoot_inited)
 		Boss2RushFoot_static_init();
-	Boss2RushFoot *self = as3_alloc_obj(sizeof *self);
+	Boss2RushFoot *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss2RushFoot_class;
 	self->x = NAN;
 	self->y = NAN;

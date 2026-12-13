@@ -1,13 +1,21 @@
 /* mx/utils/DescribeTypeCacheRecord.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef DescribeTypeCacheRecord_gcRefs[] = {
+	{(uint16_t)offsetof(DescribeTypeCacheRecord, _dyn), 0},
+	{(uint16_t)offsetof(DescribeTypeCacheRecord, cache), 1},
+	{(uint16_t)offsetof(DescribeTypeCacheRecord, typeDescription), 0},
+	{(uint16_t)offsetof(DescribeTypeCacheRecord, typeName), 0},
+};
 const As3Class DescribeTypeCacheRecord_class = {
 	"DescribeTypeCacheRecord", NULL, (void *(*)(void))DescribeTypeCacheRecord_new,
+	.gcRefs = DescribeTypeCacheRecord_gcRefs,
+	.gcRefCount = 4,
 };
 
 DescribeTypeCacheRecord *DescribeTypeCacheRecord_new(void)
 {
-	DescribeTypeCacheRecord *self = as3_alloc_obj(sizeof *self);
+	DescribeTypeCacheRecord *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DescribeTypeCacheRecord_class;
 	DescribeTypeCacheRecord_ctor(self);
 	return self;

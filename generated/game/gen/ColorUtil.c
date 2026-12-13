@@ -5,11 +5,13 @@ const char *ColorUtil_VERSION = "4.1.0.16076";
 
 const As3Class ColorUtil_class = {
 	"ColorUtil", NULL, (void *(*)(void))ColorUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ColorUtil *ColorUtil_new(void)
 {
-	ColorUtil *self = as3_alloc_obj(sizeof *self);
+	ColorUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ColorUtil_class;
 	ColorUtil_ctor(self);
 	return self;

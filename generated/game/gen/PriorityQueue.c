@@ -24,13 +24,18 @@ static As3DynSite _dx20; /* a dynamic access's site */
 
 const char *PriorityQueue_VERSION = "4.1.0.16076";
 
+static const As3GcRef PriorityQueue_gcRefs[] = {
+	{(uint16_t)offsetof(PriorityQueue, arrayOfDictionaries), 0},
+};
 const As3Class PriorityQueue_class = {
 	"PriorityQueue", NULL, (void *(*)(void))PriorityQueue_new,
+	.gcRefs = PriorityQueue_gcRefs,
+	.gcRefCount = 1,
 };
 
 PriorityQueue *PriorityQueue_new(void)
 {
-	PriorityQueue *self = as3_alloc_obj(sizeof *self);
+	PriorityQueue *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PriorityQueue_class;
 	self->minPriority = 0;
 	self->maxPriority = (-1);

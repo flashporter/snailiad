@@ -23,16 +23,37 @@ static const GameVT StarLayer_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef StarLayer_gcRefs[] = {
+	{(uint16_t)offsetof(StarLayer, velocity), 0},
+	{(uint16_t)offsetof(StarLayer, acceleration), 0},
+	{(uint16_t)offsetof(StarLayer, drag), 0},
+	{(uint16_t)offsetof(StarLayer, maxVelocity), 0},
+	{(uint16_t)offsetof(StarLayer, origin), 0},
+	{(uint16_t)offsetof(StarLayer, scrollFactor), 0},
+	{(uint16_t)offsetof(StarLayer, _point), 0},
+	{(uint16_t)offsetof(StarLayer, _rect), 0},
+	{(uint16_t)offsetof(StarLayer, _flashPoint), 0},
+	{(uint16_t)offsetof(StarLayer, colHullX), 0},
+	{(uint16_t)offsetof(StarLayer, colHullY), 0},
+	{(uint16_t)offsetof(StarLayer, colVector), 0},
+	{(uint16_t)offsetof(StarLayer, colOffsets), 0},
+	{(uint16_t)offsetof(StarLayer, members), 0},
+	{(uint16_t)offsetof(StarLayer, _last), 0},
+	{(uint16_t)offsetof(StarLayer, _sortIndex), 0},
+	{(uint16_t)offsetof(StarLayer, stars), 0},
+};
 const As3Class StarLayer_class = {
 	"StarLayer", &FlxGroup_class, (void *(*)(void))StarLayer_new,
 	.gvt = &StarLayer_gvt,
+	.gcRefs = StarLayer_gcRefs,
+	.gcRefCount = 17,
 };
 
 StarLayer *StarLayer_new(void)
 {
 	if (!StarLayer_inited)
 		StarLayer_static_init();
-	StarLayer *self = as3_alloc_obj(sizeof *self);
+	StarLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StarLayer_class;
 	self->x = NAN;
 	self->y = NAN;

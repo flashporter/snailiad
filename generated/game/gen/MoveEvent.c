@@ -7,14 +7,21 @@ const char *MoveEvent_MOVE = "move";
 static const GameVT MoveEvent_gvt = {
 	.Event_clone = (void *)MoveEvent_clone,
 };
+static const As3GcRef MoveEvent_gcRefs[] = {
+	{(uint16_t)offsetof(MoveEvent, type), 0},
+	{(uint16_t)offsetof(MoveEvent, target), 1},
+	{(uint16_t)offsetof(MoveEvent, currentTarget), 1},
+};
 const As3Class MoveEvent_class = {
 	"MoveEvent", &Event_class, NULL,
 	.gvt = &MoveEvent_gvt,
+	.gcRefs = MoveEvent_gcRefs,
+	.gcRefCount = 3,
 };
 
 MoveEvent *MoveEvent_new(const char *param1, bool param2, bool param3, Number param4, Number param5)
 {
-	MoveEvent *self = as3_alloc_obj(sizeof *self);
+	MoveEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MoveEvent_class;
 	Event_fields((Event *)self);
 	self->oldX = NAN;

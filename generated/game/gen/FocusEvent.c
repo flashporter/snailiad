@@ -9,14 +9,22 @@ const char *FocusEvent_MOUSE_FOCUS_CHANGE = "mouseFocusChange";
 static const GameVT FocusEvent_gvt = {
 	.Event_clone = (void *)FocusEvent_clone,
 };
+static const As3GcRef FocusEvent_gcRefs[] = {
+	{(uint16_t)offsetof(FocusEvent, type), 0},
+	{(uint16_t)offsetof(FocusEvent, target), 1},
+	{(uint16_t)offsetof(FocusEvent, currentTarget), 1},
+	{(uint16_t)offsetof(FocusEvent, relatedObject), 1},
+};
 const As3Class FocusEvent_class = {
 	"FocusEvent", &Event_class, NULL,
 	.gvt = &FocusEvent_gvt,
+	.gcRefs = FocusEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 FocusEvent *FocusEvent_new(const char *type, bool bubbles, bool cancelable, Any relatedObject, bool shiftKey, uint32_t keyCode)
 {
-	FocusEvent *self = as3_alloc_obj(sizeof *self);
+	FocusEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FocusEvent_class;
 	Event_fields((Event *)self);
 	FocusEvent_fields((FocusEvent *)self);

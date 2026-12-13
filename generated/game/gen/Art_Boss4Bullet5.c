@@ -50,6 +50,8 @@ static const GameVT Art_Boss4Bullet5_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Boss4Bullet5_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Boss4Bullet5__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Boss4Bullet5__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Boss4Bullet5_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _listeners), 1},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, name), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _mask), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _parent), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, blendMode), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, filters), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _ct), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _layoutDirection), 0},
+};
 const As3Class Art_Boss4Bullet5_class = {
 	"Art_Boss4Bullet5", &BitmapAsset_class, (void *(*)(void))Art_Boss4Bullet5_new,
 	.gvt = &Art_Boss4Bullet5_gvt,
+	.gcRefs = Art_Boss4Bullet5_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Boss4Bullet5 *Art_Boss4Bullet5_new(void)
 {
 	if (!Art_Boss4Bullet5_inited)
 		Art_Boss4Bullet5_static_init();
-	Art_Boss4Bullet5 *self = as3_alloc_obj(sizeof *self);
+	Art_Boss4Bullet5 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Boss4Bullet5_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

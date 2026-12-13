@@ -49,16 +49,47 @@ static const GameVT EnemySpider2_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemySpider2_gcRefs[] = {
+	{(uint16_t)offsetof(EnemySpider2, velocity), 0},
+	{(uint16_t)offsetof(EnemySpider2, acceleration), 0},
+	{(uint16_t)offsetof(EnemySpider2, drag), 0},
+	{(uint16_t)offsetof(EnemySpider2, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemySpider2, origin), 0},
+	{(uint16_t)offsetof(EnemySpider2, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemySpider2, _point), 0},
+	{(uint16_t)offsetof(EnemySpider2, _rect), 0},
+	{(uint16_t)offsetof(EnemySpider2, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemySpider2, colHullX), 0},
+	{(uint16_t)offsetof(EnemySpider2, colHullY), 0},
+	{(uint16_t)offsetof(EnemySpider2, colVector), 0},
+	{(uint16_t)offsetof(EnemySpider2, colOffsets), 0},
+	{(uint16_t)offsetof(EnemySpider2, offset), 0},
+	{(uint16_t)offsetof(EnemySpider2, scale), 0},
+	{(uint16_t)offsetof(EnemySpider2, blend), 0},
+	{(uint16_t)offsetof(EnemySpider2, _animations), 0},
+	{(uint16_t)offsetof(EnemySpider2, _curAnim), 0},
+	{(uint16_t)offsetof(EnemySpider2, _callback), 1},
+	{(uint16_t)offsetof(EnemySpider2, _flashRect), 0},
+	{(uint16_t)offsetof(EnemySpider2, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemySpider2, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemySpider2, _pixels), 0},
+	{(uint16_t)offsetof(EnemySpider2, _framePixels), 0},
+	{(uint16_t)offsetof(EnemySpider2, _ct), 0},
+	{(uint16_t)offsetof(EnemySpider2, _mtx), 0},
+	{(uint16_t)offsetof(EnemySpider2, _bbb), 0},
+};
 const As3Class EnemySpider2_class = {
 	"EnemySpider2", &Enemy_class, NULL,
 	.gvt = &EnemySpider2_gvt,
+	.gcRefs = EnemySpider2_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemySpider2 *EnemySpider2_new(int32_t param1, int32_t param2)
 {
 	if (!EnemySpider2_inited)
 		EnemySpider2_static_init();
-	EnemySpider2 *self = as3_alloc_obj(sizeof *self);
+	EnemySpider2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemySpider2_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -41,16 +41,47 @@ static const GameVT EnemyFireball_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyFireball_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyFireball, velocity), 0},
+	{(uint16_t)offsetof(EnemyFireball, acceleration), 0},
+	{(uint16_t)offsetof(EnemyFireball, drag), 0},
+	{(uint16_t)offsetof(EnemyFireball, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyFireball, origin), 0},
+	{(uint16_t)offsetof(EnemyFireball, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyFireball, _point), 0},
+	{(uint16_t)offsetof(EnemyFireball, _rect), 0},
+	{(uint16_t)offsetof(EnemyFireball, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyFireball, colHullX), 0},
+	{(uint16_t)offsetof(EnemyFireball, colHullY), 0},
+	{(uint16_t)offsetof(EnemyFireball, colVector), 0},
+	{(uint16_t)offsetof(EnemyFireball, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyFireball, offset), 0},
+	{(uint16_t)offsetof(EnemyFireball, scale), 0},
+	{(uint16_t)offsetof(EnemyFireball, blend), 0},
+	{(uint16_t)offsetof(EnemyFireball, _animations), 0},
+	{(uint16_t)offsetof(EnemyFireball, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyFireball, _callback), 1},
+	{(uint16_t)offsetof(EnemyFireball, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyFireball, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyFireball, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyFireball, _pixels), 0},
+	{(uint16_t)offsetof(EnemyFireball, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyFireball, _ct), 0},
+	{(uint16_t)offsetof(EnemyFireball, _mtx), 0},
+	{(uint16_t)offsetof(EnemyFireball, _bbb), 0},
+};
 const As3Class EnemyFireball_class = {
 	"EnemyFireball", &Enemy_class, NULL,
 	.gvt = &EnemyFireball_gvt,
+	.gcRefs = EnemyFireball_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyFireball *EnemyFireball_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!EnemyFireball_inited)
 		EnemyFireball_static_init();
-	EnemyFireball *self = as3_alloc_obj(sizeof *self);
+	EnemyFireball *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyFireball_class;
 	self->x = NAN;
 	self->y = NAN;

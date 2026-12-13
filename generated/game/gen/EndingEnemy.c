@@ -89,16 +89,47 @@ static const GameVT EndingEnemy_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef EndingEnemy_gcRefs[] = {
+	{(uint16_t)offsetof(EndingEnemy, velocity), 0},
+	{(uint16_t)offsetof(EndingEnemy, acceleration), 0},
+	{(uint16_t)offsetof(EndingEnemy, drag), 0},
+	{(uint16_t)offsetof(EndingEnemy, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingEnemy, origin), 0},
+	{(uint16_t)offsetof(EndingEnemy, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingEnemy, _point), 0},
+	{(uint16_t)offsetof(EndingEnemy, _rect), 0},
+	{(uint16_t)offsetof(EndingEnemy, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingEnemy, colHullX), 0},
+	{(uint16_t)offsetof(EndingEnemy, colHullY), 0},
+	{(uint16_t)offsetof(EndingEnemy, colVector), 0},
+	{(uint16_t)offsetof(EndingEnemy, colOffsets), 0},
+	{(uint16_t)offsetof(EndingEnemy, offset), 0},
+	{(uint16_t)offsetof(EndingEnemy, scale), 0},
+	{(uint16_t)offsetof(EndingEnemy, blend), 0},
+	{(uint16_t)offsetof(EndingEnemy, _animations), 0},
+	{(uint16_t)offsetof(EndingEnemy, _curAnim), 0},
+	{(uint16_t)offsetof(EndingEnemy, _callback), 1},
+	{(uint16_t)offsetof(EndingEnemy, _flashRect), 0},
+	{(uint16_t)offsetof(EndingEnemy, _flashRect2), 0},
+	{(uint16_t)offsetof(EndingEnemy, _flashPointZero), 0},
+	{(uint16_t)offsetof(EndingEnemy, _pixels), 0},
+	{(uint16_t)offsetof(EndingEnemy, _framePixels), 0},
+	{(uint16_t)offsetof(EndingEnemy, _ct), 0},
+	{(uint16_t)offsetof(EndingEnemy, _mtx), 0},
+	{(uint16_t)offsetof(EndingEnemy, _bbb), 0},
+};
 const As3Class EndingEnemy_class = {
 	"EndingEnemy", &FlxSprite_class, NULL,
 	.gvt = &EndingEnemy_gvt,
+	.gcRefs = EndingEnemy_gcRefs,
+	.gcRefCount = 27,
 };
 
 EndingEnemy *EndingEnemy_new(int32_t param1, int32_t param2, int32_t param3)
 {
 	if (!EndingEnemy_inited)
 		EndingEnemy_static_init();
-	EndingEnemy *self = as3_alloc_obj(sizeof *self);
+	EndingEnemy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingEnemy_class;
 	self->x = NAN;
 	self->y = NAN;

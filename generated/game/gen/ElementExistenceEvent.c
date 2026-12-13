@@ -8,14 +8,22 @@ const char *ElementExistenceEvent_ELEMENT_REMOVE = "elementRemove";
 static const GameVT ElementExistenceEvent_gvt = {
 	.Event_clone = (void *)ElementExistenceEvent_clone,
 };
+static const As3GcRef ElementExistenceEvent_gcRefs[] = {
+	{(uint16_t)offsetof(ElementExistenceEvent, type), 0},
+	{(uint16_t)offsetof(ElementExistenceEvent, target), 1},
+	{(uint16_t)offsetof(ElementExistenceEvent, currentTarget), 1},
+	{(uint16_t)offsetof(ElementExistenceEvent, element), 0},
+};
 const As3Class ElementExistenceEvent_class = {
 	"ElementExistenceEvent", &Event_class, NULL,
 	.gvt = &ElementExistenceEvent_gvt,
+	.gcRefs = ElementExistenceEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 ElementExistenceEvent *ElementExistenceEvent_new(const char *param1, bool param2, bool param3, void *param4, int32_t param5)
 {
-	ElementExistenceEvent *self = as3_alloc_obj(sizeof *self);
+	ElementExistenceEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ElementExistenceEvent_class;
 	Event_fields((Event *)self);
 	ElementExistenceEvent_ctor(self, param1, param2, param3, param4, param5);

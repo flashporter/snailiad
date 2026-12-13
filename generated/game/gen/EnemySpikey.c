@@ -42,16 +42,47 @@ static const GameVT EnemySpikey_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemySpikey_gcRefs[] = {
+	{(uint16_t)offsetof(EnemySpikey, velocity), 0},
+	{(uint16_t)offsetof(EnemySpikey, acceleration), 0},
+	{(uint16_t)offsetof(EnemySpikey, drag), 0},
+	{(uint16_t)offsetof(EnemySpikey, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemySpikey, origin), 0},
+	{(uint16_t)offsetof(EnemySpikey, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemySpikey, _point), 0},
+	{(uint16_t)offsetof(EnemySpikey, _rect), 0},
+	{(uint16_t)offsetof(EnemySpikey, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemySpikey, colHullX), 0},
+	{(uint16_t)offsetof(EnemySpikey, colHullY), 0},
+	{(uint16_t)offsetof(EnemySpikey, colVector), 0},
+	{(uint16_t)offsetof(EnemySpikey, colOffsets), 0},
+	{(uint16_t)offsetof(EnemySpikey, offset), 0},
+	{(uint16_t)offsetof(EnemySpikey, scale), 0},
+	{(uint16_t)offsetof(EnemySpikey, blend), 0},
+	{(uint16_t)offsetof(EnemySpikey, _animations), 0},
+	{(uint16_t)offsetof(EnemySpikey, _curAnim), 0},
+	{(uint16_t)offsetof(EnemySpikey, _callback), 1},
+	{(uint16_t)offsetof(EnemySpikey, _flashRect), 0},
+	{(uint16_t)offsetof(EnemySpikey, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemySpikey, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemySpikey, _pixels), 0},
+	{(uint16_t)offsetof(EnemySpikey, _framePixels), 0},
+	{(uint16_t)offsetof(EnemySpikey, _ct), 0},
+	{(uint16_t)offsetof(EnemySpikey, _mtx), 0},
+	{(uint16_t)offsetof(EnemySpikey, _bbb), 0},
+};
 const As3Class EnemySpikey_class = {
 	"EnemySpikey", &Enemy_class, NULL,
 	.gvt = &EnemySpikey_gvt,
+	.gcRefs = EnemySpikey_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemySpikey *EnemySpikey_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!EnemySpikey_inited)
 		EnemySpikey_static_init();
-	EnemySpikey *self = as3_alloc_obj(sizeof *self);
+	EnemySpikey *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemySpikey_class;
 	self->x = NAN;
 	self->y = NAN;

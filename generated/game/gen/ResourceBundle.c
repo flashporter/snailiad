@@ -10,14 +10,21 @@ static const GameVT ResourceBundle_gvt = {
 	.IResourceBundle_get_content = (void *)ResourceBundle_get_content,
 	.IResourceBundle_get_locale = (void *)ResourceBundle_get_locale,
 };
+static const As3GcRef ResourceBundle_gcRefs[] = {
+	{(uint16_t)offsetof(ResourceBundle, _bundleName), 0},
+	{(uint16_t)offsetof(ResourceBundle, _content), 1},
+	{(uint16_t)offsetof(ResourceBundle, _locale), 0},
+};
 const As3Class ResourceBundle_class = {
 	"ResourceBundle", NULL, NULL,
 	.gvt = &ResourceBundle_gvt,
+	.gcRefs = ResourceBundle_gcRefs,
+	.gcRefCount = 3,
 };
 
 ResourceBundle *ResourceBundle_new(const char *param1, const char *param2)
 {
-	ResourceBundle *self = as3_alloc_obj(sizeof *self);
+	ResourceBundle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceBundle_class;
 	ResourceBundle_ctor(self, param1, param2);
 	return self;

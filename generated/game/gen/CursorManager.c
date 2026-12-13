@@ -8,11 +8,13 @@ int32_t CursorManager_NO_CURSOR = 0;
 
 const As3Class CursorManager_class = {
 	"CursorManager", NULL, (void *(*)(void))CursorManager_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 CursorManager *CursorManager_new(void)
 {
-	CursorManager *self = as3_alloc_obj(sizeof *self);
+	CursorManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CursorManager_class;
 	CursorManager_ctor(self);
 	return self;

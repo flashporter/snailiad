@@ -32,16 +32,47 @@ static const GameVT EnemyBulletDonut_gvt = {
 	.EnemyBullet_hitPlayer = (void *)EnemyBulletDonut_hitPlayer,
 	.EnemyBullet_collideTerrain = (void *)EnemyBulletDonut_collideTerrain,
 };
+static const As3GcRef EnemyBulletDonut_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBulletDonut, velocity), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, drag), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, origin), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _point), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _rect), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, colVector), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, offset), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, scale), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, blend), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _animations), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _callback), 1},
+	{(uint16_t)offsetof(EnemyBulletDonut, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _ct), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBulletDonut, _bbb), 0},
+};
 const As3Class EnemyBulletDonut_class = {
 	"EnemyBulletDonut", &EnemyBullet_class, (void *(*)(void))EnemyBulletDonut_new,
 	.gvt = &EnemyBulletDonut_gvt,
+	.gcRefs = EnemyBulletDonut_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBulletDonut *EnemyBulletDonut_new(void)
 {
 	if (!EnemyBulletDonut_inited)
 		EnemyBulletDonut_static_init();
-	EnemyBulletDonut *self = as3_alloc_obj(sizeof *self);
+	EnemyBulletDonut *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBulletDonut_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -50,6 +50,8 @@ static const GameVT FlxMouse_ImgDefaultCursor_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT FlxMouse_ImgDefaultCursor_gvt = {
 	.DisplayObject_get_filters = (void *)FlxMouse_ImgDefaultCursor__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlxMouse_ImgDefaultCursor__DisplayObject_get_scrollRect,
 };
+static const As3GcRef FlxMouse_ImgDefaultCursor_gcRefs[] = {
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _listeners), 1},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, name), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _mask), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _parent), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, loadedBy), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, blendMode), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, filters), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, scrollRect), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _cacheM), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _ct), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, bitmapData), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, pixelSnapping), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, layoutFeatures), 0},
+	{(uint16_t)offsetof(FlxMouse_ImgDefaultCursor, _layoutDirection), 0},
+};
 const As3Class FlxMouse_ImgDefaultCursor_class = {
 	"FlxMouse_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))FlxMouse_ImgDefaultCursor_new,
 	.gvt = &FlxMouse_ImgDefaultCursor_gvt,
+	.gcRefs = FlxMouse_ImgDefaultCursor_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxMouse_ImgDefaultCursor *FlxMouse_ImgDefaultCursor_new(void)
 {
 	if (!FlxMouse_ImgDefaultCursor_inited)
 		FlxMouse_ImgDefaultCursor_static_init();
-	FlxMouse_ImgDefaultCursor *self = as3_alloc_obj(sizeof *self);
+	FlxMouse_ImgDefaultCursor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxMouse_ImgDefaultCursor_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

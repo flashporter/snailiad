@@ -13,16 +13,25 @@ static const GameVT Sfx_OpenDoor_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_OpenDoor_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_OpenDoor, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_OpenDoor, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_OpenDoor, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_OpenDoor, url), 0},
+	{(uint16_t)offsetof(Sfx_OpenDoor, id3), 1},
+};
 const As3Class Sfx_OpenDoor_class = {
 	"Sfx_OpenDoor", &SoundAsset_class, (void *(*)(void))Sfx_OpenDoor_new,
 	.gvt = &Sfx_OpenDoor_gvt,
+	.gcRefs = Sfx_OpenDoor_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_OpenDoor *Sfx_OpenDoor_new(void)
 {
 	if (!Sfx_OpenDoor_inited)
 		Sfx_OpenDoor_static_init();
-	Sfx_OpenDoor *self = as3_alloc_obj(sizeof *self);
+	Sfx_OpenDoor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_OpenDoor_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

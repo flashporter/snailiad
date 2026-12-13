@@ -36,16 +36,47 @@ static const GameVT EnemyKurage_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyKurage_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyKurage, velocity), 0},
+	{(uint16_t)offsetof(EnemyKurage, acceleration), 0},
+	{(uint16_t)offsetof(EnemyKurage, drag), 0},
+	{(uint16_t)offsetof(EnemyKurage, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyKurage, origin), 0},
+	{(uint16_t)offsetof(EnemyKurage, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyKurage, _point), 0},
+	{(uint16_t)offsetof(EnemyKurage, _rect), 0},
+	{(uint16_t)offsetof(EnemyKurage, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyKurage, colHullX), 0},
+	{(uint16_t)offsetof(EnemyKurage, colHullY), 0},
+	{(uint16_t)offsetof(EnemyKurage, colVector), 0},
+	{(uint16_t)offsetof(EnemyKurage, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyKurage, offset), 0},
+	{(uint16_t)offsetof(EnemyKurage, scale), 0},
+	{(uint16_t)offsetof(EnemyKurage, blend), 0},
+	{(uint16_t)offsetof(EnemyKurage, _animations), 0},
+	{(uint16_t)offsetof(EnemyKurage, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyKurage, _callback), 1},
+	{(uint16_t)offsetof(EnemyKurage, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyKurage, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyKurage, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyKurage, _pixels), 0},
+	{(uint16_t)offsetof(EnemyKurage, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyKurage, _ct), 0},
+	{(uint16_t)offsetof(EnemyKurage, _mtx), 0},
+	{(uint16_t)offsetof(EnemyKurage, _bbb), 0},
+};
 const As3Class EnemyKurage_class = {
 	"EnemyKurage", &Enemy_class, NULL,
 	.gvt = &EnemyKurage_gvt,
+	.gcRefs = EnemyKurage_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyKurage *EnemyKurage_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyKurage_inited)
 		EnemyKurage_static_init();
-	EnemyKurage *self = as3_alloc_obj(sizeof *self);
+	EnemyKurage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyKurage_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -24,16 +24,48 @@ static const GameVT ItemRateHud_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef ItemRateHud_gcRefs[] = {
+	{(uint16_t)offsetof(ItemRateHud, velocity), 0},
+	{(uint16_t)offsetof(ItemRateHud, acceleration), 0},
+	{(uint16_t)offsetof(ItemRateHud, drag), 0},
+	{(uint16_t)offsetof(ItemRateHud, maxVelocity), 0},
+	{(uint16_t)offsetof(ItemRateHud, origin), 0},
+	{(uint16_t)offsetof(ItemRateHud, scrollFactor), 0},
+	{(uint16_t)offsetof(ItemRateHud, _point), 0},
+	{(uint16_t)offsetof(ItemRateHud, _rect), 0},
+	{(uint16_t)offsetof(ItemRateHud, _flashPoint), 0},
+	{(uint16_t)offsetof(ItemRateHud, colHullX), 0},
+	{(uint16_t)offsetof(ItemRateHud, colHullY), 0},
+	{(uint16_t)offsetof(ItemRateHud, colVector), 0},
+	{(uint16_t)offsetof(ItemRateHud, colOffsets), 0},
+	{(uint16_t)offsetof(ItemRateHud, offset), 0},
+	{(uint16_t)offsetof(ItemRateHud, scale), 0},
+	{(uint16_t)offsetof(ItemRateHud, blend), 0},
+	{(uint16_t)offsetof(ItemRateHud, _animations), 0},
+	{(uint16_t)offsetof(ItemRateHud, _curAnim), 0},
+	{(uint16_t)offsetof(ItemRateHud, _callback), 1},
+	{(uint16_t)offsetof(ItemRateHud, _flashRect), 0},
+	{(uint16_t)offsetof(ItemRateHud, _flashRect2), 0},
+	{(uint16_t)offsetof(ItemRateHud, _flashPointZero), 0},
+	{(uint16_t)offsetof(ItemRateHud, _pixels), 0},
+	{(uint16_t)offsetof(ItemRateHud, _framePixels), 0},
+	{(uint16_t)offsetof(ItemRateHud, _ct), 0},
+	{(uint16_t)offsetof(ItemRateHud, _mtx), 0},
+	{(uint16_t)offsetof(ItemRateHud, _bbb), 0},
+	{(uint16_t)offsetof(ItemRateHud, _tf), 0},
+};
 const As3Class ItemRateHud_class = {
 	"ItemRateHud", &FlxText_class, (void *(*)(void))ItemRateHud_new,
 	.gvt = &ItemRateHud_gvt,
+	.gcRefs = ItemRateHud_gcRefs,
+	.gcRefCount = 28,
 };
 
 ItemRateHud *ItemRateHud_new(void)
 {
 	if (!ItemRateHud_inited)
 		ItemRateHud_static_init();
-	ItemRateHud *self = as3_alloc_obj(sizeof *self);
+	ItemRateHud *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ItemRateHud_class;
 	self->x = NAN;
 	self->y = NAN;

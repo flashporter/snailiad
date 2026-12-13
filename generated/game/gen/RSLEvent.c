@@ -9,14 +9,24 @@ const char *RSLEvent_RSL_PROGRESS = "rslProgress";
 static const GameVT RSLEvent_gvt = {
 	.Event_clone = (void *)RSLEvent_clone,
 };
+static const As3GcRef RSLEvent_gcRefs[] = {
+	{(uint16_t)offsetof(RSLEvent, type), 0},
+	{(uint16_t)offsetof(RSLEvent, target), 1},
+	{(uint16_t)offsetof(RSLEvent, currentTarget), 1},
+	{(uint16_t)offsetof(RSLEvent, errorText), 0},
+	{(uint16_t)offsetof(RSLEvent, loaderInfo), 0},
+	{(uint16_t)offsetof(RSLEvent, url), 0},
+};
 const As3Class RSLEvent_class = {
 	"RSLEvent", &ProgressEvent_class, NULL,
 	.gvt = &RSLEvent_gvt,
+	.gcRefs = RSLEvent_gcRefs,
+	.gcRefCount = 6,
 };
 
 RSLEvent *RSLEvent_new(const char *param1, bool param2, bool param3, int32_t param4, int32_t param5, int32_t param6, int32_t param7, URLRequest *param8, const char *param9, bool param10)
 {
-	RSLEvent *self = as3_alloc_obj(sizeof *self);
+	RSLEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &RSLEvent_class;
 	Event_fields((Event *)self);
 	ProgressEvent_fields((ProgressEvent *)self);

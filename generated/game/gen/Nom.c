@@ -30,16 +30,47 @@ static const GameVT Nom_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Nom_gcRefs[] = {
+	{(uint16_t)offsetof(Nom, velocity), 0},
+	{(uint16_t)offsetof(Nom, acceleration), 0},
+	{(uint16_t)offsetof(Nom, drag), 0},
+	{(uint16_t)offsetof(Nom, maxVelocity), 0},
+	{(uint16_t)offsetof(Nom, origin), 0},
+	{(uint16_t)offsetof(Nom, scrollFactor), 0},
+	{(uint16_t)offsetof(Nom, _point), 0},
+	{(uint16_t)offsetof(Nom, _rect), 0},
+	{(uint16_t)offsetof(Nom, _flashPoint), 0},
+	{(uint16_t)offsetof(Nom, colHullX), 0},
+	{(uint16_t)offsetof(Nom, colHullY), 0},
+	{(uint16_t)offsetof(Nom, colVector), 0},
+	{(uint16_t)offsetof(Nom, colOffsets), 0},
+	{(uint16_t)offsetof(Nom, offset), 0},
+	{(uint16_t)offsetof(Nom, scale), 0},
+	{(uint16_t)offsetof(Nom, blend), 0},
+	{(uint16_t)offsetof(Nom, _animations), 0},
+	{(uint16_t)offsetof(Nom, _curAnim), 0},
+	{(uint16_t)offsetof(Nom, _callback), 1},
+	{(uint16_t)offsetof(Nom, _flashRect), 0},
+	{(uint16_t)offsetof(Nom, _flashRect2), 0},
+	{(uint16_t)offsetof(Nom, _flashPointZero), 0},
+	{(uint16_t)offsetof(Nom, _pixels), 0},
+	{(uint16_t)offsetof(Nom, _framePixels), 0},
+	{(uint16_t)offsetof(Nom, _ct), 0},
+	{(uint16_t)offsetof(Nom, _mtx), 0},
+	{(uint16_t)offsetof(Nom, _bbb), 0},
+};
 const As3Class Nom_class = {
 	"Nom", &FlxSprite_class, NULL,
 	.gvt = &Nom_gvt,
+	.gcRefs = Nom_gcRefs,
+	.gcRefCount = 27,
 };
 
 Nom *Nom_new(int32_t param1, int32_t param2)
 {
 	if (!Nom_inited)
 		Nom_static_init();
-	Nom *self = as3_alloc_obj(sizeof *self);
+	Nom *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Nom_class;
 	self->x = NAN;
 	self->y = NAN;

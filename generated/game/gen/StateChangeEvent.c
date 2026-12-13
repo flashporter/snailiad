@@ -8,14 +8,23 @@ const char *StateChangeEvent_CURRENT_STATE_CHANGING = "currentStateChanging";
 static const GameVT StateChangeEvent_gvt = {
 	.Event_clone = (void *)StateChangeEvent_clone,
 };
+static const As3GcRef StateChangeEvent_gcRefs[] = {
+	{(uint16_t)offsetof(StateChangeEvent, type), 0},
+	{(uint16_t)offsetof(StateChangeEvent, target), 1},
+	{(uint16_t)offsetof(StateChangeEvent, currentTarget), 1},
+	{(uint16_t)offsetof(StateChangeEvent, newState), 0},
+	{(uint16_t)offsetof(StateChangeEvent, oldState), 0},
+};
 const As3Class StateChangeEvent_class = {
 	"StateChangeEvent", &Event_class, NULL,
 	.gvt = &StateChangeEvent_gvt,
+	.gcRefs = StateChangeEvent_gcRefs,
+	.gcRefCount = 5,
 };
 
 StateChangeEvent *StateChangeEvent_new(const char *param1, bool param2, bool param3, const char *param4, const char *param5)
 {
-	StateChangeEvent *self = as3_alloc_obj(sizeof *self);
+	StateChangeEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StateChangeEvent_class;
 	Event_fields((Event *)self);
 	StateChangeEvent_ctor(self, param1, param2, param3, param4, param5);

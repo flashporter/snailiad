@@ -31,16 +31,48 @@ static const GameVT ItemName_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef ItemName_gcRefs[] = {
+	{(uint16_t)offsetof(ItemName, velocity), 0},
+	{(uint16_t)offsetof(ItemName, acceleration), 0},
+	{(uint16_t)offsetof(ItemName, drag), 0},
+	{(uint16_t)offsetof(ItemName, maxVelocity), 0},
+	{(uint16_t)offsetof(ItemName, origin), 0},
+	{(uint16_t)offsetof(ItemName, scrollFactor), 0},
+	{(uint16_t)offsetof(ItemName, _point), 0},
+	{(uint16_t)offsetof(ItemName, _rect), 0},
+	{(uint16_t)offsetof(ItemName, _flashPoint), 0},
+	{(uint16_t)offsetof(ItemName, colHullX), 0},
+	{(uint16_t)offsetof(ItemName, colHullY), 0},
+	{(uint16_t)offsetof(ItemName, colVector), 0},
+	{(uint16_t)offsetof(ItemName, colOffsets), 0},
+	{(uint16_t)offsetof(ItemName, offset), 0},
+	{(uint16_t)offsetof(ItemName, scale), 0},
+	{(uint16_t)offsetof(ItemName, blend), 0},
+	{(uint16_t)offsetof(ItemName, _animations), 0},
+	{(uint16_t)offsetof(ItemName, _curAnim), 0},
+	{(uint16_t)offsetof(ItemName, _callback), 1},
+	{(uint16_t)offsetof(ItemName, _flashRect), 0},
+	{(uint16_t)offsetof(ItemName, _flashRect2), 0},
+	{(uint16_t)offsetof(ItemName, _flashPointZero), 0},
+	{(uint16_t)offsetof(ItemName, _pixels), 0},
+	{(uint16_t)offsetof(ItemName, _framePixels), 0},
+	{(uint16_t)offsetof(ItemName, _ct), 0},
+	{(uint16_t)offsetof(ItemName, _mtx), 0},
+	{(uint16_t)offsetof(ItemName, _bbb), 0},
+	{(uint16_t)offsetof(ItemName, _tf), 0},
+};
 const As3Class ItemName_class = {
 	"ItemName", &FlxText_class, (void *(*)(void))ItemName_new,
 	.gvt = &ItemName_gvt,
+	.gcRefs = ItemName_gcRefs,
+	.gcRefCount = 28,
 };
 
 ItemName *ItemName_new(void)
 {
 	if (!ItemName_inited)
 		ItemName_static_init();
-	ItemName *self = as3_alloc_obj(sizeof *self);
+	ItemName *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ItemName_class;
 	self->x = NAN;
 	self->y = NAN;

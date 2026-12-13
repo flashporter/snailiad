@@ -50,6 +50,8 @@ static const GameVT Art_Smoke_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Smoke_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Smoke__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Smoke__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Smoke_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Smoke, _listeners), 1},
+	{(uint16_t)offsetof(Art_Smoke, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Smoke, name), 0},
+	{(uint16_t)offsetof(Art_Smoke, _mask), 0},
+	{(uint16_t)offsetof(Art_Smoke, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Smoke, _parent), 0},
+	{(uint16_t)offsetof(Art_Smoke, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Smoke, blendMode), 0},
+	{(uint16_t)offsetof(Art_Smoke, filters), 0},
+	{(uint16_t)offsetof(Art_Smoke, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Smoke, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Smoke, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Smoke, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Smoke, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Smoke, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Smoke, _ct), 0},
+	{(uint16_t)offsetof(Art_Smoke, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Smoke, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Smoke, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Smoke, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Smoke, _layoutDirection), 0},
+};
 const As3Class Art_Smoke_class = {
 	"Art_Smoke", &BitmapAsset_class, (void *(*)(void))Art_Smoke_new,
 	.gvt = &Art_Smoke_gvt,
+	.gcRefs = Art_Smoke_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Smoke *Art_Smoke_new(void)
 {
 	if (!Art_Smoke_inited)
 		Art_Smoke_static_init();
-	Art_Smoke *self = as3_alloc_obj(sizeof *self);
+	Art_Smoke *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Smoke_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

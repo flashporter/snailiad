@@ -50,6 +50,8 @@ static const GameVT Art_ItemRapidFire_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ItemRapidFire_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ItemRapidFire__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ItemRapidFire__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ItemRapidFire_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ItemRapidFire, _listeners), 1},
+	{(uint16_t)offsetof(Art_ItemRapidFire, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ItemRapidFire, name), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, _mask), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, _parent), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, blendMode), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, filters), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ItemRapidFire, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ItemRapidFire, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, _ct), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ItemRapidFire, _layoutDirection), 0},
+};
 const As3Class Art_ItemRapidFire_class = {
 	"Art_ItemRapidFire", &BitmapAsset_class, (void *(*)(void))Art_ItemRapidFire_new,
 	.gvt = &Art_ItemRapidFire_gvt,
+	.gcRefs = Art_ItemRapidFire_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ItemRapidFire *Art_ItemRapidFire_new(void)
 {
 	if (!Art_ItemRapidFire_inited)
 		Art_ItemRapidFire_static_init();
-	Art_ItemRapidFire *self = as3_alloc_obj(sizeof *self);
+	Art_ItemRapidFire *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ItemRapidFire_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

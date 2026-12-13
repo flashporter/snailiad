@@ -50,6 +50,8 @@ static const GameVT Art_EnemyTallfish2_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyTallfish2_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyTallfish2__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyTallfish2__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyTallfish2_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, name), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish2, _layoutDirection), 0},
+};
 const As3Class Art_EnemyTallfish2_class = {
 	"Art_EnemyTallfish2", &BitmapAsset_class, (void *(*)(void))Art_EnemyTallfish2_new,
 	.gvt = &Art_EnemyTallfish2_gvt,
+	.gcRefs = Art_EnemyTallfish2_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyTallfish2 *Art_EnemyTallfish2_new(void)
 {
 	if (!Art_EnemyTallfish2_inited)
 		Art_EnemyTallfish2_static_init();
-	Art_EnemyTallfish2 *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyTallfish2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyTallfish2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

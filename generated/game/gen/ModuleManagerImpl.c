@@ -13,14 +13,21 @@ static const GameVT ModuleManagerImpl_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef ModuleManagerImpl_gcRefs[] = {
+	{(uint16_t)offsetof(ModuleManagerImpl, _listeners), 1},
+	{(uint16_t)offsetof(ModuleManagerImpl, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ModuleManagerImpl, moduleList), 1},
+};
 const As3Class ModuleManagerImpl_class = {
 	"ModuleManagerImpl", &EventDispatcher_class, (void *(*)(void))ModuleManagerImpl_new,
 	.gvt = &ModuleManagerImpl_gvt,
+	.gcRefs = ModuleManagerImpl_gcRefs,
+	.gcRefCount = 3,
 };
 
 ModuleManagerImpl *ModuleManagerImpl_new(void)
 {
-	ModuleManagerImpl *self = as3_alloc_obj(sizeof *self);
+	ModuleManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModuleManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	ModuleManagerImpl_ctor(self);

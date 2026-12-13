@@ -15,14 +15,22 @@ static const GameVT mx_geom_Transform_gvt = {
 	.Transform_get_concatenatedColorTransform = (void *)mx_geom_Transform_get_concatenatedColorTransform,
 	.Transform_get_pixelBounds = (void *)mx_geom_Transform_get_pixelBounds,
 };
+static const As3GcRef mx_geom_Transform_gcRefs[] = {
+	{(uint16_t)offsetof(mx_geom_Transform, _o), 0},
+	{(uint16_t)offsetof(mx_geom_Transform, _m3), 0},
+	{(uint16_t)offsetof(mx_geom_Transform, _pp), 0},
+	{(uint16_t)offsetof(mx_geom_Transform, _target), 0},
+};
 const As3Class mx_geom_Transform_class = {
 	"Transform", &Transform_class, NULL,
 	.gvt = &mx_geom_Transform_gvt,
+	.gcRefs = mx_geom_Transform_gcRefs,
+	.gcRefCount = 4,
 };
 
 mx_geom_Transform *mx_geom_Transform_new(DisplayObject *param1)
 {
-	mx_geom_Transform *self = as3_alloc_obj(sizeof *self);
+	mx_geom_Transform *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &mx_geom_Transform_class;
 	Transform_fields((Transform *)self);
 	self->applyColorTransformAlpha = false;

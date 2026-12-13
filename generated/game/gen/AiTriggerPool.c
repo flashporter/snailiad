@@ -24,16 +24,37 @@ static const GameVT AiTriggerPool_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef AiTriggerPool_gcRefs[] = {
+	{(uint16_t)offsetof(AiTriggerPool, velocity), 0},
+	{(uint16_t)offsetof(AiTriggerPool, acceleration), 0},
+	{(uint16_t)offsetof(AiTriggerPool, drag), 0},
+	{(uint16_t)offsetof(AiTriggerPool, maxVelocity), 0},
+	{(uint16_t)offsetof(AiTriggerPool, origin), 0},
+	{(uint16_t)offsetof(AiTriggerPool, scrollFactor), 0},
+	{(uint16_t)offsetof(AiTriggerPool, _point), 0},
+	{(uint16_t)offsetof(AiTriggerPool, _rect), 0},
+	{(uint16_t)offsetof(AiTriggerPool, _flashPoint), 0},
+	{(uint16_t)offsetof(AiTriggerPool, colHullX), 0},
+	{(uint16_t)offsetof(AiTriggerPool, colHullY), 0},
+	{(uint16_t)offsetof(AiTriggerPool, colVector), 0},
+	{(uint16_t)offsetof(AiTriggerPool, colOffsets), 0},
+	{(uint16_t)offsetof(AiTriggerPool, members), 0},
+	{(uint16_t)offsetof(AiTriggerPool, _last), 0},
+	{(uint16_t)offsetof(AiTriggerPool, _sortIndex), 0},
+	{(uint16_t)offsetof(AiTriggerPool, triggers), 0},
+};
 const As3Class AiTriggerPool_class = {
 	"AiTriggerPool", &FlxGroup_class, (void *(*)(void))AiTriggerPool_new,
 	.gvt = &AiTriggerPool_gvt,
+	.gcRefs = AiTriggerPool_gcRefs,
+	.gcRefCount = 17,
 };
 
 AiTriggerPool *AiTriggerPool_new(void)
 {
 	if (!AiTriggerPool_inited)
 		AiTriggerPool_static_init();
-	AiTriggerPool *self = as3_alloc_obj(sizeof *self);
+	AiTriggerPool *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AiTriggerPool_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -32,16 +32,47 @@ static const GameVT Devastator_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Devastator_gcRefs[] = {
+	{(uint16_t)offsetof(Devastator, velocity), 0},
+	{(uint16_t)offsetof(Devastator, acceleration), 0},
+	{(uint16_t)offsetof(Devastator, drag), 0},
+	{(uint16_t)offsetof(Devastator, maxVelocity), 0},
+	{(uint16_t)offsetof(Devastator, origin), 0},
+	{(uint16_t)offsetof(Devastator, scrollFactor), 0},
+	{(uint16_t)offsetof(Devastator, _point), 0},
+	{(uint16_t)offsetof(Devastator, _rect), 0},
+	{(uint16_t)offsetof(Devastator, _flashPoint), 0},
+	{(uint16_t)offsetof(Devastator, colHullX), 0},
+	{(uint16_t)offsetof(Devastator, colHullY), 0},
+	{(uint16_t)offsetof(Devastator, colVector), 0},
+	{(uint16_t)offsetof(Devastator, colOffsets), 0},
+	{(uint16_t)offsetof(Devastator, offset), 0},
+	{(uint16_t)offsetof(Devastator, scale), 0},
+	{(uint16_t)offsetof(Devastator, blend), 0},
+	{(uint16_t)offsetof(Devastator, _animations), 0},
+	{(uint16_t)offsetof(Devastator, _curAnim), 0},
+	{(uint16_t)offsetof(Devastator, _callback), 1},
+	{(uint16_t)offsetof(Devastator, _flashRect), 0},
+	{(uint16_t)offsetof(Devastator, _flashRect2), 0},
+	{(uint16_t)offsetof(Devastator, _flashPointZero), 0},
+	{(uint16_t)offsetof(Devastator, _pixels), 0},
+	{(uint16_t)offsetof(Devastator, _framePixels), 0},
+	{(uint16_t)offsetof(Devastator, _ct), 0},
+	{(uint16_t)offsetof(Devastator, _mtx), 0},
+	{(uint16_t)offsetof(Devastator, _bbb), 0},
+};
 const As3Class Devastator_class = {
 	"Devastator", &SuperUniqueItem_class, NULL,
 	.gvt = &Devastator_gvt,
+	.gcRefs = Devastator_gcRefs,
+	.gcRefCount = 27,
 };
 
 Devastator *Devastator_new(int32_t param1, int32_t param2)
 {
 	if (!Devastator_inited)
 		Devastator_static_init();
-	Devastator *self = as3_alloc_obj(sizeof *self);
+	Devastator *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Devastator_class;
 	self->x = NAN;
 	self->y = NAN;

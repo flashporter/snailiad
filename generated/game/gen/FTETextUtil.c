@@ -8,11 +8,13 @@ const char *FTETextUtil_VERSION = "4.1.0.16076";
 
 const As3Class FTETextUtil_class = {
 	"FTETextUtil", NULL, (void *(*)(void))FTETextUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FTETextUtil *FTETextUtil_new(void)
 {
-	FTETextUtil *self = as3_alloc_obj(sizeof *self);
+	FTETextUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FTETextUtil_class;
 	FTETextUtil_ctor(self);
 	return self;

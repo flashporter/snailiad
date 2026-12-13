@@ -3,11 +3,13 @@
 
 const As3Class BrokenBlock_class = {
 	"BrokenBlock", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 BrokenBlock *BrokenBlock_new(int32_t param1, int32_t param2, int32_t param3, int32_t param4)
 {
-	BrokenBlock *self = as3_alloc_obj(sizeof *self);
+	BrokenBlock *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BrokenBlock_class;
 	BrokenBlock_ctor(self, param1, param2, param3, param4);
 	return self;

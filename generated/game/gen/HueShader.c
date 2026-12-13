@@ -3,15 +3,22 @@
 
 const void *HueShader_ShaderClass_;
 
+static const As3GcRef HueShader_gcRefs[] = {
+	{(uint16_t)offsetof(HueShader, data), 0},
+	{(uint16_t)offsetof(HueShader, precisionHint), 0},
+	{(uint16_t)offsetof(HueShader, _byteCode), 0},
+};
 const As3Class HueShader_class = {
 	"HueShader", &Shader_class, (void *(*)(void))HueShader_new,
+	.gcRefs = HueShader_gcRefs,
+	.gcRefCount = 3,
 };
 
 HueShader *HueShader_new(void)
 {
 	if (!HueShader_inited)
 		HueShader_static_init();
-	HueShader *self = as3_alloc_obj(sizeof *self);
+	HueShader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HueShader_class;
 	Shader_fields((Shader *)self);
 	HueShader_ctor(self);

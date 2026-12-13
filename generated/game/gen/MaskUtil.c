@@ -5,11 +5,13 @@ const char *MaskUtil_VERSION = "4.1.0.16076";
 
 const As3Class MaskUtil_class = {
 	"MaskUtil", NULL, (void *(*)(void))MaskUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MaskUtil *MaskUtil_new(void)
 {
-	MaskUtil *self = as3_alloc_obj(sizeof *self);
+	MaskUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MaskUtil_class;
 	MaskUtil_ctor(self);
 	return self;

@@ -128,6 +128,8 @@ static const GameVT UITextField_gvt = {
 	.DisplayObject_set_width = (void *)UITextField_set_width,
 	.DisplayObject_get_height = (void *)TextField_get_height,
 	.DisplayObject_set_height = (void *)TextField_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -395,16 +397,62 @@ static const GameVT UITextField_gvt = {
 	.ISimpleStyleClient_styleChanged = (void *)UITextField_styleChanged,
 	.DisplayObject_get_scrollRect = (void *)UITextField__DisplayObject_get_scrollRect,
 };
+static const As3GcRef UITextField_gcRefs[] = {
+	{(uint16_t)offsetof(UITextField, _listeners), 1},
+	{(uint16_t)offsetof(UITextField, _dispatchTarget), 1},
+	{(uint16_t)offsetof(UITextField, name), 0},
+	{(uint16_t)offsetof(UITextField, _mask), 0},
+	{(uint16_t)offsetof(UITextField, _maskOwner), 0},
+	{(uint16_t)offsetof(UITextField, _parent), 0},
+	{(uint16_t)offsetof(UITextField, loadedBy), 0},
+	{(uint16_t)offsetof(UITextField, blendMode), 0},
+	{(uint16_t)offsetof(UITextField, filters), 0},
+	{(uint16_t)offsetof(UITextField, scrollRect), 0},
+	{(uint16_t)offsetof(UITextField, opaqueBackground), 1},
+	{(uint16_t)offsetof(UITextField, accessibilityProperties), 1},
+	{(uint16_t)offsetof(UITextField, scale9Grid), 0},
+	{(uint16_t)offsetof(UITextField, _cacheBd), 0},
+	{(uint16_t)offsetof(UITextField, _cacheM), 0},
+	{(uint16_t)offsetof(UITextField, _ct), 0},
+	{(uint16_t)offsetof(UITextField, focusRect), 1},
+	{(uint16_t)offsetof(UITextField, contextMenu), 1},
+	{(uint16_t)offsetof(UITextField, antiAliasType), 0},
+	{(uint16_t)offsetof(UITextField, gridFitType), 0},
+	{(uint16_t)offsetof(UITextField, type), 0},
+	{(uint16_t)offsetof(UITextField, restrict_), 0},
+	{(uint16_t)offsetof(UITextField, styleSheet), 1},
+	{(uint16_t)offsetof(UITextField, _text), 0},
+	{(uint16_t)offsetof(UITextField, _format), 0},
+	{(uint16_t)offsetof(UITextField, _default), 0},
+	{(uint16_t)offsetof(UITextField, _autoSize), 0},
+	{(uint16_t)offsetof(UITextField, _lines), 0},
+	{(uint16_t)offsetof(UITextField, cachedTextFormat), 0},
+	{(uint16_t)offsetof(UITextField, explicitHTMLText), 0},
+	{(uint16_t)offsetof(UITextField, resourceManager), 0},
+	{(uint16_t)offsetof(UITextField, untruncatedText), 0},
+	{(uint16_t)offsetof(UITextField, _automationDelegate), 0},
+	{(uint16_t)offsetof(UITextField, _automationName), 0},
+	{(uint16_t)offsetof(UITextField, _document), 1},
+	{(uint16_t)offsetof(UITextField, _imeMode), 0},
+	{(uint16_t)offsetof(UITextField, _inheritingStyles), 1},
+	{(uint16_t)offsetof(UITextField, _moduleFactory), 0},
+	{(uint16_t)offsetof(UITextField, _nonInheritingStyles), 1},
+	{(uint16_t)offsetof(UITextField, _styleName), 1},
+	{(uint16_t)offsetof(UITextField, _toolTip), 0},
+	{(uint16_t)offsetof(UITextField, _owner), 0},
+};
 const As3Class UITextField_class = {
 	"UITextField", &FlexTextField_class, (void *(*)(void))UITextField_new,
 	.gvt = &UITextField_gvt,
+	.gcRefs = UITextField_gcRefs,
+	.gcRefCount = 42,
 };
 
 UITextField *UITextField_new(void)
 {
 	if (!UITextField_inited)
 		UITextField_static_init();
-	UITextField *self = as3_alloc_obj(sizeof *self);
+	UITextField *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &UITextField_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

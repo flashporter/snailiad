@@ -50,6 +50,8 @@ static const GameVT Art_EnemyBat_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyBat_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyBat__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyBat__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyBat_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyBat, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyBat, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyBat, name), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyBat, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyBat, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyBat, _layoutDirection), 0},
+};
 const As3Class Art_EnemyBat_class = {
 	"Art_EnemyBat", &BitmapAsset_class, (void *(*)(void))Art_EnemyBat_new,
 	.gvt = &Art_EnemyBat_gvt,
+	.gcRefs = Art_EnemyBat_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyBat *Art_EnemyBat_new(void)
 {
 	if (!Art_EnemyBat_inited)
 		Art_EnemyBat_static_init();
-	Art_EnemyBat *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyBat *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyBat_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -35,11 +35,13 @@ int32_t Sfx_nextPing = 0;
 
 const As3Class Sfx_class = {
 	"Sfx", NULL, (void *(*)(void))Sfx_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Sfx *Sfx_new(void)
 {
-	Sfx *self = as3_alloc_obj(sizeof *self);
+	Sfx *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_class;
 	Sfx_ctor(self);
 	return self;

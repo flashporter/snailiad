@@ -16,13 +16,15 @@ bool FlexVersion_compatibilityVersionRead = false;
 
 const As3Class FlexVersion_class = {
 	"FlexVersion", NULL, (void *(*)(void))FlexVersion_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FlexVersion *FlexVersion_new(void)
 {
 	if (!FlexVersion_inited)
 		FlexVersion_static_init();
-	FlexVersion *self = as3_alloc_obj(sizeof *self);
+	FlexVersion *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlexVersion_class;
 	FlexVersion_ctor(self);
 	return self;

@@ -27,16 +27,47 @@ static const GameVT EndingPicture_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef EndingPicture_gcRefs[] = {
+	{(uint16_t)offsetof(EndingPicture, velocity), 0},
+	{(uint16_t)offsetof(EndingPicture, acceleration), 0},
+	{(uint16_t)offsetof(EndingPicture, drag), 0},
+	{(uint16_t)offsetof(EndingPicture, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingPicture, origin), 0},
+	{(uint16_t)offsetof(EndingPicture, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingPicture, _point), 0},
+	{(uint16_t)offsetof(EndingPicture, _rect), 0},
+	{(uint16_t)offsetof(EndingPicture, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingPicture, colHullX), 0},
+	{(uint16_t)offsetof(EndingPicture, colHullY), 0},
+	{(uint16_t)offsetof(EndingPicture, colVector), 0},
+	{(uint16_t)offsetof(EndingPicture, colOffsets), 0},
+	{(uint16_t)offsetof(EndingPicture, offset), 0},
+	{(uint16_t)offsetof(EndingPicture, scale), 0},
+	{(uint16_t)offsetof(EndingPicture, blend), 0},
+	{(uint16_t)offsetof(EndingPicture, _animations), 0},
+	{(uint16_t)offsetof(EndingPicture, _curAnim), 0},
+	{(uint16_t)offsetof(EndingPicture, _callback), 1},
+	{(uint16_t)offsetof(EndingPicture, _flashRect), 0},
+	{(uint16_t)offsetof(EndingPicture, _flashRect2), 0},
+	{(uint16_t)offsetof(EndingPicture, _flashPointZero), 0},
+	{(uint16_t)offsetof(EndingPicture, _pixels), 0},
+	{(uint16_t)offsetof(EndingPicture, _framePixels), 0},
+	{(uint16_t)offsetof(EndingPicture, _ct), 0},
+	{(uint16_t)offsetof(EndingPicture, _mtx), 0},
+	{(uint16_t)offsetof(EndingPicture, _bbb), 0},
+};
 const As3Class EndingPicture_class = {
 	"EndingPicture", &FlxSprite_class, NULL,
 	.gvt = &EndingPicture_gvt,
+	.gcRefs = EndingPicture_gcRefs,
+	.gcRefCount = 27,
 };
 
 EndingPicture *EndingPicture_new(int32_t param1)
 {
 	if (!EndingPicture_inited)
 		EndingPicture_static_init();
-	EndingPicture *self = as3_alloc_obj(sizeof *self);
+	EndingPicture *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingPicture_class;
 	self->x = NAN;
 	self->y = NAN;

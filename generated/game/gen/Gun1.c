@@ -32,16 +32,47 @@ static const GameVT Gun1_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Gun1_gcRefs[] = {
+	{(uint16_t)offsetof(Gun1, velocity), 0},
+	{(uint16_t)offsetof(Gun1, acceleration), 0},
+	{(uint16_t)offsetof(Gun1, drag), 0},
+	{(uint16_t)offsetof(Gun1, maxVelocity), 0},
+	{(uint16_t)offsetof(Gun1, origin), 0},
+	{(uint16_t)offsetof(Gun1, scrollFactor), 0},
+	{(uint16_t)offsetof(Gun1, _point), 0},
+	{(uint16_t)offsetof(Gun1, _rect), 0},
+	{(uint16_t)offsetof(Gun1, _flashPoint), 0},
+	{(uint16_t)offsetof(Gun1, colHullX), 0},
+	{(uint16_t)offsetof(Gun1, colHullY), 0},
+	{(uint16_t)offsetof(Gun1, colVector), 0},
+	{(uint16_t)offsetof(Gun1, colOffsets), 0},
+	{(uint16_t)offsetof(Gun1, offset), 0},
+	{(uint16_t)offsetof(Gun1, scale), 0},
+	{(uint16_t)offsetof(Gun1, blend), 0},
+	{(uint16_t)offsetof(Gun1, _animations), 0},
+	{(uint16_t)offsetof(Gun1, _curAnim), 0},
+	{(uint16_t)offsetof(Gun1, _callback), 1},
+	{(uint16_t)offsetof(Gun1, _flashRect), 0},
+	{(uint16_t)offsetof(Gun1, _flashRect2), 0},
+	{(uint16_t)offsetof(Gun1, _flashPointZero), 0},
+	{(uint16_t)offsetof(Gun1, _pixels), 0},
+	{(uint16_t)offsetof(Gun1, _framePixels), 0},
+	{(uint16_t)offsetof(Gun1, _ct), 0},
+	{(uint16_t)offsetof(Gun1, _mtx), 0},
+	{(uint16_t)offsetof(Gun1, _bbb), 0},
+};
 const As3Class Gun1_class = {
 	"Gun1", &UniqueItem_class, NULL,
 	.gvt = &Gun1_gvt,
+	.gcRefs = Gun1_gcRefs,
+	.gcRefCount = 27,
 };
 
 Gun1 *Gun1_new(int32_t param1, int32_t param2)
 {
 	if (!Gun1_inited)
 		Gun1_static_init();
-	Gun1 *self = as3_alloc_obj(sizeof *self);
+	Gun1 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Gun1_class;
 	self->x = NAN;
 	self->y = NAN;

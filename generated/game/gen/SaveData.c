@@ -9,13 +9,21 @@ static As3DynSite _dx5; /* a dynamic access's site */
 static As3DynSite _dx6; /* a dynamic access's site */
 static As3DynSite _dx7; /* a dynamic access's site */
 
+static const As3GcRef SaveData_gcRefs[] = {
+	{(uint16_t)offsetof(SaveData, data), 1},
+	{(uint16_t)offsetof(SaveData, name), 0},
+	{(uint16_t)offsetof(SaveData, _so), 0},
+	{(uint16_t)offsetof(SaveData, xml), 0},
+};
 const As3Class SaveData_class = {
 	"SaveData", &FlxSave_class, (void *(*)(void))SaveData_new,
+	.gcRefs = SaveData_gcRefs,
+	.gcRefCount = 4,
 };
 
 SaveData *SaveData_new(void)
 {
-	SaveData *self = as3_alloc_obj(sizeof *self);
+	SaveData *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveData_class;
 	AS3_STORE_WB_ANY(self->data, ANY_NULL);
 	SaveData_ctor(self);

@@ -1,13 +1,23 @@
 /* flash/text/engine/FontDescription.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef FontDescription_gcRefs[] = {
+	{(uint16_t)offsetof(FontDescription, fontName), 0},
+	{(uint16_t)offsetof(FontDescription, fontWeight), 0},
+	{(uint16_t)offsetof(FontDescription, fontPosture), 0},
+	{(uint16_t)offsetof(FontDescription, fontLookup), 0},
+	{(uint16_t)offsetof(FontDescription, renderingMode), 0},
+	{(uint16_t)offsetof(FontDescription, cffHinting), 0},
+};
 const As3Class FontDescription_class = {
 	"FontDescription", NULL, NULL,
+	.gcRefs = FontDescription_gcRefs,
+	.gcRefCount = 6,
 };
 
 FontDescription *FontDescription_new(const char *fontName, const char *fontWeight, const char *fontPosture, const char *fontLookup, const char *renderingMode, const char *cffHinting)
 {
-	FontDescription *self = as3_alloc_obj(sizeof *self);
+	FontDescription *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FontDescription_class;
 	FontDescription_fields((FontDescription *)self);
 	FontDescription_ctor(self, fontName, fontWeight, fontPosture, fontLookup, renderingMode, cffHinting);

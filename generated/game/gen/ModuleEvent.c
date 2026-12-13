@@ -11,14 +11,23 @@ const char *ModuleEvent_UNLOAD = "unload";
 static const GameVT ModuleEvent_gvt = {
 	.Event_clone = (void *)ModuleEvent_clone,
 };
+static const As3GcRef ModuleEvent_gcRefs[] = {
+	{(uint16_t)offsetof(ModuleEvent, type), 0},
+	{(uint16_t)offsetof(ModuleEvent, target), 1},
+	{(uint16_t)offsetof(ModuleEvent, currentTarget), 1},
+	{(uint16_t)offsetof(ModuleEvent, errorText), 0},
+	{(uint16_t)offsetof(ModuleEvent, _module), 0},
+};
 const As3Class ModuleEvent_class = {
 	"ModuleEvent", &ProgressEvent_class, NULL,
 	.gvt = &ModuleEvent_gvt,
+	.gcRefs = ModuleEvent_gcRefs,
+	.gcRefCount = 5,
 };
 
 ModuleEvent *ModuleEvent_new(const char *param1, bool param2, bool param3, uint32_t param4, uint32_t param5, const char *param6, void *param7)
 {
-	ModuleEvent *self = as3_alloc_obj(sizeof *self);
+	ModuleEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModuleEvent_class;
 	Event_fields((Event *)self);
 	ProgressEvent_fields((ProgressEvent *)self);

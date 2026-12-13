@@ -50,6 +50,8 @@ static const GameVT Art_Subscreen_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Subscreen_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Subscreen__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Subscreen__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Subscreen_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Subscreen, _listeners), 1},
+	{(uint16_t)offsetof(Art_Subscreen, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Subscreen, name), 0},
+	{(uint16_t)offsetof(Art_Subscreen, _mask), 0},
+	{(uint16_t)offsetof(Art_Subscreen, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Subscreen, _parent), 0},
+	{(uint16_t)offsetof(Art_Subscreen, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Subscreen, blendMode), 0},
+	{(uint16_t)offsetof(Art_Subscreen, filters), 0},
+	{(uint16_t)offsetof(Art_Subscreen, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Subscreen, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Subscreen, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Subscreen, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Subscreen, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Subscreen, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Subscreen, _ct), 0},
+	{(uint16_t)offsetof(Art_Subscreen, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Subscreen, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Subscreen, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Subscreen, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Subscreen, _layoutDirection), 0},
+};
 const As3Class Art_Subscreen_class = {
 	"Art_Subscreen", &BitmapAsset_class, (void *(*)(void))Art_Subscreen_new,
 	.gvt = &Art_Subscreen_gvt,
+	.gcRefs = Art_Subscreen_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Subscreen *Art_Subscreen_new(void)
 {
 	if (!Art_Subscreen_inited)
 		Art_Subscreen_static_init();
-	Art_Subscreen *self = as3_alloc_obj(sizeof *self);
+	Art_Subscreen *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Subscreen_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

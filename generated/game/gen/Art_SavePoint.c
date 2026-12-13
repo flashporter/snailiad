@@ -50,6 +50,8 @@ static const GameVT Art_SavePoint_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_SavePoint_gvt = {
 	.DisplayObject_get_filters = (void *)Art_SavePoint__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_SavePoint__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_SavePoint_gcRefs[] = {
+	{(uint16_t)offsetof(Art_SavePoint, _listeners), 1},
+	{(uint16_t)offsetof(Art_SavePoint, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_SavePoint, name), 0},
+	{(uint16_t)offsetof(Art_SavePoint, _mask), 0},
+	{(uint16_t)offsetof(Art_SavePoint, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_SavePoint, _parent), 0},
+	{(uint16_t)offsetof(Art_SavePoint, loadedBy), 0},
+	{(uint16_t)offsetof(Art_SavePoint, blendMode), 0},
+	{(uint16_t)offsetof(Art_SavePoint, filters), 0},
+	{(uint16_t)offsetof(Art_SavePoint, scrollRect), 0},
+	{(uint16_t)offsetof(Art_SavePoint, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_SavePoint, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_SavePoint, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_SavePoint, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_SavePoint, _cacheM), 0},
+	{(uint16_t)offsetof(Art_SavePoint, _ct), 0},
+	{(uint16_t)offsetof(Art_SavePoint, bitmapData), 0},
+	{(uint16_t)offsetof(Art_SavePoint, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_SavePoint, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_SavePoint, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_SavePoint, _layoutDirection), 0},
+};
 const As3Class Art_SavePoint_class = {
 	"Art_SavePoint", &BitmapAsset_class, (void *(*)(void))Art_SavePoint_new,
 	.gvt = &Art_SavePoint_gvt,
+	.gcRefs = Art_SavePoint_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_SavePoint *Art_SavePoint_new(void)
 {
 	if (!Art_SavePoint_inited)
 		Art_SavePoint_static_init();
-	Art_SavePoint *self = as3_alloc_obj(sizeof *self);
+	Art_SavePoint *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_SavePoint_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -3,11 +3,13 @@
 
 const As3Class _CompiledResourceBundleInfo_class = {
 	"_CompiledResourceBundleInfo", NULL, (void *(*)(void))_CompiledResourceBundleInfo_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 _CompiledResourceBundleInfo *_CompiledResourceBundleInfo_new(void)
 {
-	_CompiledResourceBundleInfo *self = as3_alloc_obj(sizeof *self);
+	_CompiledResourceBundleInfo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &_CompiledResourceBundleInfo_class;
 	_CompiledResourceBundleInfo_ctor(self);
 	return self;

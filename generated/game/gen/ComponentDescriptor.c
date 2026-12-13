@@ -10,14 +10,24 @@ const char *ComponentDescriptor_VERSION = "4.1.0.16076";
 static const GameVT ComponentDescriptor_gvt = {
 	.ComponentDescriptor_toString = (void *)ComponentDescriptor_toString,
 };
+static const As3GcRef ComponentDescriptor_gcRefs[] = {
+	{(uint16_t)offsetof(ComponentDescriptor, document), 1},
+	{(uint16_t)offsetof(ComponentDescriptor, events), 1},
+	{(uint16_t)offsetof(ComponentDescriptor, id), 0},
+	{(uint16_t)offsetof(ComponentDescriptor, _properties), 1},
+	{(uint16_t)offsetof(ComponentDescriptor, propertiesFactory), 1},
+	{(uint16_t)offsetof(ComponentDescriptor, type), 0},
+};
 const As3Class ComponentDescriptor_class = {
 	"ComponentDescriptor", NULL, NULL,
 	.gvt = &ComponentDescriptor_gvt,
+	.gcRefs = ComponentDescriptor_gcRefs,
+	.gcRefCount = 6,
 };
 
 ComponentDescriptor *ComponentDescriptor_new(Any param1)
 {
-	ComponentDescriptor *self = as3_alloc_obj(sizeof *self);
+	ComponentDescriptor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ComponentDescriptor_class;
 	AS3_STORE_WB_ANY(self->document, ANY_NULL);
 	AS3_STORE_WB_ANY(self->events, ANY_NULL);

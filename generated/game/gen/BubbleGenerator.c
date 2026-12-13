@@ -34,16 +34,49 @@ static const GameVT BubbleGenerator_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)BubbleGenerator_collideTerrain,
 };
+static const As3GcRef BubbleGenerator_gcRefs[] = {
+	{(uint16_t)offsetof(BubbleGenerator, velocity), 0},
+	{(uint16_t)offsetof(BubbleGenerator, acceleration), 0},
+	{(uint16_t)offsetof(BubbleGenerator, drag), 0},
+	{(uint16_t)offsetof(BubbleGenerator, maxVelocity), 0},
+	{(uint16_t)offsetof(BubbleGenerator, origin), 0},
+	{(uint16_t)offsetof(BubbleGenerator, scrollFactor), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _point), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _rect), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _flashPoint), 0},
+	{(uint16_t)offsetof(BubbleGenerator, colHullX), 0},
+	{(uint16_t)offsetof(BubbleGenerator, colHullY), 0},
+	{(uint16_t)offsetof(BubbleGenerator, colVector), 0},
+	{(uint16_t)offsetof(BubbleGenerator, colOffsets), 0},
+	{(uint16_t)offsetof(BubbleGenerator, offset), 0},
+	{(uint16_t)offsetof(BubbleGenerator, scale), 0},
+	{(uint16_t)offsetof(BubbleGenerator, blend), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _animations), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _curAnim), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _callback), 1},
+	{(uint16_t)offsetof(BubbleGenerator, _flashRect), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _flashRect2), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _flashPointZero), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _pixels), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _framePixels), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _ct), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _mtx), 0},
+	{(uint16_t)offsetof(BubbleGenerator, _bbb), 0},
+	{(uint16_t)offsetof(BubbleGenerator, TIMEOUTS), 0},
+	{(uint16_t)offsetof(BubbleGenerator, group), 0},
+};
 const As3Class BubbleGenerator_class = {
 	"BubbleGenerator", &Enemy_class, NULL,
 	.gvt = &BubbleGenerator_gvt,
+	.gcRefs = BubbleGenerator_gcRefs,
+	.gcRefCount = 29,
 };
 
 BubbleGenerator *BubbleGenerator_new(int32_t param1, int32_t param2)
 {
 	if (!BubbleGenerator_inited)
 		BubbleGenerator_static_init();
-	BubbleGenerator *self = as3_alloc_obj(sizeof *self);
+	BubbleGenerator *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BubbleGenerator_class;
 	self->x = NAN;
 	self->y = NAN;

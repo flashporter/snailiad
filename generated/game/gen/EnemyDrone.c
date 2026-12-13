@@ -48,16 +48,47 @@ static const GameVT EnemyDrone_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyDrone_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyDrone, velocity), 0},
+	{(uint16_t)offsetof(EnemyDrone, acceleration), 0},
+	{(uint16_t)offsetof(EnemyDrone, drag), 0},
+	{(uint16_t)offsetof(EnemyDrone, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyDrone, origin), 0},
+	{(uint16_t)offsetof(EnemyDrone, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyDrone, _point), 0},
+	{(uint16_t)offsetof(EnemyDrone, _rect), 0},
+	{(uint16_t)offsetof(EnemyDrone, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyDrone, colHullX), 0},
+	{(uint16_t)offsetof(EnemyDrone, colHullY), 0},
+	{(uint16_t)offsetof(EnemyDrone, colVector), 0},
+	{(uint16_t)offsetof(EnemyDrone, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyDrone, offset), 0},
+	{(uint16_t)offsetof(EnemyDrone, scale), 0},
+	{(uint16_t)offsetof(EnemyDrone, blend), 0},
+	{(uint16_t)offsetof(EnemyDrone, _animations), 0},
+	{(uint16_t)offsetof(EnemyDrone, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyDrone, _callback), 1},
+	{(uint16_t)offsetof(EnemyDrone, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyDrone, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyDrone, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyDrone, _pixels), 0},
+	{(uint16_t)offsetof(EnemyDrone, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyDrone, _ct), 0},
+	{(uint16_t)offsetof(EnemyDrone, _mtx), 0},
+	{(uint16_t)offsetof(EnemyDrone, _bbb), 0},
+};
 const As3Class EnemyDrone_class = {
 	"EnemyDrone", &Enemy_class, NULL,
 	.gvt = &EnemyDrone_gvt,
+	.gcRefs = EnemyDrone_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyDrone *EnemyDrone_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyDrone_inited)
 		EnemyDrone_static_init();
-	EnemyDrone *self = as3_alloc_obj(sizeof *self);
+	EnemyDrone *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyDrone_class;
 	self->x = NAN;
 	self->y = NAN;

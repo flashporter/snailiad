@@ -50,6 +50,8 @@ static const GameVT Art_PowerGrass_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_PowerGrass_gvt = {
 	.DisplayObject_get_filters = (void *)Art_PowerGrass__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_PowerGrass__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_PowerGrass_gcRefs[] = {
+	{(uint16_t)offsetof(Art_PowerGrass, _listeners), 1},
+	{(uint16_t)offsetof(Art_PowerGrass, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_PowerGrass, name), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, _mask), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, _parent), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, loadedBy), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, blendMode), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, filters), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, scrollRect), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_PowerGrass, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_PowerGrass, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, _cacheM), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, _ct), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, bitmapData), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_PowerGrass, _layoutDirection), 0},
+};
 const As3Class Art_PowerGrass_class = {
 	"Art_PowerGrass", &BitmapAsset_class, (void *(*)(void))Art_PowerGrass_new,
 	.gvt = &Art_PowerGrass_gvt,
+	.gcRefs = Art_PowerGrass_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_PowerGrass *Art_PowerGrass_new(void)
 {
 	if (!Art_PowerGrass_inited)
 		Art_PowerGrass_static_init();
-	Art_PowerGrass *self = as3_alloc_obj(sizeof *self);
+	Art_PowerGrass *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_PowerGrass_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -1,13 +1,22 @@
 /* flash/xml/XMLNode.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef XMLNode_gcRefs[] = {
+	{(uint16_t)offsetof(XMLNode, nodeName), 0},
+	{(uint16_t)offsetof(XMLNode, nodeValue), 0},
+	{(uint16_t)offsetof(XMLNode, attributes), 1},
+	{(uint16_t)offsetof(XMLNode, parentNode), 0},
+	{(uint16_t)offsetof(XMLNode, childNodes), 0},
+};
 const As3Class XMLNode_class = {
 	"XMLNode", NULL, NULL,
+	.gcRefs = XMLNode_gcRefs,
+	.gcRefCount = 5,
 };
 
 XMLNode *XMLNode_new(uint32_t type, const char *value)
 {
-	XMLNode *self = as3_alloc_obj(sizeof *self);
+	XMLNode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &XMLNode_class;
 	XMLNode_fields((XMLNode *)self);
 	XMLNode_ctor(self, type, value);

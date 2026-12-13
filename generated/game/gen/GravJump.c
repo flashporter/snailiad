@@ -41,16 +41,47 @@ static const GameVT GravJump_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef GravJump_gcRefs[] = {
+	{(uint16_t)offsetof(GravJump, velocity), 0},
+	{(uint16_t)offsetof(GravJump, acceleration), 0},
+	{(uint16_t)offsetof(GravJump, drag), 0},
+	{(uint16_t)offsetof(GravJump, maxVelocity), 0},
+	{(uint16_t)offsetof(GravJump, origin), 0},
+	{(uint16_t)offsetof(GravJump, scrollFactor), 0},
+	{(uint16_t)offsetof(GravJump, _point), 0},
+	{(uint16_t)offsetof(GravJump, _rect), 0},
+	{(uint16_t)offsetof(GravJump, _flashPoint), 0},
+	{(uint16_t)offsetof(GravJump, colHullX), 0},
+	{(uint16_t)offsetof(GravJump, colHullY), 0},
+	{(uint16_t)offsetof(GravJump, colVector), 0},
+	{(uint16_t)offsetof(GravJump, colOffsets), 0},
+	{(uint16_t)offsetof(GravJump, offset), 0},
+	{(uint16_t)offsetof(GravJump, scale), 0},
+	{(uint16_t)offsetof(GravJump, blend), 0},
+	{(uint16_t)offsetof(GravJump, _animations), 0},
+	{(uint16_t)offsetof(GravJump, _curAnim), 0},
+	{(uint16_t)offsetof(GravJump, _callback), 1},
+	{(uint16_t)offsetof(GravJump, _flashRect), 0},
+	{(uint16_t)offsetof(GravJump, _flashRect2), 0},
+	{(uint16_t)offsetof(GravJump, _flashPointZero), 0},
+	{(uint16_t)offsetof(GravJump, _pixels), 0},
+	{(uint16_t)offsetof(GravJump, _framePixels), 0},
+	{(uint16_t)offsetof(GravJump, _ct), 0},
+	{(uint16_t)offsetof(GravJump, _mtx), 0},
+	{(uint16_t)offsetof(GravJump, _bbb), 0},
+};
 const As3Class GravJump_class = {
 	"GravJump", &SuperUniqueItem_class, NULL,
 	.gvt = &GravJump_gvt,
+	.gcRefs = GravJump_gcRefs,
+	.gcRefCount = 27,
 };
 
 GravJump *GravJump_new(int32_t param1, int32_t param2)
 {
 	if (!GravJump_inited)
 		GravJump_static_init();
-	GravJump *self = as3_alloc_obj(sizeof *self);
+	GravJump *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GravJump_class;
 	self->x = NAN;
 	self->y = NAN;

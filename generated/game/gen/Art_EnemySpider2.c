@@ -50,6 +50,8 @@ static const GameVT Art_EnemySpider2_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemySpider2_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemySpider2__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemySpider2__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemySpider2_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemySpider2, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemySpider2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemySpider2, name), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, filters), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemySpider2, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemySpider2, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemySpider2, _layoutDirection), 0},
+};
 const As3Class Art_EnemySpider2_class = {
 	"Art_EnemySpider2", &BitmapAsset_class, (void *(*)(void))Art_EnemySpider2_new,
 	.gvt = &Art_EnemySpider2_gvt,
+	.gcRefs = Art_EnemySpider2_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemySpider2 *Art_EnemySpider2_new(void)
 {
 	if (!Art_EnemySpider2_inited)
 		Art_EnemySpider2_static_init();
-	Art_EnemySpider2 *self = as3_alloc_obj(sizeof *self);
+	Art_EnemySpider2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemySpider2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -24,13 +24,26 @@ int32_t WorldMap_TILE_SIZE = 16;
 int32_t WorldMap_MAP_WIDTH = 676;
 int32_t WorldMap_MAP_HEIGHT = 353;
 
+static const As3GcRef WorldMap_gcRefs[] = {
+	{(uint16_t)offsetof(WorldMap, WorldMapSkyTxt), 0},
+	{(uint16_t)offsetof(WorldMap, WorldMapBgTxt), 0},
+	{(uint16_t)offsetof(WorldMap, WorldMapFgTxt), 0},
+	{(uint16_t)offsetof(WorldMap, WorldMapSpTxt), 0},
+	{(uint16_t)offsetof(WorldMap, skymap), 0},
+	{(uint16_t)offsetof(WorldMap, bgmap), 0},
+	{(uint16_t)offsetof(WorldMap, fgmap), 0},
+	{(uint16_t)offsetof(WorldMap, spmap), 0},
+	{(uint16_t)offsetof(WorldMap, waterLevelY), 0},
+};
 const As3Class WorldMap_class = {
 	"WorldMap", NULL, (void *(*)(void))WorldMap_new,
+	.gcRefs = WorldMap_gcRefs,
+	.gcRefCount = 9,
 };
 
 WorldMap *WorldMap_new(void)
 {
-	WorldMap *self = as3_alloc_obj(sizeof *self);
+	WorldMap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &WorldMap_class;
 	self->fakeMinX = NAN;
 	self->fakeMinY = NAN;

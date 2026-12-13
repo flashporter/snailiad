@@ -26,16 +26,38 @@ static const GameVT IntroBg_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef IntroBg_gcRefs[] = {
+	{(uint16_t)offsetof(IntroBg, velocity), 0},
+	{(uint16_t)offsetof(IntroBg, acceleration), 0},
+	{(uint16_t)offsetof(IntroBg, drag), 0},
+	{(uint16_t)offsetof(IntroBg, maxVelocity), 0},
+	{(uint16_t)offsetof(IntroBg, origin), 0},
+	{(uint16_t)offsetof(IntroBg, scrollFactor), 0},
+	{(uint16_t)offsetof(IntroBg, _point), 0},
+	{(uint16_t)offsetof(IntroBg, _rect), 0},
+	{(uint16_t)offsetof(IntroBg, _flashPoint), 0},
+	{(uint16_t)offsetof(IntroBg, colHullX), 0},
+	{(uint16_t)offsetof(IntroBg, colHullY), 0},
+	{(uint16_t)offsetof(IntroBg, colVector), 0},
+	{(uint16_t)offsetof(IntroBg, colOffsets), 0},
+	{(uint16_t)offsetof(IntroBg, members), 0},
+	{(uint16_t)offsetof(IntroBg, _last), 0},
+	{(uint16_t)offsetof(IntroBg, _sortIndex), 0},
+	{(uint16_t)offsetof(IntroBg, _bg), 0},
+	{(uint16_t)offsetof(IntroBg, _spirals), 0},
+};
 const As3Class IntroBg_class = {
 	"IntroBg", &FlxGroup_class, (void *(*)(void))IntroBg_new,
 	.gvt = &IntroBg_gvt,
+	.gcRefs = IntroBg_gcRefs,
+	.gcRefCount = 18,
 };
 
 IntroBg *IntroBg_new(void)
 {
 	if (!IntroBg_inited)
 		IntroBg_static_init();
-	IntroBg *self = as3_alloc_obj(sizeof *self);
+	IntroBg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IntroBg_class;
 	self->x = NAN;
 	self->y = NAN;

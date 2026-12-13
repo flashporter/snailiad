@@ -40,16 +40,47 @@ static const GameVT EnemyBlob4_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyBlob4_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBlob4, velocity), 0},
+	{(uint16_t)offsetof(EnemyBlob4, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBlob4, drag), 0},
+	{(uint16_t)offsetof(EnemyBlob4, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBlob4, origin), 0},
+	{(uint16_t)offsetof(EnemyBlob4, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _point), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _rect), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBlob4, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBlob4, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBlob4, colVector), 0},
+	{(uint16_t)offsetof(EnemyBlob4, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBlob4, offset), 0},
+	{(uint16_t)offsetof(EnemyBlob4, scale), 0},
+	{(uint16_t)offsetof(EnemyBlob4, blend), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _animations), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _callback), 1},
+	{(uint16_t)offsetof(EnemyBlob4, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _ct), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBlob4, _bbb), 0},
+};
 const As3Class EnemyBlob4_class = {
 	"EnemyBlob4", &Enemy_class, NULL,
 	.gvt = &EnemyBlob4_gvt,
+	.gcRefs = EnemyBlob4_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBlob4 *EnemyBlob4_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyBlob4_inited)
 		EnemyBlob4_static_init();
-	EnemyBlob4 *self = as3_alloc_obj(sizeof *self);
+	EnemyBlob4 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBlob4_class;
 	self->x = NAN;
 	self->y = NAN;

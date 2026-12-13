@@ -3,13 +3,19 @@
 
 const char *EmbeddedFont_VERSION = "4.1.0.16076";
 
+static const As3GcRef EmbeddedFont_gcRefs[] = {
+	{(uint16_t)offsetof(EmbeddedFont, _fontName), 0},
+	{(uint16_t)offsetof(EmbeddedFont, _fontStyle), 0},
+};
 const As3Class EmbeddedFont_class = {
 	"EmbeddedFont", NULL, NULL,
+	.gcRefs = EmbeddedFont_gcRefs,
+	.gcRefCount = 2,
 };
 
 EmbeddedFont *EmbeddedFont_new(const char *param1, bool param2, bool param3)
 {
-	EmbeddedFont *self = as3_alloc_obj(sizeof *self);
+	EmbeddedFont *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EmbeddedFont_class;
 	EmbeddedFont_ctor(self, param1, param2, param3);
 	return self;

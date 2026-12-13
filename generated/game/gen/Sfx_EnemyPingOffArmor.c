@@ -13,16 +13,25 @@ static const GameVT Sfx_EnemyPingOffArmor_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_EnemyPingOffArmor_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_EnemyPingOffArmor, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_EnemyPingOffArmor, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_EnemyPingOffArmor, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_EnemyPingOffArmor, url), 0},
+	{(uint16_t)offsetof(Sfx_EnemyPingOffArmor, id3), 1},
+};
 const As3Class Sfx_EnemyPingOffArmor_class = {
 	"Sfx_EnemyPingOffArmor", &SoundAsset_class, (void *(*)(void))Sfx_EnemyPingOffArmor_new,
 	.gvt = &Sfx_EnemyPingOffArmor_gvt,
+	.gcRefs = Sfx_EnemyPingOffArmor_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_EnemyPingOffArmor *Sfx_EnemyPingOffArmor_new(void)
 {
 	if (!Sfx_EnemyPingOffArmor_inited)
 		Sfx_EnemyPingOffArmor_static_init();
-	Sfx_EnemyPingOffArmor *self = as3_alloc_obj(sizeof *self);
+	Sfx_EnemyPingOffArmor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_EnemyPingOffArmor_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

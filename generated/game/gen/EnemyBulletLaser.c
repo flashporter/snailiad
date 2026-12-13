@@ -32,16 +32,47 @@ static const GameVT EnemyBulletLaser_gvt = {
 	.EnemyBullet_hitPlayer = (void *)EnemyBulletLaser_hitPlayer,
 	.EnemyBullet_collideTerrain = (void *)EnemyBulletLaser_collideTerrain,
 };
+static const As3GcRef EnemyBulletLaser_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBulletLaser, velocity), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, drag), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, origin), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _point), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _rect), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, colVector), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, offset), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, scale), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, blend), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _animations), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _callback), 1},
+	{(uint16_t)offsetof(EnemyBulletLaser, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _ct), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBulletLaser, _bbb), 0},
+};
 const As3Class EnemyBulletLaser_class = {
 	"EnemyBulletLaser", &EnemyBullet_class, (void *(*)(void))EnemyBulletLaser_new,
 	.gvt = &EnemyBulletLaser_gvt,
+	.gcRefs = EnemyBulletLaser_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBulletLaser *EnemyBulletLaser_new(void)
 {
 	if (!EnemyBulletLaser_inited)
 		EnemyBulletLaser_static_init();
-	EnemyBulletLaser *self = as3_alloc_obj(sizeof *self);
+	EnemyBulletLaser *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBulletLaser_class;
 	self->x = NAN;
 	self->y = NAN;

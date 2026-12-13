@@ -14,13 +14,15 @@ uint32_t NavigationUnit_PAGE_RIGHT = 9112;
 
 const As3Class NavigationUnit_class = {
 	"NavigationUnit", NULL, (void *(*)(void))NavigationUnit_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 NavigationUnit *NavigationUnit_new(void)
 {
 	if (!NavigationUnit_inited)
 		NavigationUnit_static_init();
-	NavigationUnit *self = as3_alloc_obj(sizeof *self);
+	NavigationUnit *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NavigationUnit_class;
 	NavigationUnit_ctor(self);
 	return self;

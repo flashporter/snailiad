@@ -35,16 +35,48 @@ static const GameVT EnemyCannonTopBossRush_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyCannonTopBossRush_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, velocity), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, acceleration), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, drag), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, origin), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _point), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _rect), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, colHullX), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, colHullY), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, colVector), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, offset), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, scale), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, blend), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _animations), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _callback), 1},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _pixels), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _ct), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _mtx), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, _bbb), 0},
+	{(uint16_t)offsetof(EnemyCannonTopBossRush, actualCannonBossRush), 0},
+};
 const As3Class EnemyCannonTopBossRush_class = {
 	"EnemyCannonTopBossRush", &Enemy_class, NULL,
 	.gvt = &EnemyCannonTopBossRush_gvt,
+	.gcRefs = EnemyCannonTopBossRush_gcRefs,
+	.gcRefCount = 28,
 };
 
 EnemyCannonTopBossRush *EnemyCannonTopBossRush_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyCannonTopBossRush_inited)
 		EnemyCannonTopBossRush_static_init();
-	EnemyCannonTopBossRush *self = as3_alloc_obj(sizeof *self);
+	EnemyCannonTopBossRush *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyCannonTopBossRush_class;
 	self->x = NAN;
 	self->y = NAN;

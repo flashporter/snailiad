@@ -35,16 +35,47 @@ static const GameVT EnemyFloatSpike2_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyFloatSpike2_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyFloatSpike2, velocity), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, acceleration), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, drag), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, origin), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _point), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _rect), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, colHullX), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, colHullY), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, colVector), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, offset), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, scale), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, blend), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _animations), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _callback), 1},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _pixels), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _ct), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _mtx), 0},
+	{(uint16_t)offsetof(EnemyFloatSpike2, _bbb), 0},
+};
 const As3Class EnemyFloatSpike2_class = {
 	"EnemyFloatSpike2", &Enemy_class, NULL,
 	.gvt = &EnemyFloatSpike2_gvt,
+	.gcRefs = EnemyFloatSpike2_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyFloatSpike2 *EnemyFloatSpike2_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyFloatSpike2_inited)
 		EnemyFloatSpike2_static_init();
-	EnemyFloatSpike2 *self = as3_alloc_obj(sizeof *self);
+	EnemyFloatSpike2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyFloatSpike2_class;
 	self->x = NAN;
 	self->y = NAN;

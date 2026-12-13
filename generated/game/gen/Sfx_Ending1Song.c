@@ -13,16 +13,25 @@ static const GameVT Sfx_Ending1Song_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_Ending1Song_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_Ending1Song, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_Ending1Song, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_Ending1Song, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_Ending1Song, url), 0},
+	{(uint16_t)offsetof(Sfx_Ending1Song, id3), 1},
+};
 const As3Class Sfx_Ending1Song_class = {
 	"Sfx_Ending1Song", &SoundAsset_class, (void *(*)(void))Sfx_Ending1Song_new,
 	.gvt = &Sfx_Ending1Song_gvt,
+	.gcRefs = Sfx_Ending1Song_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_Ending1Song *Sfx_Ending1Song_new(void)
 {
 	if (!Sfx_Ending1Song_inited)
 		Sfx_Ending1Song_static_init();
-	Sfx_Ending1Song *self = as3_alloc_obj(sizeof *self);
+	Sfx_Ending1Song *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_Ending1Song_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

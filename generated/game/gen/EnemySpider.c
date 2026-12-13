@@ -49,16 +49,47 @@ static const GameVT EnemySpider_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemySpider_gcRefs[] = {
+	{(uint16_t)offsetof(EnemySpider, velocity), 0},
+	{(uint16_t)offsetof(EnemySpider, acceleration), 0},
+	{(uint16_t)offsetof(EnemySpider, drag), 0},
+	{(uint16_t)offsetof(EnemySpider, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemySpider, origin), 0},
+	{(uint16_t)offsetof(EnemySpider, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemySpider, _point), 0},
+	{(uint16_t)offsetof(EnemySpider, _rect), 0},
+	{(uint16_t)offsetof(EnemySpider, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemySpider, colHullX), 0},
+	{(uint16_t)offsetof(EnemySpider, colHullY), 0},
+	{(uint16_t)offsetof(EnemySpider, colVector), 0},
+	{(uint16_t)offsetof(EnemySpider, colOffsets), 0},
+	{(uint16_t)offsetof(EnemySpider, offset), 0},
+	{(uint16_t)offsetof(EnemySpider, scale), 0},
+	{(uint16_t)offsetof(EnemySpider, blend), 0},
+	{(uint16_t)offsetof(EnemySpider, _animations), 0},
+	{(uint16_t)offsetof(EnemySpider, _curAnim), 0},
+	{(uint16_t)offsetof(EnemySpider, _callback), 1},
+	{(uint16_t)offsetof(EnemySpider, _flashRect), 0},
+	{(uint16_t)offsetof(EnemySpider, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemySpider, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemySpider, _pixels), 0},
+	{(uint16_t)offsetof(EnemySpider, _framePixels), 0},
+	{(uint16_t)offsetof(EnemySpider, _ct), 0},
+	{(uint16_t)offsetof(EnemySpider, _mtx), 0},
+	{(uint16_t)offsetof(EnemySpider, _bbb), 0},
+};
 const As3Class EnemySpider_class = {
 	"EnemySpider", &Enemy_class, NULL,
 	.gvt = &EnemySpider_gvt,
+	.gcRefs = EnemySpider_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemySpider *EnemySpider_new(int32_t param1, int32_t param2)
 {
 	if (!EnemySpider_inited)
 		EnemySpider_static_init();
-	EnemySpider *self = as3_alloc_obj(sizeof *self);
+	EnemySpider *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemySpider_class;
 	self->x = NAN;
 	self->y = NAN;

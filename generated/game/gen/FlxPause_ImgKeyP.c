@@ -50,6 +50,8 @@ static const GameVT FlxPause_ImgKeyP_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT FlxPause_ImgKeyP_gvt = {
 	.DisplayObject_get_filters = (void *)FlxPause_ImgKeyP__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlxPause_ImgKeyP__DisplayObject_get_scrollRect,
 };
+static const As3GcRef FlxPause_ImgKeyP_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _listeners), 1},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, name), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _mask), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _parent), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, blendMode), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, filters), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _ct), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, pixelSnapping), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, layoutFeatures), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _layoutDirection), 0},
+};
 const As3Class FlxPause_ImgKeyP_class = {
 	"FlxPause_ImgKeyP", &BitmapAsset_class, (void *(*)(void))FlxPause_ImgKeyP_new,
 	.gvt = &FlxPause_ImgKeyP_gvt,
+	.gcRefs = FlxPause_ImgKeyP_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxPause_ImgKeyP *FlxPause_ImgKeyP_new(void)
 {
 	if (!FlxPause_ImgKeyP_inited)
 		FlxPause_ImgKeyP_static_init();
-	FlxPause_ImgKeyP *self = as3_alloc_obj(sizeof *self);
+	FlxPause_ImgKeyP *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPause_ImgKeyP_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

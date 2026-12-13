@@ -3,11 +3,13 @@
 
 const As3Class XMLNotifierSingleton_class = {
 	"XMLNotifierSingleton", NULL, (void *(*)(void))XMLNotifierSingleton_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 XMLNotifierSingleton *XMLNotifierSingleton_new(void)
 {
-	XMLNotifierSingleton *self = as3_alloc_obj(sizeof *self);
+	XMLNotifierSingleton *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &XMLNotifierSingleton_class;
 	XMLNotifierSingleton_ctor(self);
 	return self;

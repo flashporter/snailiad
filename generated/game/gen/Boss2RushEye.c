@@ -36,16 +36,49 @@ static const GameVT Boss2RushEye_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss2RushEye_gcRefs[] = {
+	{(uint16_t)offsetof(Boss2RushEye, velocity), 0},
+	{(uint16_t)offsetof(Boss2RushEye, acceleration), 0},
+	{(uint16_t)offsetof(Boss2RushEye, drag), 0},
+	{(uint16_t)offsetof(Boss2RushEye, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss2RushEye, origin), 0},
+	{(uint16_t)offsetof(Boss2RushEye, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _point), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _rect), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss2RushEye, colHullX), 0},
+	{(uint16_t)offsetof(Boss2RushEye, colHullY), 0},
+	{(uint16_t)offsetof(Boss2RushEye, colVector), 0},
+	{(uint16_t)offsetof(Boss2RushEye, colOffsets), 0},
+	{(uint16_t)offsetof(Boss2RushEye, offset), 0},
+	{(uint16_t)offsetof(Boss2RushEye, scale), 0},
+	{(uint16_t)offsetof(Boss2RushEye, blend), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _animations), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _curAnim), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _callback), 1},
+	{(uint16_t)offsetof(Boss2RushEye, _flashRect), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _pixels), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _framePixels), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _ct), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _mtx), 0},
+	{(uint16_t)offsetof(Boss2RushEye, _bbb), 0},
+	{(uint16_t)offsetof(Boss2RushEye, eyelid), 0},
+	{(uint16_t)offsetof(Boss2RushEye, pupil), 0},
+};
 const As3Class Boss2RushEye_class = {
 	"Boss2RushEye", &Enemy_class, NULL,
 	.gvt = &Boss2RushEye_gvt,
+	.gcRefs = Boss2RushEye_gcRefs,
+	.gcRefCount = 29,
 };
 
 Boss2RushEye *Boss2RushEye_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!Boss2RushEye_inited)
 		Boss2RushEye_static_init();
-	Boss2RushEye *self = as3_alloc_obj(sizeof *self);
+	Boss2RushEye *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss2RushEye_class;
 	self->x = NAN;
 	self->y = NAN;

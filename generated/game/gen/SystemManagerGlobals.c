@@ -11,13 +11,15 @@ As3List *SystemManagerGlobals_topLevelSystemManagers;
 
 const As3Class SystemManagerGlobals_class = {
 	"SystemManagerGlobals", NULL, (void *(*)(void))SystemManagerGlobals_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 SystemManagerGlobals *SystemManagerGlobals_new(void)
 {
 	if (!SystemManagerGlobals_inited)
 		SystemManagerGlobals_static_init();
-	SystemManagerGlobals *self = as3_alloc_obj(sizeof *self);
+	SystemManagerGlobals *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SystemManagerGlobals_class;
 	SystemManagerGlobals_ctor(self);
 	return self;

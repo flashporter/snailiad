@@ -21,16 +21,36 @@ static const GameVT DamageNumberPool_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef DamageNumberPool_gcRefs[] = {
+	{(uint16_t)offsetof(DamageNumberPool, velocity), 0},
+	{(uint16_t)offsetof(DamageNumberPool, acceleration), 0},
+	{(uint16_t)offsetof(DamageNumberPool, drag), 0},
+	{(uint16_t)offsetof(DamageNumberPool, maxVelocity), 0},
+	{(uint16_t)offsetof(DamageNumberPool, origin), 0},
+	{(uint16_t)offsetof(DamageNumberPool, scrollFactor), 0},
+	{(uint16_t)offsetof(DamageNumberPool, _point), 0},
+	{(uint16_t)offsetof(DamageNumberPool, _rect), 0},
+	{(uint16_t)offsetof(DamageNumberPool, _flashPoint), 0},
+	{(uint16_t)offsetof(DamageNumberPool, colHullX), 0},
+	{(uint16_t)offsetof(DamageNumberPool, colHullY), 0},
+	{(uint16_t)offsetof(DamageNumberPool, colVector), 0},
+	{(uint16_t)offsetof(DamageNumberPool, colOffsets), 0},
+	{(uint16_t)offsetof(DamageNumberPool, members), 0},
+	{(uint16_t)offsetof(DamageNumberPool, _last), 0},
+	{(uint16_t)offsetof(DamageNumberPool, _sortIndex), 0},
+};
 const As3Class DamageNumberPool_class = {
 	"DamageNumberPool", &FlxGroup_class, (void *(*)(void))DamageNumberPool_new,
 	.gvt = &DamageNumberPool_gvt,
+	.gcRefs = DamageNumberPool_gcRefs,
+	.gcRefCount = 16,
 };
 
 DamageNumberPool *DamageNumberPool_new(void)
 {
 	if (!DamageNumberPool_inited)
 		DamageNumberPool_static_init();
-	DamageNumberPool *self = as3_alloc_obj(sizeof *self);
+	DamageNumberPool *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DamageNumberPool_class;
 	self->x = NAN;
 	self->y = NAN;

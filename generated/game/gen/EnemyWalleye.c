@@ -37,16 +37,47 @@ static const GameVT EnemyWalleye_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyWalleye_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyWalleye, velocity), 0},
+	{(uint16_t)offsetof(EnemyWalleye, acceleration), 0},
+	{(uint16_t)offsetof(EnemyWalleye, drag), 0},
+	{(uint16_t)offsetof(EnemyWalleye, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyWalleye, origin), 0},
+	{(uint16_t)offsetof(EnemyWalleye, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _point), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _rect), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyWalleye, colHullX), 0},
+	{(uint16_t)offsetof(EnemyWalleye, colHullY), 0},
+	{(uint16_t)offsetof(EnemyWalleye, colVector), 0},
+	{(uint16_t)offsetof(EnemyWalleye, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyWalleye, offset), 0},
+	{(uint16_t)offsetof(EnemyWalleye, scale), 0},
+	{(uint16_t)offsetof(EnemyWalleye, blend), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _animations), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _callback), 1},
+	{(uint16_t)offsetof(EnemyWalleye, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _pixels), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _ct), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _mtx), 0},
+	{(uint16_t)offsetof(EnemyWalleye, _bbb), 0},
+};
 const As3Class EnemyWalleye_class = {
 	"EnemyWalleye", &Enemy_class, NULL,
 	.gvt = &EnemyWalleye_gvt,
+	.gcRefs = EnemyWalleye_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyWalleye *EnemyWalleye_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!EnemyWalleye_inited)
 		EnemyWalleye_static_init();
-	EnemyWalleye *self = as3_alloc_obj(sizeof *self);
+	EnemyWalleye *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyWalleye_class;
 	self->x = NAN;
 	self->y = NAN;

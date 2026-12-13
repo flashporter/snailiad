@@ -26,16 +26,39 @@ static const GameVT Dialogue_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef Dialogue_gcRefs[] = {
+	{(uint16_t)offsetof(Dialogue, velocity), 0},
+	{(uint16_t)offsetof(Dialogue, acceleration), 0},
+	{(uint16_t)offsetof(Dialogue, drag), 0},
+	{(uint16_t)offsetof(Dialogue, maxVelocity), 0},
+	{(uint16_t)offsetof(Dialogue, origin), 0},
+	{(uint16_t)offsetof(Dialogue, scrollFactor), 0},
+	{(uint16_t)offsetof(Dialogue, _point), 0},
+	{(uint16_t)offsetof(Dialogue, _rect), 0},
+	{(uint16_t)offsetof(Dialogue, _flashPoint), 0},
+	{(uint16_t)offsetof(Dialogue, colHullX), 0},
+	{(uint16_t)offsetof(Dialogue, colHullY), 0},
+	{(uint16_t)offsetof(Dialogue, colVector), 0},
+	{(uint16_t)offsetof(Dialogue, colOffsets), 0},
+	{(uint16_t)offsetof(Dialogue, members), 0},
+	{(uint16_t)offsetof(Dialogue, _last), 0},
+	{(uint16_t)offsetof(Dialogue, _sortIndex), 0},
+	{(uint16_t)offsetof(Dialogue, _msg), 0},
+	{(uint16_t)offsetof(Dialogue, _fullMsg), 0},
+	{(uint16_t)offsetof(Dialogue, _bg), 0},
+};
 const As3Class Dialogue_class = {
 	"Dialogue", &FlxGroup_class, (void *(*)(void))Dialogue_new,
 	.gvt = &Dialogue_gvt,
+	.gcRefs = Dialogue_gcRefs,
+	.gcRefCount = 19,
 };
 
 Dialogue *Dialogue_new(void)
 {
 	if (!Dialogue_inited)
 		Dialogue_static_init();
-	Dialogue *self = as3_alloc_obj(sizeof *self);
+	Dialogue *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dialogue_class;
 	self->x = NAN;
 	self->y = NAN;

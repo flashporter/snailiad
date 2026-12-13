@@ -32,16 +32,47 @@ static const GameVT IceSpike_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef IceSpike_gcRefs[] = {
+	{(uint16_t)offsetof(IceSpike, velocity), 0},
+	{(uint16_t)offsetof(IceSpike, acceleration), 0},
+	{(uint16_t)offsetof(IceSpike, drag), 0},
+	{(uint16_t)offsetof(IceSpike, maxVelocity), 0},
+	{(uint16_t)offsetof(IceSpike, origin), 0},
+	{(uint16_t)offsetof(IceSpike, scrollFactor), 0},
+	{(uint16_t)offsetof(IceSpike, _point), 0},
+	{(uint16_t)offsetof(IceSpike, _rect), 0},
+	{(uint16_t)offsetof(IceSpike, _flashPoint), 0},
+	{(uint16_t)offsetof(IceSpike, colHullX), 0},
+	{(uint16_t)offsetof(IceSpike, colHullY), 0},
+	{(uint16_t)offsetof(IceSpike, colVector), 0},
+	{(uint16_t)offsetof(IceSpike, colOffsets), 0},
+	{(uint16_t)offsetof(IceSpike, offset), 0},
+	{(uint16_t)offsetof(IceSpike, scale), 0},
+	{(uint16_t)offsetof(IceSpike, blend), 0},
+	{(uint16_t)offsetof(IceSpike, _animations), 0},
+	{(uint16_t)offsetof(IceSpike, _curAnim), 0},
+	{(uint16_t)offsetof(IceSpike, _callback), 1},
+	{(uint16_t)offsetof(IceSpike, _flashRect), 0},
+	{(uint16_t)offsetof(IceSpike, _flashRect2), 0},
+	{(uint16_t)offsetof(IceSpike, _flashPointZero), 0},
+	{(uint16_t)offsetof(IceSpike, _pixels), 0},
+	{(uint16_t)offsetof(IceSpike, _framePixels), 0},
+	{(uint16_t)offsetof(IceSpike, _ct), 0},
+	{(uint16_t)offsetof(IceSpike, _mtx), 0},
+	{(uint16_t)offsetof(IceSpike, _bbb), 0},
+};
 const As3Class IceSpike_class = {
 	"IceSpike", &Item_class, NULL,
 	.gvt = &IceSpike_gvt,
+	.gcRefs = IceSpike_gcRefs,
+	.gcRefCount = 27,
 };
 
 IceSpike *IceSpike_new(int32_t param1, int32_t param2)
 {
 	if (!IceSpike_inited)
 		IceSpike_static_init();
-	IceSpike *self = as3_alloc_obj(sizeof *self);
+	IceSpike *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IceSpike_class;
 	self->x = NAN;
 	self->y = NAN;

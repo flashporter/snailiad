@@ -1,13 +1,21 @@
 /* mx/styles/StyleManagerImpl.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef StyleModuleInfo_gcRefs[] = {
+	{(uint16_t)offsetof(StyleModuleInfo, errorHandler), 1},
+	{(uint16_t)offsetof(StyleModuleInfo, readyHandler), 1},
+	{(uint16_t)offsetof(StyleModuleInfo, styleModule), 0},
+	{(uint16_t)offsetof(StyleModuleInfo, module), 0},
+};
 const As3Class StyleModuleInfo_class = {
 	"StyleModuleInfo", NULL, NULL,
+	.gcRefs = StyleModuleInfo_gcRefs,
+	.gcRefCount = 4,
 };
 
 StyleModuleInfo *StyleModuleInfo_new(void *param1, Any param2, Any param3)
 {
-	StyleModuleInfo *self = as3_alloc_obj(sizeof *self);
+	StyleModuleInfo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleModuleInfo_class;
 	AS3_STORE_WB_ANY(self->errorHandler, ANY_NULL);
 	AS3_STORE_WB_ANY(self->readyHandler, ANY_NULL);

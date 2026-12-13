@@ -50,6 +50,8 @@ static const GameVT Art_ItemHiJump_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ItemHiJump_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ItemHiJump__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ItemHiJump__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ItemHiJump_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ItemHiJump, _listeners), 1},
+	{(uint16_t)offsetof(Art_ItemHiJump, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ItemHiJump, name), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, _mask), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, _parent), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, blendMode), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, filters), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ItemHiJump, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ItemHiJump, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, _ct), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, _layoutDirection), 0},
+};
 const As3Class Art_ItemHiJump_class = {
 	"Art_ItemHiJump", &BitmapAsset_class, (void *(*)(void))Art_ItemHiJump_new,
 	.gvt = &Art_ItemHiJump_gvt,
+	.gcRefs = Art_ItemHiJump_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ItemHiJump *Art_ItemHiJump_new(void)
 {
 	if (!Art_ItemHiJump_inited)
 		Art_ItemHiJump_static_init();
-	Art_ItemHiJump *self = as3_alloc_obj(sizeof *self);
+	Art_ItemHiJump *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ItemHiJump_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

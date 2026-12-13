@@ -25,16 +25,47 @@ static const GameVT Explosion_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.Explosion_boom = (void *)Explosion_boom,
 };
+static const As3GcRef Explosion_gcRefs[] = {
+	{(uint16_t)offsetof(Explosion, velocity), 0},
+	{(uint16_t)offsetof(Explosion, acceleration), 0},
+	{(uint16_t)offsetof(Explosion, drag), 0},
+	{(uint16_t)offsetof(Explosion, maxVelocity), 0},
+	{(uint16_t)offsetof(Explosion, origin), 0},
+	{(uint16_t)offsetof(Explosion, scrollFactor), 0},
+	{(uint16_t)offsetof(Explosion, _point), 0},
+	{(uint16_t)offsetof(Explosion, _rect), 0},
+	{(uint16_t)offsetof(Explosion, _flashPoint), 0},
+	{(uint16_t)offsetof(Explosion, colHullX), 0},
+	{(uint16_t)offsetof(Explosion, colHullY), 0},
+	{(uint16_t)offsetof(Explosion, colVector), 0},
+	{(uint16_t)offsetof(Explosion, colOffsets), 0},
+	{(uint16_t)offsetof(Explosion, offset), 0},
+	{(uint16_t)offsetof(Explosion, scale), 0},
+	{(uint16_t)offsetof(Explosion, blend), 0},
+	{(uint16_t)offsetof(Explosion, _animations), 0},
+	{(uint16_t)offsetof(Explosion, _curAnim), 0},
+	{(uint16_t)offsetof(Explosion, _callback), 1},
+	{(uint16_t)offsetof(Explosion, _flashRect), 0},
+	{(uint16_t)offsetof(Explosion, _flashRect2), 0},
+	{(uint16_t)offsetof(Explosion, _flashPointZero), 0},
+	{(uint16_t)offsetof(Explosion, _pixels), 0},
+	{(uint16_t)offsetof(Explosion, _framePixels), 0},
+	{(uint16_t)offsetof(Explosion, _ct), 0},
+	{(uint16_t)offsetof(Explosion, _mtx), 0},
+	{(uint16_t)offsetof(Explosion, _bbb), 0},
+};
 const As3Class Explosion_class = {
 	"Explosion", &FlxSprite_class, (void *(*)(void))Explosion_new,
 	.gvt = &Explosion_gvt,
+	.gcRefs = Explosion_gcRefs,
+	.gcRefCount = 27,
 };
 
 Explosion *Explosion_new(void)
 {
 	if (!Explosion_inited)
 		Explosion_static_init();
-	Explosion *self = as3_alloc_obj(sizeof *self);
+	Explosion *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Explosion_class;
 	self->x = NAN;
 	self->y = NAN;

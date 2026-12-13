@@ -1,13 +1,19 @@
 /* mx/effects/EffectManager.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef EffectNode_gcRefs[] = {
+	{(uint16_t)offsetof(EffectNode, factory), 0},
+	{(uint16_t)offsetof(EffectNode, instance), 0},
+};
 const As3Class EffectNode_class = {
 	"EffectNode", NULL, NULL,
+	.gcRefs = EffectNode_gcRefs,
+	.gcRefCount = 2,
 };
 
 EffectNode *EffectNode_new(Effect *param1, EffectInstance *param2)
 {
-	EffectNode *self = as3_alloc_obj(sizeof *self);
+	EffectNode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EffectNode_class;
 	EffectNode_ctor(self, param1, param2);
 	return self;

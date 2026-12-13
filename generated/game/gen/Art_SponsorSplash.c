@@ -50,6 +50,8 @@ static const GameVT Art_SponsorSplash_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_SponsorSplash_gvt = {
 	.DisplayObject_get_filters = (void *)Art_SponsorSplash__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_SponsorSplash__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_SponsorSplash_gcRefs[] = {
+	{(uint16_t)offsetof(Art_SponsorSplash, _listeners), 1},
+	{(uint16_t)offsetof(Art_SponsorSplash, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_SponsorSplash, name), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, _mask), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, _parent), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, loadedBy), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, blendMode), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, filters), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, scrollRect), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_SponsorSplash, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_SponsorSplash, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, _cacheM), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, _ct), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, bitmapData), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, _layoutDirection), 0},
+};
 const As3Class Art_SponsorSplash_class = {
 	"Art_SponsorSplash", &BitmapAsset_class, (void *(*)(void))Art_SponsorSplash_new,
 	.gvt = &Art_SponsorSplash_gvt,
+	.gcRefs = Art_SponsorSplash_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_SponsorSplash *Art_SponsorSplash_new(void)
 {
 	if (!Art_SponsorSplash_inited)
 		Art_SponsorSplash_static_init();
-	Art_SponsorSplash *self = as3_alloc_obj(sizeof *self);
+	Art_SponsorSplash *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_SponsorSplash_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

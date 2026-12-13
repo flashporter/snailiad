@@ -17,14 +17,26 @@ static const GameVT ObjectProxy_gvt = {
 	.IUID_get_uid = (void *)ObjectProxy_get_uid,
 	.IUID_set_uid = (void *)ObjectProxy_set_uid,
 };
+static const As3GcRef ObjectProxy_gcRefs[] = {
+	{(uint16_t)offsetof(ObjectProxy, _dyn), 0},
+	{(uint16_t)offsetof(ObjectProxy, dispatcher), 0},
+	{(uint16_t)offsetof(ObjectProxy, notifiers), 1},
+	{(uint16_t)offsetof(ObjectProxy, proxyClass), 0},
+	{(uint16_t)offsetof(ObjectProxy, propertyList), 0},
+	{(uint16_t)offsetof(ObjectProxy, _item), 1},
+	{(uint16_t)offsetof(ObjectProxy, _type), 0},
+	{(uint16_t)offsetof(ObjectProxy, _id), 0},
+};
 const As3Class ObjectProxy_class = {
 	"ObjectProxy", NULL, NULL,
 	.gvt = &ObjectProxy_gvt,
+	.gcRefs = ObjectProxy_gcRefs,
+	.gcRefCount = 8,
 };
 
 ObjectProxy *ObjectProxy_new(Any param1, const char *param2, int32_t param3)
 {
-	ObjectProxy *self = as3_alloc_obj(sizeof *self);
+	ObjectProxy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ObjectProxy_class;
 	AS3_STORE_WB_ANY(self->notifiers, ANY_NULL);
 	AS3_STORE_WB_ANY(self->_item, ANY_NULL);

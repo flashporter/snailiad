@@ -17,13 +17,15 @@ int32_t Music_prevSong;
 
 const As3Class Music_class = {
 	"Music", NULL, (void *(*)(void))Music_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Music *Music_new(void)
 {
 	if (!Music_inited)
 		Music_static_init();
-	Music *self = as3_alloc_obj(sizeof *self);
+	Music *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Music_class;
 	Music_ctor(self);
 	return self;

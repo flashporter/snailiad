@@ -25,16 +25,38 @@ static const GameVT Boss4SecondFormBg_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef Boss4SecondFormBg_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4SecondFormBg, velocity), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, acceleration), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, drag), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, origin), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, _point), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, _rect), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, colHullX), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, colHullY), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, colVector), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, members), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, _last), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, _sortIndex), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, _bg), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBg, _stars), 0},
+};
 const As3Class Boss4SecondFormBg_class = {
 	"Boss4SecondFormBg", &FlxGroup_class, (void *(*)(void))Boss4SecondFormBg_new,
 	.gvt = &Boss4SecondFormBg_gvt,
+	.gcRefs = Boss4SecondFormBg_gcRefs,
+	.gcRefCount = 18,
 };
 
 Boss4SecondFormBg *Boss4SecondFormBg_new(void)
 {
 	if (!Boss4SecondFormBg_inited)
 		Boss4SecondFormBg_static_init();
-	Boss4SecondFormBg *self = as3_alloc_obj(sizeof *self);
+	Boss4SecondFormBg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4SecondFormBg_class;
 	self->x = NAN;
 	self->y = NAN;

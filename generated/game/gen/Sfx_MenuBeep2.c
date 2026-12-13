@@ -13,16 +13,25 @@ static const GameVT Sfx_MenuBeep2_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_MenuBeep2_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_MenuBeep2, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_MenuBeep2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_MenuBeep2, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_MenuBeep2, url), 0},
+	{(uint16_t)offsetof(Sfx_MenuBeep2, id3), 1},
+};
 const As3Class Sfx_MenuBeep2_class = {
 	"Sfx_MenuBeep2", &SoundAsset_class, (void *(*)(void))Sfx_MenuBeep2_new,
 	.gvt = &Sfx_MenuBeep2_gvt,
+	.gcRefs = Sfx_MenuBeep2_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_MenuBeep2 *Sfx_MenuBeep2_new(void)
 {
 	if (!Sfx_MenuBeep2_inited)
 		Sfx_MenuBeep2_static_init();
-	Sfx_MenuBeep2 *self = as3_alloc_obj(sizeof *self);
+	Sfx_MenuBeep2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_MenuBeep2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

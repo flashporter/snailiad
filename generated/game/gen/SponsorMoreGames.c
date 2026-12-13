@@ -27,16 +27,47 @@ static const GameVT SponsorMoreGames_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef SponsorMoreGames_gcRefs[] = {
+	{(uint16_t)offsetof(SponsorMoreGames, velocity), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, acceleration), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, drag), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, maxVelocity), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, origin), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, scrollFactor), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _point), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _rect), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _flashPoint), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, colHullX), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, colHullY), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, colVector), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, colOffsets), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, offset), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, scale), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, blend), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _animations), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _curAnim), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _callback), 1},
+	{(uint16_t)offsetof(SponsorMoreGames, _flashRect), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _flashRect2), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _flashPointZero), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _pixels), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _framePixels), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _ct), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _mtx), 0},
+	{(uint16_t)offsetof(SponsorMoreGames, _bbb), 0},
+};
 const As3Class SponsorMoreGames_class = {
 	"SponsorMoreGames", &FlxSprite_class, (void *(*)(void))SponsorMoreGames_new,
 	.gvt = &SponsorMoreGames_gvt,
+	.gcRefs = SponsorMoreGames_gcRefs,
+	.gcRefCount = 27,
 };
 
 SponsorMoreGames *SponsorMoreGames_new(void)
 {
 	if (!SponsorMoreGames_inited)
 		SponsorMoreGames_static_init();
-	SponsorMoreGames *self = as3_alloc_obj(sizeof *self);
+	SponsorMoreGames *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SponsorMoreGames_class;
 	self->x = NAN;
 	self->y = NAN;

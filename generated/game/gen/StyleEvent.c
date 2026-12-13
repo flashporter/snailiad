@@ -9,14 +9,22 @@ const char *StyleEvent_PROGRESS = "progress";
 static const GameVT StyleEvent_gvt = {
 	.Event_clone = (void *)StyleEvent_clone,
 };
+static const As3GcRef StyleEvent_gcRefs[] = {
+	{(uint16_t)offsetof(StyleEvent, type), 0},
+	{(uint16_t)offsetof(StyleEvent, target), 1},
+	{(uint16_t)offsetof(StyleEvent, currentTarget), 1},
+	{(uint16_t)offsetof(StyleEvent, errorText), 0},
+};
 const As3Class StyleEvent_class = {
 	"StyleEvent", &ProgressEvent_class, NULL,
 	.gvt = &StyleEvent_gvt,
+	.gcRefs = StyleEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 StyleEvent *StyleEvent_new(const char *param1, bool param2, bool param3, uint32_t param4, uint32_t param5, const char *param6)
 {
-	StyleEvent *self = as3_alloc_obj(sizeof *self);
+	StyleEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleEvent_class;
 	Event_fields((Event *)self);
 	ProgressEvent_fields((ProgressEvent *)self);

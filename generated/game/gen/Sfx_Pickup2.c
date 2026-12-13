@@ -13,16 +13,25 @@ static const GameVT Sfx_Pickup2_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_Pickup2_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_Pickup2, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_Pickup2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_Pickup2, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_Pickup2, url), 0},
+	{(uint16_t)offsetof(Sfx_Pickup2, id3), 1},
+};
 const As3Class Sfx_Pickup2_class = {
 	"Sfx_Pickup2", &SoundAsset_class, (void *(*)(void))Sfx_Pickup2_new,
 	.gvt = &Sfx_Pickup2_gvt,
+	.gcRefs = Sfx_Pickup2_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_Pickup2 *Sfx_Pickup2_new(void)
 {
 	if (!Sfx_Pickup2_inited)
 		Sfx_Pickup2_static_init();
-	Sfx_Pickup2 *self = as3_alloc_obj(sizeof *self);
+	Sfx_Pickup2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_Pickup2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

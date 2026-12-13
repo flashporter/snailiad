@@ -50,6 +50,8 @@ static const GameVT Art_PowerNom_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_PowerNom_gvt = {
 	.DisplayObject_get_filters = (void *)Art_PowerNom__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_PowerNom__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_PowerNom_gcRefs[] = {
+	{(uint16_t)offsetof(Art_PowerNom, _listeners), 1},
+	{(uint16_t)offsetof(Art_PowerNom, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_PowerNom, name), 0},
+	{(uint16_t)offsetof(Art_PowerNom, _mask), 0},
+	{(uint16_t)offsetof(Art_PowerNom, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_PowerNom, _parent), 0},
+	{(uint16_t)offsetof(Art_PowerNom, loadedBy), 0},
+	{(uint16_t)offsetof(Art_PowerNom, blendMode), 0},
+	{(uint16_t)offsetof(Art_PowerNom, filters), 0},
+	{(uint16_t)offsetof(Art_PowerNom, scrollRect), 0},
+	{(uint16_t)offsetof(Art_PowerNom, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_PowerNom, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_PowerNom, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_PowerNom, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_PowerNom, _cacheM), 0},
+	{(uint16_t)offsetof(Art_PowerNom, _ct), 0},
+	{(uint16_t)offsetof(Art_PowerNom, bitmapData), 0},
+	{(uint16_t)offsetof(Art_PowerNom, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_PowerNom, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_PowerNom, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_PowerNom, _layoutDirection), 0},
+};
 const As3Class Art_PowerNom_class = {
 	"Art_PowerNom", &BitmapAsset_class, (void *(*)(void))Art_PowerNom_new,
 	.gvt = &Art_PowerNom_gvt,
+	.gcRefs = Art_PowerNom_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_PowerNom *Art_PowerNom_new(void)
 {
 	if (!Art_PowerNom_inited)
 		Art_PowerNom_static_init();
-	Art_PowerNom *self = as3_alloc_obj(sizeof *self);
+	Art_PowerNom *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_PowerNom_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

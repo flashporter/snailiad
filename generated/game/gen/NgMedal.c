@@ -3,11 +3,13 @@
 
 const As3Class NgMedal_class = {
 	"NgMedal", NULL, (void *(*)(void))NgMedal_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 NgMedal *NgMedal_new(void)
 {
-	NgMedal *self = as3_alloc_obj(sizeof *self);
+	NgMedal *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NgMedal_class;
 	NgMedal_ctor(self);
 	return self;

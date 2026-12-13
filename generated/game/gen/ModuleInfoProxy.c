@@ -25,14 +25,22 @@ static const GameVT ModuleInfoProxy_gvt = {
 	.IModuleInfo_unload = (void *)ModuleInfoProxy_unload,
 	.IModuleInfo_publish = (void *)ModuleInfoProxy_publish,
 };
+static const As3GcRef ModuleInfoProxy_gcRefs[] = {
+	{(uint16_t)offsetof(ModuleInfoProxy, _listeners), 1},
+	{(uint16_t)offsetof(ModuleInfoProxy, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ModuleInfoProxy, info), 0},
+	{(uint16_t)offsetof(ModuleInfoProxy, _data), 1},
+};
 const As3Class ModuleInfoProxy_class = {
 	"ModuleInfoProxy", &EventDispatcher_class, NULL,
 	.gvt = &ModuleInfoProxy_gvt,
+	.gcRefs = ModuleInfoProxy_gcRefs,
+	.gcRefCount = 4,
 };
 
 ModuleInfoProxy *ModuleInfoProxy_new(ModuleInfo *param1)
 {
-	ModuleInfoProxy *self = as3_alloc_obj(sizeof *self);
+	ModuleInfoProxy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModuleInfoProxy_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->referenced = false;

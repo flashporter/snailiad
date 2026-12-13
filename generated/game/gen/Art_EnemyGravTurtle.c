@@ -50,6 +50,8 @@ static const GameVT Art_EnemyGravTurtle_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyGravTurtle_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyGravTurtle__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyGravTurtle__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyGravTurtle_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, name), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyGravTurtle, _layoutDirection), 0},
+};
 const As3Class Art_EnemyGravTurtle_class = {
 	"Art_EnemyGravTurtle", &BitmapAsset_class, (void *(*)(void))Art_EnemyGravTurtle_new,
 	.gvt = &Art_EnemyGravTurtle_gvt,
+	.gcRefs = Art_EnemyGravTurtle_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyGravTurtle *Art_EnemyGravTurtle_new(void)
 {
 	if (!Art_EnemyGravTurtle_inited)
 		Art_EnemyGravTurtle_static_init();
-	Art_EnemyGravTurtle *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyGravTurtle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyGravTurtle_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

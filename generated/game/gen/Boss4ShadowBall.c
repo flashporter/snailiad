@@ -35,16 +35,47 @@ static const GameVT Boss4ShadowBall_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss4ShadowBall_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4ShadowBall, velocity), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, acceleration), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, drag), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, origin), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _point), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _rect), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, colHullX), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, colHullY), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, colVector), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, offset), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, scale), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, blend), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _animations), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _curAnim), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _callback), 1},
+	{(uint16_t)offsetof(Boss4ShadowBall, _flashRect), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _pixels), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _framePixels), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _ct), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _mtx), 0},
+	{(uint16_t)offsetof(Boss4ShadowBall, _bbb), 0},
+};
 const As3Class Boss4ShadowBall_class = {
 	"Boss4ShadowBall", &Enemy_class, (void *(*)(void))Boss4ShadowBall_new,
 	.gvt = &Boss4ShadowBall_gvt,
+	.gcRefs = Boss4ShadowBall_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss4ShadowBall *Boss4ShadowBall_new(void)
 {
 	if (!Boss4ShadowBall_inited)
 		Boss4ShadowBall_static_init();
-	Boss4ShadowBall *self = as3_alloc_obj(sizeof *self);
+	Boss4ShadowBall *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4ShadowBall_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -27,16 +27,47 @@ static const GameVT StarOutward_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef StarOutward_gcRefs[] = {
+	{(uint16_t)offsetof(StarOutward, velocity), 0},
+	{(uint16_t)offsetof(StarOutward, acceleration), 0},
+	{(uint16_t)offsetof(StarOutward, drag), 0},
+	{(uint16_t)offsetof(StarOutward, maxVelocity), 0},
+	{(uint16_t)offsetof(StarOutward, origin), 0},
+	{(uint16_t)offsetof(StarOutward, scrollFactor), 0},
+	{(uint16_t)offsetof(StarOutward, _point), 0},
+	{(uint16_t)offsetof(StarOutward, _rect), 0},
+	{(uint16_t)offsetof(StarOutward, _flashPoint), 0},
+	{(uint16_t)offsetof(StarOutward, colHullX), 0},
+	{(uint16_t)offsetof(StarOutward, colHullY), 0},
+	{(uint16_t)offsetof(StarOutward, colVector), 0},
+	{(uint16_t)offsetof(StarOutward, colOffsets), 0},
+	{(uint16_t)offsetof(StarOutward, offset), 0},
+	{(uint16_t)offsetof(StarOutward, scale), 0},
+	{(uint16_t)offsetof(StarOutward, blend), 0},
+	{(uint16_t)offsetof(StarOutward, _animations), 0},
+	{(uint16_t)offsetof(StarOutward, _curAnim), 0},
+	{(uint16_t)offsetof(StarOutward, _callback), 1},
+	{(uint16_t)offsetof(StarOutward, _flashRect), 0},
+	{(uint16_t)offsetof(StarOutward, _flashRect2), 0},
+	{(uint16_t)offsetof(StarOutward, _flashPointZero), 0},
+	{(uint16_t)offsetof(StarOutward, _pixels), 0},
+	{(uint16_t)offsetof(StarOutward, _framePixels), 0},
+	{(uint16_t)offsetof(StarOutward, _ct), 0},
+	{(uint16_t)offsetof(StarOutward, _mtx), 0},
+	{(uint16_t)offsetof(StarOutward, _bbb), 0},
+};
 const As3Class StarOutward_class = {
 	"StarOutward", &FlxSprite_class, (void *(*)(void))StarOutward_new,
 	.gvt = &StarOutward_gvt,
+	.gcRefs = StarOutward_gcRefs,
+	.gcRefCount = 27,
 };
 
 StarOutward *StarOutward_new(void)
 {
 	if (!StarOutward_inited)
 		StarOutward_static_init();
-	StarOutward *self = as3_alloc_obj(sizeof *self);
+	StarOutward *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StarOutward_class;
 	self->x = NAN;
 	self->y = NAN;

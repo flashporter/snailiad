@@ -38,16 +38,47 @@ static const GameVT EnemyCannonBossRush_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyCannonBossRush_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyCannonBossRush, velocity), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, acceleration), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, drag), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, origin), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _point), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _rect), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, colHullX), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, colHullY), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, colVector), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, offset), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, scale), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, blend), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _animations), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _callback), 1},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _pixels), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _ct), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _mtx), 0},
+	{(uint16_t)offsetof(EnemyCannonBossRush, _bbb), 0},
+};
 const As3Class EnemyCannonBossRush_class = {
 	"EnemyCannonBossRush", &Enemy_class, NULL,
 	.gvt = &EnemyCannonBossRush_gvt,
+	.gcRefs = EnemyCannonBossRush_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyCannonBossRush *EnemyCannonBossRush_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyCannonBossRush_inited)
 		EnemyCannonBossRush_static_init();
-	EnemyCannonBossRush *self = as3_alloc_obj(sizeof *self);
+	EnemyCannonBossRush *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyCannonBossRush_class;
 	self->x = NAN;
 	self->y = NAN;

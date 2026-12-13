@@ -50,6 +50,8 @@ static const GameVT Art_Platform5b_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Platform5b_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Platform5b__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Platform5b__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Platform5b_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Platform5b, _listeners), 1},
+	{(uint16_t)offsetof(Art_Platform5b, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Platform5b, name), 0},
+	{(uint16_t)offsetof(Art_Platform5b, _mask), 0},
+	{(uint16_t)offsetof(Art_Platform5b, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Platform5b, _parent), 0},
+	{(uint16_t)offsetof(Art_Platform5b, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Platform5b, blendMode), 0},
+	{(uint16_t)offsetof(Art_Platform5b, filters), 0},
+	{(uint16_t)offsetof(Art_Platform5b, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Platform5b, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Platform5b, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Platform5b, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Platform5b, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Platform5b, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Platform5b, _ct), 0},
+	{(uint16_t)offsetof(Art_Platform5b, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Platform5b, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Platform5b, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Platform5b, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Platform5b, _layoutDirection), 0},
+};
 const As3Class Art_Platform5b_class = {
 	"Art_Platform5b", &BitmapAsset_class, (void *(*)(void))Art_Platform5b_new,
 	.gvt = &Art_Platform5b_gvt,
+	.gcRefs = Art_Platform5b_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Platform5b *Art_Platform5b_new(void)
 {
 	if (!Art_Platform5b_inited)
 		Art_Platform5b_static_init();
-	Art_Platform5b *self = as3_alloc_obj(sizeof *self);
+	Art_Platform5b *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Platform5b_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

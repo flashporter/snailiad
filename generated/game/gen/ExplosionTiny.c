@@ -30,16 +30,47 @@ static const GameVT ExplosionTiny_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.Explosion_boom = (void *)ExplosionTiny_boom,
 };
+static const As3GcRef ExplosionTiny_gcRefs[] = {
+	{(uint16_t)offsetof(ExplosionTiny, velocity), 0},
+	{(uint16_t)offsetof(ExplosionTiny, acceleration), 0},
+	{(uint16_t)offsetof(ExplosionTiny, drag), 0},
+	{(uint16_t)offsetof(ExplosionTiny, maxVelocity), 0},
+	{(uint16_t)offsetof(ExplosionTiny, origin), 0},
+	{(uint16_t)offsetof(ExplosionTiny, scrollFactor), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _point), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _rect), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _flashPoint), 0},
+	{(uint16_t)offsetof(ExplosionTiny, colHullX), 0},
+	{(uint16_t)offsetof(ExplosionTiny, colHullY), 0},
+	{(uint16_t)offsetof(ExplosionTiny, colVector), 0},
+	{(uint16_t)offsetof(ExplosionTiny, colOffsets), 0},
+	{(uint16_t)offsetof(ExplosionTiny, offset), 0},
+	{(uint16_t)offsetof(ExplosionTiny, scale), 0},
+	{(uint16_t)offsetof(ExplosionTiny, blend), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _animations), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _curAnim), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _callback), 1},
+	{(uint16_t)offsetof(ExplosionTiny, _flashRect), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _flashRect2), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _flashPointZero), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _pixels), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _framePixels), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _ct), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _mtx), 0},
+	{(uint16_t)offsetof(ExplosionTiny, _bbb), 0},
+};
 const As3Class ExplosionTiny_class = {
 	"ExplosionTiny", &Explosion_class, (void *(*)(void))ExplosionTiny_new,
 	.gvt = &ExplosionTiny_gvt,
+	.gcRefs = ExplosionTiny_gcRefs,
+	.gcRefCount = 27,
 };
 
 ExplosionTiny *ExplosionTiny_new(void)
 {
 	if (!ExplosionTiny_inited)
 		ExplosionTiny_static_init();
-	ExplosionTiny *self = as3_alloc_obj(sizeof *self);
+	ExplosionTiny *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExplosionTiny_class;
 	self->x = NAN;
 	self->y = NAN;

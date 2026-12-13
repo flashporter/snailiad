@@ -3,11 +3,13 @@
 
 const As3Class Utils3D_class = {
 	"Utils3D", NULL, (void *(*)(void))Utils3D_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Utils3D *Utils3D_new(void)
 {
-	Utils3D *self = as3_alloc_obj(sizeof *self);
+	Utils3D *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Utils3D_class;
 	Utils3D_fields((Utils3D *)self);
 	Utils3D_ctor(self);

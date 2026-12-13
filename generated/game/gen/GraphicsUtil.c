@@ -5,11 +5,13 @@ const char *GraphicsUtil_VERSION = "4.1.0.16076";
 
 const As3Class GraphicsUtil_class = {
 	"GraphicsUtil", NULL, (void *(*)(void))GraphicsUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 GraphicsUtil *GraphicsUtil_new(void)
 {
-	GraphicsUtil *self = as3_alloc_obj(sizeof *self);
+	GraphicsUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GraphicsUtil_class;
 	GraphicsUtil_ctor(self);
 	return self;

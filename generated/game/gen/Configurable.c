@@ -1,13 +1,19 @@
 /* Configurable.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef Configurable_gcRefs[] = {
+	{(uint16_t)offsetof(Configurable, configXmlFile), 0},
+	{(uint16_t)offsetof(Configurable, _xml), 0},
+};
 const As3Class Configurable_class = {
 	"Configurable", NULL, (void *(*)(void))Configurable_new,
+	.gcRefs = Configurable_gcRefs,
+	.gcRefCount = 2,
 };
 
 Configurable *Configurable_new(void)
 {
-	Configurable *self = as3_alloc_obj(sizeof *self);
+	Configurable *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Configurable_class;
 	Configurable_ctor(self);
 	return self;

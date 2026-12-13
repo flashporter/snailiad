@@ -54,6 +54,8 @@ static const GameVT BitmapAsset_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -140,16 +142,41 @@ static const GameVT BitmapAsset_gvt = {
 	.DisplayObject_get_filters = (void *)BitmapAsset__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)BitmapAsset__DisplayObject_get_scrollRect,
 };
+static const As3GcRef BitmapAsset_gcRefs[] = {
+	{(uint16_t)offsetof(BitmapAsset, _listeners), 1},
+	{(uint16_t)offsetof(BitmapAsset, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BitmapAsset, name), 0},
+	{(uint16_t)offsetof(BitmapAsset, _mask), 0},
+	{(uint16_t)offsetof(BitmapAsset, _maskOwner), 0},
+	{(uint16_t)offsetof(BitmapAsset, _parent), 0},
+	{(uint16_t)offsetof(BitmapAsset, loadedBy), 0},
+	{(uint16_t)offsetof(BitmapAsset, blendMode), 0},
+	{(uint16_t)offsetof(BitmapAsset, filters), 0},
+	{(uint16_t)offsetof(BitmapAsset, scrollRect), 0},
+	{(uint16_t)offsetof(BitmapAsset, opaqueBackground), 1},
+	{(uint16_t)offsetof(BitmapAsset, accessibilityProperties), 1},
+	{(uint16_t)offsetof(BitmapAsset, scale9Grid), 0},
+	{(uint16_t)offsetof(BitmapAsset, _cacheBd), 0},
+	{(uint16_t)offsetof(BitmapAsset, _cacheM), 0},
+	{(uint16_t)offsetof(BitmapAsset, _ct), 0},
+	{(uint16_t)offsetof(BitmapAsset, bitmapData), 0},
+	{(uint16_t)offsetof(BitmapAsset, pixelSnapping), 0},
+	{(uint16_t)offsetof(BitmapAsset, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(BitmapAsset, layoutFeatures), 0},
+	{(uint16_t)offsetof(BitmapAsset, _layoutDirection), 0},
+};
 const As3Class BitmapAsset_class = {
 	"BitmapAsset", &FlexBitmap_class, NULL,
 	.gvt = &BitmapAsset_gvt,
+	.gcRefs = BitmapAsset_gcRefs,
+	.gcRefCount = 21,
 };
 
 BitmapAsset *BitmapAsset_new(BitmapData *param1, const char *param2, bool param3)
 {
 	if (!BitmapAsset_inited)
 		BitmapAsset_static_init();
-	BitmapAsset *self = as3_alloc_obj(sizeof *self);
+	BitmapAsset *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BitmapAsset_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -35,16 +35,48 @@ static const GameVT EnemyCannonBottom2_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyCannonBottom2_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyCannonBottom2, velocity), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, acceleration), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, drag), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, origin), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _point), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _rect), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, colHullX), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, colHullY), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, colVector), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, offset), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, scale), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, blend), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _animations), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _callback), 1},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _pixels), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _ct), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _mtx), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, _bbb), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom2, actualCannon), 0},
+};
 const As3Class EnemyCannonBottom2_class = {
 	"EnemyCannonBottom2", &Enemy_class, NULL,
 	.gvt = &EnemyCannonBottom2_gvt,
+	.gcRefs = EnemyCannonBottom2_gcRefs,
+	.gcRefCount = 28,
 };
 
 EnemyCannonBottom2 *EnemyCannonBottom2_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyCannonBottom2_inited)
 		EnemyCannonBottom2_static_init();
-	EnemyCannonBottom2 *self = as3_alloc_obj(sizeof *self);
+	EnemyCannonBottom2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyCannonBottom2_class;
 	self->x = NAN;
 	self->y = NAN;

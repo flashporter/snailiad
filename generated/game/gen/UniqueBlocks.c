@@ -4,13 +4,18 @@
 static As3DynSite _dx1; /* a dynamic access's site */
 static As3DynSite _dx2; /* a dynamic access's site */
 
+static const As3GcRef UniqueBlocks_gcRefs[] = {
+	{(uint16_t)offsetof(UniqueBlocks, blocks), 0},
+};
 const As3Class UniqueBlocks_class = {
 	"UniqueBlocks", NULL, (void *(*)(void))UniqueBlocks_new,
+	.gcRefs = UniqueBlocks_gcRefs,
+	.gcRefCount = 1,
 };
 
 UniqueBlocks *UniqueBlocks_new(void)
 {
-	UniqueBlocks *self = as3_alloc_obj(sizeof *self);
+	UniqueBlocks *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &UniqueBlocks_class;
 	UniqueBlocks_ctor(self);
 	return self;

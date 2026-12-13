@@ -50,6 +50,8 @@ static const GameVT Art_Boss3Spawn_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Boss3Spawn_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Boss3Spawn__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Boss3Spawn__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Boss3Spawn_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Boss3Spawn, _listeners), 1},
+	{(uint16_t)offsetof(Art_Boss3Spawn, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Boss3Spawn, name), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, _mask), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, _parent), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, blendMode), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, filters), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Boss3Spawn, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Boss3Spawn, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, _ct), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Boss3Spawn, _layoutDirection), 0},
+};
 const As3Class Art_Boss3Spawn_class = {
 	"Art_Boss3Spawn", &BitmapAsset_class, (void *(*)(void))Art_Boss3Spawn_new,
 	.gvt = &Art_Boss3Spawn_gvt,
+	.gcRefs = Art_Boss3Spawn_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Boss3Spawn *Art_Boss3Spawn_new(void)
 {
 	if (!Art_Boss3Spawn_inited)
 		Art_Boss3Spawn_static_init();
-	Art_Boss3Spawn *self = as3_alloc_obj(sizeof *self);
+	Art_Boss3Spawn *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Boss3Spawn_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

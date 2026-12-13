@@ -13,16 +13,25 @@ static const GameVT Sfx_Grow_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_Grow_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_Grow, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_Grow, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_Grow, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_Grow, url), 0},
+	{(uint16_t)offsetof(Sfx_Grow, id3), 1},
+};
 const As3Class Sfx_Grow_class = {
 	"Sfx_Grow", &SoundAsset_class, (void *(*)(void))Sfx_Grow_new,
 	.gvt = &Sfx_Grow_gvt,
+	.gcRefs = Sfx_Grow_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_Grow *Sfx_Grow_new(void)
 {
 	if (!Sfx_Grow_inited)
 		Sfx_Grow_static_init();
-	Sfx_Grow *self = as3_alloc_obj(sizeof *self);
+	Sfx_Grow *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_Grow_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -19,13 +19,15 @@ Any BindingManager_debugDestinationStrings = {.tag = ANY_T_NULL};
 
 const As3Class BindingManager_class = {
 	"BindingManager", NULL, (void *(*)(void))BindingManager_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 BindingManager *BindingManager_new(void)
 {
 	if (!BindingManager_inited)
 		BindingManager_static_init();
-	BindingManager *self = as3_alloc_obj(sizeof *self);
+	BindingManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BindingManager_class;
 	BindingManager_ctor(self);
 	return self;

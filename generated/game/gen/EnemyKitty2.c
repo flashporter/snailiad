@@ -40,16 +40,47 @@ static const GameVT EnemyKitty2_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyKitty2_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyKitty2, velocity), 0},
+	{(uint16_t)offsetof(EnemyKitty2, acceleration), 0},
+	{(uint16_t)offsetof(EnemyKitty2, drag), 0},
+	{(uint16_t)offsetof(EnemyKitty2, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyKitty2, origin), 0},
+	{(uint16_t)offsetof(EnemyKitty2, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _point), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _rect), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyKitty2, colHullX), 0},
+	{(uint16_t)offsetof(EnemyKitty2, colHullY), 0},
+	{(uint16_t)offsetof(EnemyKitty2, colVector), 0},
+	{(uint16_t)offsetof(EnemyKitty2, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyKitty2, offset), 0},
+	{(uint16_t)offsetof(EnemyKitty2, scale), 0},
+	{(uint16_t)offsetof(EnemyKitty2, blend), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _animations), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _callback), 1},
+	{(uint16_t)offsetof(EnemyKitty2, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _pixels), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _ct), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _mtx), 0},
+	{(uint16_t)offsetof(EnemyKitty2, _bbb), 0},
+};
 const As3Class EnemyKitty2_class = {
 	"EnemyKitty2", &Enemy_class, NULL,
 	.gvt = &EnemyKitty2_gvt,
+	.gcRefs = EnemyKitty2_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyKitty2 *EnemyKitty2_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyKitty2_inited)
 		EnemyKitty2_static_init();
-	EnemyKitty2 *self = as3_alloc_obj(sizeof *self);
+	EnemyKitty2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyKitty2_class;
 	self->x = NAN;
 	self->y = NAN;

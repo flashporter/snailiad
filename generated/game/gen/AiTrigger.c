@@ -24,16 +24,47 @@ static const GameVT AiTrigger_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef AiTrigger_gcRefs[] = {
+	{(uint16_t)offsetof(AiTrigger, velocity), 0},
+	{(uint16_t)offsetof(AiTrigger, acceleration), 0},
+	{(uint16_t)offsetof(AiTrigger, drag), 0},
+	{(uint16_t)offsetof(AiTrigger, maxVelocity), 0},
+	{(uint16_t)offsetof(AiTrigger, origin), 0},
+	{(uint16_t)offsetof(AiTrigger, scrollFactor), 0},
+	{(uint16_t)offsetof(AiTrigger, _point), 0},
+	{(uint16_t)offsetof(AiTrigger, _rect), 0},
+	{(uint16_t)offsetof(AiTrigger, _flashPoint), 0},
+	{(uint16_t)offsetof(AiTrigger, colHullX), 0},
+	{(uint16_t)offsetof(AiTrigger, colHullY), 0},
+	{(uint16_t)offsetof(AiTrigger, colVector), 0},
+	{(uint16_t)offsetof(AiTrigger, colOffsets), 0},
+	{(uint16_t)offsetof(AiTrigger, offset), 0},
+	{(uint16_t)offsetof(AiTrigger, scale), 0},
+	{(uint16_t)offsetof(AiTrigger, blend), 0},
+	{(uint16_t)offsetof(AiTrigger, _animations), 0},
+	{(uint16_t)offsetof(AiTrigger, _curAnim), 0},
+	{(uint16_t)offsetof(AiTrigger, _callback), 1},
+	{(uint16_t)offsetof(AiTrigger, _flashRect), 0},
+	{(uint16_t)offsetof(AiTrigger, _flashRect2), 0},
+	{(uint16_t)offsetof(AiTrigger, _flashPointZero), 0},
+	{(uint16_t)offsetof(AiTrigger, _pixels), 0},
+	{(uint16_t)offsetof(AiTrigger, _framePixels), 0},
+	{(uint16_t)offsetof(AiTrigger, _ct), 0},
+	{(uint16_t)offsetof(AiTrigger, _mtx), 0},
+	{(uint16_t)offsetof(AiTrigger, _bbb), 0},
+};
 const As3Class AiTrigger_class = {
 	"AiTrigger", &FlxSprite_class, (void *(*)(void))AiTrigger_new,
 	.gvt = &AiTrigger_gvt,
+	.gcRefs = AiTrigger_gcRefs,
+	.gcRefCount = 27,
 };
 
 AiTrigger *AiTrigger_new(void)
 {
 	if (!AiTrigger_inited)
 		AiTrigger_static_init();
-	AiTrigger *self = as3_alloc_obj(sizeof *self);
+	AiTrigger *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AiTrigger_class;
 	self->x = NAN;
 	self->y = NAN;

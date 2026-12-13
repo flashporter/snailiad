@@ -50,6 +50,8 @@ static const GameVT Art_EndingPicture2_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EndingPicture2_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EndingPicture2__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EndingPicture2__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EndingPicture2_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EndingPicture2, _listeners), 1},
+	{(uint16_t)offsetof(Art_EndingPicture2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EndingPicture2, name), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, _mask), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, _parent), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, blendMode), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, filters), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EndingPicture2, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EndingPicture2, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, _ct), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EndingPicture2, _layoutDirection), 0},
+};
 const As3Class Art_EndingPicture2_class = {
 	"Art_EndingPicture2", &BitmapAsset_class, (void *(*)(void))Art_EndingPicture2_new,
 	.gvt = &Art_EndingPicture2_gvt,
+	.gcRefs = Art_EndingPicture2_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EndingPicture2 *Art_EndingPicture2_new(void)
 {
 	if (!Art_EndingPicture2_inited)
 		Art_EndingPicture2_static_init();
-	Art_EndingPicture2 *self = as3_alloc_obj(sizeof *self);
+	Art_EndingPicture2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EndingPicture2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

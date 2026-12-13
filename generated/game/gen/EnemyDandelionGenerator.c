@@ -34,16 +34,48 @@ static const GameVT EnemyDandelionGenerator_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)EnemyDandelionGenerator_collideTerrain,
 };
+static const As3GcRef EnemyDandelionGenerator_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyDandelionGenerator, velocity), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, acceleration), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, drag), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, origin), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _point), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _rect), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, colHullX), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, colHullY), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, colVector), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, offset), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, scale), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, blend), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _animations), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _callback), 1},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _pixels), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _ct), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _mtx), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, _bbb), 0},
+	{(uint16_t)offsetof(EnemyDandelionGenerator, TIMEOUTS), 0},
+};
 const As3Class EnemyDandelionGenerator_class = {
 	"EnemyDandelionGenerator", &Enemy_class, NULL,
 	.gvt = &EnemyDandelionGenerator_gvt,
+	.gcRefs = EnemyDandelionGenerator_gcRefs,
+	.gcRefCount = 28,
 };
 
 EnemyDandelionGenerator *EnemyDandelionGenerator_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyDandelionGenerator_inited)
 		EnemyDandelionGenerator_static_init();
-	EnemyDandelionGenerator *self = as3_alloc_obj(sizeof *self);
+	EnemyDandelionGenerator *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyDandelionGenerator_class;
 	self->x = NAN;
 	self->y = NAN;

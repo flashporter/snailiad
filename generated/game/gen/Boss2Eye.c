@@ -34,16 +34,49 @@ static const GameVT Boss2Eye_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss2Eye_gcRefs[] = {
+	{(uint16_t)offsetof(Boss2Eye, velocity), 0},
+	{(uint16_t)offsetof(Boss2Eye, acceleration), 0},
+	{(uint16_t)offsetof(Boss2Eye, drag), 0},
+	{(uint16_t)offsetof(Boss2Eye, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss2Eye, origin), 0},
+	{(uint16_t)offsetof(Boss2Eye, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss2Eye, _point), 0},
+	{(uint16_t)offsetof(Boss2Eye, _rect), 0},
+	{(uint16_t)offsetof(Boss2Eye, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss2Eye, colHullX), 0},
+	{(uint16_t)offsetof(Boss2Eye, colHullY), 0},
+	{(uint16_t)offsetof(Boss2Eye, colVector), 0},
+	{(uint16_t)offsetof(Boss2Eye, colOffsets), 0},
+	{(uint16_t)offsetof(Boss2Eye, offset), 0},
+	{(uint16_t)offsetof(Boss2Eye, scale), 0},
+	{(uint16_t)offsetof(Boss2Eye, blend), 0},
+	{(uint16_t)offsetof(Boss2Eye, _animations), 0},
+	{(uint16_t)offsetof(Boss2Eye, _curAnim), 0},
+	{(uint16_t)offsetof(Boss2Eye, _callback), 1},
+	{(uint16_t)offsetof(Boss2Eye, _flashRect), 0},
+	{(uint16_t)offsetof(Boss2Eye, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss2Eye, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss2Eye, _pixels), 0},
+	{(uint16_t)offsetof(Boss2Eye, _framePixels), 0},
+	{(uint16_t)offsetof(Boss2Eye, _ct), 0},
+	{(uint16_t)offsetof(Boss2Eye, _mtx), 0},
+	{(uint16_t)offsetof(Boss2Eye, _bbb), 0},
+	{(uint16_t)offsetof(Boss2Eye, eyelid), 0},
+	{(uint16_t)offsetof(Boss2Eye, pupil), 0},
+};
 const As3Class Boss2Eye_class = {
 	"Boss2Eye", &Enemy_class, NULL,
 	.gvt = &Boss2Eye_gvt,
+	.gcRefs = Boss2Eye_gcRefs,
+	.gcRefCount = 29,
 };
 
 Boss2Eye *Boss2Eye_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!Boss2Eye_inited)
 		Boss2Eye_static_init();
-	Boss2Eye *self = as3_alloc_obj(sizeof *self);
+	Boss2Eye *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss2Eye_class;
 	self->x = NAN;
 	self->y = NAN;

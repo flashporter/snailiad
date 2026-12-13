@@ -24,16 +24,48 @@ static const GameVT MapRate_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef MapRate_gcRefs[] = {
+	{(uint16_t)offsetof(MapRate, velocity), 0},
+	{(uint16_t)offsetof(MapRate, acceleration), 0},
+	{(uint16_t)offsetof(MapRate, drag), 0},
+	{(uint16_t)offsetof(MapRate, maxVelocity), 0},
+	{(uint16_t)offsetof(MapRate, origin), 0},
+	{(uint16_t)offsetof(MapRate, scrollFactor), 0},
+	{(uint16_t)offsetof(MapRate, _point), 0},
+	{(uint16_t)offsetof(MapRate, _rect), 0},
+	{(uint16_t)offsetof(MapRate, _flashPoint), 0},
+	{(uint16_t)offsetof(MapRate, colHullX), 0},
+	{(uint16_t)offsetof(MapRate, colHullY), 0},
+	{(uint16_t)offsetof(MapRate, colVector), 0},
+	{(uint16_t)offsetof(MapRate, colOffsets), 0},
+	{(uint16_t)offsetof(MapRate, offset), 0},
+	{(uint16_t)offsetof(MapRate, scale), 0},
+	{(uint16_t)offsetof(MapRate, blend), 0},
+	{(uint16_t)offsetof(MapRate, _animations), 0},
+	{(uint16_t)offsetof(MapRate, _curAnim), 0},
+	{(uint16_t)offsetof(MapRate, _callback), 1},
+	{(uint16_t)offsetof(MapRate, _flashRect), 0},
+	{(uint16_t)offsetof(MapRate, _flashRect2), 0},
+	{(uint16_t)offsetof(MapRate, _flashPointZero), 0},
+	{(uint16_t)offsetof(MapRate, _pixels), 0},
+	{(uint16_t)offsetof(MapRate, _framePixels), 0},
+	{(uint16_t)offsetof(MapRate, _ct), 0},
+	{(uint16_t)offsetof(MapRate, _mtx), 0},
+	{(uint16_t)offsetof(MapRate, _bbb), 0},
+	{(uint16_t)offsetof(MapRate, _tf), 0},
+};
 const As3Class MapRate_class = {
 	"MapRate", &FlxText_class, (void *(*)(void))MapRate_new,
 	.gvt = &MapRate_gvt,
+	.gcRefs = MapRate_gcRefs,
+	.gcRefCount = 28,
 };
 
 MapRate *MapRate_new(void)
 {
 	if (!MapRate_inited)
 		MapRate_static_init();
-	MapRate *self = as3_alloc_obj(sizeof *self);
+	MapRate *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MapRate_class;
 	self->x = NAN;
 	self->y = NAN;

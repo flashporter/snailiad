@@ -3,13 +3,20 @@
 
 const char *DragSource_VERSION = "4.1.0.16076";
 
+static const As3GcRef DragSource_gcRefs[] = {
+	{(uint16_t)offsetof(DragSource, dataHolder), 1},
+	{(uint16_t)offsetof(DragSource, formatHandlers), 1},
+	{(uint16_t)offsetof(DragSource, _formats), 0},
+};
 const As3Class DragSource_class = {
 	"DragSource", NULL, (void *(*)(void))DragSource_new,
+	.gcRefs = DragSource_gcRefs,
+	.gcRefCount = 3,
 };
 
 DragSource *DragSource_new(void)
 {
-	DragSource *self = as3_alloc_obj(sizeof *self);
+	DragSource *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DragSource_class;
 	DragSource_ctor(self);
 	return self;

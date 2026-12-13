@@ -3,15 +3,22 @@
 
 const void *LuminosityShader_ShaderClass_;
 
+static const As3GcRef LuminosityShader_gcRefs[] = {
+	{(uint16_t)offsetof(LuminosityShader, data), 0},
+	{(uint16_t)offsetof(LuminosityShader, precisionHint), 0},
+	{(uint16_t)offsetof(LuminosityShader, _byteCode), 0},
+};
 const As3Class LuminosityShader_class = {
 	"LuminosityShader", &Shader_class, (void *(*)(void))LuminosityShader_new,
+	.gcRefs = LuminosityShader_gcRefs,
+	.gcRefCount = 3,
 };
 
 LuminosityShader *LuminosityShader_new(void)
 {
 	if (!LuminosityShader_inited)
 		LuminosityShader_static_init();
-	LuminosityShader *self = as3_alloc_obj(sizeof *self);
+	LuminosityShader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LuminosityShader_class;
 	Shader_fields((Shader *)self);
 	LuminosityShader_ctor(self);

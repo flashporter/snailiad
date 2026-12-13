@@ -29,16 +29,47 @@ static const GameVT HeartHudSingle_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef HeartHudSingle_gcRefs[] = {
+	{(uint16_t)offsetof(HeartHudSingle, velocity), 0},
+	{(uint16_t)offsetof(HeartHudSingle, acceleration), 0},
+	{(uint16_t)offsetof(HeartHudSingle, drag), 0},
+	{(uint16_t)offsetof(HeartHudSingle, maxVelocity), 0},
+	{(uint16_t)offsetof(HeartHudSingle, origin), 0},
+	{(uint16_t)offsetof(HeartHudSingle, scrollFactor), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _point), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _rect), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _flashPoint), 0},
+	{(uint16_t)offsetof(HeartHudSingle, colHullX), 0},
+	{(uint16_t)offsetof(HeartHudSingle, colHullY), 0},
+	{(uint16_t)offsetof(HeartHudSingle, colVector), 0},
+	{(uint16_t)offsetof(HeartHudSingle, colOffsets), 0},
+	{(uint16_t)offsetof(HeartHudSingle, offset), 0},
+	{(uint16_t)offsetof(HeartHudSingle, scale), 0},
+	{(uint16_t)offsetof(HeartHudSingle, blend), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _animations), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _curAnim), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _callback), 1},
+	{(uint16_t)offsetof(HeartHudSingle, _flashRect), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _flashRect2), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _flashPointZero), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _pixels), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _framePixels), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _ct), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _mtx), 0},
+	{(uint16_t)offsetof(HeartHudSingle, _bbb), 0},
+};
 const As3Class HeartHudSingle_class = {
 	"HeartHudSingle", &FlxSprite_class, NULL,
 	.gvt = &HeartHudSingle_gvt,
+	.gcRefs = HeartHudSingle_gcRefs,
+	.gcRefCount = 27,
 };
 
 HeartHudSingle *HeartHudSingle_new(int32_t param1, int32_t param2)
 {
 	if (!HeartHudSingle_inited)
 		HeartHudSingle_static_init();
-	HeartHudSingle *self = as3_alloc_obj(sizeof *self);
+	HeartHudSingle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HeartHudSingle_class;
 	self->x = NAN;
 	self->y = NAN;

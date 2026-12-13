@@ -25,16 +25,47 @@ static const GameVT Npc_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.Npc_touch = (void *)Npc_touch,
 };
+static const As3GcRef Npc_gcRefs[] = {
+	{(uint16_t)offsetof(Npc, velocity), 0},
+	{(uint16_t)offsetof(Npc, acceleration), 0},
+	{(uint16_t)offsetof(Npc, drag), 0},
+	{(uint16_t)offsetof(Npc, maxVelocity), 0},
+	{(uint16_t)offsetof(Npc, origin), 0},
+	{(uint16_t)offsetof(Npc, scrollFactor), 0},
+	{(uint16_t)offsetof(Npc, _point), 0},
+	{(uint16_t)offsetof(Npc, _rect), 0},
+	{(uint16_t)offsetof(Npc, _flashPoint), 0},
+	{(uint16_t)offsetof(Npc, colHullX), 0},
+	{(uint16_t)offsetof(Npc, colHullY), 0},
+	{(uint16_t)offsetof(Npc, colVector), 0},
+	{(uint16_t)offsetof(Npc, colOffsets), 0},
+	{(uint16_t)offsetof(Npc, offset), 0},
+	{(uint16_t)offsetof(Npc, scale), 0},
+	{(uint16_t)offsetof(Npc, blend), 0},
+	{(uint16_t)offsetof(Npc, _animations), 0},
+	{(uint16_t)offsetof(Npc, _curAnim), 0},
+	{(uint16_t)offsetof(Npc, _callback), 1},
+	{(uint16_t)offsetof(Npc, _flashRect), 0},
+	{(uint16_t)offsetof(Npc, _flashRect2), 0},
+	{(uint16_t)offsetof(Npc, _flashPointZero), 0},
+	{(uint16_t)offsetof(Npc, _pixels), 0},
+	{(uint16_t)offsetof(Npc, _framePixels), 0},
+	{(uint16_t)offsetof(Npc, _ct), 0},
+	{(uint16_t)offsetof(Npc, _mtx), 0},
+	{(uint16_t)offsetof(Npc, _bbb), 0},
+};
 const As3Class Npc_class = {
 	"Npc", &FlxSprite_class, NULL,
 	.gvt = &Npc_gvt,
+	.gcRefs = Npc_gcRefs,
+	.gcRefCount = 27,
 };
 
 Npc *Npc_new(int32_t param1, int32_t param2)
 {
 	if (!Npc_inited)
 		Npc_static_init();
-	Npc *self = as3_alloc_obj(sizeof *self);
+	Npc *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Npc_class;
 	self->x = NAN;
 	self->y = NAN;

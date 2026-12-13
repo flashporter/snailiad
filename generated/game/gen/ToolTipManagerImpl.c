@@ -52,14 +52,30 @@ static const GameVT ToolTipManagerImpl_gvt = {
 	.IToolTipManager2_createToolTip = (void *)ToolTipManagerImpl_createToolTip,
 	.IToolTipManager2_destroyToolTip = (void *)ToolTipManagerImpl_destroyToolTip,
 };
+static const As3GcRef ToolTipManagerImpl_gcRefs[] = {
+	{(uint16_t)offsetof(ToolTipManagerImpl, _listeners), 1},
+	{(uint16_t)offsetof(ToolTipManagerImpl, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ToolTipManagerImpl, showTimer), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, hideTimer), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, scrubTimer), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, currentText), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, previousTarget), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, _currentTarget), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, _currentToolTip), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, _hideEffect), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, _showEffect), 0},
+	{(uint16_t)offsetof(ToolTipManagerImpl, _toolTipClass), 0},
+};
 const As3Class ToolTipManagerImpl_class = {
 	"ToolTipManagerImpl", &EventDispatcher_class, (void *(*)(void))ToolTipManagerImpl_new,
 	.gvt = &ToolTipManagerImpl_gvt,
+	.gcRefs = ToolTipManagerImpl_gcRefs,
+	.gcRefCount = 12,
 };
 
 ToolTipManagerImpl *ToolTipManagerImpl_new(void)
 {
-	ToolTipManagerImpl *self = as3_alloc_obj(sizeof *self);
+	ToolTipManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ToolTipManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->initialized = false;

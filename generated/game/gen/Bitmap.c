@@ -39,6 +39,8 @@ static const GameVT Bitmap_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -68,16 +70,38 @@ static const GameVT Bitmap_gvt = {
 	.DisplayObject_get_filters = (void *)Bitmap__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Bitmap__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Bitmap_gcRefs[] = {
+	{(uint16_t)offsetof(Bitmap, _listeners), 1},
+	{(uint16_t)offsetof(Bitmap, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Bitmap, name), 0},
+	{(uint16_t)offsetof(Bitmap, _mask), 0},
+	{(uint16_t)offsetof(Bitmap, _maskOwner), 0},
+	{(uint16_t)offsetof(Bitmap, _parent), 0},
+	{(uint16_t)offsetof(Bitmap, loadedBy), 0},
+	{(uint16_t)offsetof(Bitmap, blendMode), 0},
+	{(uint16_t)offsetof(Bitmap, filters), 0},
+	{(uint16_t)offsetof(Bitmap, scrollRect), 0},
+	{(uint16_t)offsetof(Bitmap, opaqueBackground), 1},
+	{(uint16_t)offsetof(Bitmap, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Bitmap, scale9Grid), 0},
+	{(uint16_t)offsetof(Bitmap, _cacheBd), 0},
+	{(uint16_t)offsetof(Bitmap, _cacheM), 0},
+	{(uint16_t)offsetof(Bitmap, _ct), 0},
+	{(uint16_t)offsetof(Bitmap, bitmapData), 0},
+	{(uint16_t)offsetof(Bitmap, pixelSnapping), 0},
+};
 const As3Class Bitmap_class = {
 	"Bitmap", &DisplayObject_class, NULL,
 	.gvt = &Bitmap_gvt,
+	.gcRefs = Bitmap_gcRefs,
+	.gcRefCount = 18,
 };
 
 Bitmap *Bitmap_new(BitmapData *bitmapData, const char *pixelSnapping, bool smoothing)
 {
 	if (!Bitmap_inited)
 		Bitmap_static_init();
-	Bitmap *self = as3_alloc_obj(sizeof *self);
+	Bitmap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bitmap_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

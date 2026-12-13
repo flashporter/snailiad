@@ -50,6 +50,8 @@ static const GameVT Art_EnemyBabyfish_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyBabyfish_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyBabyfish__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyBabyfish__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyBabyfish_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, name), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _layoutDirection), 0},
+};
 const As3Class Art_EnemyBabyfish_class = {
 	"Art_EnemyBabyfish", &BitmapAsset_class, (void *(*)(void))Art_EnemyBabyfish_new,
 	.gvt = &Art_EnemyBabyfish_gvt,
+	.gcRefs = Art_EnemyBabyfish_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyBabyfish *Art_EnemyBabyfish_new(void)
 {
 	if (!Art_EnemyBabyfish_inited)
 		Art_EnemyBabyfish_static_init();
-	Art_EnemyBabyfish *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyBabyfish *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyBabyfish_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

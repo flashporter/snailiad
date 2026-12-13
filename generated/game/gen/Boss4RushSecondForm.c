@@ -62,16 +62,51 @@ static const GameVT Boss4RushSecondForm_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss4RushSecondForm_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4RushSecondForm, velocity), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, acceleration), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, drag), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, origin), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _point), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _rect), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, colHullX), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, colHullY), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, colVector), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, offset), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, scale), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, blend), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _animations), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _curAnim), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _callback), 1},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _flashRect), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _pixels), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _framePixels), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _ct), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _mtx), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _bbb), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _zzz), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _lastAnim), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, bg), 0},
+	{(uint16_t)offsetof(Boss4RushSecondForm, _bulletGroups), 0},
+};
 const As3Class Boss4RushSecondForm_class = {
 	"Boss4RushSecondForm", &Boss_class, NULL,
 	.gvt = &Boss4RushSecondForm_gvt,
+	.gcRefs = Boss4RushSecondForm_gcRefs,
+	.gcRefCount = 31,
 };
 
 Boss4RushSecondForm *Boss4RushSecondForm_new(int32_t param1, int32_t param2)
 {
 	if (!Boss4RushSecondForm_inited)
 		Boss4RushSecondForm_static_init();
-	Boss4RushSecondForm *self = as3_alloc_obj(sizeof *self);
+	Boss4RushSecondForm *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4RushSecondForm_class;
 	self->x = NAN;
 	self->y = NAN;

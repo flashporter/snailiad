@@ -50,6 +50,8 @@ static const GameVT Art_Boss3RushShield_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Boss3RushShield_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Boss3RushShield__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Boss3RushShield__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Boss3RushShield_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Boss3RushShield, _listeners), 1},
+	{(uint16_t)offsetof(Art_Boss3RushShield, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Boss3RushShield, name), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, _mask), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, _parent), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, blendMode), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, filters), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Boss3RushShield, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Boss3RushShield, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, _ct), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Boss3RushShield, _layoutDirection), 0},
+};
 const As3Class Art_Boss3RushShield_class = {
 	"Art_Boss3RushShield", &BitmapAsset_class, (void *(*)(void))Art_Boss3RushShield_new,
 	.gvt = &Art_Boss3RushShield_gvt,
+	.gcRefs = Art_Boss3RushShield_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Boss3RushShield *Art_Boss3RushShield_new(void)
 {
 	if (!Art_Boss3RushShield_inited)
 		Art_Boss3RushShield_static_init();
-	Art_Boss3RushShield *self = as3_alloc_obj(sizeof *self);
+	Art_Boss3RushShield *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Boss3RushShield_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

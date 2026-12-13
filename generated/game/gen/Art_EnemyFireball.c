@@ -50,6 +50,8 @@ static const GameVT Art_EnemyFireball_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyFireball_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyFireball__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyFireball__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyFireball_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyFireball, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyFireball, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyFireball, name), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyFireball, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyFireball, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, _layoutDirection), 0},
+};
 const As3Class Art_EnemyFireball_class = {
 	"Art_EnemyFireball", &BitmapAsset_class, (void *(*)(void))Art_EnemyFireball_new,
 	.gvt = &Art_EnemyFireball_gvt,
+	.gcRefs = Art_EnemyFireball_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyFireball *Art_EnemyFireball_new(void)
 {
 	if (!Art_EnemyFireball_inited)
 		Art_EnemyFireball_static_init();
-	Art_EnemyFireball *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyFireball *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyFireball_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

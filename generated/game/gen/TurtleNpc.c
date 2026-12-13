@@ -30,16 +30,47 @@ static const GameVT TurtleNpc_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.Npc_touch = (void *)TurtleNpc_touch,
 };
+static const As3GcRef TurtleNpc_gcRefs[] = {
+	{(uint16_t)offsetof(TurtleNpc, velocity), 0},
+	{(uint16_t)offsetof(TurtleNpc, acceleration), 0},
+	{(uint16_t)offsetof(TurtleNpc, drag), 0},
+	{(uint16_t)offsetof(TurtleNpc, maxVelocity), 0},
+	{(uint16_t)offsetof(TurtleNpc, origin), 0},
+	{(uint16_t)offsetof(TurtleNpc, scrollFactor), 0},
+	{(uint16_t)offsetof(TurtleNpc, _point), 0},
+	{(uint16_t)offsetof(TurtleNpc, _rect), 0},
+	{(uint16_t)offsetof(TurtleNpc, _flashPoint), 0},
+	{(uint16_t)offsetof(TurtleNpc, colHullX), 0},
+	{(uint16_t)offsetof(TurtleNpc, colHullY), 0},
+	{(uint16_t)offsetof(TurtleNpc, colVector), 0},
+	{(uint16_t)offsetof(TurtleNpc, colOffsets), 0},
+	{(uint16_t)offsetof(TurtleNpc, offset), 0},
+	{(uint16_t)offsetof(TurtleNpc, scale), 0},
+	{(uint16_t)offsetof(TurtleNpc, blend), 0},
+	{(uint16_t)offsetof(TurtleNpc, _animations), 0},
+	{(uint16_t)offsetof(TurtleNpc, _curAnim), 0},
+	{(uint16_t)offsetof(TurtleNpc, _callback), 1},
+	{(uint16_t)offsetof(TurtleNpc, _flashRect), 0},
+	{(uint16_t)offsetof(TurtleNpc, _flashRect2), 0},
+	{(uint16_t)offsetof(TurtleNpc, _flashPointZero), 0},
+	{(uint16_t)offsetof(TurtleNpc, _pixels), 0},
+	{(uint16_t)offsetof(TurtleNpc, _framePixels), 0},
+	{(uint16_t)offsetof(TurtleNpc, _ct), 0},
+	{(uint16_t)offsetof(TurtleNpc, _mtx), 0},
+	{(uint16_t)offsetof(TurtleNpc, _bbb), 0},
+};
 const As3Class TurtleNpc_class = {
 	"TurtleNpc", &Npc_class, NULL,
 	.gvt = &TurtleNpc_gvt,
+	.gcRefs = TurtleNpc_gcRefs,
+	.gcRefCount = 27,
 };
 
 TurtleNpc *TurtleNpc_new(int32_t param1, int32_t param2)
 {
 	if (!TurtleNpc_inited)
 		TurtleNpc_static_init();
-	TurtleNpc *self = as3_alloc_obj(sizeof *self);
+	TurtleNpc *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TurtleNpc_class;
 	self->x = NAN;
 	self->y = NAN;

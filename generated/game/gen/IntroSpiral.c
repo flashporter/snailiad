@@ -28,16 +28,47 @@ static const GameVT IntroSpiral_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef IntroSpiral_gcRefs[] = {
+	{(uint16_t)offsetof(IntroSpiral, velocity), 0},
+	{(uint16_t)offsetof(IntroSpiral, acceleration), 0},
+	{(uint16_t)offsetof(IntroSpiral, drag), 0},
+	{(uint16_t)offsetof(IntroSpiral, maxVelocity), 0},
+	{(uint16_t)offsetof(IntroSpiral, origin), 0},
+	{(uint16_t)offsetof(IntroSpiral, scrollFactor), 0},
+	{(uint16_t)offsetof(IntroSpiral, _point), 0},
+	{(uint16_t)offsetof(IntroSpiral, _rect), 0},
+	{(uint16_t)offsetof(IntroSpiral, _flashPoint), 0},
+	{(uint16_t)offsetof(IntroSpiral, colHullX), 0},
+	{(uint16_t)offsetof(IntroSpiral, colHullY), 0},
+	{(uint16_t)offsetof(IntroSpiral, colVector), 0},
+	{(uint16_t)offsetof(IntroSpiral, colOffsets), 0},
+	{(uint16_t)offsetof(IntroSpiral, offset), 0},
+	{(uint16_t)offsetof(IntroSpiral, scale), 0},
+	{(uint16_t)offsetof(IntroSpiral, blend), 0},
+	{(uint16_t)offsetof(IntroSpiral, _animations), 0},
+	{(uint16_t)offsetof(IntroSpiral, _curAnim), 0},
+	{(uint16_t)offsetof(IntroSpiral, _callback), 1},
+	{(uint16_t)offsetof(IntroSpiral, _flashRect), 0},
+	{(uint16_t)offsetof(IntroSpiral, _flashRect2), 0},
+	{(uint16_t)offsetof(IntroSpiral, _flashPointZero), 0},
+	{(uint16_t)offsetof(IntroSpiral, _pixels), 0},
+	{(uint16_t)offsetof(IntroSpiral, _framePixels), 0},
+	{(uint16_t)offsetof(IntroSpiral, _ct), 0},
+	{(uint16_t)offsetof(IntroSpiral, _mtx), 0},
+	{(uint16_t)offsetof(IntroSpiral, _bbb), 0},
+};
 const As3Class IntroSpiral_class = {
 	"IntroSpiral", &FlxSprite_class, NULL,
 	.gvt = &IntroSpiral_gvt,
+	.gcRefs = IntroSpiral_gcRefs,
+	.gcRefCount = 27,
 };
 
 IntroSpiral *IntroSpiral_new(int32_t param1, int32_t param2)
 {
 	if (!IntroSpiral_inited)
 		IntroSpiral_static_init();
-	IntroSpiral *self = as3_alloc_obj(sizeof *self);
+	IntroSpiral *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IntroSpiral_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -8,11 +8,13 @@ const char *UIComponentCachePolicy_ON = "on";
 
 const As3Class UIComponentCachePolicy_class = {
 	"UIComponentCachePolicy", NULL, (void *(*)(void))UIComponentCachePolicy_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 UIComponentCachePolicy *UIComponentCachePolicy_new(void)
 {
-	UIComponentCachePolicy *self = as3_alloc_obj(sizeof *self);
+	UIComponentCachePolicy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &UIComponentCachePolicy_class;
 	UIComponentCachePolicy_ctor(self);
 	return self;

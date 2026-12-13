@@ -32,16 +32,48 @@ static const GameVT AreaName_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef AreaName_gcRefs[] = {
+	{(uint16_t)offsetof(AreaName, velocity), 0},
+	{(uint16_t)offsetof(AreaName, acceleration), 0},
+	{(uint16_t)offsetof(AreaName, drag), 0},
+	{(uint16_t)offsetof(AreaName, maxVelocity), 0},
+	{(uint16_t)offsetof(AreaName, origin), 0},
+	{(uint16_t)offsetof(AreaName, scrollFactor), 0},
+	{(uint16_t)offsetof(AreaName, _point), 0},
+	{(uint16_t)offsetof(AreaName, _rect), 0},
+	{(uint16_t)offsetof(AreaName, _flashPoint), 0},
+	{(uint16_t)offsetof(AreaName, colHullX), 0},
+	{(uint16_t)offsetof(AreaName, colHullY), 0},
+	{(uint16_t)offsetof(AreaName, colVector), 0},
+	{(uint16_t)offsetof(AreaName, colOffsets), 0},
+	{(uint16_t)offsetof(AreaName, offset), 0},
+	{(uint16_t)offsetof(AreaName, scale), 0},
+	{(uint16_t)offsetof(AreaName, blend), 0},
+	{(uint16_t)offsetof(AreaName, _animations), 0},
+	{(uint16_t)offsetof(AreaName, _curAnim), 0},
+	{(uint16_t)offsetof(AreaName, _callback), 1},
+	{(uint16_t)offsetof(AreaName, _flashRect), 0},
+	{(uint16_t)offsetof(AreaName, _flashRect2), 0},
+	{(uint16_t)offsetof(AreaName, _flashPointZero), 0},
+	{(uint16_t)offsetof(AreaName, _pixels), 0},
+	{(uint16_t)offsetof(AreaName, _framePixels), 0},
+	{(uint16_t)offsetof(AreaName, _ct), 0},
+	{(uint16_t)offsetof(AreaName, _mtx), 0},
+	{(uint16_t)offsetof(AreaName, _bbb), 0},
+	{(uint16_t)offsetof(AreaName, _tf), 0},
+};
 const As3Class AreaName_class = {
 	"AreaName", &FlxText_class, (void *(*)(void))AreaName_new,
 	.gvt = &AreaName_gvt,
+	.gcRefs = AreaName_gcRefs,
+	.gcRefCount = 28,
 };
 
 AreaName *AreaName_new(void)
 {
 	if (!AreaName_inited)
 		AreaName_static_init();
-	AreaName *self = as3_alloc_obj(sizeof *self);
+	AreaName *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AreaName_class;
 	self->x = NAN;
 	self->y = NAN;

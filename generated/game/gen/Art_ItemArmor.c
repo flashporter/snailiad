@@ -50,6 +50,8 @@ static const GameVT Art_ItemArmor_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ItemArmor_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ItemArmor__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ItemArmor__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ItemArmor_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ItemArmor, _listeners), 1},
+	{(uint16_t)offsetof(Art_ItemArmor, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ItemArmor, name), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, _mask), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, _parent), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, blendMode), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, filters), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ItemArmor, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ItemArmor, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, _ct), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ItemArmor, _layoutDirection), 0},
+};
 const As3Class Art_ItemArmor_class = {
 	"Art_ItemArmor", &BitmapAsset_class, (void *(*)(void))Art_ItemArmor_new,
 	.gvt = &Art_ItemArmor_gvt,
+	.gcRefs = Art_ItemArmor_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ItemArmor *Art_ItemArmor_new(void)
 {
 	if (!Art_ItemArmor_inited)
 		Art_ItemArmor_static_init();
-	Art_ItemArmor *self = as3_alloc_obj(sizeof *self);
+	Art_ItemArmor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ItemArmor_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

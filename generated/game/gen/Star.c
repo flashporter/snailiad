@@ -27,16 +27,47 @@ static const GameVT Star_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Star_gcRefs[] = {
+	{(uint16_t)offsetof(Star, velocity), 0},
+	{(uint16_t)offsetof(Star, acceleration), 0},
+	{(uint16_t)offsetof(Star, drag), 0},
+	{(uint16_t)offsetof(Star, maxVelocity), 0},
+	{(uint16_t)offsetof(Star, origin), 0},
+	{(uint16_t)offsetof(Star, scrollFactor), 0},
+	{(uint16_t)offsetof(Star, _point), 0},
+	{(uint16_t)offsetof(Star, _rect), 0},
+	{(uint16_t)offsetof(Star, _flashPoint), 0},
+	{(uint16_t)offsetof(Star, colHullX), 0},
+	{(uint16_t)offsetof(Star, colHullY), 0},
+	{(uint16_t)offsetof(Star, colVector), 0},
+	{(uint16_t)offsetof(Star, colOffsets), 0},
+	{(uint16_t)offsetof(Star, offset), 0},
+	{(uint16_t)offsetof(Star, scale), 0},
+	{(uint16_t)offsetof(Star, blend), 0},
+	{(uint16_t)offsetof(Star, _animations), 0},
+	{(uint16_t)offsetof(Star, _curAnim), 0},
+	{(uint16_t)offsetof(Star, _callback), 1},
+	{(uint16_t)offsetof(Star, _flashRect), 0},
+	{(uint16_t)offsetof(Star, _flashRect2), 0},
+	{(uint16_t)offsetof(Star, _flashPointZero), 0},
+	{(uint16_t)offsetof(Star, _pixels), 0},
+	{(uint16_t)offsetof(Star, _framePixels), 0},
+	{(uint16_t)offsetof(Star, _ct), 0},
+	{(uint16_t)offsetof(Star, _mtx), 0},
+	{(uint16_t)offsetof(Star, _bbb), 0},
+};
 const As3Class Star_class = {
 	"Star", &FlxSprite_class, (void *(*)(void))Star_new,
 	.gvt = &Star_gvt,
+	.gcRefs = Star_gcRefs,
+	.gcRefCount = 27,
 };
 
 Star *Star_new(void)
 {
 	if (!Star_inited)
 		Star_static_init();
-	Star *self = as3_alloc_obj(sizeof *self);
+	Star *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Star_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -26,16 +26,48 @@ static const GameVT DamageNumber_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef DamageNumber_gcRefs[] = {
+	{(uint16_t)offsetof(DamageNumber, velocity), 0},
+	{(uint16_t)offsetof(DamageNumber, acceleration), 0},
+	{(uint16_t)offsetof(DamageNumber, drag), 0},
+	{(uint16_t)offsetof(DamageNumber, maxVelocity), 0},
+	{(uint16_t)offsetof(DamageNumber, origin), 0},
+	{(uint16_t)offsetof(DamageNumber, scrollFactor), 0},
+	{(uint16_t)offsetof(DamageNumber, _point), 0},
+	{(uint16_t)offsetof(DamageNumber, _rect), 0},
+	{(uint16_t)offsetof(DamageNumber, _flashPoint), 0},
+	{(uint16_t)offsetof(DamageNumber, colHullX), 0},
+	{(uint16_t)offsetof(DamageNumber, colHullY), 0},
+	{(uint16_t)offsetof(DamageNumber, colVector), 0},
+	{(uint16_t)offsetof(DamageNumber, colOffsets), 0},
+	{(uint16_t)offsetof(DamageNumber, offset), 0},
+	{(uint16_t)offsetof(DamageNumber, scale), 0},
+	{(uint16_t)offsetof(DamageNumber, blend), 0},
+	{(uint16_t)offsetof(DamageNumber, _animations), 0},
+	{(uint16_t)offsetof(DamageNumber, _curAnim), 0},
+	{(uint16_t)offsetof(DamageNumber, _callback), 1},
+	{(uint16_t)offsetof(DamageNumber, _flashRect), 0},
+	{(uint16_t)offsetof(DamageNumber, _flashRect2), 0},
+	{(uint16_t)offsetof(DamageNumber, _flashPointZero), 0},
+	{(uint16_t)offsetof(DamageNumber, _pixels), 0},
+	{(uint16_t)offsetof(DamageNumber, _framePixels), 0},
+	{(uint16_t)offsetof(DamageNumber, _ct), 0},
+	{(uint16_t)offsetof(DamageNumber, _mtx), 0},
+	{(uint16_t)offsetof(DamageNumber, _bbb), 0},
+	{(uint16_t)offsetof(DamageNumber, _tf), 0},
+};
 const As3Class DamageNumber_class = {
 	"DamageNumber", &FlxText_class, (void *(*)(void))DamageNumber_new,
 	.gvt = &DamageNumber_gvt,
+	.gcRefs = DamageNumber_gcRefs,
+	.gcRefCount = 28,
 };
 
 DamageNumber *DamageNumber_new(void)
 {
 	if (!DamageNumber_inited)
 		DamageNumber_static_init();
-	DamageNumber *self = as3_alloc_obj(sizeof *self);
+	DamageNumber *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DamageNumber_class;
 	self->x = NAN;
 	self->y = NAN;

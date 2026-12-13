@@ -56,14 +56,33 @@ static const GameVT TweenEffect_gvt = {
 	.IEffect_captureMoreStartValues = (void *)Effect_captureMoreStartValues,
 	.IEffect_captureEndValues = (void *)Effect_captureEndValues,
 };
+static const As3GcRef TweenEffect_gcRefs[] = {
+	{(uint16_t)offsetof(TweenEffect, _listeners), 1},
+	{(uint16_t)offsetof(TweenEffect, _dispatchTarget), 1},
+	{(uint16_t)offsetof(TweenEffect, _instances), 0},
+	{(uint16_t)offsetof(TweenEffect, filterObject), 0},
+	{(uint16_t)offsetof(TweenEffect, propertyChangesArray), 0},
+	{(uint16_t)offsetof(TweenEffect, parentCompositeEffect), 0},
+	{(uint16_t)offsetof(TweenEffect, _customFilter), 0},
+	{(uint16_t)offsetof(TweenEffect, _effectTargetHost), 0},
+	{(uint16_t)offsetof(TweenEffect, _filter), 0},
+	{(uint16_t)offsetof(TweenEffect, instanceClass), 0},
+	{(uint16_t)offsetof(TweenEffect, _relevantProperties), 0},
+	{(uint16_t)offsetof(TweenEffect, _relevantStyles), 0},
+	{(uint16_t)offsetof(TweenEffect, _targets), 0},
+	{(uint16_t)offsetof(TweenEffect, _triggerEvent), 0},
+	{(uint16_t)offsetof(TweenEffect, easingFunction), 1},
+};
 const As3Class TweenEffect_class = {
 	"TweenEffect", &Effect_class, NULL,
 	.gvt = &TweenEffect_gvt,
+	.gcRefs = TweenEffect_gcRefs,
+	.gcRefCount = 15,
 };
 
 TweenEffect *TweenEffect_new(Any param1)
 {
-	TweenEffect *self = as3_alloc_obj(sizeof *self);
+	TweenEffect *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TweenEffect_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->applyEndValuesWhenDone = false;

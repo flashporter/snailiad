@@ -49,6 +49,8 @@ static const GameVT main__gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -93,16 +95,53 @@ static const GameVT main__gvt = {
 	.DisplayObject_get_filters = (void *)main___DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)main___DisplayObject_get_scrollRect,
 };
+static const As3GcRef main__gcRefs[] = {
+	{(uint16_t)offsetof(main_, _listeners), 1},
+	{(uint16_t)offsetof(main_, _dispatchTarget), 1},
+	{(uint16_t)offsetof(main_, name), 0},
+	{(uint16_t)offsetof(main_, _mask), 0},
+	{(uint16_t)offsetof(main_, _maskOwner), 0},
+	{(uint16_t)offsetof(main_, _parent), 0},
+	{(uint16_t)offsetof(main_, loadedBy), 0},
+	{(uint16_t)offsetof(main_, blendMode), 0},
+	{(uint16_t)offsetof(main_, filters), 0},
+	{(uint16_t)offsetof(main_, scrollRect), 0},
+	{(uint16_t)offsetof(main_, opaqueBackground), 1},
+	{(uint16_t)offsetof(main_, accessibilityProperties), 1},
+	{(uint16_t)offsetof(main_, scale9Grid), 0},
+	{(uint16_t)offsetof(main_, _cacheBd), 0},
+	{(uint16_t)offsetof(main_, _cacheM), 0},
+	{(uint16_t)offsetof(main_, _ct), 0},
+	{(uint16_t)offsetof(main_, focusRect), 1},
+	{(uint16_t)offsetof(main_, contextMenu), 1},
+	{(uint16_t)offsetof(main_, _children), 0},
+	{(uint16_t)offsetof(main_, hitArea), 0},
+	{(uint16_t)offsetof(main_, soundTransform), 1},
+	{(uint16_t)offsetof(main_, _graphics), 0},
+	{(uint16_t)offsetof(main_, junk), 0},
+	{(uint16_t)offsetof(main_, pause), 0},
+	{(uint16_t)offsetof(main_, _iState), 0},
+	{(uint16_t)offsetof(main_, _state), 0},
+	{(uint16_t)offsetof(main_, _screen), 0},
+	{(uint16_t)offsetof(main_, _buffer), 0},
+	{(uint16_t)offsetof(main_, _frame), 0},
+	{(uint16_t)offsetof(main_, _zeroPoint), 0},
+	{(uint16_t)offsetof(main_, _soundTray), 0},
+	{(uint16_t)offsetof(main_, _soundTrayBars), 0},
+	{(uint16_t)offsetof(main_, _console), 0},
+};
 const As3Class main__class = {
 	"main", &FlxGame_class, (void *(*)(void))main__new,
 	.gvt = &main__gvt,
+	.gcRefs = main__gcRefs,
+	.gcRefCount = 33,
 };
 
 main_ *main__new(void)
 {
 	if (!main__inited)
 		main__static_init();
-	main_ *self = as3_alloc_obj(sizeof *self);
+	main_ *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &main__class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

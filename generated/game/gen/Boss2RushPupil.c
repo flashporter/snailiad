@@ -33,16 +33,47 @@ static const GameVT Boss2RushPupil_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss2RushPupil_gcRefs[] = {
+	{(uint16_t)offsetof(Boss2RushPupil, velocity), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, acceleration), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, drag), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, origin), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _point), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _rect), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, colHullX), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, colHullY), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, colVector), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, colOffsets), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, offset), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, scale), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, blend), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _animations), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _curAnim), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _callback), 1},
+	{(uint16_t)offsetof(Boss2RushPupil, _flashRect), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _pixels), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _framePixels), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _ct), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _mtx), 0},
+	{(uint16_t)offsetof(Boss2RushPupil, _bbb), 0},
+};
 const As3Class Boss2RushPupil_class = {
 	"Boss2RushPupil", &Enemy_class, NULL,
 	.gvt = &Boss2RushPupil_gvt,
+	.gcRefs = Boss2RushPupil_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss2RushPupil *Boss2RushPupil_new(int32_t param1, int32_t param2)
 {
 	if (!Boss2RushPupil_inited)
 		Boss2RushPupil_static_init();
-	Boss2RushPupil *self = as3_alloc_obj(sizeof *self);
+	Boss2RushPupil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss2RushPupil_class;
 	self->x = NAN;
 	self->y = NAN;

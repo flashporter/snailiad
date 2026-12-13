@@ -33,16 +33,47 @@ static const GameVT Boss3RushShield_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss3RushShield_gcRefs[] = {
+	{(uint16_t)offsetof(Boss3RushShield, velocity), 0},
+	{(uint16_t)offsetof(Boss3RushShield, acceleration), 0},
+	{(uint16_t)offsetof(Boss3RushShield, drag), 0},
+	{(uint16_t)offsetof(Boss3RushShield, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss3RushShield, origin), 0},
+	{(uint16_t)offsetof(Boss3RushShield, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _point), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _rect), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss3RushShield, colHullX), 0},
+	{(uint16_t)offsetof(Boss3RushShield, colHullY), 0},
+	{(uint16_t)offsetof(Boss3RushShield, colVector), 0},
+	{(uint16_t)offsetof(Boss3RushShield, colOffsets), 0},
+	{(uint16_t)offsetof(Boss3RushShield, offset), 0},
+	{(uint16_t)offsetof(Boss3RushShield, scale), 0},
+	{(uint16_t)offsetof(Boss3RushShield, blend), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _animations), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _curAnim), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _callback), 1},
+	{(uint16_t)offsetof(Boss3RushShield, _flashRect), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _pixels), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _framePixels), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _ct), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _mtx), 0},
+	{(uint16_t)offsetof(Boss3RushShield, _bbb), 0},
+};
 const As3Class Boss3RushShield_class = {
 	"Boss3RushShield", &Enemy_class, (void *(*)(void))Boss3RushShield_new,
 	.gvt = &Boss3RushShield_gvt,
+	.gcRefs = Boss3RushShield_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss3RushShield *Boss3RushShield_new(void)
 {
 	if (!Boss3RushShield_inited)
 		Boss3RushShield_static_init();
-	Boss3RushShield *self = as3_alloc_obj(sizeof *self);
+	Boss3RushShield *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss3RushShield_class;
 	self->x = NAN;
 	self->y = NAN;

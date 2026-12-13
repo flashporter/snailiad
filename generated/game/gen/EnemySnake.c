@@ -38,16 +38,47 @@ static const GameVT EnemySnake_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemySnake_gcRefs[] = {
+	{(uint16_t)offsetof(EnemySnake, velocity), 0},
+	{(uint16_t)offsetof(EnemySnake, acceleration), 0},
+	{(uint16_t)offsetof(EnemySnake, drag), 0},
+	{(uint16_t)offsetof(EnemySnake, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemySnake, origin), 0},
+	{(uint16_t)offsetof(EnemySnake, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemySnake, _point), 0},
+	{(uint16_t)offsetof(EnemySnake, _rect), 0},
+	{(uint16_t)offsetof(EnemySnake, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemySnake, colHullX), 0},
+	{(uint16_t)offsetof(EnemySnake, colHullY), 0},
+	{(uint16_t)offsetof(EnemySnake, colVector), 0},
+	{(uint16_t)offsetof(EnemySnake, colOffsets), 0},
+	{(uint16_t)offsetof(EnemySnake, offset), 0},
+	{(uint16_t)offsetof(EnemySnake, scale), 0},
+	{(uint16_t)offsetof(EnemySnake, blend), 0},
+	{(uint16_t)offsetof(EnemySnake, _animations), 0},
+	{(uint16_t)offsetof(EnemySnake, _curAnim), 0},
+	{(uint16_t)offsetof(EnemySnake, _callback), 1},
+	{(uint16_t)offsetof(EnemySnake, _flashRect), 0},
+	{(uint16_t)offsetof(EnemySnake, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemySnake, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemySnake, _pixels), 0},
+	{(uint16_t)offsetof(EnemySnake, _framePixels), 0},
+	{(uint16_t)offsetof(EnemySnake, _ct), 0},
+	{(uint16_t)offsetof(EnemySnake, _mtx), 0},
+	{(uint16_t)offsetof(EnemySnake, _bbb), 0},
+};
 const As3Class EnemySnake_class = {
 	"EnemySnake", &Enemy_class, NULL,
 	.gvt = &EnemySnake_gvt,
+	.gcRefs = EnemySnake_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemySnake *EnemySnake_new(int32_t param1, int32_t param2)
 {
 	if (!EnemySnake_inited)
 		EnemySnake_static_init();
-	EnemySnake *self = as3_alloc_obj(sizeof *self);
+	EnemySnake *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemySnake_class;
 	self->x = NAN;
 	self->y = NAN;

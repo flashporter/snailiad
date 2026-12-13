@@ -32,16 +32,47 @@ static const GameVT GravityShock_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef GravityShock_gcRefs[] = {
+	{(uint16_t)offsetof(GravityShock, velocity), 0},
+	{(uint16_t)offsetof(GravityShock, acceleration), 0},
+	{(uint16_t)offsetof(GravityShock, drag), 0},
+	{(uint16_t)offsetof(GravityShock, maxVelocity), 0},
+	{(uint16_t)offsetof(GravityShock, origin), 0},
+	{(uint16_t)offsetof(GravityShock, scrollFactor), 0},
+	{(uint16_t)offsetof(GravityShock, _point), 0},
+	{(uint16_t)offsetof(GravityShock, _rect), 0},
+	{(uint16_t)offsetof(GravityShock, _flashPoint), 0},
+	{(uint16_t)offsetof(GravityShock, colHullX), 0},
+	{(uint16_t)offsetof(GravityShock, colHullY), 0},
+	{(uint16_t)offsetof(GravityShock, colVector), 0},
+	{(uint16_t)offsetof(GravityShock, colOffsets), 0},
+	{(uint16_t)offsetof(GravityShock, offset), 0},
+	{(uint16_t)offsetof(GravityShock, scale), 0},
+	{(uint16_t)offsetof(GravityShock, blend), 0},
+	{(uint16_t)offsetof(GravityShock, _animations), 0},
+	{(uint16_t)offsetof(GravityShock, _curAnim), 0},
+	{(uint16_t)offsetof(GravityShock, _callback), 1},
+	{(uint16_t)offsetof(GravityShock, _flashRect), 0},
+	{(uint16_t)offsetof(GravityShock, _flashRect2), 0},
+	{(uint16_t)offsetof(GravityShock, _flashPointZero), 0},
+	{(uint16_t)offsetof(GravityShock, _pixels), 0},
+	{(uint16_t)offsetof(GravityShock, _framePixels), 0},
+	{(uint16_t)offsetof(GravityShock, _ct), 0},
+	{(uint16_t)offsetof(GravityShock, _mtx), 0},
+	{(uint16_t)offsetof(GravityShock, _bbb), 0},
+};
 const As3Class GravityShock_class = {
 	"GravityShock", &SuperUniqueItem_class, NULL,
 	.gvt = &GravityShock_gvt,
+	.gcRefs = GravityShock_gcRefs,
+	.gcRefCount = 27,
 };
 
 GravityShock *GravityShock_new(int32_t param1, int32_t param2)
 {
 	if (!GravityShock_inited)
 		GravityShock_static_init();
-	GravityShock *self = as3_alloc_obj(sizeof *self);
+	GravityShock *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GravityShock_class;
 	self->x = NAN;
 	self->y = NAN;

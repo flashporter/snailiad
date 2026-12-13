@@ -13,16 +13,25 @@ static const GameVT Sfx_EnemyKilled_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_EnemyKilled_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_EnemyKilled, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_EnemyKilled, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_EnemyKilled, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_EnemyKilled, url), 0},
+	{(uint16_t)offsetof(Sfx_EnemyKilled, id3), 1},
+};
 const As3Class Sfx_EnemyKilled_class = {
 	"Sfx_EnemyKilled", &SoundAsset_class, (void *(*)(void))Sfx_EnemyKilled_new,
 	.gvt = &Sfx_EnemyKilled_gvt,
+	.gcRefs = Sfx_EnemyKilled_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_EnemyKilled *Sfx_EnemyKilled_new(void)
 {
 	if (!Sfx_EnemyKilled_inited)
 		Sfx_EnemyKilled_static_init();
-	Sfx_EnemyKilled *self = as3_alloc_obj(sizeof *self);
+	Sfx_EnemyKilled *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_EnemyKilled_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

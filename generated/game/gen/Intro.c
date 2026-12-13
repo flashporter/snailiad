@@ -26,16 +26,44 @@ static const GameVT Intro_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef Intro_gcRefs[] = {
+	{(uint16_t)offsetof(Intro, velocity), 0},
+	{(uint16_t)offsetof(Intro, acceleration), 0},
+	{(uint16_t)offsetof(Intro, drag), 0},
+	{(uint16_t)offsetof(Intro, maxVelocity), 0},
+	{(uint16_t)offsetof(Intro, origin), 0},
+	{(uint16_t)offsetof(Intro, scrollFactor), 0},
+	{(uint16_t)offsetof(Intro, _point), 0},
+	{(uint16_t)offsetof(Intro, _rect), 0},
+	{(uint16_t)offsetof(Intro, _flashPoint), 0},
+	{(uint16_t)offsetof(Intro, colHullX), 0},
+	{(uint16_t)offsetof(Intro, colHullY), 0},
+	{(uint16_t)offsetof(Intro, colVector), 0},
+	{(uint16_t)offsetof(Intro, colOffsets), 0},
+	{(uint16_t)offsetof(Intro, members), 0},
+	{(uint16_t)offsetof(Intro, _last), 0},
+	{(uint16_t)offsetof(Intro, _sortIndex), 0},
+	{(uint16_t)offsetof(Intro, _bg), 0},
+	{(uint16_t)offsetof(Intro, _pictureLayer), 0},
+	{(uint16_t)offsetof(Intro, _picture), 0},
+	{(uint16_t)offsetof(Intro, _picture2), 0},
+	{(uint16_t)offsetof(Intro, _picture3), 0},
+	{(uint16_t)offsetof(Intro, _skipText), 0},
+	{(uint16_t)offsetof(Intro, _targetAlpha), 0},
+	{(uint16_t)offsetof(Intro, _dialogueLayer), 0},
+};
 const As3Class Intro_class = {
 	"Intro", &FlxGroup_class, (void *(*)(void))Intro_new,
 	.gvt = &Intro_gvt,
+	.gcRefs = Intro_gcRefs,
+	.gcRefCount = 24,
 };
 
 Intro *Intro_new(void)
 {
 	if (!Intro_inited)
 		Intro_static_init();
-	Intro *self = as3_alloc_obj(sizeof *self);
+	Intro *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Intro_class;
 	self->x = NAN;
 	self->y = NAN;
@@ -200,7 +228,7 @@ void Intro_updateIntroStory(Intro *self)
 		if (self->_modeElapsed >= 8.5) {
 			++self->_dialogueMode;
 			self->_modeElapsed = 0;
-			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, NativeText_lang("Intro.updateIntroStory#4", AS3_CAT("WILL ANYONE HELP?  CAN ANYONE\n", "        RESCUE THE MISSING SNAILS??\n")), 1, 1);
+			IntroDialogue_start((IntroDialogue *)self->_dialogueLayer, NativeText_lang("Intro.updateIntroStory#4", AS3_CAT("WILL ANYONE HELP?  CAN ANYONE\n", "        RESCUE THE MISSING SNAILS?\?\n")), 1, 1);
 		}
 		break;
 	case 10:

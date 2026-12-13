@@ -8,14 +8,22 @@ const char *EffectTargetFilter_VERSION = "4.1.0.16076";
 static const GameVT EffectTargetFilter_gvt = {
 	.EffectTargetFilter_defaultFilterFunction = (void *)EffectTargetFilter_defaultFilterFunction,
 };
+static const As3GcRef EffectTargetFilter_gcRefs[] = {
+	{(uint16_t)offsetof(EffectTargetFilter, filterFunction), 1},
+	{(uint16_t)offsetof(EffectTargetFilter, filterProperties), 0},
+	{(uint16_t)offsetof(EffectTargetFilter, filterStyles), 0},
+	{(uint16_t)offsetof(EffectTargetFilter, requiredSemantics), 1},
+};
 const As3Class EffectTargetFilter_class = {
 	"EffectTargetFilter", NULL, (void *(*)(void))EffectTargetFilter_new,
 	.gvt = &EffectTargetFilter_gvt,
+	.gcRefs = EffectTargetFilter_gcRefs,
+	.gcRefCount = 4,
 };
 
 EffectTargetFilter *EffectTargetFilter_new(void)
 {
-	EffectTargetFilter *self = as3_alloc_obj(sizeof *self);
+	EffectTargetFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EffectTargetFilter_class;
 	AS3_STORE_WB_ANY(self->filterFunction, ANY_NULL);
 	AS3_STORE_WB_ANY(self->requiredSemantics, any_obj(NULL));

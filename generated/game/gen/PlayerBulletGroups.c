@@ -26,16 +26,39 @@ static const GameVT PlayerBulletGroups_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef PlayerBulletGroups_gcRefs[] = {
+	{(uint16_t)offsetof(PlayerBulletGroups, velocity), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, acceleration), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, drag), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, maxVelocity), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, origin), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, scrollFactor), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, _point), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, _rect), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, _flashPoint), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, colHullX), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, colHullY), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, colVector), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, colOffsets), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, members), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, _last), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, _sortIndex), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, groups), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, bulletLists), 0},
+	{(uint16_t)offsetof(PlayerBulletGroups, MAX_BULLET), 0},
+};
 const As3Class PlayerBulletGroups_class = {
 	"PlayerBulletGroups", &FlxGroup_class, (void *(*)(void))PlayerBulletGroups_new,
 	.gvt = &PlayerBulletGroups_gvt,
+	.gcRefs = PlayerBulletGroups_gcRefs,
+	.gcRefCount = 19,
 };
 
 PlayerBulletGroups *PlayerBulletGroups_new(void)
 {
 	if (!PlayerBulletGroups_inited)
 		PlayerBulletGroups_static_init();
-	PlayerBulletGroups *self = as3_alloc_obj(sizeof *self);
+	PlayerBulletGroups *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayerBulletGroups_class;
 	self->x = NAN;
 	self->y = NAN;

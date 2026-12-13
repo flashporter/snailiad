@@ -15,14 +15,21 @@ static const GameVT Transform_gvt = {
 	.Transform_get_concatenatedColorTransform = (void *)Transform_get_concatenatedColorTransform,
 	.Transform_get_pixelBounds = (void *)Transform_get_pixelBounds,
 };
+static const As3GcRef Transform_gcRefs[] = {
+	{(uint16_t)offsetof(Transform, _o), 0},
+	{(uint16_t)offsetof(Transform, _m3), 0},
+	{(uint16_t)offsetof(Transform, _pp), 0},
+};
 const As3Class Transform_class = {
 	"Transform", NULL, NULL,
 	.gvt = &Transform_gvt,
+	.gcRefs = Transform_gcRefs,
+	.gcRefCount = 3,
 };
 
 Transform *Transform_new(DisplayObject *displayObject)
 {
-	Transform *self = as3_alloc_obj(sizeof *self);
+	Transform *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Transform_class;
 	Transform_fields((Transform *)self);
 	Transform_ctor(self, displayObject);

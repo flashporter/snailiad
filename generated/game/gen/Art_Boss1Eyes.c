@@ -50,6 +50,8 @@ static const GameVT Art_Boss1Eyes_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Boss1Eyes_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Boss1Eyes__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Boss1Eyes__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Boss1Eyes_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Boss1Eyes, _listeners), 1},
+	{(uint16_t)offsetof(Art_Boss1Eyes, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Boss1Eyes, name), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, _mask), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, _parent), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, blendMode), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, filters), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Boss1Eyes, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Boss1Eyes, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, _ct), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Boss1Eyes, _layoutDirection), 0},
+};
 const As3Class Art_Boss1Eyes_class = {
 	"Art_Boss1Eyes", &BitmapAsset_class, (void *(*)(void))Art_Boss1Eyes_new,
 	.gvt = &Art_Boss1Eyes_gvt,
+	.gcRefs = Art_Boss1Eyes_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Boss1Eyes *Art_Boss1Eyes_new(void)
 {
 	if (!Art_Boss1Eyes_inited)
 		Art_Boss1Eyes_static_init();
-	Art_Boss1Eyes *self = as3_alloc_obj(sizeof *self);
+	Art_Boss1Eyes *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Boss1Eyes_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

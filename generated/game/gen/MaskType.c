@@ -8,11 +8,13 @@ const char *MaskType_LUMINOSITY = "luminosity";
 
 const As3Class MaskType_class = {
 	"MaskType", NULL, (void *(*)(void))MaskType_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MaskType *MaskType_new(void)
 {
-	MaskType *self = as3_alloc_obj(sizeof *self);
+	MaskType *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MaskType_class;
 	MaskType_ctor(self);
 	return self;

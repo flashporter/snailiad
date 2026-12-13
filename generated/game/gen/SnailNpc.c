@@ -31,16 +31,47 @@ static const GameVT SnailNpc_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.Npc_touch = (void *)SnailNpc_touch,
 };
+static const As3GcRef SnailNpc_gcRefs[] = {
+	{(uint16_t)offsetof(SnailNpc, velocity), 0},
+	{(uint16_t)offsetof(SnailNpc, acceleration), 0},
+	{(uint16_t)offsetof(SnailNpc, drag), 0},
+	{(uint16_t)offsetof(SnailNpc, maxVelocity), 0},
+	{(uint16_t)offsetof(SnailNpc, origin), 0},
+	{(uint16_t)offsetof(SnailNpc, scrollFactor), 0},
+	{(uint16_t)offsetof(SnailNpc, _point), 0},
+	{(uint16_t)offsetof(SnailNpc, _rect), 0},
+	{(uint16_t)offsetof(SnailNpc, _flashPoint), 0},
+	{(uint16_t)offsetof(SnailNpc, colHullX), 0},
+	{(uint16_t)offsetof(SnailNpc, colHullY), 0},
+	{(uint16_t)offsetof(SnailNpc, colVector), 0},
+	{(uint16_t)offsetof(SnailNpc, colOffsets), 0},
+	{(uint16_t)offsetof(SnailNpc, offset), 0},
+	{(uint16_t)offsetof(SnailNpc, scale), 0},
+	{(uint16_t)offsetof(SnailNpc, blend), 0},
+	{(uint16_t)offsetof(SnailNpc, _animations), 0},
+	{(uint16_t)offsetof(SnailNpc, _curAnim), 0},
+	{(uint16_t)offsetof(SnailNpc, _callback), 1},
+	{(uint16_t)offsetof(SnailNpc, _flashRect), 0},
+	{(uint16_t)offsetof(SnailNpc, _flashRect2), 0},
+	{(uint16_t)offsetof(SnailNpc, _flashPointZero), 0},
+	{(uint16_t)offsetof(SnailNpc, _pixels), 0},
+	{(uint16_t)offsetof(SnailNpc, _framePixels), 0},
+	{(uint16_t)offsetof(SnailNpc, _ct), 0},
+	{(uint16_t)offsetof(SnailNpc, _mtx), 0},
+	{(uint16_t)offsetof(SnailNpc, _bbb), 0},
+};
 const As3Class SnailNpc_class = {
 	"SnailNpc", &Npc_class, NULL,
 	.gvt = &SnailNpc_gvt,
+	.gcRefs = SnailNpc_gcRefs,
+	.gcRefCount = 27,
 };
 
 SnailNpc *SnailNpc_new(int32_t param1, int32_t param2, int32_t param3)
 {
 	if (!SnailNpc_inited)
 		SnailNpc_static_init();
-	SnailNpc *self = as3_alloc_obj(sizeof *self);
+	SnailNpc *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SnailNpc_class;
 	self->x = NAN;
 	self->y = NAN;
@@ -433,7 +464,7 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			} else if (((_loc7_ < 30) && ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4))) || !(AS3_NN(Player *, PlayState_player)->hasSeenIsis)) {
 				_loc9_ = NativeText_lang("SnailNpc.touch#273", AS3_CAT("I've heard that the Shrine of\n", "Iris is not marked on any map!\n", "Have you found it yet?\n"));
 			} else {
-				_loc9_ = NativeText_lang("SnailNpc.touch#274", AS3_CAT("Don't moon snails live in the\n", "ocean?  HEY, THIS GAME ISN'T\n", "REALISTIC!!  WHAT GIVES??\n"));
+				_loc9_ = NativeText_lang("SnailNpc.touch#274", AS3_CAT("Don't moon snails live in the\n", "ocean?  HEY, THIS GAME ISN'T\n", "REALISTIC!!  WHAT GIVES?\?\n"));
 			}
 			_loc8_ = true;
 			break;
@@ -508,7 +539,7 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(2))) {
 				_loc9_ = NativeText_langParts("SnailNpc.touch#354", any_obj(LIST(any_str("Be careful, "), any_str(_loc3_), any_str("!!  I've heard\n"), any_str("some scary stuff happening in\n"), any_str("the next room!!\n"))), "LVLLL");
 			} else {
-				_loc9_ = NativeText_langParts("SnailNpc.touch#358", any_obj(LIST(any_str("Wow!!  You defeated the evil\n"), any_str("monster??  You're my hero,\n"), any_str(_loc4_), any_str("!!\n"))), "LLVL");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#358", any_obj(LIST(any_str("Wow!!  You defeated the evil\n"), any_str("monster?\?  You're my hero,\n"), any_str(_loc4_), any_str("!!\n"))), "LLVL");
 			}
 			break;
 		case 41:
@@ -530,14 +561,14 @@ void SnailNpc_touch(SnailNpc *self, Player *param1)
 			} else if (!((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(3))) {
 				_loc9_ = NativeText_lang("SnailNpc.touch#377", AS3_CAT("Moon Snail brought me here!\n", "Isn't he nice?  All the pink\n", "grass I could ever eat!!\n"));
 			} else {
-				_loc9_ = NativeText_langParts("SnailNpc.touch#378", any_obj(LIST(any_str("What?  There was a monster\n"), any_str("in the next room??  Are you\n"), any_str("trying to scare me, "), any_str(_loc3_), any_str("??\n"))), "LLLVL");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#378", any_obj(LIST(any_str("What?  There was a monster\n"), any_str("in the next room?\?  Are you\n"), any_str("trying to scare me, "), any_str(_loc3_), any_str("?\?\n"))), "LLLVL");
 			}
 			break;
 		case 43:
 			if (!(Player_hasGravityJump((Player *)PlayState_player))) {
 				_loc9_ = NativeText_lang("SnailNpc.touch#380", AS3_CAT("I can't seem to crawl around\n", "these corners!  I wonder if\n", "I'll ever be able to do it...\n"));
 			} else {
-				_loc9_ = NativeText_langParts("SnailNpc.touch#381", any_obj(LIST(any_str("Ooh, "), any_str(_loc3_), any_str(", can you crawl\n"), any_str("around ceiling corners now??\n"), any_str("I wish I were a Gravity Snail!\n"))), "LVLLL");
+				_loc9_ = NativeText_langParts("SnailNpc.touch#381", any_obj(LIST(any_str("Ooh, "), any_str(_loc3_), any_str(", can you crawl\n"), any_str("around ceiling corners now?\?\n"), any_str("I wish I were a Gravity Snail!\n"))), "LVLLL");
 			}
 			break;
 		case 44:

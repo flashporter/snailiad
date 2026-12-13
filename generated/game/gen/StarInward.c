@@ -27,16 +27,47 @@ static const GameVT StarInward_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef StarInward_gcRefs[] = {
+	{(uint16_t)offsetof(StarInward, velocity), 0},
+	{(uint16_t)offsetof(StarInward, acceleration), 0},
+	{(uint16_t)offsetof(StarInward, drag), 0},
+	{(uint16_t)offsetof(StarInward, maxVelocity), 0},
+	{(uint16_t)offsetof(StarInward, origin), 0},
+	{(uint16_t)offsetof(StarInward, scrollFactor), 0},
+	{(uint16_t)offsetof(StarInward, _point), 0},
+	{(uint16_t)offsetof(StarInward, _rect), 0},
+	{(uint16_t)offsetof(StarInward, _flashPoint), 0},
+	{(uint16_t)offsetof(StarInward, colHullX), 0},
+	{(uint16_t)offsetof(StarInward, colHullY), 0},
+	{(uint16_t)offsetof(StarInward, colVector), 0},
+	{(uint16_t)offsetof(StarInward, colOffsets), 0},
+	{(uint16_t)offsetof(StarInward, offset), 0},
+	{(uint16_t)offsetof(StarInward, scale), 0},
+	{(uint16_t)offsetof(StarInward, blend), 0},
+	{(uint16_t)offsetof(StarInward, _animations), 0},
+	{(uint16_t)offsetof(StarInward, _curAnim), 0},
+	{(uint16_t)offsetof(StarInward, _callback), 1},
+	{(uint16_t)offsetof(StarInward, _flashRect), 0},
+	{(uint16_t)offsetof(StarInward, _flashRect2), 0},
+	{(uint16_t)offsetof(StarInward, _flashPointZero), 0},
+	{(uint16_t)offsetof(StarInward, _pixels), 0},
+	{(uint16_t)offsetof(StarInward, _framePixels), 0},
+	{(uint16_t)offsetof(StarInward, _ct), 0},
+	{(uint16_t)offsetof(StarInward, _mtx), 0},
+	{(uint16_t)offsetof(StarInward, _bbb), 0},
+};
 const As3Class StarInward_class = {
 	"StarInward", &FlxSprite_class, (void *(*)(void))StarInward_new,
 	.gvt = &StarInward_gvt,
+	.gcRefs = StarInward_gcRefs,
+	.gcRefCount = 27,
 };
 
 StarInward *StarInward_new(void)
 {
 	if (!StarInward_inited)
 		StarInward_static_init();
-	StarInward *self = as3_alloc_obj(sizeof *self);
+	StarInward *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StarInward_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -8,14 +8,22 @@ const char *DisplayLayerObjectExistenceEvent_OBJECT_REMOVE = "objectRemove";
 static const GameVT DisplayLayerObjectExistenceEvent_gvt = {
 	.Event_clone = (void *)DisplayLayerObjectExistenceEvent_clone,
 };
+static const As3GcRef DisplayLayerObjectExistenceEvent_gcRefs[] = {
+	{(uint16_t)offsetof(DisplayLayerObjectExistenceEvent, type), 0},
+	{(uint16_t)offsetof(DisplayLayerObjectExistenceEvent, target), 1},
+	{(uint16_t)offsetof(DisplayLayerObjectExistenceEvent, currentTarget), 1},
+	{(uint16_t)offsetof(DisplayLayerObjectExistenceEvent, object), 0},
+};
 const As3Class DisplayLayerObjectExistenceEvent_class = {
 	"DisplayLayerObjectExistenceEvent", &Event_class, NULL,
 	.gvt = &DisplayLayerObjectExistenceEvent_gvt,
+	.gcRefs = DisplayLayerObjectExistenceEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 DisplayLayerObjectExistenceEvent *DisplayLayerObjectExistenceEvent_new(const char *param1, bool param2, bool param3, DisplayObject *param4, int32_t param5)
 {
-	DisplayLayerObjectExistenceEvent *self = as3_alloc_obj(sizeof *self);
+	DisplayLayerObjectExistenceEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DisplayLayerObjectExistenceEvent_class;
 	Event_fields((Event *)self);
 	DisplayLayerObjectExistenceEvent_ctor(self, param1, param2, param3, param4, param5);

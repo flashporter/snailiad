@@ -27,16 +27,47 @@ static const GameVT EndingSunSnail_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef EndingSunSnail_gcRefs[] = {
+	{(uint16_t)offsetof(EndingSunSnail, velocity), 0},
+	{(uint16_t)offsetof(EndingSunSnail, acceleration), 0},
+	{(uint16_t)offsetof(EndingSunSnail, drag), 0},
+	{(uint16_t)offsetof(EndingSunSnail, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingSunSnail, origin), 0},
+	{(uint16_t)offsetof(EndingSunSnail, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _point), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _rect), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingSunSnail, colHullX), 0},
+	{(uint16_t)offsetof(EndingSunSnail, colHullY), 0},
+	{(uint16_t)offsetof(EndingSunSnail, colVector), 0},
+	{(uint16_t)offsetof(EndingSunSnail, colOffsets), 0},
+	{(uint16_t)offsetof(EndingSunSnail, offset), 0},
+	{(uint16_t)offsetof(EndingSunSnail, scale), 0},
+	{(uint16_t)offsetof(EndingSunSnail, blend), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _animations), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _curAnim), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _callback), 1},
+	{(uint16_t)offsetof(EndingSunSnail, _flashRect), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _flashRect2), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _flashPointZero), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _pixels), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _framePixels), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _ct), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _mtx), 0},
+	{(uint16_t)offsetof(EndingSunSnail, _bbb), 0},
+};
 const As3Class EndingSunSnail_class = {
 	"EndingSunSnail", &FlxSprite_class, NULL,
 	.gvt = &EndingSunSnail_gvt,
+	.gcRefs = EndingSunSnail_gcRefs,
+	.gcRefCount = 27,
 };
 
 EndingSunSnail *EndingSunSnail_new(int32_t param1, int32_t param2)
 {
 	if (!EndingSunSnail_inited)
 		EndingSunSnail_static_init();
-	EndingSunSnail *self = as3_alloc_obj(sizeof *self);
+	EndingSunSnail *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingSunSnail_class;
 	self->x = NAN;
 	self->y = NAN;

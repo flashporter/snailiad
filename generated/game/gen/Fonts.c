@@ -6,13 +6,15 @@ const char *Fonts_normal = "Snailplanes";
 
 const As3Class Fonts_class = {
 	"Fonts", NULL, (void *(*)(void))Fonts_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Fonts *Fonts_new(void)
 {
 	if (!Fonts_inited)
 		Fonts_static_init();
-	Fonts *self = as3_alloc_obj(sizeof *self);
+	Fonts *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Fonts_class;
 	Fonts_ctor(self);
 	return self;

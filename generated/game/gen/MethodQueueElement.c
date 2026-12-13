@@ -1,13 +1,19 @@
 /* mx/core/UIComponent.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef MethodQueueElement_gcRefs[] = {
+	{(uint16_t)offsetof(MethodQueueElement, method), 1},
+	{(uint16_t)offsetof(MethodQueueElement, args), 0},
+};
 const As3Class MethodQueueElement_class = {
 	"MethodQueueElement", NULL, NULL,
+	.gcRefs = MethodQueueElement_gcRefs,
+	.gcRefCount = 2,
 };
 
 MethodQueueElement *MethodQueueElement_new(Any param1, As3List *param2)
 {
-	MethodQueueElement *self = as3_alloc_obj(sizeof *self);
+	MethodQueueElement *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MethodQueueElement_class;
 	AS3_STORE_WB_ANY(self->method, ANY_NULL);
 	MethodQueueElement_ctor(self, param1, param2);

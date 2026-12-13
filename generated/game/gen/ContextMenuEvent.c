@@ -7,14 +7,23 @@ const char *ContextMenuEvent_MENU_SELECT = "menuSelect";
 static const GameVT ContextMenuEvent_gvt = {
 	.Event_clone = (void *)ContextMenuEvent_clone,
 };
+static const As3GcRef ContextMenuEvent_gcRefs[] = {
+	{(uint16_t)offsetof(ContextMenuEvent, type), 0},
+	{(uint16_t)offsetof(ContextMenuEvent, target), 1},
+	{(uint16_t)offsetof(ContextMenuEvent, currentTarget), 1},
+	{(uint16_t)offsetof(ContextMenuEvent, mouseTarget), 0},
+	{(uint16_t)offsetof(ContextMenuEvent, contextMenuOwner), 0},
+};
 const As3Class ContextMenuEvent_class = {
 	"ContextMenuEvent", &Event_class, NULL,
 	.gvt = &ContextMenuEvent_gvt,
+	.gcRefs = ContextMenuEvent_gcRefs,
+	.gcRefCount = 5,
 };
 
 ContextMenuEvent *ContextMenuEvent_new(const char *type, bool bubbles, bool cancelable, InteractiveObject *mouseTarget, InteractiveObject *contextMenuOwner)
 {
-	ContextMenuEvent *self = as3_alloc_obj(sizeof *self);
+	ContextMenuEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ContextMenuEvent_class;
 	Event_fields((Event *)self);
 	ContextMenuEvent_fields((ContextMenuEvent *)self);

@@ -449,13 +449,15 @@ int32_t ShadowNumber__globalHashIndex = (-1);
 
 const As3Class ShadowNumber_class = {
 	"ShadowNumber", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ShadowNumber *ShadowNumber_new(Number param1)
 {
 	if (!ShadowNumber_inited)
 		ShadowNumber_static_init();
-	ShadowNumber *self = as3_alloc_obj(sizeof *self);
+	ShadowNumber *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ShadowNumber_class;
 	self->_value = NAN;
 	ShadowNumber_ctor(self, param1);

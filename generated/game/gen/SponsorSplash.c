@@ -27,16 +27,47 @@ static const GameVT SponsorSplash_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef SponsorSplash_gcRefs[] = {
+	{(uint16_t)offsetof(SponsorSplash, velocity), 0},
+	{(uint16_t)offsetof(SponsorSplash, acceleration), 0},
+	{(uint16_t)offsetof(SponsorSplash, drag), 0},
+	{(uint16_t)offsetof(SponsorSplash, maxVelocity), 0},
+	{(uint16_t)offsetof(SponsorSplash, origin), 0},
+	{(uint16_t)offsetof(SponsorSplash, scrollFactor), 0},
+	{(uint16_t)offsetof(SponsorSplash, _point), 0},
+	{(uint16_t)offsetof(SponsorSplash, _rect), 0},
+	{(uint16_t)offsetof(SponsorSplash, _flashPoint), 0},
+	{(uint16_t)offsetof(SponsorSplash, colHullX), 0},
+	{(uint16_t)offsetof(SponsorSplash, colHullY), 0},
+	{(uint16_t)offsetof(SponsorSplash, colVector), 0},
+	{(uint16_t)offsetof(SponsorSplash, colOffsets), 0},
+	{(uint16_t)offsetof(SponsorSplash, offset), 0},
+	{(uint16_t)offsetof(SponsorSplash, scale), 0},
+	{(uint16_t)offsetof(SponsorSplash, blend), 0},
+	{(uint16_t)offsetof(SponsorSplash, _animations), 0},
+	{(uint16_t)offsetof(SponsorSplash, _curAnim), 0},
+	{(uint16_t)offsetof(SponsorSplash, _callback), 1},
+	{(uint16_t)offsetof(SponsorSplash, _flashRect), 0},
+	{(uint16_t)offsetof(SponsorSplash, _flashRect2), 0},
+	{(uint16_t)offsetof(SponsorSplash, _flashPointZero), 0},
+	{(uint16_t)offsetof(SponsorSplash, _pixels), 0},
+	{(uint16_t)offsetof(SponsorSplash, _framePixels), 0},
+	{(uint16_t)offsetof(SponsorSplash, _ct), 0},
+	{(uint16_t)offsetof(SponsorSplash, _mtx), 0},
+	{(uint16_t)offsetof(SponsorSplash, _bbb), 0},
+};
 const As3Class SponsorSplash_class = {
 	"SponsorSplash", &FlxSprite_class, (void *(*)(void))SponsorSplash_new,
 	.gvt = &SponsorSplash_gvt,
+	.gcRefs = SponsorSplash_gcRefs,
+	.gcRefCount = 27,
 };
 
 SponsorSplash *SponsorSplash_new(void)
 {
 	if (!SponsorSplash_inited)
 		SponsorSplash_static_init();
-	SponsorSplash *self = as3_alloc_obj(sizeof *self);
+	SponsorSplash *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SponsorSplash_class;
 	self->x = NAN;
 	self->y = NAN;

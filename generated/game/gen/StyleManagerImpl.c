@@ -85,14 +85,37 @@ static const GameVT StyleManagerImpl_gvt = {
 	.IStyleManager2_hasAdvancedSelectors = (void *)StyleManagerImpl_hasAdvancedSelectors,
 	.IStyleManager2_loadStyleDeclarations2 = (void *)StyleManagerImpl_loadStyleDeclarations2,
 };
+static const As3GcRef StyleManagerImpl_gcRefs[] = {
+	{(uint16_t)offsetof(StyleManagerImpl, _listeners), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, _dispatchTarget), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, inheritingTextFormatStyles), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, sizeInvalidatingStyles), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, parentSizeInvalidatingStyles), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, parentDisplayListInvalidatingStyles), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, colorNames), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, _pseudoCSSStates), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, _selectors), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, styleModules), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, _subjects), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, resourceManager), 0},
+	{(uint16_t)offsetof(StyleManagerImpl, mergedInheritingStylesCache), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, moduleFactory), 0},
+	{(uint16_t)offsetof(StyleManagerImpl, _parent), 0},
+	{(uint16_t)offsetof(StyleManagerImpl, _stylesRoot), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, _inheritingStyles), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, _typeHierarchyCache), 1},
+	{(uint16_t)offsetof(StyleManagerImpl, _typeSelectorCache), 1},
+};
 const As3Class StyleManagerImpl_class = {
 	"StyleManagerImpl", &EventDispatcher_class, NULL,
 	.gvt = &StyleManagerImpl_gvt,
+	.gcRefs = StyleManagerImpl_gcRefs,
+	.gcRefCount = 19,
 };
 
 StyleManagerImpl *StyleManagerImpl_new(void *param1)
 {
-	StyleManagerImpl *self = as3_alloc_obj(sizeof *self);
+	StyleManagerImpl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleManagerImpl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_WB_ANY(self->_pseudoCSSStates, ANY_NULL);

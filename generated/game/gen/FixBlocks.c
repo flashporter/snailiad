@@ -3,13 +3,18 @@
 
 static As3DynSite _dx1; /* a dynamic access's site */
 
+static const As3GcRef FixBlocks_gcRefs[] = {
+	{(uint16_t)offsetof(FixBlocks, blocks), 0},
+};
 const As3Class FixBlocks_class = {
 	"FixBlocks", NULL, (void *(*)(void))FixBlocks_new,
+	.gcRefs = FixBlocks_gcRefs,
+	.gcRefCount = 1,
 };
 
 FixBlocks *FixBlocks_new(void)
 {
-	FixBlocks *self = as3_alloc_obj(sizeof *self);
+	FixBlocks *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FixBlocks_class;
 	FixBlocks_ctor(self);
 	return self;

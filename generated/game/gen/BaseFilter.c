@@ -15,14 +15,20 @@ static const GameVT BaseFilter_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef BaseFilter_gcRefs[] = {
+	{(uint16_t)offsetof(BaseFilter, _listeners), 1},
+	{(uint16_t)offsetof(BaseFilter, _dispatchTarget), 1},
+};
 const As3Class BaseFilter_class = {
 	"BaseFilter", &EventDispatcher_class, NULL,
 	.gvt = &BaseFilter_gvt,
+	.gcRefs = BaseFilter_gcRefs,
+	.gcRefCount = 2,
 };
 
 BaseFilter *BaseFilter_new(void *param1)
 {
-	BaseFilter *self = as3_alloc_obj(sizeof *self);
+	BaseFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BaseFilter_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	BaseFilter_ctor(self, param1);

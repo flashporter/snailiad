@@ -32,16 +32,47 @@ static const GameVT ShellShield_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef ShellShield_gcRefs[] = {
+	{(uint16_t)offsetof(ShellShield, velocity), 0},
+	{(uint16_t)offsetof(ShellShield, acceleration), 0},
+	{(uint16_t)offsetof(ShellShield, drag), 0},
+	{(uint16_t)offsetof(ShellShield, maxVelocity), 0},
+	{(uint16_t)offsetof(ShellShield, origin), 0},
+	{(uint16_t)offsetof(ShellShield, scrollFactor), 0},
+	{(uint16_t)offsetof(ShellShield, _point), 0},
+	{(uint16_t)offsetof(ShellShield, _rect), 0},
+	{(uint16_t)offsetof(ShellShield, _flashPoint), 0},
+	{(uint16_t)offsetof(ShellShield, colHullX), 0},
+	{(uint16_t)offsetof(ShellShield, colHullY), 0},
+	{(uint16_t)offsetof(ShellShield, colVector), 0},
+	{(uint16_t)offsetof(ShellShield, colOffsets), 0},
+	{(uint16_t)offsetof(ShellShield, offset), 0},
+	{(uint16_t)offsetof(ShellShield, scale), 0},
+	{(uint16_t)offsetof(ShellShield, blend), 0},
+	{(uint16_t)offsetof(ShellShield, _animations), 0},
+	{(uint16_t)offsetof(ShellShield, _curAnim), 0},
+	{(uint16_t)offsetof(ShellShield, _callback), 1},
+	{(uint16_t)offsetof(ShellShield, _flashRect), 0},
+	{(uint16_t)offsetof(ShellShield, _flashRect2), 0},
+	{(uint16_t)offsetof(ShellShield, _flashPointZero), 0},
+	{(uint16_t)offsetof(ShellShield, _pixels), 0},
+	{(uint16_t)offsetof(ShellShield, _framePixels), 0},
+	{(uint16_t)offsetof(ShellShield, _ct), 0},
+	{(uint16_t)offsetof(ShellShield, _mtx), 0},
+	{(uint16_t)offsetof(ShellShield, _bbb), 0},
+};
 const As3Class ShellShield_class = {
 	"ShellShield", &UniqueItem_class, NULL,
 	.gvt = &ShellShield_gvt,
+	.gcRefs = ShellShield_gcRefs,
+	.gcRefCount = 27,
 };
 
 ShellShield *ShellShield_new(int32_t param1, int32_t param2)
 {
 	if (!ShellShield_inited)
 		ShellShield_static_init();
-	ShellShield *self = as3_alloc_obj(sizeof *self);
+	ShellShield *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ShellShield_class;
 	self->x = NAN;
 	self->y = NAN;

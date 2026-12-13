@@ -50,6 +50,8 @@ static const GameVT Art_Bubble_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Bubble_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Bubble__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Bubble__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Bubble_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Bubble, _listeners), 1},
+	{(uint16_t)offsetof(Art_Bubble, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Bubble, name), 0},
+	{(uint16_t)offsetof(Art_Bubble, _mask), 0},
+	{(uint16_t)offsetof(Art_Bubble, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Bubble, _parent), 0},
+	{(uint16_t)offsetof(Art_Bubble, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Bubble, blendMode), 0},
+	{(uint16_t)offsetof(Art_Bubble, filters), 0},
+	{(uint16_t)offsetof(Art_Bubble, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Bubble, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Bubble, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Bubble, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Bubble, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Bubble, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Bubble, _ct), 0},
+	{(uint16_t)offsetof(Art_Bubble, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Bubble, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Bubble, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Bubble, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Bubble, _layoutDirection), 0},
+};
 const As3Class Art_Bubble_class = {
 	"Art_Bubble", &BitmapAsset_class, (void *(*)(void))Art_Bubble_new,
 	.gvt = &Art_Bubble_gvt,
+	.gcRefs = Art_Bubble_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Bubble *Art_Bubble_new(void)
 {
 	if (!Art_Bubble_inited)
 		Art_Bubble_static_init();
-	Art_Bubble *self = as3_alloc_obj(sizeof *self);
+	Art_Bubble *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Bubble_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

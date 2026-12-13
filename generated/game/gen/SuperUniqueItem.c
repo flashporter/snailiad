@@ -30,16 +30,47 @@ static const GameVT SuperUniqueItem_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef SuperUniqueItem_gcRefs[] = {
+	{(uint16_t)offsetof(SuperUniqueItem, velocity), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, acceleration), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, drag), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, maxVelocity), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, origin), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, scrollFactor), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _point), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _rect), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _flashPoint), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, colHullX), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, colHullY), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, colVector), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, colOffsets), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, offset), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, scale), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, blend), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _animations), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _curAnim), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _callback), 1},
+	{(uint16_t)offsetof(SuperUniqueItem, _flashRect), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _flashRect2), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _flashPointZero), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _pixels), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _framePixels), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _ct), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _mtx), 0},
+	{(uint16_t)offsetof(SuperUniqueItem, _bbb), 0},
+};
 const As3Class SuperUniqueItem_class = {
 	"SuperUniqueItem", &Item_class, NULL,
 	.gvt = &SuperUniqueItem_gvt,
+	.gcRefs = SuperUniqueItem_gcRefs,
+	.gcRefCount = 27,
 };
 
 SuperUniqueItem *SuperUniqueItem_new(int32_t param1, int32_t param2, bool param3, bool param4)
 {
 	if (!SuperUniqueItem_inited)
 		SuperUniqueItem_static_init();
-	SuperUniqueItem *self = as3_alloc_obj(sizeof *self);
+	SuperUniqueItem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SuperUniqueItem_class;
 	self->x = NAN;
 	self->y = NAN;

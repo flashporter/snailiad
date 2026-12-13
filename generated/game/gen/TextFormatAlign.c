@@ -10,11 +10,13 @@ const char *TextFormatAlign_START = "start";
 
 const As3Class TextFormatAlign_class = {
 	"TextFormatAlign", NULL, (void *(*)(void))TextFormatAlign_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 TextFormatAlign *TextFormatAlign_new(void)
 {
-	TextFormatAlign *self = as3_alloc_obj(sizeof *self);
+	TextFormatAlign *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TextFormatAlign_class;
 	TextFormatAlign_fields((TextFormatAlign *)self);
 	TextFormatAlign_ctor(self);

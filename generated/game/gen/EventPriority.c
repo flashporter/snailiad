@@ -10,11 +10,13 @@ int32_t EventPriority_EFFECT = (-100);
 
 const As3Class EventPriority_class = {
 	"EventPriority", NULL, (void *(*)(void))EventPriority_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 EventPriority *EventPriority_new(void)
 {
-	EventPriority *self = as3_alloc_obj(sizeof *self);
+	EventPriority *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EventPriority_class;
 	EventPriority_ctor(self);
 	return self;

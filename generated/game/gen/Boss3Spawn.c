@@ -41,16 +41,47 @@ static const GameVT Boss3Spawn_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss3Spawn_gcRefs[] = {
+	{(uint16_t)offsetof(Boss3Spawn, velocity), 0},
+	{(uint16_t)offsetof(Boss3Spawn, acceleration), 0},
+	{(uint16_t)offsetof(Boss3Spawn, drag), 0},
+	{(uint16_t)offsetof(Boss3Spawn, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss3Spawn, origin), 0},
+	{(uint16_t)offsetof(Boss3Spawn, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _point), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _rect), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss3Spawn, colHullX), 0},
+	{(uint16_t)offsetof(Boss3Spawn, colHullY), 0},
+	{(uint16_t)offsetof(Boss3Spawn, colVector), 0},
+	{(uint16_t)offsetof(Boss3Spawn, colOffsets), 0},
+	{(uint16_t)offsetof(Boss3Spawn, offset), 0},
+	{(uint16_t)offsetof(Boss3Spawn, scale), 0},
+	{(uint16_t)offsetof(Boss3Spawn, blend), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _animations), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _curAnim), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _callback), 1},
+	{(uint16_t)offsetof(Boss3Spawn, _flashRect), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _pixels), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _framePixels), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _ct), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _mtx), 0},
+	{(uint16_t)offsetof(Boss3Spawn, _bbb), 0},
+};
 const As3Class Boss3Spawn_class = {
 	"Boss3Spawn", &Enemy_class, NULL,
 	.gvt = &Boss3Spawn_gvt,
+	.gcRefs = Boss3Spawn_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss3Spawn *Boss3Spawn_new(int32_t param1, int32_t param2, int32_t param3, bool param4)
 {
 	if (!Boss3Spawn_inited)
 		Boss3Spawn_static_init();
-	Boss3Spawn *self = as3_alloc_obj(sizeof *self);
+	Boss3Spawn *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss3Spawn_class;
 	self->x = NAN;
 	self->y = NAN;

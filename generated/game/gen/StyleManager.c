@@ -8,11 +8,13 @@ uint32_t StyleManager_NOT_A_COLOR = 4294967295u;
 
 const As3Class StyleManager_class = {
 	"StyleManager", NULL, (void *(*)(void))StyleManager_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 StyleManager *StyleManager_new(void)
 {
-	StyleManager *self = as3_alloc_obj(sizeof *self);
+	StyleManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleManager_class;
 	StyleManager_ctor(self);
 	return self;

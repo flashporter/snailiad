@@ -449,13 +449,15 @@ int32_t CipherInt__globalHashIndex = (-1);
 
 const As3Class CipherInt_class = {
 	"CipherInt", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 CipherInt *CipherInt_new(int32_t param1)
 {
 	if (!CipherInt_inited)
 		CipherInt_static_init();
-	CipherInt *self = as3_alloc_obj(sizeof *self);
+	CipherInt *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CipherInt_class;
 	CipherInt_ctor(self, param1);
 	return self;

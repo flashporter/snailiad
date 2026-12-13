@@ -50,6 +50,8 @@ static const GameVT Art_MiniMapCenter_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_MiniMapCenter_gvt = {
 	.DisplayObject_get_filters = (void *)Art_MiniMapCenter__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_MiniMapCenter__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_MiniMapCenter_gcRefs[] = {
+	{(uint16_t)offsetof(Art_MiniMapCenter, _listeners), 1},
+	{(uint16_t)offsetof(Art_MiniMapCenter, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_MiniMapCenter, name), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, _mask), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, _parent), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, loadedBy), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, blendMode), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, filters), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, scrollRect), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_MiniMapCenter, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_MiniMapCenter, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, _cacheM), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, _ct), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, bitmapData), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_MiniMapCenter, _layoutDirection), 0},
+};
 const As3Class Art_MiniMapCenter_class = {
 	"Art_MiniMapCenter", &BitmapAsset_class, (void *(*)(void))Art_MiniMapCenter_new,
 	.gvt = &Art_MiniMapCenter_gvt,
+	.gcRefs = Art_MiniMapCenter_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_MiniMapCenter *Art_MiniMapCenter_new(void)
 {
 	if (!Art_MiniMapCenter_inited)
 		Art_MiniMapCenter_static_init();
-	Art_MiniMapCenter *self = as3_alloc_obj(sizeof *self);
+	Art_MiniMapCenter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_MiniMapCenter_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

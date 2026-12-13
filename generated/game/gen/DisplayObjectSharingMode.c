@@ -7,11 +7,13 @@ const char *DisplayObjectSharingMode_USES_SHARED_OBJECT = "usesSharedObject";
 
 const As3Class DisplayObjectSharingMode_class = {
 	"DisplayObjectSharingMode", NULL, (void *(*)(void))DisplayObjectSharingMode_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 DisplayObjectSharingMode *DisplayObjectSharingMode_new(void)
 {
-	DisplayObjectSharingMode *self = as3_alloc_obj(sizeof *self);
+	DisplayObjectSharingMode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DisplayObjectSharingMode_class;
 	DisplayObjectSharingMode_ctor(self);
 	return self;

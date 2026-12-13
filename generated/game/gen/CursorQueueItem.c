@@ -3,13 +3,19 @@
 
 const char *CursorQueueItem_VERSION = "4.1.0.16076";
 
+static const As3GcRef CursorQueueItem_gcRefs[] = {
+	{(uint16_t)offsetof(CursorQueueItem, cursorClass), 0},
+	{(uint16_t)offsetof(CursorQueueItem, systemManager), 0},
+};
 const As3Class CursorQueueItem_class = {
 	"CursorQueueItem", NULL, (void *(*)(void))CursorQueueItem_new,
+	.gcRefs = CursorQueueItem_gcRefs,
+	.gcRefCount = 2,
 };
 
 CursorQueueItem *CursorQueueItem_new(void)
 {
-	CursorQueueItem *self = as3_alloc_obj(sizeof *self);
+	CursorQueueItem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CursorQueueItem_class;
 	self->cursorID = 0;
 	AS3_STORE_FIELD(const void *, self, self->cursorClass, NULL);

@@ -50,6 +50,8 @@ static const GameVT Art_ItemShellShield_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ItemShellShield_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ItemShellShield__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ItemShellShield__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ItemShellShield_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ItemShellShield, _listeners), 1},
+	{(uint16_t)offsetof(Art_ItemShellShield, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ItemShellShield, name), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, _mask), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, _parent), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, blendMode), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, filters), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ItemShellShield, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ItemShellShield, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, _ct), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, _layoutDirection), 0},
+};
 const As3Class Art_ItemShellShield_class = {
 	"Art_ItemShellShield", &BitmapAsset_class, (void *(*)(void))Art_ItemShellShield_new,
 	.gvt = &Art_ItemShellShield_gvt,
+	.gcRefs = Art_ItemShellShield_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ItemShellShield *Art_ItemShellShield_new(void)
 {
 	if (!Art_ItemShellShield_inited)
 		Art_ItemShellShield_static_init();
-	Art_ItemShellShield *self = as3_alloc_obj(sizeof *self);
+	Art_ItemShellShield *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ItemShellShield_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

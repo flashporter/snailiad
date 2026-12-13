@@ -107,14 +107,32 @@ static const GameVT Effect_gvt = {
 	.IEffect_captureMoreStartValues = (void *)Effect_captureMoreStartValues,
 	.IEffect_captureEndValues = (void *)Effect_captureEndValues,
 };
+static const As3GcRef Effect_gcRefs[] = {
+	{(uint16_t)offsetof(Effect, _listeners), 1},
+	{(uint16_t)offsetof(Effect, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Effect, _instances), 0},
+	{(uint16_t)offsetof(Effect, filterObject), 0},
+	{(uint16_t)offsetof(Effect, propertyChangesArray), 0},
+	{(uint16_t)offsetof(Effect, parentCompositeEffect), 0},
+	{(uint16_t)offsetof(Effect, _customFilter), 0},
+	{(uint16_t)offsetof(Effect, _effectTargetHost), 0},
+	{(uint16_t)offsetof(Effect, _filter), 0},
+	{(uint16_t)offsetof(Effect, instanceClass), 0},
+	{(uint16_t)offsetof(Effect, _relevantProperties), 0},
+	{(uint16_t)offsetof(Effect, _relevantStyles), 0},
+	{(uint16_t)offsetof(Effect, _targets), 0},
+	{(uint16_t)offsetof(Effect, _triggerEvent), 0},
+};
 const As3Class Effect_class = {
 	"Effect", &EventDispatcher_class, NULL,
 	.gvt = &Effect_gvt,
+	.gcRefs = Effect_gcRefs,
+	.gcRefCount = 14,
 };
 
 Effect *Effect_new(Any param1)
 {
-	Effect *self = as3_alloc_obj(sizeof *self);
+	Effect *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Effect_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->applyEndValuesWhenDone = false;

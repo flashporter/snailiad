@@ -31,14 +31,25 @@ static const GameVT LayoutManager_gvt = {
 	.ILayoutManager_validateClient = (void *)LayoutManager_validateClient,
 	.ILayoutManager_isInvalid = (void *)LayoutManager_isInvalid,
 };
+static const As3GcRef LayoutManager_gcRefs[] = {
+	{(uint16_t)offsetof(LayoutManager, _listeners), 1},
+	{(uint16_t)offsetof(LayoutManager, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LayoutManager, updateCompleteQueue), 0},
+	{(uint16_t)offsetof(LayoutManager, invalidatePropertiesQueue), 0},
+	{(uint16_t)offsetof(LayoutManager, invalidateSizeQueue), 0},
+	{(uint16_t)offsetof(LayoutManager, invalidateDisplayListQueue), 0},
+	{(uint16_t)offsetof(LayoutManager, systemManager), 0},
+};
 const As3Class LayoutManager_class = {
 	"LayoutManager", &EventDispatcher_class, (void *(*)(void))LayoutManager_new,
 	.gvt = &LayoutManager_gvt,
+	.gcRefs = LayoutManager_gcRefs,
+	.gcRefCount = 7,
 };
 
 LayoutManager *LayoutManager_new(void)
 {
-	LayoutManager *self = as3_alloc_obj(sizeof *self);
+	LayoutManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LayoutManager_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->invalidatePropertiesFlag = false;

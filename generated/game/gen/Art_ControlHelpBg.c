@@ -50,6 +50,8 @@ static const GameVT Art_ControlHelpBg_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ControlHelpBg_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ControlHelpBg__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ControlHelpBg__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ControlHelpBg_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ControlHelpBg, _listeners), 1},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ControlHelpBg, name), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _mask), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _parent), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, blendMode), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, filters), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ControlHelpBg, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ControlHelpBg, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _ct), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _layoutDirection), 0},
+};
 const As3Class Art_ControlHelpBg_class = {
 	"Art_ControlHelpBg", &BitmapAsset_class, (void *(*)(void))Art_ControlHelpBg_new,
 	.gvt = &Art_ControlHelpBg_gvt,
+	.gcRefs = Art_ControlHelpBg_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ControlHelpBg *Art_ControlHelpBg_new(void)
 {
 	if (!Art_ControlHelpBg_inited)
 		Art_ControlHelpBg_static_init();
-	Art_ControlHelpBg *self = as3_alloc_obj(sizeof *self);
+	Art_ControlHelpBg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ControlHelpBg_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

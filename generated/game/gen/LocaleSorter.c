@@ -15,11 +15,13 @@ const char *LocaleSorter_VERSION = "4.1.0.16076";
 
 const As3Class LocaleSorter_class = {
 	"LocaleSorter", NULL, (void *(*)(void))LocaleSorter_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 LocaleSorter *LocaleSorter_new(void)
 {
-	LocaleSorter *self = as3_alloc_obj(sizeof *self);
+	LocaleSorter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LocaleSorter_class;
 	LocaleSorter_ctor(self);
 	return self;

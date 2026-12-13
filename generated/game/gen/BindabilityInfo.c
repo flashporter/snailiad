@@ -9,13 +9,20 @@ const char *BindabilityInfo_NON_COMMITTING_CHANGE_EVENT = "NonCommittingChangeEv
 const char *BindabilityInfo_ACCESSOR = "accessor";
 const char *BindabilityInfo_METHOD = "method";
 
+static const As3GcRef BindabilityInfo_gcRefs[] = {
+	{(uint16_t)offsetof(BindabilityInfo, typeDescription), 0},
+	{(uint16_t)offsetof(BindabilityInfo, classChangeEvents), 1},
+	{(uint16_t)offsetof(BindabilityInfo, childChangeEvents), 1},
+};
 const As3Class BindabilityInfo_class = {
 	"BindabilityInfo", NULL, NULL,
+	.gcRefs = BindabilityInfo_gcRefs,
+	.gcRefCount = 3,
 };
 
 BindabilityInfo *BindabilityInfo_new(As3Xml *param1)
 {
-	BindabilityInfo *self = as3_alloc_obj(sizeof *self);
+	BindabilityInfo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BindabilityInfo_class;
 	AS3_STORE_WB_ANY(self->classChangeEvents, ANY_NULL);
 	BindabilityInfo_ctor(self, param1);

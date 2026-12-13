@@ -102,16 +102,45 @@ static const GameVT GraphicElement_gvt = {
 	.IGraphicElement_validateSize = (void *)GraphicElement_validateSize,
 	.IGraphicElement_validateDisplayList = (void *)GraphicElement_validateDisplayList,
 };
+static const As3GcRef GraphicElement_gcRefs[] = {
+	{(uint16_t)offsetof(GraphicElement, _listeners), 1},
+	{(uint16_t)offsetof(GraphicElement, _dispatchTarget), 1},
+	{(uint16_t)offsetof(GraphicElement, _colorTransform), 0},
+	{(uint16_t)offsetof(GraphicElement, _drawnDisplayObject), 0},
+	{(uint16_t)offsetof(GraphicElement, layoutFeatures), 0},
+	{(uint16_t)offsetof(GraphicElement, _baseline), 1},
+	{(uint16_t)offsetof(GraphicElement, _blendMode), 0},
+	{(uint16_t)offsetof(GraphicElement, _bottom), 1},
+	{(uint16_t)offsetof(GraphicElement, _owner), 0},
+	{(uint16_t)offsetof(GraphicElement, _designLayer), 0},
+	{(uint16_t)offsetof(GraphicElement, _parent), 0},
+	{(uint16_t)offsetof(GraphicElement, _filters), 0},
+	{(uint16_t)offsetof(GraphicElement, _clonedFilters), 0},
+	{(uint16_t)offsetof(GraphicElement, _horizontalCenter), 1},
+	{(uint16_t)offsetof(GraphicElement, _id), 0},
+	{(uint16_t)offsetof(GraphicElement, _left), 1},
+	{(uint16_t)offsetof(GraphicElement, _mask), 0},
+	{(uint16_t)offsetof(GraphicElement, _maskType), 0},
+	{(uint16_t)offsetof(GraphicElement, _right), 1},
+	{(uint16_t)offsetof(GraphicElement, _top), 1},
+	{(uint16_t)offsetof(GraphicElement, _transform), 0},
+	{(uint16_t)offsetof(GraphicElement, _verticalCenter), 1},
+	{(uint16_t)offsetof(GraphicElement, _displayObject), 0},
+	{(uint16_t)offsetof(GraphicElement, _displayObjectSharingMode), 0},
+	{(uint16_t)offsetof(GraphicElement, _layoutDirection), 0},
+};
 const As3Class GraphicElement_class = {
 	"GraphicElement", &EventDispatcher_class, (void *(*)(void))GraphicElement_new,
 	.gvt = &GraphicElement_gvt,
+	.gcRefs = GraphicElement_gcRefs,
+	.gcRefCount = 25,
 };
 
 GraphicElement *GraphicElement_new(void)
 {
 	if (!GraphicElement_inited)
 		GraphicElement_static_init();
-	GraphicElement *self = as3_alloc_obj(sizeof *self);
+	GraphicElement *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GraphicElement_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->invalidatePropertiesFlag = false;

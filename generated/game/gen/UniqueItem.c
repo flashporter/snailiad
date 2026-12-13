@@ -29,16 +29,47 @@ static const GameVT UniqueItem_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef UniqueItem_gcRefs[] = {
+	{(uint16_t)offsetof(UniqueItem, velocity), 0},
+	{(uint16_t)offsetof(UniqueItem, acceleration), 0},
+	{(uint16_t)offsetof(UniqueItem, drag), 0},
+	{(uint16_t)offsetof(UniqueItem, maxVelocity), 0},
+	{(uint16_t)offsetof(UniqueItem, origin), 0},
+	{(uint16_t)offsetof(UniqueItem, scrollFactor), 0},
+	{(uint16_t)offsetof(UniqueItem, _point), 0},
+	{(uint16_t)offsetof(UniqueItem, _rect), 0},
+	{(uint16_t)offsetof(UniqueItem, _flashPoint), 0},
+	{(uint16_t)offsetof(UniqueItem, colHullX), 0},
+	{(uint16_t)offsetof(UniqueItem, colHullY), 0},
+	{(uint16_t)offsetof(UniqueItem, colVector), 0},
+	{(uint16_t)offsetof(UniqueItem, colOffsets), 0},
+	{(uint16_t)offsetof(UniqueItem, offset), 0},
+	{(uint16_t)offsetof(UniqueItem, scale), 0},
+	{(uint16_t)offsetof(UniqueItem, blend), 0},
+	{(uint16_t)offsetof(UniqueItem, _animations), 0},
+	{(uint16_t)offsetof(UniqueItem, _curAnim), 0},
+	{(uint16_t)offsetof(UniqueItem, _callback), 1},
+	{(uint16_t)offsetof(UniqueItem, _flashRect), 0},
+	{(uint16_t)offsetof(UniqueItem, _flashRect2), 0},
+	{(uint16_t)offsetof(UniqueItem, _flashPointZero), 0},
+	{(uint16_t)offsetof(UniqueItem, _pixels), 0},
+	{(uint16_t)offsetof(UniqueItem, _framePixels), 0},
+	{(uint16_t)offsetof(UniqueItem, _ct), 0},
+	{(uint16_t)offsetof(UniqueItem, _mtx), 0},
+	{(uint16_t)offsetof(UniqueItem, _bbb), 0},
+};
 const As3Class UniqueItem_class = {
 	"UniqueItem", &Item_class, NULL,
 	.gvt = &UniqueItem_gvt,
+	.gcRefs = UniqueItem_gcRefs,
+	.gcRefCount = 27,
 };
 
 UniqueItem *UniqueItem_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!UniqueItem_inited)
 		UniqueItem_static_init();
-	UniqueItem *self = as3_alloc_obj(sizeof *self);
+	UniqueItem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &UniqueItem_class;
 	self->x = NAN;
 	self->y = NAN;

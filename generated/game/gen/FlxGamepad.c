@@ -1,13 +1,20 @@
 /* org/flixel/data/FlxGamepad.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef FlxGamepad_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGamepad, _lookup), 1},
+	{(uint16_t)offsetof(FlxGamepad, _map), 0},
+	{(uint16_t)offsetof(FlxGamepad, _lastKeys), 0},
+};
 const As3Class FlxGamepad_class = {
 	"FlxGamepad", &FlxInput_class, (void *(*)(void))FlxGamepad_new,
+	.gcRefs = FlxGamepad_gcRefs,
+	.gcRefCount = 3,
 };
 
 FlxGamepad *FlxGamepad_new(void)
 {
-	FlxGamepad *self = as3_alloc_obj(sizeof *self);
+	FlxGamepad *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGamepad_class;
 	AS3_STORE_WB_ANY(self->_lookup, ANY_NULL);
 	self->_t = 256;

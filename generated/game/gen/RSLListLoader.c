@@ -5,13 +5,23 @@ static As3DynSite _dx1; /* a dynamic access's site */
 
 const char *RSLListLoader_VERSION = "4.1.0.16076";
 
+static const As3GcRef RSLListLoader_gcRefs[] = {
+	{(uint16_t)offsetof(RSLListLoader, rslList), 0},
+	{(uint16_t)offsetof(RSLListLoader, chainedProgressHandler), 1},
+	{(uint16_t)offsetof(RSLListLoader, chainedCompleteHandler), 1},
+	{(uint16_t)offsetof(RSLListLoader, chainedIOErrorHandler), 1},
+	{(uint16_t)offsetof(RSLListLoader, chainedSecurityErrorHandler), 1},
+	{(uint16_t)offsetof(RSLListLoader, chainedRSLErrorHandler), 1},
+};
 const As3Class RSLListLoader_class = {
 	"RSLListLoader", NULL, NULL,
+	.gcRefs = RSLListLoader_gcRefs,
+	.gcRefCount = 6,
 };
 
 RSLListLoader *RSLListLoader_new(As3List *param1)
 {
-	RSLListLoader *self = as3_alloc_obj(sizeof *self);
+	RSLListLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &RSLListLoader_class;
 	self->currentIndex = 0;
 	AS3_STORE_WB_ANY(self->chainedProgressHandler, ANY_NULL);

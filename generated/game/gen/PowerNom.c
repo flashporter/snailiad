@@ -30,16 +30,47 @@ static const GameVT PowerNom_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef PowerNom_gcRefs[] = {
+	{(uint16_t)offsetof(PowerNom, velocity), 0},
+	{(uint16_t)offsetof(PowerNom, acceleration), 0},
+	{(uint16_t)offsetof(PowerNom, drag), 0},
+	{(uint16_t)offsetof(PowerNom, maxVelocity), 0},
+	{(uint16_t)offsetof(PowerNom, origin), 0},
+	{(uint16_t)offsetof(PowerNom, scrollFactor), 0},
+	{(uint16_t)offsetof(PowerNom, _point), 0},
+	{(uint16_t)offsetof(PowerNom, _rect), 0},
+	{(uint16_t)offsetof(PowerNom, _flashPoint), 0},
+	{(uint16_t)offsetof(PowerNom, colHullX), 0},
+	{(uint16_t)offsetof(PowerNom, colHullY), 0},
+	{(uint16_t)offsetof(PowerNom, colVector), 0},
+	{(uint16_t)offsetof(PowerNom, colOffsets), 0},
+	{(uint16_t)offsetof(PowerNom, offset), 0},
+	{(uint16_t)offsetof(PowerNom, scale), 0},
+	{(uint16_t)offsetof(PowerNom, blend), 0},
+	{(uint16_t)offsetof(PowerNom, _animations), 0},
+	{(uint16_t)offsetof(PowerNom, _curAnim), 0},
+	{(uint16_t)offsetof(PowerNom, _callback), 1},
+	{(uint16_t)offsetof(PowerNom, _flashRect), 0},
+	{(uint16_t)offsetof(PowerNom, _flashRect2), 0},
+	{(uint16_t)offsetof(PowerNom, _flashPointZero), 0},
+	{(uint16_t)offsetof(PowerNom, _pixels), 0},
+	{(uint16_t)offsetof(PowerNom, _framePixels), 0},
+	{(uint16_t)offsetof(PowerNom, _ct), 0},
+	{(uint16_t)offsetof(PowerNom, _mtx), 0},
+	{(uint16_t)offsetof(PowerNom, _bbb), 0},
+};
 const As3Class PowerNom_class = {
 	"PowerNom", &FlxSprite_class, NULL,
 	.gvt = &PowerNom_gvt,
+	.gcRefs = PowerNom_gcRefs,
+	.gcRefCount = 27,
 };
 
 PowerNom *PowerNom_new(int32_t param1, int32_t param2)
 {
 	if (!PowerNom_inited)
 		PowerNom_static_init();
-	PowerNom *self = as3_alloc_obj(sizeof *self);
+	PowerNom *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PowerNom_class;
 	self->x = NAN;
 	self->y = NAN;

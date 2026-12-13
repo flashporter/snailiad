@@ -50,6 +50,8 @@ static const GameVT Art_Boss4SecondForm_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Boss4SecondForm_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Boss4SecondForm__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Boss4SecondForm__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Boss4SecondForm_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _listeners), 1},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, name), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _mask), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _parent), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, blendMode), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, filters), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _ct), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _layoutDirection), 0},
+};
 const As3Class Art_Boss4SecondForm_class = {
 	"Art_Boss4SecondForm", &BitmapAsset_class, (void *(*)(void))Art_Boss4SecondForm_new,
 	.gvt = &Art_Boss4SecondForm_gvt,
+	.gcRefs = Art_Boss4SecondForm_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Boss4SecondForm *Art_Boss4SecondForm_new(void)
 {
 	if (!Art_Boss4SecondForm_inited)
 		Art_Boss4SecondForm_static_init();
-	Art_Boss4SecondForm *self = as3_alloc_obj(sizeof *self);
+	Art_Boss4SecondForm *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Boss4SecondForm_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

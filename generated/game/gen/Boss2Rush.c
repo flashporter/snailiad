@@ -73,16 +73,53 @@ static const GameVT Boss2Rush_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss2Rush_gcRefs[] = {
+	{(uint16_t)offsetof(Boss2Rush, velocity), 0},
+	{(uint16_t)offsetof(Boss2Rush, acceleration), 0},
+	{(uint16_t)offsetof(Boss2Rush, drag), 0},
+	{(uint16_t)offsetof(Boss2Rush, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss2Rush, origin), 0},
+	{(uint16_t)offsetof(Boss2Rush, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss2Rush, _point), 0},
+	{(uint16_t)offsetof(Boss2Rush, _rect), 0},
+	{(uint16_t)offsetof(Boss2Rush, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss2Rush, colHullX), 0},
+	{(uint16_t)offsetof(Boss2Rush, colHullY), 0},
+	{(uint16_t)offsetof(Boss2Rush, colVector), 0},
+	{(uint16_t)offsetof(Boss2Rush, colOffsets), 0},
+	{(uint16_t)offsetof(Boss2Rush, offset), 0},
+	{(uint16_t)offsetof(Boss2Rush, scale), 0},
+	{(uint16_t)offsetof(Boss2Rush, blend), 0},
+	{(uint16_t)offsetof(Boss2Rush, _animations), 0},
+	{(uint16_t)offsetof(Boss2Rush, _curAnim), 0},
+	{(uint16_t)offsetof(Boss2Rush, _callback), 1},
+	{(uint16_t)offsetof(Boss2Rush, _flashRect), 0},
+	{(uint16_t)offsetof(Boss2Rush, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss2Rush, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss2Rush, _pixels), 0},
+	{(uint16_t)offsetof(Boss2Rush, _framePixels), 0},
+	{(uint16_t)offsetof(Boss2Rush, _ct), 0},
+	{(uint16_t)offsetof(Boss2Rush, _mtx), 0},
+	{(uint16_t)offsetof(Boss2Rush, _bbb), 0},
+	{(uint16_t)offsetof(Boss2Rush, lfoot), 0},
+	{(uint16_t)offsetof(Boss2Rush, rfoot), 0},
+	{(uint16_t)offsetof(Boss2Rush, leye), 0},
+	{(uint16_t)offsetof(Boss2Rush, reye), 0},
+	{(uint16_t)offsetof(Boss2Rush, TIMEOUTS), 0},
+	{(uint16_t)offsetof(Boss2Rush, cannons), 0},
+};
 const As3Class Boss2Rush_class = {
 	"Boss2Rush", &Boss_class, NULL,
 	.gvt = &Boss2Rush_gvt,
+	.gcRefs = Boss2Rush_gcRefs,
+	.gcRefCount = 33,
 };
 
 Boss2Rush *Boss2Rush_new(int32_t param1, int32_t param2)
 {
 	if (!Boss2Rush_inited)
 		Boss2Rush_static_init();
-	Boss2Rush *self = as3_alloc_obj(sizeof *self);
+	Boss2Rush *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss2Rush_class;
 	self->x = NAN;
 	self->y = NAN;

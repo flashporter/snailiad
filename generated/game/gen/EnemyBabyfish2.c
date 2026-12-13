@@ -37,16 +37,47 @@ static const GameVT EnemyBabyfish2_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyBabyfish2_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBabyfish2, velocity), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, drag), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, origin), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _point), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _rect), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, colVector), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, offset), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, scale), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, blend), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _animations), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _callback), 1},
+	{(uint16_t)offsetof(EnemyBabyfish2, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _ct), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBabyfish2, _bbb), 0},
+};
 const As3Class EnemyBabyfish2_class = {
 	"EnemyBabyfish2", &Enemy_class, NULL,
 	.gvt = &EnemyBabyfish2_gvt,
+	.gcRefs = EnemyBabyfish2_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBabyfish2 *EnemyBabyfish2_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyBabyfish2_inited)
 		EnemyBabyfish2_static_init();
-	EnemyBabyfish2 *self = as3_alloc_obj(sizeof *self);
+	EnemyBabyfish2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBabyfish2_class;
 	self->x = NAN;
 	self->y = NAN;

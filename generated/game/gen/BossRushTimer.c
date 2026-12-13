@@ -24,16 +24,49 @@ static const GameVT BossRushTimer_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef BossRushTimer_gcRefs[] = {
+	{(uint16_t)offsetof(BossRushTimer, velocity), 0},
+	{(uint16_t)offsetof(BossRushTimer, acceleration), 0},
+	{(uint16_t)offsetof(BossRushTimer, drag), 0},
+	{(uint16_t)offsetof(BossRushTimer, maxVelocity), 0},
+	{(uint16_t)offsetof(BossRushTimer, origin), 0},
+	{(uint16_t)offsetof(BossRushTimer, scrollFactor), 0},
+	{(uint16_t)offsetof(BossRushTimer, _point), 0},
+	{(uint16_t)offsetof(BossRushTimer, _rect), 0},
+	{(uint16_t)offsetof(BossRushTimer, _flashPoint), 0},
+	{(uint16_t)offsetof(BossRushTimer, colHullX), 0},
+	{(uint16_t)offsetof(BossRushTimer, colHullY), 0},
+	{(uint16_t)offsetof(BossRushTimer, colVector), 0},
+	{(uint16_t)offsetof(BossRushTimer, colOffsets), 0},
+	{(uint16_t)offsetof(BossRushTimer, offset), 0},
+	{(uint16_t)offsetof(BossRushTimer, scale), 0},
+	{(uint16_t)offsetof(BossRushTimer, blend), 0},
+	{(uint16_t)offsetof(BossRushTimer, _animations), 0},
+	{(uint16_t)offsetof(BossRushTimer, _curAnim), 0},
+	{(uint16_t)offsetof(BossRushTimer, _callback), 1},
+	{(uint16_t)offsetof(BossRushTimer, _flashRect), 0},
+	{(uint16_t)offsetof(BossRushTimer, _flashRect2), 0},
+	{(uint16_t)offsetof(BossRushTimer, _flashPointZero), 0},
+	{(uint16_t)offsetof(BossRushTimer, _pixels), 0},
+	{(uint16_t)offsetof(BossRushTimer, _framePixels), 0},
+	{(uint16_t)offsetof(BossRushTimer, _ct), 0},
+	{(uint16_t)offsetof(BossRushTimer, _mtx), 0},
+	{(uint16_t)offsetof(BossRushTimer, _bbb), 0},
+	{(uint16_t)offsetof(BossRushTimer, _tf), 0},
+	{(uint16_t)offsetof(BossRushTimer, now), 0},
+};
 const As3Class BossRushTimer_class = {
 	"BossRushTimer", &FlxText_class, (void *(*)(void))BossRushTimer_new,
 	.gvt = &BossRushTimer_gvt,
+	.gcRefs = BossRushTimer_gcRefs,
+	.gcRefCount = 29,
 };
 
 BossRushTimer *BossRushTimer_new(void)
 {
 	if (!BossRushTimer_inited)
 		BossRushTimer_static_init();
-	BossRushTimer *self = as3_alloc_obj(sizeof *self);
+	BossRushTimer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BossRushTimer_class;
 	self->x = NAN;
 	self->y = NAN;

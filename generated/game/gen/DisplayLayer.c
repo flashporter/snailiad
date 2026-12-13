@@ -13,14 +13,22 @@ static const GameVT DisplayLayer_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef DisplayLayer_gcRefs[] = {
+	{(uint16_t)offsetof(DisplayLayer, _listeners), 1},
+	{(uint16_t)offsetof(DisplayLayer, _dispatchTarget), 1},
+	{(uint16_t)offsetof(DisplayLayer, _depth), 0},
+	{(uint16_t)offsetof(DisplayLayer, _objects), 0},
+};
 const As3Class DisplayLayer_class = {
 	"DisplayLayer", &EventDispatcher_class, (void *(*)(void))DisplayLayer_new,
 	.gvt = &DisplayLayer_gvt,
+	.gcRefs = DisplayLayer_gcRefs,
+	.gcRefCount = 4,
 };
 
 DisplayLayer *DisplayLayer_new(void)
 {
-	DisplayLayer *self = as3_alloc_obj(sizeof *self);
+	DisplayLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DisplayLayer_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayLayer_ctor(self);

@@ -50,6 +50,8 @@ static const GameVT FlxTilemap_ImgAutoAlt_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT FlxTilemap_ImgAutoAlt_gvt = {
 	.DisplayObject_get_filters = (void *)FlxTilemap_ImgAutoAlt__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlxTilemap_ImgAutoAlt__DisplayObject_get_scrollRect,
 };
+static const As3GcRef FlxTilemap_ImgAutoAlt_gcRefs[] = {
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _listeners), 1},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, name), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _mask), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _parent), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, loadedBy), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, blendMode), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, filters), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, scrollRect), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _cacheM), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _ct), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, bitmapData), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, pixelSnapping), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, layoutFeatures), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _layoutDirection), 0},
+};
 const As3Class FlxTilemap_ImgAutoAlt_class = {
 	"FlxTilemap_ImgAutoAlt", &BitmapAsset_class, (void *(*)(void))FlxTilemap_ImgAutoAlt_new,
 	.gvt = &FlxTilemap_ImgAutoAlt_gvt,
+	.gcRefs = FlxTilemap_ImgAutoAlt_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxTilemap_ImgAutoAlt *FlxTilemap_ImgAutoAlt_new(void)
 {
 	if (!FlxTilemap_ImgAutoAlt_inited)
 		FlxTilemap_ImgAutoAlt_static_init();
-	FlxTilemap_ImgAutoAlt *self = as3_alloc_obj(sizeof *self);
+	FlxTilemap_ImgAutoAlt *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxTilemap_ImgAutoAlt_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -6,11 +6,13 @@ const char *FontLookup_EMBEDDED_CFF = "embeddedCFF";
 
 const As3Class FontLookup_class = {
 	"FontLookup", NULL, (void *(*)(void))FontLookup_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FontLookup *FontLookup_new(void)
 {
-	FontLookup *self = as3_alloc_obj(sizeof *self);
+	FontLookup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FontLookup_class;
 	FontLookup_fields((FontLookup *)self);
 	FontLookup_ctor(self);

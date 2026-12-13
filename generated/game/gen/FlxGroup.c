@@ -24,16 +24,36 @@ static const GameVT FlxGroup_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef FlxGroup_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGroup, velocity), 0},
+	{(uint16_t)offsetof(FlxGroup, acceleration), 0},
+	{(uint16_t)offsetof(FlxGroup, drag), 0},
+	{(uint16_t)offsetof(FlxGroup, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxGroup, origin), 0},
+	{(uint16_t)offsetof(FlxGroup, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxGroup, _point), 0},
+	{(uint16_t)offsetof(FlxGroup, _rect), 0},
+	{(uint16_t)offsetof(FlxGroup, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxGroup, colHullX), 0},
+	{(uint16_t)offsetof(FlxGroup, colHullY), 0},
+	{(uint16_t)offsetof(FlxGroup, colVector), 0},
+	{(uint16_t)offsetof(FlxGroup, colOffsets), 0},
+	{(uint16_t)offsetof(FlxGroup, members), 0},
+	{(uint16_t)offsetof(FlxGroup, _last), 0},
+	{(uint16_t)offsetof(FlxGroup, _sortIndex), 0},
+};
 const As3Class FlxGroup_class = {
 	"FlxGroup", &FlxObject_class, (void *(*)(void))FlxGroup_new,
 	.gvt = &FlxGroup_gvt,
+	.gcRefs = FlxGroup_gcRefs,
+	.gcRefCount = 16,
 };
 
 FlxGroup *FlxGroup_new(void)
 {
 	if (!FlxGroup_inited)
 		FlxGroup_static_init();
-	FlxGroup *self = as3_alloc_obj(sizeof *self);
+	FlxGroup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGroup_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -50,6 +50,8 @@ static const GameVT Art_Grass_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Grass_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Grass__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Grass__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Grass_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Grass, _listeners), 1},
+	{(uint16_t)offsetof(Art_Grass, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Grass, name), 0},
+	{(uint16_t)offsetof(Art_Grass, _mask), 0},
+	{(uint16_t)offsetof(Art_Grass, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Grass, _parent), 0},
+	{(uint16_t)offsetof(Art_Grass, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Grass, blendMode), 0},
+	{(uint16_t)offsetof(Art_Grass, filters), 0},
+	{(uint16_t)offsetof(Art_Grass, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Grass, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Grass, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Grass, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Grass, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Grass, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Grass, _ct), 0},
+	{(uint16_t)offsetof(Art_Grass, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Grass, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Grass, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Grass, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Grass, _layoutDirection), 0},
+};
 const As3Class Art_Grass_class = {
 	"Art_Grass", &BitmapAsset_class, (void *(*)(void))Art_Grass_new,
 	.gvt = &Art_Grass_gvt,
+	.gcRefs = Art_Grass_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Grass *Art_Grass_new(void)
 {
 	if (!Art_Grass_inited)
 		Art_Grass_static_init();
-	Art_Grass *self = as3_alloc_obj(sizeof *self);
+	Art_Grass *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Grass_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

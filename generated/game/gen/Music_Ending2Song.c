@@ -13,16 +13,25 @@ static const GameVT Music_Ending2Song_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Music_Ending2Song_gcRefs[] = {
+	{(uint16_t)offsetof(Music_Ending2Song, _listeners), 1},
+	{(uint16_t)offsetof(Music_Ending2Song, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Music_Ending2Song, _pcm), 0},
+	{(uint16_t)offsetof(Music_Ending2Song, url), 0},
+	{(uint16_t)offsetof(Music_Ending2Song, id3), 1},
+};
 const As3Class Music_Ending2Song_class = {
 	"Music_Ending2Song", &SoundAsset_class, (void *(*)(void))Music_Ending2Song_new,
 	.gvt = &Music_Ending2Song_gvt,
+	.gcRefs = Music_Ending2Song_gcRefs,
+	.gcRefCount = 5,
 };
 
 Music_Ending2Song *Music_Ending2Song_new(void)
 {
 	if (!Music_Ending2Song_inited)
 		Music_Ending2Song_static_init();
-	Music_Ending2Song *self = as3_alloc_obj(sizeof *self);
+	Music_Ending2Song *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Music_Ending2Song_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

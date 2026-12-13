@@ -3,15 +3,22 @@
 
 const void *ColorBurnShader_ShaderClass_;
 
+static const As3GcRef ColorBurnShader_gcRefs[] = {
+	{(uint16_t)offsetof(ColorBurnShader, data), 0},
+	{(uint16_t)offsetof(ColorBurnShader, precisionHint), 0},
+	{(uint16_t)offsetof(ColorBurnShader, _byteCode), 0},
+};
 const As3Class ColorBurnShader_class = {
 	"ColorBurnShader", &Shader_class, (void *(*)(void))ColorBurnShader_new,
+	.gcRefs = ColorBurnShader_gcRefs,
+	.gcRefCount = 3,
 };
 
 ColorBurnShader *ColorBurnShader_new(void)
 {
 	if (!ColorBurnShader_inited)
 		ColorBurnShader_static_init();
-	ColorBurnShader *self = as3_alloc_obj(sizeof *self);
+	ColorBurnShader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ColorBurnShader_class;
 	Shader_fields((Shader *)self);
 	ColorBurnShader_ctor(self);

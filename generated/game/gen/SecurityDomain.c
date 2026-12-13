@@ -3,13 +3,18 @@
 
 SecurityDomain *SecurityDomain__current;
 
+static const As3GcRef SecurityDomain_gcRefs[] = {
+	{(uint16_t)offsetof(SecurityDomain, domainID), 0},
+};
 const As3Class SecurityDomain_class = {
 	"SecurityDomain", NULL, (void *(*)(void))SecurityDomain_new,
+	.gcRefs = SecurityDomain_gcRefs,
+	.gcRefCount = 1,
 };
 
 SecurityDomain *SecurityDomain_new(void)
 {
-	SecurityDomain *self = as3_alloc_obj(sizeof *self);
+	SecurityDomain *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SecurityDomain_class;
 	SecurityDomain_fields((SecurityDomain *)self);
 	SecurityDomain_ctor(self);

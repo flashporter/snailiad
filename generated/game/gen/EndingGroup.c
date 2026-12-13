@@ -21,16 +21,38 @@ static const GameVT EndingGroup_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef EndingGroup_gcRefs[] = {
+	{(uint16_t)offsetof(EndingGroup, velocity), 0},
+	{(uint16_t)offsetof(EndingGroup, acceleration), 0},
+	{(uint16_t)offsetof(EndingGroup, drag), 0},
+	{(uint16_t)offsetof(EndingGroup, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingGroup, origin), 0},
+	{(uint16_t)offsetof(EndingGroup, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingGroup, _point), 0},
+	{(uint16_t)offsetof(EndingGroup, _rect), 0},
+	{(uint16_t)offsetof(EndingGroup, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingGroup, colHullX), 0},
+	{(uint16_t)offsetof(EndingGroup, colHullY), 0},
+	{(uint16_t)offsetof(EndingGroup, colVector), 0},
+	{(uint16_t)offsetof(EndingGroup, colOffsets), 0},
+	{(uint16_t)offsetof(EndingGroup, members), 0},
+	{(uint16_t)offsetof(EndingGroup, _last), 0},
+	{(uint16_t)offsetof(EndingGroup, _sortIndex), 0},
+	{(uint16_t)offsetof(EndingGroup, picture), 0},
+	{(uint16_t)offsetof(EndingGroup, bg), 0},
+};
 const As3Class EndingGroup_class = {
 	"EndingGroup", &FlxGroup_class, NULL,
 	.gvt = &EndingGroup_gvt,
+	.gcRefs = EndingGroup_gcRefs,
+	.gcRefCount = 18,
 };
 
 EndingGroup *EndingGroup_new(int32_t param1)
 {
 	if (!EndingGroup_inited)
 		EndingGroup_static_init();
-	EndingGroup *self = as3_alloc_obj(sizeof *self);
+	EndingGroup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingGroup_class;
 	self->x = NAN;
 	self->y = NAN;

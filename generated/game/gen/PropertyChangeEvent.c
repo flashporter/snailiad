@@ -7,14 +7,26 @@ const char *PropertyChangeEvent_PROPERTY_CHANGE = "propertyChange";
 static const GameVT PropertyChangeEvent_gvt = {
 	.Event_clone = (void *)PropertyChangeEvent_clone,
 };
+static const As3GcRef PropertyChangeEvent_gcRefs[] = {
+	{(uint16_t)offsetof(PropertyChangeEvent, type), 0},
+	{(uint16_t)offsetof(PropertyChangeEvent, target), 1},
+	{(uint16_t)offsetof(PropertyChangeEvent, currentTarget), 1},
+	{(uint16_t)offsetof(PropertyChangeEvent, kind), 0},
+	{(uint16_t)offsetof(PropertyChangeEvent, newValue), 1},
+	{(uint16_t)offsetof(PropertyChangeEvent, oldValue), 1},
+	{(uint16_t)offsetof(PropertyChangeEvent, property), 1},
+	{(uint16_t)offsetof(PropertyChangeEvent, source), 1},
+};
 const As3Class PropertyChangeEvent_class = {
 	"PropertyChangeEvent", &Event_class, NULL,
 	.gvt = &PropertyChangeEvent_gvt,
+	.gcRefs = PropertyChangeEvent_gcRefs,
+	.gcRefCount = 8,
 };
 
 PropertyChangeEvent *PropertyChangeEvent_new(const char *param1, bool param2, bool param3, const char *param4, Any param5, Any param6, Any param7, Any param8)
 {
-	PropertyChangeEvent *self = as3_alloc_obj(sizeof *self);
+	PropertyChangeEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PropertyChangeEvent_class;
 	Event_fields((Event *)self);
 	AS3_STORE_WB_ANY(self->newValue, ANY_NULL);

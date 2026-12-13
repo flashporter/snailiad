@@ -6,14 +6,22 @@ const char *AddRemoveEffectTargetFilter_VERSION = "4.1.0.16076";
 static const GameVT AddRemoveEffectTargetFilter_gvt = {
 	.EffectTargetFilter_defaultFilterFunction = (void *)AddRemoveEffectTargetFilter_defaultFilterFunction,
 };
+static const As3GcRef AddRemoveEffectTargetFilter_gcRefs[] = {
+	{(uint16_t)offsetof(AddRemoveEffectTargetFilter, filterFunction), 1},
+	{(uint16_t)offsetof(AddRemoveEffectTargetFilter, filterProperties), 0},
+	{(uint16_t)offsetof(AddRemoveEffectTargetFilter, filterStyles), 0},
+	{(uint16_t)offsetof(AddRemoveEffectTargetFilter, requiredSemantics), 1},
+};
 const As3Class AddRemoveEffectTargetFilter_class = {
 	"AddRemoveEffectTargetFilter", &EffectTargetFilter_class, (void *(*)(void))AddRemoveEffectTargetFilter_new,
 	.gvt = &AddRemoveEffectTargetFilter_gvt,
+	.gcRefs = AddRemoveEffectTargetFilter_gcRefs,
+	.gcRefCount = 4,
 };
 
 AddRemoveEffectTargetFilter *AddRemoveEffectTargetFilter_new(void)
 {
-	AddRemoveEffectTargetFilter *self = as3_alloc_obj(sizeof *self);
+	AddRemoveEffectTargetFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AddRemoveEffectTargetFilter_class;
 	AS3_STORE_WB_ANY(self->filterFunction, ANY_NULL);
 	AS3_STORE_WB_ANY(self->requiredSemantics, any_obj(NULL));

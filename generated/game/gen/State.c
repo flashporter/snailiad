@@ -15,14 +15,24 @@ static const GameVT State_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef State_gcRefs[] = {
+	{(uint16_t)offsetof(State, _listeners), 1},
+	{(uint16_t)offsetof(State, _dispatchTarget), 1},
+	{(uint16_t)offsetof(State, basedOn), 0},
+	{(uint16_t)offsetof(State, name), 0},
+	{(uint16_t)offsetof(State, overrides), 0},
+	{(uint16_t)offsetof(State, stateGroups), 0},
+};
 const As3Class State_class = {
 	"State", &EventDispatcher_class, NULL,
 	.gvt = &State_gvt,
+	.gcRefs = State_gcRefs,
+	.gcRefCount = 6,
 };
 
 State *State_new(Any param1)
 {
-	State *self = as3_alloc_obj(sizeof *self);
+	State *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &State_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->initialized = false;

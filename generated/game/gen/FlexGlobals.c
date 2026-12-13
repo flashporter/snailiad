@@ -5,11 +5,13 @@ Any FlexGlobals_topLevelApplication = {.tag = ANY_T_NULL};
 
 const As3Class FlexGlobals_class = {
 	"FlexGlobals", NULL, (void *(*)(void))FlexGlobals_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FlexGlobals *FlexGlobals_new(void)
 {
-	FlexGlobals *self = as3_alloc_obj(sizeof *self);
+	FlexGlobals *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlexGlobals_class;
 	FlexGlobals_ctor(self);
 	return self;

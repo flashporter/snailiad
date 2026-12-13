@@ -8,11 +8,13 @@ int32_t CursorManagerPriority_LOW = 3;
 
 const As3Class CursorManagerPriority_class = {
 	"CursorManagerPriority", NULL, (void *(*)(void))CursorManagerPriority_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 CursorManagerPriority *CursorManagerPriority_new(void)
 {
-	CursorManagerPriority *self = as3_alloc_obj(sizeof *self);
+	CursorManagerPriority *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CursorManagerPriority_class;
 	CursorManagerPriority_ctor(self);
 	return self;

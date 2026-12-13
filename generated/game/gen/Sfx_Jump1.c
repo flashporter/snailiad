@@ -13,16 +13,25 @@ static const GameVT Sfx_Jump1_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_Jump1_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_Jump1, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_Jump1, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_Jump1, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_Jump1, url), 0},
+	{(uint16_t)offsetof(Sfx_Jump1, id3), 1},
+};
 const As3Class Sfx_Jump1_class = {
 	"Sfx_Jump1", &SoundAsset_class, (void *(*)(void))Sfx_Jump1_new,
 	.gvt = &Sfx_Jump1_gvt,
+	.gcRefs = Sfx_Jump1_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_Jump1 *Sfx_Jump1_new(void)
 {
 	if (!Sfx_Jump1_inited)
 		Sfx_Jump1_static_init();
-	Sfx_Jump1 *self = as3_alloc_obj(sizeof *self);
+	Sfx_Jump1 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_Jump1_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -29,16 +29,47 @@ static const GameVT HelixHud_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef HelixHud_gcRefs[] = {
+	{(uint16_t)offsetof(HelixHud, velocity), 0},
+	{(uint16_t)offsetof(HelixHud, acceleration), 0},
+	{(uint16_t)offsetof(HelixHud, drag), 0},
+	{(uint16_t)offsetof(HelixHud, maxVelocity), 0},
+	{(uint16_t)offsetof(HelixHud, origin), 0},
+	{(uint16_t)offsetof(HelixHud, scrollFactor), 0},
+	{(uint16_t)offsetof(HelixHud, _point), 0},
+	{(uint16_t)offsetof(HelixHud, _rect), 0},
+	{(uint16_t)offsetof(HelixHud, _flashPoint), 0},
+	{(uint16_t)offsetof(HelixHud, colHullX), 0},
+	{(uint16_t)offsetof(HelixHud, colHullY), 0},
+	{(uint16_t)offsetof(HelixHud, colVector), 0},
+	{(uint16_t)offsetof(HelixHud, colOffsets), 0},
+	{(uint16_t)offsetof(HelixHud, offset), 0},
+	{(uint16_t)offsetof(HelixHud, scale), 0},
+	{(uint16_t)offsetof(HelixHud, blend), 0},
+	{(uint16_t)offsetof(HelixHud, _animations), 0},
+	{(uint16_t)offsetof(HelixHud, _curAnim), 0},
+	{(uint16_t)offsetof(HelixHud, _callback), 1},
+	{(uint16_t)offsetof(HelixHud, _flashRect), 0},
+	{(uint16_t)offsetof(HelixHud, _flashRect2), 0},
+	{(uint16_t)offsetof(HelixHud, _flashPointZero), 0},
+	{(uint16_t)offsetof(HelixHud, _pixels), 0},
+	{(uint16_t)offsetof(HelixHud, _framePixels), 0},
+	{(uint16_t)offsetof(HelixHud, _ct), 0},
+	{(uint16_t)offsetof(HelixHud, _mtx), 0},
+	{(uint16_t)offsetof(HelixHud, _bbb), 0},
+};
 const As3Class HelixHud_class = {
 	"HelixHud", &FlxSprite_class, NULL,
 	.gvt = &HelixHud_gvt,
+	.gcRefs = HelixHud_gcRefs,
+	.gcRefCount = 27,
 };
 
 HelixHud *HelixHud_new(int32_t param1, int32_t param2)
 {
 	if (!HelixHud_inited)
 		HelixHud_static_init();
-	HelixHud *self = as3_alloc_obj(sizeof *self);
+	HelixHud *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HelixHud_class;
 	self->x = NAN;
 	self->y = NAN;

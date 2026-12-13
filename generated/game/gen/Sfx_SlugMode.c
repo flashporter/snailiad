@@ -13,16 +13,25 @@ static const GameVT Sfx_SlugMode_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_SlugMode_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_SlugMode, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_SlugMode, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_SlugMode, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_SlugMode, url), 0},
+	{(uint16_t)offsetof(Sfx_SlugMode, id3), 1},
+};
 const As3Class Sfx_SlugMode_class = {
 	"Sfx_SlugMode", &SoundAsset_class, (void *(*)(void))Sfx_SlugMode_new,
 	.gvt = &Sfx_SlugMode_gvt,
+	.gcRefs = Sfx_SlugMode_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_SlugMode *Sfx_SlugMode_new(void)
 {
 	if (!Sfx_SlugMode_inited)
 		Sfx_SlugMode_static_init();
-	Sfx_SlugMode *self = as3_alloc_obj(sizeof *self);
+	Sfx_SlugMode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_SlugMode_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

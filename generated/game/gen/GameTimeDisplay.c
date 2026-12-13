@@ -24,16 +24,48 @@ static const GameVT GameTimeDisplay_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef GameTimeDisplay_gcRefs[] = {
+	{(uint16_t)offsetof(GameTimeDisplay, velocity), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, acceleration), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, drag), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, maxVelocity), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, origin), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, scrollFactor), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _point), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _rect), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _flashPoint), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, colHullX), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, colHullY), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, colVector), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, colOffsets), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, offset), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, scale), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, blend), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _animations), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _curAnim), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _callback), 1},
+	{(uint16_t)offsetof(GameTimeDisplay, _flashRect), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _flashRect2), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _flashPointZero), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _pixels), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _framePixels), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _ct), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _mtx), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _bbb), 0},
+	{(uint16_t)offsetof(GameTimeDisplay, _tf), 0},
+};
 const As3Class GameTimeDisplay_class = {
 	"GameTimeDisplay", &FlxText_class, (void *(*)(void))GameTimeDisplay_new,
 	.gvt = &GameTimeDisplay_gvt,
+	.gcRefs = GameTimeDisplay_gcRefs,
+	.gcRefCount = 28,
 };
 
 GameTimeDisplay *GameTimeDisplay_new(void)
 {
 	if (!GameTimeDisplay_inited)
 		GameTimeDisplay_static_init();
-	GameTimeDisplay *self = as3_alloc_obj(sizeof *self);
+	GameTimeDisplay *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GameTimeDisplay_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -13,16 +13,25 @@ static const GameVT Music_Area1Song_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Music_Area1Song_gcRefs[] = {
+	{(uint16_t)offsetof(Music_Area1Song, _listeners), 1},
+	{(uint16_t)offsetof(Music_Area1Song, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Music_Area1Song, _pcm), 0},
+	{(uint16_t)offsetof(Music_Area1Song, url), 0},
+	{(uint16_t)offsetof(Music_Area1Song, id3), 1},
+};
 const As3Class Music_Area1Song_class = {
 	"Music_Area1Song", &SoundAsset_class, (void *(*)(void))Music_Area1Song_new,
 	.gvt = &Music_Area1Song_gvt,
+	.gcRefs = Music_Area1Song_gcRefs,
+	.gcRefCount = 5,
 };
 
 Music_Area1Song *Music_Area1Song_new(void)
 {
 	if (!Music_Area1Song_inited)
 		Music_Area1Song_static_init();
-	Music_Area1Song *self = as3_alloc_obj(sizeof *self);
+	Music_Area1Song *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Music_Area1Song_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -29,16 +29,47 @@ static const GameVT MainMenuCursor_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef MainMenuCursor_gcRefs[] = {
+	{(uint16_t)offsetof(MainMenuCursor, velocity), 0},
+	{(uint16_t)offsetof(MainMenuCursor, acceleration), 0},
+	{(uint16_t)offsetof(MainMenuCursor, drag), 0},
+	{(uint16_t)offsetof(MainMenuCursor, maxVelocity), 0},
+	{(uint16_t)offsetof(MainMenuCursor, origin), 0},
+	{(uint16_t)offsetof(MainMenuCursor, scrollFactor), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _point), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _rect), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _flashPoint), 0},
+	{(uint16_t)offsetof(MainMenuCursor, colHullX), 0},
+	{(uint16_t)offsetof(MainMenuCursor, colHullY), 0},
+	{(uint16_t)offsetof(MainMenuCursor, colVector), 0},
+	{(uint16_t)offsetof(MainMenuCursor, colOffsets), 0},
+	{(uint16_t)offsetof(MainMenuCursor, offset), 0},
+	{(uint16_t)offsetof(MainMenuCursor, scale), 0},
+	{(uint16_t)offsetof(MainMenuCursor, blend), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _animations), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _curAnim), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _callback), 1},
+	{(uint16_t)offsetof(MainMenuCursor, _flashRect), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _flashRect2), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _flashPointZero), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _pixels), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _framePixels), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _ct), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _mtx), 0},
+	{(uint16_t)offsetof(MainMenuCursor, _bbb), 0},
+};
 const As3Class MainMenuCursor_class = {
 	"MainMenuCursor", &FlxSprite_class, (void *(*)(void))MainMenuCursor_new,
 	.gvt = &MainMenuCursor_gvt,
+	.gcRefs = MainMenuCursor_gcRefs,
+	.gcRefCount = 27,
 };
 
 MainMenuCursor *MainMenuCursor_new(void)
 {
 	if (!MainMenuCursor_inited)
 		MainMenuCursor_static_init();
-	MainMenuCursor *self = as3_alloc_obj(sizeof *self);
+	MainMenuCursor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MainMenuCursor_class;
 	self->x = NAN;
 	self->y = NAN;

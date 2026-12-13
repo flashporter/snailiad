@@ -28,16 +28,47 @@ static const GameVT EndingMoonSnail_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef EndingMoonSnail_gcRefs[] = {
+	{(uint16_t)offsetof(EndingMoonSnail, velocity), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, acceleration), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, drag), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, origin), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _point), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _rect), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, colHullX), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, colHullY), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, colVector), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, colOffsets), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, offset), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, scale), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, blend), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _animations), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _curAnim), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _callback), 1},
+	{(uint16_t)offsetof(EndingMoonSnail, _flashRect), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _flashRect2), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _flashPointZero), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _pixels), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _framePixels), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _ct), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _mtx), 0},
+	{(uint16_t)offsetof(EndingMoonSnail, _bbb), 0},
+};
 const As3Class EndingMoonSnail_class = {
 	"EndingMoonSnail", &FlxSprite_class, NULL,
 	.gvt = &EndingMoonSnail_gvt,
+	.gcRefs = EndingMoonSnail_gcRefs,
+	.gcRefCount = 27,
 };
 
 EndingMoonSnail *EndingMoonSnail_new(int32_t param1, int32_t param2, int32_t param3)
 {
 	if (!EndingMoonSnail_inited)
 		EndingMoonSnail_static_init();
-	EndingMoonSnail *self = as3_alloc_obj(sizeof *self);
+	EndingMoonSnail *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingMoonSnail_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -69,16 +69,53 @@ static const GameVT Boss2_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss2_gcRefs[] = {
+	{(uint16_t)offsetof(Boss2, velocity), 0},
+	{(uint16_t)offsetof(Boss2, acceleration), 0},
+	{(uint16_t)offsetof(Boss2, drag), 0},
+	{(uint16_t)offsetof(Boss2, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss2, origin), 0},
+	{(uint16_t)offsetof(Boss2, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss2, _point), 0},
+	{(uint16_t)offsetof(Boss2, _rect), 0},
+	{(uint16_t)offsetof(Boss2, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss2, colHullX), 0},
+	{(uint16_t)offsetof(Boss2, colHullY), 0},
+	{(uint16_t)offsetof(Boss2, colVector), 0},
+	{(uint16_t)offsetof(Boss2, colOffsets), 0},
+	{(uint16_t)offsetof(Boss2, offset), 0},
+	{(uint16_t)offsetof(Boss2, scale), 0},
+	{(uint16_t)offsetof(Boss2, blend), 0},
+	{(uint16_t)offsetof(Boss2, _animations), 0},
+	{(uint16_t)offsetof(Boss2, _curAnim), 0},
+	{(uint16_t)offsetof(Boss2, _callback), 1},
+	{(uint16_t)offsetof(Boss2, _flashRect), 0},
+	{(uint16_t)offsetof(Boss2, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss2, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss2, _pixels), 0},
+	{(uint16_t)offsetof(Boss2, _framePixels), 0},
+	{(uint16_t)offsetof(Boss2, _ct), 0},
+	{(uint16_t)offsetof(Boss2, _mtx), 0},
+	{(uint16_t)offsetof(Boss2, _bbb), 0},
+	{(uint16_t)offsetof(Boss2, lfoot), 0},
+	{(uint16_t)offsetof(Boss2, rfoot), 0},
+	{(uint16_t)offsetof(Boss2, leye), 0},
+	{(uint16_t)offsetof(Boss2, reye), 0},
+	{(uint16_t)offsetof(Boss2, TIMEOUTS), 0},
+	{(uint16_t)offsetof(Boss2, cannons), 0},
+};
 const As3Class Boss2_class = {
 	"Boss2", &Boss_class, NULL,
 	.gvt = &Boss2_gvt,
+	.gcRefs = Boss2_gcRefs,
+	.gcRefCount = 33,
 };
 
 Boss2 *Boss2_new(int32_t param1, int32_t param2)
 {
 	if (!Boss2_inited)
 		Boss2_static_init();
-	Boss2 *self = as3_alloc_obj(sizeof *self);
+	Boss2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss2_class;
 	self->x = NAN;
 	self->y = NAN;

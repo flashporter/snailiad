@@ -33,16 +33,47 @@ static const GameVT Boss2Foot_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss2Foot_gcRefs[] = {
+	{(uint16_t)offsetof(Boss2Foot, velocity), 0},
+	{(uint16_t)offsetof(Boss2Foot, acceleration), 0},
+	{(uint16_t)offsetof(Boss2Foot, drag), 0},
+	{(uint16_t)offsetof(Boss2Foot, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss2Foot, origin), 0},
+	{(uint16_t)offsetof(Boss2Foot, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss2Foot, _point), 0},
+	{(uint16_t)offsetof(Boss2Foot, _rect), 0},
+	{(uint16_t)offsetof(Boss2Foot, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss2Foot, colHullX), 0},
+	{(uint16_t)offsetof(Boss2Foot, colHullY), 0},
+	{(uint16_t)offsetof(Boss2Foot, colVector), 0},
+	{(uint16_t)offsetof(Boss2Foot, colOffsets), 0},
+	{(uint16_t)offsetof(Boss2Foot, offset), 0},
+	{(uint16_t)offsetof(Boss2Foot, scale), 0},
+	{(uint16_t)offsetof(Boss2Foot, blend), 0},
+	{(uint16_t)offsetof(Boss2Foot, _animations), 0},
+	{(uint16_t)offsetof(Boss2Foot, _curAnim), 0},
+	{(uint16_t)offsetof(Boss2Foot, _callback), 1},
+	{(uint16_t)offsetof(Boss2Foot, _flashRect), 0},
+	{(uint16_t)offsetof(Boss2Foot, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss2Foot, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss2Foot, _pixels), 0},
+	{(uint16_t)offsetof(Boss2Foot, _framePixels), 0},
+	{(uint16_t)offsetof(Boss2Foot, _ct), 0},
+	{(uint16_t)offsetof(Boss2Foot, _mtx), 0},
+	{(uint16_t)offsetof(Boss2Foot, _bbb), 0},
+};
 const As3Class Boss2Foot_class = {
 	"Boss2Foot", &Enemy_class, NULL,
 	.gvt = &Boss2Foot_gvt,
+	.gcRefs = Boss2Foot_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss2Foot *Boss2Foot_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!Boss2Foot_inited)
 		Boss2Foot_static_init();
-	Boss2Foot *self = as3_alloc_obj(sizeof *self);
+	Boss2Foot *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss2Foot_class;
 	self->x = NAN;
 	self->y = NAN;

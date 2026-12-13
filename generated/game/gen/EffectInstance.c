@@ -68,14 +68,27 @@ static const GameVT EffectInstance_gvt = {
 	.IEffectInstance_finishEffect = (void *)EffectInstance_finishEffect,
 	.IEffectInstance_finishRepeat = (void *)EffectInstance_finishRepeat,
 };
+static const As3GcRef EffectInstance_gcRefs[] = {
+	{(uint16_t)offsetof(EffectInstance, _listeners), 1},
+	{(uint16_t)offsetof(EffectInstance, _dispatchTarget), 1},
+	{(uint16_t)offsetof(EffectInstance, delayTimer), 0},
+	{(uint16_t)offsetof(EffectInstance, parentCompositeEffectInstance), 0},
+	{(uint16_t)offsetof(EffectInstance, _effect), 0},
+	{(uint16_t)offsetof(EffectInstance, _effectTargetHost), 0},
+	{(uint16_t)offsetof(EffectInstance, _propertyChanges), 0},
+	{(uint16_t)offsetof(EffectInstance, _target), 1},
+	{(uint16_t)offsetof(EffectInstance, _triggerEvent), 0},
+};
 const As3Class EffectInstance_class = {
 	"EffectInstance", &EventDispatcher_class, NULL,
 	.gvt = &EffectInstance_gvt,
+	.gcRefs = EffectInstance_gcRefs,
+	.gcRefCount = 9,
 };
 
 EffectInstance *EffectInstance_new(Any param1)
 {
-	EffectInstance *self = as3_alloc_obj(sizeof *self);
+	EffectInstance *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EffectInstance_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->delayStartTime = 0;

@@ -50,6 +50,8 @@ static const GameVT Art_Snow_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Snow_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Snow__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Snow__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Snow_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Snow, _listeners), 1},
+	{(uint16_t)offsetof(Art_Snow, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Snow, name), 0},
+	{(uint16_t)offsetof(Art_Snow, _mask), 0},
+	{(uint16_t)offsetof(Art_Snow, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Snow, _parent), 0},
+	{(uint16_t)offsetof(Art_Snow, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Snow, blendMode), 0},
+	{(uint16_t)offsetof(Art_Snow, filters), 0},
+	{(uint16_t)offsetof(Art_Snow, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Snow, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Snow, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Snow, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Snow, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Snow, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Snow, _ct), 0},
+	{(uint16_t)offsetof(Art_Snow, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Snow, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Snow, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Snow, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Snow, _layoutDirection), 0},
+};
 const As3Class Art_Snow_class = {
 	"Art_Snow", &BitmapAsset_class, (void *(*)(void))Art_Snow_new,
 	.gvt = &Art_Snow_gvt,
+	.gcRefs = Art_Snow_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Snow *Art_Snow_new(void)
 {
 	if (!Art_Snow_inited)
 		Art_Snow_static_init();
-	Art_Snow *self = as3_alloc_obj(sizeof *self);
+	Art_Snow *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Snow_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

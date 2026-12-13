@@ -1221,13 +1221,15 @@ As3List *Cipher_cipherBytes;
 
 const As3Class Cipher_class = {
 	"Cipher", NULL, (void *(*)(void))Cipher_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Cipher *Cipher_new(void)
 {
 	if (!Cipher_inited)
 		Cipher_static_init();
-	Cipher *self = as3_alloc_obj(sizeof *self);
+	Cipher *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Cipher_class;
 	Cipher_ctor(self);
 	return self;

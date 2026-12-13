@@ -30,16 +30,47 @@ static const GameVT Item_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Item_gcRefs[] = {
+	{(uint16_t)offsetof(Item, velocity), 0},
+	{(uint16_t)offsetof(Item, acceleration), 0},
+	{(uint16_t)offsetof(Item, drag), 0},
+	{(uint16_t)offsetof(Item, maxVelocity), 0},
+	{(uint16_t)offsetof(Item, origin), 0},
+	{(uint16_t)offsetof(Item, scrollFactor), 0},
+	{(uint16_t)offsetof(Item, _point), 0},
+	{(uint16_t)offsetof(Item, _rect), 0},
+	{(uint16_t)offsetof(Item, _flashPoint), 0},
+	{(uint16_t)offsetof(Item, colHullX), 0},
+	{(uint16_t)offsetof(Item, colHullY), 0},
+	{(uint16_t)offsetof(Item, colVector), 0},
+	{(uint16_t)offsetof(Item, colOffsets), 0},
+	{(uint16_t)offsetof(Item, offset), 0},
+	{(uint16_t)offsetof(Item, scale), 0},
+	{(uint16_t)offsetof(Item, blend), 0},
+	{(uint16_t)offsetof(Item, _animations), 0},
+	{(uint16_t)offsetof(Item, _curAnim), 0},
+	{(uint16_t)offsetof(Item, _callback), 1},
+	{(uint16_t)offsetof(Item, _flashRect), 0},
+	{(uint16_t)offsetof(Item, _flashRect2), 0},
+	{(uint16_t)offsetof(Item, _flashPointZero), 0},
+	{(uint16_t)offsetof(Item, _pixels), 0},
+	{(uint16_t)offsetof(Item, _framePixels), 0},
+	{(uint16_t)offsetof(Item, _ct), 0},
+	{(uint16_t)offsetof(Item, _mtx), 0},
+	{(uint16_t)offsetof(Item, _bbb), 0},
+};
 const As3Class Item_class = {
 	"Item", &FlxSprite_class, NULL,
 	.gvt = &Item_gvt,
+	.gcRefs = Item_gcRefs,
+	.gcRefCount = 27,
 };
 
 Item *Item_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!Item_inited)
 		Item_static_init();
-	Item *self = as3_alloc_obj(sizeof *self);
+	Item *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Item_class;
 	self->x = NAN;
 	self->y = NAN;

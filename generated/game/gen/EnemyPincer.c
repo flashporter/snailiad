@@ -40,16 +40,47 @@ static const GameVT EnemyPincer_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyPincer_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyPincer, velocity), 0},
+	{(uint16_t)offsetof(EnemyPincer, acceleration), 0},
+	{(uint16_t)offsetof(EnemyPincer, drag), 0},
+	{(uint16_t)offsetof(EnemyPincer, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyPincer, origin), 0},
+	{(uint16_t)offsetof(EnemyPincer, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyPincer, _point), 0},
+	{(uint16_t)offsetof(EnemyPincer, _rect), 0},
+	{(uint16_t)offsetof(EnemyPincer, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyPincer, colHullX), 0},
+	{(uint16_t)offsetof(EnemyPincer, colHullY), 0},
+	{(uint16_t)offsetof(EnemyPincer, colVector), 0},
+	{(uint16_t)offsetof(EnemyPincer, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyPincer, offset), 0},
+	{(uint16_t)offsetof(EnemyPincer, scale), 0},
+	{(uint16_t)offsetof(EnemyPincer, blend), 0},
+	{(uint16_t)offsetof(EnemyPincer, _animations), 0},
+	{(uint16_t)offsetof(EnemyPincer, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyPincer, _callback), 1},
+	{(uint16_t)offsetof(EnemyPincer, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyPincer, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyPincer, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyPincer, _pixels), 0},
+	{(uint16_t)offsetof(EnemyPincer, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyPincer, _ct), 0},
+	{(uint16_t)offsetof(EnemyPincer, _mtx), 0},
+	{(uint16_t)offsetof(EnemyPincer, _bbb), 0},
+};
 const As3Class EnemyPincer_class = {
 	"EnemyPincer", &Enemy_class, NULL,
 	.gvt = &EnemyPincer_gvt,
+	.gcRefs = EnemyPincer_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyPincer *EnemyPincer_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyPincer_inited)
 		EnemyPincer_static_init();
-	EnemyPincer *self = as3_alloc_obj(sizeof *self);
+	EnemyPincer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyPincer_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -44,16 +44,47 @@ static const GameVT EnemySeahorse_gvt = {
 	.Enemy_triggerAi3 = (void *)EnemySeahorse_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemySeahorse_gcRefs[] = {
+	{(uint16_t)offsetof(EnemySeahorse, velocity), 0},
+	{(uint16_t)offsetof(EnemySeahorse, acceleration), 0},
+	{(uint16_t)offsetof(EnemySeahorse, drag), 0},
+	{(uint16_t)offsetof(EnemySeahorse, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemySeahorse, origin), 0},
+	{(uint16_t)offsetof(EnemySeahorse, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _point), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _rect), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemySeahorse, colHullX), 0},
+	{(uint16_t)offsetof(EnemySeahorse, colHullY), 0},
+	{(uint16_t)offsetof(EnemySeahorse, colVector), 0},
+	{(uint16_t)offsetof(EnemySeahorse, colOffsets), 0},
+	{(uint16_t)offsetof(EnemySeahorse, offset), 0},
+	{(uint16_t)offsetof(EnemySeahorse, scale), 0},
+	{(uint16_t)offsetof(EnemySeahorse, blend), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _animations), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _curAnim), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _callback), 1},
+	{(uint16_t)offsetof(EnemySeahorse, _flashRect), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _pixels), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _framePixels), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _ct), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _mtx), 0},
+	{(uint16_t)offsetof(EnemySeahorse, _bbb), 0},
+};
 const As3Class EnemySeahorse_class = {
 	"EnemySeahorse", &Enemy_class, NULL,
 	.gvt = &EnemySeahorse_gvt,
+	.gcRefs = EnemySeahorse_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemySeahorse *EnemySeahorse_new(int32_t param1, int32_t param2)
 {
 	if (!EnemySeahorse_inited)
 		EnemySeahorse_static_init();
-	EnemySeahorse *self = as3_alloc_obj(sizeof *self);
+	EnemySeahorse *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemySeahorse_class;
 	self->x = NAN;
 	self->y = NAN;

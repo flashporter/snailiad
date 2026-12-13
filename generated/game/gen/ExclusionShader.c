@@ -3,15 +3,22 @@
 
 const void *ExclusionShader_ShaderClass_;
 
+static const As3GcRef ExclusionShader_gcRefs[] = {
+	{(uint16_t)offsetof(ExclusionShader, data), 0},
+	{(uint16_t)offsetof(ExclusionShader, precisionHint), 0},
+	{(uint16_t)offsetof(ExclusionShader, _byteCode), 0},
+};
 const As3Class ExclusionShader_class = {
 	"ExclusionShader", &Shader_class, (void *(*)(void))ExclusionShader_new,
+	.gcRefs = ExclusionShader_gcRefs,
+	.gcRefCount = 3,
 };
 
 ExclusionShader *ExclusionShader_new(void)
 {
 	if (!ExclusionShader_inited)
 		ExclusionShader_static_init();
-	ExclusionShader *self = as3_alloc_obj(sizeof *self);
+	ExclusionShader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExclusionShader_class;
 	Shader_fields((Shader *)self);
 	ExclusionShader_ctor(self);

@@ -25,16 +25,37 @@ static const GameVT EndingCredits_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef EndingCredits_gcRefs[] = {
+	{(uint16_t)offsetof(EndingCredits, velocity), 0},
+	{(uint16_t)offsetof(EndingCredits, acceleration), 0},
+	{(uint16_t)offsetof(EndingCredits, drag), 0},
+	{(uint16_t)offsetof(EndingCredits, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingCredits, origin), 0},
+	{(uint16_t)offsetof(EndingCredits, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingCredits, _point), 0},
+	{(uint16_t)offsetof(EndingCredits, _rect), 0},
+	{(uint16_t)offsetof(EndingCredits, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingCredits, colHullX), 0},
+	{(uint16_t)offsetof(EndingCredits, colHullY), 0},
+	{(uint16_t)offsetof(EndingCredits, colVector), 0},
+	{(uint16_t)offsetof(EndingCredits, colOffsets), 0},
+	{(uint16_t)offsetof(EndingCredits, members), 0},
+	{(uint16_t)offsetof(EndingCredits, _last), 0},
+	{(uint16_t)offsetof(EndingCredits, _sortIndex), 0},
+	{(uint16_t)offsetof(EndingCredits, _theEnd), 0},
+};
 const As3Class EndingCredits_class = {
 	"EndingCredits", &FlxGroup_class, (void *(*)(void))EndingCredits_new,
 	.gvt = &EndingCredits_gvt,
+	.gcRefs = EndingCredits_gcRefs,
+	.gcRefCount = 17,
 };
 
 EndingCredits *EndingCredits_new(void)
 {
 	if (!EndingCredits_inited)
 		EndingCredits_static_init();
-	EndingCredits *self = as3_alloc_obj(sizeof *self);
+	EndingCredits *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingCredits_class;
 	self->x = NAN;
 	self->y = NAN;

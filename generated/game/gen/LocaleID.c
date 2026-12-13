@@ -13,13 +13,24 @@ int32_t LocaleID_STATE_VARIANTS = 4;
 int32_t LocaleID_STATE_EXTENSIONS = 5;
 int32_t LocaleID_STATE_PRIVATES = 6;
 
+static const As3GcRef LocaleID_gcRefs[] = {
+	{(uint16_t)offsetof(LocaleID, lang), 0},
+	{(uint16_t)offsetof(LocaleID, script), 0},
+	{(uint16_t)offsetof(LocaleID, region), 0},
+	{(uint16_t)offsetof(LocaleID, extended_langs), 0},
+	{(uint16_t)offsetof(LocaleID, variants), 0},
+	{(uint16_t)offsetof(LocaleID, extensions), 1},
+	{(uint16_t)offsetof(LocaleID, privates), 0},
+};
 const As3Class LocaleID_class = {
 	"LocaleID", NULL, (void *(*)(void))LocaleID_new,
+	.gcRefs = LocaleID_gcRefs,
+	.gcRefCount = 7,
 };
 
 LocaleID *LocaleID_new(void)
 {
-	LocaleID *self = as3_alloc_obj(sizeof *self);
+	LocaleID *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LocaleID_class;
 	AS3_STORE_FIELD(const char *, self, self->lang, "");
 	AS3_STORE_FIELD(const char *, self, self->script, "");

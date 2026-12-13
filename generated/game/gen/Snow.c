@@ -27,16 +27,47 @@ static const GameVT Snow_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Snow_gcRefs[] = {
+	{(uint16_t)offsetof(Snow, velocity), 0},
+	{(uint16_t)offsetof(Snow, acceleration), 0},
+	{(uint16_t)offsetof(Snow, drag), 0},
+	{(uint16_t)offsetof(Snow, maxVelocity), 0},
+	{(uint16_t)offsetof(Snow, origin), 0},
+	{(uint16_t)offsetof(Snow, scrollFactor), 0},
+	{(uint16_t)offsetof(Snow, _point), 0},
+	{(uint16_t)offsetof(Snow, _rect), 0},
+	{(uint16_t)offsetof(Snow, _flashPoint), 0},
+	{(uint16_t)offsetof(Snow, colHullX), 0},
+	{(uint16_t)offsetof(Snow, colHullY), 0},
+	{(uint16_t)offsetof(Snow, colVector), 0},
+	{(uint16_t)offsetof(Snow, colOffsets), 0},
+	{(uint16_t)offsetof(Snow, offset), 0},
+	{(uint16_t)offsetof(Snow, scale), 0},
+	{(uint16_t)offsetof(Snow, blend), 0},
+	{(uint16_t)offsetof(Snow, _animations), 0},
+	{(uint16_t)offsetof(Snow, _curAnim), 0},
+	{(uint16_t)offsetof(Snow, _callback), 1},
+	{(uint16_t)offsetof(Snow, _flashRect), 0},
+	{(uint16_t)offsetof(Snow, _flashRect2), 0},
+	{(uint16_t)offsetof(Snow, _flashPointZero), 0},
+	{(uint16_t)offsetof(Snow, _pixels), 0},
+	{(uint16_t)offsetof(Snow, _framePixels), 0},
+	{(uint16_t)offsetof(Snow, _ct), 0},
+	{(uint16_t)offsetof(Snow, _mtx), 0},
+	{(uint16_t)offsetof(Snow, _bbb), 0},
+};
 const As3Class Snow_class = {
 	"Snow", &FlxSprite_class, (void *(*)(void))Snow_new,
 	.gvt = &Snow_gvt,
+	.gcRefs = Snow_gcRefs,
+	.gcRefCount = 27,
 };
 
 Snow *Snow_new(void)
 {
 	if (!Snow_inited)
 		Snow_static_init();
-	Snow *self = as3_alloc_obj(sizeof *self);
+	Snow *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Snow_class;
 	self->x = NAN;
 	self->y = NAN;

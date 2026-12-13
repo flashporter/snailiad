@@ -8,14 +8,19 @@ static const GameVT OnDemandEventDispatcher_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)OnDemandEventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)OnDemandEventDispatcher_willTrigger,
 };
+static const As3GcRef OnDemandEventDispatcher_gcRefs[] = {
+	{(uint16_t)offsetof(OnDemandEventDispatcher, _dispatcher), 0},
+};
 const As3Class OnDemandEventDispatcher_class = {
 	"OnDemandEventDispatcher", NULL, (void *(*)(void))OnDemandEventDispatcher_new,
 	.gvt = &OnDemandEventDispatcher_gvt,
+	.gcRefs = OnDemandEventDispatcher_gcRefs,
+	.gcRefCount = 1,
 };
 
 OnDemandEventDispatcher *OnDemandEventDispatcher_new(void)
 {
-	OnDemandEventDispatcher *self = as3_alloc_obj(sizeof *self);
+	OnDemandEventDispatcher *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &OnDemandEventDispatcher_class;
 	OnDemandEventDispatcher_ctor(self);
 	return self;

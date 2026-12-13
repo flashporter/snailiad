@@ -50,6 +50,8 @@ static const GameVT Art_TileSheet_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_TileSheet_gvt = {
 	.DisplayObject_get_filters = (void *)Art_TileSheet__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_TileSheet__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_TileSheet_gcRefs[] = {
+	{(uint16_t)offsetof(Art_TileSheet, _listeners), 1},
+	{(uint16_t)offsetof(Art_TileSheet, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_TileSheet, name), 0},
+	{(uint16_t)offsetof(Art_TileSheet, _mask), 0},
+	{(uint16_t)offsetof(Art_TileSheet, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_TileSheet, _parent), 0},
+	{(uint16_t)offsetof(Art_TileSheet, loadedBy), 0},
+	{(uint16_t)offsetof(Art_TileSheet, blendMode), 0},
+	{(uint16_t)offsetof(Art_TileSheet, filters), 0},
+	{(uint16_t)offsetof(Art_TileSheet, scrollRect), 0},
+	{(uint16_t)offsetof(Art_TileSheet, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_TileSheet, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_TileSheet, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_TileSheet, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_TileSheet, _cacheM), 0},
+	{(uint16_t)offsetof(Art_TileSheet, _ct), 0},
+	{(uint16_t)offsetof(Art_TileSheet, bitmapData), 0},
+	{(uint16_t)offsetof(Art_TileSheet, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_TileSheet, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_TileSheet, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_TileSheet, _layoutDirection), 0},
+};
 const As3Class Art_TileSheet_class = {
 	"Art_TileSheet", &BitmapAsset_class, (void *(*)(void))Art_TileSheet_new,
 	.gvt = &Art_TileSheet_gvt,
+	.gcRefs = Art_TileSheet_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_TileSheet *Art_TileSheet_new(void)
 {
 	if (!Art_TileSheet_inited)
 		Art_TileSheet_static_init();
-	Art_TileSheet *self = as3_alloc_obj(sizeof *self);
+	Art_TileSheet *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_TileSheet_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

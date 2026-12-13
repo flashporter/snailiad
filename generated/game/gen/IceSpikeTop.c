@@ -32,16 +32,47 @@ static const GameVT IceSpikeTop_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef IceSpikeTop_gcRefs[] = {
+	{(uint16_t)offsetof(IceSpikeTop, velocity), 0},
+	{(uint16_t)offsetof(IceSpikeTop, acceleration), 0},
+	{(uint16_t)offsetof(IceSpikeTop, drag), 0},
+	{(uint16_t)offsetof(IceSpikeTop, maxVelocity), 0},
+	{(uint16_t)offsetof(IceSpikeTop, origin), 0},
+	{(uint16_t)offsetof(IceSpikeTop, scrollFactor), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _point), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _rect), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _flashPoint), 0},
+	{(uint16_t)offsetof(IceSpikeTop, colHullX), 0},
+	{(uint16_t)offsetof(IceSpikeTop, colHullY), 0},
+	{(uint16_t)offsetof(IceSpikeTop, colVector), 0},
+	{(uint16_t)offsetof(IceSpikeTop, colOffsets), 0},
+	{(uint16_t)offsetof(IceSpikeTop, offset), 0},
+	{(uint16_t)offsetof(IceSpikeTop, scale), 0},
+	{(uint16_t)offsetof(IceSpikeTop, blend), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _animations), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _curAnim), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _callback), 1},
+	{(uint16_t)offsetof(IceSpikeTop, _flashRect), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _flashRect2), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _flashPointZero), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _pixels), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _framePixels), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _ct), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _mtx), 0},
+	{(uint16_t)offsetof(IceSpikeTop, _bbb), 0},
+};
 const As3Class IceSpikeTop_class = {
 	"IceSpikeTop", &Item_class, NULL,
 	.gvt = &IceSpikeTop_gvt,
+	.gcRefs = IceSpikeTop_gcRefs,
+	.gcRefCount = 27,
 };
 
 IceSpikeTop *IceSpikeTop_new(int32_t param1, int32_t param2)
 {
 	if (!IceSpikeTop_inited)
 		IceSpikeTop_static_init();
-	IceSpikeTop *self = as3_alloc_obj(sizeof *self);
+	IceSpikeTop *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IceSpikeTop_class;
 	self->x = NAN;
 	self->y = NAN;

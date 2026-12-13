@@ -18,13 +18,15 @@ Any LocaleRegistry_SCRIPT_ID_BY_LANG_AND_REGION = {.tag = ANY_T_NULL};
 
 const As3Class LocaleRegistry_class = {
 	"LocaleRegistry", NULL, (void *(*)(void))LocaleRegistry_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 LocaleRegistry *LocaleRegistry_new(void)
 {
 	if (!LocaleRegistry_inited)
 		LocaleRegistry_static_init();
-	LocaleRegistry *self = as3_alloc_obj(sizeof *self);
+	LocaleRegistry *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LocaleRegistry_class;
 	LocaleRegistry_ctor(self);
 	return self;

@@ -50,6 +50,8 @@ static const GameVT Art_EnemyBulletFire_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyBulletFire_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyBulletFire__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyBulletFire__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyBulletFire_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, name), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletFire, _layoutDirection), 0},
+};
 const As3Class Art_EnemyBulletFire_class = {
 	"Art_EnemyBulletFire", &BitmapAsset_class, (void *(*)(void))Art_EnemyBulletFire_new,
 	.gvt = &Art_EnemyBulletFire_gvt,
+	.gcRefs = Art_EnemyBulletFire_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyBulletFire *Art_EnemyBulletFire_new(void)
 {
 	if (!Art_EnemyBulletFire_inited)
 		Art_EnemyBulletFire_static_init();
-	Art_EnemyBulletFire *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyBulletFire *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyBulletFire_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

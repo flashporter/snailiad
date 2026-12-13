@@ -50,6 +50,8 @@ static const GameVT Art_PlayerBullet3_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_PlayerBullet3_gvt = {
 	.DisplayObject_get_filters = (void *)Art_PlayerBullet3__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_PlayerBullet3__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_PlayerBullet3_gcRefs[] = {
+	{(uint16_t)offsetof(Art_PlayerBullet3, _listeners), 1},
+	{(uint16_t)offsetof(Art_PlayerBullet3, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_PlayerBullet3, name), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, _mask), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, _parent), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, loadedBy), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, blendMode), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, filters), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, scrollRect), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_PlayerBullet3, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_PlayerBullet3, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, _cacheM), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, _ct), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, bitmapData), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet3, _layoutDirection), 0},
+};
 const As3Class Art_PlayerBullet3_class = {
 	"Art_PlayerBullet3", &BitmapAsset_class, (void *(*)(void))Art_PlayerBullet3_new,
 	.gvt = &Art_PlayerBullet3_gvt,
+	.gcRefs = Art_PlayerBullet3_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_PlayerBullet3 *Art_PlayerBullet3_new(void)
 {
 	if (!Art_PlayerBullet3_inited)
 		Art_PlayerBullet3_static_init();
-	Art_PlayerBullet3 *self = as3_alloc_obj(sizeof *self);
+	Art_PlayerBullet3 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_PlayerBullet3_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

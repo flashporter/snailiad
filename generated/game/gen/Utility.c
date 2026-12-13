@@ -3,11 +3,13 @@
 
 const As3Class Utility_class = {
 	"Utility", NULL, (void *(*)(void))Utility_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Utility *Utility_new(void)
 {
-	Utility *self = as3_alloc_obj(sizeof *self);
+	Utility *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Utility_class;
 	Utility_ctor(self);
 	return self;

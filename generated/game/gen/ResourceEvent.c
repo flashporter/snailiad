@@ -9,14 +9,22 @@ const char *ResourceEvent_PROGRESS = "progress";
 static const GameVT ResourceEvent_gvt = {
 	.Event_clone = (void *)ResourceEvent_clone,
 };
+static const As3GcRef ResourceEvent_gcRefs[] = {
+	{(uint16_t)offsetof(ResourceEvent, type), 0},
+	{(uint16_t)offsetof(ResourceEvent, target), 1},
+	{(uint16_t)offsetof(ResourceEvent, currentTarget), 1},
+	{(uint16_t)offsetof(ResourceEvent, errorText), 0},
+};
 const As3Class ResourceEvent_class = {
 	"ResourceEvent", &ProgressEvent_class, NULL,
 	.gvt = &ResourceEvent_gvt,
+	.gcRefs = ResourceEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 ResourceEvent *ResourceEvent_new(const char *param1, bool param2, bool param3, uint32_t param4, uint32_t param5, const char *param6)
 {
-	ResourceEvent *self = as3_alloc_obj(sizeof *self);
+	ResourceEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceEvent_class;
 	Event_fields((Event *)self);
 	ProgressEvent_fields((ProgressEvent *)self);

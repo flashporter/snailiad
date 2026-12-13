@@ -7,11 +7,13 @@ const char *LayoutDirection_RTL = "rtl";
 
 const As3Class LayoutDirection_class = {
 	"LayoutDirection", NULL, (void *(*)(void))LayoutDirection_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 LayoutDirection *LayoutDirection_new(void)
 {
-	LayoutDirection *self = as3_alloc_obj(sizeof *self);
+	LayoutDirection *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LayoutDirection_class;
 	LayoutDirection_ctor(self);
 	return self;

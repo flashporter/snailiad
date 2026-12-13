@@ -33,16 +33,47 @@ static const GameVT Boss4Bullet4_gvt = {
 	.Boss4Bullet_hitPlayerBullet = (void *)Boss4Bullet4_hitPlayerBullet,
 	.EnemyBullet_collideTerrain = (void *)EnemyBullet_collideTerrain,
 };
+static const As3GcRef Boss4Bullet4_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4Bullet4, velocity), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, acceleration), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, drag), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, origin), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _point), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _rect), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, colHullX), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, colHullY), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, colVector), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, offset), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, scale), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, blend), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _animations), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _curAnim), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _callback), 1},
+	{(uint16_t)offsetof(Boss4Bullet4, _flashRect), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _pixels), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _framePixels), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _ct), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _mtx), 0},
+	{(uint16_t)offsetof(Boss4Bullet4, _bbb), 0},
+};
 const As3Class Boss4Bullet4_class = {
 	"Boss4Bullet4", &Boss4Bullet_class, (void *(*)(void))Boss4Bullet4_new,
 	.gvt = &Boss4Bullet4_gvt,
+	.gcRefs = Boss4Bullet4_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss4Bullet4 *Boss4Bullet4_new(void)
 {
 	if (!Boss4Bullet4_inited)
 		Boss4Bullet4_static_init();
-	Boss4Bullet4 *self = as3_alloc_obj(sizeof *self);
+	Boss4Bullet4 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4Bullet4_class;
 	self->x = NAN;
 	self->y = NAN;

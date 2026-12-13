@@ -58,16 +58,49 @@ static const GameVT MiniMap_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef MiniMap_gcRefs[] = {
+	{(uint16_t)offsetof(MiniMap, velocity), 0},
+	{(uint16_t)offsetof(MiniMap, acceleration), 0},
+	{(uint16_t)offsetof(MiniMap, drag), 0},
+	{(uint16_t)offsetof(MiniMap, maxVelocity), 0},
+	{(uint16_t)offsetof(MiniMap, origin), 0},
+	{(uint16_t)offsetof(MiniMap, scrollFactor), 0},
+	{(uint16_t)offsetof(MiniMap, _point), 0},
+	{(uint16_t)offsetof(MiniMap, _rect), 0},
+	{(uint16_t)offsetof(MiniMap, _flashPoint), 0},
+	{(uint16_t)offsetof(MiniMap, colHullX), 0},
+	{(uint16_t)offsetof(MiniMap, colHullY), 0},
+	{(uint16_t)offsetof(MiniMap, colVector), 0},
+	{(uint16_t)offsetof(MiniMap, colOffsets), 0},
+	{(uint16_t)offsetof(MiniMap, members), 0},
+	{(uint16_t)offsetof(MiniMap, _last), 0},
+	{(uint16_t)offsetof(MiniMap, _sortIndex), 0},
+	{(uint16_t)offsetof(MiniMap, totalKnownText), 0},
+	{(uint16_t)offsetof(MiniMap, mapRate), 0},
+	{(uint16_t)offsetof(MiniMap, skillText), 0},
+	{(uint16_t)offsetof(MiniMap, knownList), 0},
+	{(uint16_t)offsetof(MiniMap, tabSprite), 0},
+	{(uint16_t)offsetof(MiniMap, tabText), 0},
+	{(uint16_t)offsetof(MiniMap, subscreen), 0},
+	{(uint16_t)offsetof(MiniMap, _map), 0},
+	{(uint16_t)offsetof(MiniMap, _known), 0},
+	{(uint16_t)offsetof(MiniMap, _display), 0},
+	{(uint16_t)offsetof(MiniMap, _special), 0},
+	{(uint16_t)offsetof(MiniMap, _specialDisplay), 0},
+	{(uint16_t)offsetof(MiniMap, _center), 0},
+};
 const As3Class MiniMap_class = {
 	"MiniMap", &FlxGroup_class, (void *(*)(void))MiniMap_new,
 	.gvt = &MiniMap_gvt,
+	.gcRefs = MiniMap_gcRefs,
+	.gcRefCount = 29,
 };
 
 MiniMap *MiniMap_new(void)
 {
 	if (!MiniMap_inited)
 		MiniMap_static_init();
-	MiniMap *self = as3_alloc_obj(sizeof *self);
+	MiniMap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MiniMap_class;
 	self->x = NAN;
 	self->y = NAN;

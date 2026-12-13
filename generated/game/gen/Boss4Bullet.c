@@ -30,16 +30,47 @@ static const GameVT Boss4Bullet_gvt = {
 	.Boss4Bullet_hitPlayerBullet = (void *)Boss4Bullet_hitPlayerBullet,
 	.EnemyBullet_collideTerrain = (void *)EnemyBullet_collideTerrain,
 };
+static const As3GcRef Boss4Bullet_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4Bullet, velocity), 0},
+	{(uint16_t)offsetof(Boss4Bullet, acceleration), 0},
+	{(uint16_t)offsetof(Boss4Bullet, drag), 0},
+	{(uint16_t)offsetof(Boss4Bullet, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4Bullet, origin), 0},
+	{(uint16_t)offsetof(Boss4Bullet, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _point), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _rect), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4Bullet, colHullX), 0},
+	{(uint16_t)offsetof(Boss4Bullet, colHullY), 0},
+	{(uint16_t)offsetof(Boss4Bullet, colVector), 0},
+	{(uint16_t)offsetof(Boss4Bullet, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4Bullet, offset), 0},
+	{(uint16_t)offsetof(Boss4Bullet, scale), 0},
+	{(uint16_t)offsetof(Boss4Bullet, blend), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _animations), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _curAnim), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _callback), 1},
+	{(uint16_t)offsetof(Boss4Bullet, _flashRect), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _pixels), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _framePixels), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _ct), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _mtx), 0},
+	{(uint16_t)offsetof(Boss4Bullet, _bbb), 0},
+};
 const As3Class Boss4Bullet_class = {
 	"Boss4Bullet", &EnemyBullet_class, NULL,
 	.gvt = &Boss4Bullet_gvt,
+	.gcRefs = Boss4Bullet_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss4Bullet *Boss4Bullet_new(int32_t param1)
 {
 	if (!Boss4Bullet_inited)
 		Boss4Bullet_static_init();
-	Boss4Bullet *self = as3_alloc_obj(sizeof *self);
+	Boss4Bullet *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4Bullet_class;
 	self->x = NAN;
 	self->y = NAN;

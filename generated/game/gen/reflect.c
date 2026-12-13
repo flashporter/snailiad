@@ -12247,6 +12247,20 @@ static Any thunk_DisplayObject_set_rotation(void *self, int argc, const Any *arg
 	return ANY_UNDEF;
 }
 
+static Any thunk_DisplayObject_clearSkew(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	DisplayObject_clearSkew((DisplayObject *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_DisplayObject_setMatrix2x2(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	DisplayObject_setMatrix2x2((DisplayObject *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
 static Any thunk_DisplayObject_localMatrix(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -12412,6 +12426,36 @@ static Any thunk_DisplayObject_set_height(void *self, int argc, const Any *argv)
 	return ANY_UNDEF;
 }
 
+static Any thunk_DisplayObject_stageToLocalXY(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(DisplayObject_stageToLocalXY((DisplayObject *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
+static Any thunk_DisplayObject_contentHitTest(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(DisplayObject_contentHitTest((DisplayObject *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
+static Any thunk_DisplayObject_hitTestLocal(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(DisplayObject_hitTestLocal((DisplayObject *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
+static Any thunk_DisplayObject_hitTestFromParent(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(DisplayObject_hitTestFromParent((DisplayObject *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
+static Any thunk_DisplayObject_hitTestBoundsFromParent(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(DisplayObject_hitTestBoundsFromParent((DisplayObject *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
 static Any thunk_DisplayObject_hitTestPoint(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -12567,6 +12611,13 @@ static const As3FieldInfo fields_DisplayObject[] = {
 	{"_maskLayer", 'b', 0, offsetof(DisplayObject, _maskLayer), NULL, 'p', NULL},
 	{"_parent", 'o', 0, offsetof(DisplayObject, _parent), NULL, 'o', NULL},
 	{"_rotation", 'n', 0, offsetof(DisplayObject, _rotation), NULL, 'p', NULL},
+	{"_rotCos", 'n', 0, offsetof(DisplayObject, _rotCos), NULL, 'p', NULL},
+	{"_rotSin", 'n', 0, offsetof(DisplayObject, _rotSin), NULL, 'p', NULL},
+	{"_skew", 'b', 0, offsetof(DisplayObject, _skew), NULL, 'p', NULL},
+	{"_ma", 'n', 0, offsetof(DisplayObject, _ma), NULL, 'p', NULL},
+	{"_mb", 'n', 0, offsetof(DisplayObject, _mb), NULL, 'p', NULL},
+	{"_mc", 'n', 0, offsetof(DisplayObject, _mc), NULL, 'p', NULL},
+	{"_md", 'n', 0, offsetof(DisplayObject, _md), NULL, 'p', NULL},
 	{"sigBad", 'b', 0, 0, &DisplayObject_sigBad, 0, NULL},
 	{"adoptingStage", 'o', 0, 0, &DisplayObject_adoptingStage, 0, NULL},
 	{"adoptingClass", 'o', 0, 0, &DisplayObject_adoptingClass, 0, NULL},
@@ -12611,6 +12662,8 @@ static const As3FieldInfo fields_DisplayObject[] = {
 	{"measT", 'n', 0, 0, &DisplayObject_measT, 'p', NULL},
 	{"measR", 'n', 0, 0, &DisplayObject_measR, 'p', NULL},
 	{"measB", 'n', 0, 0, &DisplayObject_measB, 'p', NULL},
+	{"hitLocalX", 'n', 0, 0, &DisplayObject_hitLocalX, 'o', NULL},
+	{"hitLocalY", 'n', 0, 0, &DisplayObject_hitLocalY, 'o', NULL},
 	{"layerTarget", 'o', 0, 0, &DisplayObject_layerTarget, 0, NULL},
 	{"layerPool", 'o', 0, 0, &DisplayObject_layerPool, 'p', NULL},
 	{"layerUsed", 'i', 0, 0, &DisplayObject_layerUsed, 'p', NULL},
@@ -12647,6 +12700,8 @@ static const As3MethodInfo methods_DisplayObject[] = {
 	{"get_root", (void *)DisplayObject_get_root, thunk_DisplayObject_get_root, false, 0, 0},
 	{"get_rotation", (void *)DisplayObject_get_rotation, thunk_DisplayObject_get_rotation, false, 0, 0},
 	{"set_rotation", (void *)DisplayObject_set_rotation, thunk_DisplayObject_set_rotation, false, 1, 0},
+	{"clearSkew", (void *)DisplayObject_clearSkew, thunk_DisplayObject_clearSkew, false, 0, 0},
+	{"setMatrix2x2", (void *)DisplayObject_setMatrix2x2, thunk_DisplayObject_setMatrix2x2, false, 4, 0},
 	{"localMatrix", (void *)DisplayObject_localMatrix, thunk_DisplayObject_localMatrix, false, 0, 0},
 	{"matrixIn", (void *)DisplayObject_matrixIn, thunk_DisplayObject_matrixIn, false, 1, 0},
 	{"concatMatrix", (void *)DisplayObject_concatMatrix, thunk_DisplayObject_concatMatrix, true, 2, 0},
@@ -12673,6 +12728,11 @@ static const As3MethodInfo methods_DisplayObject[] = {
 	{"set_width", (void *)DisplayObject_set_width, thunk_DisplayObject_set_width, false, 1, 0},
 	{"get_height", (void *)DisplayObject_get_height, thunk_DisplayObject_get_height, false, 0, 0},
 	{"set_height", (void *)DisplayObject_set_height, thunk_DisplayObject_set_height, false, 1, 0},
+	{"stageToLocalXY", (void *)DisplayObject_stageToLocalXY, thunk_DisplayObject_stageToLocalXY, false, 2, 'o'},
+	{"contentHitTest", (void *)DisplayObject_contentHitTest, thunk_DisplayObject_contentHitTest, false, 2, 'o'},
+	{"hitTestLocal", (void *)DisplayObject_hitTestLocal, thunk_DisplayObject_hitTestLocal, false, 2, 0},
+	{"hitTestFromParent", (void *)DisplayObject_hitTestFromParent, thunk_DisplayObject_hitTestFromParent, false, 2, 0},
+	{"hitTestBoundsFromParent", (void *)DisplayObject_hitTestBoundsFromParent, thunk_DisplayObject_hitTestBoundsFromParent, false, 2, 'o'},
 	{"hitTestPoint", (void *)DisplayObject_hitTestPoint, thunk_DisplayObject_hitTestPoint, false, 3, 0},
 	{"mouseHitTest", (void *)DisplayObject_mouseHitTest, thunk_DisplayObject_mouseHitTest, false, 2, 0},
 	{"renderContent", (void *)DisplayObject_renderContent, thunk_DisplayObject_renderContent, false, 3, 0},
@@ -12700,6 +12760,12 @@ static Any thunk_DisplayObjectContainer_get_numChildren(void *self, int argc, co
 {
 	(void)self, (void)argc, (void)argv;
 	return any_num(DisplayObjectContainer_get_numChildren((DisplayObjectContainer *)self));
+}
+
+static Any thunk_DisplayObjectContainer_hitTestLocal(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(DisplayObjectContainer_hitTestLocal((DisplayObjectContainer *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
 }
 
 static Any thunk_DisplayObjectContainer_hitTestPoint(void *self, int argc, const Any *argv)
@@ -12869,6 +12935,7 @@ static const As3FieldInfo fields_DisplayObjectContainer[] = {
 };
 static const As3MethodInfo methods_DisplayObjectContainer[] = {
 	{"get_numChildren", (void *)DisplayObjectContainer_get_numChildren, thunk_DisplayObjectContainer_get_numChildren, false, 0, 0},
+	{"hitTestLocal", (void *)DisplayObjectContainer_hitTestLocal, thunk_DisplayObjectContainer_hitTestLocal, false, 2, 0},
 	{"hitTestPoint", (void *)DisplayObjectContainer_hitTestPoint, thunk_DisplayObjectContainer_hitTestPoint, false, 3, 0},
 	{"mouseTargetAt", (void *)DisplayObjectContainer_mouseTargetAt, thunk_DisplayObjectContainer_mouseTargetAt, false, 2, 0},
 	{"getObjectsUnderPoint", (void *)DisplayObjectContainer_getObjectsUnderPoint, thunk_DisplayObjectContainer_getObjectsUnderPoint, false, 1, 0},
@@ -25202,6 +25269,12 @@ static Any thunk_Graphics_boundsNow(void *self, int argc, const Any *argv)
 	return any_obj(Graphics_boundsNow((Graphics *)self));
 }
 
+static Any thunk_Graphics_hitTestLocal(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(Graphics_hitTestLocal((Graphics *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
 static Any thunk_Graphics_recordableOn(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -25293,6 +25366,7 @@ static const As3MethodInfo methods_Graphics[] = {
 	{"bounds", (void *)Graphics_bounds, thunk_Graphics_bounds, false, 0, 0},
 	{"boundsShared", (void *)Graphics_boundsShared, thunk_Graphics_boundsShared, false, 0, 0},
 	{"boundsNow", (void *)Graphics_boundsNow, thunk_Graphics_boundsNow, false, 0, 'p'},
+	{"hitTestLocal", (void *)Graphics_hitTestLocal, thunk_Graphics_hitTestLocal, false, 2, 0},
 	{"recordableOn", (void *)Graphics_recordableOn, thunk_Graphics_recordableOn, false, 3, 0},
 	{"render", (void *)Graphics_render, thunk_Graphics_render, false, 3, 0},
 	{"argb", (void *)Graphics_argb, thunk_Graphics_argb, true, 3, 'p'},
@@ -39749,6 +39823,12 @@ static Any thunk_Shape_renderContent(void *self, int argc, const Any *argv)
 	return ANY_UNDEF;
 }
 
+static Any thunk_Shape_contentHitTest(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(Shape_contentHitTest((Shape *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
 static Any thunk_Shape_pixelContent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -39780,6 +39860,7 @@ static const As3MethodInfo methods_Shape[] = {
 	{"get_graphics", (void *)Shape_get_graphics, thunk_Shape_get_graphics, false, 0, 0},
 	{"contentRect", (void *)Shape_contentRect, thunk_Shape_contentRect, false, 0, 0},
 	{"renderContent", (void *)Shape_renderContent, thunk_Shape_renderContent, false, 3, 0},
+	{"contentHitTest", (void *)Shape_contentHitTest, thunk_Shape_contentHitTest, false, 2, 'o'},
 	{"pixelContent", (void *)Shape_pixelContent, thunk_Shape_pixelContent, false, 0, 0},
 	{"contentRecordable", (void *)Shape_contentRecordable, thunk_Shape_contentRecordable, false, 3, 0},
 	{"contentCacheKey", (void *)Shape_contentCacheKey, thunk_Shape_contentCacheKey, false, 0, 0},
@@ -40856,6 +40937,12 @@ static Any thunk_Sprite_renderContent(void *self, int argc, const Any *argv)
 	return ANY_UNDEF;
 }
 
+static Any thunk_Sprite_contentHitTest(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(Sprite_contentHitTest((Sprite *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
 static Any thunk_Sprite_pixelContent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -40907,6 +40994,7 @@ static const As3MethodInfo methods_Sprite[] = {
 	{"sigOf", (void *)Sprite_sigOf, thunk_Sprite_sigOf, false, 1, 0},
 	{"contentRect", (void *)Sprite_contentRect, thunk_Sprite_contentRect, false, 0, 0},
 	{"renderContent", (void *)Sprite_renderContent, thunk_Sprite_renderContent, false, 3, 0},
+	{"contentHitTest", (void *)Sprite_contentHitTest, thunk_Sprite_contentHitTest, false, 2, 'o'},
 	{"pixelContent", (void *)Sprite_pixelContent, thunk_Sprite_pixelContent, false, 0, 0},
 	{"contentRecordable", (void *)Sprite_contentRecordable, thunk_Sprite_contentRecordable, false, 3, 0},
 	{"contentCacheKey", (void *)Sprite_contentCacheKey, thunk_Sprite_contentCacheKey, false, 0, 0},
@@ -52912,8 +53000,8 @@ const As3ClassInfo As3_reflect[] = {
 	{&Dialogue_class, fields_Dialogue, 15, methods_Dialogue, 6, 0, Dialogue_static_init},
 	{&DisplayLayer_class, fields_DisplayLayer, 2, methods_DisplayLayer, 6, 0, DisplayLayer_static_init},
 	{&DisplayLayerObjectExistenceEvent_class, fields_DisplayLayerObjectExistenceEvent, 5, methods_DisplayLayerObjectExistenceEvent, 2, 0, DisplayLayerObjectExistenceEvent_static_init},
-	{&DisplayObject_class, fields_DisplayObject, 71, methods_DisplayObject, 69, 0, DisplayObject_static_init},
-	{&DisplayObjectContainer_class, fields_DisplayObjectContainer, 4, methods_DisplayObjectContainer, 26, 0, DisplayObjectContainer_static_init},
+	{&DisplayObject_class, fields_DisplayObject, 80, methods_DisplayObject, 76, 0, DisplayObject_static_init},
+	{&DisplayObjectContainer_class, fields_DisplayObjectContainer, 4, methods_DisplayObjectContainer, 27, 0, DisplayObjectContainer_static_init},
 	{&DisplayObjectSharingMode_class, fields_DisplayObjectSharingMode, 3, methods_DisplayObjectSharingMode, 1, 0, DisplayObjectSharingMode_static_init},
 	{&Door_class, fields_Door, 21, methods_Door, 8, 0, Door_static_init},
 	{&DragEvent_class, fields_DragEvent, 11, methods_DragEvent, 2, 0, DragEvent_static_init},
@@ -53098,7 +53186,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&GiantBlock1_class, fields_GiantBlock1, 10, methods_GiantBlock1, 4, 0, GiantBlock1_static_init},
 	{&GradientType_class, fields_GradientType, 2, methods_GradientType, 1, 0, GradientType_static_init},
 	{&GraphicElement_class, fields_GraphicElement, 67, methods_GraphicElement, 187, 0, GraphicElement_static_init},
-	{&Graphics_class, fields_Graphics, 10, methods_Graphics, 33, 0, Graphics_static_init},
+	{&Graphics_class, fields_Graphics, 10, methods_Graphics, 34, 0, Graphics_static_init},
 	{&GraphicsBitmapFill_class, fields_GraphicsBitmapFill, 4, methods_GraphicsBitmapFill, 1, 0, GraphicsBitmapFill_static_init},
 	{&GraphicsEndFill_class, NULL, 0, methods_GraphicsEndFill, 1, 0, GraphicsEndFill_static_init},
 	{&GraphicsPath_class, fields_GraphicsPath, 3, methods_GraphicsPath, 1, 0, GraphicsPath_static_init},
@@ -53345,7 +53433,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&ShaderData_class, NULL, 0, methods_ShaderData, 1, (uint32_t)offsetof(ShaderData, _dyn), ShaderData_static_init},
 	{&ShaderFilter_class, fields_ShaderFilter, 5, methods_ShaderFilter, 3, 0, ShaderFilter_static_init},
 	{&ShadowNumber_class, fields_ShadowNumber, 8, methods_ShadowNumber, 3, 0, ShadowNumber_static_init},
-	{&Shape_class, fields_Shape, 1, methods_Shape, 7, 0, Shape_static_init},
+	{&Shape_class, fields_Shape, 1, methods_Shape, 8, 0, Shape_static_init},
 	{&SharedObject_class, fields_SharedObject, 9, methods_SharedObject, 18, 0, SharedObject_static_init},
 	{&SharedObjectFlushStatus_class, fields_SharedObjectFlushStatus, 2, methods_SharedObjectFlushStatus, 1, 0, SharedObjectFlushStatus_static_init},
 	{&ShellShield_class, fields_ShellShield, 4, methods_ShellShield, 3, 0, ShellShield_static_init},
@@ -53368,7 +53456,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&SplashLayer_class, fields_SplashLayer, 6, methods_SplashLayer, 3, 0, SplashLayer_static_init},
 	{&SponsorMoreGames_class, fields_SponsorMoreGames, 3, methods_SponsorMoreGames, 6, 0, SponsorMoreGames_static_init},
 	{&SponsorSplash_class, fields_SponsorSplash, 2, methods_SponsorSplash, 1, 0, SponsorSplash_static_init},
-	{&Sprite_class, fields_Sprite, 6, methods_Sprite, 10, 0, Sprite_static_init},
+	{&Sprite_class, fields_Sprite, 6, methods_Sprite, 11, 0, Sprite_static_init},
 	{&Stage_class, fields_Stage, 27, methods_Stage, 5, 0, Stage_static_init},
 	{&Stage3D_class, fields_Stage3D, 4, methods_Stage3D, 3, 0, Stage3D_static_init},
 	{&StageAlign_class, fields_StageAlign, 8, methods_StageAlign, 1, 0, StageAlign_static_init},

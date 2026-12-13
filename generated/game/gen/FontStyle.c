@@ -8,11 +8,13 @@ const char *FontStyle_REGULAR = "regular";
 
 const As3Class FontStyle_class = {
 	"FontStyle", NULL, (void *(*)(void))FontStyle_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FontStyle *FontStyle_new(void)
 {
-	FontStyle *self = as3_alloc_obj(sizeof *self);
+	FontStyle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FontStyle_class;
 	FontStyle_fields((FontStyle *)self);
 	FontStyle_ctor(self);

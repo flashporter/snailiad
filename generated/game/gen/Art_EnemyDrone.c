@@ -50,6 +50,8 @@ static const GameVT Art_EnemyDrone_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyDrone_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyDrone__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyDrone__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyDrone_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyDrone, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyDrone, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyDrone, name), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyDrone, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyDrone, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, _layoutDirection), 0},
+};
 const As3Class Art_EnemyDrone_class = {
 	"Art_EnemyDrone", &BitmapAsset_class, (void *(*)(void))Art_EnemyDrone_new,
 	.gvt = &Art_EnemyDrone_gvt,
+	.gcRefs = Art_EnemyDrone_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyDrone *Art_EnemyDrone_new(void)
 {
 	if (!Art_EnemyDrone_inited)
 		Art_EnemyDrone_static_init();
-	Art_EnemyDrone *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyDrone *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyDrone_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -34,16 +34,47 @@ static const GameVT PowerGrass_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef PowerGrass_gcRefs[] = {
+	{(uint16_t)offsetof(PowerGrass, velocity), 0},
+	{(uint16_t)offsetof(PowerGrass, acceleration), 0},
+	{(uint16_t)offsetof(PowerGrass, drag), 0},
+	{(uint16_t)offsetof(PowerGrass, maxVelocity), 0},
+	{(uint16_t)offsetof(PowerGrass, origin), 0},
+	{(uint16_t)offsetof(PowerGrass, scrollFactor), 0},
+	{(uint16_t)offsetof(PowerGrass, _point), 0},
+	{(uint16_t)offsetof(PowerGrass, _rect), 0},
+	{(uint16_t)offsetof(PowerGrass, _flashPoint), 0},
+	{(uint16_t)offsetof(PowerGrass, colHullX), 0},
+	{(uint16_t)offsetof(PowerGrass, colHullY), 0},
+	{(uint16_t)offsetof(PowerGrass, colVector), 0},
+	{(uint16_t)offsetof(PowerGrass, colOffsets), 0},
+	{(uint16_t)offsetof(PowerGrass, offset), 0},
+	{(uint16_t)offsetof(PowerGrass, scale), 0},
+	{(uint16_t)offsetof(PowerGrass, blend), 0},
+	{(uint16_t)offsetof(PowerGrass, _animations), 0},
+	{(uint16_t)offsetof(PowerGrass, _curAnim), 0},
+	{(uint16_t)offsetof(PowerGrass, _callback), 1},
+	{(uint16_t)offsetof(PowerGrass, _flashRect), 0},
+	{(uint16_t)offsetof(PowerGrass, _flashRect2), 0},
+	{(uint16_t)offsetof(PowerGrass, _flashPointZero), 0},
+	{(uint16_t)offsetof(PowerGrass, _pixels), 0},
+	{(uint16_t)offsetof(PowerGrass, _framePixels), 0},
+	{(uint16_t)offsetof(PowerGrass, _ct), 0},
+	{(uint16_t)offsetof(PowerGrass, _mtx), 0},
+	{(uint16_t)offsetof(PowerGrass, _bbb), 0},
+};
 const As3Class PowerGrass_class = {
 	"PowerGrass", &Item_class, NULL,
 	.gvt = &PowerGrass_gvt,
+	.gcRefs = PowerGrass_gcRefs,
+	.gcRefCount = 27,
 };
 
 PowerGrass *PowerGrass_new(int32_t param1, int32_t param2)
 {
 	if (!PowerGrass_inited)
 		PowerGrass_static_init();
-	PowerGrass *self = as3_alloc_obj(sizeof *self);
+	PowerGrass *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PowerGrass_class;
 	self->x = NAN;
 	self->y = NAN;

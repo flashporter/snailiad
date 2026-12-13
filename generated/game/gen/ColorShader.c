@@ -3,15 +3,22 @@
 
 const void *ColorShader_ShaderClass_;
 
+static const As3GcRef ColorShader_gcRefs[] = {
+	{(uint16_t)offsetof(ColorShader, data), 0},
+	{(uint16_t)offsetof(ColorShader, precisionHint), 0},
+	{(uint16_t)offsetof(ColorShader, _byteCode), 0},
+};
 const As3Class ColorShader_class = {
 	"ColorShader", &Shader_class, (void *(*)(void))ColorShader_new,
+	.gcRefs = ColorShader_gcRefs,
+	.gcRefCount = 3,
 };
 
 ColorShader *ColorShader_new(void)
 {
 	if (!ColorShader_inited)
 		ColorShader_static_init();
-	ColorShader *self = as3_alloc_obj(sizeof *self);
+	ColorShader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ColorShader_class;
 	Shader_fields((Shader *)self);
 	ColorShader_ctor(self);

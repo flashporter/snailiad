@@ -30,16 +30,47 @@ static const GameVT TitleLetter_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef TitleLetter_gcRefs[] = {
+	{(uint16_t)offsetof(TitleLetter, velocity), 0},
+	{(uint16_t)offsetof(TitleLetter, acceleration), 0},
+	{(uint16_t)offsetof(TitleLetter, drag), 0},
+	{(uint16_t)offsetof(TitleLetter, maxVelocity), 0},
+	{(uint16_t)offsetof(TitleLetter, origin), 0},
+	{(uint16_t)offsetof(TitleLetter, scrollFactor), 0},
+	{(uint16_t)offsetof(TitleLetter, _point), 0},
+	{(uint16_t)offsetof(TitleLetter, _rect), 0},
+	{(uint16_t)offsetof(TitleLetter, _flashPoint), 0},
+	{(uint16_t)offsetof(TitleLetter, colHullX), 0},
+	{(uint16_t)offsetof(TitleLetter, colHullY), 0},
+	{(uint16_t)offsetof(TitleLetter, colVector), 0},
+	{(uint16_t)offsetof(TitleLetter, colOffsets), 0},
+	{(uint16_t)offsetof(TitleLetter, offset), 0},
+	{(uint16_t)offsetof(TitleLetter, scale), 0},
+	{(uint16_t)offsetof(TitleLetter, blend), 0},
+	{(uint16_t)offsetof(TitleLetter, _animations), 0},
+	{(uint16_t)offsetof(TitleLetter, _curAnim), 0},
+	{(uint16_t)offsetof(TitleLetter, _callback), 1},
+	{(uint16_t)offsetof(TitleLetter, _flashRect), 0},
+	{(uint16_t)offsetof(TitleLetter, _flashRect2), 0},
+	{(uint16_t)offsetof(TitleLetter, _flashPointZero), 0},
+	{(uint16_t)offsetof(TitleLetter, _pixels), 0},
+	{(uint16_t)offsetof(TitleLetter, _framePixels), 0},
+	{(uint16_t)offsetof(TitleLetter, _ct), 0},
+	{(uint16_t)offsetof(TitleLetter, _mtx), 0},
+	{(uint16_t)offsetof(TitleLetter, _bbb), 0},
+};
 const As3Class TitleLetter_class = {
 	"TitleLetter", &FlxSprite_class, NULL,
 	.gvt = &TitleLetter_gvt,
+	.gcRefs = TitleLetter_gcRefs,
+	.gcRefCount = 27,
 };
 
 TitleLetter *TitleLetter_new(const char *param1)
 {
 	if (!TitleLetter_inited)
 		TitleLetter_static_init();
-	TitleLetter *self = as3_alloc_obj(sizeof *self);
+	TitleLetter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TitleLetter_class;
 	self->x = NAN;
 	self->y = NAN;

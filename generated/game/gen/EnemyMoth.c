@@ -35,16 +35,47 @@ static const GameVT EnemyMoth_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyMoth_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyMoth, velocity), 0},
+	{(uint16_t)offsetof(EnemyMoth, acceleration), 0},
+	{(uint16_t)offsetof(EnemyMoth, drag), 0},
+	{(uint16_t)offsetof(EnemyMoth, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyMoth, origin), 0},
+	{(uint16_t)offsetof(EnemyMoth, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyMoth, _point), 0},
+	{(uint16_t)offsetof(EnemyMoth, _rect), 0},
+	{(uint16_t)offsetof(EnemyMoth, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyMoth, colHullX), 0},
+	{(uint16_t)offsetof(EnemyMoth, colHullY), 0},
+	{(uint16_t)offsetof(EnemyMoth, colVector), 0},
+	{(uint16_t)offsetof(EnemyMoth, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyMoth, offset), 0},
+	{(uint16_t)offsetof(EnemyMoth, scale), 0},
+	{(uint16_t)offsetof(EnemyMoth, blend), 0},
+	{(uint16_t)offsetof(EnemyMoth, _animations), 0},
+	{(uint16_t)offsetof(EnemyMoth, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyMoth, _callback), 1},
+	{(uint16_t)offsetof(EnemyMoth, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyMoth, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyMoth, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyMoth, _pixels), 0},
+	{(uint16_t)offsetof(EnemyMoth, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyMoth, _ct), 0},
+	{(uint16_t)offsetof(EnemyMoth, _mtx), 0},
+	{(uint16_t)offsetof(EnemyMoth, _bbb), 0},
+};
 const As3Class EnemyMoth_class = {
 	"EnemyMoth", &Enemy_class, NULL,
 	.gvt = &EnemyMoth_gvt,
+	.gcRefs = EnemyMoth_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyMoth *EnemyMoth_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyMoth_inited)
 		EnemyMoth_static_init();
-	EnemyMoth *self = as3_alloc_obj(sizeof *self);
+	EnemyMoth *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyMoth_class;
 	self->x = NAN;
 	self->y = NAN;

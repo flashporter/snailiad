@@ -32,16 +32,47 @@ static const GameVT Fire_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Fire_gcRefs[] = {
+	{(uint16_t)offsetof(Fire, velocity), 0},
+	{(uint16_t)offsetof(Fire, acceleration), 0},
+	{(uint16_t)offsetof(Fire, drag), 0},
+	{(uint16_t)offsetof(Fire, maxVelocity), 0},
+	{(uint16_t)offsetof(Fire, origin), 0},
+	{(uint16_t)offsetof(Fire, scrollFactor), 0},
+	{(uint16_t)offsetof(Fire, _point), 0},
+	{(uint16_t)offsetof(Fire, _rect), 0},
+	{(uint16_t)offsetof(Fire, _flashPoint), 0},
+	{(uint16_t)offsetof(Fire, colHullX), 0},
+	{(uint16_t)offsetof(Fire, colHullY), 0},
+	{(uint16_t)offsetof(Fire, colVector), 0},
+	{(uint16_t)offsetof(Fire, colOffsets), 0},
+	{(uint16_t)offsetof(Fire, offset), 0},
+	{(uint16_t)offsetof(Fire, scale), 0},
+	{(uint16_t)offsetof(Fire, blend), 0},
+	{(uint16_t)offsetof(Fire, _animations), 0},
+	{(uint16_t)offsetof(Fire, _curAnim), 0},
+	{(uint16_t)offsetof(Fire, _callback), 1},
+	{(uint16_t)offsetof(Fire, _flashRect), 0},
+	{(uint16_t)offsetof(Fire, _flashRect2), 0},
+	{(uint16_t)offsetof(Fire, _flashPointZero), 0},
+	{(uint16_t)offsetof(Fire, _pixels), 0},
+	{(uint16_t)offsetof(Fire, _framePixels), 0},
+	{(uint16_t)offsetof(Fire, _ct), 0},
+	{(uint16_t)offsetof(Fire, _mtx), 0},
+	{(uint16_t)offsetof(Fire, _bbb), 0},
+};
 const As3Class Fire_class = {
 	"Fire", &Item_class, NULL,
 	.gvt = &Fire_gvt,
+	.gcRefs = Fire_gcRefs,
+	.gcRefCount = 27,
 };
 
 Fire *Fire_new(int32_t param1, int32_t param2)
 {
 	if (!Fire_inited)
 		Fire_static_init();
-	Fire *self = as3_alloc_obj(sizeof *self);
+	Fire *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Fire_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -13,16 +13,25 @@ static const GameVT Sfx_Health_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_Health_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_Health, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_Health, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_Health, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_Health, url), 0},
+	{(uint16_t)offsetof(Sfx_Health, id3), 1},
+};
 const As3Class Sfx_Health_class = {
 	"Sfx_Health", &SoundAsset_class, (void *(*)(void))Sfx_Health_new,
 	.gvt = &Sfx_Health_gvt,
+	.gcRefs = Sfx_Health_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_Health *Sfx_Health_new(void)
 {
 	if (!Sfx_Health_inited)
 		Sfx_Health_static_init();
-	Sfx_Health *self = as3_alloc_obj(sizeof *self);
+	Sfx_Health *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_Health_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -32,16 +32,47 @@ static const GameVT Muck_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Muck_gcRefs[] = {
+	{(uint16_t)offsetof(Muck, velocity), 0},
+	{(uint16_t)offsetof(Muck, acceleration), 0},
+	{(uint16_t)offsetof(Muck, drag), 0},
+	{(uint16_t)offsetof(Muck, maxVelocity), 0},
+	{(uint16_t)offsetof(Muck, origin), 0},
+	{(uint16_t)offsetof(Muck, scrollFactor), 0},
+	{(uint16_t)offsetof(Muck, _point), 0},
+	{(uint16_t)offsetof(Muck, _rect), 0},
+	{(uint16_t)offsetof(Muck, _flashPoint), 0},
+	{(uint16_t)offsetof(Muck, colHullX), 0},
+	{(uint16_t)offsetof(Muck, colHullY), 0},
+	{(uint16_t)offsetof(Muck, colVector), 0},
+	{(uint16_t)offsetof(Muck, colOffsets), 0},
+	{(uint16_t)offsetof(Muck, offset), 0},
+	{(uint16_t)offsetof(Muck, scale), 0},
+	{(uint16_t)offsetof(Muck, blend), 0},
+	{(uint16_t)offsetof(Muck, _animations), 0},
+	{(uint16_t)offsetof(Muck, _curAnim), 0},
+	{(uint16_t)offsetof(Muck, _callback), 1},
+	{(uint16_t)offsetof(Muck, _flashRect), 0},
+	{(uint16_t)offsetof(Muck, _flashRect2), 0},
+	{(uint16_t)offsetof(Muck, _flashPointZero), 0},
+	{(uint16_t)offsetof(Muck, _pixels), 0},
+	{(uint16_t)offsetof(Muck, _framePixels), 0},
+	{(uint16_t)offsetof(Muck, _ct), 0},
+	{(uint16_t)offsetof(Muck, _mtx), 0},
+	{(uint16_t)offsetof(Muck, _bbb), 0},
+};
 const As3Class Muck_class = {
 	"Muck", &Item_class, NULL,
 	.gvt = &Muck_gvt,
+	.gcRefs = Muck_gcRefs,
+	.gcRefCount = 27,
 };
 
 Muck *Muck_new(int32_t param1, int32_t param2)
 {
 	if (!Muck_inited)
 		Muck_static_init();
-	Muck *self = as3_alloc_obj(sizeof *self);
+	Muck *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Muck_class;
 	self->x = NAN;
 	self->y = NAN;

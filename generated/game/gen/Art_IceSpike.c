@@ -50,6 +50,8 @@ static const GameVT Art_IceSpike_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_IceSpike_gvt = {
 	.DisplayObject_get_filters = (void *)Art_IceSpike__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_IceSpike__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_IceSpike_gcRefs[] = {
+	{(uint16_t)offsetof(Art_IceSpike, _listeners), 1},
+	{(uint16_t)offsetof(Art_IceSpike, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_IceSpike, name), 0},
+	{(uint16_t)offsetof(Art_IceSpike, _mask), 0},
+	{(uint16_t)offsetof(Art_IceSpike, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_IceSpike, _parent), 0},
+	{(uint16_t)offsetof(Art_IceSpike, loadedBy), 0},
+	{(uint16_t)offsetof(Art_IceSpike, blendMode), 0},
+	{(uint16_t)offsetof(Art_IceSpike, filters), 0},
+	{(uint16_t)offsetof(Art_IceSpike, scrollRect), 0},
+	{(uint16_t)offsetof(Art_IceSpike, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_IceSpike, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_IceSpike, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_IceSpike, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_IceSpike, _cacheM), 0},
+	{(uint16_t)offsetof(Art_IceSpike, _ct), 0},
+	{(uint16_t)offsetof(Art_IceSpike, bitmapData), 0},
+	{(uint16_t)offsetof(Art_IceSpike, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_IceSpike, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_IceSpike, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_IceSpike, _layoutDirection), 0},
+};
 const As3Class Art_IceSpike_class = {
 	"Art_IceSpike", &BitmapAsset_class, (void *(*)(void))Art_IceSpike_new,
 	.gvt = &Art_IceSpike_gvt,
+	.gcRefs = Art_IceSpike_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_IceSpike *Art_IceSpike_new(void)
 {
 	if (!Art_IceSpike_inited)
 		Art_IceSpike_static_init();
-	Art_IceSpike *self = as3_alloc_obj(sizeof *self);
+	Art_IceSpike *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_IceSpike_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

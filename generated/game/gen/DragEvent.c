@@ -12,14 +12,26 @@ const char *DragEvent_DRAG_START = "dragStart";
 static const GameVT DragEvent_gvt = {
 	.Event_clone = (void *)DragEvent_clone,
 };
+static const As3GcRef DragEvent_gcRefs[] = {
+	{(uint16_t)offsetof(DragEvent, type), 0},
+	{(uint16_t)offsetof(DragEvent, target), 1},
+	{(uint16_t)offsetof(DragEvent, currentTarget), 1},
+	{(uint16_t)offsetof(DragEvent, relatedObject), 1},
+	{(uint16_t)offsetof(DragEvent, action), 0},
+	{(uint16_t)offsetof(DragEvent, draggedItem), 1},
+	{(uint16_t)offsetof(DragEvent, dragInitiator), 0},
+	{(uint16_t)offsetof(DragEvent, dragSource), 0},
+};
 const As3Class DragEvent_class = {
 	"DragEvent", &MouseEvent_class, NULL,
 	.gvt = &DragEvent_gvt,
+	.gcRefs = DragEvent_gcRefs,
+	.gcRefCount = 8,
 };
 
 DragEvent *DragEvent_new(const char *param1, bool param2, bool param3, void *param4, DragSource *param5, const char *param6, bool param7, bool param8, bool param9)
 {
-	DragEvent *self = as3_alloc_obj(sizeof *self);
+	DragEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DragEvent_class;
 	Event_fields((Event *)self);
 	MouseEvent_fields((MouseEvent *)self);

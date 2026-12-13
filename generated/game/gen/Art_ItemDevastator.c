@@ -50,6 +50,8 @@ static const GameVT Art_ItemDevastator_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ItemDevastator_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ItemDevastator__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ItemDevastator__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ItemDevastator_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ItemDevastator, _listeners), 1},
+	{(uint16_t)offsetof(Art_ItemDevastator, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ItemDevastator, name), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, _mask), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, _parent), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, blendMode), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, filters), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ItemDevastator, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ItemDevastator, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, _ct), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, _layoutDirection), 0},
+};
 const As3Class Art_ItemDevastator_class = {
 	"Art_ItemDevastator", &BitmapAsset_class, (void *(*)(void))Art_ItemDevastator_new,
 	.gvt = &Art_ItemDevastator_gvt,
+	.gcRefs = Art_ItemDevastator_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ItemDevastator *Art_ItemDevastator_new(void)
 {
 	if (!Art_ItemDevastator_inited)
 		Art_ItemDevastator_static_init();
-	Art_ItemDevastator *self = as3_alloc_obj(sizeof *self);
+	Art_ItemDevastator *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ItemDevastator_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

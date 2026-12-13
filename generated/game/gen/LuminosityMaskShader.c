@@ -8,15 +8,22 @@ static As3DynSite _dx4; /* a dynamic access's site */
 
 const void *LuminosityMaskShader_ShaderClass_;
 
+static const As3GcRef LuminosityMaskShader_gcRefs[] = {
+	{(uint16_t)offsetof(LuminosityMaskShader, data), 0},
+	{(uint16_t)offsetof(LuminosityMaskShader, precisionHint), 0},
+	{(uint16_t)offsetof(LuminosityMaskShader, _byteCode), 0},
+};
 const As3Class LuminosityMaskShader_class = {
 	"LuminosityMaskShader", &Shader_class, (void *(*)(void))LuminosityMaskShader_new,
+	.gcRefs = LuminosityMaskShader_gcRefs,
+	.gcRefCount = 3,
 };
 
 LuminosityMaskShader *LuminosityMaskShader_new(void)
 {
 	if (!LuminosityMaskShader_inited)
 		LuminosityMaskShader_static_init();
-	LuminosityMaskShader *self = as3_alloc_obj(sizeof *self);
+	LuminosityMaskShader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LuminosityMaskShader_class;
 	Shader_fields((Shader *)self);
 	LuminosityMaskShader_ctor(self);

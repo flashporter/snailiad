@@ -8,11 +8,13 @@ const char *ModuleManager_VERSION = "4.1.0.16076";
 
 const As3Class ModuleManager_class = {
 	"ModuleManager", NULL, (void *(*)(void))ModuleManager_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ModuleManager *ModuleManager_new(void)
 {
-	ModuleManager *self = as3_alloc_obj(sizeof *self);
+	ModuleManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModuleManager_class;
 	ModuleManager_ctor(self);
 	return self;

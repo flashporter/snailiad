@@ -17,14 +17,21 @@ static const GameVT TransformOffsets_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef TransformOffsets_gcRefs[] = {
+	{(uint16_t)offsetof(TransformOffsets, _listeners), 1},
+	{(uint16_t)offsetof(TransformOffsets, _dispatchTarget), 1},
+	{(uint16_t)offsetof(TransformOffsets, owner), 0},
+};
 const As3Class TransformOffsets_class = {
 	"TransformOffsets", &EventDispatcher_class, (void *(*)(void))TransformOffsets_new,
 	.gvt = &TransformOffsets_gvt,
+	.gcRefs = TransformOffsets_gcRefs,
+	.gcRefCount = 3,
 };
 
 TransformOffsets *TransformOffsets_new(void)
 {
-	TransformOffsets *self = as3_alloc_obj(sizeof *self);
+	TransformOffsets *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TransformOffsets_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->_rotationX = 0;

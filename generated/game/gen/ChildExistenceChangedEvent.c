@@ -9,14 +9,22 @@ const char *ChildExistenceChangedEvent_OVERLAY_CREATED = "overlayCreated";
 static const GameVT ChildExistenceChangedEvent_gvt = {
 	.Event_clone = (void *)ChildExistenceChangedEvent_clone,
 };
+static const As3GcRef ChildExistenceChangedEvent_gcRefs[] = {
+	{(uint16_t)offsetof(ChildExistenceChangedEvent, type), 0},
+	{(uint16_t)offsetof(ChildExistenceChangedEvent, target), 1},
+	{(uint16_t)offsetof(ChildExistenceChangedEvent, currentTarget), 1},
+	{(uint16_t)offsetof(ChildExistenceChangedEvent, relatedObject), 0},
+};
 const As3Class ChildExistenceChangedEvent_class = {
 	"ChildExistenceChangedEvent", &Event_class, NULL,
 	.gvt = &ChildExistenceChangedEvent_gvt,
+	.gcRefs = ChildExistenceChangedEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 ChildExistenceChangedEvent *ChildExistenceChangedEvent_new(const char *param1, bool param2, bool param3, DisplayObject *param4)
 {
-	ChildExistenceChangedEvent *self = as3_alloc_obj(sizeof *self);
+	ChildExistenceChangedEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ChildExistenceChangedEvent_class;
 	Event_fields((Event *)self);
 	ChildExistenceChangedEvent_ctor(self, param1, param2, param3, param4);

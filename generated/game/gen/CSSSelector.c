@@ -1,13 +1,20 @@
 /* mx/styles/CSSSelector.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef CSSSelector_gcRefs[] = {
+	{(uint16_t)offsetof(CSSSelector, _ancestor), 0},
+	{(uint16_t)offsetof(CSSSelector, _conditions), 0},
+	{(uint16_t)offsetof(CSSSelector, _subject), 0},
+};
 const As3Class CSSSelector_class = {
 	"CSSSelector", NULL, NULL,
+	.gcRefs = CSSSelector_gcRefs,
+	.gcRefCount = 3,
 };
 
 CSSSelector *CSSSelector_new(const char *param1, As3List *param2, CSSSelector *param3)
 {
-	CSSSelector *self = as3_alloc_obj(sizeof *self);
+	CSSSelector *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CSSSelector_class;
 	CSSSelector_ctor(self, param1, param2, param3);
 	return self;

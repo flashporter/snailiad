@@ -30,16 +30,47 @@ static const GameVT MenuBall_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef MenuBall_gcRefs[] = {
+	{(uint16_t)offsetof(MenuBall, velocity), 0},
+	{(uint16_t)offsetof(MenuBall, acceleration), 0},
+	{(uint16_t)offsetof(MenuBall, drag), 0},
+	{(uint16_t)offsetof(MenuBall, maxVelocity), 0},
+	{(uint16_t)offsetof(MenuBall, origin), 0},
+	{(uint16_t)offsetof(MenuBall, scrollFactor), 0},
+	{(uint16_t)offsetof(MenuBall, _point), 0},
+	{(uint16_t)offsetof(MenuBall, _rect), 0},
+	{(uint16_t)offsetof(MenuBall, _flashPoint), 0},
+	{(uint16_t)offsetof(MenuBall, colHullX), 0},
+	{(uint16_t)offsetof(MenuBall, colHullY), 0},
+	{(uint16_t)offsetof(MenuBall, colVector), 0},
+	{(uint16_t)offsetof(MenuBall, colOffsets), 0},
+	{(uint16_t)offsetof(MenuBall, offset), 0},
+	{(uint16_t)offsetof(MenuBall, scale), 0},
+	{(uint16_t)offsetof(MenuBall, blend), 0},
+	{(uint16_t)offsetof(MenuBall, _animations), 0},
+	{(uint16_t)offsetof(MenuBall, _curAnim), 0},
+	{(uint16_t)offsetof(MenuBall, _callback), 1},
+	{(uint16_t)offsetof(MenuBall, _flashRect), 0},
+	{(uint16_t)offsetof(MenuBall, _flashRect2), 0},
+	{(uint16_t)offsetof(MenuBall, _flashPointZero), 0},
+	{(uint16_t)offsetof(MenuBall, _pixels), 0},
+	{(uint16_t)offsetof(MenuBall, _framePixels), 0},
+	{(uint16_t)offsetof(MenuBall, _ct), 0},
+	{(uint16_t)offsetof(MenuBall, _mtx), 0},
+	{(uint16_t)offsetof(MenuBall, _bbb), 0},
+};
 const As3Class MenuBall_class = {
 	"MenuBall", &FlxSprite_class, (void *(*)(void))MenuBall_new,
 	.gvt = &MenuBall_gvt,
+	.gcRefs = MenuBall_gcRefs,
+	.gcRefCount = 27,
 };
 
 MenuBall *MenuBall_new(void)
 {
 	if (!MenuBall_inited)
 		MenuBall_static_init();
-	MenuBall *self = as3_alloc_obj(sizeof *self);
+	MenuBall *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MenuBall_class;
 	self->x = NAN;
 	self->y = NAN;

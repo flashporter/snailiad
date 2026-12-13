@@ -30,16 +30,47 @@ static const GameVT IntroPicture_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef IntroPicture_gcRefs[] = {
+	{(uint16_t)offsetof(IntroPicture, velocity), 0},
+	{(uint16_t)offsetof(IntroPicture, acceleration), 0},
+	{(uint16_t)offsetof(IntroPicture, drag), 0},
+	{(uint16_t)offsetof(IntroPicture, maxVelocity), 0},
+	{(uint16_t)offsetof(IntroPicture, origin), 0},
+	{(uint16_t)offsetof(IntroPicture, scrollFactor), 0},
+	{(uint16_t)offsetof(IntroPicture, _point), 0},
+	{(uint16_t)offsetof(IntroPicture, _rect), 0},
+	{(uint16_t)offsetof(IntroPicture, _flashPoint), 0},
+	{(uint16_t)offsetof(IntroPicture, colHullX), 0},
+	{(uint16_t)offsetof(IntroPicture, colHullY), 0},
+	{(uint16_t)offsetof(IntroPicture, colVector), 0},
+	{(uint16_t)offsetof(IntroPicture, colOffsets), 0},
+	{(uint16_t)offsetof(IntroPicture, offset), 0},
+	{(uint16_t)offsetof(IntroPicture, scale), 0},
+	{(uint16_t)offsetof(IntroPicture, blend), 0},
+	{(uint16_t)offsetof(IntroPicture, _animations), 0},
+	{(uint16_t)offsetof(IntroPicture, _curAnim), 0},
+	{(uint16_t)offsetof(IntroPicture, _callback), 1},
+	{(uint16_t)offsetof(IntroPicture, _flashRect), 0},
+	{(uint16_t)offsetof(IntroPicture, _flashRect2), 0},
+	{(uint16_t)offsetof(IntroPicture, _flashPointZero), 0},
+	{(uint16_t)offsetof(IntroPicture, _pixels), 0},
+	{(uint16_t)offsetof(IntroPicture, _framePixels), 0},
+	{(uint16_t)offsetof(IntroPicture, _ct), 0},
+	{(uint16_t)offsetof(IntroPicture, _mtx), 0},
+	{(uint16_t)offsetof(IntroPicture, _bbb), 0},
+};
 const As3Class IntroPicture_class = {
 	"IntroPicture", &FlxSprite_class, NULL,
 	.gvt = &IntroPicture_gvt,
+	.gcRefs = IntroPicture_gcRefs,
+	.gcRefCount = 27,
 };
 
 IntroPicture *IntroPicture_new(int32_t param1)
 {
 	if (!IntroPicture_inited)
 		IntroPicture_static_init();
-	IntroPicture *self = as3_alloc_obj(sizeof *self);
+	IntroPicture *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IntroPicture_class;
 	self->x = NAN;
 	self->y = NAN;

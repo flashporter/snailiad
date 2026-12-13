@@ -33,16 +33,37 @@ static const GameVT HeartHud_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef HeartHud_gcRefs[] = {
+	{(uint16_t)offsetof(HeartHud, velocity), 0},
+	{(uint16_t)offsetof(HeartHud, acceleration), 0},
+	{(uint16_t)offsetof(HeartHud, drag), 0},
+	{(uint16_t)offsetof(HeartHud, maxVelocity), 0},
+	{(uint16_t)offsetof(HeartHud, origin), 0},
+	{(uint16_t)offsetof(HeartHud, scrollFactor), 0},
+	{(uint16_t)offsetof(HeartHud, _point), 0},
+	{(uint16_t)offsetof(HeartHud, _rect), 0},
+	{(uint16_t)offsetof(HeartHud, _flashPoint), 0},
+	{(uint16_t)offsetof(HeartHud, colHullX), 0},
+	{(uint16_t)offsetof(HeartHud, colHullY), 0},
+	{(uint16_t)offsetof(HeartHud, colVector), 0},
+	{(uint16_t)offsetof(HeartHud, colOffsets), 0},
+	{(uint16_t)offsetof(HeartHud, members), 0},
+	{(uint16_t)offsetof(HeartHud, _last), 0},
+	{(uint16_t)offsetof(HeartHud, _sortIndex), 0},
+	{(uint16_t)offsetof(HeartHud, _hearts), 0},
+};
 const As3Class HeartHud_class = {
 	"HeartHud", &FlxGroup_class, (void *(*)(void))HeartHud_new,
 	.gvt = &HeartHud_gvt,
+	.gcRefs = HeartHud_gcRefs,
+	.gcRefCount = 17,
 };
 
 HeartHud *HeartHud_new(void)
 {
 	if (!HeartHud_inited)
 		HeartHud_static_init();
-	HeartHud *self = as3_alloc_obj(sizeof *self);
+	HeartHud *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HeartHud_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -50,6 +50,8 @@ static const GameVT Art_EnemyBird_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemyBird_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemyBird__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyBird__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemyBird_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemyBird, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemyBird, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemyBird, name), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemyBird, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemyBird, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemyBird, _layoutDirection), 0},
+};
 const As3Class Art_EnemyBird_class = {
 	"Art_EnemyBird", &BitmapAsset_class, (void *(*)(void))Art_EnemyBird_new,
 	.gvt = &Art_EnemyBird_gvt,
+	.gcRefs = Art_EnemyBird_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemyBird *Art_EnemyBird_new(void)
 {
 	if (!Art_EnemyBird_inited)
 		Art_EnemyBird_static_init();
-	Art_EnemyBird *self = as3_alloc_obj(sizeof *self);
+	Art_EnemyBird *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemyBird_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

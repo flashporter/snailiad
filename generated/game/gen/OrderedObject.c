@@ -3,13 +3,20 @@
 
 static As3DynSite _dx1; /* a dynamic access's site */
 
+static const As3GcRef OrderedObject_gcRefs[] = {
+	{(uint16_t)offsetof(OrderedObject, _dyn), 0},
+	{(uint16_t)offsetof(OrderedObject, propertyList), 0},
+	{(uint16_t)offsetof(OrderedObject, _item), 1},
+};
 const As3Class OrderedObject_class = {
 	"OrderedObject", NULL, NULL,
+	.gcRefs = OrderedObject_gcRefs,
+	.gcRefCount = 3,
 };
 
 OrderedObject *OrderedObject_new(Any param1)
 {
-	OrderedObject *self = as3_alloc_obj(sizeof *self);
+	OrderedObject *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &OrderedObject_class;
 	AS3_STORE_WB_ANY(self->_item, ANY_NULL);
 	OrderedObject_ctor(self, param1);

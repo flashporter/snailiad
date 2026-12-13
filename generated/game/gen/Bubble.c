@@ -35,16 +35,47 @@ static const GameVT Bubble_gvt = {
 	.Enemy_triggerAi3 = (void *)Bubble_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Bubble_gcRefs[] = {
+	{(uint16_t)offsetof(Bubble, velocity), 0},
+	{(uint16_t)offsetof(Bubble, acceleration), 0},
+	{(uint16_t)offsetof(Bubble, drag), 0},
+	{(uint16_t)offsetof(Bubble, maxVelocity), 0},
+	{(uint16_t)offsetof(Bubble, origin), 0},
+	{(uint16_t)offsetof(Bubble, scrollFactor), 0},
+	{(uint16_t)offsetof(Bubble, _point), 0},
+	{(uint16_t)offsetof(Bubble, _rect), 0},
+	{(uint16_t)offsetof(Bubble, _flashPoint), 0},
+	{(uint16_t)offsetof(Bubble, colHullX), 0},
+	{(uint16_t)offsetof(Bubble, colHullY), 0},
+	{(uint16_t)offsetof(Bubble, colVector), 0},
+	{(uint16_t)offsetof(Bubble, colOffsets), 0},
+	{(uint16_t)offsetof(Bubble, offset), 0},
+	{(uint16_t)offsetof(Bubble, scale), 0},
+	{(uint16_t)offsetof(Bubble, blend), 0},
+	{(uint16_t)offsetof(Bubble, _animations), 0},
+	{(uint16_t)offsetof(Bubble, _curAnim), 0},
+	{(uint16_t)offsetof(Bubble, _callback), 1},
+	{(uint16_t)offsetof(Bubble, _flashRect), 0},
+	{(uint16_t)offsetof(Bubble, _flashRect2), 0},
+	{(uint16_t)offsetof(Bubble, _flashPointZero), 0},
+	{(uint16_t)offsetof(Bubble, _pixels), 0},
+	{(uint16_t)offsetof(Bubble, _framePixels), 0},
+	{(uint16_t)offsetof(Bubble, _ct), 0},
+	{(uint16_t)offsetof(Bubble, _mtx), 0},
+	{(uint16_t)offsetof(Bubble, _bbb), 0},
+};
 const As3Class Bubble_class = {
 	"Bubble", &Enemy_class, NULL,
 	.gvt = &Bubble_gvt,
+	.gcRefs = Bubble_gcRefs,
+	.gcRefCount = 27,
 };
 
 Bubble *Bubble_new(int32_t param1, int32_t param2)
 {
 	if (!Bubble_inited)
 		Bubble_static_init();
-	Bubble *self = as3_alloc_obj(sizeof *self);
+	Bubble *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bubble_class;
 	self->x = NAN;
 	self->y = NAN;

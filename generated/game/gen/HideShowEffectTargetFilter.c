@@ -6,14 +6,22 @@ const char *HideShowEffectTargetFilter_VERSION = "4.1.0.16076";
 static const GameVT HideShowEffectTargetFilter_gvt = {
 	.EffectTargetFilter_defaultFilterFunction = (void *)HideShowEffectTargetFilter_defaultFilterFunction,
 };
+static const As3GcRef HideShowEffectTargetFilter_gcRefs[] = {
+	{(uint16_t)offsetof(HideShowEffectTargetFilter, filterFunction), 1},
+	{(uint16_t)offsetof(HideShowEffectTargetFilter, filterProperties), 0},
+	{(uint16_t)offsetof(HideShowEffectTargetFilter, filterStyles), 0},
+	{(uint16_t)offsetof(HideShowEffectTargetFilter, requiredSemantics), 1},
+};
 const As3Class HideShowEffectTargetFilter_class = {
 	"HideShowEffectTargetFilter", &EffectTargetFilter_class, (void *(*)(void))HideShowEffectTargetFilter_new,
 	.gvt = &HideShowEffectTargetFilter_gvt,
+	.gcRefs = HideShowEffectTargetFilter_gcRefs,
+	.gcRefCount = 4,
 };
 
 HideShowEffectTargetFilter *HideShowEffectTargetFilter_new(void)
 {
-	HideShowEffectTargetFilter *self = as3_alloc_obj(sizeof *self);
+	HideShowEffectTargetFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HideShowEffectTargetFilter_class;
 	AS3_STORE_WB_ANY(self->filterFunction, ANY_NULL);
 	AS3_STORE_WB_ANY(self->requiredSemantics, any_obj(NULL));

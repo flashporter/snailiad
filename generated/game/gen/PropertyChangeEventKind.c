@@ -7,11 +7,13 @@ const char *PropertyChangeEventKind_DELETE = "delete";
 
 const As3Class PropertyChangeEventKind_class = {
 	"PropertyChangeEventKind", NULL, (void *(*)(void))PropertyChangeEventKind_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 PropertyChangeEventKind *PropertyChangeEventKind_new(void)
 {
-	PropertyChangeEventKind *self = as3_alloc_obj(sizeof *self);
+	PropertyChangeEventKind *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PropertyChangeEventKind_class;
 	PropertyChangeEventKind_ctor(self);
 	return self;

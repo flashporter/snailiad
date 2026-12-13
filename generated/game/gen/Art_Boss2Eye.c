@@ -50,6 +50,8 @@ static const GameVT Art_Boss2Eye_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Boss2Eye_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Boss2Eye__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Boss2Eye__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Boss2Eye_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Boss2Eye, _listeners), 1},
+	{(uint16_t)offsetof(Art_Boss2Eye, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Boss2Eye, name), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, _mask), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, _parent), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, blendMode), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, filters), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Boss2Eye, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Boss2Eye, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, _ct), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Boss2Eye, _layoutDirection), 0},
+};
 const As3Class Art_Boss2Eye_class = {
 	"Art_Boss2Eye", &BitmapAsset_class, (void *(*)(void))Art_Boss2Eye_new,
 	.gvt = &Art_Boss2Eye_gvt,
+	.gcRefs = Art_Boss2Eye_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Boss2Eye *Art_Boss2Eye_new(void)
 {
 	if (!Art_Boss2Eye_inited)
 		Art_Boss2Eye_static_init();
-	Art_Boss2Eye *self = as3_alloc_obj(sizeof *self);
+	Art_Boss2Eye *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Boss2Eye_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

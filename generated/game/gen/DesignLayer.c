@@ -14,14 +14,23 @@ static const GameVT DesignLayer_gvt = {
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 	.IMXMLObject_initialized = (void *)DesignLayer_initialized,
 };
+static const As3GcRef DesignLayer_gcRefs[] = {
+	{(uint16_t)offsetof(DesignLayer, _listeners), 1},
+	{(uint16_t)offsetof(DesignLayer, _dispatchTarget), 1},
+	{(uint16_t)offsetof(DesignLayer, _id), 0},
+	{(uint16_t)offsetof(DesignLayer, _parent), 0},
+	{(uint16_t)offsetof(DesignLayer, layerChildren), 0},
+};
 const As3Class DesignLayer_class = {
 	"DesignLayer", &EventDispatcher_class, (void *(*)(void))DesignLayer_new,
 	.gvt = &DesignLayer_gvt,
+	.gcRefs = DesignLayer_gcRefs,
+	.gcRefCount = 5,
 };
 
 DesignLayer *DesignLayer_new(void)
 {
-	DesignLayer *self = as3_alloc_obj(sizeof *self);
+	DesignLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DesignLayer_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->_visible = true;

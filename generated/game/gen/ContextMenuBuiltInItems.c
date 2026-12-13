@@ -3,11 +3,13 @@
 
 const As3Class ContextMenuBuiltInItems_class = {
 	"ContextMenuBuiltInItems", NULL, (void *(*)(void))ContextMenuBuiltInItems_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ContextMenuBuiltInItems *ContextMenuBuiltInItems_new(void)
 {
-	ContextMenuBuiltInItems *self = as3_alloc_obj(sizeof *self);
+	ContextMenuBuiltInItems *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ContextMenuBuiltInItems_class;
 	ContextMenuBuiltInItems_fields((ContextMenuBuiltInItems *)self);
 	ContextMenuBuiltInItems_ctor(self);

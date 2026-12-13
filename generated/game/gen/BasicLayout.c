@@ -12,14 +12,25 @@ static const GameVT BasicLayout_gvt = {
 	.LayoutBase_measure = (void *)BasicLayout_measure,
 	.LayoutBase_updateDisplayList = (void *)BasicLayout_updateDisplayList,
 };
+static const As3GcRef BasicLayout_gcRefs[] = {
+	{(uint16_t)offsetof(BasicLayout, _dispatcher), 0},
+	{(uint16_t)offsetof(BasicLayout, _target), 0},
+	{(uint16_t)offsetof(BasicLayout, _typicalLayoutElement), 0},
+	{(uint16_t)offsetof(BasicLayout, _dropIndicator), 0},
+	{(uint16_t)offsetof(BasicLayout, _dragScrollTimer), 0},
+	{(uint16_t)offsetof(BasicLayout, _dragScrollDelta), 0},
+	{(uint16_t)offsetof(BasicLayout, _dragScrollEvent), 0},
+};
 const As3Class BasicLayout_class = {
 	"BasicLayout", &LayoutBase_class, (void *(*)(void))BasicLayout_new,
 	.gvt = &BasicLayout_gvt,
+	.gcRefs = BasicLayout_gcRefs,
+	.gcRefCount = 7,
 };
 
 BasicLayout *BasicLayout_new(void)
 {
-	BasicLayout *self = as3_alloc_obj(sizeof *self);
+	BasicLayout *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BasicLayout_class;
 	self->_useVirtualLayout = false;
 	self->_horizontalScrollPosition = 0;

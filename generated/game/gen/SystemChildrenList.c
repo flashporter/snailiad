@@ -16,14 +16,21 @@ static const GameVT SystemChildrenList_gvt = {
 	.IChildList_getObjectsUnderPoint = (void *)SystemChildrenList_getObjectsUnderPoint,
 	.IChildList_contains = (void *)SystemChildrenList_contains,
 };
+static const As3GcRef SystemChildrenList_gcRefs[] = {
+	{(uint16_t)offsetof(SystemChildrenList, owner), 0},
+	{(uint16_t)offsetof(SystemChildrenList, lowerBoundReference), 0},
+	{(uint16_t)offsetof(SystemChildrenList, upperBoundReference), 0},
+};
 const As3Class SystemChildrenList_class = {
 	"SystemChildrenList", NULL, NULL,
 	.gvt = &SystemChildrenList_gvt,
+	.gcRefs = SystemChildrenList_gcRefs,
+	.gcRefCount = 3,
 };
 
 SystemChildrenList *SystemChildrenList_new(SystemManager *param1, QName *param2, QName *param3)
 {
-	SystemChildrenList *self = as3_alloc_obj(sizeof *self);
+	SystemChildrenList *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SystemChildrenList_class;
 	SystemChildrenList_ctor(self, param1, param2, param3);
 	return self;

@@ -32,16 +32,47 @@ static const GameVT Armor_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Armor_gcRefs[] = {
+	{(uint16_t)offsetof(Armor, velocity), 0},
+	{(uint16_t)offsetof(Armor, acceleration), 0},
+	{(uint16_t)offsetof(Armor, drag), 0},
+	{(uint16_t)offsetof(Armor, maxVelocity), 0},
+	{(uint16_t)offsetof(Armor, origin), 0},
+	{(uint16_t)offsetof(Armor, scrollFactor), 0},
+	{(uint16_t)offsetof(Armor, _point), 0},
+	{(uint16_t)offsetof(Armor, _rect), 0},
+	{(uint16_t)offsetof(Armor, _flashPoint), 0},
+	{(uint16_t)offsetof(Armor, colHullX), 0},
+	{(uint16_t)offsetof(Armor, colHullY), 0},
+	{(uint16_t)offsetof(Armor, colVector), 0},
+	{(uint16_t)offsetof(Armor, colOffsets), 0},
+	{(uint16_t)offsetof(Armor, offset), 0},
+	{(uint16_t)offsetof(Armor, scale), 0},
+	{(uint16_t)offsetof(Armor, blend), 0},
+	{(uint16_t)offsetof(Armor, _animations), 0},
+	{(uint16_t)offsetof(Armor, _curAnim), 0},
+	{(uint16_t)offsetof(Armor, _callback), 1},
+	{(uint16_t)offsetof(Armor, _flashRect), 0},
+	{(uint16_t)offsetof(Armor, _flashRect2), 0},
+	{(uint16_t)offsetof(Armor, _flashPointZero), 0},
+	{(uint16_t)offsetof(Armor, _pixels), 0},
+	{(uint16_t)offsetof(Armor, _framePixels), 0},
+	{(uint16_t)offsetof(Armor, _ct), 0},
+	{(uint16_t)offsetof(Armor, _mtx), 0},
+	{(uint16_t)offsetof(Armor, _bbb), 0},
+};
 const As3Class Armor_class = {
 	"Armor", &SuperUniqueItem_class, NULL,
 	.gvt = &Armor_gvt,
+	.gcRefs = Armor_gcRefs,
+	.gcRefCount = 27,
 };
 
 Armor *Armor_new(int32_t param1, int32_t param2)
 {
 	if (!Armor_inited)
 		Armor_static_init();
-	Armor *self = as3_alloc_obj(sizeof *self);
+	Armor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Armor_class;
 	self->x = NAN;
 	self->y = NAN;

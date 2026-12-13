@@ -3,13 +3,21 @@
 
 const char *ItemPendingError_VERSION = "4.1.0.16076";
 
+static const As3GcRef ItemPendingError_gcRefs[] = {
+	{(uint16_t)offsetof(ItemPendingError, _dyn), 0},
+	{(uint16_t)offsetof(ItemPendingError, message), 0},
+	{(uint16_t)offsetof(ItemPendingError, name), 0},
+	{(uint16_t)offsetof(ItemPendingError, _responders), 0},
+};
 const As3Class ItemPendingError_class = {
 	"ItemPendingError", &Error_class, NULL,
+	.gcRefs = ItemPendingError_gcRefs,
+	.gcRefCount = 4,
 };
 
 ItemPendingError *ItemPendingError_new(const char *param1)
 {
-	ItemPendingError *self = as3_alloc_obj(sizeof *self);
+	ItemPendingError *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ItemPendingError_class;
 	Error_fields((Error *)self);
 	ItemPendingError_ctor(self, param1);

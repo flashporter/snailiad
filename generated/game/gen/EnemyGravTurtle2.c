@@ -40,16 +40,47 @@ static const GameVT EnemyGravTurtle2_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyGravTurtle2_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyGravTurtle2, velocity), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, acceleration), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, drag), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, origin), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _point), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _rect), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, colHullX), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, colHullY), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, colVector), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, offset), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, scale), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, blend), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _animations), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _callback), 1},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _pixels), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _ct), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _mtx), 0},
+	{(uint16_t)offsetof(EnemyGravTurtle2, _bbb), 0},
+};
 const As3Class EnemyGravTurtle2_class = {
 	"EnemyGravTurtle2", &Enemy_class, NULL,
 	.gvt = &EnemyGravTurtle2_gvt,
+	.gcRefs = EnemyGravTurtle2_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyGravTurtle2 *EnemyGravTurtle2_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!EnemyGravTurtle2_inited)
 		EnemyGravTurtle2_static_init();
-	EnemyGravTurtle2 *self = as3_alloc_obj(sizeof *self);
+	EnemyGravTurtle2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyGravTurtle2_class;
 	self->x = NAN;
 	self->y = NAN;

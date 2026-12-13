@@ -28,16 +28,38 @@ static const GameVT Boss4BulletGroups_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef Boss4BulletGroups_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4BulletGroups, velocity), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, acceleration), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, drag), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, origin), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, _point), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, _rect), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, colHullX), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, colHullY), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, colVector), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, members), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, _last), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, _sortIndex), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, groups), 0},
+	{(uint16_t)offsetof(Boss4BulletGroups, bulletLists), 0},
+};
 const As3Class Boss4BulletGroups_class = {
 	"Boss4BulletGroups", &FlxGroup_class, (void *(*)(void))Boss4BulletGroups_new,
 	.gvt = &Boss4BulletGroups_gvt,
+	.gcRefs = Boss4BulletGroups_gcRefs,
+	.gcRefCount = 18,
 };
 
 Boss4BulletGroups *Boss4BulletGroups_new(void)
 {
 	if (!Boss4BulletGroups_inited)
 		Boss4BulletGroups_static_init();
-	Boss4BulletGroups *self = as3_alloc_obj(sizeof *self);
+	Boss4BulletGroups *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4BulletGroups_class;
 	self->x = NAN;
 	self->y = NAN;

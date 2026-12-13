@@ -50,6 +50,8 @@ static const GameVT Art_IntroPicture4_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_IntroPicture4_gvt = {
 	.DisplayObject_get_filters = (void *)Art_IntroPicture4__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_IntroPicture4__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_IntroPicture4_gcRefs[] = {
+	{(uint16_t)offsetof(Art_IntroPicture4, _listeners), 1},
+	{(uint16_t)offsetof(Art_IntroPicture4, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_IntroPicture4, name), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, _mask), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, _parent), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, loadedBy), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, blendMode), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, filters), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, scrollRect), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_IntroPicture4, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_IntroPicture4, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, _cacheM), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, _ct), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, bitmapData), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_IntroPicture4, _layoutDirection), 0},
+};
 const As3Class Art_IntroPicture4_class = {
 	"Art_IntroPicture4", &BitmapAsset_class, (void *(*)(void))Art_IntroPicture4_new,
 	.gvt = &Art_IntroPicture4_gvt,
+	.gcRefs = Art_IntroPicture4_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_IntroPicture4 *Art_IntroPicture4_new(void)
 {
 	if (!Art_IntroPicture4_inited)
 		Art_IntroPicture4_static_init();
-	Art_IntroPicture4 *self = as3_alloc_obj(sizeof *self);
+	Art_IntroPicture4 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_IntroPicture4_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

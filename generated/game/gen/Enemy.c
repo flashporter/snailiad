@@ -29,16 +29,47 @@ static const GameVT Enemy_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Enemy_gcRefs[] = {
+	{(uint16_t)offsetof(Enemy, velocity), 0},
+	{(uint16_t)offsetof(Enemy, acceleration), 0},
+	{(uint16_t)offsetof(Enemy, drag), 0},
+	{(uint16_t)offsetof(Enemy, maxVelocity), 0},
+	{(uint16_t)offsetof(Enemy, origin), 0},
+	{(uint16_t)offsetof(Enemy, scrollFactor), 0},
+	{(uint16_t)offsetof(Enemy, _point), 0},
+	{(uint16_t)offsetof(Enemy, _rect), 0},
+	{(uint16_t)offsetof(Enemy, _flashPoint), 0},
+	{(uint16_t)offsetof(Enemy, colHullX), 0},
+	{(uint16_t)offsetof(Enemy, colHullY), 0},
+	{(uint16_t)offsetof(Enemy, colVector), 0},
+	{(uint16_t)offsetof(Enemy, colOffsets), 0},
+	{(uint16_t)offsetof(Enemy, offset), 0},
+	{(uint16_t)offsetof(Enemy, scale), 0},
+	{(uint16_t)offsetof(Enemy, blend), 0},
+	{(uint16_t)offsetof(Enemy, _animations), 0},
+	{(uint16_t)offsetof(Enemy, _curAnim), 0},
+	{(uint16_t)offsetof(Enemy, _callback), 1},
+	{(uint16_t)offsetof(Enemy, _flashRect), 0},
+	{(uint16_t)offsetof(Enemy, _flashRect2), 0},
+	{(uint16_t)offsetof(Enemy, _flashPointZero), 0},
+	{(uint16_t)offsetof(Enemy, _pixels), 0},
+	{(uint16_t)offsetof(Enemy, _framePixels), 0},
+	{(uint16_t)offsetof(Enemy, _ct), 0},
+	{(uint16_t)offsetof(Enemy, _mtx), 0},
+	{(uint16_t)offsetof(Enemy, _bbb), 0},
+};
 const As3Class Enemy_class = {
 	"Enemy", &FlxSprite_class, NULL,
 	.gvt = &Enemy_gvt,
+	.gcRefs = Enemy_gcRefs,
+	.gcRefCount = 27,
 };
 
 Enemy *Enemy_new(int32_t param1, int32_t param2, int32_t param3, int32_t param4, int32_t param5, bool param6)
 {
 	if (!Enemy_inited)
 		Enemy_static_init();
-	Enemy *self = as3_alloc_obj(sizeof *self);
+	Enemy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Enemy_class;
 	self->x = NAN;
 	self->y = NAN;

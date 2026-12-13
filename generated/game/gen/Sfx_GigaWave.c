@@ -13,16 +13,25 @@ static const GameVT Sfx_GigaWave_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_GigaWave_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_GigaWave, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_GigaWave, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_GigaWave, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_GigaWave, url), 0},
+	{(uint16_t)offsetof(Sfx_GigaWave, id3), 1},
+};
 const As3Class Sfx_GigaWave_class = {
 	"Sfx_GigaWave", &SoundAsset_class, (void *(*)(void))Sfx_GigaWave_new,
 	.gvt = &Sfx_GigaWave_gvt,
+	.gcRefs = Sfx_GigaWave_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_GigaWave *Sfx_GigaWave_new(void)
 {
 	if (!Sfx_GigaWave_inited)
 		Sfx_GigaWave_static_init();
-	Sfx_GigaWave *self = as3_alloc_obj(sizeof *self);
+	Sfx_GigaWave *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_GigaWave_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -27,16 +27,47 @@ static const GameVT EndingBg_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef EndingBg_gcRefs[] = {
+	{(uint16_t)offsetof(EndingBg, velocity), 0},
+	{(uint16_t)offsetof(EndingBg, acceleration), 0},
+	{(uint16_t)offsetof(EndingBg, drag), 0},
+	{(uint16_t)offsetof(EndingBg, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingBg, origin), 0},
+	{(uint16_t)offsetof(EndingBg, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingBg, _point), 0},
+	{(uint16_t)offsetof(EndingBg, _rect), 0},
+	{(uint16_t)offsetof(EndingBg, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingBg, colHullX), 0},
+	{(uint16_t)offsetof(EndingBg, colHullY), 0},
+	{(uint16_t)offsetof(EndingBg, colVector), 0},
+	{(uint16_t)offsetof(EndingBg, colOffsets), 0},
+	{(uint16_t)offsetof(EndingBg, offset), 0},
+	{(uint16_t)offsetof(EndingBg, scale), 0},
+	{(uint16_t)offsetof(EndingBg, blend), 0},
+	{(uint16_t)offsetof(EndingBg, _animations), 0},
+	{(uint16_t)offsetof(EndingBg, _curAnim), 0},
+	{(uint16_t)offsetof(EndingBg, _callback), 1},
+	{(uint16_t)offsetof(EndingBg, _flashRect), 0},
+	{(uint16_t)offsetof(EndingBg, _flashRect2), 0},
+	{(uint16_t)offsetof(EndingBg, _flashPointZero), 0},
+	{(uint16_t)offsetof(EndingBg, _pixels), 0},
+	{(uint16_t)offsetof(EndingBg, _framePixels), 0},
+	{(uint16_t)offsetof(EndingBg, _ct), 0},
+	{(uint16_t)offsetof(EndingBg, _mtx), 0},
+	{(uint16_t)offsetof(EndingBg, _bbb), 0},
+};
 const As3Class EndingBg_class = {
 	"EndingBg", &FlxSprite_class, (void *(*)(void))EndingBg_new,
 	.gvt = &EndingBg_gvt,
+	.gcRefs = EndingBg_gcRefs,
+	.gcRefCount = 27,
 };
 
 EndingBg *EndingBg_new(void)
 {
 	if (!EndingBg_inited)
 		EndingBg_static_init();
-	EndingBg *self = as3_alloc_obj(sizeof *self);
+	EndingBg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingBg_class;
 	self->x = NAN;
 	self->y = NAN;

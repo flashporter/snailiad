@@ -3,15 +3,22 @@
 
 const void *SaturationShader_ShaderClass_;
 
+static const As3GcRef SaturationShader_gcRefs[] = {
+	{(uint16_t)offsetof(SaturationShader, data), 0},
+	{(uint16_t)offsetof(SaturationShader, precisionHint), 0},
+	{(uint16_t)offsetof(SaturationShader, _byteCode), 0},
+};
 const As3Class SaturationShader_class = {
 	"SaturationShader", &Shader_class, (void *(*)(void))SaturationShader_new,
+	.gcRefs = SaturationShader_gcRefs,
+	.gcRefCount = 3,
 };
 
 SaturationShader *SaturationShader_new(void)
 {
 	if (!SaturationShader_inited)
 		SaturationShader_static_init();
-	SaturationShader *self = as3_alloc_obj(sizeof *self);
+	SaturationShader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaturationShader_class;
 	Shader_fields((Shader *)self);
 	SaturationShader_ctor(self);

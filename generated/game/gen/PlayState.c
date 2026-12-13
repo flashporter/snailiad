@@ -114,6 +114,8 @@ static const GameVT PlayState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -158,16 +160,43 @@ static const GameVT PlayState_gvt = {
 	.DisplayObject_get_filters = (void *)PlayState__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)PlayState__DisplayObject_get_scrollRect,
 };
+static const As3GcRef PlayState_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState, _listeners), 1},
+	{(uint16_t)offsetof(PlayState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState, name), 0},
+	{(uint16_t)offsetof(PlayState, _mask), 0},
+	{(uint16_t)offsetof(PlayState, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState, _parent), 0},
+	{(uint16_t)offsetof(PlayState, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState, blendMode), 0},
+	{(uint16_t)offsetof(PlayState, filters), 0},
+	{(uint16_t)offsetof(PlayState, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState, _ct), 0},
+	{(uint16_t)offsetof(PlayState, focusRect), 1},
+	{(uint16_t)offsetof(PlayState, contextMenu), 1},
+	{(uint16_t)offsetof(PlayState, _children), 0},
+	{(uint16_t)offsetof(PlayState, hitArea), 0},
+	{(uint16_t)offsetof(PlayState, soundTransform), 1},
+	{(uint16_t)offsetof(PlayState, _graphics), 0},
+	{(uint16_t)offsetof(PlayState, defaultGroup), 0},
+};
 const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, (void *(*)(void))PlayState_new,
 	.gvt = &PlayState_gvt,
+	.gcRefs = PlayState_gcRefs,
+	.gcRefCount = 23,
 };
 
 PlayState *PlayState_new(void)
 {
 	if (!PlayState_inited)
 		PlayState_static_init();
-	PlayState *self = as3_alloc_obj(sizeof *self);
+	PlayState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
@@ -588,7 +617,7 @@ void PlayState_setArea(int32_t param1)
 		return;
 	}
 	PlayState_area = param1;
-	_loc2_ = (_t1 = any_str(NativeText_lang("PlayState.setArea#1", "SNAIL TOWN")), _t2 = any_str(NativeText_lang("PlayState.setArea#7", "SHRINE OF IRIS")), LIST(_t1, any_str("MARE CARELIA"), any_str("SPIRALIS SILERE"), any_str("AMASTRIDA ABYSSUS"), any_str("LUX LIRATA"), any_str("???"), _t2, any_str("BOSS RUSH")));
+	_loc2_ = (_t1 = any_str(NativeText_lang("PlayState.setArea#1", "SNAIL TOWN")), _t2 = any_str(NativeText_lang("PlayState.setArea#7", "SHRINE OF IRIS")), LIST(_t1, any_str("MARE CARELIA"), any_str("SPIRALIS SILERE"), any_str("AMASTRIDA ABYSSUS"), any_str("LUX LIRATA"), any_str("?\??"), _t2, any_str("BOSS RUSH")));
 	AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), any_coerce_str(List_get(_loc2_, PlayState_area)));
 	Radar_setNumber((Radar *)(AS3_NN(Hud *, PlayState_hud)->radar));
 }

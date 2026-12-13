@@ -32,16 +32,47 @@ static const GameVT TurboFire_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef TurboFire_gcRefs[] = {
+	{(uint16_t)offsetof(TurboFire, velocity), 0},
+	{(uint16_t)offsetof(TurboFire, acceleration), 0},
+	{(uint16_t)offsetof(TurboFire, drag), 0},
+	{(uint16_t)offsetof(TurboFire, maxVelocity), 0},
+	{(uint16_t)offsetof(TurboFire, origin), 0},
+	{(uint16_t)offsetof(TurboFire, scrollFactor), 0},
+	{(uint16_t)offsetof(TurboFire, _point), 0},
+	{(uint16_t)offsetof(TurboFire, _rect), 0},
+	{(uint16_t)offsetof(TurboFire, _flashPoint), 0},
+	{(uint16_t)offsetof(TurboFire, colHullX), 0},
+	{(uint16_t)offsetof(TurboFire, colHullY), 0},
+	{(uint16_t)offsetof(TurboFire, colVector), 0},
+	{(uint16_t)offsetof(TurboFire, colOffsets), 0},
+	{(uint16_t)offsetof(TurboFire, offset), 0},
+	{(uint16_t)offsetof(TurboFire, scale), 0},
+	{(uint16_t)offsetof(TurboFire, blend), 0},
+	{(uint16_t)offsetof(TurboFire, _animations), 0},
+	{(uint16_t)offsetof(TurboFire, _curAnim), 0},
+	{(uint16_t)offsetof(TurboFire, _callback), 1},
+	{(uint16_t)offsetof(TurboFire, _flashRect), 0},
+	{(uint16_t)offsetof(TurboFire, _flashRect2), 0},
+	{(uint16_t)offsetof(TurboFire, _flashPointZero), 0},
+	{(uint16_t)offsetof(TurboFire, _pixels), 0},
+	{(uint16_t)offsetof(TurboFire, _framePixels), 0},
+	{(uint16_t)offsetof(TurboFire, _ct), 0},
+	{(uint16_t)offsetof(TurboFire, _mtx), 0},
+	{(uint16_t)offsetof(TurboFire, _bbb), 0},
+};
 const As3Class TurboFire_class = {
 	"TurboFire", &UniqueItem_class, NULL,
 	.gvt = &TurboFire_gvt,
+	.gcRefs = TurboFire_gcRefs,
+	.gcRefCount = 27,
 };
 
 TurboFire *TurboFire_new(int32_t param1, int32_t param2)
 {
 	if (!TurboFire_inited)
 		TurboFire_static_init();
-	TurboFire *self = as3_alloc_obj(sizeof *self);
+	TurboFire *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TurboFire_class;
 	self->x = NAN;
 	self->y = NAN;

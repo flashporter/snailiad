@@ -30,16 +30,47 @@ static const GameVT ExplosionSmall_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.Explosion_boom = (void *)ExplosionSmall_boom,
 };
+static const As3GcRef ExplosionSmall_gcRefs[] = {
+	{(uint16_t)offsetof(ExplosionSmall, velocity), 0},
+	{(uint16_t)offsetof(ExplosionSmall, acceleration), 0},
+	{(uint16_t)offsetof(ExplosionSmall, drag), 0},
+	{(uint16_t)offsetof(ExplosionSmall, maxVelocity), 0},
+	{(uint16_t)offsetof(ExplosionSmall, origin), 0},
+	{(uint16_t)offsetof(ExplosionSmall, scrollFactor), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _point), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _rect), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _flashPoint), 0},
+	{(uint16_t)offsetof(ExplosionSmall, colHullX), 0},
+	{(uint16_t)offsetof(ExplosionSmall, colHullY), 0},
+	{(uint16_t)offsetof(ExplosionSmall, colVector), 0},
+	{(uint16_t)offsetof(ExplosionSmall, colOffsets), 0},
+	{(uint16_t)offsetof(ExplosionSmall, offset), 0},
+	{(uint16_t)offsetof(ExplosionSmall, scale), 0},
+	{(uint16_t)offsetof(ExplosionSmall, blend), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _animations), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _curAnim), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _callback), 1},
+	{(uint16_t)offsetof(ExplosionSmall, _flashRect), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _flashRect2), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _flashPointZero), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _pixels), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _framePixels), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _ct), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _mtx), 0},
+	{(uint16_t)offsetof(ExplosionSmall, _bbb), 0},
+};
 const As3Class ExplosionSmall_class = {
 	"ExplosionSmall", &Explosion_class, (void *(*)(void))ExplosionSmall_new,
 	.gvt = &ExplosionSmall_gvt,
+	.gcRefs = ExplosionSmall_gcRefs,
+	.gcRefCount = 27,
 };
 
 ExplosionSmall *ExplosionSmall_new(void)
 {
 	if (!ExplosionSmall_inited)
 		ExplosionSmall_static_init();
-	ExplosionSmall *self = as3_alloc_obj(sizeof *self);
+	ExplosionSmall *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExplosionSmall_class;
 	self->x = NAN;
 	self->y = NAN;

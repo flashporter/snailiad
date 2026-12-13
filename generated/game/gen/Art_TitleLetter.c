@@ -50,6 +50,8 @@ static const GameVT Art_TitleLetter_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_TitleLetter_gvt = {
 	.DisplayObject_get_filters = (void *)Art_TitleLetter__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_TitleLetter__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_TitleLetter_gcRefs[] = {
+	{(uint16_t)offsetof(Art_TitleLetter, _listeners), 1},
+	{(uint16_t)offsetof(Art_TitleLetter, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_TitleLetter, name), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, _mask), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, _parent), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, loadedBy), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, blendMode), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, filters), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, scrollRect), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_TitleLetter, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_TitleLetter, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, _cacheM), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, _ct), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, bitmapData), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, _layoutDirection), 0},
+};
 const As3Class Art_TitleLetter_class = {
 	"Art_TitleLetter", &BitmapAsset_class, (void *(*)(void))Art_TitleLetter_new,
 	.gvt = &Art_TitleLetter_gvt,
+	.gcRefs = Art_TitleLetter_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_TitleLetter *Art_TitleLetter_new(void)
 {
 	if (!Art_TitleLetter_inited)
 		Art_TitleLetter_static_init();
-	Art_TitleLetter *self = as3_alloc_obj(sizeof *self);
+	Art_TitleLetter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_TitleLetter_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -122,14 +122,29 @@ static const GameVT ZoomInstance_gvt = {
 	.IEffectInstance_finishEffect = (void *)ZoomInstance_finishEffect,
 	.IEffectInstance_finishRepeat = (void *)EffectInstance_finishRepeat,
 };
+static const As3GcRef ZoomInstance_gcRefs[] = {
+	{(uint16_t)offsetof(ZoomInstance, _listeners), 1},
+	{(uint16_t)offsetof(ZoomInstance, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ZoomInstance, delayTimer), 0},
+	{(uint16_t)offsetof(ZoomInstance, parentCompositeEffectInstance), 0},
+	{(uint16_t)offsetof(ZoomInstance, _effect), 0},
+	{(uint16_t)offsetof(ZoomInstance, _effectTargetHost), 0},
+	{(uint16_t)offsetof(ZoomInstance, _propertyChanges), 0},
+	{(uint16_t)offsetof(ZoomInstance, _target), 1},
+	{(uint16_t)offsetof(ZoomInstance, _triggerEvent), 0},
+	{(uint16_t)offsetof(ZoomInstance, easingFunction), 1},
+	{(uint16_t)offsetof(ZoomInstance, tween), 0},
+};
 const As3Class ZoomInstance_class = {
 	"ZoomInstance", &TweenEffectInstance_class, NULL,
 	.gvt = &ZoomInstance_gvt,
+	.gcRefs = ZoomInstance_gcRefs,
+	.gcRefCount = 11,
 };
 
 ZoomInstance *ZoomInstance_new(Any param1)
 {
-	ZoomInstance *self = as3_alloc_obj(sizeof *self);
+	ZoomInstance *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ZoomInstance_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->delayStartTime = 0;

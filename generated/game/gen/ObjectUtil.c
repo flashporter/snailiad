@@ -25,13 +25,15 @@ Any ObjectUtil_CLASS_INFO_CACHE = {.tag = ANY_T_NULL};
 
 const As3Class ObjectUtil_class = {
 	"ObjectUtil", NULL, (void *(*)(void))ObjectUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ObjectUtil *ObjectUtil_new(void)
 {
 	if (!ObjectUtil_inited)
 		ObjectUtil_static_init();
-	ObjectUtil *self = as3_alloc_obj(sizeof *self);
+	ObjectUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ObjectUtil_class;
 	ObjectUtil_ctor(self);
 	return self;

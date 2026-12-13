@@ -32,16 +32,47 @@ static const GameVT HelixFragment_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef HelixFragment_gcRefs[] = {
+	{(uint16_t)offsetof(HelixFragment, velocity), 0},
+	{(uint16_t)offsetof(HelixFragment, acceleration), 0},
+	{(uint16_t)offsetof(HelixFragment, drag), 0},
+	{(uint16_t)offsetof(HelixFragment, maxVelocity), 0},
+	{(uint16_t)offsetof(HelixFragment, origin), 0},
+	{(uint16_t)offsetof(HelixFragment, scrollFactor), 0},
+	{(uint16_t)offsetof(HelixFragment, _point), 0},
+	{(uint16_t)offsetof(HelixFragment, _rect), 0},
+	{(uint16_t)offsetof(HelixFragment, _flashPoint), 0},
+	{(uint16_t)offsetof(HelixFragment, colHullX), 0},
+	{(uint16_t)offsetof(HelixFragment, colHullY), 0},
+	{(uint16_t)offsetof(HelixFragment, colVector), 0},
+	{(uint16_t)offsetof(HelixFragment, colOffsets), 0},
+	{(uint16_t)offsetof(HelixFragment, offset), 0},
+	{(uint16_t)offsetof(HelixFragment, scale), 0},
+	{(uint16_t)offsetof(HelixFragment, blend), 0},
+	{(uint16_t)offsetof(HelixFragment, _animations), 0},
+	{(uint16_t)offsetof(HelixFragment, _curAnim), 0},
+	{(uint16_t)offsetof(HelixFragment, _callback), 1},
+	{(uint16_t)offsetof(HelixFragment, _flashRect), 0},
+	{(uint16_t)offsetof(HelixFragment, _flashRect2), 0},
+	{(uint16_t)offsetof(HelixFragment, _flashPointZero), 0},
+	{(uint16_t)offsetof(HelixFragment, _pixels), 0},
+	{(uint16_t)offsetof(HelixFragment, _framePixels), 0},
+	{(uint16_t)offsetof(HelixFragment, _ct), 0},
+	{(uint16_t)offsetof(HelixFragment, _mtx), 0},
+	{(uint16_t)offsetof(HelixFragment, _bbb), 0},
+};
 const As3Class HelixFragment_class = {
 	"HelixFragment", &UniqueItem_class, NULL,
 	.gvt = &HelixFragment_gvt,
+	.gcRefs = HelixFragment_gcRefs,
+	.gcRefCount = 27,
 };
 
 HelixFragment *HelixFragment_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!HelixFragment_inited)
 		HelixFragment_static_init();
-	HelixFragment *self = as3_alloc_obj(sizeof *self);
+	HelixFragment *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HelixFragment_class;
 	self->x = NAN;
 	self->y = NAN;

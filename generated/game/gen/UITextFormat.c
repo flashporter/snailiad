@@ -20,13 +20,42 @@ void *UITextFormat__embeddedFontRegistry;
 void *UITextFormat__textFieldFactory;
 const char *UITextFormat_VERSION = "4.1.0.16076";
 
+static const As3GcRef UITextFormat_gcRefs[] = {
+	{(uint16_t)offsetof(UITextFormat, font), 0},
+	{(uint16_t)offsetof(UITextFormat, size), 1},
+	{(uint16_t)offsetof(UITextFormat, color), 1},
+	{(uint16_t)offsetof(UITextFormat, bold), 1},
+	{(uint16_t)offsetof(UITextFormat, italic), 1},
+	{(uint16_t)offsetof(UITextFormat, underline), 1},
+	{(uint16_t)offsetof(UITextFormat, url), 0},
+	{(uint16_t)offsetof(UITextFormat, target), 0},
+	{(uint16_t)offsetof(UITextFormat, align), 0},
+	{(uint16_t)offsetof(UITextFormat, leftMargin), 1},
+	{(uint16_t)offsetof(UITextFormat, rightMargin), 1},
+	{(uint16_t)offsetof(UITextFormat, indent), 1},
+	{(uint16_t)offsetof(UITextFormat, leading), 1},
+	{(uint16_t)offsetof(UITextFormat, letterSpacing), 1},
+	{(uint16_t)offsetof(UITextFormat, kerning), 1},
+	{(uint16_t)offsetof(UITextFormat, blockIndent), 1},
+	{(uint16_t)offsetof(UITextFormat, bullet), 1},
+	{(uint16_t)offsetof(UITextFormat, tabStops), 0},
+	{(uint16_t)offsetof(UITextFormat, display), 0},
+	{(uint16_t)offsetof(UITextFormat, systemManager), 0},
+	{(uint16_t)offsetof(UITextFormat, antiAliasType), 0},
+	{(uint16_t)offsetof(UITextFormat, direction), 0},
+	{(uint16_t)offsetof(UITextFormat, gridFitType), 0},
+	{(uint16_t)offsetof(UITextFormat, locale), 0},
+	{(uint16_t)offsetof(UITextFormat, _moduleFactory), 0},
+};
 const As3Class UITextFormat_class = {
 	"UITextFormat", &TextFormat_class, NULL,
+	.gcRefs = UITextFormat_gcRefs,
+	.gcRefCount = 25,
 };
 
 UITextFormat *UITextFormat_new(void *param1, const char *param2, Any param3, Any param4, Any param5, Any param6, Any param7, const char *param8, const char *param9, const char *param10, Any param11, Any param12, Any param13, Any param14)
 {
-	UITextFormat *self = as3_alloc_obj(sizeof *self);
+	UITextFormat *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &UITextFormat_class;
 	TextFormat_fields((TextFormat *)self);
 	self->sharpness = NAN;

@@ -25,16 +25,39 @@ static const GameVT ExplosionPool_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef ExplosionPool_gcRefs[] = {
+	{(uint16_t)offsetof(ExplosionPool, velocity), 0},
+	{(uint16_t)offsetof(ExplosionPool, acceleration), 0},
+	{(uint16_t)offsetof(ExplosionPool, drag), 0},
+	{(uint16_t)offsetof(ExplosionPool, maxVelocity), 0},
+	{(uint16_t)offsetof(ExplosionPool, origin), 0},
+	{(uint16_t)offsetof(ExplosionPool, scrollFactor), 0},
+	{(uint16_t)offsetof(ExplosionPool, _point), 0},
+	{(uint16_t)offsetof(ExplosionPool, _rect), 0},
+	{(uint16_t)offsetof(ExplosionPool, _flashPoint), 0},
+	{(uint16_t)offsetof(ExplosionPool, colHullX), 0},
+	{(uint16_t)offsetof(ExplosionPool, colHullY), 0},
+	{(uint16_t)offsetof(ExplosionPool, colVector), 0},
+	{(uint16_t)offsetof(ExplosionPool, colOffsets), 0},
+	{(uint16_t)offsetof(ExplosionPool, members), 0},
+	{(uint16_t)offsetof(ExplosionPool, _last), 0},
+	{(uint16_t)offsetof(ExplosionPool, _sortIndex), 0},
+	{(uint16_t)offsetof(ExplosionPool, groups), 0},
+	{(uint16_t)offsetof(ExplosionPool, explosionLists), 0},
+	{(uint16_t)offsetof(ExplosionPool, MAX_EXPLOSIONS), 0},
+};
 const As3Class ExplosionPool_class = {
 	"ExplosionPool", &FlxGroup_class, (void *(*)(void))ExplosionPool_new,
 	.gvt = &ExplosionPool_gvt,
+	.gcRefs = ExplosionPool_gcRefs,
+	.gcRefCount = 19,
 };
 
 ExplosionPool *ExplosionPool_new(void)
 {
 	if (!ExplosionPool_inited)
 		ExplosionPool_static_init();
-	ExplosionPool *self = as3_alloc_obj(sizeof *self);
+	ExplosionPool *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExplosionPool_class;
 	self->x = NAN;
 	self->y = NAN;

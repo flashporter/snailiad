@@ -7,11 +7,13 @@ Number LayoutElementUIComponentUtils_DEFAULT_MAX_HEIGHT = 10000;
 
 const As3Class LayoutElementUIComponentUtils_class = {
 	"LayoutElementUIComponentUtils", NULL, (void *(*)(void))LayoutElementUIComponentUtils_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 LayoutElementUIComponentUtils *LayoutElementUIComponentUtils_new(void)
 {
-	LayoutElementUIComponentUtils *self = as3_alloc_obj(sizeof *self);
+	LayoutElementUIComponentUtils *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LayoutElementUIComponentUtils_class;
 	LayoutElementUIComponentUtils_ctor(self);
 	return self;

@@ -3,13 +3,19 @@
 
 static As3DynSite _dx1; /* a dynamic access's site */
 
+static const As3GcRef CSSCondition_gcRefs[] = {
+	{(uint16_t)offsetof(CSSCondition, _kind), 0},
+	{(uint16_t)offsetof(CSSCondition, _value), 0},
+};
 const As3Class CSSCondition_class = {
 	"CSSCondition", NULL, NULL,
+	.gcRefs = CSSCondition_gcRefs,
+	.gcRefCount = 2,
 };
 
 CSSCondition *CSSCondition_new(const char *param1, const char *param2)
 {
-	CSSCondition *self = as3_alloc_obj(sizeof *self);
+	CSSCondition *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CSSCondition_class;
 	CSSCondition_ctor(self, param1, param2);
 	return self;

@@ -13,16 +13,25 @@ static const GameVT Sfx_PongMiss_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_PongMiss_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_PongMiss, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_PongMiss, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_PongMiss, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_PongMiss, url), 0},
+	{(uint16_t)offsetof(Sfx_PongMiss, id3), 1},
+};
 const As3Class Sfx_PongMiss_class = {
 	"Sfx_PongMiss", &SoundAsset_class, (void *(*)(void))Sfx_PongMiss_new,
 	.gvt = &Sfx_PongMiss_gvt,
+	.gcRefs = Sfx_PongMiss_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_PongMiss *Sfx_PongMiss_new(void)
 {
 	if (!Sfx_PongMiss_inited)
 		Sfx_PongMiss_static_init();
-	Sfx_PongMiss *self = as3_alloc_obj(sizeof *self);
+	Sfx_PongMiss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_PongMiss_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -7,11 +7,13 @@ const char *StringUtil_VERSION = "4.1.0.16076";
 
 const As3Class StringUtil_class = {
 	"StringUtil", NULL, (void *(*)(void))StringUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 StringUtil *StringUtil_new(void)
 {
-	StringUtil *self = as3_alloc_obj(sizeof *self);
+	StringUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StringUtil_class;
 	StringUtil_ctor(self);
 	return self;

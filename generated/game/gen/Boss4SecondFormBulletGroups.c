@@ -28,16 +28,38 @@ static const GameVT Boss4SecondFormBulletGroups_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef Boss4SecondFormBulletGroups_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, velocity), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, acceleration), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, drag), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, origin), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, _point), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, _rect), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, colHullX), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, colHullY), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, colVector), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, members), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, _last), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, _sortIndex), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, groups), 0},
+	{(uint16_t)offsetof(Boss4SecondFormBulletGroups, bulletLists), 0},
+};
 const As3Class Boss4SecondFormBulletGroups_class = {
 	"Boss4SecondFormBulletGroups", &FlxGroup_class, (void *(*)(void))Boss4SecondFormBulletGroups_new,
 	.gvt = &Boss4SecondFormBulletGroups_gvt,
+	.gcRefs = Boss4SecondFormBulletGroups_gcRefs,
+	.gcRefCount = 18,
 };
 
 Boss4SecondFormBulletGroups *Boss4SecondFormBulletGroups_new(void)
 {
 	if (!Boss4SecondFormBulletGroups_inited)
 		Boss4SecondFormBulletGroups_static_init();
-	Boss4SecondFormBulletGroups *self = as3_alloc_obj(sizeof *self);
+	Boss4SecondFormBulletGroups *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4SecondFormBulletGroups_class;
 	self->x = NAN;
 	self->y = NAN;

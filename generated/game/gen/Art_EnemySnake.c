@@ -50,6 +50,8 @@ static const GameVT Art_EnemySnake_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_EnemySnake_gvt = {
 	.DisplayObject_get_filters = (void *)Art_EnemySnake__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemySnake__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_EnemySnake_gcRefs[] = {
+	{(uint16_t)offsetof(Art_EnemySnake, _listeners), 1},
+	{(uint16_t)offsetof(Art_EnemySnake, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_EnemySnake, name), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, _mask), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, _parent), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, loadedBy), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, blendMode), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, filters), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, scrollRect), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_EnemySnake, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_EnemySnake, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, _cacheM), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, _ct), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_EnemySnake, _layoutDirection), 0},
+};
 const As3Class Art_EnemySnake_class = {
 	"Art_EnemySnake", &BitmapAsset_class, (void *(*)(void))Art_EnemySnake_new,
 	.gvt = &Art_EnemySnake_gvt,
+	.gcRefs = Art_EnemySnake_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_EnemySnake *Art_EnemySnake_new(void)
 {
 	if (!Art_EnemySnake_inited)
 		Art_EnemySnake_static_init();
-	Art_EnemySnake *self = as3_alloc_obj(sizeof *self);
+	Art_EnemySnake *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_EnemySnake_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

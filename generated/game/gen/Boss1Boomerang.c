@@ -32,16 +32,47 @@ static const GameVT Boss1Boomerang_gvt = {
 	.EnemyBullet_hitPlayer = (void *)Boss1Boomerang_hitPlayer,
 	.EnemyBullet_collideTerrain = (void *)EnemyBullet_collideTerrain,
 };
+static const As3GcRef Boss1Boomerang_gcRefs[] = {
+	{(uint16_t)offsetof(Boss1Boomerang, velocity), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, acceleration), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, drag), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, origin), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _point), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _rect), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, colHullX), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, colHullY), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, colVector), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, colOffsets), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, offset), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, scale), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, blend), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _animations), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _curAnim), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _callback), 1},
+	{(uint16_t)offsetof(Boss1Boomerang, _flashRect), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _pixels), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _framePixels), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _ct), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _mtx), 0},
+	{(uint16_t)offsetof(Boss1Boomerang, _bbb), 0},
+};
 const As3Class Boss1Boomerang_class = {
 	"Boss1Boomerang", &EnemyBullet_class, (void *(*)(void))Boss1Boomerang_new,
 	.gvt = &Boss1Boomerang_gvt,
+	.gcRefs = Boss1Boomerang_gcRefs,
+	.gcRefCount = 27,
 };
 
 Boss1Boomerang *Boss1Boomerang_new(void)
 {
 	if (!Boss1Boomerang_inited)
 		Boss1Boomerang_static_init();
-	Boss1Boomerang *self = as3_alloc_obj(sizeof *self);
+	Boss1Boomerang *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss1Boomerang_class;
 	self->x = NAN;
 	self->y = NAN;

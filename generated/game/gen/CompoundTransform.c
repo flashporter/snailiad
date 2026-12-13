@@ -19,15 +19,21 @@ As3List *CompoundTransform_decomposition;
 Number CompoundTransform_RADIANS_PER_DEGREES = NAN;
 Number CompoundTransform_EPSILON = 0.001;
 
+static const As3GcRef CompoundTransform_gcRefs[] = {
+	{(uint16_t)offsetof(CompoundTransform, _matrix), 0},
+	{(uint16_t)offsetof(CompoundTransform, _matrix3D), 0},
+};
 const As3Class CompoundTransform_class = {
 	"CompoundTransform", NULL, (void *(*)(void))CompoundTransform_new,
+	.gcRefs = CompoundTransform_gcRefs,
+	.gcRefCount = 2,
 };
 
 CompoundTransform *CompoundTransform_new(void)
 {
 	if (!CompoundTransform_inited)
 		CompoundTransform_static_init();
-	CompoundTransform *self = as3_alloc_obj(sizeof *self);
+	CompoundTransform *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CompoundTransform_class;
 	self->_rotationX = 0;
 	self->_rotationY = 0;

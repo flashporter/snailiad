@@ -35,16 +35,47 @@ static const GameVT Grass_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Grass_gcRefs[] = {
+	{(uint16_t)offsetof(Grass, velocity), 0},
+	{(uint16_t)offsetof(Grass, acceleration), 0},
+	{(uint16_t)offsetof(Grass, drag), 0},
+	{(uint16_t)offsetof(Grass, maxVelocity), 0},
+	{(uint16_t)offsetof(Grass, origin), 0},
+	{(uint16_t)offsetof(Grass, scrollFactor), 0},
+	{(uint16_t)offsetof(Grass, _point), 0},
+	{(uint16_t)offsetof(Grass, _rect), 0},
+	{(uint16_t)offsetof(Grass, _flashPoint), 0},
+	{(uint16_t)offsetof(Grass, colHullX), 0},
+	{(uint16_t)offsetof(Grass, colHullY), 0},
+	{(uint16_t)offsetof(Grass, colVector), 0},
+	{(uint16_t)offsetof(Grass, colOffsets), 0},
+	{(uint16_t)offsetof(Grass, offset), 0},
+	{(uint16_t)offsetof(Grass, scale), 0},
+	{(uint16_t)offsetof(Grass, blend), 0},
+	{(uint16_t)offsetof(Grass, _animations), 0},
+	{(uint16_t)offsetof(Grass, _curAnim), 0},
+	{(uint16_t)offsetof(Grass, _callback), 1},
+	{(uint16_t)offsetof(Grass, _flashRect), 0},
+	{(uint16_t)offsetof(Grass, _flashRect2), 0},
+	{(uint16_t)offsetof(Grass, _flashPointZero), 0},
+	{(uint16_t)offsetof(Grass, _pixels), 0},
+	{(uint16_t)offsetof(Grass, _framePixels), 0},
+	{(uint16_t)offsetof(Grass, _ct), 0},
+	{(uint16_t)offsetof(Grass, _mtx), 0},
+	{(uint16_t)offsetof(Grass, _bbb), 0},
+};
 const As3Class Grass_class = {
 	"Grass", &Item_class, NULL,
 	.gvt = &Grass_gvt,
+	.gcRefs = Grass_gcRefs,
+	.gcRefCount = 27,
 };
 
 Grass *Grass_new(int32_t param1, int32_t param2)
 {
 	if (!Grass_inited)
 		Grass_static_init();
-	Grass *self = as3_alloc_obj(sizeof *self);
+	Grass *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Grass_class;
 	self->x = NAN;
 	self->y = NAN;

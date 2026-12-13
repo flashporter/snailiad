@@ -50,6 +50,8 @@ static const GameVT Preloader_LoadBg_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Preloader_LoadBg_gvt = {
 	.DisplayObject_get_filters = (void *)Preloader_LoadBg__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Preloader_LoadBg__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Preloader_LoadBg_gcRefs[] = {
+	{(uint16_t)offsetof(Preloader_LoadBg, _listeners), 1},
+	{(uint16_t)offsetof(Preloader_LoadBg, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Preloader_LoadBg, name), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, _mask), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, _maskOwner), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, _parent), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, loadedBy), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, blendMode), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, filters), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, scrollRect), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, opaqueBackground), 1},
+	{(uint16_t)offsetof(Preloader_LoadBg, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Preloader_LoadBg, scale9Grid), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, _cacheBd), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, _cacheM), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, _ct), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, bitmapData), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, pixelSnapping), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, layoutFeatures), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, _layoutDirection), 0},
+};
 const As3Class Preloader_LoadBg_class = {
 	"Preloader_LoadBg", &BitmapAsset_class, (void *(*)(void))Preloader_LoadBg_new,
 	.gvt = &Preloader_LoadBg_gvt,
+	.gcRefs = Preloader_LoadBg_gcRefs,
+	.gcRefCount = 21,
 };
 
 Preloader_LoadBg *Preloader_LoadBg_new(void)
 {
 	if (!Preloader_LoadBg_inited)
 		Preloader_LoadBg_static_init();
-	Preloader_LoadBg *self = as3_alloc_obj(sizeof *self);
+	Preloader_LoadBg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Preloader_LoadBg_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

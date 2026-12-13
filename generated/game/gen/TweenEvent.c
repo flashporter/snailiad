@@ -9,14 +9,22 @@ const char *TweenEvent_TWEEN_UPDATE = "tweenUpdate";
 static const GameVT TweenEvent_gvt = {
 	.Event_clone = (void *)TweenEvent_clone,
 };
+static const As3GcRef TweenEvent_gcRefs[] = {
+	{(uint16_t)offsetof(TweenEvent, type), 0},
+	{(uint16_t)offsetof(TweenEvent, target), 1},
+	{(uint16_t)offsetof(TweenEvent, currentTarget), 1},
+	{(uint16_t)offsetof(TweenEvent, value), 1},
+};
 const As3Class TweenEvent_class = {
 	"TweenEvent", &Event_class, NULL,
 	.gvt = &TweenEvent_gvt,
+	.gcRefs = TweenEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 TweenEvent *TweenEvent_new(const char *param1, bool param2, bool param3, Any param4)
 {
-	TweenEvent *self = as3_alloc_obj(sizeof *self);
+	TweenEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TweenEvent_class;
 	Event_fields((Event *)self);
 	AS3_STORE_WB_ANY(self->value, ANY_NULL);

@@ -1,13 +1,19 @@
 /* flash/text/engine/ElementFormat.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef ElementFormat_gcRefs[] = {
+	{(uint16_t)offsetof(ElementFormat, fontDescription), 0},
+	{(uint16_t)offsetof(ElementFormat, locale), 0},
+};
 const As3Class ElementFormat_class = {
 	"ElementFormat", NULL, NULL,
+	.gcRefs = ElementFormat_gcRefs,
+	.gcRefCount = 2,
 };
 
 ElementFormat *ElementFormat_new(FontDescription *fontDescription, Number fontSize, uint32_t color)
 {
-	ElementFormat *self = as3_alloc_obj(sizeof *self);
+	ElementFormat *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ElementFormat_class;
 	ElementFormat_fields((ElementFormat *)self);
 	ElementFormat_ctor(self, fontDescription, fontSize, color);

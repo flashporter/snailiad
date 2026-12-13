@@ -17,14 +17,20 @@ static const GameVT ToolTipManager_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef ToolTipManager_gcRefs[] = {
+	{(uint16_t)offsetof(ToolTipManager, _listeners), 1},
+	{(uint16_t)offsetof(ToolTipManager, _dispatchTarget), 1},
+};
 const As3Class ToolTipManager_class = {
 	"ToolTipManager", &EventDispatcher_class, (void *(*)(void))ToolTipManager_new,
 	.gvt = &ToolTipManager_gvt,
+	.gcRefs = ToolTipManager_gcRefs,
+	.gcRefCount = 2,
 };
 
 ToolTipManager *ToolTipManager_new(void)
 {
-	ToolTipManager *self = as3_alloc_obj(sizeof *self);
+	ToolTipManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ToolTipManager_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	ToolTipManager_ctor(self);

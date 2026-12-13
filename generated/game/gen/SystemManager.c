@@ -91,6 +91,8 @@ static const GameVT SystemManager_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)SystemManager_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -233,16 +235,69 @@ static const GameVT SystemManager_gvt = {
 	.ISystemManager_invalidateParentSizeAndDisplayList = (void *)SystemManager_invalidateParentSizeAndDisplayList,
 	.DisplayObject_get_scrollRect = (void *)SystemManager__DisplayObject_get_scrollRect,
 };
+static const As3GcRef SystemManager_gcRefs[] = {
+	{(uint16_t)offsetof(SystemManager, _dyn), 0},
+	{(uint16_t)offsetof(SystemManager, _listeners), 1},
+	{(uint16_t)offsetof(SystemManager, _dispatchTarget), 1},
+	{(uint16_t)offsetof(SystemManager, name), 0},
+	{(uint16_t)offsetof(SystemManager, _mask), 0},
+	{(uint16_t)offsetof(SystemManager, _maskOwner), 0},
+	{(uint16_t)offsetof(SystemManager, _parent), 0},
+	{(uint16_t)offsetof(SystemManager, loadedBy), 0},
+	{(uint16_t)offsetof(SystemManager, blendMode), 0},
+	{(uint16_t)offsetof(SystemManager, filters), 0},
+	{(uint16_t)offsetof(SystemManager, scrollRect), 0},
+	{(uint16_t)offsetof(SystemManager, opaqueBackground), 1},
+	{(uint16_t)offsetof(SystemManager, accessibilityProperties), 1},
+	{(uint16_t)offsetof(SystemManager, scale9Grid), 0},
+	{(uint16_t)offsetof(SystemManager, _cacheBd), 0},
+	{(uint16_t)offsetof(SystemManager, _cacheM), 0},
+	{(uint16_t)offsetof(SystemManager, _ct), 0},
+	{(uint16_t)offsetof(SystemManager, focusRect), 1},
+	{(uint16_t)offsetof(SystemManager, contextMenu), 1},
+	{(uint16_t)offsetof(SystemManager, _children), 0},
+	{(uint16_t)offsetof(SystemManager, hitArea), 0},
+	{(uint16_t)offsetof(SystemManager, soundTransform), 1},
+	{(uint16_t)offsetof(SystemManager, _graphics), 0},
+	{(uint16_t)offsetof(SystemManager, _swfShow), 1},
+	{(uint16_t)offsetof(SystemManager, _swfDraw), 1},
+	{(uint16_t)offsetof(SystemManager, _labelNames), 0},
+	{(uint16_t)offsetof(SystemManager, _labelFrames), 0},
+	{(uint16_t)offsetof(SystemManager, _scripts), 1},
+	{(uint16_t)offsetof(SystemManager, currentScene), 1},
+	{(uint16_t)offsetof(SystemManager, scenes), 0},
+	{(uint16_t)offsetof(SystemManager, _topLevelSystemManager), 0},
+	{(uint16_t)offsetof(SystemManager, childManager), 0},
+	{(uint16_t)offsetof(SystemManager, _stage), 0},
+	{(uint16_t)offsetof(SystemManager, preloader), 0},
+	{(uint16_t)offsetof(SystemManager, mouseCatcher), 0},
+	{(uint16_t)offsetof(SystemManager, topLevelWindow), 0},
+	{(uint16_t)offsetof(SystemManager, idleTimer), 0},
+	{(uint16_t)offsetof(SystemManager, nextFrameTimer), 0},
+	{(uint16_t)offsetof(SystemManager, _cursorChildren), 0},
+	{(uint16_t)offsetof(SystemManager, _document), 1},
+	{(uint16_t)offsetof(SystemManager, _fontList), 1},
+	{(uint16_t)offsetof(SystemManager, _focusPane), 0},
+	{(uint16_t)offsetof(SystemManager, _popUpChildren), 0},
+	{(uint16_t)offsetof(SystemManager, _rawChildren), 0},
+	{(uint16_t)offsetof(SystemManager, _screen), 0},
+	{(uint16_t)offsetof(SystemManager, _toolTipChildren), 0},
+	{(uint16_t)offsetof(SystemManager, _mouseX), 1},
+	{(uint16_t)offsetof(SystemManager, _mouseY), 1},
+	{(uint16_t)offsetof(SystemManager, implMap), 1},
+};
 const As3Class SystemManager_class = {
 	"SystemManager", &MovieClip_class, (void *(*)(void))SystemManager_new,
 	.gvt = &SystemManager_gvt,
+	.gcRefs = SystemManager_gcRefs,
+	.gcRefCount = 49,
 };
 
 SystemManager *SystemManager_new(void)
 {
 	if (!SystemManager_inited)
 		SystemManager_static_init();
-	SystemManager *self = as3_alloc_obj(sizeof *self);
+	SystemManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SystemManager_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -47,14 +47,21 @@ const char *FlexEvent_VALUE_COMMIT = "valueCommit";
 static const GameVT FlexEvent_gvt = {
 	.Event_clone = (void *)FlexEvent_clone,
 };
+static const As3GcRef FlexEvent_gcRefs[] = {
+	{(uint16_t)offsetof(FlexEvent, type), 0},
+	{(uint16_t)offsetof(FlexEvent, target), 1},
+	{(uint16_t)offsetof(FlexEvent, currentTarget), 1},
+};
 const As3Class FlexEvent_class = {
 	"FlexEvent", &Event_class, NULL,
 	.gvt = &FlexEvent_gvt,
+	.gcRefs = FlexEvent_gcRefs,
+	.gcRefCount = 3,
 };
 
 FlexEvent *FlexEvent_new(const char *param1, bool param2, bool param3)
 {
-	FlexEvent *self = as3_alloc_obj(sizeof *self);
+	FlexEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlexEvent_class;
 	Event_fields((Event *)self);
 	FlexEvent_ctor(self, param1, param2, param3);

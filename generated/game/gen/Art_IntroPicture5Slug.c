@@ -50,6 +50,8 @@ static const GameVT Art_IntroPicture5Slug_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_IntroPicture5Slug_gvt = {
 	.DisplayObject_get_filters = (void *)Art_IntroPicture5Slug__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_IntroPicture5Slug__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_IntroPicture5Slug_gcRefs[] = {
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _listeners), 1},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, name), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _mask), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _parent), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, loadedBy), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, blendMode), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, filters), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, scrollRect), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _cacheM), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _ct), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, bitmapData), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_IntroPicture5Slug, _layoutDirection), 0},
+};
 const As3Class Art_IntroPicture5Slug_class = {
 	"Art_IntroPicture5Slug", &BitmapAsset_class, (void *(*)(void))Art_IntroPicture5Slug_new,
 	.gvt = &Art_IntroPicture5Slug_gvt,
+	.gcRefs = Art_IntroPicture5Slug_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_IntroPicture5Slug *Art_IntroPicture5Slug_new(void)
 {
 	if (!Art_IntroPicture5Slug_inited)
 		Art_IntroPicture5Slug_static_init();
-	Art_IntroPicture5Slug *self = as3_alloc_obj(sizeof *self);
+	Art_IntroPicture5Slug *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_IntroPicture5Slug_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

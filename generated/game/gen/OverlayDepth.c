@@ -9,11 +9,13 @@ Number OverlayDepth_TOP = 10000;
 
 const As3Class OverlayDepth_class = {
 	"OverlayDepth", NULL, (void *(*)(void))OverlayDepth_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 OverlayDepth *OverlayDepth_new(void)
 {
-	OverlayDepth *self = as3_alloc_obj(sizeof *self);
+	OverlayDepth *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &OverlayDepth_class;
 	OverlayDepth_ctor(self);
 	return self;

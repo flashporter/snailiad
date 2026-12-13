@@ -90,16 +90,52 @@ static const GameVT Boss4Rush_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef Boss4Rush_gcRefs[] = {
+	{(uint16_t)offsetof(Boss4Rush, velocity), 0},
+	{(uint16_t)offsetof(Boss4Rush, acceleration), 0},
+	{(uint16_t)offsetof(Boss4Rush, drag), 0},
+	{(uint16_t)offsetof(Boss4Rush, maxVelocity), 0},
+	{(uint16_t)offsetof(Boss4Rush, origin), 0},
+	{(uint16_t)offsetof(Boss4Rush, scrollFactor), 0},
+	{(uint16_t)offsetof(Boss4Rush, _point), 0},
+	{(uint16_t)offsetof(Boss4Rush, _rect), 0},
+	{(uint16_t)offsetof(Boss4Rush, _flashPoint), 0},
+	{(uint16_t)offsetof(Boss4Rush, colHullX), 0},
+	{(uint16_t)offsetof(Boss4Rush, colHullY), 0},
+	{(uint16_t)offsetof(Boss4Rush, colVector), 0},
+	{(uint16_t)offsetof(Boss4Rush, colOffsets), 0},
+	{(uint16_t)offsetof(Boss4Rush, offset), 0},
+	{(uint16_t)offsetof(Boss4Rush, scale), 0},
+	{(uint16_t)offsetof(Boss4Rush, blend), 0},
+	{(uint16_t)offsetof(Boss4Rush, _animations), 0},
+	{(uint16_t)offsetof(Boss4Rush, _curAnim), 0},
+	{(uint16_t)offsetof(Boss4Rush, _callback), 1},
+	{(uint16_t)offsetof(Boss4Rush, _flashRect), 0},
+	{(uint16_t)offsetof(Boss4Rush, _flashRect2), 0},
+	{(uint16_t)offsetof(Boss4Rush, _flashPointZero), 0},
+	{(uint16_t)offsetof(Boss4Rush, _pixels), 0},
+	{(uint16_t)offsetof(Boss4Rush, _framePixels), 0},
+	{(uint16_t)offsetof(Boss4Rush, _ct), 0},
+	{(uint16_t)offsetof(Boss4Rush, _mtx), 0},
+	{(uint16_t)offsetof(Boss4Rush, _bbb), 0},
+	{(uint16_t)offsetof(Boss4Rush, _shadowBall), 0},
+	{(uint16_t)offsetof(Boss4Rush, _lastAnim), 0},
+	{(uint16_t)offsetof(Boss4Rush, _hasWeapon), 0},
+	{(uint16_t)offsetof(Boss4Rush, _snailTypePrefix), 0},
+	{(uint16_t)offsetof(Boss4Rush, _bulletGroups), 0},
+};
 const As3Class Boss4Rush_class = {
 	"Boss4Rush", &Boss_class, NULL,
 	.gvt = &Boss4Rush_gvt,
+	.gcRefs = Boss4Rush_gcRefs,
+	.gcRefCount = 32,
 };
 
 Boss4Rush *Boss4Rush_new(int32_t param1, int32_t param2)
 {
 	if (!Boss4Rush_inited)
 		Boss4Rush_static_init();
-	Boss4Rush *self = as3_alloc_obj(sizeof *self);
+	Boss4Rush *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boss4Rush_class;
 	self->x = NAN;
 	self->y = NAN;

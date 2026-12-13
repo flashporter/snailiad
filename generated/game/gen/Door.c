@@ -41,16 +41,48 @@ static const GameVT Door_gvt = {
 	.Item_triggerAi1 = (void *)Item_triggerAi1,
 	.Item_triggerAi2 = (void *)Item_triggerAi2,
 };
+static const As3GcRef Door_gcRefs[] = {
+	{(uint16_t)offsetof(Door, velocity), 0},
+	{(uint16_t)offsetof(Door, acceleration), 0},
+	{(uint16_t)offsetof(Door, drag), 0},
+	{(uint16_t)offsetof(Door, maxVelocity), 0},
+	{(uint16_t)offsetof(Door, origin), 0},
+	{(uint16_t)offsetof(Door, scrollFactor), 0},
+	{(uint16_t)offsetof(Door, _point), 0},
+	{(uint16_t)offsetof(Door, _rect), 0},
+	{(uint16_t)offsetof(Door, _flashPoint), 0},
+	{(uint16_t)offsetof(Door, colHullX), 0},
+	{(uint16_t)offsetof(Door, colHullY), 0},
+	{(uint16_t)offsetof(Door, colVector), 0},
+	{(uint16_t)offsetof(Door, colOffsets), 0},
+	{(uint16_t)offsetof(Door, offset), 0},
+	{(uint16_t)offsetof(Door, scale), 0},
+	{(uint16_t)offsetof(Door, blend), 0},
+	{(uint16_t)offsetof(Door, _animations), 0},
+	{(uint16_t)offsetof(Door, _curAnim), 0},
+	{(uint16_t)offsetof(Door, _callback), 1},
+	{(uint16_t)offsetof(Door, _flashRect), 0},
+	{(uint16_t)offsetof(Door, _flashRect2), 0},
+	{(uint16_t)offsetof(Door, _flashPointZero), 0},
+	{(uint16_t)offsetof(Door, _pixels), 0},
+	{(uint16_t)offsetof(Door, _framePixels), 0},
+	{(uint16_t)offsetof(Door, _ct), 0},
+	{(uint16_t)offsetof(Door, _mtx), 0},
+	{(uint16_t)offsetof(Door, _bbb), 0},
+	{(uint16_t)offsetof(Door, fixBlocks), 0},
+};
 const As3Class Door_class = {
 	"Door", &Item_class, NULL,
 	.gvt = &Door_gvt,
+	.gcRefs = Door_gcRefs,
+	.gcRefCount = 28,
 };
 
 Door *Door_new(int32_t param1, int32_t param2, int32_t param3, int32_t param4, int32_t param5)
 {
 	if (!Door_inited)
 		Door_static_init();
-	Door *self = as3_alloc_obj(sizeof *self);
+	Door *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Door_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -36,16 +36,47 @@ static const GameVT EnemySnelk_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemySnelk_gcRefs[] = {
+	{(uint16_t)offsetof(EnemySnelk, velocity), 0},
+	{(uint16_t)offsetof(EnemySnelk, acceleration), 0},
+	{(uint16_t)offsetof(EnemySnelk, drag), 0},
+	{(uint16_t)offsetof(EnemySnelk, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemySnelk, origin), 0},
+	{(uint16_t)offsetof(EnemySnelk, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemySnelk, _point), 0},
+	{(uint16_t)offsetof(EnemySnelk, _rect), 0},
+	{(uint16_t)offsetof(EnemySnelk, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemySnelk, colHullX), 0},
+	{(uint16_t)offsetof(EnemySnelk, colHullY), 0},
+	{(uint16_t)offsetof(EnemySnelk, colVector), 0},
+	{(uint16_t)offsetof(EnemySnelk, colOffsets), 0},
+	{(uint16_t)offsetof(EnemySnelk, offset), 0},
+	{(uint16_t)offsetof(EnemySnelk, scale), 0},
+	{(uint16_t)offsetof(EnemySnelk, blend), 0},
+	{(uint16_t)offsetof(EnemySnelk, _animations), 0},
+	{(uint16_t)offsetof(EnemySnelk, _curAnim), 0},
+	{(uint16_t)offsetof(EnemySnelk, _callback), 1},
+	{(uint16_t)offsetof(EnemySnelk, _flashRect), 0},
+	{(uint16_t)offsetof(EnemySnelk, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemySnelk, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemySnelk, _pixels), 0},
+	{(uint16_t)offsetof(EnemySnelk, _framePixels), 0},
+	{(uint16_t)offsetof(EnemySnelk, _ct), 0},
+	{(uint16_t)offsetof(EnemySnelk, _mtx), 0},
+	{(uint16_t)offsetof(EnemySnelk, _bbb), 0},
+};
 const As3Class EnemySnelk_class = {
 	"EnemySnelk", &Enemy_class, NULL,
 	.gvt = &EnemySnelk_gvt,
+	.gcRefs = EnemySnelk_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemySnelk *EnemySnelk_new(int32_t param1, int32_t param2, bool param3)
 {
 	if (!EnemySnelk_inited)
 		EnemySnelk_static_init();
-	EnemySnelk *self = as3_alloc_obj(sizeof *self);
+	EnemySnelk *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemySnelk_class;
 	self->x = NAN;
 	self->y = NAN;

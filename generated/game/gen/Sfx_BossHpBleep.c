@@ -13,16 +13,25 @@ static const GameVT Sfx_BossHpBleep_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_BossHpBleep_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_BossHpBleep, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_BossHpBleep, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_BossHpBleep, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_BossHpBleep, url), 0},
+	{(uint16_t)offsetof(Sfx_BossHpBleep, id3), 1},
+};
 const As3Class Sfx_BossHpBleep_class = {
 	"Sfx_BossHpBleep", &SoundAsset_class, (void *(*)(void))Sfx_BossHpBleep_new,
 	.gvt = &Sfx_BossHpBleep_gvt,
+	.gcRefs = Sfx_BossHpBleep_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_BossHpBleep *Sfx_BossHpBleep_new(void)
 {
 	if (!Sfx_BossHpBleep_inited)
 		Sfx_BossHpBleep_static_init();
-	Sfx_BossHpBleep *self = as3_alloc_obj(sizeof *self);
+	Sfx_BossHpBleep *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_BossHpBleep_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -26,16 +26,38 @@ static const GameVT EndingDialogue_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef EndingDialogue_gcRefs[] = {
+	{(uint16_t)offsetof(EndingDialogue, velocity), 0},
+	{(uint16_t)offsetof(EndingDialogue, acceleration), 0},
+	{(uint16_t)offsetof(EndingDialogue, drag), 0},
+	{(uint16_t)offsetof(EndingDialogue, maxVelocity), 0},
+	{(uint16_t)offsetof(EndingDialogue, origin), 0},
+	{(uint16_t)offsetof(EndingDialogue, scrollFactor), 0},
+	{(uint16_t)offsetof(EndingDialogue, _point), 0},
+	{(uint16_t)offsetof(EndingDialogue, _rect), 0},
+	{(uint16_t)offsetof(EndingDialogue, _flashPoint), 0},
+	{(uint16_t)offsetof(EndingDialogue, colHullX), 0},
+	{(uint16_t)offsetof(EndingDialogue, colHullY), 0},
+	{(uint16_t)offsetof(EndingDialogue, colVector), 0},
+	{(uint16_t)offsetof(EndingDialogue, colOffsets), 0},
+	{(uint16_t)offsetof(EndingDialogue, members), 0},
+	{(uint16_t)offsetof(EndingDialogue, _last), 0},
+	{(uint16_t)offsetof(EndingDialogue, _sortIndex), 0},
+	{(uint16_t)offsetof(EndingDialogue, _msg), 0},
+	{(uint16_t)offsetof(EndingDialogue, _fullMsg), 0},
+};
 const As3Class EndingDialogue_class = {
 	"EndingDialogue", &FlxGroup_class, (void *(*)(void))EndingDialogue_new,
 	.gvt = &EndingDialogue_gvt,
+	.gcRefs = EndingDialogue_gcRefs,
+	.gcRefCount = 18,
 };
 
 EndingDialogue *EndingDialogue_new(void)
 {
 	if (!EndingDialogue_inited)
 		EndingDialogue_static_init();
-	EndingDialogue *self = as3_alloc_obj(sizeof *self);
+	EndingDialogue *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndingDialogue_class;
 	self->x = NAN;
 	self->y = NAN;

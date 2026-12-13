@@ -24,16 +24,37 @@ static const GameVT StarInwardLayer_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef StarInwardLayer_gcRefs[] = {
+	{(uint16_t)offsetof(StarInwardLayer, velocity), 0},
+	{(uint16_t)offsetof(StarInwardLayer, acceleration), 0},
+	{(uint16_t)offsetof(StarInwardLayer, drag), 0},
+	{(uint16_t)offsetof(StarInwardLayer, maxVelocity), 0},
+	{(uint16_t)offsetof(StarInwardLayer, origin), 0},
+	{(uint16_t)offsetof(StarInwardLayer, scrollFactor), 0},
+	{(uint16_t)offsetof(StarInwardLayer, _point), 0},
+	{(uint16_t)offsetof(StarInwardLayer, _rect), 0},
+	{(uint16_t)offsetof(StarInwardLayer, _flashPoint), 0},
+	{(uint16_t)offsetof(StarInwardLayer, colHullX), 0},
+	{(uint16_t)offsetof(StarInwardLayer, colHullY), 0},
+	{(uint16_t)offsetof(StarInwardLayer, colVector), 0},
+	{(uint16_t)offsetof(StarInwardLayer, colOffsets), 0},
+	{(uint16_t)offsetof(StarInwardLayer, members), 0},
+	{(uint16_t)offsetof(StarInwardLayer, _last), 0},
+	{(uint16_t)offsetof(StarInwardLayer, _sortIndex), 0},
+	{(uint16_t)offsetof(StarInwardLayer, stars), 0},
+};
 const As3Class StarInwardLayer_class = {
 	"StarInwardLayer", &FlxGroup_class, (void *(*)(void))StarInwardLayer_new,
 	.gvt = &StarInwardLayer_gvt,
+	.gcRefs = StarInwardLayer_gcRefs,
+	.gcRefCount = 17,
 };
 
 StarInwardLayer *StarInwardLayer_new(void)
 {
 	if (!StarInwardLayer_inited)
 		StarInwardLayer_static_init();
-	StarInwardLayer *self = as3_alloc_obj(sizeof *self);
+	StarInwardLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StarInwardLayer_class;
 	self->x = NAN;
 	self->y = NAN;

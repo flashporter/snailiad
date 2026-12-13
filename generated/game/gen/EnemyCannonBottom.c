@@ -35,16 +35,48 @@ static const GameVT EnemyCannonBottom_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyCannonBottom_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyCannonBottom, velocity), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, acceleration), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, drag), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, origin), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _point), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _rect), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, colHullX), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, colHullY), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, colVector), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, offset), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, scale), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, blend), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _animations), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _callback), 1},
+	{(uint16_t)offsetof(EnemyCannonBottom, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _pixels), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _ct), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _mtx), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, _bbb), 0},
+	{(uint16_t)offsetof(EnemyCannonBottom, actualCannon), 0},
+};
 const As3Class EnemyCannonBottom_class = {
 	"EnemyCannonBottom", &Enemy_class, NULL,
 	.gvt = &EnemyCannonBottom_gvt,
+	.gcRefs = EnemyCannonBottom_gcRefs,
+	.gcRefCount = 28,
 };
 
 EnemyCannonBottom *EnemyCannonBottom_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyCannonBottom_inited)
 		EnemyCannonBottom_static_init();
-	EnemyCannonBottom *self = as3_alloc_obj(sizeof *self);
+	EnemyCannonBottom *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyCannonBottom_class;
 	self->x = NAN;
 	self->y = NAN;

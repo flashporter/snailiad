@@ -32,16 +32,47 @@ static const GameVT EnemyBulletRotaryPea_gvt = {
 	.EnemyBullet_hitPlayer = (void *)EnemyBulletRotaryPea_hitPlayer,
 	.EnemyBullet_collideTerrain = (void *)EnemyBulletRotaryPea_collideTerrain,
 };
+static const As3GcRef EnemyBulletRotaryPea_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, velocity), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, drag), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, origin), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _point), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _rect), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, colVector), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, offset), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, scale), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, blend), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _animations), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _callback), 1},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _ct), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBulletRotaryPea, _bbb), 0},
+};
 const As3Class EnemyBulletRotaryPea_class = {
 	"EnemyBulletRotaryPea", &EnemyBullet_class, (void *(*)(void))EnemyBulletRotaryPea_new,
 	.gvt = &EnemyBulletRotaryPea_gvt,
+	.gcRefs = EnemyBulletRotaryPea_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBulletRotaryPea *EnemyBulletRotaryPea_new(void)
 {
 	if (!EnemyBulletRotaryPea_inited)
 		EnemyBulletRotaryPea_static_init();
-	EnemyBulletRotaryPea *self = as3_alloc_obj(sizeof *self);
+	EnemyBulletRotaryPea *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBulletRotaryPea_class;
 	self->x = NAN;
 	self->y = NAN;

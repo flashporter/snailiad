@@ -50,6 +50,8 @@ static const GameVT Art_Star_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Star_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Star__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Star__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Star_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Star, _listeners), 1},
+	{(uint16_t)offsetof(Art_Star, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Star, name), 0},
+	{(uint16_t)offsetof(Art_Star, _mask), 0},
+	{(uint16_t)offsetof(Art_Star, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Star, _parent), 0},
+	{(uint16_t)offsetof(Art_Star, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Star, blendMode), 0},
+	{(uint16_t)offsetof(Art_Star, filters), 0},
+	{(uint16_t)offsetof(Art_Star, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Star, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Star, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Star, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Star, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Star, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Star, _ct), 0},
+	{(uint16_t)offsetof(Art_Star, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Star, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Star, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Star, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Star, _layoutDirection), 0},
+};
 const As3Class Art_Star_class = {
 	"Art_Star", &BitmapAsset_class, (void *(*)(void))Art_Star_new,
 	.gvt = &Art_Star_gvt,
+	.gcRefs = Art_Star_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Star *Art_Star_new(void)
 {
 	if (!Art_Star_inited)
 		Art_Star_static_init();
-	Art_Star *self = as3_alloc_obj(sizeof *self);
+	Art_Star *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Star_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

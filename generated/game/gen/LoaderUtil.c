@@ -9,13 +9,15 @@ As3List *LoaderUtil_urlFilters;
 
 const As3Class LoaderUtil_class = {
 	"LoaderUtil", NULL, (void *(*)(void))LoaderUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 LoaderUtil *LoaderUtil_new(void)
 {
 	if (!LoaderUtil_inited)
 		LoaderUtil_static_init();
-	LoaderUtil *self = as3_alloc_obj(sizeof *self);
+	LoaderUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LoaderUtil_class;
 	LoaderUtil_ctor(self);
 	return self;

@@ -74,16 +74,55 @@ static const GameVT MainMenu_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef MainMenu_gcRefs[] = {
+	{(uint16_t)offsetof(MainMenu, velocity), 0},
+	{(uint16_t)offsetof(MainMenu, acceleration), 0},
+	{(uint16_t)offsetof(MainMenu, drag), 0},
+	{(uint16_t)offsetof(MainMenu, maxVelocity), 0},
+	{(uint16_t)offsetof(MainMenu, origin), 0},
+	{(uint16_t)offsetof(MainMenu, scrollFactor), 0},
+	{(uint16_t)offsetof(MainMenu, _point), 0},
+	{(uint16_t)offsetof(MainMenu, _rect), 0},
+	{(uint16_t)offsetof(MainMenu, _flashPoint), 0},
+	{(uint16_t)offsetof(MainMenu, colHullX), 0},
+	{(uint16_t)offsetof(MainMenu, colHullY), 0},
+	{(uint16_t)offsetof(MainMenu, colVector), 0},
+	{(uint16_t)offsetof(MainMenu, colOffsets), 0},
+	{(uint16_t)offsetof(MainMenu, members), 0},
+	{(uint16_t)offsetof(MainMenu, _last), 0},
+	{(uint16_t)offsetof(MainMenu, _sortIndex), 0},
+	{(uint16_t)offsetof(MainMenu, enterKeyLayer), 0},
+	{(uint16_t)offsetof(MainMenu, sponsorMoreGames), 0},
+	{(uint16_t)offsetof(MainMenu, jayIsGames), 0},
+	{(uint16_t)offsetof(MainMenu, miniGame_ball), 0},
+	{(uint16_t)offsetof(MainMenu, endingGroup), 0},
+	{(uint16_t)offsetof(MainMenu, hasEnding), 0},
+	{(uint16_t)offsetof(MainMenu, textGroup), 0},
+	{(uint16_t)offsetof(MainMenu, optionText), 0},
+	{(uint16_t)offsetof(MainMenu, optionTextY), 0},
+	{(uint16_t)offsetof(MainMenu, optionTextWidth), 0},
+	{(uint16_t)offsetof(MainMenu, actions), 0},
+	{(uint16_t)offsetof(MainMenu, doFade), 0},
+	{(uint16_t)offsetof(MainMenu, cursorL), 0},
+	{(uint16_t)offsetof(MainMenu, cursorR), 0},
+	{(uint16_t)offsetof(MainMenu, bg), 0},
+	{(uint16_t)offsetof(MainMenu, red), 0},
+	{(uint16_t)offsetof(MainMenu, titleText), 0},
+	{(uint16_t)offsetof(MainMenu, starLayer), 0},
+	{(uint16_t)offsetof(MainMenu, clickToPlayText), 0},
+};
 const As3Class MainMenu_class = {
 	"MainMenu", &FlxGroup_class, (void *(*)(void))MainMenu_new,
 	.gvt = &MainMenu_gvt,
+	.gcRefs = MainMenu_gcRefs,
+	.gcRefCount = 35,
 };
 
 MainMenu *MainMenu_new(void)
 {
 	if (!MainMenu_inited)
 		MainMenu_static_init();
-	MainMenu *self = as3_alloc_obj(sizeof *self);
+	MainMenu *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MainMenu_class;
 	self->x = NAN;
 	self->y = NAN;
@@ -639,7 +678,7 @@ void MainMenu_confirmEraseSave(MainMenu *self)
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToMain = true;
 	self->oldOptionsMenuOption = self->curOption;
-	_t1 = NativeText_lang("MainMenu.confirmEraseSave#1", "ARE YOU SURE??"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
+	_t1 = NativeText_lang("MainMenu.confirmEraseSave#1", "ARE YOU SURE?\?"), MainMenu_addOption((MainMenu *)self, _t1, any_obj(NULL), false, 0);
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
 	_t2 = NativeText_lang("MainMenu.confirmEraseSave#3", "YES, ERASE EVERYTHING!"), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_eraseFade), false, 0);
 	_t3 = NativeText_lang("MainMenu.confirmEraseSave#4", "NO WAY, I LIKE MY GAME!"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);

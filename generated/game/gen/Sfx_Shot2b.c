@@ -13,16 +13,25 @@ static const GameVT Sfx_Shot2b_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_Shot2b_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_Shot2b, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_Shot2b, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_Shot2b, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_Shot2b, url), 0},
+	{(uint16_t)offsetof(Sfx_Shot2b, id3), 1},
+};
 const As3Class Sfx_Shot2b_class = {
 	"Sfx_Shot2b", &SoundAsset_class, (void *(*)(void))Sfx_Shot2b_new,
 	.gvt = &Sfx_Shot2b_gvt,
+	.gcRefs = Sfx_Shot2b_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_Shot2b *Sfx_Shot2b_new(void)
 {
 	if (!Sfx_Shot2b_inited)
 		Sfx_Shot2b_static_init();
-	Sfx_Shot2b *self = as3_alloc_obj(sizeof *self);
+	Sfx_Shot2b *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_Shot2b_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

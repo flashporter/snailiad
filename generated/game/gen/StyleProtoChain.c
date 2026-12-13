@@ -20,13 +20,15 @@ Any StyleProtoChain_STYLE_UNINITIALIZED = {.tag = ANY_T_NULL};
 
 const As3Class StyleProtoChain_class = {
 	"StyleProtoChain", NULL, (void *(*)(void))StyleProtoChain_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 StyleProtoChain *StyleProtoChain_new(void)
 {
 	if (!StyleProtoChain_inited)
 		StyleProtoChain_static_init();
-	StyleProtoChain *self = as3_alloc_obj(sizeof *self);
+	StyleProtoChain *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StyleProtoChain_class;
 	StyleProtoChain_ctor(self);
 	return self;

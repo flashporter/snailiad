@@ -28,16 +28,36 @@ static const GameVT DustRing_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef DustRing_gcRefs[] = {
+	{(uint16_t)offsetof(DustRing, velocity), 0},
+	{(uint16_t)offsetof(DustRing, acceleration), 0},
+	{(uint16_t)offsetof(DustRing, drag), 0},
+	{(uint16_t)offsetof(DustRing, maxVelocity), 0},
+	{(uint16_t)offsetof(DustRing, origin), 0},
+	{(uint16_t)offsetof(DustRing, scrollFactor), 0},
+	{(uint16_t)offsetof(DustRing, _point), 0},
+	{(uint16_t)offsetof(DustRing, _rect), 0},
+	{(uint16_t)offsetof(DustRing, _flashPoint), 0},
+	{(uint16_t)offsetof(DustRing, colHullX), 0},
+	{(uint16_t)offsetof(DustRing, colHullY), 0},
+	{(uint16_t)offsetof(DustRing, colVector), 0},
+	{(uint16_t)offsetof(DustRing, colOffsets), 0},
+	{(uint16_t)offsetof(DustRing, members), 0},
+	{(uint16_t)offsetof(DustRing, _last), 0},
+	{(uint16_t)offsetof(DustRing, _sortIndex), 0},
+};
 const As3Class DustRing_class = {
 	"DustRing", &FlxGroup_class, NULL,
 	.gvt = &DustRing_gvt,
+	.gcRefs = DustRing_gcRefs,
+	.gcRefCount = 16,
 };
 
 DustRing *DustRing_new(int32_t param1, int32_t param2, int32_t param3, Number param4)
 {
 	if (!DustRing_inited)
 		DustRing_static_init();
-	DustRing *self = as3_alloc_obj(sizeof *self);
+	DustRing *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DustRing_class;
 	self->x = NAN;
 	self->y = NAN;

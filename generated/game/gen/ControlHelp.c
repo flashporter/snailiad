@@ -59,16 +59,40 @@ static const GameVT ControlHelp_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef ControlHelp_gcRefs[] = {
+	{(uint16_t)offsetof(ControlHelp, velocity), 0},
+	{(uint16_t)offsetof(ControlHelp, acceleration), 0},
+	{(uint16_t)offsetof(ControlHelp, drag), 0},
+	{(uint16_t)offsetof(ControlHelp, maxVelocity), 0},
+	{(uint16_t)offsetof(ControlHelp, origin), 0},
+	{(uint16_t)offsetof(ControlHelp, scrollFactor), 0},
+	{(uint16_t)offsetof(ControlHelp, _point), 0},
+	{(uint16_t)offsetof(ControlHelp, _rect), 0},
+	{(uint16_t)offsetof(ControlHelp, _flashPoint), 0},
+	{(uint16_t)offsetof(ControlHelp, colHullX), 0},
+	{(uint16_t)offsetof(ControlHelp, colHullY), 0},
+	{(uint16_t)offsetof(ControlHelp, colVector), 0},
+	{(uint16_t)offsetof(ControlHelp, colOffsets), 0},
+	{(uint16_t)offsetof(ControlHelp, members), 0},
+	{(uint16_t)offsetof(ControlHelp, _last), 0},
+	{(uint16_t)offsetof(ControlHelp, _sortIndex), 0},
+	{(uint16_t)offsetof(ControlHelp, bg), 0},
+	{(uint16_t)offsetof(ControlHelp, letters), 0},
+	{(uint16_t)offsetof(ControlHelp, textX), 0},
+	{(uint16_t)offsetof(ControlHelp, textY), 0},
+};
 const As3Class ControlHelp_class = {
 	"ControlHelp", &FlxGroup_class, NULL,
 	.gvt = &ControlHelp_gvt,
+	.gcRefs = ControlHelp_gcRefs,
+	.gcRefCount = 20,
 };
 
 ControlHelp *ControlHelp_new(bool param1)
 {
 	if (!ControlHelp_inited)
 		ControlHelp_static_init();
-	ControlHelp *self = as3_alloc_obj(sizeof *self);
+	ControlHelp *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ControlHelp_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -21,16 +21,39 @@ static const GameVT EnterKeyLayer_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef EnterKeyLayer_gcRefs[] = {
+	{(uint16_t)offsetof(EnterKeyLayer, velocity), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, acceleration), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, drag), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, maxVelocity), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, origin), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, scrollFactor), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, _point), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, _rect), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, _flashPoint), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, colHullX), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, colHullY), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, colVector), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, colOffsets), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, members), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, _last), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, _sortIndex), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, enterKeyText), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, bg1), 0},
+	{(uint16_t)offsetof(EnterKeyLayer, bg2), 0},
+};
 const As3Class EnterKeyLayer_class = {
 	"EnterKeyLayer", &FlxGroup_class, (void *(*)(void))EnterKeyLayer_new,
 	.gvt = &EnterKeyLayer_gvt,
+	.gcRefs = EnterKeyLayer_gcRefs,
+	.gcRefCount = 19,
 };
 
 EnterKeyLayer *EnterKeyLayer_new(void)
 {
 	if (!EnterKeyLayer_inited)
 		EnterKeyLayer_static_init();
-	EnterKeyLayer *self = as3_alloc_obj(sizeof *self);
+	EnterKeyLayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnterKeyLayer_class;
 	self->x = NAN;
 	self->y = NAN;

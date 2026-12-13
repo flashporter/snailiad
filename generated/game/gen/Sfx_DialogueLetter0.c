@@ -13,16 +13,25 @@ static const GameVT Sfx_DialogueLetter0_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_DialogueLetter0_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_DialogueLetter0, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_DialogueLetter0, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_DialogueLetter0, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_DialogueLetter0, url), 0},
+	{(uint16_t)offsetof(Sfx_DialogueLetter0, id3), 1},
+};
 const As3Class Sfx_DialogueLetter0_class = {
 	"Sfx_DialogueLetter0", &SoundAsset_class, (void *(*)(void))Sfx_DialogueLetter0_new,
 	.gvt = &Sfx_DialogueLetter0_gvt,
+	.gcRefs = Sfx_DialogueLetter0_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_DialogueLetter0 *Sfx_DialogueLetter0_new(void)
 {
 	if (!Sfx_DialogueLetter0_inited)
 		Sfx_DialogueLetter0_static_init();
-	Sfx_DialogueLetter0 *self = as3_alloc_obj(sizeof *self);
+	Sfx_DialogueLetter0 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_DialogueLetter0_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

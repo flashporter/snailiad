@@ -50,6 +50,8 @@ static const GameVT Art_ExplosionSmall_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ExplosionSmall_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ExplosionSmall__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ExplosionSmall__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ExplosionSmall_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ExplosionSmall, _listeners), 1},
+	{(uint16_t)offsetof(Art_ExplosionSmall, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ExplosionSmall, name), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, _mask), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, _parent), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, blendMode), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, filters), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ExplosionSmall, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ExplosionSmall, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, _ct), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ExplosionSmall, _layoutDirection), 0},
+};
 const As3Class Art_ExplosionSmall_class = {
 	"Art_ExplosionSmall", &BitmapAsset_class, (void *(*)(void))Art_ExplosionSmall_new,
 	.gvt = &Art_ExplosionSmall_gvt,
+	.gcRefs = Art_ExplosionSmall_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ExplosionSmall *Art_ExplosionSmall_new(void)
 {
 	if (!Art_ExplosionSmall_inited)
 		Art_ExplosionSmall_static_init();
-	Art_ExplosionSmall *self = as3_alloc_obj(sizeof *self);
+	Art_ExplosionSmall *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ExplosionSmall_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

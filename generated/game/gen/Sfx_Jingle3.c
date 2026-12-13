@@ -13,16 +13,25 @@ static const GameVT Sfx_Jingle3_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_Jingle3_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_Jingle3, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_Jingle3, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_Jingle3, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_Jingle3, url), 0},
+	{(uint16_t)offsetof(Sfx_Jingle3, id3), 1},
+};
 const As3Class Sfx_Jingle3_class = {
 	"Sfx_Jingle3", &SoundAsset_class, (void *(*)(void))Sfx_Jingle3_new,
 	.gvt = &Sfx_Jingle3_gvt,
+	.gcRefs = Sfx_Jingle3_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_Jingle3 *Sfx_Jingle3_new(void)
 {
 	if (!Sfx_Jingle3_inited)
 		Sfx_Jingle3_static_init();
-	Sfx_Jingle3 *self = as3_alloc_obj(sizeof *self);
+	Sfx_Jingle3 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_Jingle3_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

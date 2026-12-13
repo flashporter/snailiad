@@ -35,16 +35,47 @@ static const GameVT EnemyBird2_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)EnemyBird2_collideTerrain,
 };
+static const As3GcRef EnemyBird2_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyBird2, velocity), 0},
+	{(uint16_t)offsetof(EnemyBird2, acceleration), 0},
+	{(uint16_t)offsetof(EnemyBird2, drag), 0},
+	{(uint16_t)offsetof(EnemyBird2, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyBird2, origin), 0},
+	{(uint16_t)offsetof(EnemyBird2, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyBird2, _point), 0},
+	{(uint16_t)offsetof(EnemyBird2, _rect), 0},
+	{(uint16_t)offsetof(EnemyBird2, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyBird2, colHullX), 0},
+	{(uint16_t)offsetof(EnemyBird2, colHullY), 0},
+	{(uint16_t)offsetof(EnemyBird2, colVector), 0},
+	{(uint16_t)offsetof(EnemyBird2, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyBird2, offset), 0},
+	{(uint16_t)offsetof(EnemyBird2, scale), 0},
+	{(uint16_t)offsetof(EnemyBird2, blend), 0},
+	{(uint16_t)offsetof(EnemyBird2, _animations), 0},
+	{(uint16_t)offsetof(EnemyBird2, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyBird2, _callback), 1},
+	{(uint16_t)offsetof(EnemyBird2, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyBird2, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyBird2, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyBird2, _pixels), 0},
+	{(uint16_t)offsetof(EnemyBird2, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyBird2, _ct), 0},
+	{(uint16_t)offsetof(EnemyBird2, _mtx), 0},
+	{(uint16_t)offsetof(EnemyBird2, _bbb), 0},
+};
 const As3Class EnemyBird2_class = {
 	"EnemyBird2", &Enemy_class, NULL,
 	.gvt = &EnemyBird2_gvt,
+	.gcRefs = EnemyBird2_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyBird2 *EnemyBird2_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyBird2_inited)
 		EnemyBird2_static_init();
-	EnemyBird2 *self = as3_alloc_obj(sizeof *self);
+	EnemyBird2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyBird2_class;
 	self->x = NAN;
 	self->y = NAN;

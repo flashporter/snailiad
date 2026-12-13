@@ -21,16 +21,40 @@ static const GameVT BossBarHud_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef BossBarHud_gcRefs[] = {
+	{(uint16_t)offsetof(BossBarHud, velocity), 0},
+	{(uint16_t)offsetof(BossBarHud, acceleration), 0},
+	{(uint16_t)offsetof(BossBarHud, drag), 0},
+	{(uint16_t)offsetof(BossBarHud, maxVelocity), 0},
+	{(uint16_t)offsetof(BossBarHud, origin), 0},
+	{(uint16_t)offsetof(BossBarHud, scrollFactor), 0},
+	{(uint16_t)offsetof(BossBarHud, _point), 0},
+	{(uint16_t)offsetof(BossBarHud, _rect), 0},
+	{(uint16_t)offsetof(BossBarHud, _flashPoint), 0},
+	{(uint16_t)offsetof(BossBarHud, colHullX), 0},
+	{(uint16_t)offsetof(BossBarHud, colHullY), 0},
+	{(uint16_t)offsetof(BossBarHud, colVector), 0},
+	{(uint16_t)offsetof(BossBarHud, colOffsets), 0},
+	{(uint16_t)offsetof(BossBarHud, members), 0},
+	{(uint16_t)offsetof(BossBarHud, _last), 0},
+	{(uint16_t)offsetof(BossBarHud, _sortIndex), 0},
+	{(uint16_t)offsetof(BossBarHud, _border), 0},
+	{(uint16_t)offsetof(BossBarHud, _bg), 0},
+	{(uint16_t)offsetof(BossBarHud, _bar), 0},
+	{(uint16_t)offsetof(BossBarHud, _leftSide), 0},
+};
 const As3Class BossBarHud_class = {
 	"BossBarHud", &FlxGroup_class, (void *(*)(void))BossBarHud_new,
 	.gvt = &BossBarHud_gvt,
+	.gcRefs = BossBarHud_gcRefs,
+	.gcRefCount = 20,
 };
 
 BossBarHud *BossBarHud_new(void)
 {
 	if (!BossBarHud_inited)
 		BossBarHud_static_init();
-	BossBarHud *self = as3_alloc_obj(sizeof *self);
+	BossBarHud *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BossBarHud_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -13,16 +13,25 @@ static const GameVT Sfx_CloseDoor_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Sfx_CloseDoor_gcRefs[] = {
+	{(uint16_t)offsetof(Sfx_CloseDoor, _listeners), 1},
+	{(uint16_t)offsetof(Sfx_CloseDoor, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sfx_CloseDoor, _pcm), 0},
+	{(uint16_t)offsetof(Sfx_CloseDoor, url), 0},
+	{(uint16_t)offsetof(Sfx_CloseDoor, id3), 1},
+};
 const As3Class Sfx_CloseDoor_class = {
 	"Sfx_CloseDoor", &SoundAsset_class, (void *(*)(void))Sfx_CloseDoor_new,
 	.gvt = &Sfx_CloseDoor_gvt,
+	.gcRefs = Sfx_CloseDoor_gcRefs,
+	.gcRefCount = 5,
 };
 
 Sfx_CloseDoor *Sfx_CloseDoor_new(void)
 {
 	if (!Sfx_CloseDoor_inited)
 		Sfx_CloseDoor_static_init();
-	Sfx_CloseDoor *self = as3_alloc_obj(sizeof *self);
+	Sfx_CloseDoor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sfx_CloseDoor_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

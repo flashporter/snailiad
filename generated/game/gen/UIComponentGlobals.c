@@ -11,13 +11,15 @@ bool UIComponentGlobals__catchCallLaterExceptions = false;
 
 const As3Class UIComponentGlobals_class = {
 	"UIComponentGlobals", NULL, (void *(*)(void))UIComponentGlobals_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 UIComponentGlobals *UIComponentGlobals_new(void)
 {
 	if (!UIComponentGlobals_inited)
 		UIComponentGlobals_static_init();
-	UIComponentGlobals *self = as3_alloc_obj(sizeof *self);
+	UIComponentGlobals *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &UIComponentGlobals_class;
 	UIComponentGlobals_ctor(self);
 	return self;

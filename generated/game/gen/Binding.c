@@ -8,13 +8,25 @@ static As3DynSite _dx4; /* a dynamic access's site */
 
 const char *Binding_VERSION = "4.1.0.16076";
 
+static const As3GcRef Binding_gcRefs[] = {
+	{(uint16_t)offsetof(Binding, disabledRequests), 0},
+	{(uint16_t)offsetof(Binding, twoWayCounterpart), 0},
+	{(uint16_t)offsetof(Binding, document), 1},
+	{(uint16_t)offsetof(Binding, srcFunc), 1},
+	{(uint16_t)offsetof(Binding, destFunc), 1},
+	{(uint16_t)offsetof(Binding, destString), 0},
+	{(uint16_t)offsetof(Binding, srcString), 0},
+	{(uint16_t)offsetof(Binding, lastValue), 1},
+};
 const As3Class Binding_class = {
 	"Binding", NULL, NULL,
+	.gcRefs = Binding_gcRefs,
+	.gcRefCount = 8,
 };
 
 Binding *Binding_new(Any param1, Any param2, Any param3, const char *param4, const char *param5)
 {
-	Binding *self = as3_alloc_obj(sizeof *self);
+	Binding *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Binding_class;
 	AS3_STORE_WB_ANY(self->document, ANY_NULL);
 	AS3_STORE_WB_ANY(self->srcFunc, ANY_NULL);

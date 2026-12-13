@@ -3,15 +3,22 @@
 
 const void *SoftLightShader_ShaderClass_;
 
+static const As3GcRef SoftLightShader_gcRefs[] = {
+	{(uint16_t)offsetof(SoftLightShader, data), 0},
+	{(uint16_t)offsetof(SoftLightShader, precisionHint), 0},
+	{(uint16_t)offsetof(SoftLightShader, _byteCode), 0},
+};
 const As3Class SoftLightShader_class = {
 	"SoftLightShader", &Shader_class, (void *(*)(void))SoftLightShader_new,
+	.gcRefs = SoftLightShader_gcRefs,
+	.gcRefCount = 3,
 };
 
 SoftLightShader *SoftLightShader_new(void)
 {
 	if (!SoftLightShader_inited)
 		SoftLightShader_static_init();
-	SoftLightShader *self = as3_alloc_obj(sizeof *self);
+	SoftLightShader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SoftLightShader_class;
 	Shader_fields((Shader *)self);
 	SoftLightShader_ctor(self);

@@ -35,16 +35,47 @@ static const GameVT EnemyDandelion_gvt = {
 	.Enemy_triggerAi3 = (void *)Enemy_triggerAi3,
 	.Enemy_collideTerrain = (void *)Enemy_collideTerrain,
 };
+static const As3GcRef EnemyDandelion_gcRefs[] = {
+	{(uint16_t)offsetof(EnemyDandelion, velocity), 0},
+	{(uint16_t)offsetof(EnemyDandelion, acceleration), 0},
+	{(uint16_t)offsetof(EnemyDandelion, drag), 0},
+	{(uint16_t)offsetof(EnemyDandelion, maxVelocity), 0},
+	{(uint16_t)offsetof(EnemyDandelion, origin), 0},
+	{(uint16_t)offsetof(EnemyDandelion, scrollFactor), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _point), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _rect), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _flashPoint), 0},
+	{(uint16_t)offsetof(EnemyDandelion, colHullX), 0},
+	{(uint16_t)offsetof(EnemyDandelion, colHullY), 0},
+	{(uint16_t)offsetof(EnemyDandelion, colVector), 0},
+	{(uint16_t)offsetof(EnemyDandelion, colOffsets), 0},
+	{(uint16_t)offsetof(EnemyDandelion, offset), 0},
+	{(uint16_t)offsetof(EnemyDandelion, scale), 0},
+	{(uint16_t)offsetof(EnemyDandelion, blend), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _animations), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _curAnim), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _callback), 1},
+	{(uint16_t)offsetof(EnemyDandelion, _flashRect), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _flashRect2), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _flashPointZero), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _pixels), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _framePixels), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _ct), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _mtx), 0},
+	{(uint16_t)offsetof(EnemyDandelion, _bbb), 0},
+};
 const As3Class EnemyDandelion_class = {
 	"EnemyDandelion", &Enemy_class, NULL,
 	.gvt = &EnemyDandelion_gvt,
+	.gcRefs = EnemyDandelion_gcRefs,
+	.gcRefCount = 27,
 };
 
 EnemyDandelion *EnemyDandelion_new(int32_t param1, int32_t param2)
 {
 	if (!EnemyDandelion_inited)
 		EnemyDandelion_static_init();
-	EnemyDandelion *self = as3_alloc_obj(sizeof *self);
+	EnemyDandelion *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EnemyDandelion_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -1,13 +1,21 @@
 /* mx/resources/ResourceManagerImpl.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef ResourceModuleInfo_gcRefs[] = {
+	{(uint16_t)offsetof(ResourceModuleInfo, errorHandler), 1},
+	{(uint16_t)offsetof(ResourceModuleInfo, moduleInfo), 0},
+	{(uint16_t)offsetof(ResourceModuleInfo, readyHandler), 1},
+	{(uint16_t)offsetof(ResourceModuleInfo, resourceModule), 0},
+};
 const As3Class ResourceModuleInfo_class = {
 	"ResourceModuleInfo", NULL, NULL,
+	.gcRefs = ResourceModuleInfo_gcRefs,
+	.gcRefCount = 4,
 };
 
 ResourceModuleInfo *ResourceModuleInfo_new(void *param1, Any param2, Any param3)
 {
-	ResourceModuleInfo *self = as3_alloc_obj(sizeof *self);
+	ResourceModuleInfo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ResourceModuleInfo_class;
 	AS3_STORE_WB_ANY(self->errorHandler, ANY_NULL);
 	AS3_STORE_WB_ANY(self->readyHandler, ANY_NULL);

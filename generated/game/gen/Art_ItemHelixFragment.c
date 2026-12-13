@@ -50,6 +50,8 @@ static const GameVT Art_ItemHelixFragment_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_ItemHelixFragment_gvt = {
 	.DisplayObject_get_filters = (void *)Art_ItemHelixFragment__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_ItemHelixFragment__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_ItemHelixFragment_gcRefs[] = {
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _listeners), 1},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, name), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _mask), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _parent), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, loadedBy), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, blendMode), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, filters), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, scrollRect), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _cacheM), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _ct), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, bitmapData), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_ItemHelixFragment, _layoutDirection), 0},
+};
 const As3Class Art_ItemHelixFragment_class = {
 	"Art_ItemHelixFragment", &BitmapAsset_class, (void *(*)(void))Art_ItemHelixFragment_new,
 	.gvt = &Art_ItemHelixFragment_gvt,
+	.gcRefs = Art_ItemHelixFragment_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_ItemHelixFragment *Art_ItemHelixFragment_new(void)
 {
 	if (!Art_ItemHelixFragment_inited)
 		Art_ItemHelixFragment_static_init();
-	Art_ItemHelixFragment *self = as3_alloc_obj(sizeof *self);
+	Art_ItemHelixFragment *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_ItemHelixFragment_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -45,16 +45,37 @@ static const GameVT TitleText_gvt = {
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 	.FlxObject_getScreenXY = (void *)FlxObject_getScreenXY,
 };
+static const As3GcRef TitleText_gcRefs[] = {
+	{(uint16_t)offsetof(TitleText, velocity), 0},
+	{(uint16_t)offsetof(TitleText, acceleration), 0},
+	{(uint16_t)offsetof(TitleText, drag), 0},
+	{(uint16_t)offsetof(TitleText, maxVelocity), 0},
+	{(uint16_t)offsetof(TitleText, origin), 0},
+	{(uint16_t)offsetof(TitleText, scrollFactor), 0},
+	{(uint16_t)offsetof(TitleText, _point), 0},
+	{(uint16_t)offsetof(TitleText, _rect), 0},
+	{(uint16_t)offsetof(TitleText, _flashPoint), 0},
+	{(uint16_t)offsetof(TitleText, colHullX), 0},
+	{(uint16_t)offsetof(TitleText, colHullY), 0},
+	{(uint16_t)offsetof(TitleText, colVector), 0},
+	{(uint16_t)offsetof(TitleText, colOffsets), 0},
+	{(uint16_t)offsetof(TitleText, members), 0},
+	{(uint16_t)offsetof(TitleText, _last), 0},
+	{(uint16_t)offsetof(TitleText, _sortIndex), 0},
+	{(uint16_t)offsetof(TitleText, _letters), 0},
+};
 const As3Class TitleText_class = {
 	"TitleText", &FlxGroup_class, NULL,
 	.gvt = &TitleText_gvt,
+	.gcRefs = TitleText_gcRefs,
+	.gcRefCount = 17,
 };
 
 TitleText *TitleText_new(bool param1)
 {
 	if (!TitleText_inited)
 		TitleText_static_init();
-	TitleText *self = as3_alloc_obj(sizeof *self);
+	TitleText *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TitleText_class;
 	self->x = NAN;
 	self->y = NAN;

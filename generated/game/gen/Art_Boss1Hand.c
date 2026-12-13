@@ -50,6 +50,8 @@ static const GameVT Art_Boss1Hand_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -136,16 +138,41 @@ static const GameVT Art_Boss1Hand_gvt = {
 	.DisplayObject_get_filters = (void *)Art_Boss1Hand__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_Boss1Hand__DisplayObject_get_scrollRect,
 };
+static const As3GcRef Art_Boss1Hand_gcRefs[] = {
+	{(uint16_t)offsetof(Art_Boss1Hand, _listeners), 1},
+	{(uint16_t)offsetof(Art_Boss1Hand, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Art_Boss1Hand, name), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, _mask), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, _maskOwner), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, _parent), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, loadedBy), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, blendMode), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, filters), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, scrollRect), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, opaqueBackground), 1},
+	{(uint16_t)offsetof(Art_Boss1Hand, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Art_Boss1Hand, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, _cacheBd), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, _cacheM), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, _ct), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, bitmapData), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, pixelSnapping), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, layoutFeatures), 0},
+	{(uint16_t)offsetof(Art_Boss1Hand, _layoutDirection), 0},
+};
 const As3Class Art_Boss1Hand_class = {
 	"Art_Boss1Hand", &BitmapAsset_class, (void *(*)(void))Art_Boss1Hand_new,
 	.gvt = &Art_Boss1Hand_gvt,
+	.gcRefs = Art_Boss1Hand_gcRefs,
+	.gcRefCount = 21,
 };
 
 Art_Boss1Hand *Art_Boss1Hand_new(void)
 {
 	if (!Art_Boss1Hand_inited)
 		Art_Boss1Hand_static_init();
-	Art_Boss1Hand *self = as3_alloc_obj(sizeof *self);
+	Art_Boss1Hand *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Art_Boss1Hand_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

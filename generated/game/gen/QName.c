@@ -1,13 +1,19 @@
 /* QName.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef QName_gcRefs[] = {
+	{(uint16_t)offsetof(QName, uri), 0},
+	{(uint16_t)offsetof(QName, localName), 0},
+};
 const As3Class QName_class = {
 	"QName", NULL, NULL,
+	.gcRefs = QName_gcRefs,
+	.gcRefCount = 2,
 };
 
 QName *QName_new(Any a, Any b)
 {
-	QName *self = as3_alloc_obj(sizeof *self);
+	QName *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &QName_class;
 	QName_fields((QName *)self);
 	QName_ctor(self, a, b);
