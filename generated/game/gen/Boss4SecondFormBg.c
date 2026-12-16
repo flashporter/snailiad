@@ -88,13 +88,16 @@ Boss4SecondFormBg *Boss4SecondFormBg_new(void)
 
 void Boss4SecondFormBg_ctor(Boss4SecondFormBg *self)
 {
+	Boss4SecondFormBg *_t1;
+	FlxPoint *_t2;
+	Boss4SecondFormBg *_t3;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(0, 0, NULL));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Boss4SecondFormBg *, _t1), AS3_NN(Boss4SecondFormBg *, _t1)->_bg, FlxSprite_new(0, 0, NULL));
+	_t2 = AS3_NN(FlxSprite *, self->_bg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
 	FlxSprite_createGraphic((FlxSprite *)self->_bg, FlxG_width, FlxG_height, 4278190080u, false, NULL);
 	FlxSprite_set_alpha(self->_bg, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bg, false);
-	AS3_STORE_FIELD(StarInwardLayer *, self, self->_stars, StarInwardLayer_new());
+	_t3 = self, AS3_STORE_FIELD(StarInwardLayer *, AS3_NN(Boss4SecondFormBg *, _t3), AS3_NN(Boss4SecondFormBg *, _t3)->_stars, StarInwardLayer_new());
 	StarInwardLayer_makeStars((StarInwardLayer *)self->_stars);
 	StarInwardLayer_setAlpha((StarInwardLayer *)self->_stars, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_stars, false);
@@ -182,6 +185,9 @@ void Boss4SecondFormBg_setRgb(Boss4SecondFormBg *self, uint32_t param1, uint32_t
 
 void Boss4SecondFormBg_update(Boss4SecondFormBg *self)
 {
+	Boss4SecondFormBg *_t1;
+	Boss4SecondFormBg *_t2;
+	Boss4SecondFormBg *_t3;
 	AS3_SELF(self);
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
 		return;
@@ -200,9 +206,9 @@ void Boss4SecondFormBg_update(Boss4SecondFormBg *self)
 		}
 		Boss4SecondFormBg_setAlpha((Boss4SecondFormBg *)self, self->_fade);
 	} else {
-		self->r = Utility_integrate(self->r, self->targetR, self->bgColorSpeed, FlxG_elapsed, 0.1);
-		self->g = Utility_integrate(self->g, self->targetG, self->bgColorSpeed, FlxG_elapsed, 0.1);
-		self->b = Utility_integrate(self->b, self->targetB, self->bgColorSpeed, FlxG_elapsed, 0.1);
+		_t1 = self, AS3_NN(Boss4SecondFormBg *, _t1)->r = Utility_integrate(self->r, self->targetR, self->bgColorSpeed, FlxG_elapsed, 0.1);
+		_t2 = self, AS3_NN(Boss4SecondFormBg *, _t2)->g = Utility_integrate(self->g, self->targetG, self->bgColorSpeed, FlxG_elapsed, 0.1);
+		_t3 = self, AS3_NN(Boss4SecondFormBg *, _t3)->b = Utility_integrate(self->b, self->targetB, self->bgColorSpeed, FlxG_elapsed, 0.1);
 		Boss4SecondFormBg_setRgb((Boss4SecondFormBg *)self, AS3_UINT(self->r), AS3_UINT(self->g), AS3_UINT(self->b));
 	}
 	SUPER(FlxGroup_update((FlxGroup *)self));

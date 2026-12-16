@@ -94,6 +94,7 @@ HeartHudSingle *HeartHudSingle_new(int32_t param1, int32_t param2)
 
 void HeartHudSingle_ctor(HeartHudSingle *self, int32_t param1, int32_t param2)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	self->x = param1;
 	self->y = param2;
@@ -104,7 +105,7 @@ void HeartHudSingle_ctor(HeartHudSingle *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "2", LIST(any_num(2)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "3", LIST(any_num(3)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "full", LIST(any_num(4)), 0, true);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxSprite_play((FlxSprite *)self, "full", false);
 }
 

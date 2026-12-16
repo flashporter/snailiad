@@ -154,6 +154,8 @@ FlxGame *FlxGame_new(uint32_t param1, uint32_t param2, const void *param3, uint3
 
 void FlxGame_ctor(FlxGame *self, uint32_t param1, uint32_t param2, const void *param3, uint32_t param4)
 {
+	FlxGame *_t1;
+	FlxGame *_t2;
 	SUPER(Sprite_ctor((Sprite *)self));
 	Mouse_hide();
 	self->_zoom = param4;
@@ -161,10 +163,10 @@ void FlxGame_ctor(FlxGame *self, uint32_t param1, uint32_t param2, const void *p
 	FlxG_setGameData(self, param1, param2, param4);
 	self->_elapsed = 0;
 	self->_total = 0;
-	AS3_STORE_FIELD(FlxGroup *, self, self->pause, (FlxGroup *)FlxPause_new());
+	_t1 = self, AS3_STORE_FIELD(FlxGroup *, AS3_NN(FlxGame *, _t1), AS3_NN(FlxGame *, _t1)->pause, (FlxGroup *)FlxPause_new());
 	AS3_STORE_FIELD(FlxState *, self, self->_state, NULL);
 	AS3_STORE_FIELD(const void *, self, self->_iState, param3);
-	AS3_STORE_FIELD(Point *, self, self->_zeroPoint, Point_alloc(0, 0));
+	_t2 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxGame *, _t2), AS3_NN(FlxGame *, _t2)->_zeroPoint, Point_alloc(0, 0));
 	self->useDefaultHotKeys = true;
 	AS3_STORE_FIELD(const void *, self, self->_frame, NULL);
 	self->_gameXOffset = 0;
@@ -209,6 +211,7 @@ void FlxGame_showSoundTray(FlxGame *self, bool param1)
 
 void FlxGame_switchState(FlxGame *self, FlxState *param1)
 {
+	FlxState *_t1;
 	AS3_SELF(self);
 	FlxPanel_hide((FlxPanel *)FlxG_panel);
 	FlxG_unfollow();
@@ -226,7 +229,7 @@ void FlxGame_switchState(FlxGame *self, FlxState *param1)
 		V_DisplayObjectContainer_removeChild(self->_screen, (DisplayObject *)self->_state);
 	}
 	AS3_STORE_FIELD(FlxState *, self, self->_state, param1);
-	AS3_NN(FlxState *, self->_state)->scaleX = (AS3_NN(FlxState *, self->_state)->scaleY = (Number)(self->_zoom));
+	_t1 = self->_state, AS3_NN(FlxState *, _t1)->scaleX = (AS3_NN(FlxState *, self->_state)->scaleY = (Number)(self->_zoom));
 	V_FlxState_create(self->_state);
 }
 
@@ -430,8 +433,14 @@ void FlxGame_create(FlxGame *self, Event *param1)
 	uint32_t _loc8_ = 0;
 	Bitmap *_loc9_ = NULL;
 	Bitmap *_loc5_ = NULL;
-	int32_t _t1;
-	Number _t2;
+	FlxGame *_t1;
+	Bitmap *_t2;
+	FlxGame *_t3;
+	FlxGame *_t4;
+	TextField *_t5;
+	TextFormat *_t6;
+	FlxGame *_t7;
+	int32_t _t8;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = 0;
@@ -446,15 +455,15 @@ void FlxGame_create(FlxGame *self, Event *param1)
 	AS3_STORE_WB(const char *, AS3_NN(Stage *, V_DisplayObject_get_stage(self))->scaleMode, StageScaleMode_NO_SCALE);
 	AS3_STORE_WB(const char *, AS3_NN(Stage *, V_DisplayObject_get_stage(self))->align, StageAlign_TOP_LEFT);
 	AS3_NN(Stage *, V_DisplayObject_get_stage(self))->frameRate = (Number)(self->_framerate);
-	AS3_STORE_FIELD(Sprite *, self, self->_screen, Sprite_new());
+	_t1 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(FlxGame *, _t1), AS3_NN(FlxGame *, _t1)->_screen, Sprite_new());
 	V_DisplayObjectContainer_addChild(self, (DisplayObject *)self->_screen);
 	_loc5_ = Bitmap_new(BitmapData_new((int32_t)(FlxG_width), (int32_t)(FlxG_height), true, FlxState_bgColor), "auto", false);
 	AS3_NN(Bitmap *, _loc5_)->x = self->_gameXOffset;
 	AS3_NN(Bitmap *, _loc5_)->y = self->_gameYOffset;
-	AS3_NN(Bitmap *, _loc5_)->scaleX = (AS3_NN(Bitmap *, _loc5_)->scaleY = (Number)(self->_zoom));
+	_t2 = _loc5_, AS3_NN(Bitmap *, _t2)->scaleX = (AS3_NN(Bitmap *, _loc5_)->scaleY = (Number)(self->_zoom));
 	V_DisplayObjectContainer_addChild(self->_screen, (DisplayObject *)_loc5_);
 	FlxG_buffer = AS3_NN(Bitmap *, _loc5_)->bitmapData;
-	AS3_STORE_FIELD(FlxConsole *, self, self->_console, FlxConsole_new(AS3_UINT(self->_gameXOffset), AS3_UINT(self->_gameYOffset), self->_zoom));
+	_t3 = self, AS3_STORE_FIELD(FlxConsole *, AS3_NN(FlxGame *, _t3), AS3_NN(FlxGame *, _t3)->_console, FlxConsole_new(AS3_UINT(self->_gameXOffset), AS3_UINT(self->_gameYOffset), self->_zoom));
 	if (!FlxG_mobile) {
 		V_DisplayObjectContainer_addChild(self, (DisplayObject *)self->_console);
 	}
@@ -468,7 +477,7 @@ void FlxGame_create(FlxGame *self, Event *param1)
 		V_EventDispatcher_addEventListener(V_DisplayObject_get_stage(self), MouseEvent_MOUSE_WHEEL, any_fn(FlxG_mouse, (void *)FlxMouse_handleMouseWheel), false, 0, false);
 		V_EventDispatcher_addEventListener(V_DisplayObject_get_stage(self), Event_DEACTIVATE, any_fn(self, (void *)FlxGame_onFocusLost), false, 0, false);
 		V_EventDispatcher_addEventListener(V_DisplayObject_get_stage(self), Event_ACTIVATE, any_fn(self, (void *)FlxGame_onFocus), false, 0, false);
-		AS3_STORE_FIELD(Sprite *, self, self->_soundTray, Sprite_new());
+		_t4 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(FlxGame *, _t4), AS3_NN(FlxGame *, _t4)->_soundTray, Sprite_new());
 		AS3_NN(Sprite *, self->_soundTray)->visible = false;
 		AS3_NN(Sprite *, self->_soundTray)->scaleX = 2;
 		AS3_NN(Sprite *, self->_soundTray)->scaleY = 2;
@@ -484,20 +493,20 @@ void FlxGame_create(FlxGame *self, Event *param1)
 		AS3_NN(TextField *, _loc6_)->embedFonts = true;
 		AS3_STORE_FIELD(const char *, AS3_NN(TextField *, _loc6_), AS3_NN(TextField *, _loc6_)->antiAliasType, AntiAliasType_NORMAL);
 		AS3_STORE_FIELD(const char *, AS3_NN(TextField *, _loc6_), AS3_NN(TextField *, _loc6_)->gridFitType, GridFitType_PIXEL);
-		TextField_set_defaultTextFormat(_loc6_, TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+		_t5 = _loc6_, TextField_set_defaultTextFormat(_t5, (_t6 = TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 		V_DisplayObjectContainer_addChild(self->_soundTray, (DisplayObject *)_loc6_);
 		V_TextField_set_text(_loc6_, "VOLUME");
 		AS3_NN(TextField *, _loc6_)->y = 16;
 		_loc7_ = 10;
 		_loc8_ = 14;
-		AS3_STORE_FIELD(As3List *, self, self->_soundTrayBars, List_new());
+		_t7 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGame *, _t7), AS3_NN(FlxGame *, _t7)->_soundTrayBars, List_new());
 		_loc2_ = 0;
 		while ((int64_t)_loc2_ < (int64_t)10) {
-			_loc5_ = Bitmap_new((_t1 = (int32_t)(++_loc2_), BitmapData_new(4, _t1, false, 16777215)), "auto", false);
+			_loc5_ = Bitmap_new((_t8 = (int32_t)(++_loc2_), BitmapData_new(4, _t8, false, 16777215)), "auto", false);
 			AS3_NN(Bitmap *, _loc5_)->x = (Number)(_loc7_);
 			AS3_NN(Bitmap *, _loc5_)->y = (Number)(_loc8_);
 			List_push(AS3_NN(As3List *, self->_soundTrayBars), any_obj(V_DisplayObjectContainer_addChild(self->_soundTray, (DisplayObject *)_loc5_)));
-			_t2 = ((int64_t)_loc7_ + 6), _loc7_ = AS3_UINT(_t2), _t2;
+			_loc7_ = (uint32_t)(((int64_t)_loc7_ + 6));
 			_loc8_--;
 		}
 		V_DisplayObjectContainer_addChild(self, (DisplayObject *)self->_soundTray);

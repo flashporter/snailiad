@@ -74,8 +74,9 @@ EnterKeyLayer *EnterKeyLayer_new(void)
 
 void EnterKeyLayer_ctor(EnterKeyLayer *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	self->shown = false;
 	self->visible = false;
 	EnterKeyLayer_show((EnterKeyLayer *)self);
@@ -83,30 +84,38 @@ void EnterKeyLayer_ctor(EnterKeyLayer *self)
 
 void EnterKeyLayer_show(EnterKeyLayer *self)
 {
+	EnterKeyLayer *_t1;
+	FlxPoint *_t2;
+	EnterKeyLayer *_t3;
+	FlxPoint *_t4;
+	EnterKeyLayer *_t5;
+	FlxPoint *_t6;
+	FlxText *_t7;
+	const char *_t8;
 	AS3_SELF(self);
 	if (self->shown) {
 		return;
 	}
-	AS3_STORE_FIELD(FlxSprite *, self, self->bg1, FlxSprite_new(0, 0, NULL));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EnterKeyLayer *, _t1), AS3_NN(EnterKeyLayer *, _t1)->bg1, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxSprite *, self->bg1)->x = (((Number)FlxG_width / 4) - 1);
 	AS3_NN(FlxSprite *, self->bg1)->y = ((((Number)FlxG_height / 12) * 5) - 1);
 	FlxSprite_createGraphic((FlxSprite *)self->bg1, AS3_UINT((((Number)FlxG_width / 2) + 2)), AS3_UINT((((Number)FlxG_height / 6) + 2)), 4026531839u, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg1)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg1)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, self->bg1)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg1)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg1, false);
-	AS3_STORE_FIELD(FlxSprite *, self, self->bg2, FlxSprite_new(0, 0, NULL));
+	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EnterKeyLayer *, _t3), AS3_NN(EnterKeyLayer *, _t3)->bg2, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxSprite *, self->bg2)->x = (AS3_NN(FlxSprite *, self->bg1)->x + 1);
 	AS3_NN(FlxSprite *, self->bg2)->y = (AS3_NN(FlxSprite *, self->bg1)->y + 1);
 	FlxSprite_createGraphic((FlxSprite *)self->bg2, AS3_UINT(((Number)FlxG_width / 2)), AS3_UINT(((Number)FlxG_height / 6)), 4009758784u, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg2)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg2)->scrollFactor)->y = 0);
+	_t4 = AS3_NN(FlxSprite *, self->bg2)->scrollFactor, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg2)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg2, false);
-	AS3_STORE_FIELD(FlxText *, self, self->enterKeyText, FlxText_new((-1), (((Number)FlxG_height / 2) - 11), FlxG_width, NULL, true));
+	_t5 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(EnterKeyLayer *, _t5), AS3_NN(EnterKeyLayer *, _t5)->enterKeyText, FlxText_new((-1), (((Number)FlxG_height / 2) - 11), FlxG_width, NULL, true));
 	FlxText_set_alignment(self->enterKeyText, "center");
 	V_FlxSprite_set_color(self->enterKeyText, 16777215);
 	FlxText_set_size(self->enterKeyText, 20);
 	FlxText_set_font(self->enterKeyText, Fonts_normal);
 	FlxText_setShadowDistance((FlxText *)self->enterKeyText, 1);
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterKeyText)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterKeyText)->scrollFactor)->y = 0);
-	FlxText_set_text(self->enterKeyText, NativeText_lang("EnterKeyLayer.show#2", "PRESS A KEY"));
+	_t6 = AS3_NN(FlxText *, self->enterKeyText)->scrollFactor, AS3_NN(FlxPoint *, _t6)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterKeyText)->scrollFactor)->y = 0);
+	_t7 = self->enterKeyText, FlxText_set_text(_t7, (_t8 = NativeText_lang("EnterKeyLayer.show#2", "PRESS A KEY")));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->enterKeyText, false);
 }
 

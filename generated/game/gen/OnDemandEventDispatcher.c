@@ -33,9 +33,10 @@ void OnDemandEventDispatcher_ctor(OnDemandEventDispatcher *self)
 
 void OnDemandEventDispatcher_addEventListener(OnDemandEventDispatcher *self, const char *param1, Any param2, bool param3, int32_t param4, bool param5)
 {
+	OnDemandEventDispatcher *_t1;
 	AS3_SELF(self);
 	if (self->_dispatcher == NULL) {
-		AS3_STORE_FIELD(EventDispatcher *, self, self->_dispatcher, EventDispatcher_new((void *)self));
+		_t1 = self, AS3_STORE_FIELD(EventDispatcher *, AS3_NN(OnDemandEventDispatcher *, _t1), AS3_NN(OnDemandEventDispatcher *, _t1)->_dispatcher, EventDispatcher_new((void *)self));
 	}
 	V_EventDispatcher_addEventListener(self->_dispatcher, param1, param2, param3, param4, param5);
 }

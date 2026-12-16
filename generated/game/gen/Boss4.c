@@ -238,9 +238,9 @@ Boss4 *Boss4_new(int32_t param1, int32_t param2)
 void Boss4_ctor(Boss4 *self, int32_t param1, int32_t param2)
 {
 	int32_t _loc3_ = 0;
-	int32_t _t1;
-	Number _t2;
-	const char *_t3;
+	Boss4 *_t1;
+	int32_t _t2;
+	Number _t3;
 	const char *_t4;
 	const char *_t5;
 	const char *_t6;
@@ -249,27 +249,29 @@ void Boss4_ctor(Boss4 *self, int32_t param1, int32_t param2)
 	const char *_t9;
 	const char *_t10;
 	const char *_t11;
-	As3List *_t12;
-	int32_t _t13;
-	Boss4ShadowBall *_t14;
+	const char *_t12;
+	Boss4 *_t13;
+	As3List *_t14;
+	int32_t _t15;
+	Boss4ShadowBall *_t16;
 	AS3_STORE_FIELD(As3List *, self, self->_hasWeapon, LIST(any_bool(true), any_bool(true), any_bool(true)));
 	SUPER(Boss_ctor((Boss *)self, param1, param2, Boss4_MAX_HP, Boss4_DEFENSE, Boss4_OFFENSE, false));
 	self->_originX = param1;
 	self->_originY = param2;
-	self->_decisionTableIndex = (int32_t)(uint32_t)((_t1 = Player_getMaxHp((Player *)PlayState_player), ((int64_t)_t1 + (Player_getPercentComplete((Player *)PlayState_player)))));
-	_t2 = as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4_DECISION_TABLE)->length), self->_decisionTableIndex = AS3_INT(_t2), _t2;
+	_t1 = self, (_t3 = (_t2 = Player_getMaxHp((Player *)PlayState_player), ((int64_t)_t2 + (Player_getPercentComplete((Player *)PlayState_player)))), AS3_NN(Boss4 *, _t1)->_decisionTableIndex = AS3_INT(_t3), _t3);
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4_DECISION_TABLE)->length));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4_)), true, true, AS3_UINT(Boss4_IMG_WIDTH), AS3_UINT(Boss4_IMG_HEIGHT), false);
 	_loc3_ = 0;
 	while (_loc3_ < 2) {
-		_t3 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t3, LIST(any_num((0 + ((Number)_loc3_ * 20))), any_num((1 + ((Number)_loc3_ * 20)))), 3, true);
-		_t4 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t4, LIST(any_num((3 + ((Number)_loc3_ * 20)))), 9, false);
-		_t5 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t5, LIST(any_num((4 + ((Number)_loc3_ * 20))), any_num((5 + ((Number)_loc3_ * 20)))), 3, true);
-		_t6 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t6, LIST(any_num((7 + ((Number)_loc3_ * 20)))), 9, false);
-		_t7 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t7, LIST(any_num((8 + ((Number)_loc3_ * 20))), any_num((9 + ((Number)_loc3_ * 20)))), 3, true);
-		_t8 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t8, LIST(any_num((11 + ((Number)_loc3_ * 20)))), 9, false);
-		_t9 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t9, LIST(any_num((12 + ((Number)_loc3_ * 20))), any_num((13 + ((Number)_loc3_ * 20)))), 3, true);
-		_t10 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t10, LIST(any_num((15 + ((Number)_loc3_ * 20)))), 9, false);
-		_t11 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t11, LIST(any_num((16 + ((Number)_loc3_ * 20))), any_num((17 + ((Number)_loc3_ * 20))), any_num((18 + ((Number)_loc3_ * 20))), any_num((19 + ((Number)_loc3_ * 20)))), 30, true);
+		_t4 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t4, LIST(any_num((0 + ((Number)_loc3_ * 20))), any_num((1 + ((Number)_loc3_ * 20)))), 3, true);
+		_t5 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t5, LIST(any_num((3 + ((Number)_loc3_ * 20)))), 9, false);
+		_t6 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t6, LIST(any_num((4 + ((Number)_loc3_ * 20))), any_num((5 + ((Number)_loc3_ * 20)))), 3, true);
+		_t7 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t7, LIST(any_num((7 + ((Number)_loc3_ * 20)))), 9, false);
+		_t8 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t8, LIST(any_num((8 + ((Number)_loc3_ * 20))), any_num((9 + ((Number)_loc3_ * 20)))), 3, true);
+		_t9 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t9, LIST(any_num((11 + ((Number)_loc3_ * 20)))), 9, false);
+		_t10 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t10, LIST(any_num((12 + ((Number)_loc3_ * 20))), any_num((13 + ((Number)_loc3_ * 20)))), 3, true);
+		_t11 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t11, LIST(any_num((15 + ((Number)_loc3_ * 20)))), 9, false);
+		_t12 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t12, LIST(any_num((16 + ((Number)_loc3_ * 20))), any_num((17 + ((Number)_loc3_ * 20))), any_num((18 + ((Number)_loc3_ * 20))), any_num((19 + ((Number)_loc3_ * 20)))), 30, true);
 		_loc3_++;
 	}
 	self->_runSpeed = 370;
@@ -280,10 +282,10 @@ void Boss4_ctor(Boss4 *self, int32_t param1, int32_t param2)
 	}
 	AS3_NN(FlxPoint *, self->maxVelocity)->x = (Number)(self->_maxSpeed);
 	AS3_NN(FlxPoint *, self->maxVelocity)->y = (Number)(self->_maxSpeed);
-	AS3_STORE_FIELD(As3List *, self, self->_shadowBall, List_new());
+	_t13 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss4 *, _t13), AS3_NN(Boss4 *, _t13)->_shadowBall, List_new());
 	_loc3_ = 0;
 	while (_loc3_ < self->SHADOW_BALL_NUM) {
-		_t12 = self->_shadowBall, _t13 = _loc3_, _t14 = Boss4ShadowBall_new(), List_set(_t12, _t13, any_obj(_t14));
+		_t14 = self->_shadowBall, _t15 = _loc3_, _t16 = Boss4ShadowBall_new(), List_set(_t14, _t15, any_obj(_t16));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, AS3_ITEM_TO(FlxObject *, List_get(self->_shadowBall, _loc3_), List_getObj(self->_shadowBall, _loc3_), &FlxObject_class), false);
 		_loc3_++;
 	}
@@ -497,8 +499,10 @@ void Boss4_updateAiTeleport(Boss4 *self)
 	Number _t2;
 	Number _t3;
 	Number _t4;
-	Number _t5;
+	Any _t5;
 	Number _t6;
+	Any _t7;
+	Number _t8;
 	AS3_SELF(self);
 	_loc2_ = NAN;
 	_loc3_ = NAN;
@@ -529,8 +533,8 @@ void Boss4_updateAiTeleport(Boss4 *self)
 	}
 	_loc4_ = 0;
 	while ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->_shadowBall)->length)) {
-		dyn_set_site(&_dx5, &Boss4_class, List_get(self->_shadowBall, _loc4_), "x", any_num((_t5 = ((self->_teleStartX * ((1 - _loc1_))) + (self->_teleEndX * _loc1_)), (_t5 + (cos((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
-		dyn_set_site(&_dx6, &Boss4_class, List_get(self->_shadowBall, _loc4_), "y", any_num((_t6 = ((self->_teleStartY * ((1 - _loc1_))) + (self->_teleEndY * _loc1_)), (_t6 - (sin((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
+		_t5 = List_get(self->_shadowBall, _loc4_), dyn_set_site(&_dx5, &Boss4_class, _t5, "x", any_num((_t6 = ((self->_teleStartX * ((1 - _loc1_))) + (self->_teleEndX * _loc1_)), (_t6 + (cos((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
+		_t7 = List_get(self->_shadowBall, _loc4_), dyn_set_site(&_dx6, &Boss4_class, _t7, "y", any_num((_t8 = ((self->_teleStartY * ((1 - _loc1_))) + (self->_teleEndY * _loc1_)), (_t8 - (sin((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
 		_loc4_++;
 	}
 	AS3_NN(FlxPoint *, self->velocity)->x = 0;
@@ -755,10 +759,9 @@ void Boss4_updateAi(Boss4 *self)
 
 Number Boss4_getDecision(Boss4 *self)
 {
-	Number _t1;
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
-	_t1 = as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4_DECISION_TABLE)->length), self->_decisionTableIndex = AS3_INT(_t1), _t1;
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4_DECISION_TABLE)->length));
 	return any_to_num(List_get(Boss4_DECISION_TABLE, self->_decisionTableIndex));
 	return NAN;
 }

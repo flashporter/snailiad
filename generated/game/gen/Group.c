@@ -737,6 +737,7 @@ void Group_setMXMLContent(Group *self, As3List *param1)
 	Number _loc2_ = NAN;
 	int32_t _loc3_ = 0;
 	void *_loc4_ = NULL;
+	Group *_t1;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = 0;
@@ -748,7 +749,7 @@ void Group_setMXMLContent(Group *self, As3List *param1)
 			_loc2_--;
 		}
 	}
-	AS3_STORE_FIELD(As3List *, self, self->_mxmlContent, ((param1 != NULL) ? List_slice(AS3_NN(As3List *, param1), 0, 0x7fffffff) : NULL));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Group *, _t1), AS3_NN(Group *, _t1)->_mxmlContent, ((param1 != NULL) ? List_slice(AS3_NN(As3List *, param1), 0, 0x7fffffff) : NULL));
 	if (self->_mxmlContent != NULL) {
 		_loc3_ = (int32_t)(AS3_NN(As3List *, self->_mxmlContent)->length);
 		_loc2_ = 0;
@@ -791,9 +792,10 @@ Number Group_get_scaleGridBottom(Group *self)
 
 void Group_set_scaleGridBottom(Group *self, Number param1)
 {
+	Group *_t1;
 	AS3_SELF(self);
 	if (!(self->scaleGridStorageVariable != NULL)) {
-		AS3_STORE_FIELD(Rectangle *, self, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
+		_t1 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(Group *, _t1), AS3_NN(Group *, _t1)->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
 	}
 	if (param1 != self->scaleGridStorageVariable->height) {
 		self->scaleGridStorageVariable->height = param1;
@@ -815,9 +817,10 @@ Number Group_get_scaleGridLeft(Group *self)
 
 void Group_set_scaleGridLeft(Group *self, Number param1)
 {
+	Group *_t1;
 	AS3_SELF(self);
 	if (!(self->scaleGridStorageVariable != NULL)) {
-		AS3_STORE_FIELD(Rectangle *, self, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
+		_t1 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(Group *, _t1), AS3_NN(Group *, _t1)->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
 	}
 	if (param1 != self->scaleGridStorageVariable->x) {
 		self->scaleGridStorageVariable->x = param1;
@@ -839,9 +842,10 @@ Number Group_get_scaleGridRight(Group *self)
 
 void Group_set_scaleGridRight(Group *self, Number param1)
 {
+	Group *_t1;
 	AS3_SELF(self);
 	if (!(self->scaleGridStorageVariable != NULL)) {
-		AS3_STORE_FIELD(Rectangle *, self, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
+		_t1 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(Group *, _t1), AS3_NN(Group *, _t1)->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
 	}
 	if (param1 != self->scaleGridStorageVariable->width) {
 		self->scaleGridStorageVariable->width = param1;
@@ -863,9 +867,10 @@ Number Group_get_scaleGridTop(Group *self)
 
 void Group_set_scaleGridTop(Group *self, Number param1)
 {
+	Group *_t1;
 	AS3_SELF(self);
 	if (!(self->scaleGridStorageVariable != NULL)) {
-		AS3_STORE_FIELD(Rectangle *, self, self->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
+		_t1 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(Group *, _t1), AS3_NN(Group *, _t1)->scaleGridStorageVariable, Rectangle_alloc(NAN, NAN, NAN, NAN));
 	}
 	if (param1 != self->scaleGridStorageVariable->y) {
 		self->scaleGridStorageVariable->y = param1;
@@ -878,7 +883,7 @@ void Group_set_scaleGridTop(Group *self, Number param1)
 bool Group_isValidScaleGrid(Group *self)
 {
 	AS3_SELF(self);
-	return (((!(isnan(Group_get_scaleGridLeft(self))) && !(isnan(Group_get_scaleGridTop(self)))) && !(isnan(Group_get_scaleGridRight(self)))) && !(isnan(Group_get_scaleGridBottom(self))));
+	return (((!(isnan((Number)(Group_get_scaleGridLeft(self)))) && !(isnan((Number)(Group_get_scaleGridTop(self))))) && !(isnan((Number)(Group_get_scaleGridRight(self))))) && !(isnan((Number)(Group_get_scaleGridBottom(self)))));
 	return false;
 }
 
@@ -1329,10 +1334,12 @@ void Group_elementAdded(Group *self, void *param1, int32_t param2, bool param3)
 	void *_t3;
 	void *_t4;
 	void *_t5;
-	void *_t6;
+	IFlexModule *_t6;
 	void *_t7;
 	void *_t8;
-	DisplayObject *_t9;
+	void *_t9;
+	void *_t10;
+	DisplayObject *_t11;
 	AS3_SELF(self);
 	if (GroupBase_get_layout((GroupBase *)self) != NULL) {
 		LayoutBase_elementAdded((LayoutBase *)(GroupBase_get_layout((GroupBase *)self)), param2);
@@ -1346,11 +1353,11 @@ void Group_elementAdded(Group *self, void *param1, int32_t param2, bool param3)
 		} else if (as3_is_IFlexModule(any_to_inst(UIComponent_get_document((UIComponent *)self))) && !any_is_null(dyn_get_site(&_dx1, &Group_class, UIComponent_get_document((UIComponent *)self), "moduleFactory"))) {
 			V_IFlexModule_set_moduleFactory((void *)(_t3 = param1, _t3 == NULL || as3_is_IFlexModule(_t3) ? (IFlexModule *)_t3 : (IFlexModule *)as3_cast_fail(any_obj(_t3), "IFlexModule")), ((void *)any_to_obj(dyn_get_site(&_dx2, &Group_class, UIComponent_get_document((UIComponent *)self), "moduleFactory"))));
 		} else if (as3_is_IFlexModule((void *)V_DisplayObject_get_parent(self)) && (V_IFlexModule_get_moduleFactory((_t4 = param1, _t4 == NULL || as3_is_IFlexModule(_t4) ? (IFlexModule *)_t4 : (IFlexModule *)as3_cast_fail(any_obj(_t4), "IFlexModule"))) != NULL)) {
-			V_IFlexModule_set_moduleFactory((void *)(_t6 = param1, _t6 == NULL || as3_is_IFlexModule(_t6) ? (IFlexModule *)_t6 : (IFlexModule *)as3_cast_fail(any_obj(_t6), "IFlexModule")), V_IFlexModule_get_moduleFactory((_t5 = (void *)V_DisplayObject_get_parent(self), _t5 == NULL || as3_is_IFlexModule(_t5) ? (IFlexModule *)_t5 : (IFlexModule *)as3_cast_fail(any_obj(_t5), "IFlexModule"))));
+			_t6 = (_t5 = param1, _t5 == NULL || as3_is_IFlexModule(_t5) ? (IFlexModule *)_t5 : (IFlexModule *)as3_cast_fail(any_obj(_t5), "IFlexModule")), V_IFlexModule_set_moduleFactory((void *)_t6, (_t8 = V_IFlexModule_get_moduleFactory((_t7 = (void *)V_DisplayObject_get_parent(self), _t7 == NULL || as3_is_IFlexModule(_t7) ? (IFlexModule *)_t7 : (IFlexModule *)as3_cast_fail(any_obj(_t7), "IFlexModule")))));
 		}
 	}
-	if ((as3_is_IFontContextComponent(param1) && !(as3_is(param1, &UIComponent_class))) && (V_IFontContextComponent_get_fontContext((_t7 = param1, _t7 == NULL || as3_is_IFontContextComponent(_t7) ? (IFontContextComponent *)_t7 : (IFontContextComponent *)as3_cast_fail(any_obj(_t7), "IFontContextComponent"))) == NULL)) {
-		V_IFontContextComponent_set_fontContext((void *)(_t8 = param1, _t8 == NULL || as3_is_IFontContextComponent(_t8) ? (IFontContextComponent *)_t8 : (IFontContextComponent *)as3_cast_fail(any_obj(_t8), "IFontContextComponent")), UIComponent_get_moduleFactory((UIComponent *)self));
+	if ((as3_is_IFontContextComponent(param1) && !(as3_is(param1, &UIComponent_class))) && (V_IFontContextComponent_get_fontContext((_t9 = param1, _t9 == NULL || as3_is_IFontContextComponent(_t9) ? (IFontContextComponent *)_t9 : (IFontContextComponent *)as3_cast_fail(any_obj(_t9), "IFontContextComponent"))) == NULL)) {
+		V_IFontContextComponent_set_fontContext((void *)(_t10 = param1, _t10 == NULL || as3_is_IFontContextComponent(_t10) ? (IFontContextComponent *)_t10 : (IFontContextComponent *)as3_cast_fail(any_obj(_t10), "IFontContextComponent")), UIComponent_get_moduleFactory((UIComponent *)self));
 	}
 	if (as3_is_IGraphicElement(param1)) {
 		++self->numGraphicElements;
@@ -1359,7 +1366,7 @@ void Group_elementAdded(Group *self, void *param1, int32_t param2, bool param3)
 	} else if (Group_invalidateDisplayObjectOrdering((Group *)self)) {
 		Group_addDisplayObjectToDisplayList((Group *)self, ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), (-1));
 	} else {
-		_t9 = ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), Group_addDisplayObjectToDisplayList((Group *)self, _t9, param2);
+		_t11 = ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), Group_addDisplayObjectToDisplayList((Group *)self, _t11, param2);
 	}
 	if (param3) {
 		if (EventDispatcher_hasEventListener((EventDispatcher *)self, ElementExistenceEvent_ELEMENT_ADD)) {

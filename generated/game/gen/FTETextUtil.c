@@ -62,7 +62,8 @@ Number FTETextUtil_calculateFontBaseline(void *param1, Number param2, void *para
 	ElementFormat *_loc7_ = NULL;
 	TextElement *_loc8_ = NULL;
 	TextBlock *_loc9_ = NULL;
-	void *_t1;
+	ElementFormat *_t1;
+	void *_t2;
 	_loc5_ = NULL;
 	_loc6_ = NULL;
 	_loc10_ = NULL;
@@ -94,14 +95,14 @@ Number FTETextUtil_calculateFontBaseline(void *param1, Number param2, void *para
 	}
 	_loc7_ = ElementFormat_new(NULL, 12, 0);
 	AS3_STORE_FIELD(FontDescription *, AS3_NN(ElementFormat *, _loc7_), AS3_NN(ElementFormat *, _loc7_)->fontDescription, _loc4_);
-	AS3_NN(ElementFormat *, _loc7_)->fontSize = any_to_num(V_IStyleClient_getStyle(param1, "fontSize"));
+	_t1 = _loc7_, AS3_NN(ElementFormat *, _t1)->fontSize = any_to_num(V_IStyleClient_getStyle(param1, "fontSize"));
 	_loc8_ = TextElement_new(NULL, NULL);
 	AS3_STORE_FIELD(ElementFormat *, AS3_NN(TextElement *, _loc8_), AS3_NN(TextElement *, _loc8_)->elementFormat, _loc7_);
 	AS3_STORE_FIELD(const char *, AS3_NN(TextElement *, _loc8_), AS3_NN(TextElement *, _loc8_)->text, "Wj");
 	_loc9_ = TextBlock_new(NULL);
 	AS3_STORE_FIELD(TextElement *, AS3_NN(TextBlock *, _loc9_), AS3_NN(TextBlock *, _loc9_)->content, _loc8_);
 	if (_loc5_ != NULL) {
-		_loc11_ = (void *)(_t1 = _loc5_, _t1 == NULL || as3_is_ISWFContext(_t1) ? (ISWFContext *)_t1 : (ISWFContext *)as3_cast_fail(any_obj(_t1), "ISWFContext"));
+		_loc11_ = (void *)(_t2 = _loc5_, _t2 == NULL || as3_is_ISWFContext(_t2) ? (ISWFContext *)_t2 : (ISWFContext *)as3_cast_fail(any_obj(_t2), "ISWFContext"));
 		_loc10_ = AS3_ANY_TO(TextLine *, V_ISWFContext_callInContext(_loc11_, any_fn(_loc9_, (void *)TextBlock_createTextLine), any_obj(_loc9_), LIST(any_obj(NULL), any_num(1000)), true), &TextLine_class);
 	} else {
 		_loc10_ = TextBlock_createTextLine((TextBlock *)_loc9_, NULL, 1000, 0, false);

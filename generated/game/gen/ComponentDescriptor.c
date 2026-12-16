@@ -55,6 +55,7 @@ Any ComponentDescriptor_get_properties(ComponentDescriptor *self)
 	As3List *_loc1_ = NULL;
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
+	ComponentDescriptor *_t1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = 0;
@@ -63,7 +64,7 @@ Any ComponentDescriptor_get_properties(ComponentDescriptor *self)
 		return self->_properties;
 	}
 	if (!any_is_null(self->propertiesFactory)) {
-		AS3_STORE_WB_ANY(self->_properties, dyn_callv_site(&_dx1, &ComponentDescriptor_class, self->propertiesFactory, "call", 1, (Any[]){self->document}));
+		_t1 = self, AS3_STORE_WB_ANY(AS3_NN(ComponentDescriptor *, _t1)->_properties, dyn_callv_site(&_dx1, &ComponentDescriptor_class, self->propertiesFactory, "call", 1, (Any[]){self->document}));
 	}
 	if (any_to_bool(self->_properties)) {
 		_loc1_ = ((As3List *)any_to_obj(dyn_get_site(&_dx2, &ComponentDescriptor_class, self->_properties, "childDescriptors")));

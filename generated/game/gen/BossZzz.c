@@ -115,17 +115,21 @@ void BossZzz_ctor(BossZzz *self, int32_t param1, int32_t param2, int32_t param3,
 
 void BossZzz_update(BossZzz *self)
 {
-	int32_t _t1;
+	BossZzz *_t1;
+	Number _t2;
+	BossZzz *_t3;
+	Number _t4;
+	int32_t _t5;
 	AS3_SELF(self);
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
 		return;
 	}
 	self->_theta += FlxG_elapsed;
 	if ((AS3_NN(FlxPoint *, self->acceleration)->x == 0) && (AS3_NN(FlxPoint *, self->acceleration)->y == 0)) {
-		self->_originX = AS3_INT(Utility_integrate(self->_originX, self->_targetX, 2, FlxG_elapsed, 0.1));
-		self->_originY = AS3_INT(Utility_integrate(self->_originY, self->_targetY, 2, FlxG_elapsed, 0.1));
+		_t1 = self, (_t2 = Utility_integrate(self->_originX, self->_targetX, 2, FlxG_elapsed, 0.1), AS3_NN(BossZzz *, _t1)->_originX = AS3_INT(_t2), _t2);
+		_t3 = self, (_t4 = Utility_integrate(self->_originY, self->_targetY, 2, FlxG_elapsed, 0.1), AS3_NN(BossZzz *, _t3)->_originY = AS3_INT(_t4), _t4);
 		self->x = self->_originX;
-		self->y = (_t1 = self->_originY, (_t1 + (14 * sin(((self->_theta * Math_PI) * 2)))));
+		self->y = (_t5 = self->_originY, (_t5 + (14 * sin(((self->_theta * Math_PI) * 2)))));
 	}
 	self->_attackTimeout -= FlxG_elapsed;
 	if (self->_attackTimeout < 0) {
@@ -141,11 +145,13 @@ void BossZzz_update(BossZzz *self)
 void BossZzz_shootAtPlayer(BossZzz *self)
 {
 	Number _loc1_ = NAN;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc1_ = Math_atan2((AS3_NN(Player *, PlayState_player)->y - ((self->y + ((Number)self->height / 2)))), (AS3_NN(Player *, PlayState_player)->x - ((self->x + ((Number)self->width / 2)))));
-	AS3_NN(FlxPoint *, self->acceleration)->x = (2200 * cos(_loc1_));
-	AS3_NN(FlxPoint *, self->acceleration)->y = (2200 * sin(_loc1_));
+	_t1 = self->acceleration, AS3_NN(FlxPoint *, _t1)->x = (2200 * cos(_loc1_));
+	_t2 = self->acceleration, AS3_NN(FlxPoint *, _t2)->y = (2200 * sin(_loc1_));
 }
 
 void BossZzz_kill(BossZzz *self)

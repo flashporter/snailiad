@@ -130,11 +130,13 @@ void EnemyCannon2_ctor(EnemyCannon2 *self, int32_t param1, int32_t param2)
 void EnemyCannon2_aimCannon(EnemyCannon2 *self)
 {
 	Number _loc1_ = NAN;
+	EnemyCannon2 *_t1;
+	EnemyCannon2 *_t2;
 	AS3_SELF(self);
 	_loc1_ = Math_atan2((AS3_NN(Player *, PlayState_player)->y - self->y), (AS3_NN(Player *, PlayState_player)->x - self->x));
 	_loc1_ = (((Number)(AS3_INT(((Number)(((_loc1_ + ((Number)Math_PI / 8))) * 4) / Math_PI))) / 4) * Math_PI);
-	self->velx = (cos(_loc1_) * EnemyCannon2_SHOT_SPEED);
-	self->vely = (sin(_loc1_) * EnemyCannon2_SHOT_SPEED);
+	_t1 = self, AS3_NN(EnemyCannon2 *, _t1)->velx = (cos(_loc1_) * EnemyCannon2_SHOT_SPEED);
+	_t2 = self, AS3_NN(EnemyCannon2 *, _t2)->vely = (sin(_loc1_) * EnemyCannon2_SHOT_SPEED);
 	if (self->velx < (-0.1)) {
 		if (self->vely < (-0.1)) {
 			FlxSprite_play((FlxSprite *)self, "left_up", false);

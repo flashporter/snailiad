@@ -465,8 +465,6 @@ CipherInt *CipherInt_new(int32_t param1)
 
 void CipherInt_ctor(CipherInt *self, int32_t param1)
 {
-	Number _t1;
-	Number _t2;
 	/* super() */ (void)0;
 	if (CipherInt__globalCipherIndex == (-1)) {
 		CipherInt__globalCipherIndex = AS3_INT((13 + ((Number)(as3_getTimer()) * 7)));
@@ -475,24 +473,22 @@ void CipherInt_ctor(CipherInt *self, int32_t param1)
 		CipherInt__globalHashIndex = AS3_INT((107 + ((Number)(as3_getTimer()) * 79)));
 	}
 	CipherInt__globalHashIndex += 53;
-	_t1 = as3_mod(CipherInt__globalHashIndex, AS3_NN(As3List *, CipherInt_NOISE)->length), CipherInt__globalHashIndex = AS3_INT(_t1), _t1;
+	CipherInt__globalHashIndex = AS3_INT(as3_mod(CipherInt__globalHashIndex, AS3_NN(As3List *, CipherInt_NOISE)->length));
 	self->_localHashIndex = CipherInt__globalHashIndex;
 	CipherInt__globalCipherIndex += 59;
-	_t2 = as3_mod(CipherInt__globalCipherIndex, AS3_NN(As3List *, CipherInt_NOISE)->length), CipherInt__globalCipherIndex = AS3_INT(_t2), _t2;
+	CipherInt__globalCipherIndex = AS3_INT(as3_mod(CipherInt__globalCipherIndex, AS3_NN(As3List *, CipherInt_NOISE)->length));
 	self->_localCipherIndex = CipherInt__globalCipherIndex;
 	CipherInt_set_value(self, param1);
 }
 
 void CipherInt_set_value(CipherInt *self, int32_t param1)
 {
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	self->_localCipherIndex += 67;
-	_t1 = as3_mod(self->_localCipherIndex, AS3_NN(As3List *, CipherInt_NOISE)->length), self->_localCipherIndex = AS3_INT(_t1), _t1;
+	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, AS3_NN(As3List *, CipherInt_NOISE)->length));
 	self->_value = (param1 ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localCipherIndex))));
 	self->_localHashIndex += 113;
-	_t2 = as3_mod(self->_localHashIndex, AS3_NN(As3List *, CipherInt_NOISE)->length), self->_localHashIndex = AS3_INT(_t2), _t2;
+	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, AS3_NN(As3List *, CipherInt_NOISE)->length));
 	self->_hash = (self->_value ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localHashIndex))));
 }
 

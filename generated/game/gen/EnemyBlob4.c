@@ -134,7 +134,6 @@ void EnemyBlob4_update(EnemyBlob4 *self)
 {
 	int32_t _loc1_ = 0;
 	EnemyBulletRotaryPea *_loc2_ = NULL;
-	Number _t1;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = NULL;
@@ -152,7 +151,7 @@ void EnemyBlob4_update(EnemyBlob4 *self)
 				AS3_NN(FlxPoint *, self->velocity)->y = ((-200) * any_to_num(List_get(EnemyBlob4_HOP_HEIGHT, self->hopNum)));
 			}
 			++self->hopNum;
-			_t1 = as3_mod(self->hopNum, AS3_NN(As3List *, EnemyBlob4_HOP_TIMEOUTS)->length), self->hopNum = AS3_INT(_t1), _t1;
+			self->hopNum = AS3_INT(as3_mod(self->hopNum, AS3_NN(As3List *, EnemyBlob4_HOP_TIMEOUTS)->length));
 			self->hopTimeout = any_to_num(List_get(EnemyBlob4_HOP_TIMEOUTS, self->hopNum));
 		}
 		self->shotTimeout -= FlxG_elapsed;

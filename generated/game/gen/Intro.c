@@ -90,14 +90,19 @@ Intro *Intro_new(void)
 void Intro_ctor(Intro *self)
 {
 	FlxText *_loc1_ = NULL;
+	Intro *_t1;
+	Intro *_t2;
+	FlxPoint *_t3;
+	FlxText *_t4;
+	const char *_t5;
 	_loc1_ = NULL;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	FlxG_noPause = true;
 	FlxMouse_hide((FlxMouse *)FlxG_mouse);
 	Intro_setMode((Intro *)self, Intro_MODE_WAIT_START);
-	AS3_STORE_FIELD(IntroBg *, self, self->_bg, IntroBg_new());
+	_t1 = self, AS3_STORE_FIELD(IntroBg *, AS3_NN(Intro *, _t1), AS3_NN(Intro *, _t1)->_bg, IntroBg_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bg, false);
-	AS3_STORE_FIELD(IntroDialogue *, self, self->_dialogueLayer, IntroDialogue_new());
+	_t2 = self, AS3_STORE_FIELD(IntroDialogue *, AS3_NN(Intro *, _t2), AS3_NN(Intro *, _t2)->_dialogueLayer, IntroDialogue_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_dialogueLayer, false);
 	_loc1_ = FlxText_new(0, (-1), (uint32_t)(((int64_t)FlxG_width - 2)), NULL, true);
 	FlxText_set_font(_loc1_, Fonts_normal);
@@ -105,8 +110,8 @@ void Intro_ctor(Intro *self)
 	V_FlxSprite_set_color(_loc1_, 16579836);
 	FlxText_set_shadow(_loc1_, 1);
 	FlxText_set_alignment(_loc1_, "right");
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
-	FlxText_set_text(_loc1_, NativeText_lang("Intro.Intro#2", "ESC TO SKIP"));
+	_t3 = AS3_NN(FlxText *, _loc1_)->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
+	_t4 = _loc1_, FlxText_set_text(_t4, (_t5 = NativeText_lang("Intro.Intro#2", "ESC TO SKIP")));
 	FlxSprite_set_alpha((FlxSprite *)_loc1_, 0);
 	AS3_STORE_FIELD(FlxText *, self, self->_skipText, _loc1_);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_skipText, false);
@@ -146,19 +151,25 @@ void Intro_updateIntroWaitStart(Intro *self)
 void Intro_updateIntroStory(Intro *self)
 {
 	const char *_loc1_ = NULL;
-	int _s1;
-	Number _t2;
+	Intro *_t1;
+	int _s2;
+	Number _t3;
+	Intro *_t4;
+	Intro *_t5;
+	Intro *_t6;
+	Intro *_t7;
+	Intro *_t8;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if (!self->_modeInitialized) {
 		self->_modeInitialized = true;
 		self->_dialogueMode = 0;
-		AS3_STORE_FIELD(IntroPicture *, self, self->_picture, IntroPicture_new(1));
+		_t1 = self, AS3_STORE_FIELD(IntroPicture *, AS3_NN(Intro *, _t1), AS3_NN(Intro *, _t1)->_picture, IntroPicture_new(1));
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_picture, false);
 	}
-	_t2 = self->_dialogueMode;
-	_s1 = (_t2 == 0) ? 0 : (_t2 == 1) ? 1 : (_t2 == 2) ? 2 : (_t2 == 3) ? 3 : (_t2 == 4) ? 4 : (_t2 == 5) ? 5 : (_t2 == 6) ? 6 : (_t2 == 7) ? 7 : (_t2 == 8) ? 8 : (_t2 == 9) ? 9 : (_t2 == 10) ? 10 : (_t2 == 11) ? 11 : (_t2 == 12) ? 12 : (_t2 == 13) ? 13 : -1;
-	switch (_s1) {
+	_t3 = self->_dialogueMode;
+	_s2 = (_t3 == 0) ? 0 : (_t3 == 1) ? 1 : (_t3 == 2) ? 2 : (_t3 == 3) ? 3 : (_t3 == 4) ? 4 : (_t3 == 5) ? 5 : (_t3 == 6) ? 6 : (_t3 == 7) ? 7 : (_t3 == 8) ? 8 : (_t3 == 9) ? 9 : (_t3 == 10) ? 10 : (_t3 == 11) ? 11 : (_t3 == 12) ? 12 : (_t3 == 13) ? 13 : -1;
+	switch (_s2) {
 	case 0:
 		FlxSprite_set_alpha((FlxSprite *)self->_skipText, FlxSprite_get_alpha((FlxSprite *)self->_picture));
 		if (FlxSprite_get_alpha((FlxSprite *)self->_picture) > 0.7) {
@@ -178,7 +189,7 @@ void Intro_updateIntroStory(Intro *self)
 		if (FlxSprite_get_alpha((FlxSprite *)self->_picture) == 0) {
 			++self->_dialogueMode;
 			FlxGroup_remove((FlxGroup *)self, (FlxObject *)self->_picture, false);
-			AS3_STORE_FIELD(IntroPicture *, self, self->_picture, IntroPicture_new(2));
+			_t4 = self, AS3_STORE_FIELD(IntroPicture *, AS3_NN(Intro *, _t4), AS3_NN(Intro *, _t4)->_picture, IntroPicture_new(2));
 			FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_picture, false);
 		}
 		break;
@@ -199,7 +210,7 @@ void Intro_updateIntroStory(Intro *self)
 		if (FlxSprite_get_alpha((FlxSprite *)self->_picture) == 0) {
 			++self->_dialogueMode;
 			FlxGroup_remove((FlxGroup *)self, (FlxObject *)self->_picture, false);
-			AS3_STORE_FIELD(IntroPicture *, self, self->_picture, IntroPicture_new(1));
+			_t5 = self, AS3_STORE_FIELD(IntroPicture *, AS3_NN(Intro *, _t5), AS3_NN(Intro *, _t5)->_picture, IntroPicture_new(1));
 			FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_picture, false);
 		}
 		break;
@@ -213,14 +224,14 @@ void Intro_updateIntroStory(Intro *self)
 	case 7:
 		if (self->_modeElapsed >= 3) {
 			++self->_dialogueMode;
-			AS3_STORE_FIELD(IntroPicture *, self, self->_picture2, IntroPicture_new(3));
+			_t6 = self, AS3_STORE_FIELD(IntroPicture *, AS3_NN(Intro *, _t6), AS3_NN(Intro *, _t6)->_picture2, IntroPicture_new(3));
 			FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_picture2, false);
 		}
 		break;
 	case 8:
 		if (self->_modeElapsed >= 5.5) {
 			++self->_dialogueMode;
-			AS3_STORE_FIELD(IntroPicture *, self, self->_picture3, IntroPicture_new(4));
+			_t7 = self, AS3_STORE_FIELD(IntroPicture *, AS3_NN(Intro *, _t7), AS3_NN(Intro *, _t7)->_picture3, IntroPicture_new(4));
 			FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_picture3, false);
 		}
 		break;
@@ -243,7 +254,7 @@ void Intro_updateIntroStory(Intro *self)
 		if (FlxSprite_get_alpha((FlxSprite *)self->_picture3) == 0) {
 			++self->_dialogueMode;
 			FlxGroup_remove((FlxGroup *)self, (FlxObject *)self->_picture3, false);
-			AS3_STORE_FIELD(IntroPicture *, self, self->_picture, IntroPicture_new(5));
+			_t8 = self, AS3_STORE_FIELD(IntroPicture *, AS3_NN(Intro *, _t8), AS3_NN(Intro *, _t8)->_picture, IntroPicture_new(5));
 			FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_picture, false);
 		}
 		break;

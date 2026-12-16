@@ -129,15 +129,15 @@ Subscreen *Subscreen_new(void)
 void Subscreen_ctor(Subscreen *self)
 {
 	int32_t _loc1_ = 0;
-	int32_t _t1;
-	int32_t _t2;
-	int32_t _t3;
-	int32_t _t4;
-	int32_t _t5;
-	int32_t _t6;
-	int32_t _t7;
-	int32_t _t8;
-	int32_t _t9;
+	Subscreen *_t1;
+	FlxPoint *_t2;
+	Subscreen *_t3;
+	FlxPoint *_t4;
+	Subscreen *_t5;
+	FlxPoint *_t6;
+	Subscreen *_t7;
+	Subscreen *_t8;
+	Subscreen *_t9;
 	int32_t _t10;
 	int32_t _t11;
 	int32_t _t12;
@@ -169,31 +169,43 @@ void Subscreen_ctor(Subscreen *self)
 	int32_t _t38;
 	int32_t _t39;
 	int32_t _t40;
+	int32_t _t41;
+	int32_t _t42;
+	int32_t _t43;
+	int32_t _t44;
+	int32_t _t45;
+	int32_t _t46;
+	int32_t _t47;
+	int32_t _t48;
+	int32_t _t49;
+	Subscreen *_t50;
+	FlxPoint *_t51;
+	FlxPoint *_t52;
 	self->WEAPON_BASE_X = (int32_t)(uint32_t)(((int64_t)FlxG_width - 56));
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	Subscreen_hide((Subscreen *)self);
-	AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Subscreen *, _t1), AS3_NN(Subscreen *, _t1)->bg, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxSprite *, self->bg)->y = 0;
 	AS3_NN(FlxSprite *, self->bg)->x = 0;
 	FlxSprite_createGraphic((FlxSprite *)self->bg, FlxG_width, FlxG_height, Subscreen_bgColor, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, self->bg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
 	FlxSprite_set_alpha(self->bg, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg, false);
-	AS3_STORE_FIELD(FlxSprite *, self, self->helixSprite, (FlxSprite *)HelixHud_new(65, (-30)));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->helixSprite)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->helixSprite)->scrollFactor)->y = 0);
+	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Subscreen *, _t3), AS3_NN(Subscreen *, _t3)->helixSprite, (FlxSprite *)HelixHud_new(65, (-30)));
+	_t4 = AS3_NN(FlxSprite *, self->helixSprite)->scrollFactor, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->helixSprite)->scrollFactor)->y = 0);
 	AS3_NN(FlxSprite *, self->helixSprite)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->helixSprite, false);
-	AS3_STORE_FIELD(FlxText *, self, self->helixText, FlxText_new(84, (-30), 350, NULL, true));
+	_t5 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(Subscreen *, _t5), AS3_NN(Subscreen *, _t5)->helixText, FlxText_new(84, (-30), 350, NULL, true));
 	FlxText_set_font(self->helixText, Fonts_normal);
 	FlxText_set_size(self->helixText, 10);
 	V_FlxSprite_set_color(self->helixText, 16777215);
 	FlxText_set_shadow(self->helixText, 1);
 	FlxText_set_alignment(self->helixText, "left");
 	FlxText_set_text(self->helixText, "x 0");
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->helixText)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->helixText)->scrollFactor)->y = 0);
+	_t6 = AS3_NN(FlxText *, self->helixText)->scrollFactor, AS3_NN(FlxPoint *, _t6)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->helixText)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, self->helixText)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->helixText, false);
-	AS3_STORE_FIELD(FlxSprite *, self, self->panel, FlxSprite_new(0, 0, NULL));
+	_t7 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Subscreen *, _t7), AS3_NN(Subscreen *, _t7)->panel, FlxSprite_new(0, 0, NULL));
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
 		FlxSprite_loadGraphic((FlxSprite *)self->panel, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SubscreenSlug_)), false, false, AS3_UINT(Subscreen_IMG_WIDTH), AS3_UINT(Subscreen_IMG_HEIGHT), false);
 	} else {
@@ -207,33 +219,33 @@ void Subscreen_ctor(Subscreen *self)
 	FlxSprite_addAnimation((FlxSprite *)self->panel, "normal", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self->panel, "normal", false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->panel, false);
-	AS3_STORE_FIELD(As3List *, self, self->texts, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->textY, List_new());
-	_t1 = Subscreen_TEXT_GUN1, _t2 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t1, _t2, 0, NativeText_lang("Subscreen.Subscreen#5", "PEA SHOOTER"));
-	_t3 = Subscreen_TEXT_GUN2, _t4 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t3, _t4, 1, NativeText_lang("Subscreen.Subscreen#6", "BOOMERANG"));
-	_t5 = Subscreen_TEXT_GUN3, _t6 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t5, _t6, 2, NativeText_lang("Subscreen.Subscreen#7", "RAINBOW WAVE"));
+	_t8 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Subscreen *, _t8), AS3_NN(Subscreen *, _t8)->texts, List_new());
+	_t9 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Subscreen *, _t9), AS3_NN(Subscreen *, _t9)->textY, List_new());
+	_t10 = Subscreen_TEXT_GUN1, _t11 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t10, _t11, 0, NativeText_lang("Subscreen.Subscreen#5", "PEA SHOOTER"));
+	_t12 = Subscreen_TEXT_GUN2, _t13 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t12, _t13, 1, NativeText_lang("Subscreen.Subscreen#6", "BOOMERANG"));
+	_t14 = Subscreen_TEXT_GUN3, _t15 = Subscreen_GROUP_WEAPON, Subscreen_makeText((Subscreen *)self, _t14, _t15, 2, NativeText_lang("Subscreen.Subscreen#7", "RAINBOW WAVE"));
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
-		_t7 = Subscreen_TEXT_NORMAL, _t8 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t7, _t8, 0, NativeText_lang("Subscreen.Subscreen#8", "NORMAL SLUG"));
-		_t9 = Subscreen_TEXT_ICE, _t10 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t9, _t10, 1, NativeText_lang("Subscreen.Subscreen#9", "ICE SLUG"));
-		_t11 = Subscreen_TEXT_GRAVITY, _t12 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t11, _t12, 2, NativeText_lang("Subscreen.Subscreen#10", "GRAVITY SLUG"));
-		_t13 = Subscreen_TEXT_ARMOR, _t14 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t13, _t14, 3, NativeText_lang("Subscreen.Subscreen#11", "FULL POWER SLUG"));
-		_t15 = Subscreen_TEXT_HIGHJUMP, _t16 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t15, _t16, 0, NativeText_lang("Subscreen.Subscreen#12", "HIGH JUMP"));
-		_t17 = Subscreen_TEXT_RAPIDFIRE, _t18 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t17, _t18, 1, NativeText_lang("Subscreen.Subscreen#13", "RAPID FIRE"));
-		_t19 = Subscreen_TEXT_DEVASTATOR, _t20 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t19, _t20, 2, NativeText_lang("Subscreen.Subscreen#14", "DEVASTATOR"));
-		_t21 = Subscreen_TEXT_GRAVITYSHOCK, _t22 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t21, _t22, 3, NativeText_lang("Subscreen.Subscreen#15", "GRAVITY SHOCK"));
+		_t16 = Subscreen_TEXT_NORMAL, _t17 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t16, _t17, 0, NativeText_lang("Subscreen.Subscreen#8", "NORMAL SLUG"));
+		_t18 = Subscreen_TEXT_ICE, _t19 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t18, _t19, 1, NativeText_lang("Subscreen.Subscreen#9", "ICE SLUG"));
+		_t20 = Subscreen_TEXT_GRAVITY, _t21 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t20, _t21, 2, NativeText_lang("Subscreen.Subscreen#10", "GRAVITY SLUG"));
+		_t22 = Subscreen_TEXT_ARMOR, _t23 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t22, _t23, 3, NativeText_lang("Subscreen.Subscreen#11", "FULL POWER SLUG"));
+		_t24 = Subscreen_TEXT_HIGHJUMP, _t25 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t24, _t25, 0, NativeText_lang("Subscreen.Subscreen#12", "HIGH JUMP"));
+		_t26 = Subscreen_TEXT_RAPIDFIRE, _t27 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t26, _t27, 1, NativeText_lang("Subscreen.Subscreen#13", "RAPID FIRE"));
+		_t28 = Subscreen_TEXT_DEVASTATOR, _t29 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t28, _t29, 2, NativeText_lang("Subscreen.Subscreen#14", "DEVASTATOR"));
+		_t30 = Subscreen_TEXT_GRAVITYSHOCK, _t31 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t30, _t31, 3, NativeText_lang("Subscreen.Subscreen#15", "GRAVITY SHOCK"));
 		Subscreen_makeText((Subscreen *)self, Subscreen_TEXT_SHELLSHIELD, Subscreen_GROUP_ABILITY, 4, "");
 	} else {
-		_t23 = Subscreen_TEXT_NORMAL, _t24 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t23, _t24, 0, NativeText_lang("Subscreen.Subscreen#17", "NORMAL SHELL"));
-		_t25 = Subscreen_TEXT_ICE, _t26 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t25, _t26, 1, NativeText_lang("Subscreen.Subscreen#18", "ICE SHELL"));
-		_t27 = Subscreen_TEXT_GRAVITY, _t28 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t27, _t28, 2, NativeText_lang("Subscreen.Subscreen#19", "GRAVITY SHELL"));
-		_t29 = Subscreen_TEXT_ARMOR, _t30 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t29, _t30, 3, NativeText_lang("Subscreen.Subscreen#20", "FULL METAL SHELL"));
-		_t31 = Subscreen_TEXT_SHELLSHIELD, _t32 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t31, _t32, 0, NativeText_lang("Subscreen.Subscreen#21", "SHELL SHIELD"));
-		_t33 = Subscreen_TEXT_HIGHJUMP, _t34 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t33, _t34, 1, NativeText_lang("Subscreen.Subscreen#22", "HIGH JUMP"));
-		_t35 = Subscreen_TEXT_RAPIDFIRE, _t36 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t35, _t36, 2, NativeText_lang("Subscreen.Subscreen#23", "RAPID FIRE"));
-		_t37 = Subscreen_TEXT_DEVASTATOR, _t38 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t37, _t38, 3, NativeText_lang("Subscreen.Subscreen#24", "DEVASTATOR"));
-		_t39 = Subscreen_TEXT_GRAVITYSHOCK, _t40 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t39, _t40, 4, NativeText_lang("Subscreen.Subscreen#25", "GRAVITY SHOCK"));
+		_t32 = Subscreen_TEXT_NORMAL, _t33 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t32, _t33, 0, NativeText_lang("Subscreen.Subscreen#17", "NORMAL SHELL"));
+		_t34 = Subscreen_TEXT_ICE, _t35 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t34, _t35, 1, NativeText_lang("Subscreen.Subscreen#18", "ICE SHELL"));
+		_t36 = Subscreen_TEXT_GRAVITY, _t37 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t36, _t37, 2, NativeText_lang("Subscreen.Subscreen#19", "GRAVITY SHELL"));
+		_t38 = Subscreen_TEXT_ARMOR, _t39 = Subscreen_GROUP_SHELL, Subscreen_makeText((Subscreen *)self, _t38, _t39, 3, NativeText_lang("Subscreen.Subscreen#20", "FULL METAL SHELL"));
+		_t40 = Subscreen_TEXT_SHELLSHIELD, _t41 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t40, _t41, 0, NativeText_lang("Subscreen.Subscreen#21", "SHELL SHIELD"));
+		_t42 = Subscreen_TEXT_HIGHJUMP, _t43 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t42, _t43, 1, NativeText_lang("Subscreen.Subscreen#22", "HIGH JUMP"));
+		_t44 = Subscreen_TEXT_RAPIDFIRE, _t45 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t44, _t45, 2, NativeText_lang("Subscreen.Subscreen#23", "RAPID FIRE"));
+		_t46 = Subscreen_TEXT_DEVASTATOR, _t47 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t46, _t47, 3, NativeText_lang("Subscreen.Subscreen#24", "DEVASTATOR"));
+		_t48 = Subscreen_TEXT_GRAVITYSHOCK, _t49 = Subscreen_GROUP_ABILITY, Subscreen_makeText((Subscreen *)self, _t48, _t49, 4, NativeText_lang("Subscreen.Subscreen#25", "GRAVITY SHOCK"));
 	}
-	AS3_STORE_FIELD(As3List *, self, self->weaponText, List_new());
+	_t50 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Subscreen *, _t50), AS3_NN(Subscreen *, _t50)->weaponText, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < 3) {
 		Subscreen_makeWeaponText((Subscreen *)self, _loc1_);
@@ -243,8 +255,8 @@ void Subscreen_ctor(Subscreen *self)
 	Subscreen_makeEscText((Subscreen *)self);
 	self->x = 0;
 	self->y = 0;
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->panel)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->panel)->scrollFactor)->y = 0);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t51 = AS3_NN(FlxSprite *, self->panel)->scrollFactor, AS3_NN(FlxPoint *, _t51)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->panel)->scrollFactor)->y = 0);
+	_t52 = self->scrollFactor, AS3_NN(FlxPoint *, _t52)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	Subscreen_updatePosition((Subscreen *)self);
 }
 
@@ -278,6 +290,7 @@ void Subscreen_makeText(Subscreen *self, int32_t param1, int32_t param2, int32_t
 	FlxText *_loc7_ = NULL;
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc7_ = NULL;
 	_loc5_ = Subscreen_BASE_X;
@@ -289,7 +302,7 @@ void Subscreen_makeText(Subscreen *self, int32_t param1, int32_t param2, int32_t
 	FlxText_set_shadow(_loc7_, 1);
 	FlxText_set_alignment(_loc7_, "left");
 	FlxText_set_text(_loc7_, param4);
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc7_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc7_)->scrollFactor)->y = 0);
+	_t1 = AS3_NN(FlxText *, _loc7_)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc7_)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, _loc7_)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc7_, false);
 	List_set(self->texts, param1, any_obj(_loc7_));
@@ -302,6 +315,9 @@ void Subscreen_makeWeaponText(Subscreen *self, int32_t param1)
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
+	FlxText *_t1;
+	const char *_t2;
+	FlxPoint *_t3;
 	AS3_SELF(self);
 	_loc5_ = NULL;
 	_loc2_ = self->WEAPON_BASE_X;
@@ -320,8 +336,8 @@ void Subscreen_makeWeaponText(Subscreen *self, int32_t param1)
 	V_FlxSprite_set_color(_loc5_, 16777215);
 	FlxText_set_shadow(_loc5_, 1);
 	FlxText_set_alignment(_loc5_, "left");
-	FlxText_set_text(_loc5_, as3_num_toString((((int64_t)param1 + 1)), 10));
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->y = 0);
+	_t1 = _loc5_, FlxText_set_text(_t1, (_t2 = as3_num_toString((((int64_t)param1 + 1)), 10)));
+	_t3 = AS3_NN(FlxText *, _loc5_)->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, _loc5_)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc5_, false);
 	List_set(self->weaponText, param1, any_obj(_loc5_));
@@ -330,6 +346,7 @@ void Subscreen_makeWeaponText(Subscreen *self, int32_t param1)
 void Subscreen_makeEscText(Subscreen *self)
 {
 	FlxText *_loc1_ = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc1_ = FlxText_new(0, self->WEAPON_Y, FlxG_width, NULL, true);
@@ -339,7 +356,7 @@ void Subscreen_makeEscText(Subscreen *self)
 	FlxText_set_shadow(_loc1_, 1);
 	FlxText_set_alignment(_loc1_, "left");
 	FlxText_set_text(_loc1_, "ESC");
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
+	_t1 = AS3_NN(FlxText *, _loc1_)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, _loc1_)->visible = true;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc1_, false);
 	AS3_STORE_FIELD(FlxText *, self, self->escText, _loc1_);
@@ -348,6 +365,7 @@ void Subscreen_makeEscText(Subscreen *self)
 void Subscreen_makeTabText(Subscreen *self)
 {
 	FlxText *_loc1_ = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc1_ = FlxText_new(0, self->WEAPON_Y, FlxG_width, NULL, true);
 	FlxText_set_font(_loc1_, Fonts_normal);
@@ -356,7 +374,7 @@ void Subscreen_makeTabText(Subscreen *self)
 	FlxText_set_shadow(_loc1_, 1);
 	FlxText_set_alignment(_loc1_, "right");
 	FlxText_set_text(_loc1_, (*((Player_inited ? (void)0 : Player_static_init()), &Player_MAP_KEY)));
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
+	_t1 = AS3_NN(FlxText *, _loc1_)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, _loc1_)->visible = true;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc1_, false);
 	AS3_STORE_FIELD(FlxText *, self, self->tabText, _loc1_);
@@ -372,42 +390,60 @@ void Subscreen_hide(Subscreen *self)
 
 void Subscreen_show(Subscreen *self)
 {
+	FlxText *_t1;
+	const char *_t2;
+	FlxText *_t3;
+	Any _t4;
+	Any _t5;
+	Any _t6;
+	Any _t7;
+	Any _t8;
+	Any _t9;
+	Any _t10;
+	Any _t11;
+	Any _t12;
+	Any _t13;
+	Any _t14;
 	AS3_SELF(self);
 	self->targetY = 0;
 	self->targetBgAlpha = 1;
 	self->helixSpriteTargetY = 4;
 	AS3_NN(FlxSprite *, self->helixSprite)->visible = true;
 	AS3_NN(FlxText *, self->helixText)->visible = true;
-	FlxText_set_text(self->helixText, AS3_CAT("x ", as3_num_toString(Player_getHelixFragments((Player *)PlayState_player), 10)));
+	_t1 = self->helixText, FlxText_set_text(_t1, (_t2 = AS3_CAT("x ", as3_num_toString(Player_getHelixFragments((Player *)PlayState_player), 10))));
 	if ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(4)) {
-		FlxText_set_text(self->helixText, AS3_CAT(FlxText_get_text(self->helixText), AS3_CAT(as3_str_or_empty(NativeText_lang("Subscreen.show#2", "        AREA ITEMS FOUND: ")), as3_num_str(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), "/", as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10))));
+		_t3 = self->helixText, FlxText_set_text(_t3, AS3_CAT(FlxText_get_text(self->helixText), AS3_CAT(as3_str_or_empty(NativeText_lang("Subscreen.show#2", "        AREA ITEMS FOUND: ")), as3_num_str(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_gottenItemsInArea())), "/", as3_num_toString(((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_totalItemsInArea()), 10))));
 	}
-	dyn_set_site(&_dx2, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN1), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 0)));
-	dyn_set_site(&_dx3, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN2), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 1)));
-	dyn_set_site(&_dx4, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GUN3), "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 2)));
+	_t4 = List_get(self->texts, Subscreen_TEXT_GUN1), dyn_set_site(&_dx2, &Subscreen_class, _t4, "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 0)));
+	_t5 = List_get(self->texts, Subscreen_TEXT_GUN2), dyn_set_site(&_dx3, &Subscreen_class, _t5, "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 1)));
+	_t6 = List_get(self->texts, Subscreen_TEXT_GUN3), dyn_set_site(&_dx4, &Subscreen_class, _t6, "visible", any_bool(Player_getHasWeapon((Player *)PlayState_player, 2)));
 	dyn_set_site(&_dx5, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_NORMAL), "visible", any_bool(true));
-	dyn_set_site(&_dx6, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_ICE), "visible", any_bool(Player_isIcy((Player *)PlayState_player)));
-	dyn_set_site(&_dx7, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GRAVITY), "visible", any_bool(Player_hasGravityJump((Player *)PlayState_player)));
-	dyn_set_site(&_dx8, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_ARMOR), "visible", any_bool(Player_hasArmor((Player *)PlayState_player)));
-	dyn_set_site(&_dx9, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_SHELLSHIELD), "visible", any_bool(Player_getHasShellShield((Player *)PlayState_player)));
-	dyn_set_site(&_dx10, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_HIGHJUMP), "visible", any_bool(Player_hasHighJump((Player *)PlayState_player)));
-	dyn_set_site(&_dx11, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_RAPIDFIRE), "visible", any_bool(Player_hasTurbo((Player *)PlayState_player)));
-	dyn_set_site(&_dx12, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_DEVASTATOR), "visible", any_bool(Player_getHasDevastator((Player *)PlayState_player)));
-	dyn_set_site(&_dx13, &Subscreen_class, List_get(self->texts, Subscreen_TEXT_GRAVITYSHOCK), "visible", any_bool(Player_hasGravityShock((Player *)PlayState_player)));
+	_t7 = List_get(self->texts, Subscreen_TEXT_ICE), dyn_set_site(&_dx6, &Subscreen_class, _t7, "visible", any_bool(Player_isIcy((Player *)PlayState_player)));
+	_t8 = List_get(self->texts, Subscreen_TEXT_GRAVITY), dyn_set_site(&_dx7, &Subscreen_class, _t8, "visible", any_bool(Player_hasGravityJump((Player *)PlayState_player)));
+	_t9 = List_get(self->texts, Subscreen_TEXT_ARMOR), dyn_set_site(&_dx8, &Subscreen_class, _t9, "visible", any_bool(Player_hasArmor((Player *)PlayState_player)));
+	_t10 = List_get(self->texts, Subscreen_TEXT_SHELLSHIELD), dyn_set_site(&_dx9, &Subscreen_class, _t10, "visible", any_bool(Player_getHasShellShield((Player *)PlayState_player)));
+	_t11 = List_get(self->texts, Subscreen_TEXT_HIGHJUMP), dyn_set_site(&_dx10, &Subscreen_class, _t11, "visible", any_bool(Player_hasHighJump((Player *)PlayState_player)));
+	_t12 = List_get(self->texts, Subscreen_TEXT_RAPIDFIRE), dyn_set_site(&_dx11, &Subscreen_class, _t12, "visible", any_bool(Player_hasTurbo((Player *)PlayState_player)));
+	_t13 = List_get(self->texts, Subscreen_TEXT_DEVASTATOR), dyn_set_site(&_dx12, &Subscreen_class, _t13, "visible", any_bool(Player_getHasDevastator((Player *)PlayState_player)));
+	_t14 = List_get(self->texts, Subscreen_TEXT_GRAVITYSHOCK), dyn_set_site(&_dx13, &Subscreen_class, _t14, "visible", any_bool(Player_hasGravityShock((Player *)PlayState_player)));
 }
 
 void Subscreen_updatePosition(Subscreen *self)
 {
 	int32_t _loc1_ = 0;
+	FlxSprite *_t1;
+	FlxSprite *_t2;
+	Number _t3;
+	FlxSprite *_t4;
 	AS3_SELF(self);
-	AS3_NN(FlxSprite *, self->panel)->y = Utility_integrate(AS3_NN(FlxSprite *, self->panel)->y, self->targetY, Subscreen_SCROLL_RATE, FlxG_elapsed, 1.1);
-	FlxSprite_set_alpha(self->bg, Utility_integrate(FlxSprite_get_alpha(self->bg), self->targetBgAlpha, Subscreen_ALPHA_RATE, FlxG_elapsed, 0.1));
+	_t1 = self->panel, AS3_NN(FlxSprite *, _t1)->y = Utility_integrate(AS3_NN(FlxSprite *, self->panel)->y, self->targetY, Subscreen_SCROLL_RATE, FlxG_elapsed, 1.1);
+	_t2 = self->bg, FlxSprite_set_alpha(_t2, (_t3 = Utility_integrate(FlxSprite_get_alpha(self->bg), self->targetBgAlpha, Subscreen_ALPHA_RATE, FlxG_elapsed, 0.1)));
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->texts)->length)) {
 		dyn_set_site(&_dx14, &Subscreen_class, List_get(self->texts, _loc1_), "y", any_add(any_num(AS3_NN(FlxSprite *, self->panel)->y), List_get(self->textY, _loc1_)));
 		_loc1_++;
 	}
-	AS3_NN(FlxSprite *, self->helixSprite)->y = Utility_integrate(AS3_NN(FlxSprite *, self->helixSprite)->y, self->helixSpriteTargetY, Subscreen_SCROLL_RATE, FlxG_elapsed, 0.1);
+	_t4 = self->helixSprite, AS3_NN(FlxSprite *, _t4)->y = Utility_integrate(AS3_NN(FlxSprite *, self->helixSprite)->y, self->helixSpriteTargetY, Subscreen_SCROLL_RATE, FlxG_elapsed, 0.1);
 	AS3_NN(FlxText *, self->helixText)->y = (AS3_NN(FlxSprite *, self->helixSprite)->y + 2);
 }
 
@@ -415,6 +451,7 @@ void Subscreen_updateWeapons(Subscreen *self)
 {
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
+	Any _t1;
 	AS3_SELF(self);
 	AS3_NN(FlxText *, self->escText)->y = (self->WEAPON_Y + AS3_NN(FlxSprite *, self->panel)->y);
 	FlxSprite_set_alpha((FlxSprite *)self->escText, ((Number)((AS3_NN(FlxText *, self->escText)->y - 200)) / 30));
@@ -426,7 +463,7 @@ void Subscreen_updateWeapons(Subscreen *self)
 	_loc1_ = Player_getCurrentWeapon((Player *)PlayState_player);
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->weaponText)->length)) {
-		dyn_set_site(&_dx15, &Subscreen_class, List_get(self->weaponText, _loc2_), "visible", any_bool(Player_hasWeapon((Player *)PlayState_player, _loc2_)));
+		_t1 = List_get(self->weaponText, _loc2_), dyn_set_site(&_dx15, &Subscreen_class, _t1, "visible", any_bool(Player_hasWeapon((Player *)PlayState_player, _loc2_)));
 		dyn_set_site(&_dx16, &Subscreen_class, List_get(self->weaponText, _loc2_), "alpha", any_num(((_loc1_ == _loc2_) ? 1 : 0.6)));
 		dyn_set_site(&_dx17, &Subscreen_class, List_get(self->weaponText, _loc2_), "y", any_num((self->WEAPON_Y + AS3_NN(FlxSprite *, self->panel)->y)));
 		_loc2_++;

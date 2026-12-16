@@ -23,11 +23,12 @@ void Configurable_ctor(Configurable *self)
 {
 	As3Bytes *_loc1_ = NULL;
 	const char *_loc2_ = NULL;
+	Configurable *_t1;
 	AS3_STORE_FIELD(const void *, self, self->configXmlFile, &Configurable_configXmlFile_class);
 	/* super() */ (void)0;
 	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(self->configXmlFile, 0, NULL)));
 	_loc2_ = As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length);
-	AS3_STORE_FIELD(As3Xml *, self, self->_xml, Xml_parse(_loc2_));
+	_t1 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(Configurable *, _t1), AS3_NN(Configurable *, _t1)->_xml, Xml_parseStrict(_loc2_));
 }
 
 void Configurable_destroy(Configurable *self)

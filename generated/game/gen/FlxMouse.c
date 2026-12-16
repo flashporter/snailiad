@@ -57,11 +57,12 @@ void FlxMouse_hide(FlxMouse *self)
 
 void FlxMouse_load(FlxMouse *self, const void *param1, int32_t param2, int32_t param3)
 {
+	FlxMouse *_t1;
 	AS3_SELF(self);
 	if (param1 == NULL) {
 		param1 = self->ImgDefaultCursor;
 	}
-	AS3_STORE_FIELD(FlxSprite *, self, self->cursor, FlxSprite_new(self->screenX, self->screenY, param1));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxMouse *, _t1), AS3_NN(FlxMouse *, _t1)->cursor, FlxSprite_new(self->screenX, self->screenY, param1));
 	V_FlxObject_set_solid(self->cursor, false);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->cursor)->offset)->x = param2;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->cursor)->offset)->y = param3;
@@ -83,15 +84,19 @@ void FlxMouse_update(FlxMouse *self, int32_t param1, int32_t param2, Number para
 {
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
-	int32_t _t1;
+	FlxMouse *_t1;
 	int32_t _t2;
+	Number _t3;
+	FlxMouse *_t4;
+	int32_t _t5;
+	Number _t6;
 	AS3_SELF(self);
 	_loc5_ = self->screenX;
 	_loc6_ = self->screenY;
 	self->screenX = param1;
 	self->screenY = param2;
-	self->x = AS3_INT((_t1 = self->screenX, (_t1 - ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor(param3)))));
-	self->y = AS3_INT((_t2 = self->screenY, (_t2 - ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor(param4)))));
+	_t1 = self, (_t3 = (_t2 = self->screenX, (_t2 - ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor(param3)))), AS3_NN(FlxMouse *, _t1)->x = AS3_INT(_t3), _t3);
+	_t4 = self, (_t6 = (_t5 = self->screenY, (_t5 - ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor(param4)))), AS3_NN(FlxMouse *, _t4)->y = AS3_INT(_t6), _t6);
 	if (self->cursor != NULL) {
 		AS3_NN(FlxSprite *, self->cursor)->x = self->x;
 		AS3_NN(FlxSprite *, self->cursor)->y = self->y;

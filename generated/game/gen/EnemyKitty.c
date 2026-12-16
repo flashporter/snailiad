@@ -159,7 +159,6 @@ void EnemyKitty_shoot(EnemyKitty *self, Number param1)
 
 void EnemyKitty_update(EnemyKitty *self)
 {
-	Number _t1;
 	AS3_SELF(self);
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
 		return;
@@ -191,7 +190,7 @@ void EnemyKitty_update(EnemyKitty *self)
 					}
 				}
 				++self->hopNum;
-				_t1 = as3_mod(self->hopNum, AS3_NN(As3List *, EnemyKitty_HOP_TIMEOUTS)->length), self->hopNum = AS3_INT(_t1), _t1;
+				self->hopNum = AS3_INT(as3_mod(self->hopNum, AS3_NN(As3List *, EnemyKitty_HOP_TIMEOUTS)->length));
 				self->hopTimeout = any_to_num(List_get(EnemyKitty_HOP_TIMEOUTS, self->hopNum));
 			}
 		}

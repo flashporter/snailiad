@@ -96,6 +96,7 @@ MainMenuCursor *MainMenuCursor_new(void)
 
 void MainMenuCursor_ctor(MainMenuCursor *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SnailySnail_)), true, true, AS3_UINT(MainMenuCursor_IMG_WIDTH), AS3_UINT(MainMenuCursor_IMG_HEIGHT), false);
 	self->width = MainMenuCursor_IMG_WIDTH;
@@ -104,7 +105,7 @@ void MainMenuCursor_ctor(MainMenuCursor *self)
 	AS3_NN(FlxPoint *, self->offset)->y = MainMenuCursor_IMG_OFS_Y;
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 3, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 }
 
 void MainMenuCursor_moveTo(MainMenuCursor *self, Number param1, Number param2, bool param3)

@@ -116,11 +116,9 @@ void EnemyBulletRotaryPea_ctor(EnemyBulletRotaryPea *self)
 
 void EnemyBulletRotaryPea_shootRotary(EnemyBulletRotaryPea *self, int32_t param1, int32_t param2, Number param3, Number param4, Number param5)
 {
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
-	_t1 = (param1 - ((Number)self->width / 2)), param1 = AS3_INT(_t1), _t1;
-	_t2 = (param2 - ((Number)self->width / 2)), param2 = AS3_INT(_t2), _t2;
+	param1 = AS3_INT((param1 - ((Number)self->width / 2)));
+	param2 = AS3_INT((param2 - ((Number)self->width / 2)));
 	SUPER(EnemyBullet_shoot((EnemyBullet *)self, param1, param2, 0, 0, EnemyBulletRotaryPea_DEFAULT_LIFETIME));
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;

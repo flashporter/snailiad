@@ -176,9 +176,10 @@ void EmbeddedFontRegistry_registerFonts(Any volatile param1, void *volatile para
 
 void *EmbeddedFontRegistry_get_resourceManager(EmbeddedFontRegistry *self)
 {
+	EmbeddedFontRegistry *_t1;
 	AS3_SELF(self);
 	if (!(self->_resourceManager != NULL)) {
-		AS3_STORE_FIELD(void *, self, self->_resourceManager, ResourceManager_getInstance());
+		_t1 = self, AS3_STORE_FIELD(void *, AS3_NN(EmbeddedFontRegistry *, _t1), AS3_NN(EmbeddedFontRegistry *, _t1)->_resourceManager, ResourceManager_getInstance());
 	}
 	return self->_resourceManager;
 	return NULL;
@@ -285,6 +286,7 @@ void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self
 	As3List *_l3;
 	Any _t4;
 	Any _t5;
+	const char *_t6;
 	AS3_SELF(self);
 	_loc8_ = NULL;
 	_loc9_ = NULL;
@@ -327,8 +329,8 @@ void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self
 		if (!_loc13_) {
 			if (!(any_to_bool(Dict_get(EmbeddedFontRegistry_flaggedObjects, param4)))) {
 				_loc14_ = any_className(param4);
-				_loc14_ = AS3_CAT(_loc14_, (((dyn_has_in(AS3_SCOPE_PUBLIC, param4, any_str("name")) && !any_is_null(dyn_get_site(&_dx3, &EmbeddedFontRegistry_class, param4, "name"))) ? AS3_CAT(" (", any_to_str(dyn_get_site(&_dx2, &EmbeddedFontRegistry_class, param4, "name")), ") ") : "")));
-				As3_traceOn ? as3_trace(V_IResourceManager_getString(EmbeddedFontRegistry_get_resourceManager(self), "core", "fontIncompatible", LIST(any_str(param1), any_str(_loc14_), param7), NULL)) : (void)0;
+				_loc14_ = AS3_CAT(_loc14_, (((dyn_has_in(AS3_SCOPE_PUBLIC, param4, any_str("name")) && !any_is_null(dyn_get_site(&_dx2, &EmbeddedFontRegistry_class, param4, "name"))) ? AS3_CAT(" (", any_to_str(dyn_get_site(&_dx3, &EmbeddedFontRegistry_class, param4, "name")), ") ") : "")));
+				_t6 = V_IResourceManager_getString(EmbeddedFontRegistry_get_resourceManager(self), "core", "fontIncompatible", LIST(any_str(param1), any_str(_loc14_), param7), NULL), (As3_traceOn ? as3_trace(_t6) : (void)0);
 				Dict_set(EmbeddedFontRegistry_flaggedObjects, param4, any_bool(true));
 			}
 		}

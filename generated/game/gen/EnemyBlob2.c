@@ -131,7 +131,6 @@ void EnemyBlob2_touch(EnemyBlob2 *self, Player *param1)
 
 void EnemyBlob2_update(EnemyBlob2 *self)
 {
-	Number _t1;
 	AS3_SELF(self);
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
 		return;
@@ -147,7 +146,7 @@ void EnemyBlob2_update(EnemyBlob2 *self)
 				AS3_NN(FlxPoint *, self->velocity)->y = ((-240) * any_to_num(List_get(EnemyBlob2_HOP_HEIGHT, self->hopNum)));
 			}
 			++self->hopNum;
-			_t1 = as3_mod(self->hopNum, AS3_NN(As3List *, EnemyBlob2_HOP_TIMEOUTS)->length), self->hopNum = AS3_INT(_t1), _t1;
+			self->hopNum = AS3_INT(as3_mod(self->hopNum, AS3_NN(As3List *, EnemyBlob2_HOP_TIMEOUTS)->length));
 			if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_hardMode) {
 				self->hopTimeout = ((Number)(any_to_num(List_get(EnemyBlob2_HOP_TIMEOUTS, self->hopNum))) / 2);
 			} else {

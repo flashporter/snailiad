@@ -81,7 +81,7 @@ void XMLNotifier_watchXML(XMLNotifier *self, Any param1, void *param2, const cha
 		_loc6_ = any_callv(any_obj(Xml_child(_loc5_, "notification")), 0, NULL);
 		if (!(as3_is(any_to_inst(_loc6_), &As3Closure_class))) {
 			_loc6_ = XMLNotifier_initializeXMLForNotification();
-			any_callv(any_obj(Xml_child(_loc5_, "setNotification")), 1, (Any[]){_loc6_});
+			any_callv(any_obj(Xml_child(_loc5_, "setNotification")), 1, (Any[]){as3_as_value(_loc6_, any_class(&As3Closure_class))});
 			if (as3_str_truthy(param3) && any_is_null(dyn_index_in(&XMLNotifier_class, _loc6_, any_str("uid")))) {
 				dyn_index_set_in(&XMLNotifier_class, _loc6_, any_str("uid"), any_str(param3));
 			}

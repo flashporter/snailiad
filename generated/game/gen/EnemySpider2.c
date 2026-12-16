@@ -142,7 +142,8 @@ void EnemySpider2_touch(EnemySpider2 *self, Player *param1)
 void EnemySpider2_update(EnemySpider2 *self)
 {
 	Number _loc1_ = NAN;
-	Number _t1;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
@@ -152,11 +153,11 @@ void EnemySpider2_update(EnemySpider2 *self)
 		self->moveTimeout -= FlxG_elapsed;
 		if (self->moveTimeout < 0) {
 			++self->moveIndex;
-			_t1 = as3_mod(self->moveIndex, AS3_NN(As3List *, EnemySpider2_WAIT_TABLE)->length), self->moveIndex = AS3_INT(_t1), _t1;
+			self->moveIndex = AS3_INT(as3_mod(self->moveIndex, AS3_NN(As3List *, EnemySpider2_WAIT_TABLE)->length));
 			self->moveTimeout = (any_to_num(List_get(EnemySpider2_WAIT_TABLE, self->moveIndex)) * EnemySpider2_MOVE_TIMEOUT);
 			_loc1_ = Math_atan2((AS3_NN(Player *, PlayState_player)->y - self->y), (AS3_NN(Player *, PlayState_player)->x - self->x));
-			AS3_NN(FlxPoint *, self->velocity)->x = (cos(_loc1_) * EnemySpider2_SPEED);
-			AS3_NN(FlxPoint *, self->velocity)->y = (sin(_loc1_) * EnemySpider2_SPEED);
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (cos(_loc1_) * EnemySpider2_SPEED);
+			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(_loc1_) * EnemySpider2_SPEED);
 		}
 	}
 	if (AS3_NN(FlxPoint *, self->velocity)->x < 0) {

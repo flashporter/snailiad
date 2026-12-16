@@ -465,8 +465,6 @@ CheckBool *CheckBool_new(bool param1)
 
 void CheckBool_ctor(CheckBool *self, bool param1)
 {
-	Number _t1;
-	Number _t2;
 	/* super() */ (void)0;
 	if (CheckBool__globalCipherIndex == (-1)) {
 		CheckBool__globalCipherIndex = AS3_INT((13 + ((Number)(as3_getTimer()) * 7)));
@@ -475,24 +473,22 @@ void CheckBool_ctor(CheckBool *self, bool param1)
 		CheckBool__globalHashIndex = AS3_INT((107 + ((Number)(as3_getTimer()) * 79)));
 	}
 	CheckBool__globalHashIndex += 53;
-	_t1 = as3_mod(CheckBool__globalHashIndex, AS3_NN(As3List *, CheckBool_NOISE)->length), CheckBool__globalHashIndex = AS3_INT(_t1), _t1;
+	CheckBool__globalHashIndex = AS3_INT(as3_mod(CheckBool__globalHashIndex, AS3_NN(As3List *, CheckBool_NOISE)->length));
 	self->_localHashIndex = CheckBool__globalHashIndex;
 	CheckBool__globalCipherIndex += 59;
-	_t2 = as3_mod(CheckBool__globalCipherIndex, AS3_NN(As3List *, CheckBool_NOISE)->length), CheckBool__globalCipherIndex = AS3_INT(_t2), _t2;
+	CheckBool__globalCipherIndex = AS3_INT(as3_mod(CheckBool__globalCipherIndex, AS3_NN(As3List *, CheckBool_NOISE)->length));
 	self->_localCipherIndex = CheckBool__globalCipherIndex;
 	CheckBool_set_value(self, param1);
 }
 
 void CheckBool_set_value(CheckBool *self, bool param1)
 {
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	self->_localCipherIndex += 67;
-	_t1 = as3_mod(self->_localCipherIndex, AS3_NN(As3List *, CheckBool_NOISE)->length), self->_localCipherIndex = AS3_INT(_t1), _t1;
+	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, AS3_NN(As3List *, CheckBool_NOISE)->length));
 	self->_value = AS3_INT(any_to_num(List_get(CheckBool_NOISE, AS3_INT(as3_mod((((int64_t)self->_localCipherIndex + ((param1 ? 409 : 0)))), AS3_NN(As3List *, CheckBool_NOISE)->length)))));
 	self->_localHashIndex += 113;
-	_t2 = as3_mod(self->_localHashIndex, AS3_NN(As3List *, CheckBool_NOISE)->length), self->_localHashIndex = AS3_INT(_t2), _t2;
+	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, AS3_NN(As3List *, CheckBool_NOISE)->length));
 	self->_hash = (self->_value ^ AS3_INT(any_to_num(List_get(CheckBool_NOISE, self->_localHashIndex))));
 }
 

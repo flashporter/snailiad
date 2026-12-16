@@ -76,28 +76,28 @@ void GraphicsUtil_drawRoundRectComplex2(Graphics *param1, Number param2, Number 
 	if (param7 == 0) {
 		param7 = param6;
 	}
-	if (isnan(param8)) {
+	if (isnan((Number)param8)) {
 		param8 = param6;
 	}
-	if (isnan(param9)) {
+	if (isnan((Number)param9)) {
 		param9 = param8;
 	}
-	if (isnan(param10)) {
+	if (isnan((Number)param10)) {
 		param10 = param6;
 	}
-	if (isnan(param11)) {
+	if (isnan((Number)param11)) {
 		param11 = param10;
 	}
-	if (isnan(param12)) {
+	if (isnan((Number)param12)) {
 		param12 = param6;
 	}
-	if (isnan(param13)) {
+	if (isnan((Number)param13)) {
 		param13 = param12;
 	}
-	if (isnan(param14)) {
+	if (isnan((Number)param14)) {
 		param14 = param6;
 	}
-	if (isnan(param15)) {
+	if (isnan((Number)param15)) {
 		param15 = param14;
 	}
 	if (param8 > _loc18_) {

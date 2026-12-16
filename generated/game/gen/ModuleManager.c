@@ -39,8 +39,9 @@ void *ModuleManager_getAssociatedFactory(Any param1)
 
 Any ModuleManager_getSingleton(void)
 {
+	const void *_t1;
 	if (!(any_to_bool((*((ModuleManagerGlobals_inited ? (void)0 : ModuleManagerGlobals_static_init()), &ModuleManagerGlobals_managerSingleton))))) {
-		(*((ModuleManagerGlobals_inited ? (void)0 : ModuleManagerGlobals_static_init()), &ModuleManagerGlobals_managerSingleton)) = any_obj(ModuleManagerImpl_new());
+		_t1 = &ModuleManagerGlobals_class, AS3_STORE_WB_ANY((*((ModuleManagerGlobals_inited ? (void)0 : ModuleManagerGlobals_static_init()), &ModuleManagerGlobals_managerSingleton)), any_obj(ModuleManagerImpl_new()));
 	}
 	return (*((ModuleManagerGlobals_inited ? (void)0 : ModuleManagerGlobals_static_init()), &ModuleManagerGlobals_managerSingleton));
 	return ANY_NULL;

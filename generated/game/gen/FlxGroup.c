@@ -74,11 +74,13 @@ FlxGroup *FlxGroup_new(void)
 
 void FlxGroup_ctor(FlxGroup *self)
 {
+	FlxGroup *_t1;
+	FlxGroup *_t2;
 	SUPER(FlxObject_ctor((FlxObject *)self, 0, 0, 0, 0));
 	self->_group = true;
 	V_FlxObject_set_solid((FlxObject *)self, false);
-	AS3_STORE_FIELD(As3List *, self, self->members, List_new());
-	AS3_STORE_FIELD(FlxPoint *, self, self->_last, FlxPoint_new(0, 0));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t1), AS3_NN(FlxGroup *, _t1)->members, List_new());
+	_t2 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxGroup *, _t2), AS3_NN(FlxGroup *, _t2)->_last, FlxPoint_new(0, 0));
 	self->_first = true;
 }
 

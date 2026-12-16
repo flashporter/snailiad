@@ -673,7 +673,7 @@ void GroupBase_set_enabled(GroupBase *self, bool param1)
 		UIComponent_set_alpha((UIComponent *)self, self->_explicitAlpha);
 	} else {
 		_loc2_ = any_to_num(UIComponent_getStyle((UIComponent *)self, "disabledAlpha"));
-		if (!(isnan(_loc2_))) {
+		if (!(isnan((Number)_loc2_))) {
 			UIComponent_set_alpha((UIComponent *)self, _loc2_);
 		}
 	}
@@ -856,9 +856,10 @@ void GroupBase_set_autoLayout(GroupBase *self, bool param1)
 
 DisplayLayer *GroupBase_get_overlay(GroupBase *self)
 {
+	GroupBase *_t1;
 	AS3_SELF(self);
 	if (!(self->_overlay != NULL)) {
-		AS3_STORE_FIELD(DisplayLayer *, self, self->_overlay, DisplayLayer_new());
+		_t1 = self, AS3_STORE_FIELD(DisplayLayer *, AS3_NN(GroupBase *, _t1), AS3_NN(GroupBase *, _t1)->_overlay, DisplayLayer_new());
 		V_EventDispatcher_addEventListener(self->_overlay, DisplayLayerObjectExistenceEvent_OBJECT_ADD, any_fn(self, (void *)GroupBase_overlay_objectAdd), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_overlay, DisplayLayerObjectExistenceEvent_OBJECT_REMOVE, any_fn(self, (void *)GroupBase_overlay_objectRemove), false, 0, false);
 		UIComponent_invalidateProperties((UIComponent *)self);
@@ -954,7 +955,7 @@ void GroupBase_drawBackground(GroupBase *self)
 	}
 	_loc1_ = (as3_streq(self->_resizeMode, ResizeMode_SCALE) ? UIComponent_get_measuredWidth((UIComponent *)self) : UIComponent_get_unscaledWidth((UIComponent *)self));
 	_loc2_ = (as3_streq(self->_resizeMode, ResizeMode_SCALE) ? UIComponent_get_measuredHeight((UIComponent *)self) : UIComponent_get_unscaledHeight((UIComponent *)self));
-	if (isnan(_loc1_) || isnan(_loc2_)) {
+	if (isnan((Number)_loc1_) || isnan((Number)_loc2_)) {
 		return;
 	}
 	Graphics_clear((Graphics *)(Sprite_get_graphics((Sprite *)self)));
@@ -1040,10 +1041,12 @@ void GroupBase_$invalidateDisplayList(GroupBase *self)
 
 void GroupBase_createChildren(GroupBase *self)
 {
+	GroupBase *_t1;
+	BasicLayout *_t2;
 	AS3_SELF(self);
 	SUPER(UIComponent_createChildren((UIComponent *)self));
 	if (!(GroupBase_get_layout(self) != NULL)) {
-		GroupBase_set_layout(self, (LayoutBase *)BasicLayout_new());
+		_t1 = self, GroupBase_set_layout(_t1, (LayoutBase *)(_t2 = BasicLayout_new()));
 	}
 }
 
@@ -1106,6 +1109,10 @@ void GroupBase_updateDisplayList(GroupBase *self, Number param1, Number param2)
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
 	LuminosityMaskShader *_loc6_ = NULL;
+	LuminosityMaskShader *_t1;
+	int32_t _t2;
+	LuminosityMaskShader *_t3;
+	int32_t _t4;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc4_ = 0;
@@ -1139,7 +1146,7 @@ void GroupBase_updateDisplayList(GroupBase *self, Number param1, Number param2)
 				_loc4_++;
 			}
 			if ((_loc3_ != NULL) && as3_is((void *)AS3_NN(ShaderFilter *, _loc3_)->shader, &LuminosityMaskShader_class)) {
-				LuminosityMaskShader_set_mode(((LuminosityMaskShader *)as3_cast((void *)(AS3_NN(ShaderFilter *, _loc3_)->shader), &LuminosityMaskShader_class)), GroupBase_calculateLuminositySettings((GroupBase *)self));
+				_t1 = ((LuminosityMaskShader *)as3_cast((void *)(AS3_NN(ShaderFilter *, _loc3_)->shader), &LuminosityMaskShader_class)), LuminosityMaskShader_set_mode(_t1, (_t2 = GroupBase_calculateLuminositySettings((GroupBase *)self)));
 				List_set(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_, any_obj(_loc3_));
 				AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters);
 			}
@@ -1159,7 +1166,7 @@ void GroupBase_updateDisplayList(GroupBase *self, Number param1, Number param2)
 				AS3_NN(DisplayObject *, self->GroupBase___mask)->cacheAsBitmap = true;
 				self->cacheAsBitmap = true;
 				_loc6_ = LuminosityMaskShader_new();
-				LuminosityMaskShader_set_mode(_loc6_, GroupBase_calculateLuminositySettings((GroupBase *)self));
+				_t3 = _loc6_, LuminosityMaskShader_set_mode(_t3, (_t4 = GroupBase_calculateLuminositySettings((GroupBase *)self)));
 				_loc3_ = ShaderFilter_new((Shader *)_loc6_);
 				AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, LIST(any_obj(_loc3_)));
 			}
@@ -1201,7 +1208,7 @@ void GroupBase_styleChanged(GroupBase *self, const char *param1)
 	_loc2_ = ((param1 == NULL) || as3_streq(param1, "styleName"));
 	if (!(UIComponent_get_enabled((UIComponent *)self)) && ((_loc2_ || as3_streq(param1, "disabledAlpha")))) {
 		_loc3_ = any_to_num(UIComponent_getStyle((UIComponent *)self, "disabledAlpha"));
-		if (!(isnan(_loc3_))) {
+		if (!(isnan((Number)_loc3_))) {
 			UIComponent_set_alpha((UIComponent *)self, _loc3_);
 		}
 	}

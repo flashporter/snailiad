@@ -76,7 +76,7 @@ Number FlxU_max(Number param1, Number param2)
 
 Number FlxU_random(Number param1)
 {
-	if (isnan(param1)) {
+	if (isnan((Number)param1)) {
 		return Math_random();
 	}
 	if (param1 == 0) {
@@ -348,7 +348,8 @@ const char *FlxU_getClassName(Any param1, bool param2)
 
 const void *FlxU_getClass(const char *param1)
 {
-	return (const void *)as3_getDefinitionByName(param1);
+	Any _t1;
+	return ((_t1 = any_classref(as3_getDefinitionByName(param1))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL);
 	return NULL;
 }
 
@@ -381,8 +382,9 @@ Number FlxU_computeVelocity(Number param1, Number param2, Number param3, Number 
 
 void FlxU_setWorldBounds(Number param1, Number param2, Number param3, Number param4, uint32_t param5)
 {
+	const void *_t1;
 	if (FlxQuadTree_bounds == NULL) {
-		FlxQuadTree_bounds = FlxRect_new(0, 0, 0, 0);
+		_t1 = &FlxQuadTree_class, AS3_STORE_WB(FlxRect *, FlxQuadTree_bounds, FlxRect_new(0, 0, 0, 0));
 	}
 	AS3_NN(FlxRect *, FlxQuadTree_bounds)->x = param1;
 	AS3_NN(FlxRect *, FlxQuadTree_bounds)->y = param2;

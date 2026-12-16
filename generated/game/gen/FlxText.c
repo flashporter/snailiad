@@ -91,12 +91,13 @@ FlxText *FlxText_new(Number param1, Number param2, uint32_t param3, const char *
 void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, const char *param4, bool param5)
 {
 	TextFormat *_loc6_ = NULL;
+	FlxText *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	FlxSprite_createGraphic((FlxSprite *)self, param3, 1, 0, false, NULL);
 	if (param4 == NULL) {
 		param4 = "";
 	}
-	AS3_STORE_FIELD(TextField *, self, self->_tf, TextField_new());
+	_t1 = self, AS3_STORE_FIELD(TextField *, AS3_NN(FlxText *, _t1), AS3_NN(FlxText *, _t1)->_tf, TextField_new());
 	V_DisplayObject_set_width(self->_tf, (Number)(param3));
 	AS3_NN(TextField *, self->_tf)->embedFonts = param5;
 	AS3_NN(TextField *, self->_tf)->selectable = false;

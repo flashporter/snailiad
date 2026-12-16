@@ -100,6 +100,7 @@ void TitleLetter_ctor(TitleLetter *self, const char *param1)
 	int32_t _loc2_ = 0;
 	int _s1;
 	const char *_t2;
+	FlxPoint *_t3;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	self->animStopTimeout = TitleLetter_ANIM_STOP_TIMEOUT;
 	_loc2_ = 0;
@@ -156,7 +157,7 @@ void TitleLetter_ctor(TitleLetter *self, const char *param1)
 	FlxSprite_addAnimation((FlxSprite *)self, "flash1", LIST(any_num((((Number)6 * 0) + _loc2_)), any_num((((Number)6 * 1) + _loc2_)), any_num((((Number)6 * 2) + _loc2_)), any_num((((Number)6 * 3) + _loc2_)), any_num((((Number)6 * 4) + _loc2_)), any_num((((Number)6 * 5) + _loc2_)), any_num((((Number)6 * 6) + _loc2_)), any_num((((Number)6 * 7) + _loc2_))), 30, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "flash2", LIST(any_num((((Number)6 * 0) + _loc2_)), any_num((((Number)6 * 1) + _loc2_)), any_num((((Number)6 * 2) + _loc2_)), any_num((((Number)6 * 3) + _loc2_)), any_num((((Number)6 * 4) + _loc2_)), any_num((((Number)6 * 5) + _loc2_)), any_num((((Number)6 * 6) + _loc2_)), any_num((((Number)6 * 7) + _loc2_))), 20, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "flash3", LIST(any_num((((Number)6 * 0) + _loc2_)), any_num((((Number)6 * 1) + _loc2_)), any_num((((Number)6 * 2) + _loc2_)), any_num((((Number)6 * 3) + _loc2_)), any_num((((Number)6 * 4) + _loc2_)), any_num((((Number)6 * 5) + _loc2_)), any_num((((Number)6 * 6) + _loc2_)), any_num((((Number)6 * 7) + _loc2_))), 10, true);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t3 = self->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	self->active = true;
 	self->visible = false;
 }

@@ -110,6 +110,10 @@ EnemyFireball *EnemyFireball_new(int32_t param1, int32_t param2, bool param3)
 
 void EnemyFireball_ctor(EnemyFireball *self, int32_t param1, int32_t param2, bool param3)
 {
+	EnemyFireball *_t1;
+	EnemyFireball *_t2;
+	EnemyFireball *_t3;
+	EnemyFireball *_t4;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, EnemyFireball_MAX_HP, EnemyFireball_DEFENSE, EnemyFireball_OFFENSE, false));
 	self->_clockwise = param3;
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_insaneMode) {
@@ -126,16 +130,16 @@ void EnemyFireball_ctor(EnemyFireball *self, int32_t param1, int32_t param2, boo
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, param1, (int32_t)(uint32_t)(((int64_t)param2 + 16)))) {
 		self->mode = EnemyFireball_MODE_BOTTOM;
-		self->vx = (self->_clockwise ? AS3_INT((-(Number)EnemyFireball_SPEED)) : EnemyFireball_SPEED);
+		_t1 = self, AS3_NN(EnemyFireball *, _t1)->vx = (self->_clockwise ? AS3_INT((-(Number)EnemyFireball_SPEED)) : EnemyFireball_SPEED);
 	} else if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, (int32_t)(uint32_t)(((int64_t)param1 + 16)), param2)) {
 		self->mode = EnemyFireball_MODE_RIGHT;
-		self->vy = (self->_clockwise ? EnemyFireball_SPEED : AS3_INT((-(Number)EnemyFireball_SPEED)));
+		_t2 = self, AS3_NN(EnemyFireball *, _t2)->vy = (self->_clockwise ? EnemyFireball_SPEED : AS3_INT((-(Number)EnemyFireball_SPEED)));
 	} else if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, param1, (int32_t)(uint32_t)(((int64_t)param2 - 16)))) {
 		self->mode = EnemyFireball_MODE_TOP;
-		self->vx = (self->_clockwise ? EnemyFireball_SPEED : AS3_INT((-(Number)EnemyFireball_SPEED)));
+		_t3 = self, AS3_NN(EnemyFireball *, _t3)->vx = (self->_clockwise ? EnemyFireball_SPEED : AS3_INT((-(Number)EnemyFireball_SPEED)));
 	} else if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, (int32_t)(uint32_t)(((int64_t)param1 - 16)), param2)) {
 		self->mode = EnemyFireball_MODE_LEFT;
-		self->vy = (self->_clockwise ? AS3_INT((-(Number)EnemyFireball_SPEED)) : EnemyFireball_SPEED);
+		_t4 = self, AS3_NN(EnemyFireball *, _t4)->vy = (self->_clockwise ? AS3_INT((-(Number)EnemyFireball_SPEED)) : EnemyFireball_SPEED);
 	} else {
 		self->mode = EnemyFireball_MODE_FALLING;
 		AS3_NN(FlxPoint *, self->acceleration)->y = 1200;
@@ -323,12 +327,13 @@ void EnemyFireball_update(EnemyFireball *self)
 
 void EnemyFireball_hitBottom(EnemyFireball *self, FlxObject *param1, Number param2)
 {
+	EnemyFireball *_t1;
 	AS3_SELF(self);
 	if (self->mode == EnemyFireball_MODE_FALLING) {
 		self->mode = EnemyFireball_MODE_BOTTOM;
 		AS3_NN(FlxPoint *, self->acceleration)->y = 0;
 		AS3_NN(FlxPoint *, self->velocity)->y = 0;
-		self->vx = (self->_clockwise ? AS3_INT((-(Number)EnemyFireball_SPEED)) : EnemyFireball_SPEED);
+		_t1 = self, AS3_NN(EnemyFireball *, _t1)->vx = (self->_clockwise ? AS3_INT((-(Number)EnemyFireball_SPEED)) : EnemyFireball_SPEED);
 		self->vy = 0;
 	}
 }

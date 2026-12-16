@@ -55,7 +55,7 @@ DisplayObject *SystemChildrenList_addChild(SystemChildrenList *self, DisplayObje
 {
 	AS3_SELF(self);
 	SystemManager_rawChildren_addChildAt((SystemManager *)self->owner, param1, AS3_INT(any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference)))));
-	dyn_index_set_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference), any_add(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference)), any_num(1)));
+	dyn_index_set_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference), any_num(((+(any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference))))) + 1)));
 	return param1;
 	return NULL;
 }
@@ -64,7 +64,7 @@ DisplayObject *SystemChildrenList_addChildAt(SystemChildrenList *self, DisplayOb
 {
 	AS3_SELF(self);
 	SystemManager_rawChildren_addChildAt((SystemManager *)self->owner, param1, AS3_INT(any_to_num(any_add(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->lowerBoundReference)), any_num(param2)))));
-	dyn_index_set_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference), any_add(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference)), any_num(1)));
+	dyn_index_set_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference), any_num(((+(any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference))))) + 1)));
 	return param1;
 	return NULL;
 }
@@ -76,7 +76,7 @@ DisplayObject *SystemChildrenList_removeChild(SystemChildrenList *self, DisplayO
 	_loc2_ = SystemManager_rawChildren_getChildIndex((SystemManager *)self->owner, param1);
 	if ((any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->lowerBoundReference))) <= _loc2_) && (_loc2_ < any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference))))) {
 		SystemManager_rawChildren_removeChild((SystemManager *)self->owner, param1);
-		dyn_index_set_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference), any_num((any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference))) - 1)));
+		dyn_index_set_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference), any_num(((+(any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference))))) - 1)));
 	}
 	return param1;
 	return NULL;
@@ -87,7 +87,7 @@ DisplayObject *SystemChildrenList_removeChildAt(SystemChildrenList *self, int32_
 	DisplayObject *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = SystemManager_rawChildren_removeChildAt((SystemManager *)self->owner, AS3_INT(any_to_num(any_add(any_num(param1), dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->lowerBoundReference))))));
-	dyn_index_set_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference), any_num((any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference))) - 1)));
+	dyn_index_set_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference), any_num(((+(any_to_num(dyn_index_in(&SystemChildrenList_class, any_obj(self->owner), any_obj(self->upperBoundReference))))) - 1)));
 	return _loc2_;
 	return NULL;
 }

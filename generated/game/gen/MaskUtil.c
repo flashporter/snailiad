@@ -27,6 +27,8 @@ void MaskUtil_applyLuminositySettings(DisplayObject *param1, const char *param2,
 	int32_t _loc5_ = 0;
 	ShaderFilter *_loc6_ = NULL;
 	int32_t _loc7_ = 0;
+	LuminosityMaskShader *_t1;
+	int32_t _t2;
 	_loc5_ = 0;
 	_loc6_ = NULL;
 	if ((!(param1 != NULL) || !as3_streq(param2, MaskType_LUMINOSITY)) || ((int64_t)(AS3_NN(As3List *, AS3_NN(DisplayObject *, param1)->filters)->length) == (int64_t)0)) {
@@ -42,7 +44,7 @@ void MaskUtil_applyLuminositySettings(DisplayObject *param1, const char *param2,
 		_loc5_++;
 	}
 	if (_loc6_ != NULL) {
-		LuminosityMaskShader_set_mode(((LuminosityMaskShader *)as3_cast((void *)(AS3_NN(ShaderFilter *, _loc6_)->shader), &LuminosityMaskShader_class)), MaskUtil_calculateLuminositySettings(param3, param4));
+		_t1 = ((LuminosityMaskShader *)as3_cast((void *)(AS3_NN(ShaderFilter *, _loc6_)->shader), &LuminosityMaskShader_class)), LuminosityMaskShader_set_mode(_t1, (_t2 = MaskUtil_calculateLuminositySettings(param3, param4)));
 		List_set(AS3_NN(DisplayObject *, param1)->filters, _loc5_, any_obj(_loc6_));
 		AS3_STORE_FIELD(As3List *, AS3_NN(DisplayObject *, param1), AS3_NN(DisplayObject *, param1)->filters, AS3_NN(DisplayObject *, param1)->filters);
 	}
@@ -71,6 +73,8 @@ void MaskUtil_applyMaskType(DisplayObject *param1, const char *param2, bool para
 {
 	LuminosityMaskShader *_loc6_ = NULL;
 	ShaderFilter *_loc7_ = NULL;
+	LuminosityMaskShader *_t1;
+	int32_t _t2;
 	_loc6_ = NULL;
 	_loc7_ = NULL;
 	if (!(param1 != NULL)) {
@@ -86,7 +90,7 @@ void MaskUtil_applyMaskType(DisplayObject *param1, const char *param2, bool para
 		AS3_NN(DisplayObject *, param1)->cacheAsBitmap = true;
 		AS3_NN(DisplayObject *, param5)->cacheAsBitmap = true;
 		_loc6_ = LuminosityMaskShader_new();
-		LuminosityMaskShader_set_mode(_loc6_, MaskUtil_calculateLuminositySettings(param3, param4));
+		_t1 = _loc6_, LuminosityMaskShader_set_mode(_t1, (_t2 = MaskUtil_calculateLuminositySettings(param3, param4)));
 		_loc7_ = ShaderFilter_new((Shader *)_loc6_);
 		AS3_STORE_FIELD(As3List *, AS3_NN(DisplayObject *, param1), AS3_NN(DisplayObject *, param1)->filters, LIST(any_obj(_loc7_)));
 	}

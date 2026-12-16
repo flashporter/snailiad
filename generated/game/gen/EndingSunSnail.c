@@ -93,6 +93,7 @@ EndingSunSnail *EndingSunSnail_new(int32_t param1, int32_t param2)
 
 void EndingSunSnail_ctor(EndingSunSnail *self, int32_t param1, int32_t param2)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SnailNpc_)), true, true, AS3_UINT(EndingSunSnail_IMG_WIDTH), AS3_UINT(EndingSunSnail_IMG_HEIGHT), false);
 	self->width = EndingSunSnail_IMG_WIDTH;
@@ -100,14 +101,15 @@ void EndingSunSnail_ctor(EndingSunSnail *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(((Number)38 * 2)), any_num((((Number)38 * 2) + 1))), 3.3, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 }
 
 void EndingSunSnail_update(EndingSunSnail *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	self->_elapsed += FlxG_elapsed;
-	AS3_NN(FlxPoint *, self->offset)->y = (sin((self->_elapsed * 2)) * 3);
+	_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->y = (sin((self->_elapsed * 2)) * 3);
 	SUPER(FlxSprite_update((FlxSprite *)self));
 }
 

@@ -98,13 +98,14 @@ AreaName *AreaName_new(void)
 
 void AreaName_ctor(AreaName *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxText_ctor((FlxText *)self, 0, (((Number)FlxG_height / 2) - 20), FlxG_width, NULL, true));
 	FlxText_set_font((FlxText *)self, Fonts_normal);
 	FlxText_set_size((FlxText *)self, 20);
 	V_FlxSprite_set_color((FlxText *)self, 16777215);
 	FlxText_set_shadow((FlxText *)self, 1);
 	FlxText_set_alignment((FlxText *)self, "center");
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxText_setShadowDistance((FlxText *)self, 1);
 }
 
@@ -122,11 +123,9 @@ void AreaName_setArea(AreaName *self, const char *param1)
 
 void AreaName_increaseTimer(AreaName *self, Number param1)
 {
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
-	_t1 = (AreaName__fadeOutStart + (param1 * 1000)), AreaName__fadeOutStart = AS3_INT(_t1), _t1;
-	_t2 = (AreaName__fadeOutEnd + (param1 * 1000)), AreaName__fadeOutEnd = AS3_INT(_t2), _t2;
+	AreaName__fadeOutStart = AS3_INT((AreaName__fadeOutStart + (param1 * 1000)));
+	AreaName__fadeOutEnd = AS3_INT((AreaName__fadeOutEnd + (param1 * 1000)));
 }
 
 void AreaName_update(AreaName *self)

@@ -90,9 +90,11 @@ FlxSound *FlxSound_new(void)
 
 void FlxSound_ctor(FlxSound *self)
 {
+	FlxSound *_t1;
+	FlxSound *_t2;
 	SUPER(FlxObject_ctor((FlxObject *)self, 0, 0, 0, 0));
-	AS3_STORE_FIELD(FlxPoint *, self, self->_point2, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(SoundTransform *, self, self->_transform, SoundTransform_new(1, 0));
+	_t1 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSound *, _t1), AS3_NN(FlxSound *, _t1)->_point2, FlxPoint_new(0, 0));
+	_t2 = self, AS3_STORE_FIELD(SoundTransform *, AS3_NN(FlxSound *, _t2), AS3_NN(FlxSound *, _t2)->_transform, SoundTransform_new(1, 0));
 	FlxSound_init((FlxSound *)self);
 	V_FlxObject_set_fixed((FlxObject *)self, true);
 }
@@ -124,10 +126,11 @@ void FlxSound_init(FlxSound *self)
 
 FlxSound *FlxSound_loadEmbedded(FlxSound *self, const void *param1, bool param2)
 {
+	FlxSound *_t1;
 	AS3_SELF(self);
 	FlxSound_stop((FlxSound *)self);
 	FlxSound_init((FlxSound *)self);
-	AS3_STORE_FIELD(Sound *, self, self->_sound, AS3_ANY_TO(Sound *, as3_newv(param1, 0, NULL), &Sound_class));
+	_t1 = self, AS3_STORE_FIELD(Sound *, AS3_NN(FlxSound *, _t1), AS3_NN(FlxSound *, _t1)->_sound, AS3_ANY_TO(Sound *, as3_newv(param1, 0, NULL), &Sound_class));
 	self->_looped = param2;
 	FlxSound_updateTransform((FlxSound *)self);
 	self->active = true;
@@ -137,10 +140,11 @@ FlxSound *FlxSound_loadEmbedded(FlxSound *self, const void *param1, bool param2)
 
 FlxSound *FlxSound_loadStream(FlxSound *self, const char *param1, bool param2)
 {
+	FlxSound *_t1;
 	AS3_SELF(self);
 	FlxSound_stop((FlxSound *)self);
 	FlxSound_init((FlxSound *)self);
-	AS3_STORE_FIELD(Sound *, self, self->_sound, Sound_new(NULL, NULL));
+	_t1 = self, AS3_STORE_FIELD(Sound *, AS3_NN(FlxSound *, _t1), AS3_NN(FlxSound *, _t1)->_sound, Sound_new(NULL, NULL));
 	V_EventDispatcher_addEventListener(self->_sound, Event_ID3, any_fn(self, (void *)FlxSound_gotID3), false, 0, false);
 	Sound_load((Sound *)self->_sound, URLRequest_new(param1), NULL);
 	self->_looped = param2;
@@ -164,6 +168,10 @@ FlxSound *FlxSound_proximity(FlxSound *self, Number param1, Number param2, FlxOb
 
 void FlxSound_play(FlxSound *self)
 {
+	FlxSound *_t1;
+	FlxSound *_t2;
+	FlxSound *_t3;
+	FlxSound *_t4;
 	AS3_SELF(self);
 	if (self->_position < 0) {
 		return;
@@ -171,13 +179,13 @@ void FlxSound_play(FlxSound *self)
 	if (self->_looped) {
 		if (self->_position == 0) {
 			if (self->_channel == NULL) {
-				AS3_STORE_FIELD(SoundChannel *, self, self->_channel, Sound_play((Sound *)self->_sound, 0, 9999, self->_transform));
+				_t1 = self, AS3_STORE_FIELD(SoundChannel *, AS3_NN(FlxSound *, _t1), AS3_NN(FlxSound *, _t1)->_channel, Sound_play((Sound *)self->_sound, 0, 9999, self->_transform));
 			}
 			if (self->_channel == NULL) {
 				self->active = false;
 			}
 		} else {
-			AS3_STORE_FIELD(SoundChannel *, self, self->_channel, Sound_play((Sound *)self->_sound, self->_position, 0, self->_transform));
+			_t2 = self, AS3_STORE_FIELD(SoundChannel *, AS3_NN(FlxSound *, _t2), AS3_NN(FlxSound *, _t2)->_channel, Sound_play((Sound *)self->_sound, self->_position, 0, self->_transform));
 			if (self->_channel == NULL) {
 				self->active = false;
 			} else {
@@ -186,7 +194,7 @@ void FlxSound_play(FlxSound *self)
 		}
 	} else if (self->_position == 0) {
 		if (self->_channel == NULL) {
-			AS3_STORE_FIELD(SoundChannel *, self, self->_channel, Sound_play((Sound *)self->_sound, 0, 0, self->_transform));
+			_t3 = self, AS3_STORE_FIELD(SoundChannel *, AS3_NN(FlxSound *, _t3), AS3_NN(FlxSound *, _t3)->_channel, Sound_play((Sound *)self->_sound, 0, 0, self->_transform));
 			if (self->_channel == NULL) {
 				self->active = false;
 			} else {
@@ -194,7 +202,7 @@ void FlxSound_play(FlxSound *self)
 			}
 		}
 	} else {
-		AS3_STORE_FIELD(SoundChannel *, self, self->_channel, Sound_play((Sound *)self->_sound, self->_position, 0, self->_transform));
+		_t4 = self, AS3_STORE_FIELD(SoundChannel *, AS3_NN(FlxSound *, _t4), AS3_NN(FlxSound *, _t4)->_channel, Sound_play((Sound *)self->_sound, self->_position, 0, self->_transform));
 		if (self->_channel == NULL) {
 			self->active = false;
 		}
@@ -365,8 +373,9 @@ void FlxSound_destroy(FlxSound *self)
 
 void FlxSound_updateTransform(FlxSound *self)
 {
+	SoundTransform *_t1;
 	AS3_SELF(self);
-	AS3_NN(SoundTransform *, self->_transform)->volume = (((FlxG_getMuteValue() * FlxG_get_volume()) * self->_volume) * self->_volumeAdjust);
+	_t1 = self->_transform, AS3_NN(SoundTransform *, _t1)->volume = (((FlxG_getMuteValue() * FlxG_get_volume()) * self->_volume) * self->_volumeAdjust);
 	if (self->_channel != NULL) {
 		SoundChannel_set_soundTransform(self->_channel, self->_transform);
 	}

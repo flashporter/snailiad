@@ -74,9 +74,11 @@ EndingGroup *EndingGroup_new(int32_t param1)
 
 void EndingGroup_ctor(EndingGroup *self, int32_t param1)
 {
+	EndingGroup *_t1;
+	EndingGroup *_t2;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(EndingPicture *, self, self->picture, EndingPicture_new(param1));
-	AS3_STORE_FIELD(EndingBg *, self, self->bg, EndingBg_new());
+	_t1 = self, AS3_STORE_FIELD(EndingPicture *, AS3_NN(EndingGroup *, _t1), AS3_NN(EndingGroup *, _t1)->picture, EndingPicture_new(param1));
+	_t2 = self, AS3_STORE_FIELD(EndingBg *, AS3_NN(EndingGroup *, _t2), AS3_NN(EndingGroup *, _t2)->bg, EndingBg_new());
 	EndingGroup_updatePositions((EndingGroup *)self);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg, false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->picture, false);

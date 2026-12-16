@@ -138,45 +138,67 @@ void MiniMap_ctor(MiniMap *self)
 	int32_t _loc2_ = 0;
 	FlxSprite *_loc3_ = NULL;
 	int32_t _loc4_ = 0;
-	As3List *_t1;
-	int32_t _t2;
-	As3List *_t3;
-	As3List *_t4;
-	int32_t _t5;
-	As3List *_t6;
+	MiniMap *_t1;
+	MiniMap *_t2;
+	MiniMap *_t3;
+	MiniMap *_t4;
+	As3List *_t5;
+	int32_t _t6;
 	As3List *_t7;
-	int32_t _t8;
+	MiniMap *_t8;
 	As3List *_t9;
-	As3List *_t10;
-	int32_t _t11;
-	As3List *_t12;
-	const char *_t13;
-	As3List *_t14;
-	int32_t _t15;
-	As3List *_t16;
-	const char *_t17;
+	int32_t _t10;
+	As3List *_t11;
+	MiniMap *_t12;
+	As3List *_t13;
+	int32_t _t14;
+	As3List *_t15;
+	MiniMap *_t16;
+	As3List *_t17;
 	int32_t _t18;
-	int32_t _t19;
-	int32_t _t20;
-	int32_t _t21;
+	As3List *_t19;
+	FlxSprite *_t20;
+	FlxSprite *_t21;
+	FlxPoint *_t22;
+	const char *_t23;
+	MiniMap *_t24;
+	As3List *_t25;
+	int32_t _t26;
+	As3List *_t27;
+	FlxSprite *_t28;
+	FlxSprite *_t29;
+	FlxPoint *_t30;
+	const char *_t31;
+	MiniMap *_t32;
+	FlxSprite *_t33;
+	int32_t _t34;
+	int32_t _t35;
+	FlxSprite *_t36;
+	int32_t _t37;
+	int32_t _t38;
+	FlxPoint *_t39;
+	MiniMap *_t40;
+	FlxPoint *_t41;
+	MiniMap *_t42;
+	FlxPoint *_t43;
 	self->subOfsY = self->DEFAULT_OFS_Y;
 	_loc1_ = 0;
 	_loc2_ = 0;
 	_loc3_ = NULL;
 	_loc4_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(Subscreen *, self, self->subscreen, Subscreen_new());
+	_t1 = self, AS3_STORE_FIELD(Subscreen *, AS3_NN(MiniMap *, _t1), AS3_NN(MiniMap *, _t1)->subscreen, Subscreen_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->subscreen, false);
 	Subscreen_hide((Subscreen *)self->subscreen);
-	AS3_STORE_FIELD(SkillText *, self, self->skillText, SkillText_new());
+	_t2 = self, AS3_STORE_FIELD(SkillText *, AS3_NN(MiniMap *, _t2), AS3_NN(MiniMap *, _t2)->skillText, SkillText_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->skillText, false);
-	AS3_STORE_FIELD(MapRate *, self, self->mapRate, MapRate_new());
+	_t3 = self, AS3_STORE_FIELD(MapRate *, AS3_NN(MiniMap *, _t3), AS3_NN(MiniMap *, _t3)->mapRate, MapRate_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->mapRate, false);
 	AS3_NN(MapRate *, self->mapRate)->visible = false;
-	AS3_STORE_FIELD(As3List *, self, self->_map, List_new());
+	_t4 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MiniMap *, _t4), AS3_NN(MiniMap *, _t4)->_map, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < MiniMap_SIZE_Y) {
-		_t1 = self->_map, _t2 = _loc1_, _t3 = List_new(), List_set(_t1, _t2, any_obj(_t3));
+		_t5 = self->_map, _t6 = _loc1_, _t7 = List_new(), List_set(_t5, _t6, any_obj(_t7));
 		_loc2_ = 0;
 		while (_loc2_ < MiniMap_SIZE_X) {
 			dyn_index_set_in(&MiniMap_class, List_get(self->_map, _loc1_), any_num(_loc2_), any_num((-1)));
@@ -184,10 +206,10 @@ void MiniMap_ctor(MiniMap *self)
 		}
 		_loc1_++;
 	}
-	AS3_STORE_FIELD(As3List *, self, self->_known, List_new());
+	_t8 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MiniMap *, _t8), AS3_NN(MiniMap *, _t8)->_known, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < MiniMap_SIZE_Y) {
-		_t4 = self->_known, _t5 = _loc1_, _t6 = List_new(), List_set(_t4, _t5, any_obj(_t6));
+		_t9 = self->_known, _t10 = _loc1_, _t11 = List_new(), List_set(_t9, _t10, any_obj(_t11));
 		_loc2_ = 0;
 		while (_loc2_ < MiniMap_SIZE_X) {
 			dyn_index_set_in(&MiniMap_class, List_get(self->_known, _loc1_), any_num(_loc2_), any_bool(false));
@@ -195,10 +217,10 @@ void MiniMap_ctor(MiniMap *self)
 		}
 		_loc1_++;
 	}
-	AS3_STORE_FIELD(As3List *, self, self->_special, List_new());
+	_t12 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MiniMap *, _t12), AS3_NN(MiniMap *, _t12)->_special, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < MiniMap_SIZE_Y) {
-		_t7 = self->_special, _t8 = _loc1_, _t9 = List_new(), List_set(_t7, _t8, any_obj(_t9));
+		_t13 = self->_special, _t14 = _loc1_, _t15 = List_new(), List_set(_t13, _t14, any_obj(_t15));
 		_loc2_ = 0;
 		while (_loc2_ < MiniMap_SIZE_X) {
 			dyn_index_set_in(&MiniMap_class, List_get(self->_special, _loc1_), any_num(_loc2_), any_num(self->SPECIAL_NONE));
@@ -206,25 +228,25 @@ void MiniMap_ctor(MiniMap *self)
 		}
 		_loc1_++;
 	}
-	AS3_STORE_FIELD(As3List *, self, self->_display, List_new());
+	_t16 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MiniMap *, _t16), AS3_NN(MiniMap *, _t16)->_display, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < MiniMap_MAX_MAP_ROWS) {
-		_t10 = self->_display, _t11 = _loc1_, _t12 = List_new(), List_set(_t10, _t11, any_obj(_t12));
+		_t17 = self->_display, _t18 = _loc1_, _t19 = List_new(), List_set(_t17, _t18, any_obj(_t19));
 		_loc2_ = 0;
 		while (_loc2_ < MiniMap_MAX_MAP_COLS) {
 			_loc3_ = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)_loc3_, (*((Art_inited ? (void)0 : Art_static_init()), &Art_MiniMapSheet_)), false, false, AS3_UINT(MiniMap_TILE_WIDTH), AS3_UINT(MiniMap_TILE_HEIGHT), false);
-			AS3_NN(FlxSprite *, _loc3_)->x = (MiniMap_getXPos((MiniMap *)self) + ((Number)_loc2_ * MiniMap_TILE_WIDTH));
-			AS3_NN(FlxSprite *, _loc3_)->y = (MiniMap_getYPos((MiniMap *)self) + ((Number)_loc1_ * MiniMap_TILE_HEIGHT));
+			_t20 = _loc3_, AS3_NN(FlxSprite *, _t20)->x = (MiniMap_getXPos((MiniMap *)self) + ((Number)_loc2_ * MiniMap_TILE_WIDTH));
+			_t21 = _loc3_, AS3_NN(FlxSprite *, _t21)->y = (MiniMap_getYPos((MiniMap *)self) + ((Number)_loc1_ * MiniMap_TILE_HEIGHT));
 			AS3_NN(FlxSprite *, _loc3_)->exists = true;
 			V_FlxObject_set_solid(_loc3_, false);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc3_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc3_)->scrollFactor)->y = 0);
+			_t22 = AS3_NN(FlxSprite *, _loc3_)->scrollFactor, AS3_NN(FlxPoint *, _t22)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc3_)->scrollFactor)->y = 0);
 			AS3_NN(FlxSprite *, _loc3_)->active = false;
 			FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc3_, false);
 			dyn_index_set_in(&MiniMap_class, List_get(self->_display, _loc1_), any_num(_loc2_), any_obj(_loc3_));
 			_loc4_ = 0;
 			while (_loc4_ < 240) {
-				_t13 = as3_num_toString(_loc4_, 10), FlxSprite_addAnimation((FlxSprite *)_loc3_, _t13, LIST(any_num(_loc4_)), 0, true);
+				_t23 = as3_num_toString(_loc4_, 10), FlxSprite_addAnimation((FlxSprite *)_loc3_, _t23, LIST(any_num(_loc4_)), 0, true);
 				FlxSprite_play((FlxSprite *)_loc3_, MiniMap_BLANK_TILE, false);
 				_loc4_++;
 			}
@@ -232,25 +254,25 @@ void MiniMap_ctor(MiniMap *self)
 		}
 		_loc1_++;
 	}
-	AS3_STORE_FIELD(As3List *, self, self->_specialDisplay, List_new());
+	_t24 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MiniMap *, _t24), AS3_NN(MiniMap *, _t24)->_specialDisplay, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < MiniMap_MAX_MAP_ROWS) {
-		_t14 = self->_specialDisplay, _t15 = _loc1_, _t16 = List_new(), List_set(_t14, _t15, any_obj(_t16));
+		_t25 = self->_specialDisplay, _t26 = _loc1_, _t27 = List_new(), List_set(_t25, _t26, any_obj(_t27));
 		_loc2_ = 0;
 		while (_loc2_ < MiniMap_MAX_MAP_COLS) {
 			_loc3_ = FlxSprite_new(0, 0, NULL);
 			FlxSprite_loadGraphic((FlxSprite *)_loc3_, (*((Art_inited ? (void)0 : Art_static_init()), &Art_MiniMapSpecialSheet_)), false, false, AS3_UINT(MiniMap_TILE_WIDTH), AS3_UINT(MiniMap_TILE_HEIGHT), false);
-			AS3_NN(FlxSprite *, _loc3_)->x = (MiniMap_getXPos((MiniMap *)self) + ((Number)_loc2_ * MiniMap_TILE_WIDTH));
-			AS3_NN(FlxSprite *, _loc3_)->y = (MiniMap_getYPos((MiniMap *)self) + ((Number)_loc1_ * MiniMap_TILE_HEIGHT));
+			_t28 = _loc3_, AS3_NN(FlxSprite *, _t28)->x = (MiniMap_getXPos((MiniMap *)self) + ((Number)_loc2_ * MiniMap_TILE_WIDTH));
+			_t29 = _loc3_, AS3_NN(FlxSprite *, _t29)->y = (MiniMap_getYPos((MiniMap *)self) + ((Number)_loc1_ * MiniMap_TILE_HEIGHT));
 			AS3_NN(FlxSprite *, _loc3_)->exists = true;
 			V_FlxObject_set_solid(_loc3_, false);
-			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc3_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc3_)->scrollFactor)->y = 0);
+			_t30 = AS3_NN(FlxSprite *, _loc3_)->scrollFactor, AS3_NN(FlxPoint *, _t30)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc3_)->scrollFactor)->y = 0);
 			AS3_NN(FlxSprite *, _loc3_)->active = false;
 			FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc3_, false);
 			dyn_index_set_in(&MiniMap_class, List_get(self->_specialDisplay, _loc1_), any_num(_loc2_), any_obj(_loc3_));
 			_loc4_ = 0;
 			while (_loc4_ < 5) {
-				_t17 = as3_num_toString(_loc4_, 10), FlxSprite_addAnimation((FlxSprite *)_loc3_, _t17, LIST(any_num(_loc4_)), 0, true);
+				_t31 = as3_num_toString(_loc4_, 10), FlxSprite_addAnimation((FlxSprite *)_loc3_, _t31, LIST(any_num(_loc4_)), 0, true);
 				FlxSprite_play((FlxSprite *)_loc3_, "0", false);
 				_loc4_++;
 			}
@@ -258,35 +280,35 @@ void MiniMap_ctor(MiniMap *self)
 		}
 		_loc1_++;
 	}
-	AS3_STORE_FIELD(FlxSprite *, self, self->_center, FlxSprite_new(0, 0, NULL));
+	_t32 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(MiniMap *, _t32), AS3_NN(MiniMap *, _t32)->_center, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->_center, (*((Art_inited ? (void)0 : Art_static_init()), &Art_MiniMapCenter_)), true, false, AS3_UINT(MiniMap_TILE_WIDTH), AS3_UINT(MiniMap_TILE_HEIGHT), false);
-	AS3_NN(FlxSprite *, self->_center)->x = (_t18 = MiniMap_getXPos((MiniMap *)self), (_t18 + (_t19 = MiniMap_TILE_WIDTH, ((Number)_t19 * (MiniMap_getCenterCol((MiniMap *)self))))));
-	AS3_NN(FlxSprite *, self->_center)->y = ((_t20 = MiniMap_getYPos((MiniMap *)self), (_t20 + (_t21 = MiniMap_TILE_HEIGHT, ((Number)_t21 * (MiniMap_getCenterRow((MiniMap *)self)))))) + self->subOfsY);
+	_t33 = self->_center, AS3_NN(FlxSprite *, _t33)->x = (_t34 = MiniMap_getXPos((MiniMap *)self), (_t34 + (_t35 = MiniMap_TILE_WIDTH, ((Number)_t35 * (MiniMap_getCenterCol((MiniMap *)self))))));
+	_t36 = self->_center, AS3_NN(FlxSprite *, _t36)->y = ((_t37 = MiniMap_getYPos((MiniMap *)self), (_t37 + (_t38 = MiniMap_TILE_HEIGHT, ((Number)_t38 * (MiniMap_getCenterRow((MiniMap *)self)))))) + self->subOfsY);
 	FlxSprite_addAnimation((FlxSprite *)self->_center, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(2), any_num(1), any_num(0)), 4, true);
 	FlxSprite_addAnimation((FlxSprite *)self->_center, "special", LIST(any_num(4), any_num(4), any_num(5), any_num(5)), 4, true);
 	FlxSprite_play((FlxSprite *)self->_center, "normal", false);
 	AS3_NN(FlxSprite *, self->_center)->exists = true;
 	V_FlxObject_set_solid(self->_center, false);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_center)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_center)->scrollFactor)->y = 0);
+	_t39 = AS3_NN(FlxSprite *, self->_center)->scrollFactor, AS3_NN(FlxPoint *, _t39)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_center)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_center, false);
-	AS3_STORE_FIELD(FlxText *, self, self->tabText, FlxText_new(0, 0, (uint32_t)(((int64_t)FlxG_width - 4)), NULL, true));
+	_t40 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(MiniMap *, _t40), AS3_NN(MiniMap *, _t40)->tabText, FlxText_new(0, 0, (uint32_t)(((int64_t)FlxG_width - 4)), NULL, true));
 	FlxText_set_font(self->tabText, Fonts_normal);
 	FlxText_set_size(self->tabText, 10);
 	V_FlxSprite_set_color(self->tabText, 16777215);
 	FlxText_set_shadow(self->tabText, 1);
 	AS3_NN(FlxText *, self->tabText)->x = (Number)(((int64_t)((int64_t)((int64_t)FlxG_width - MiniMap_MARGIN) - (FlxText_get_realWidth(self->tabText))) - MiniMap_TABSPRITE_MARGIN));
 	AS3_NN(FlxText *, self->tabText)->y = (((MiniMap_MARGIN + ((Number)MiniMap_TILE_HEIGHT * MiniMap_DEFAULT_MAP_ROWS)) - FlxText_get_realHeight(self->tabText)) - MiniMap_TABSPRITE_MARGIN);
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->tabText)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->tabText)->scrollFactor)->y = 0);
+	_t41 = AS3_NN(FlxText *, self->tabText)->scrollFactor, AS3_NN(FlxPoint *, _t41)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->tabText)->scrollFactor)->y = 0);
 	FlxText_setShadowDistance((FlxText *)self->tabText, 1);
 	AS3_NN(FlxText *, self->tabText)->visible = true;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->tabText, false);
-	AS3_STORE_FIELD(FlxText *, self, self->totalKnownText, FlxText_new(0, 0, (uint32_t)(((int64_t)FlxG_width - 4)), NULL, true));
+	_t42 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(MiniMap *, _t42), AS3_NN(MiniMap *, _t42)->totalKnownText, FlxText_new(0, 0, (uint32_t)(((int64_t)FlxG_width - 4)), NULL, true));
 	FlxText_set_font(self->totalKnownText, Fonts_normal);
 	FlxText_set_size(self->totalKnownText, 10);
 	V_FlxSprite_set_color(self->totalKnownText, 16777215);
 	FlxText_set_shadow(self->totalKnownText, 1);
 	FlxText_set_alignment(self->totalKnownText, "right");
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->totalKnownText)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->totalKnownText)->scrollFactor)->y = 0);
+	_t43 = AS3_NN(FlxText *, self->totalKnownText)->scrollFactor, AS3_NN(FlxPoint *, _t43)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->totalKnownText)->scrollFactor)->y = 0);
 	FlxText_setShadowDistance((FlxText *)self->totalKnownText, 1);
 	AS3_NN(FlxText *, self->totalKnownText)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->totalKnownText, false);
@@ -555,12 +577,14 @@ void MiniMap_setKnown(MiniMap *self, int32_t param1, int32_t param2, bool param3
 {
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
+	FlxText *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	_loc4_ = AS3_INT(((Number)((Number)param1 / 16) / MiniMap_ROOM_WIDTH));
 	_loc5_ = AS3_INT(((Number)((Number)param2 / 16) / MiniMap_ROOM_HEIGHT));
 	if (((((_loc4_ != 0) || (_loc5_ != 0))) && !(any_to_bool(dyn_index_in(&MiniMap_class, List_get(self->_known, _loc5_), any_num(_loc4_))))) && (any_to_num(dyn_index_in(&MiniMap_class, List_get(self->_map, _loc5_), any_num(_loc4_))) >= 0)) {
 		++self->_totalKnown;
-		FlxText_set_text(self->totalKnownText, AS3_CAT(as3_num_toString(self->_totalKnown, 10), NativeText_lang("MiniMap.setKnown#1", " ROOMS")));
+		_t1 = self->totalKnownText, FlxText_set_text(_t1, (_t2 = AS3_CAT(as3_num_toString(self->_totalKnown, 10), NativeText_lang("MiniMap.setKnown#1", " ROOMS"))));
 		MapRate_setRate((MapRate *)self->mapRate, ((Number)self->_totalKnown / MiniMap_MAX_KNOWN));
 		if ((((int64_t)(AS3_NN(As3List *, self->knownList)->length) == (int64_t)0) || !any_eq(dyn_get_site(&_dx15, &MiniMap_class, List_get(self->knownList, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->knownList)->length) - 1))), "x"), any_num(param1))) || !any_eq(dyn_get_site(&_dx16, &MiniMap_class, List_get(self->knownList, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->knownList)->length) - 1))), "y"), any_num(param2))) {
 			List_push(AS3_NN(As3List *, self->knownList), any_obj(FlxPoint_new(param1, param2)));
@@ -614,22 +638,23 @@ void MiniMap_loadAll(MiniMap *self)
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
-	uint32_t _i1;
-	As3List *_l1;
+	MiniMap *_t1;
+	uint32_t _i2;
+	As3List *_l2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	_loc3_ = 0;
 	_loc4_ = 0;
 	_loc5_ = 0;
-	AS3_STORE_FIELD(As3List *, self, self->knownList, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MiniMap *, _t1), AS3_NN(MiniMap *, _t1)->knownList, List_new());
 	if (!(any_to_bool(AS3_NN(SaveData *, PlayState_saveData)->data))) {
 		return;
 	}
-	for (_l1 = XmlList_child(Xml_child(AS3_NN(SaveData *, PlayState_saveData)->xml, "mapData"), "k"), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	for (_l2 = XmlList_child(Xml_child(AS3_NN(SaveData *, PlayState_saveData)->xml, "mapData"), "k"), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc1_ = any_to_xml(List_get(_l1, _i1));
+		_loc1_ = any_to_xml(List_get(_l2, _i2));
 		_loc2_ = AS3_INT(as3_str_num(Xml_attr(_loc1_, "x")));
 		_loc3_ = AS3_INT(as3_str_num(Xml_attr(_loc1_, "y")));
 		_loc4_ = AS3_INT(as3_str_num(Xml_attr(_loc1_, "i")));

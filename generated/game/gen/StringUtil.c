@@ -106,14 +106,14 @@ const char *StringUtil_substitute(const char *param1, As3List *rest)
 	}
 	_loc3_ = AS3_NN(As3List *, rest)->length;
 	if (((int64_t)_loc3_ == (int64_t)1) && as3_is(any_to_inst(List_get(rest, 0)), &As3List_class)) {
-		_loc4_ = ((As3List *)List_getObj(rest, 0));
+		_loc4_ = (As3List *)as3_as(any_to_inst(List_get(rest, 0)), &As3List_class);
 		_loc3_ = AS3_NN(As3List *, _loc4_)->length;
 	} else {
 		_loc4_ = rest;
 	}
 	_loc5_ = 0;
 	while ((int64_t)_loc5_ < (int64_t)_loc3_) {
-		param1 = (_t1 = param1, _t2 = RegExp_new(any_str(AS3_CAT("\\{", as3_num_str(_loc5_), "\\}")), "g"), ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(_t1, _t2, List_get(_loc4_, _loc5_))));
+		param1 = (_t1 = param1, _t2 = RegExp_new(any_str(AS3_CAT("\\{", as3_num_str(_loc5_), "\\}")), any_str("g")), RegExp_stringReplace(_t1, _t2, List_get(_loc4_, _loc5_)));
 		_loc5_++;
 	}
 	return param1;

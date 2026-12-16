@@ -96,6 +96,7 @@ void EndingCredits_ctor(EndingCredits *self)
 	int32_t _t16;
 	int32_t _t17;
 	int32_t _t18;
+	EndingCredits *_t19;
 	self->createY = (Number)(((int64_t)FlxG_height + 4));
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	_t1 = EndingEnemy_TYPE_NONE, EndingCredits_addEnemy((EndingCredits *)self, 0, _t1, NativeText_lang("EndingCredits.EndingCredits#1", "CREDITS"));
@@ -186,7 +187,7 @@ void EndingCredits_ctor(EndingCredits *self)
 	self->createY += 70;
 	_t18 = EndingEnemy_TYPE_NONE, EndingCredits_addEnemy((EndingCredits *)self, 0, _t18, NativeText_lang("EndingCredits.EndingCredits#68", AS3_CAT("AND YOU\n\n\n", "BECAUSE SERIOUSLY, WHY NOT\n\n\n", "ALL THE OTHER GAMES\n", "PUT \"AND YOU\" IN THE CREDITS\n", "SO I FIGURE, \"AND YOU\" MUST BE\n", "SOMEONE PRETTY COOL\n\n\n", "THANKS, AND YOU!!")));
 	self->createY += 40;
-	AS3_STORE_FIELD(FlxObject *, self, self->_theEnd, EndingCredits_addEnemy((EndingCredits *)self, 0, EndingEnemy_TYPE_THE_END, ""));
+	_t19 = self, AS3_STORE_FIELD(FlxObject *, AS3_NN(EndingCredits *, _t19), AS3_NN(EndingCredits *, _t19)->_theEnd, EndingCredits_addEnemy((EndingCredits *)self, 0, EndingEnemy_TYPE_THE_END, ""));
 }
 
 void EndingCredits_destroy(EndingCredits *self)
@@ -200,6 +201,7 @@ FlxObject *EndingCredits_addEnemy(EndingCredits *self, int32_t param1, int32_t p
 {
 	EndingEnemy *_loc4_ = NULL;
 	FlxText *_loc5_ = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc4_ = NULL;
 	_loc5_ = NULL;
@@ -219,7 +221,7 @@ FlxObject *EndingCredits_addEnemy(EndingCredits *self, int32_t param1, int32_t p
 	FlxText_set_outlineColor(_loc5_, 4278190080u);
 	FlxText_set_alignment(_loc5_, "center");
 	FlxText_set_text(_loc5_, param3);
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->y = 0);
+	_t1 = AS3_NN(FlxText *, _loc5_)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->y = 0);
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->velocity)->y = EndingCredits_VELOCITY_Y;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc5_, false);
 	self->createY += FlxText_get_realHeight(_loc5_);

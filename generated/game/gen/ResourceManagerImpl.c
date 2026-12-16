@@ -220,12 +220,14 @@ void ResourceManagerImpl_processInfo(ResourceManagerImpl *self, Any param1)
 	const char *_loc3_ = NULL;
 	ApplicationDomain *_loc4_ = NULL;
 	As3List *_loc5_ = NULL;
+	ResourceManagerImpl *_t1;
+	As3List *_t2;
 	AS3_SELF(self);
 	_loc2_ = ((As3List *)any_to_obj(dyn_index_in(&ResourceManagerImpl_class, param1, any_str("compiledLocales"))));
 	ResourceBundle_locale_static = any_coerce_str((((_loc2_ != NULL) && ((int64_t)(AS3_NN(As3List *, _loc2_)->length) > (int64_t)0)) ? List_get(_loc2_, 0) : any_str("en_US")));
 	_loc3_ = any_coerce_str(dyn_index_in(&ResourceManagerImpl_class, SystemManagerGlobals_parameters, any_str("localeChain")));
 	if ((_loc3_ != NULL) && !as3_streq(_loc3_, "")) {
-		ResourceManagerImpl_set_localeChain(self, as3_str_split(AS3_NN(const char *, _loc3_), ",", 0x7fffffff));
+		_t1 = self, ResourceManagerImpl_set_localeChain(_t1, (_t2 = as3_str_split(AS3_NN(const char *, _loc3_), ",", 0x7fffffff)));
 	}
 	_loc4_ = AS3_ANY_TO(ApplicationDomain *, dyn_index_in(&ResourceManagerImpl_class, param1, any_str("currentDomain")), &ApplicationDomain_class);
 	_loc5_ = ((As3List *)any_to_obj(dyn_index_in(&ResourceManagerImpl_class, param1, any_str("compiledResourceBundleNames"))));
@@ -237,10 +239,12 @@ void ResourceManagerImpl_processInfo(ResourceManagerImpl *self, Any param1)
 
 void ResourceManagerImpl_initializeLocaleChain(ResourceManagerImpl *self, As3List *param1)
 {
-	As3List *_t1;
+	ResourceManagerImpl *_t1;
 	As3List *_t2;
+	As3List *_t3;
+	As3List *_t4;
 	AS3_SELF(self);
-	ResourceManagerImpl_set_localeChain(self, (_t1 = param1, _t2 = ResourceManagerImpl_getSystemPreferredLocales((ResourceManagerImpl *)self), LocaleSorter_sortLocalesByPreference(_t1, _t2, NULL, true)));
+	_t1 = self, ResourceManagerImpl_set_localeChain(_t1, (_t4 = (_t2 = param1, _t3 = ResourceManagerImpl_getSystemPreferredLocales((ResourceManagerImpl *)self), LocaleSorter_sortLocalesByPreference(_t2, _t3, NULL, true))));
 }
 
 void *ResourceManagerImpl_loadResourceModule(ResourceManagerImpl *self, const char *param1, bool param2, ApplicationDomain *param3, SecurityDomain *param4)
@@ -562,13 +566,14 @@ const void *ResourceManagerImpl_getClass(ResourceManagerImpl *self, const char *
 {
 	void *_loc4_ = NULL;
 	Any _loc5_ = ANY_UNDEF;
+	Any _t1;
 	AS3_SELF(self);
 	_loc4_ = ResourceManagerImpl_findBundle((ResourceManagerImpl *)self, param1, param2, param3);
 	if (!(_loc4_ != NULL)) {
 		return NULL;
 	}
 	_loc5_ = dyn_index_in(&ResourceManagerImpl_class, V_IResourceBundle_get_content(_loc4_), any_str(param2));
-	return any_to_classref(_loc5_);
+	return ((_t1 = _loc5_), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL);
 	return NULL;
 }
 
@@ -625,8 +630,10 @@ void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
-	uint32_t _i2;
-	As3List *_l2;
+	const char *_t2;
+	const char *_t3;
+	uint32_t _i4;
+	As3List *_l4;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NULL;
@@ -634,9 +641,9 @@ void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = AS3_ITEM_TO(ResourceBundle *, List_get(_l1, _i1), List_getObj(_l1, _i1), &ResourceBundle_class);
-		As3_traceOn ? as3_trace(AS3_CAT(ResourceBundle_get_locale(_loc2_), " ", ResourceBundle_get_bundleName(_loc2_))) : (void)0;
-		for (_l2 = any_keys(ResourceBundle_get_content(_loc2_)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
-			_loc3_ = any_coerce_str(List_get(_l2, _i2));
+		_t2 = ResourceBundle_get_locale(_loc2_), _t3 = ResourceBundle_get_bundleName(_loc2_), (As3_traceOn ? as3_trace(AS3_CAT(_t2, " ", _t3)) : (void)0);
+		for (_l4 = any_keys(ResourceBundle_get_content(_loc2_)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+			_loc3_ = any_coerce_str(List_get(_l4, _i4));
 		}
 	}
 }

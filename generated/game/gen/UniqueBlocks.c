@@ -23,8 +23,9 @@ UniqueBlocks *UniqueBlocks_new(void)
 
 void UniqueBlocks_ctor(UniqueBlocks *self)
 {
+	UniqueBlocks *_t1;
 	/* super() */ (void)0;
-	AS3_STORE_FIELD(As3List *, self, self->blocks, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(UniqueBlocks *, _t1), AS3_NN(UniqueBlocks *, _t1)->blocks, List_new());
 }
 
 void UniqueBlocks_destroy(UniqueBlocks *self)
@@ -74,20 +75,21 @@ void UniqueBlocks_loadAll(UniqueBlocks *self)
 	As3Xml *_loc1_ = NULL;
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
-	uint32_t _i1;
-	As3List *_l1;
+	UniqueBlocks *_t1;
+	uint32_t _i2;
+	As3List *_l2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	_loc3_ = 0;
-	AS3_STORE_FIELD(As3List *, self, self->blocks, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(UniqueBlocks *, _t1), AS3_NN(UniqueBlocks *, _t1)->blocks, List_new());
 	if (!(any_to_bool(AS3_NN(SaveData *, PlayState_saveData)->data))) {
 		return;
 	}
-	for (_l1 = XmlList_child(Xml_child(AS3_NN(SaveData *, PlayState_saveData)->xml, "uniqueBlocks"), "b"), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	for (_l2 = XmlList_child(Xml_child(AS3_NN(SaveData *, PlayState_saveData)->xml, "uniqueBlocks"), "b"), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc1_ = any_to_xml(List_get(_l1, _i1));
+		_loc1_ = any_to_xml(List_get(_l2, _i2));
 		_loc2_ = AS3_INT(as3_str_num(Xml_attr(_loc1_, "x")));
 		_loc3_ = AS3_INT(as3_str_num(Xml_attr(_loc1_, "y")));
 		List_push(AS3_NN(As3List *, self->blocks), any_obj(FlxPoint_new(_loc2_, _loc3_)));

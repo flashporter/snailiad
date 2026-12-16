@@ -92,6 +92,8 @@ Star *Star_new(void)
 
 void Star_ctor(Star *self)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Star_)), true, true, AS3_UINT(Star_IMG_WIDTH), AS3_UINT(Star_IMG_HEIGHT), false);
 	self->width = Star_IMG_WIDTH;
@@ -100,8 +102,8 @@ void Star_ctor(Star *self)
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->x = (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_width);
 	self->y = (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_height);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
-	AS3_NN(FlxPoint *, self->velocity)->x = (((-((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN))) * 100) - 10);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (((-((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN))) * 100) - 10);
 }
 
 void Star_update(Star *self)

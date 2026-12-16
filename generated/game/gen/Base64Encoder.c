@@ -54,7 +54,7 @@ const char *Base64Encoder_drain(Base64Encoder *self)
 	_loc1_ = "";
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_buffers)->length) {
-		_loc3_ = ((As3List *)List_getObj(self->_buffers, (int32_t)(_loc2_)));
+		_loc3_ = (As3List *)as3_as(any_to_inst(List_get(self->_buffers, (int32_t)(_loc2_))), &As3List_class);
 		_loc1_ = AS3_CAT(as3_str_add_any(_loc1_, dyn_callv_site(&_dx1, &Base64Encoder_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc3_)})));
 		_loc2_++;
 	}
@@ -172,7 +172,7 @@ void Base64Encoder_encodeBlock(Base64Encoder *self)
 	As3List *_loc1_ = NULL;
 	Number _t1;
 	AS3_SELF(self);
-	_loc1_ = ((As3List *)List_getObj(self->_buffers, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_buffers)->length) - 1))));
+	_loc1_ = (As3List *)as3_as(any_to_inst(List_get(self->_buffers, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_buffers)->length) - 1)))), &As3List_class);
 	if (AS3_NN(As3List *, _loc1_)->length >= Base64Encoder_MAX_BUFFER_SIZE) {
 		_loc1_ = List_new();
 		List_push(AS3_NN(As3List *, self->_buffers), any_obj(_loc1_));

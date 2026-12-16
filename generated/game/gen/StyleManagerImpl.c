@@ -133,8 +133,9 @@ void StyleManagerImpl_ctor(StyleManagerImpl *self, void *param1)
 {
 	Request *_loc2_ = NULL;
 	void *_loc3_ = NULL;
-	void *_t1;
+	StyleManagerImpl *_t1;
 	void *_t2;
+	void *_t3;
 	AS3_STORE_WB_ANY(self->inheritingTextFormatStyles, any_obj(Dict_of(7, "align", any_bool(true), "bold", any_bool(true), "color", any_bool(true), "font", any_bool(true), "indent", any_bool(true), "italic", any_bool(true), "size", any_bool(true))));
 	AS3_STORE_WB_ANY(self->sizeInvalidatingStyles, any_obj(Dict_of(68, "alignmentBaseline", any_bool(true), "baselineShift", any_bool(true), "blockProgression", any_bool(true), "borderStyle", any_bool(true), "borderThickness", any_bool(true), "breakOpportunity", any_bool(true), "cffHinting", any_bool(true), "columnCount", any_bool(true), "columnGap", any_bool(true), "columnWidth", any_bool(true), "digitCase", any_bool(true), "digitWidth", any_bool(true), "direction", any_bool(true), "dominantBaseline", any_bool(true), "firstBaselineOffset", any_bool(true), "fontAntiAliasType", any_bool(true), "fontFamily", any_bool(true), "fontGridFitType", any_bool(true), "fontLookup", any_bool(true), "fontSharpness", any_bool(true), "fontSize", any_bool(true), "fontStyle", any_bool(true), "fontThickness", any_bool(true), "fontWeight", any_bool(true), "headerHeight", any_bool(true), "horizontalAlign", any_bool(true), "horizontalGap", any_bool(true), "justificationRule", any_bool(true), "justificationStyle", any_bool(true), "kerning", any_bool(true), "leading", any_bool(true), "leadingModel", any_bool(true), "letterSpacing", any_bool(true), "ligatureLevel", any_bool(true), "lineBreak", any_bool(true), "lineHeight", any_bool(true), "lineThrough", any_bool(true), "locale", any_bool(true), "marginBottom", any_bool(true), "marginLeft", any_bool(true), "marginRight", any_bool(true), "marginTop", any_bool(true), "paddingBottom", any_bool(true), "paddingLeft", any_bool(true), "paddingRight", any_bool(true), "paddingTop", any_bool(true), "paragraphEndIndent", any_bool(true), "paragraphStartIndent", any_bool(true), "paragraphSpaceAfter", any_bool(true), "paragraphSpaceBefore", any_bool(true), "renderingMode", any_bool(true), "strokeWidth", any_bool(true), "tabHeight", any_bool(true), "tabWidth", any_bool(true), "tabStops", any_bool(true), "textAlign", any_bool(true), "textAlignLast", any_bool(true), "textDecoration", any_bool(true), "textIndent", any_bool(true), "textJustify", any_bool(true), "textRotation", any_bool(true), "tracking", any_bool(true), "trackingLeft", any_bool(true), "trackingRight", any_bool(true), "typographicCase", any_bool(true), "verticalAlign", any_bool(true), "verticalGap", any_bool(true), "whitespaceCollapse", any_bool(true))));
 	AS3_STORE_WB_ANY(self->parentSizeInvalidatingStyles, any_obj(Dict_of(7, "baseline", any_bool(true), "bottom", any_bool(true), "horizontalCenter", any_bool(true), "left", any_bool(true), "right", any_bool(true), "top", any_bool(true), "verticalCenter", any_bool(true))));
@@ -155,9 +156,9 @@ void StyleManagerImpl_ctor(StyleManagerImpl *self, void *param1)
 		V_EventDispatcher_dispatchEvent(((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), (Event *)_loc2_);
 		_loc3_ = (void *)as3_as_IFlexModuleFactory(any_to_inst(AS3_NN(Request *, _loc2_)->value));
 		if (_loc3_ != NULL) {
-			AS3_STORE_FIELD(void *, self, self->_parent, (void *)(_t1 = ((void *)any_to_obj(V_IFlexModuleFactory_getImplementation(_loc3_, "mx.styles::IStyleManager2"))), _t1 == NULL || as3_is_IStyleManager2(_t1) ? (IStyleManager2 *)_t1 : (IStyleManager2 *)as3_cast_fail(any_obj(_t1), "IStyleManager2")));
+			_t1 = self, AS3_STORE_FIELD(void *, AS3_NN(StyleManagerImpl *, _t1), AS3_NN(StyleManagerImpl *, _t1)->_parent, (void *)(_t2 = ((void *)any_to_obj(V_IFlexModuleFactory_getImplementation(_loc3_, "mx.styles::IStyleManager2"))), _t2 == NULL || as3_is_IStyleManager2(_t2) ? (IStyleManager2 *)_t2 : (IStyleManager2 *)as3_cast_fail(any_obj(_t2), "IStyleManager2")));
 			if (as3_is_IEventDispatcher(self->_parent)) {
-				V_IEventDispatcher_addEventListener((_t2 = self->_parent, _t2 == NULL || as3_is_IEventDispatcher(_t2) ? (IEventDispatcher *)_t2 : (IEventDispatcher *)as3_cast_fail(any_obj(_t2), "IEventDispatcher")), FlexChangeEvent_STYLE_MANAGER_CHANGE, any_fn(self, (void *)StyleManagerImpl_styleManagerChangeHandler), false, 0, true);
+				V_IEventDispatcher_addEventListener((_t3 = self->_parent, _t3 == NULL || as3_is_IEventDispatcher(_t3) ? (IEventDispatcher *)_t3 : (IEventDispatcher *)as3_cast_fail(any_obj(_t3), "IEventDispatcher")), FlexChangeEvent_STYLE_MANAGER_CHANGE, any_fn(self, (void *)StyleManagerImpl_styleManagerChangeHandler), false, 0, true);
 			}
 		}
 	}
@@ -292,12 +293,14 @@ void StyleManagerImpl_set_typeSelectorCache(StyleManagerImpl *self, Any param1)
 void StyleManagerImpl_initProtoChainRoots(StyleManagerImpl *self)
 {
 	CSSStyleDeclaration *_loc1_ = NULL;
+	StyleManagerImpl *_t1;
+	Any _t2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if (!(any_to_bool(StyleManagerImpl_get_stylesRoot(self)))) {
 		_loc1_ = StyleManagerImpl_getMergedStyleDeclaration((StyleManagerImpl *)self, "global");
 		if (_loc1_ != NULL) {
-			StyleManagerImpl_set_stylesRoot(self, V_CSSStyleDeclaration_addStyleToProtoChain(_loc1_, any_obj(Dict_new()), NULL, any_obj(NULL)));
+			_t1 = self, StyleManagerImpl_set_stylesRoot(_t1, (_t2 = V_CSSStyleDeclaration_addStyleToProtoChain(_loc1_, any_obj(Dict_new()), NULL, any_obj(NULL))));
 		}
 	}
 }
@@ -377,9 +380,9 @@ As3List *StyleManagerImpl_getStyleDeclarations(StyleManagerImpl *self, const cha
 		_loc2_ = V_IStyleManager2_getStyleDeclarations(StyleManagerImpl_get_parent(self), param1);
 	}
 	if (!(_loc2_ != NULL)) {
-		_loc2_ = ((As3List *)any_to_obj(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(param1))));
+		_loc2_ = (As3List *)as3_as(any_to_inst(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(param1))), &As3List_class);
 	} else {
-		_loc4_ = ((As3List *)any_to_obj(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(param1))));
+		_loc4_ = (As3List *)as3_as(any_to_inst(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(param1))), &As3List_class);
 		if (_loc4_ != NULL) {
 			_loc2_ = List_concat(AS3_NN(As3List *, _loc2_), any_obj(_loc4_));
 		}
@@ -466,7 +469,7 @@ void StyleManagerImpl_setStyleDeclaration(StyleManagerImpl *self, const char *pa
 		}
 	}
 	if (_loc4_ != NULL) {
-		_loc8_ = ((As3List *)any_to_obj(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(_loc4_))));
+		_loc8_ = (As3List *)as3_as(any_to_inst(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(_loc4_))), &As3List_class);
 		if (_loc8_ == NULL) {
 			_loc8_ = LIST(any_obj(param2));
 			dyn_index_set_in(&StyleManagerImpl_class, self->_subjects, any_str(_loc4_), any_obj(_loc8_));
@@ -512,7 +515,7 @@ void StyleManagerImpl_clearStyleDeclaration(StyleManagerImpl *self, const char *
 	}
 	dyn_delete(self->_selectors, any_str(param1));
 	if ((_loc3_ != NULL) && as3_str_truthy(CSSStyleDeclaration_get_subject(_loc3_))) {
-		_loc4_ = ((As3List *)any_to_obj(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(CSSStyleDeclaration_get_subject(_loc3_)))));
+		_loc4_ = (As3List *)as3_as(any_to_inst(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(CSSStyleDeclaration_get_subject(_loc3_)))), &As3List_class);
 		if (_loc4_ != NULL) {
 			_loc5_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1));
 			while (_loc5_ >= 0) {
@@ -714,11 +717,11 @@ uint32_t StyleManagerImpl_getColorName(StyleManagerImpl *self, Any param1)
 	if (any_is_str(param1)) {
 		if (as3_streq(any_to_str(dyn_callv_site(&_dx3, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(0)})), "#")) {
 			_loc2_ = as3_str_num(AS3_CAT("0x", any_to_str(dyn_callv_site(&_dx4, &StyleManagerImpl_class, param1, "slice", 1, (Any[]){any_num(1)}))));
-			return (isnan(_loc2_) ? StyleManager_NOT_A_COLOR : AS3_UINT(_loc2_));
+			return (isnan((Number)_loc2_) ? StyleManager_NOT_A_COLOR : AS3_UINT(_loc2_));
 		}
 		if (as3_streq(any_to_str(dyn_callv_site(&_dx5, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(1)})), "x") && as3_streq(any_to_str(dyn_callv_site(&_dx6, &StyleManagerImpl_class, param1, "charAt", 1, (Any[]){any_num(0)})), "0")) {
 			_loc2_ = any_to_num(param1);
-			return (isnan(_loc2_) ? StyleManager_NOT_A_COLOR : AS3_UINT(_loc2_));
+			return (isnan((Number)_loc2_) ? StyleManager_NOT_A_COLOR : AS3_UINT(_loc2_));
 		}
 		_loc3_ = (_t1 = self->colorNames, _t2 = dyn_callv_site(&_dx7, &StyleManagerImpl_class, param1, "toLowerCase", 0, NULL), dyn_index_in(&StyleManagerImpl_class, _t1, _t2));
 		if (any_strict_eq(_loc3_, ANY_UNDEF)) {
@@ -748,7 +751,7 @@ void StyleManagerImpl_getColorNames(StyleManagerImpl *self, As3List *param1)
 	_loc2_ = (int32_t)(AS3_NN(As3List *, param1)->length);
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		if (!any_is_null(List_get(param1, _loc3_)) && isnan(any_to_num(List_get(param1, _loc3_)))) {
+		if (!any_is_null(List_get(param1, _loc3_)) && isnan((Number)(any_to_num(List_get(param1, _loc3_))))) {
 			_loc4_ = StyleManagerImpl_getColorName((StyleManagerImpl *)self, List_get(param1, _loc3_));
 			if (_loc4_ != StyleManager_NOT_A_COLOR) {
 				List_set(param1, _loc3_, any_num(_loc4_));

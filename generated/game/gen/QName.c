@@ -11,25 +11,36 @@ const As3Class QName_class = {
 	.gcRefCount = 2,
 };
 
-QName *QName_new(Any a, Any b)
+QName *QName_new(As3List *args)
 {
 	QName *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &QName_class;
 	QName_fields((QName *)self);
-	QName_ctor(self, a, b);
+	QName_ctor(self, args);
 	return self;
 }
 
-void QName_ctor(QName *self, Any a, Any b)
+/* new QName(name) and new QName(uri, name) are told apart by the count, not by an undefined name: new */
+/* QName("u", undefined) is the URI "u" and the name "" (E4X 13.3.2), not the name "u" (audit NK7) */
+void QName_ctor(QName *self, As3List *args)
 {
+	Any a = ANY_UNDEF;
+	Any b = ANY_UNDEF;
+	Any n = ANY_UNDEF;
 	QName *q = NULL;
-	if (any_strict_eq(b, ANY_UNDEF)) {
-		q = AS3_AS(any_to_inst(a), QName);
-		AS3_STORE_FIELD(const char *, self, self->uri, ((q != NULL) ? AS3_NN(QName *, q)->uri : ""));
-		AS3_STORE_FIELD(const char *, self, self->localName, ((q != NULL) ? AS3_NN(QName *, q)->localName : ((any_is_null(a) ? "" : any_String(a)))));
+	a = (((int64_t)(AS3_NN(As3List *, args)->length) > (int64_t)0) ? List_get(args, 0) : ANY_UNDEF);
+	b = (((int64_t)(AS3_NN(As3List *, args)->length) > (int64_t)1) ? List_get(args, 1) : ANY_UNDEF);
+	if (((int64_t)(AS3_NN(As3List *, args)->length) < (int64_t)2) || any_strict_eq(a, ANY_UNDEF)) {
+		/* the name alone, or with an undefined URI (avmplus QNameClass::construct: "ns undefined same as */
+		/* unspecified"): a QName is copied, undefined is "", null is "null", "*" is any name in any namespace */
+		n = (((int64_t)(AS3_NN(As3List *, args)->length) < (int64_t)2) ? a : b);
+		q = AS3_AS(any_to_inst(n), QName);
+		AS3_STORE_FIELD(const char *, self, self->localName, ((q != NULL) ? AS3_NN(QName *, q)->localName : (any_strict_eq(n, ANY_UNDEF) ? "" : any_String(n))));
+		AS3_STORE_FIELD(const char *, self, self->uri, ((q != NULL) ? AS3_NN(QName *, q)->uri : (as3_streq(self->localName, "*") ? NULL : "")));
 	} else {
-		AS3_STORE_FIELD(const char *, self, self->uri, (any_is_null(a) ? NULL : any_String((as3_is(any_to_inst(a), &QName_class) ? any_str(AS3_NN(QName *, ((QName *)any_cast(a, &QName_class)))->uri) : a))));
-		AS3_STORE_FIELD(const char *, self, self->localName, (as3_is(any_to_inst(b), &QName_class) ? AS3_NN(QName *, ((QName *)any_cast(b, &QName_class)))->localName : any_String(b)));
+		AS3_STORE_FIELD(const char *, self, self->localName, (as3_is(any_to_inst(b), &QName_class) ? AS3_NN(QName *, ((QName *)any_cast(b, &QName_class)))->localName : (any_strict_eq(b, ANY_UNDEF) ? "" : any_String(b))));
+		/* null is any namespace */
+		AS3_STORE_FIELD(const char *, self, self->uri, (any_strict_eq(a, any_obj(NULL)) ? NULL : any_String((as3_is(any_to_inst(a), &QName_class) ? any_str(AS3_NN(QName *, ((QName *)any_cast(a, &QName_class)))->uri) : a))));
 	}
 }
 

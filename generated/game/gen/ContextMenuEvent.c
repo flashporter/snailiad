@@ -40,8 +40,12 @@ void ContextMenuEvent_ctor(ContextMenuEvent *self, const char *type, bool bubble
 
 Event *ContextMenuEvent_clone(ContextMenuEvent *self)
 {
+	ContextMenuEvent *e = NULL;
 	AS3_SELF(self);
-	return (Event *)ContextMenuEvent_new(self->type, self->bubbles, self->cancelable, self->mouseTarget, self->contextMenuOwner);
+	/* the fields the constructor does not take, or they are lost when an event is dispatched again (audit DR4) */
+	e = ContextMenuEvent_new(self->type, self->bubbles, self->cancelable, self->mouseTarget, self->contextMenuOwner);
+	AS3_NN(ContextMenuEvent *, e)->isMouseTargetInaccessible = self->isMouseTargetInaccessible;
+	return (Event *)e;
 	return NULL;
 }
 

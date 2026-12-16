@@ -154,9 +154,10 @@ void LayoutBase_set_clipAndEnableScrolling(LayoutBase *self, bool param1)
 
 void *LayoutBase_get_typicalLayoutElement(LayoutBase *self)
 {
+	LayoutBase *_t1;
 	AS3_SELF(self);
 	if ((!(self->_typicalLayoutElement != NULL) && (LayoutBase_get_target(self) != NULL)) && (V_GroupBase_get_numElements(LayoutBase_get_target(self)) > 0)) {
-		AS3_STORE_FIELD(void *, self, self->_typicalLayoutElement, V_GroupBase_getElementAt(LayoutBase_get_target(self), 0));
+		_t1 = self, AS3_STORE_FIELD(void *, AS3_NN(LayoutBase *, _t1), AS3_NN(LayoutBase *, _t1)->_typicalLayoutElement, V_GroupBase_getElementAt(LayoutBase_get_target(self), 0));
 	}
 	return self->_typicalLayoutElement;
 	return NULL;
@@ -241,6 +242,8 @@ void LayoutBase_updateScrollRect(LayoutBase *self, Number param1, Number param2)
 	Number _loc4_ = NAN;
 	Number _loc5_ = NAN;
 	GroupBase *_loc3_ = NULL;
+	GroupBase *_t1;
+	Rectangle *_t2;
 	AS3_SELF(self);
 	_loc4_ = NAN;
 	_loc5_ = NAN;
@@ -251,7 +254,7 @@ void LayoutBase_updateScrollRect(LayoutBase *self, Number param1, Number param2)
 	if (LayoutBase_get_clipAndEnableScrolling(self)) {
 		_loc4_ = LayoutBase_get_horizontalScrollPosition(self);
 		_loc5_ = LayoutBase_get_verticalScrollPosition(self);
-		V_GroupBase_set_scrollRect(_loc3_, Rectangle_alloc(_loc4_, _loc5_, param1, param2));
+		_t1 = _loc3_, V_GroupBase_set_scrollRect(_t1, (_t2 = Rectangle_alloc(_loc4_, _loc5_, param1, param2)));
 	} else {
 		V_GroupBase_set_scrollRect(_loc3_, NULL);
 	}
@@ -330,7 +333,7 @@ Rectangle *LayoutBase_getElementBoundsLeftOfScrollRect(LayoutBase *self, Rectang
 	Rectangle *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = Rectangle_alloc(0, 0, 0, 0);
-	Rectangle_set_left(param1, (Rectangle_get_left(param1) - 1));
+	Rectangle_set_left(param1, ((+(Rectangle_get_left(param1))) - 1));
 	Rectangle_set_right(_loc2_, Rectangle_get_left(param1));
 	return _loc2_;
 	return NULL;
@@ -352,7 +355,7 @@ Rectangle *LayoutBase_getElementBoundsAboveScrollRect(LayoutBase *self, Rectangl
 	Rectangle *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = Rectangle_alloc(0, 0, 0, 0);
-	Rectangle_set_top(param1, (Rectangle_get_top(param1) - 1));
+	Rectangle_set_top(param1, ((+(Rectangle_get_top(param1))) - 1));
 	Rectangle_set_bottom(_loc2_, Rectangle_get_top(param1));
 	return _loc2_;
 	return NULL;
@@ -549,7 +552,7 @@ Point *LayoutBase_getScrollPositionDeltaToElementHelper(LayoutBase *self, int32_
 	if (!(_loc7_ != NULL) || !(GroupBase_get_clipAndEnableScrolling(LayoutBase_get_target(self)))) {
 		return NULL;
 	}
-	if ((((isnan(param2) && isnan(param3)) && isnan(param4)) && isnan(param5)) && ((Rectangle_containsRect((Rectangle *)_loc7_, (const Rectangle *)_loc6_) || Rectangle_containsRect((Rectangle *)_loc6_, (const Rectangle *)_loc7_)))) {
+	if ((((isnan((Number)param2) && isnan((Number)param3)) && isnan((Number)param4)) && isnan((Number)param5)) && ((Rectangle_containsRect((Rectangle *)_loc7_, (const Rectangle *)_loc6_) || Rectangle_containsRect((Rectangle *)_loc6_, (const Rectangle *)_loc7_)))) {
 		return NULL;
 	}
 	_loc8_ = (Rectangle_get_left(_loc6_) - Rectangle_get_left(_loc7_));
@@ -558,14 +561,14 @@ Point *LayoutBase_getScrollPositionDeltaToElementHelper(LayoutBase *self, int32_
 	_loc11_ = (Rectangle_get_bottom(_loc6_) - Rectangle_get_bottom(_loc7_));
 	_loc12_ = ((_t1 = Math_abs(_loc8_), (_t1 < Math_abs(_loc9_))) ? _loc8_ : _loc9_);
 	_loc13_ = ((_t2 = Math_abs(_loc10_), (_t2 < Math_abs(_loc11_))) ? _loc10_ : _loc11_);
-	if (!(isnan(param2))) {
+	if (!(isnan((Number)param2))) {
 		_loc13_ = (_loc10_ + param2);
-	} else if (!(isnan(param3))) {
+	} else if (!(isnan((Number)param3))) {
 		_loc13_ = (_loc11_ - param3);
 	}
-	if (!(isnan(param4))) {
+	if (!(isnan((Number)param4))) {
 		_loc12_ = (_loc8_ + param4);
-	} else if (!(isnan(param5))) {
+	} else if (!(isnan((Number)param5))) {
 		_loc12_ = (_loc9_ - param5);
 	}
 	if ((Rectangle_get_left(_loc6_) >= Rectangle_get_left(_loc7_)) && (Rectangle_get_right(_loc6_) <= Rectangle_get_right(_loc7_))) {
@@ -606,7 +609,8 @@ void LayoutBase_showDropIndicator(LayoutBase *self, DropLocation *param1)
 	void *_loc4_ = NULL;
 	int32_t _loc2_ = 0;
 	Rectangle *_loc3_ = NULL;
-	void *_t1;
+	LayoutBase *_t1;
+	void *_t2;
 	AS3_SELF(self);
 	_loc4_ = NULL;
 	if (!(self->_dropIndicator != NULL)) {
@@ -617,7 +621,7 @@ void LayoutBase_showDropIndicator(LayoutBase *self, DropLocation *param1)
 	if (self->_dragScrollTimer != NULL) {
 		_loc2_ = AS3_INT((Timer_get_currentCount(self->_dragScrollTimer) * Timer_get_delay(self->_dragScrollTimer)));
 	}
-	AS3_STORE_FIELD(Point *, self, self->_dragScrollDelta, LayoutBase_calculateDragScrollDelta((LayoutBase *)self, param1, _loc2_));
+	_t1 = self, AS3_STORE_FIELD(Point *, AS3_NN(LayoutBase *, _t1), AS3_NN(LayoutBase *, _t1)->_dragScrollDelta, LayoutBase_calculateDragScrollDelta((LayoutBase *)self, param1, _loc2_));
 	if (self->_dragScrollDelta != NULL) {
 		AS3_STORE_FIELD(DragEvent *, self, self->_dragScrollEvent, AS3_NN(DropLocation *, param1)->dragEvent);
 		if (!(LayoutBase_dragScrollingInProgress((LayoutBase *)self))) {
@@ -635,7 +639,7 @@ void LayoutBase_showDropIndicator(LayoutBase *self, DropLocation *param1)
 		return;
 	}
 	if (as3_is_ILayoutElement((void *)self->_dropIndicator)) {
-		_loc4_ = (void *)(_t1 = (void *)self->_dropIndicator, _t1 == NULL || as3_is_ILayoutElement(_t1) ? (ILayoutElement *)_t1 : (ILayoutElement *)as3_cast_fail(any_obj(_t1), "ILayoutElement"));
+		_loc4_ = (void *)(_t2 = (void *)self->_dropIndicator, _t2 == NULL || as3_is_ILayoutElement(_t2) ? (ILayoutElement *)_t2 : (ILayoutElement *)as3_cast_fail(any_obj(_t2), "ILayoutElement"));
 		V_ILayoutElement_setLayoutBoundsSize(_loc4_, _loc3_->width, _loc3_->height, true);
 		V_ILayoutElement_setLayoutBoundsPosition(_loc4_, _loc3_->x, _loc3_->y, true);
 	} else {
@@ -751,11 +755,12 @@ bool LayoutBase_dragScrollingInProgress(LayoutBase *self)
 
 void LayoutBase_startDragScrolling(LayoutBase *self)
 {
+	LayoutBase *_t1;
 	AS3_SELF(self);
 	if (self->_dragScrollTimer != NULL) {
 		return;
 	}
-	AS3_STORE_FIELD(Timer *, self, self->_dragScrollTimer, Timer_new(self->dragScrollInterval, 0));
+	_t1 = self, AS3_STORE_FIELD(Timer *, AS3_NN(LayoutBase *, _t1), AS3_NN(LayoutBase *, _t1)->_dragScrollTimer, Timer_new(self->dragScrollInterval, 0));
 	V_EventDispatcher_addEventListener(self->_dragScrollTimer, TimerEvent_TIMER, any_fn(self, (void *)LayoutBase_dragScroll), false, 0, false);
 	Timer_start((Timer *)self->_dragScrollTimer);
 	LayoutBase_dragScroll((LayoutBase *)self, NULL);

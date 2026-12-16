@@ -132,7 +132,6 @@ void EnemyBalloonGenerator_update(EnemyBalloonGenerator *self)
 	Number _loc2_ = NAN;
 	Enemy *_loc3_ = NULL;
 	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc2_ = NAN;
@@ -143,9 +142,9 @@ void EnemyBalloonGenerator_update(EnemyBalloonGenerator *self)
 	self->timeout -= FlxG_elapsed;
 	if (self->timeout < 0) {
 		++self->listPos;
-		_t1 = as3_mod(self->listPos, AS3_NN(As3List *, self->TIMEOUTS)->length), self->listPos = AS3_INT(_t1), _t1;
+		self->listPos = AS3_INT(as3_mod(self->listPos, AS3_NN(As3List *, self->TIMEOUTS)->length));
 		self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
-		_loc1_ = (_t2 = (-FlxG_scroll->x), (_t2 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_width)));
+		_loc1_ = (_t1 = (-FlxG_scroll->x), (_t1 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_width)));
 		_loc2_ = (((-FlxG_scroll->y) + FlxG_height) - 8);
 		_loc3_ = (Enemy *)EnemyBalloon_new(AS3_INT(_loc1_), AS3_INT(_loc2_));
 		if (V_Enemy_collideTerrain(_loc3_)) {

@@ -428,6 +428,7 @@ int32_t SystemManager_getChildListIndex(void *volatile param1, Any volatile para
 
 void SystemManager_deferredNextFrame(SystemManager *self)
 {
+	SystemManager *_t1;
 	AS3_SELF(self);
 	if (((int64_t)(MovieClip_get_currentFrame((MovieClip *)self)) + 1) > MovieClip_get_totalFrames((MovieClip *)self)) {
 		return;
@@ -435,7 +436,7 @@ void SystemManager_deferredNextFrame(SystemManager *self)
 	if (((int64_t)(MovieClip_get_currentFrame((MovieClip *)self)) + 1) <= MovieClip_get_framesLoaded((MovieClip *)self)) {
 		MovieClip_nextFrame((MovieClip *)self);
 	} else {
-		AS3_STORE_FIELD(Timer *, self, self->nextFrameTimer, Timer_new(100, 0));
+		_t1 = self, AS3_STORE_FIELD(Timer *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->nextFrameTimer, Timer_new(100, 0));
 		V_EventDispatcher_addEventListener(self->nextFrameTimer, TimerEvent_TIMER, any_fn(self, (void *)SystemManager_nextFrameTimerHandler), false, 0, false);
 		Timer_start((Timer *)self->nextFrameTimer);
 	}
@@ -515,13 +516,14 @@ void SystemManager_set_applicationIndex(SystemManager *self, int32_t param1)
 void *SystemManager_get_cursorChildren(SystemManager *self)
 {
 	SystemManager *_t1;
-	QName *_t2;
+	SystemManager *_t2;
+	QName *_t3;
 	AS3_SELF(self);
 	if (!self->topLevel) {
 		return V_ISystemManager_get_cursorChildren(self->_topLevelSystemManager);
 	}
 	if (!(self->_cursorChildren != NULL)) {
-		AS3_STORE_FIELD(SystemChildrenList *, self, self->_cursorChildren, (_t1 = self, _t2 = QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("toolTipIndex")), SystemChildrenList_new(_t1, _t2, QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("cursorIndex")))));
+		_t1 = self, AS3_STORE_FIELD(SystemChildrenList *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->_cursorChildren, (_t2 = self, _t3 = QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("toolTipIndex"))), SystemChildrenList_new(_t2, _t3, QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("cursorIndex"))))));
 	}
 	return (void *)self->_cursorChildren;
 	return NULL;
@@ -735,13 +737,14 @@ const char *SystemManager_get_preloaderBackgroundSize(SystemManager *self)
 void *SystemManager_get_popUpChildren(SystemManager *self)
 {
 	SystemManager *_t1;
-	QName *_t2;
+	SystemManager *_t2;
+	QName *_t3;
 	AS3_SELF(self);
 	if (!self->topLevel) {
 		return V_ISystemManager_get_popUpChildren(self->_topLevelSystemManager);
 	}
 	if (!(self->_popUpChildren != NULL)) {
-		AS3_STORE_FIELD(SystemChildrenList *, self, self->_popUpChildren, (_t1 = self, _t2 = QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("noTopMostIndex")), SystemChildrenList_new(_t1, _t2, QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("topMostIndex")))));
+		_t1 = self, AS3_STORE_FIELD(SystemChildrenList *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->_popUpChildren, (_t2 = self, _t3 = QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("noTopMostIndex"))), SystemChildrenList_new(_t2, _t3, QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("topMostIndex"))))));
 	}
 	return (void *)self->_popUpChildren;
 	return NULL;
@@ -749,9 +752,10 @@ void *SystemManager_get_popUpChildren(SystemManager *self)
 
 void *SystemManager_get_rawChildren(SystemManager *self)
 {
+	SystemManager *_t1;
 	AS3_SELF(self);
 	if (!(self->_rawChildren != NULL)) {
-		AS3_STORE_FIELD(SystemRawChildrenList *, self, self->_rawChildren, SystemRawChildrenList_new(self));
+		_t1 = self, AS3_STORE_FIELD(SystemRawChildrenList *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->_rawChildren, SystemRawChildrenList_new(self));
 	}
 	return (void *)self->_rawChildren;
 	return NULL;
@@ -773,13 +777,14 @@ Rectangle *SystemManager_get_screen(SystemManager *self)
 void *SystemManager_get_toolTipChildren(SystemManager *self)
 {
 	SystemManager *_t1;
-	QName *_t2;
+	SystemManager *_t2;
+	QName *_t3;
 	AS3_SELF(self);
 	if (!self->topLevel) {
 		return V_ISystemManager_get_toolTipChildren(self->_topLevelSystemManager);
 	}
 	if (!(self->_toolTipChildren != NULL)) {
-		AS3_STORE_FIELD(SystemChildrenList *, self, self->_toolTipChildren, (_t1 = self, _t2 = QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("topMostIndex")), SystemChildrenList_new(_t1, _t2, QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("toolTipIndex")))));
+		_t1 = self, AS3_STORE_FIELD(SystemChildrenList *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->_toolTipChildren, (_t2 = self, _t3 = QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("topMostIndex"))), SystemChildrenList_new(_t2, _t3, QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("toolTipIndex"))))));
 	}
 	return (void *)self->_toolTipChildren;
 	return NULL;
@@ -893,6 +898,7 @@ void SystemManager_addEventListener(SystemManager *self, const char *volatile pa
 	bool volatile useCapture = false;
 	int32_t volatile priority = 0;
 	bool volatile useWeakReference = false;
+	SystemManager *_t4;
 	AS3_SELF(self);
 	request = NULL;
 	type = param1;
@@ -990,7 +996,7 @@ void SystemManager_addEventListener(SystemManager *self, const char *volatile pa
 		return;
 	}
 	if (as3_streq(type, FlexEvent_IDLE) && !(self->idleTimer != NULL)) {
-		AS3_STORE_FIELD(Timer *, self, self->idleTimer, Timer_new(SystemManager_IDLE_INTERVAL, 0));
+		_t4 = self, AS3_STORE_FIELD(Timer *, AS3_NN(SystemManager *, _t4), AS3_NN(SystemManager *, _t4)->idleTimer, Timer_new(SystemManager_IDLE_INTERVAL, 0));
 		V_EventDispatcher_addEventListener(self->idleTimer, TimerEvent_TIMER, any_fn(self, (void *)SystemManager_idleTimer_timerHandler), false, 0, false);
 		Timer_start((Timer *)self->idleTimer);
 		V_EventDispatcher_addEventListener(self, MouseEvent_MOUSE_MOVE, any_fn(self, (void *)SystemManager_mouseMoveHandler), true, 0, false);
@@ -1120,7 +1126,7 @@ DisplayObject *SystemManager_addChild(SystemManager *self, DisplayObject *param1
 	AS3_SELF(self);
 	_loc2_ = any_num(V_DisplayObjectContainer_get_numChildren(self));
 	if ((void *)V_DisplayObject_get_parent(param1) == (void *)self) {
-		_t1 = any_to_num(_loc2_), _loc2_ = any_num((any_to_num(_loc2_) - 1)), _t1;
+		_t1 = any_to_num(_loc2_), _loc2_ = any_num(((+(any_to_num(_loc2_))) - 1)), _t1;
 	}
 	return V_DisplayObjectContainer_addChildAt(self, param1, AS3_INT(any_to_num(_loc2_)));
 	return NULL;
@@ -1130,7 +1136,7 @@ DisplayObject *SystemManager_addChildAt(SystemManager *self, DisplayObject *para
 {
 	DisplayObjectContainer *_loc3_ = NULL;
 	AS3_SELF(self);
-	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(SystemManager_get_noTopMostIndex(self)) + 1)));
+	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(+(SystemManager_get_noTopMostIndex(self))) + 1)));
 	_loc3_ = V_DisplayObject_get_parent(param1);
 	if (_loc3_ != NULL) {
 		V_DisplayObjectContainer_removeChild(_loc3_, param1);
@@ -1156,7 +1162,7 @@ DisplayObject *SystemManager_$removeChildAt(SystemManager *self, int32_t param1)
 DisplayObject *SystemManager_removeChild(SystemManager *self, DisplayObject *param1)
 {
 	AS3_SELF(self);
-	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(SystemManager_get_noTopMostIndex(self)) - 1)));
+	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(+(SystemManager_get_noTopMostIndex(self))) - 1)));
 	return SystemManager_rawChildren_removeChild((SystemManager *)self, param1);
 	return NULL;
 }
@@ -1164,7 +1170,7 @@ DisplayObject *SystemManager_removeChild(SystemManager *self, DisplayObject *par
 DisplayObject *SystemManager_removeChildAt(SystemManager *self, int32_t param1)
 {
 	AS3_SELF(self);
-	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(SystemManager_get_noTopMostIndex(self)) - 1)));
+	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(+(SystemManager_get_noTopMostIndex(self))) - 1)));
 	return SystemManager_rawChildren_removeChildAt((SystemManager *)self, (int32_t)(uint32_t)(((int64_t)(SystemManager_get_applicationIndex(self)) + param1)));
 	return NULL;
 }
@@ -1315,7 +1321,10 @@ void SystemManager_initialize(SystemManager *self)
 	As3List *_loc9_ = NULL;
 	ApplicationDomain *_loc10_ = NULL;
 	SystemManager *_t1;
-	QName *_t2;
+	SystemManager *_t2;
+	SystemManager *_t3;
+	QName *_t4;
+	Any _t5;
 	AS3_SELF(self);
 	_loc6_ = 0;
 	_loc7_ = 0;
@@ -1330,13 +1339,13 @@ void SystemManager_initialize(SystemManager *self)
 		self->_width = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width;
 		self->_height = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->height;
 	}
-	AS3_STORE_FIELD(Preloader *, self, self->preloader, Preloader_new());
+	_t1 = self, AS3_STORE_FIELD(Preloader *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->preloader, Preloader_new());
 	V_EventDispatcher_addEventListener(self->preloader, FlexEvent_PRELOADER_DOC_FRAME_READY, any_fn(self, (void *)SystemManager_preloader_preloaderDocFrameReadyHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->preloader, Event_COMPLETE, any_fn(self, (void *)SystemManager_preloader_completeHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->preloader, FlexEvent_PRELOADER_DONE, any_fn(self, (void *)SystemManager_preloader_preloaderDoneHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->preloader, RSLEvent_RSL_COMPLETE, any_fn(self, (void *)SystemManager_preloader_rslCompleteHandler), false, 0, false);
 	if (!(self->_popUpChildren != NULL)) {
-		AS3_STORE_FIELD(SystemChildrenList *, self, self->_popUpChildren, (_t1 = self, _t2 = QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("noTopMostIndex")), SystemChildrenList_new(_t1, _t2, QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("topMostIndex")))));
+		_t2 = self, AS3_STORE_FIELD(SystemChildrenList *, AS3_NN(SystemManager *, _t2), AS3_NN(SystemManager *, _t2)->_popUpChildren, (_t3 = self, _t4 = QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("noTopMostIndex"))), SystemChildrenList_new(_t3, _t4, QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("topMostIndex"))))));
 	}
 	SystemChildrenList_addChild((SystemChildrenList *)self->_popUpChildren, (DisplayObject *)self->preloader);
 	_loc1_ = ((As3List *)any_to_obj(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("rsls"))));
@@ -1345,7 +1354,7 @@ void SystemManager_initialize(SystemManager *self)
 	if (!any_eq(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("usePreloader")), ANY_UNDEF)) {
 		_loc3_ = any_to_bool(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("usePreloader")));
 	}
-	_loc4_ = any_to_classref(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("preloader")));
+	_loc4_ = ((_t5 = dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("preloader"))), _t5.tag == ANY_T_CLASS ? any_to_classref(_t5) : NULL);
 	_loc5_ = List_new();
 	if ((_loc2_ != NULL) && ((int64_t)(AS3_NN(As3List *, _loc2_)->length) > (int64_t)0)) {
 		_loc11_ = ((LoaderUtil_inited ? (void)0 : LoaderUtil_static_init()), LoaderUtil_normalizeURL(DisplayObject_get_loaderInfo((DisplayObject *)self)));
@@ -1476,14 +1485,14 @@ void SystemManager_allowInsecureDomain(SystemManager *self, As3List *rest)
 Number SystemManager_getExplicitOrMeasuredWidth(SystemManager *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(SystemManager_get_explicitWidth(self))) ? SystemManager_get_explicitWidth(self) : SystemManager_get_measuredWidth(self));
+	return (!(isnan((Number)(SystemManager_get_explicitWidth(self)))) ? SystemManager_get_explicitWidth(self) : SystemManager_get_measuredWidth(self));
 	return NAN;
 }
 
 Number SystemManager_getExplicitOrMeasuredHeight(SystemManager *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(SystemManager_get_explicitHeight(self))) ? SystemManager_get_explicitHeight(self) : SystemManager_get_measuredHeight(self));
+	return (!(isnan((Number)(SystemManager_get_explicitHeight(self)))) ? SystemManager_get_explicitHeight(self) : SystemManager_get_measuredHeight(self));
 	return NAN;
 }
 
@@ -1627,6 +1636,7 @@ void SystemManager_initHandler(SystemManager *self, Event *volatile param1)
 {
 	int32_t volatile docFrame = 0;
 	Event *volatile event = NULL;
+	const void *_t2;
 	AS3_SELF(self);
 	event = param1;
 	if (!self->isStageRoot) {
@@ -1655,7 +1665,7 @@ void SystemManager_initHandler(SystemManager *self, Event *volatile param1)
 	Dict_set(SystemManager_allSystemManagers, any_obj(self), any_str(AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->url));
 	V_EventDispatcher_removeEventListener(DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)), Event_INIT, any_fn(self, (void *)SystemManager_initHandler), false);
 	if (!(any_to_bool(SystemManagerGlobals_info))) {
-		SystemManagerGlobals_info = SystemManager_info((SystemManager *)self);
+		_t2 = &SystemManagerGlobals_class, AS3_STORE_WB_ANY(SystemManagerGlobals_info, SystemManager_info((SystemManager *)self));
 	}
 	if (!(any_to_bool(SystemManagerGlobals_parameters))) {
 		SystemManagerGlobals_parameters = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->parameters;
@@ -1708,24 +1718,25 @@ void SystemManager_preloader_preloaderDocFrameReadyHandler(SystemManager *self, 
 void SystemManager_preloader_preloaderDoneHandler(SystemManager *self, Event *param1)
 {
 	void *_loc2_ = NULL;
-	DisplayObject *_t1;
+	SystemManager *_t1;
+	DisplayObject *_t2;
 	AS3_SELF(self);
 	_loc2_ = self->topLevelWindow;
 	V_EventDispatcher_removeEventListener(self->preloader, FlexEvent_PRELOADER_DONE, any_fn(self, (void *)SystemManager_preloader_preloaderDoneHandler), false);
 	V_EventDispatcher_removeEventListener(self->preloader, RSLEvent_RSL_COMPLETE, any_fn(self, (void *)SystemManager_preloader_rslCompleteHandler), false);
 	SystemChildrenList_removeChild((SystemChildrenList *)self->_popUpChildren, (DisplayObject *)self->preloader);
 	AS3_STORE_FIELD(Preloader *, self, self->preloader, NULL);
-	AS3_STORE_FIELD(Sprite *, self, self->mouseCatcher, (Sprite *)FlexSprite_new());
+	_t1 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->mouseCatcher, (Sprite *)FlexSprite_new());
 	AS3_STORE_WB(const char *, AS3_NN(Sprite *, self->mouseCatcher)->name, "mouseCatcher");
-	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(SystemManager_get_noTopMostIndex(self)) + 1)));
+	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(+(SystemManager_get_noTopMostIndex(self))) + 1)));
 	SUPER(DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, (DisplayObject *)self->mouseCatcher, 0));
 	SystemManager_resizeMouseCatcher((SystemManager *)self);
 	if (!self->topLevel) {
 		AS3_NN(Sprite *, self->mouseCatcher)->visible = false;
 		V_DisplayObject_set_mask((DisplayObject *)self, (DisplayObject *)self->mouseCatcher);
 	}
-	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(SystemManager_get_noTopMostIndex(self)) + 1)));
-	_t1 = ((DisplayObject *)as3_cast((void *)_loc2_, &DisplayObject_class)), SUPER(DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t1, 1));
+	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(+(SystemManager_get_noTopMostIndex(self))) + 1)));
+	_t2 = ((DisplayObject *)as3_cast((void *)_loc2_, &DisplayObject_class)), SUPER(DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t2, 1));
 	V_IEventDispatcher_dispatchEvent(_loc2_, (Event *)FlexEvent_new(FlexEvent_APPLICATION_COMPLETE, false, false));
 	V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_APPLICATION_COMPLETE, false, false));
 }
@@ -1979,6 +1990,7 @@ void SystemManager_Stage_resizeHandler(SystemManager *self, Event *volatile para
 	Number volatile m = NAN;
 	Number volatile n = NAN;
 	Event *volatile event = NULL;
+	SystemManager *_t3;
 	AS3_SELF(self);
 	m = NAN;
 	n = NAN;
@@ -2063,7 +2075,7 @@ void SystemManager_Stage_resizeHandler(SystemManager *self, Event *volatile para
 		x = (m - w);
 	}
 	if (!(self->_screen != NULL)) {
-		AS3_STORE_FIELD(Rectangle *, self, self->_screen, Rectangle_alloc(0, 0, 0, 0));
+		_t3 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(SystemManager *, _t3), AS3_NN(SystemManager *, _t3)->_screen, Rectangle_alloc(0, 0, 0, 0));
 	}
 	self->_screen->x = x;
 	self->_screen->y = y;

@@ -387,10 +387,10 @@ Point *MatrixUtil_fitBounds(Number param1, Number param2, Matrix *param3, Number
 {
 	Point *_loc10_ = NULL;
 	_loc10_ = NULL;
-	if (isnan(param1) && isnan(param2)) {
+	if (isnan((Number)param1) && isnan((Number)param2)) {
 		return Point_alloc(param4, param5);
 	}
-	if (!(isnan(param1)) && !(isnan(param2))) {
+	if (!(isnan((Number)param1)) && !(isnan((Number)param2))) {
 		_loc10_ = MatrixUtil_calcUBoundsToFitTBounds(param1, param2, param3, param6, param7, param8, param9);
 		if (!(_loc10_ != NULL)) {
 			_loc10_ = MatrixUtil_calcUBoundsToFitTBoundsWidth(param1, param3, param4, param5, param6, param7, param8, param9);
@@ -403,7 +403,7 @@ Point *MatrixUtil_fitBounds(Number param1, Number param2, Matrix *param3, Number
 		}
 		return _loc10_;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		return MatrixUtil_calcUBoundsToFitTBoundsWidth(param1, param3, param4, param5, param6, param7, param8, param9);
 	}
 	return MatrixUtil_calcUBoundsToFitTBoundsHeight(param2, param3, param4, param5, param6, param7, param8, param9);
@@ -775,10 +775,10 @@ Matrix *MatrixUtil_getConcatenatedMatrixHelper(DisplayObject *param1, bool param
 		}
 	}
 	if (MatrixUtil_fakeDollarParent == NULL) {
-		MatrixUtil_fakeDollarParent = QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("$parent"));
+		MatrixUtil_fakeDollarParent = QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("$parent")));
 	}
 	if (param2 && (MatrixUtil_computedMatrixProperty == NULL)) {
-		MatrixUtil_computedMatrixProperty = QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("computedMatrix"));
+		MatrixUtil_computedMatrixProperty = QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("computedMatrix")));
 	}
 	while ((param1 != NULL) && (V_Transform_get_matrix(V_DisplayObject_get_transform(param1)) != NULL)) {
 		_loc4_ = AS3_NN(DisplayObject *, param1)->scrollRect;

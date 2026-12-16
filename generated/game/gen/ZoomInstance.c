@@ -202,33 +202,41 @@ void ZoomInstance_initEffect(ZoomInstance *self, Event *param1)
 
 void ZoomInstance_play(ZoomInstance *self)
 {
+	ZoomInstance *_t1;
+	ZoomInstance *_t2;
+	ZoomInstance *_t3;
+	ZoomInstance *_t4;
+	ZoomInstance *_t5;
+	ZoomInstance *_t6;
+	ZoomInstance *_t7;
+	ZoomInstance *_t8;
 	AS3_SELF(self);
 	SUPER(EffectInstance_play((EffectInstance *)self));
 	ZoomInstance_applyPropertyChanges((ZoomInstance *)self);
-	if (((isnan(self->zoomWidthFrom) && isnan(self->zoomWidthTo)) && isnan(self->zoomHeightFrom)) && isnan(self->zoomHeightTo)) {
+	if (((isnan((Number)self->zoomWidthFrom) && isnan((Number)self->zoomWidthTo)) && isnan((Number)self->zoomHeightFrom)) && isnan((Number)self->zoomHeightTo)) {
 		if (self->show) {
-			self->zoomWidthFrom = (self->zoomHeightFrom = 0);
+			_t1 = self, AS3_NN(ZoomInstance *, _t1)->zoomWidthFrom = (self->zoomHeightFrom = 0);
 			self->zoomWidthTo = any_to_num(dyn_get_site(&_dx1, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX"));
 			self->zoomHeightTo = any_to_num(dyn_get_site(&_dx2, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY"));
 		} else {
 			self->zoomWidthFrom = any_to_num(dyn_get_site(&_dx3, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX"));
 			self->zoomHeightFrom = any_to_num(dyn_get_site(&_dx4, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY"));
-			self->zoomWidthTo = (self->zoomHeightTo = 0);
+			_t2 = self, AS3_NN(ZoomInstance *, _t2)->zoomWidthTo = (self->zoomHeightTo = 0);
 		}
 	} else {
-		if (isnan(self->zoomWidthFrom) && isnan(self->zoomWidthTo)) {
-			self->zoomWidthFrom = (self->zoomWidthTo = any_to_num(dyn_get_site(&_dx5, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX")));
-		} else if (isnan(self->zoomHeightFrom) && isnan(self->zoomHeightTo)) {
-			self->zoomHeightFrom = (self->zoomHeightTo = any_to_num(dyn_get_site(&_dx6, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY")));
+		if (isnan((Number)self->zoomWidthFrom) && isnan((Number)self->zoomWidthTo)) {
+			_t3 = self, AS3_NN(ZoomInstance *, _t3)->zoomWidthFrom = (self->zoomWidthTo = any_to_num(dyn_get_site(&_dx5, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX")));
+		} else if (isnan((Number)self->zoomHeightFrom) && isnan((Number)self->zoomHeightTo)) {
+			_t4 = self, AS3_NN(ZoomInstance *, _t4)->zoomHeightFrom = (self->zoomHeightTo = any_to_num(dyn_get_site(&_dx6, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY")));
 		}
-		if (isnan(self->zoomWidthFrom)) {
+		if (isnan((Number)self->zoomWidthFrom)) {
 			self->zoomWidthFrom = any_to_num(dyn_get_site(&_dx7, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX"));
-		} else if (isnan(self->zoomWidthTo)) {
+		} else if (isnan((Number)self->zoomWidthTo)) {
 			self->zoomWidthTo = ((self->zoomWidthFrom == 1) ? 0 : 1);
 		}
-		if (isnan(self->zoomHeightFrom)) {
+		if (isnan((Number)self->zoomHeightFrom)) {
 			self->zoomHeightFrom = any_to_num(dyn_get_site(&_dx8, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY"));
-		} else if (isnan(self->zoomHeightTo)) {
+		} else if (isnan((Number)self->zoomHeightTo)) {
 			self->zoomHeightTo = ((self->zoomHeightFrom == 1) ? 0 : 1);
 		}
 	}
@@ -246,26 +254,26 @@ void ZoomInstance_play(ZoomInstance *self)
 	}
 	self->origScaleX = any_to_num(dyn_get_site(&_dx9, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX"));
 	self->origScaleY = any_to_num(dyn_get_site(&_dx10, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY"));
-	self->newX = (self->origX = any_to_num(dyn_get_site(&_dx11, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "x")));
-	self->newY = (self->origY = any_to_num(dyn_get_site(&_dx12, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "y")));
-	if (isnan(self->originX)) {
+	_t5 = self, AS3_NN(ZoomInstance *, _t5)->newX = (self->origX = any_to_num(dyn_get_site(&_dx11, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "x")));
+	_t6 = self, AS3_NN(ZoomInstance *, _t6)->newY = (self->origY = any_to_num(dyn_get_site(&_dx12, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "y")));
+	if (isnan((Number)self->originX)) {
 		self->scaledOriginX = ((Number)(any_to_num(dyn_get_site(&_dx13, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "width"))) / 2);
 	} else {
 		self->scaledOriginX = (self->originX * self->origScaleX);
 	}
-	if (isnan(self->originY)) {
+	if (isnan((Number)self->originY)) {
 		self->scaledOriginY = ((Number)(any_to_num(dyn_get_site(&_dx14, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height"))) / 2);
 	} else {
 		self->scaledOriginY = (self->originY * self->origScaleY);
 	}
-	self->scaledOriginX = as3_str_num(as3_num_toFixed(self->scaledOriginX, 1));
-	self->scaledOriginY = as3_str_num(as3_num_toFixed(self->scaledOriginY, 1));
+	_t7 = self, AS3_NN(ZoomInstance *, _t7)->scaledOriginX = as3_str_num(as3_num_toFixed(self->scaledOriginX, 1));
+	_t8 = self, AS3_NN(ZoomInstance *, _t8)->scaledOriginY = as3_str_num(as3_num_toFixed(self->scaledOriginY, 1));
 	self->origPercentWidth = any_to_num(dyn_get_site(&_dx15, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "percentWidth"));
-	if (!(isnan(self->origPercentWidth))) {
+	if (!(isnan((Number)self->origPercentWidth))) {
 		dyn_set_site(&_dx17, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "width", dyn_get_site(&_dx16, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "width"));
 	}
 	self->origPercentHeight = any_to_num(dyn_get_site(&_dx18, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "percentHeight"));
-	if (!(isnan(self->origPercentHeight))) {
+	if (!(isnan((Number)self->origPercentHeight))) {
 		dyn_set_site(&_dx20, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height", dyn_get_site(&_dx19, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height"));
 	}
 	AS3_STORE_FIELD(Tween *, self, self->tween, TweenEffectInstance_createTween((TweenEffectInstance *)self, any_obj(self), any_obj(LIST(any_num(self->zoomWidthFrom), any_num(self->zoomHeightFrom))), any_obj(LIST(any_num(self->zoomWidthTo), any_num(self->zoomHeightTo))), EffectInstance_get_duration((EffectInstance *)self), (-1)));
@@ -282,6 +290,8 @@ void ZoomInstance_onTweenUpdate(ZoomInstance *self, Any param1)
 	Number _loc3_ = NAN;
 	Number _loc4_ = NAN;
 	Number _loc5_ = NAN;
+	ZoomInstance *_t1;
+	ZoomInstance *_t2;
 	AS3_SELF(self);
 	(EffectManager_inited ? (void)0 : EffectManager_static_init()), EffectManager_suspendEventHandling();
 	if (Math_abs((self->newX - any_to_num(dyn_get_site(&_dx24, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "x")))) > 0.1) {
@@ -298,8 +308,8 @@ void ZoomInstance_onTweenUpdate(ZoomInstance *self, Any param1)
 	_loc5_ = (self->scaledOriginY * _loc3_);
 	self->newX = ((self->scaledOriginX - _loc4_) + self->origX);
 	self->newY = ((self->scaledOriginY - _loc5_) + self->origY);
-	self->newX = as3_str_num(as3_num_toFixed(self->newX, 1));
-	self->newY = as3_str_num(as3_num_toFixed(self->newY, 1));
+	_t1 = self, AS3_NN(ZoomInstance *, _t1)->newX = as3_str_num(as3_num_toFixed(self->newX, 1));
+	_t2 = self, AS3_NN(ZoomInstance *, _t2)->newY = as3_str_num(as3_num_toFixed(self->newY, 1));
 	dyn_callv_site(&_dx32, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "move", 2, (Any[]){any_num(self->newX), any_num(self->newY)});
 	if (self->tween != NULL) {
 		AS3_NN(Tween *, self->tween)->needToLayout = true;
@@ -316,14 +326,14 @@ void ZoomInstance_onTweenEnd(ZoomInstance *self, Any param1)
 	AS3_SELF(self);
 	_loc2_ = NAN;
 	_loc3_ = NAN;
-	if (!(isnan(self->origPercentWidth))) {
+	if (!(isnan((Number)self->origPercentWidth))) {
 		_loc2_ = any_to_num(dyn_get_site(&_dx33, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "width"));
 		dyn_set_site(&_dx34, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "percentWidth", any_num(self->origPercentWidth));
 		if (dyn_bool_site(&_dx35, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "parent") && any_eq(dyn_get_site(&_dx37, &ZoomInstance_class, dyn_get_site(&_dx36, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "parent"), "autoLayout"), any_bool(false))) {
 			dyn_set_site(&_dx38, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "_width", any_num(_loc2_));
 		}
 	}
-	if (!(isnan(self->origPercentHeight))) {
+	if (!(isnan((Number)self->origPercentHeight))) {
 		_loc3_ = any_to_num(dyn_get_site(&_dx39, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height"));
 		dyn_set_site(&_dx40, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "percentHeight", any_num(self->origPercentHeight));
 		if (dyn_bool_site(&_dx41, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "parent") && any_eq(dyn_get_site(&_dx43, &ZoomInstance_class, dyn_get_site(&_dx42, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "parent"), "autoLayout"), any_bool(false))) {
@@ -356,6 +366,14 @@ void ZoomInstance_applyPropertyChanges(ZoomInstance *self)
 	bool _loc2_ = false;
 	bool _loc3_ = false;
 	PropertyChanges *_loc1_ = NULL;
+	ZoomInstance *_t1;
+	ZoomInstance *_t2;
+	ZoomInstance *_t3;
+	ZoomInstance *_t4;
+	ZoomInstance *_t5;
+	ZoomInstance *_t6;
+	ZoomInstance *_t7;
+	ZoomInstance *_t8;
 	AS3_SELF(self);
 	_loc2_ = false;
 	_loc3_ = false;
@@ -364,26 +382,26 @@ void ZoomInstance_applyPropertyChanges(ZoomInstance *self)
 		_loc2_ = false;
 		_loc3_ = false;
 		if (!any_strict_eq(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("scaleX")), ANY_UNDEF)) {
-			self->zoomWidthFrom = (isnan(self->zoomWidthFrom) ? any_to_num(dyn_get_site(&_dx51, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX")) : self->zoomWidthFrom);
-			self->zoomWidthTo = (isnan(self->zoomWidthTo) ? any_to_num(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("scaleX"))) : self->zoomWidthTo);
+			_t1 = self, AS3_NN(ZoomInstance *, _t1)->zoomWidthFrom = (isnan((Number)self->zoomWidthFrom) ? any_to_num(dyn_get_site(&_dx51, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX")) : self->zoomWidthFrom);
+			_t2 = self, AS3_NN(ZoomInstance *, _t2)->zoomWidthTo = (isnan((Number)self->zoomWidthTo) ? any_to_num(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("scaleX"))) : self->zoomWidthTo);
 			_loc3_ = true;
 		}
 		if (!any_strict_eq(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("scaleY")), ANY_UNDEF)) {
-			self->zoomHeightFrom = (isnan(self->zoomHeightFrom) ? any_to_num(dyn_get_site(&_dx52, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY")) : self->zoomHeightFrom);
-			self->zoomHeightTo = (isnan(self->zoomHeightTo) ? any_to_num(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("scaleY"))) : self->zoomHeightTo);
+			_t3 = self, AS3_NN(ZoomInstance *, _t3)->zoomHeightFrom = (isnan((Number)self->zoomHeightFrom) ? any_to_num(dyn_get_site(&_dx52, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY")) : self->zoomHeightFrom);
+			_t4 = self, AS3_NN(ZoomInstance *, _t4)->zoomHeightTo = (isnan((Number)self->zoomHeightTo) ? any_to_num(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("scaleY"))) : self->zoomHeightTo);
 			_loc3_ = true;
 		}
 		if (_loc3_) {
 			return;
 		}
 		if (!any_strict_eq(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("width")), ANY_UNDEF)) {
-			self->zoomWidthFrom = (isnan(self->zoomWidthFrom) ? ZoomInstance_getScaleFromWidth((ZoomInstance *)self, any_to_num(dyn_get_site(&_dx53, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "width"))) : self->zoomWidthFrom);
-			self->zoomWidthTo = (isnan(self->zoomWidthTo) ? ZoomInstance_getScaleFromWidth((ZoomInstance *)self, any_to_num(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("width")))) : self->zoomWidthTo);
+			_t5 = self, AS3_NN(ZoomInstance *, _t5)->zoomWidthFrom = (isnan((Number)self->zoomWidthFrom) ? ZoomInstance_getScaleFromWidth((ZoomInstance *)self, any_to_num(dyn_get_site(&_dx53, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "width"))) : self->zoomWidthFrom);
+			_t6 = self, AS3_NN(ZoomInstance *, _t6)->zoomWidthTo = (isnan((Number)self->zoomWidthTo) ? ZoomInstance_getScaleFromWidth((ZoomInstance *)self, any_to_num(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("width")))) : self->zoomWidthTo);
 			_loc2_ = true;
 		}
 		if (!any_strict_eq(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("height")), ANY_UNDEF)) {
-			self->zoomHeightFrom = (isnan(self->zoomHeightFrom) ? ZoomInstance_getScaleFromHeight((ZoomInstance *)self, any_to_num(dyn_get_site(&_dx54, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height"))) : self->zoomHeightFrom);
-			self->zoomHeightTo = (isnan(self->zoomHeightTo) ? ZoomInstance_getScaleFromHeight((ZoomInstance *)self, any_to_num(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("height")))) : self->zoomHeightTo);
+			_t7 = self, AS3_NN(ZoomInstance *, _t7)->zoomHeightFrom = (isnan((Number)self->zoomHeightFrom) ? ZoomInstance_getScaleFromHeight((ZoomInstance *)self, any_to_num(dyn_get_site(&_dx54, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height"))) : self->zoomHeightFrom);
+			_t8 = self, AS3_NN(ZoomInstance *, _t8)->zoomHeightTo = (isnan((Number)self->zoomHeightTo) ? ZoomInstance_getScaleFromHeight((ZoomInstance *)self, any_to_num(dyn_index_in(&ZoomInstance_class, AS3_NN(PropertyChanges *, _loc1_)->end, any_str("height")))) : self->zoomHeightTo);
 			_loc2_ = true;
 		}
 		if (_loc2_) {

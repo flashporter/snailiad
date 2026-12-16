@@ -98,13 +98,14 @@ Radar *Radar_new(void)
 
 void Radar_ctor(Radar *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxText_ctor((FlxText *)self, 0, ((Number)FlxG_height / 2), FlxG_width, NULL, true));
 	FlxText_set_font((FlxText *)self, Fonts_normal);
 	FlxText_set_size((FlxText *)self, 10);
 	V_FlxSprite_set_color((FlxText *)self, 16777215);
 	FlxText_set_shadow((FlxText *)self, 1);
 	FlxText_set_alignment((FlxText *)self, "center");
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxText_setShadowDistance((FlxText *)self, 1);
 }
 
@@ -125,11 +126,9 @@ void Radar_setNumber(Radar *self)
 
 void Radar_increaseTimer(Radar *self, Number param1)
 {
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
-	_t1 = (Radar__fadeOutStart + (param1 * 1000)), Radar__fadeOutStart = AS3_INT(_t1), _t1;
-	_t2 = (Radar__fadeOutEnd + (param1 * 1000)), Radar__fadeOutEnd = AS3_INT(_t2), _t2;
+	Radar__fadeOutStart = AS3_INT((Radar__fadeOutStart + (param1 * 1000)));
+	Radar__fadeOutEnd = AS3_INT((Radar__fadeOutEnd + (param1 * 1000)));
 }
 
 void Radar_update(Radar *self)

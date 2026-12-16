@@ -247,29 +247,66 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 	SaveData *_loc2_ = NULL;
 	As3List *_loc3_ = NULL;
 	int32_t _loc4_ = 0;
-	int32_t _t1;
+	Player *_t1;
 	int32_t _t2;
-	int32_t _t3;
+	Player *_t3;
 	int32_t _t4;
-	int32_t _t5;
-	As3List *_t6;
-	bool _t7;
-	As3List *_t8;
-	bool _t9;
-	As3List *_t10;
-	bool _t11;
-	As3List *_t12;
-	bool _t13;
-	Number _t14;
-	const char *_t15;
-	const char *_t16;
-	const char *_t17;
-	const char *_t18;
-	const char *_t19;
-	const char *_t20;
-	const char *_t21;
-	const char *_t22;
-	const char *_t23;
+	Player *_t5;
+	Player *_t6;
+	Player *_t7;
+	Player *_t8;
+	Player *_t9;
+	Player *_t10;
+	Player *_t11;
+	Player *_t12;
+	Player *_t13;
+	Player *_t14;
+	Player *_t15;
+	Player *_t16;
+	Player *_t17;
+	Player *_t18;
+	Player *_t19;
+	Player *_t20;
+	Player *_t21;
+	Player *_t22;
+	Player *_t23;
+	Player *_t24;
+	Player *_t25;
+	Player *_t26;
+	Player *_t27;
+	int32_t _t28;
+	int32_t _t29;
+	As3List *_t30;
+	As3List *_t31;
+	Player *_t32;
+	Player *_t33;
+	Player *_t34;
+	Player *_t35;
+	Player *_t36;
+	const void *_t37;
+	const void *_t38;
+	const void *_t39;
+	As3List *_t40;
+	int32_t _t41;
+	Player *_t42;
+	Player *_t43;
+	As3List *_t44;
+	bool _t45;
+	As3List *_t46;
+	bool _t47;
+	As3List *_t48;
+	bool _t49;
+	As3List *_t50;
+	bool _t51;
+	const char *_t52;
+	const char *_t53;
+	const char *_t54;
+	const char *_t55;
+	const char *_t56;
+	const char *_t57;
+	const char *_t58;
+	const char *_t59;
+	const char *_t60;
 	AS3_STORE_FIELD(As3List *, self, self->WEAPON_TIMEOUTS, LIST(any_num(0.085), any_num(0.3), any_num(0.17)));
 	AS3_STORE_FIELD(As3List *, self, self->WEAPON_SPEED, LIST(any_num(370), any_num(330), any_num(60)));
 	AS3_STORE_FIELD(As3List *, self, self->_hasWeapon, LIST(any_bool(false), any_bool(false), any_bool(false)));
@@ -278,39 +315,39 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 	self->_easyMode = false;
 	self->_hardMode = false;
 	self->_insaneMode = false;
-	AS3_STORE_FIELD(CipherInt *, self, self->_curHp, CipherInt_new(AS3_INT((_t1 = Player_STARTING_MAX_HEARTS, ((Number)_t1 * (Player_hpPerHeart((Player *)self)))))));
-	AS3_STORE_FIELD(CipherInt *, self, self->_maxHp, CipherInt_new(AS3_INT((_t2 = Player_STARTING_MAX_HEARTS, ((Number)_t2 * (Player_hpPerHeart((Player *)self)))))));
-	AS3_STORE_FIELD(CipherInt *, self, self->_currentWeapon, CipherInt_new(Player_WEAPON_NONE));
-	AS3_STORE_FIELD(CipherInt *, self, self->_gravity, CipherInt_new(1200));
-	AS3_STORE_FIELD(CheckBool *, self, self->_hasArmor, CheckBool_new(false));
-	AS3_STORE_FIELD(CheckBool *, self, self->_hasColdFoot, CheckBool_new(false));
-	AS3_STORE_FIELD(CheckBool *, self, self->_hasDevastator, CheckBool_new(false));
-	AS3_STORE_FIELD(CheckBool *, self, self->_hasGravityJump, CheckBool_new(false));
-	AS3_STORE_FIELD(CheckBool *, self, self->_hasGravityShock, CheckBool_new(false));
-	AS3_STORE_FIELD(CheckBool *, self, self->_hasHighJump, CheckBool_new(false));
-	AS3_STORE_FIELD(CheckBool *, self, self->_hasShellShield, CheckBool_new(false));
-	AS3_STORE_FIELD(CheckBool *, self, self->_hasTurbo, CheckBool_new(false));
-	AS3_STORE_FIELD(CipherInt *, self, self->_helixFragments, CipherInt_new(0));
-	AS3_STORE_FIELD(CipherInt *, self, self->_jumpPower, CipherInt_new(Player_REGULAR_JUMP));
-	AS3_STORE_FIELD(CipherInt *, self, self->_maxSpeed, CipherInt_new(500));
-	AS3_STORE_FIELD(CipherInt *, self, self->_runSpeed, CipherInt_new(260));
-	AS3_STORE_FIELD(CipherInt *, self, self->_snailType, CipherInt_new(Player_SNAILTYPE_NORMAL));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->_turboMultiplier, ShadowNumber_new(1));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->_weaponTimeout, ShadowNumber_new(0));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->bestBossRushTime, ShadowNumber_new(0));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->bestMainTime, ShadowNumber_new(0));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->bestHardTime, ShadowNumber_new(0));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->bestInsaneTime, ShadowNumber_new(0));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->gameTime, ShadowNumber_new(0));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->clearTime, ShadowNumber_new(0));
+	_t1 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t1), AS3_NN(Player *, _t1)->_curHp, CipherInt_new(AS3_INT((_t2 = Player_STARTING_MAX_HEARTS, ((Number)_t2 * (Player_hpPerHeart((Player *)self)))))));
+	_t3 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t3), AS3_NN(Player *, _t3)->_maxHp, CipherInt_new(AS3_INT((_t4 = Player_STARTING_MAX_HEARTS, ((Number)_t4 * (Player_hpPerHeart((Player *)self)))))));
+	_t5 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t5), AS3_NN(Player *, _t5)->_currentWeapon, CipherInt_new(Player_WEAPON_NONE));
+	_t6 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t6), AS3_NN(Player *, _t6)->_gravity, CipherInt_new(1200));
+	_t7 = self, AS3_STORE_FIELD(CheckBool *, AS3_NN(Player *, _t7), AS3_NN(Player *, _t7)->_hasArmor, CheckBool_new(false));
+	_t8 = self, AS3_STORE_FIELD(CheckBool *, AS3_NN(Player *, _t8), AS3_NN(Player *, _t8)->_hasColdFoot, CheckBool_new(false));
+	_t9 = self, AS3_STORE_FIELD(CheckBool *, AS3_NN(Player *, _t9), AS3_NN(Player *, _t9)->_hasDevastator, CheckBool_new(false));
+	_t10 = self, AS3_STORE_FIELD(CheckBool *, AS3_NN(Player *, _t10), AS3_NN(Player *, _t10)->_hasGravityJump, CheckBool_new(false));
+	_t11 = self, AS3_STORE_FIELD(CheckBool *, AS3_NN(Player *, _t11), AS3_NN(Player *, _t11)->_hasGravityShock, CheckBool_new(false));
+	_t12 = self, AS3_STORE_FIELD(CheckBool *, AS3_NN(Player *, _t12), AS3_NN(Player *, _t12)->_hasHighJump, CheckBool_new(false));
+	_t13 = self, AS3_STORE_FIELD(CheckBool *, AS3_NN(Player *, _t13), AS3_NN(Player *, _t13)->_hasShellShield, CheckBool_new(false));
+	_t14 = self, AS3_STORE_FIELD(CheckBool *, AS3_NN(Player *, _t14), AS3_NN(Player *, _t14)->_hasTurbo, CheckBool_new(false));
+	_t15 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t15), AS3_NN(Player *, _t15)->_helixFragments, CipherInt_new(0));
+	_t16 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t16), AS3_NN(Player *, _t16)->_jumpPower, CipherInt_new(Player_REGULAR_JUMP));
+	_t17 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t17), AS3_NN(Player *, _t17)->_maxSpeed, CipherInt_new(500));
+	_t18 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t18), AS3_NN(Player *, _t18)->_runSpeed, CipherInt_new(260));
+	_t19 = self, AS3_STORE_FIELD(CipherInt *, AS3_NN(Player *, _t19), AS3_NN(Player *, _t19)->_snailType, CipherInt_new(Player_SNAILTYPE_NORMAL));
+	_t20 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(Player *, _t20), AS3_NN(Player *, _t20)->_turboMultiplier, ShadowNumber_new(1));
+	_t21 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(Player *, _t21), AS3_NN(Player *, _t21)->_weaponTimeout, ShadowNumber_new(0));
+	_t22 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(Player *, _t22), AS3_NN(Player *, _t22)->bestBossRushTime, ShadowNumber_new(0));
+	_t23 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(Player *, _t23), AS3_NN(Player *, _t23)->bestMainTime, ShadowNumber_new(0));
+	_t24 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(Player *, _t24), AS3_NN(Player *, _t24)->bestHardTime, ShadowNumber_new(0));
+	_t25 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(Player *, _t25), AS3_NN(Player *, _t25)->bestInsaneTime, ShadowNumber_new(0));
+	_t26 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(Player *, _t26), AS3_NN(Player *, _t26)->gameTime, ShadowNumber_new(0));
+	_t27 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(Player *, _t27), AS3_NN(Player *, _t27)->clearTime, ShadowNumber_new(0));
 	self->_sleepTimeout = Player_SLEEP_TIMEOUT;
 	AS3_STORE_FIELD(PlayerBulletGroups *, self, self->_bulletGroups, param1);
 	self->_paralyzed = false;
 	self->hasSetHpBar = false;
 	AS3_NN(FlxPoint *, self->maxVelocity)->x = CipherInt_get_value(self->_maxSpeed);
 	AS3_NN(FlxPoint *, self->maxVelocity)->y = CipherInt_get_value(self->_maxSpeed);
-	Player_setMaxHp((Player *)self, AS3_INT((_t3 = Player_STARTING_MAX_HEARTS, ((Number)_t3 * (Player_hpPerHeart((Player *)self))))));
-	Player_setCurHp((Player *)self, AS3_INT((_t4 = Player_STARTING_MAX_HEARTS, ((Number)_t4 * (Player_hpPerHeart((Player *)self))))));
+	Player_setMaxHp((Player *)self, AS3_INT((_t28 = Player_STARTING_MAX_HEARTS, ((Number)_t28 * (Player_hpPerHeart((Player *)self))))));
+	Player_setCurHp((Player *)self, AS3_INT((_t29 = Player_STARTING_MAX_HEARTS, ((Number)_t29 * (Player_hpPerHeart((Player *)self))))));
 	_loc2_ = PlayState_saveData;
 	_loc3_ = Xml_child(AS3_NN(SaveData *, _loc2_)->xml, "vars");
 	if (PlayState_bossRush) {
@@ -333,10 +370,10 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 		Player_setHardMode((Player *)self, false);
 		Player_setInsaneMode((Player *)self, false);
 		if (!(SaveData_isVarSet((SaveData *)_loc2_, "savex"))) {
-			Xml_setChild(Xml_first(_loc3_), "savex", any_num(((Number)(Configurable_getPlayerStartX((Configurable *)PlayState_config, 0)) * 16)));
+			_t30 = _loc3_, Xml_setChild(Xml_first(_t30), "savex", any_num(((Number)(Configurable_getPlayerStartX((Configurable *)PlayState_config, 0)) * 16)));
 		}
 		if (!(SaveData_isVarSet((SaveData *)_loc2_, "savey"))) {
-			Xml_setChild(Xml_first(_loc3_), "savey", any_num(((Number)(Configurable_getPlayerStartY((Configurable *)PlayState_config, 0)) * 16)));
+			_t31 = _loc3_, Xml_setChild(Xml_first(_t31), "savey", any_num(((Number)(Configurable_getPlayerStartY((Configurable *)PlayState_config, 0)) * 16)));
 		}
 		if (!(SaveData_isVarSet((SaveData *)_loc2_, "gameTime"))) {
 			Xml_setChild(Xml_first(_loc3_), "gameTime", any_num(0));
@@ -455,14 +492,14 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 		if (!(SaveData_isVarSet((SaveData *)_loc2_, "weapPrevKey"))) {
 			Xml_setChild(Xml_first(_loc3_), "weapPrevKey", any_str(Player_DEFAULT_WEAPON_PREV_KEY));
 		}
-		self->hasWonGame = SaveData_isVarTrue((SaveData *)_loc2_, "hasWonGame");
-		self->hasWonHardMode = SaveData_isVarTrue((SaveData *)_loc2_, "hasWonHardMode");
-		self->hasWonInsaneMode = SaveData_isVarTrue((SaveData *)_loc2_, "hasWonInsaneMode");
-		self->hasFullClear = SaveData_isVarTrue((SaveData *)_loc2_, "hasFullClear");
-		self->hasWonBossRush = SaveData_isVarTrue((SaveData *)_loc2_, "hasWonBossRush");
-		PlayState_hideTab = SaveData_isVarTrue((SaveData *)_loc2_, "hideTab");
-		PlayState_hideMiniMap = SaveData_isVarTrue((SaveData *)_loc2_, "hideMiniMap");
-		PlayState_hasGoodEnding = SaveData_isVarTrue((SaveData *)_loc2_, "hasGoodEnding");
+		_t32 = self, AS3_NN(Player *, _t32)->hasWonGame = SaveData_isVarTrue((SaveData *)_loc2_, "hasWonGame");
+		_t33 = self, AS3_NN(Player *, _t33)->hasWonHardMode = SaveData_isVarTrue((SaveData *)_loc2_, "hasWonHardMode");
+		_t34 = self, AS3_NN(Player *, _t34)->hasWonInsaneMode = SaveData_isVarTrue((SaveData *)_loc2_, "hasWonInsaneMode");
+		_t35 = self, AS3_NN(Player *, _t35)->hasFullClear = SaveData_isVarTrue((SaveData *)_loc2_, "hasFullClear");
+		_t36 = self, AS3_NN(Player *, _t36)->hasWonBossRush = SaveData_isVarTrue((SaveData *)_loc2_, "hasWonBossRush");
+		_t37 = &PlayState_class, PlayState_hideTab = SaveData_isVarTrue((SaveData *)_loc2_, "hideTab");
+		_t38 = &PlayState_class, PlayState_hideMiniMap = SaveData_isVarTrue((SaveData *)_loc2_, "hideMiniMap");
+		_t39 = &PlayState_class, PlayState_hasGoodEnding = SaveData_isVarTrue((SaveData *)_loc2_, "hasGoodEnding");
 		Player_setEasyMode((Player *)self, SaveData_isVarTrue((SaveData *)_loc2_, "easyMode"));
 		Player_setHardMode((Player *)self, SaveData_isVarTrue((SaveData *)_loc2_, "hardMode"));
 		Player_setInsaneMode((Player *)self, SaveData_isVarTrue((SaveData *)_loc2_, "insaneMode"));
@@ -473,7 +510,7 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 			List_set(self->WEAPON_TIMEOUTS, 2, any_num(0.13));
 		}
 		if (!(SaveData_isVarSet((SaveData *)_loc2_, "maxHp"))) {
-			Xml_setChild(Xml_first(_loc3_), "maxHp", any_num((_t5 = Player_STARTING_MAX_HEARTS, ((Number)_t5 * (Player_hpPerHeart((Player *)self))))));
+			_t40 = _loc3_, Xml_setChild(Xml_first(_t40), "maxHp", any_num((_t41 = Player_STARTING_MAX_HEARTS, ((Number)_t41 * (Player_hpPerHeart((Player *)self))))));
 		}
 		Player_setMaxHp((Player *)self, AS3_INT(as3_str_num(XmlList_toString(XmlList_child(_loc3_, "maxHp")))));
 		Player_setCurHp((Player *)self, 999999999);
@@ -498,12 +535,12 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 		Player_switchToWeapon((Player *)self, AS3_INT(as3_str_num(XmlList_toString(XmlList_child(_loc3_, "lastWeapon")))));
 		Player_setHelixFragments((Player *)self, AS3_INT(as3_str_num(XmlList_toString(XmlList_child(_loc3_, "helixFragments")))));
 		Player_setSnailType((Player *)self, AS3_INT(as3_str_num(XmlList_toString(XmlList_child(_loc3_, "snailType")))));
-		self->hasSeenIsis = SaveData_isVarTrue((SaveData *)_loc2_, "hasSeenIsis");
-		self->hasSeenHelp = SaveData_isVarTrue((SaveData *)_loc2_, "hasSeenHelp");
-		_t6 = PlayState_bossesKilled, _t7 = SaveData_isVarTrue((SaveData *)_loc2_, "bossesKilledOne"), List_set(_t6, 1, any_bool(_t7));
-		_t8 = PlayState_bossesKilled, _t9 = SaveData_isVarTrue((SaveData *)_loc2_, "bossesKilledTwo"), List_set(_t8, 2, any_bool(_t9));
-		_t10 = PlayState_bossesKilled, _t11 = SaveData_isVarTrue((SaveData *)_loc2_, "bossesKilledThree"), List_set(_t10, 3, any_bool(_t11));
-		_t12 = PlayState_bossesKilled, _t13 = SaveData_isVarTrue((SaveData *)_loc2_, "bossesKilledFour"), List_set(_t12, 4, any_bool(_t13));
+		_t42 = self, AS3_NN(Player *, _t42)->hasSeenIsis = SaveData_isVarTrue((SaveData *)_loc2_, "hasSeenIsis");
+		_t43 = self, AS3_NN(Player *, _t43)->hasSeenHelp = SaveData_isVarTrue((SaveData *)_loc2_, "hasSeenHelp");
+		_t44 = PlayState_bossesKilled, _t45 = SaveData_isVarTrue((SaveData *)_loc2_, "bossesKilledOne"), List_set(_t44, 1, any_bool(_t45));
+		_t46 = PlayState_bossesKilled, _t47 = SaveData_isVarTrue((SaveData *)_loc2_, "bossesKilledTwo"), List_set(_t46, 2, any_bool(_t47));
+		_t48 = PlayState_bossesKilled, _t49 = SaveData_isVarTrue((SaveData *)_loc2_, "bossesKilledThree"), List_set(_t48, 3, any_bool(_t49));
+		_t50 = PlayState_bossesKilled, _t51 = SaveData_isVarTrue((SaveData *)_loc2_, "bossesKilledFour"), List_set(_t50, 4, any_bool(_t51));
 		if ((ShadowNumber_get_value(self->bestMainTime) > 0) || (ShadowNumber_get_value(self->bestHardTime) > 0)) {
 			NgMedal_unlockFirstOfFour();
 			NgMedal_unlockStinkyToe();
@@ -571,17 +608,17 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 	while (_loc4_ < 4) {
 		_loc5_ = AS3_INT(((Number)_loc4_ * 20));
 		if (self->_slugMode) {
-			_t14 = (_loc5_ + ((Number)4 * 20)), _loc5_ = AS3_INT(_t14), _t14;
+			_loc5_ = AS3_INT((_loc5_ + ((Number)4 * 20)));
 		}
-		_t15 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t15, LIST(any_num(((int64_t)0 + _loc5_)), any_num(((int64_t)1 + _loc5_))), 3, true);
-		_t16 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t16, LIST(any_num(((int64_t)3 + _loc5_))), 9, false);
-		_t17 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t17, LIST(any_num(((int64_t)4 + _loc5_)), any_num(((int64_t)5 + _loc5_))), 3, true);
-		_t18 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t18, LIST(any_num(((int64_t)7 + _loc5_))), 9, false);
-		_t19 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t19, LIST(any_num(((int64_t)8 + _loc5_)), any_num(((int64_t)9 + _loc5_))), 3, true);
-		_t20 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t20, LIST(any_num(((int64_t)11 + _loc5_))), 9, false);
-		_t21 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t21, LIST(any_num(((int64_t)12 + _loc5_)), any_num(((int64_t)13 + _loc5_))), 3, true);
-		_t22 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t22, LIST(any_num(((int64_t)15 + _loc5_))), 9, false);
-		_t23 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t23, LIST(any_num(((int64_t)16 + _loc5_)), any_num(((int64_t)17 + _loc5_)), any_num(((int64_t)18 + _loc5_)), any_num(((int64_t)19 + _loc5_))), 30, true);
+		_t52 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t52, LIST(any_num(((int64_t)0 + _loc5_)), any_num(((int64_t)1 + _loc5_))), 3, true);
+		_t53 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t53, LIST(any_num(((int64_t)3 + _loc5_))), 9, false);
+		_t54 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t54, LIST(any_num(((int64_t)4 + _loc5_)), any_num(((int64_t)5 + _loc5_))), 3, true);
+		_t55 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t55, LIST(any_num(((int64_t)7 + _loc5_))), 9, false);
+		_t56 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t56, LIST(any_num(((int64_t)8 + _loc5_)), any_num(((int64_t)9 + _loc5_))), 3, true);
+		_t57 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t57, LIST(any_num(((int64_t)11 + _loc5_))), 9, false);
+		_t58 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t58, LIST(any_num(((int64_t)12 + _loc5_)), any_num(((int64_t)13 + _loc5_))), 3, true);
+		_t59 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t59, LIST(any_num(((int64_t)15 + _loc5_))), 9, false);
+		_t60 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t60, LIST(any_num(((int64_t)16 + _loc5_)), any_num(((int64_t)17 + _loc5_)), any_num(((int64_t)18 + _loc5_)), any_num(((int64_t)19 + _loc5_))), 30, true);
 		_loc4_++;
 	}
 	Player_setFaceDir((Player *)self, Player_FACE_FLOOR_RIGHT, true, false);
@@ -675,10 +712,10 @@ void Player_checkInput_handleSlugCheat(Player *self)
 {
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
-	int32_t _t1;
+	CipherInt *_t1;
 	int32_t _t2;
-	Number _t3;
-	const char *_t4;
+	CipherInt *_t3;
+	int32_t _t4;
 	const char *_t5;
 	const char *_t6;
 	const char *_t7;
@@ -687,6 +724,7 @@ void Player_checkInput_handleSlugCheat(Player *self)
 	const char *_t10;
 	const char *_t11;
 	const char *_t12;
+	const char *_t13;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -696,10 +734,10 @@ void Player_checkInput_handleSlugCheat(Player *self)
 	if (as3_streq(FlxInput_getLastKeys((FlxInput *)FlxG_keys, 4), "SLUG")) {
 		Sfx_playSlugMode();
 		Player_hideInShell((Player *)self, false);
-		CipherInt_set_value(self->_maxHp, AS3_INT((_t1 = CipherInt_get_value(self->_maxHp), ((Number)_t1 / (Player_hpPerHeart((Player *)self))))));
+		_t1 = self->_maxHp, CipherInt_set_value(_t1, AS3_INT((_t2 = CipherInt_get_value(self->_maxHp), ((Number)_t2 / (Player_hpPerHeart((Player *)self))))));
 		self->_slugMode = true;
 		self->_hardMode = true;
-		CipherInt_set_value(self->_maxHp, AS3_INT((_t2 = CipherInt_get_value(self->_maxHp), ((Number)_t2 * (Player_hpPerHeart((Player *)self))))));
+		_t3 = self->_maxHp, CipherInt_set_value(_t3, AS3_INT((_t4 = CipherInt_get_value(self->_maxHp), ((Number)_t4 * (Player_hpPerHeart((Player *)self))))));
 		Player_setMaxHp((Player *)self, Player_getMaxHp((Player *)self));
 		Player_setCurHp((Player *)self, 999999999);
 		List_set(self->WEAPON_TIMEOUTS, 0, any_num(0.046));
@@ -710,17 +748,17 @@ void Player_checkInput_handleSlugCheat(Player *self)
 		while (_loc1_ < 4) {
 			_loc2_ = AS3_INT(((Number)_loc1_ * 20));
 			if (self->_slugMode) {
-				_t3 = (_loc2_ + ((Number)4 * 20)), _loc2_ = AS3_INT(_t3), _t3;
+				_loc2_ = AS3_INT((_loc2_ + ((Number)4 * 20)));
 			}
-			_t4 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t4, LIST(any_num(((int64_t)0 + _loc2_)), any_num(((int64_t)1 + _loc2_))), 3, true);
-			_t5 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t5, LIST(any_num(((int64_t)3 + _loc2_))), 9, false);
-			_t6 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t6, LIST(any_num(((int64_t)4 + _loc2_)), any_num(((int64_t)5 + _loc2_))), 3, true);
-			_t7 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t7, LIST(any_num(((int64_t)7 + _loc2_))), 9, false);
-			_t8 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t8, LIST(any_num(((int64_t)8 + _loc2_)), any_num(((int64_t)9 + _loc2_))), 3, true);
-			_t9 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t9, LIST(any_num(((int64_t)11 + _loc2_))), 9, false);
-			_t10 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t10, LIST(any_num(((int64_t)12 + _loc2_)), any_num(((int64_t)13 + _loc2_))), 3, true);
-			_t11 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t11, LIST(any_num(((int64_t)15 + _loc2_))), 9, false);
-			_t12 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t12, LIST(any_num(((int64_t)16 + _loc2_)), any_num(((int64_t)17 + _loc2_)), any_num(((int64_t)18 + _loc2_)), any_num(((int64_t)19 + _loc2_))), 30, true);
+			_t5 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t5, LIST(any_num(((int64_t)0 + _loc2_)), any_num(((int64_t)1 + _loc2_))), 3, true);
+			_t6 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t6, LIST(any_num(((int64_t)3 + _loc2_))), 9, false);
+			_t7 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t7, LIST(any_num(((int64_t)4 + _loc2_)), any_num(((int64_t)5 + _loc2_))), 3, true);
+			_t8 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t8, LIST(any_num(((int64_t)7 + _loc2_))), 9, false);
+			_t9 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t9, LIST(any_num(((int64_t)8 + _loc2_)), any_num(((int64_t)9 + _loc2_))), 3, true);
+			_t10 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t10, LIST(any_num(((int64_t)11 + _loc2_))), 9, false);
+			_t11 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t11, LIST(any_num(((int64_t)12 + _loc2_)), any_num(((int64_t)13 + _loc2_))), 3, true);
+			_t12 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t12, LIST(any_num(((int64_t)15 + _loc2_))), 9, false);
+			_t13 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t13, LIST(any_num(((int64_t)16 + _loc2_)), any_num(((int64_t)17 + _loc2_)), any_num(((int64_t)18 + _loc2_)), any_num(((int64_t)19 + _loc2_))), 30, true);
 			_loc1_++;
 		}
 		Player_playAnim((Player *)self, "death");
@@ -936,6 +974,10 @@ void Player_checkInput_jump(Player *self)
 {
 	int _s1;
 	uint32_t _t2;
+	FlxPoint *_t3;
+	FlxPoint *_t4;
+	FlxPoint *_t5;
+	FlxPoint *_t6;
 	AS3_SELF(self);
 	if (Player_justPressedJump((Player *)self)) {
 		if (self->_hidingInShell) {
@@ -951,22 +993,22 @@ void Player_checkInput_jump(Player *self)
 		switch (_s1) {
 		case 0:
 			if (AS3_NN(FlxPoint *, self->velocity)->y > 0) {
-				AS3_NN(FlxPoint *, self->velocity)->y = Utility_integrate(AS3_NN(FlxPoint *, self->velocity)->y, 0, 4, FlxG_elapsed, 0.1);
+				_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->y = Utility_integrate(AS3_NN(FlxPoint *, self->velocity)->y, 0, 4, FlxG_elapsed, 0.1);
 			}
 			break;
 		case 1:
 			if (AS3_NN(FlxPoint *, self->velocity)->y < 0) {
-				AS3_NN(FlxPoint *, self->velocity)->y = Utility_integrate(AS3_NN(FlxPoint *, self->velocity)->y, 0, 4, FlxG_elapsed, 0.1);
+				_t4 = self->velocity, AS3_NN(FlxPoint *, _t4)->y = Utility_integrate(AS3_NN(FlxPoint *, self->velocity)->y, 0, 4, FlxG_elapsed, 0.1);
 			}
 			break;
 		case 2:
 			if (AS3_NN(FlxPoint *, self->velocity)->x > 0) {
-				AS3_NN(FlxPoint *, self->velocity)->x = Utility_integrate(AS3_NN(FlxPoint *, self->velocity)->x, 0, 4, FlxG_elapsed, 0.1);
+				_t5 = self->velocity, AS3_NN(FlxPoint *, _t5)->x = Utility_integrate(AS3_NN(FlxPoint *, self->velocity)->x, 0, 4, FlxG_elapsed, 0.1);
 			}
 			break;
 		case 3:
 			if (AS3_NN(FlxPoint *, self->velocity)->x < 0) {
-				AS3_NN(FlxPoint *, self->velocity)->x = Utility_integrate(AS3_NN(FlxPoint *, self->velocity)->x, 0, 4, FlxG_elapsed, 0.1);
+				_t6 = self->velocity, AS3_NN(FlxPoint *, _t6)->x = Utility_integrate(AS3_NN(FlxPoint *, self->velocity)->x, 0, 4, FlxG_elapsed, 0.1);
 			}
 			;
 		}
@@ -1088,6 +1130,8 @@ void Player_heal(Player *self, int32_t param1)
 
 void Player_kill(Player *self)
 {
+	Player *_t1;
+	Player *_t2;
 	AS3_SELF(self);
 	if (self->dead) {
 		return;
@@ -1106,8 +1150,8 @@ void Player_kill(Player *self)
 	}
 	if (!self->_invincible) {
 		Utility_stackTrace("setting timer for kill()");
-		self->deathFadeInterval = pkgfn_setInterval_call(any_fn(self, (void *)Player_deathFade), Player_DEATHFADE_DELAY, List_new());
-		self->reviveInterval = pkgfn_setInterval_call(any_fn(self, (void *)Player_revive), Player_REVIVE_DELAY, List_new());
+		_t1 = self, AS3_NN(Player *, _t1)->deathFadeInterval = pkgfn_setInterval_call(any_fn(self, (void *)Player_deathFade), Player_DEATHFADE_DELAY, List_new());
+		_t2 = self, AS3_NN(Player *, _t2)->reviveInterval = pkgfn_setInterval_call(any_fn(self, (void *)Player_revive), Player_REVIVE_DELAY, List_new());
 		Player_setFaceDir((Player *)self, Player_FACE_FLOOR_RIGHT, true, false);
 	}
 }
@@ -1121,6 +1165,7 @@ void Player_deathFade(Player *self)
 
 void Player_revive(Player *self)
 {
+	Player *_t1;
 	AS3_SELF(self);
 	pkgfn_clearInterval_call(self->reviveInterval);
 	Player_setFaceDir((Player *)self, Player_FACE_FLOOR_RIGHT, true, false);
@@ -1130,7 +1175,7 @@ void Player_revive(Player *self)
 	self->_mostRecentUpDown = Player_DIR_DOWN;
 	self->_mostRecentLeftRight = Player_DIR_RIGHT;
 	Player_teleportTo((Player *)self, 32, 32);
-	self->teleportInterval = pkgfn_setInterval_call(any_fn(self, (void *)Player_realTeleport), Player_TELEPORT_DELAY, List_new());
+	_t1 = self, AS3_NN(Player *, _t1)->teleportInterval = pkgfn_setInterval_call(any_fn(self, (void *)Player_realTeleport), Player_TELEPORT_DELAY, List_new());
 	if (PlayState_bossRush) {
 		(Music_inited ? (void)0 : Music_static_init()), Music_playBoss1();
 		List_set(PlayState_bossesKilled, 1, any_bool(false));
@@ -1373,7 +1418,7 @@ void Player_switchToPrevWeapon(Player *self)
 	}
 	_loc1_ = any_num(CipherInt_get_value(self->_currentWeapon));
 	do {
-		_t1 = any_to_num(_loc1_), _loc1_ = any_num((any_to_num(_loc1_) - 1)), _t1;
+		_t1 = any_to_num(_loc1_), _loc1_ = any_num(((+(any_to_num(_loc1_))) - 1)), _t1;
 		_loc1_ = any_add(_loc1_, any_num(3));
 		_loc1_ = any_num(as3_mod(any_to_num(_loc1_), 3));
 	} while (!(any_to_bool(dyn_index_in(&Player_class, any_obj(self->_hasWeapon), _loc1_))));
@@ -1419,7 +1464,7 @@ void Player_shootCurrentWeapon(Player *self)
 	_loc8_ = 0;
 	_loc9_ = 0;
 	while ((CipherInt_get_value(self->_currentWeapon) > Player_WEAPON_NONE) && !(any_to_bool(List_get(self->_hasWeapon, CipherInt_get_value(self->_currentWeapon))))) {
-		CipherInt_set_value(self->_currentWeapon, (int32_t)(uint32_t)(((int64_t)(CipherInt_get_value(self->_currentWeapon)) - 1)));
+		CipherInt_set_value(self->_currentWeapon, (int32_t)(uint32_t)(((int64_t)(+(CipherInt_get_value(self->_currentWeapon))) - 1)));
 	}
 	if (CipherInt_get_value(self->_currentWeapon) == Player_WEAPON_NONE) {
 		return;
@@ -1982,9 +2027,10 @@ bool Player_isIcy(Player *self)
 
 void Player_setSnailType(Player *self, int32_t param1)
 {
+	Player *_t1;
 	AS3_SELF(self);
 	CipherInt_set_value(self->_snailType, param1);
-	AS3_STORE_FIELD(const char *, self, self->_snailTypePrefix, AS3_CAT("snail", as3_num_toString(param1, 10), "_"));
+	_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(Player *, _t1), AS3_NN(Player *, _t1)->_snailTypePrefix, AS3_CAT("snail", as3_num_toString(param1, 10), "_"));
 	CheckBool_set_value(self->_hasColdFoot, (param1 >= Player_SNAILTYPE_ICE));
 	CheckBool_set_value(self->_hasGravityJump, (param1 >= Player_SNAILTYPE_GRAVITY));
 	CheckBool_set_value(self->_hasArmor, (param1 >= Player_SNAILTYPE_METAL));
@@ -2332,10 +2378,12 @@ int32_t Player_getMaxHp(Player *self)
 void Player_setMaxHp(Player *self, int32_t param1)
 {
 	int32_t _t1;
+	CipherInt *_t2;
+	Number _t3;
 	AS3_SELF(self);
 	CipherInt_set_value(self->_maxHp, param1);
 	if (_t1 = CipherInt_get_value(self->_maxHp), (_t1 > ((Number)(Player_hpPerHeart((Player *)self)) * Player_MAX_HEART_CONTAINERS))) {
-		CipherInt_set_value(self->_maxHp, AS3_INT(((Number)(Player_hpPerHeart((Player *)self)) * Player_MAX_HEART_CONTAINERS)));
+		_t2 = self->_maxHp, CipherInt_set_value(_t2, AS3_INT((_t3 = ((Number)(Player_hpPerHeart((Player *)self)) * Player_MAX_HEART_CONTAINERS))));
 	}
 	Player_setCurHp((Player *)self, CipherInt_get_value(self->_maxHp));
 	HeartHud_setMaxHp((HeartHud *)(AS3_NN(Hud *, PlayState_hud)->heartHud), CipherInt_get_value(self->_maxHp), self);
@@ -2490,9 +2538,9 @@ void Player_setSaveCoords(Player *self, int32_t param1, int32_t param2, bool par
 		SavingText_setSaving((SavingText *)PlayState_savingText);
 	}
 	_loc4_ = Xml_new(any_obj(Xml_parse("<vars/>")));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<savex>", Xml_value(any_num(param1), false), "</savex>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<savey>", Xml_value(any_num(param2), false), "</savey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<lastWeapon>", Xml_value(any_num(CipherInt_get_value(self->_currentWeapon)), false), "</lastWeapon>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<savex>", Xml_value(any_num(param1), false), "</savex>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<savey>", Xml_value(any_num(param2), false), "</savey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<lastWeapon>", Xml_value(any_num(CipherInt_get_value(self->_currentWeapon)), false), "</lastWeapon>"))));
 	if (Player_firingMode != 0) {
 		Xml_appendChild(_loc4_, any_obj(Xml_parse("<toggleFire>true</toggleFire>")));
 	}
@@ -2520,8 +2568,8 @@ void Player_setSaveCoords(Player *self, int32_t param1, int32_t param2, bool par
 	if (PlayState_hideTab) {
 		Xml_appendChild(_loc4_, any_obj(Xml_parse("<hideTab>true</hideTab>")));
 	}
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<snailType>", Xml_value(any_num(CipherInt_get_value(self->_snailType)), false), "</snailType>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<maxHp>", Xml_value(any_num(CipherInt_get_value(self->_maxHp)), false), "</maxHp>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<snailType>", Xml_value(any_num(CipherInt_get_value(self->_snailType)), false), "</snailType>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<maxHp>", Xml_value(any_num(CipherInt_get_value(self->_maxHp)), false), "</maxHp>"))));
 	if (any_to_bool(List_get(PlayState_bossesKilled, 1))) {
 		Xml_appendChild(_loc4_, any_obj(Xml_parse("<bossesKilledOne>true</bossesKilledOne>")));
 	}
@@ -2552,43 +2600,43 @@ void Player_setSaveCoords(Player *self, int32_t param1, int32_t param2, bool par
 	if (any_to_bool(List_get(self->_hasWeapon, 2))) {
 		Xml_appendChild(_loc4_, any_obj(Xml_parse("<hasWeaponTwo>true</hasWeaponTwo>")));
 	}
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<gameTime>", Xml_value(any_num(ShadowNumber_get_value(self->gameTime)), false), "</gameTime>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<helixFragments>", Xml_value(any_num(CipherInt_get_value(self->_helixFragments)), false), "</helixFragments>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<gameTime>", Xml_value(any_num(ShadowNumber_get_value(self->gameTime)), false), "</gameTime>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<helixFragments>", Xml_value(any_num(CipherInt_get_value(self->_helixFragments)), false), "</helixFragments>"))));
 	if (self->hasSeenIsis) {
-		Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<hasSeenIsis>", Xml_value(any_bool(self->hasSeenIsis), false), "</hasSeenIsis>"))));
+		Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<hasSeenIsis>", Xml_value(any_bool(self->hasSeenIsis), false), "</hasSeenIsis>"))));
 	}
 	if (self->hasSeenHelp) {
-		Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<hasSeenHelp>", Xml_value(any_bool(self->hasSeenHelp), false), "</hasSeenHelp>"))));
+		Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<hasSeenHelp>", Xml_value(any_bool(self->hasSeenHelp), false), "</hasSeenHelp>"))));
 	}
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<hasWonGame>", Xml_value(any_bool(self->hasWonGame), false), "</hasWonGame>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<hasWonHardMode>", Xml_value(any_bool(self->hasWonHardMode), false), "</hasWonHardMode>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<hasWonInsaneMode>", Xml_value(any_bool(self->hasWonInsaneMode), false), "</hasWonInsaneMode>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<hasFullClear>", Xml_value(any_bool(self->hasFullClear), false), "</hasFullClear>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<hasWonBossRush>", Xml_value(any_bool(self->hasWonBossRush), false), "</hasWonBossRush>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<bestBossRushTime>", Xml_value(any_num(ShadowNumber_get_value(self->bestBossRushTime)), false), "</bestBossRushTime>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<bestMainTime>", Xml_value(any_num(ShadowNumber_get_value(self->bestMainTime)), false), "</bestMainTime>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<bestHardTime>", Xml_value(any_num(ShadowNumber_get_value(self->bestHardTime)), false), "</bestHardTime>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<bestInsaneTime>", Xml_value(any_num(ShadowNumber_get_value(self->bestInsaneTime)), false), "</bestInsaneTime>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<mapKey>", Xml_value(any_str(Player_MAP_KEY), false), "</mapKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<jumpKey>", Xml_value(any_str(Player_JUMP_KEY), false), "</jumpKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<shootKey>", Xml_value(any_str(Player_SHOOT_KEY), false), "</shootKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<strafeKey>", Xml_value(any_str(Player_STRAFE_KEY), false), "</strafeKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<upKey>", Xml_value(any_str(Player_UP_KEY), false), "</upKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<downKey>", Xml_value(any_str(Player_DOWN_KEY), false), "</downKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<leftKey>", Xml_value(any_str(Player_LEFT_KEY), false), "</leftKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<rightKey>", Xml_value(any_str(Player_RIGHT_KEY), false), "</rightKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<jumpAltKey>", Xml_value(any_str(Player_ALT_JUMP_KEY), false), "</jumpAltKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<shootAltKey>", Xml_value(any_str(Player_ALT_SHOOT_KEY), false), "</shootAltKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<strafeAltKey>", Xml_value(any_str(Player_ALT_STRAFE_KEY), false), "</strafeAltKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<upAltKey>", Xml_value(any_str(Player_ALT_UP_KEY), false), "</upAltKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<downAltKey>", Xml_value(any_str(Player_ALT_DOWN_KEY), false), "</downAltKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<leftAltKey>", Xml_value(any_str(Player_ALT_LEFT_KEY), false), "</leftAltKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<rightAltKey>", Xml_value(any_str(Player_ALT_RIGHT_KEY), false), "</rightAltKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<weap1Key>", Xml_value(any_str(Player_WEAPON_1_KEY), false), "</weap1Key>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<weap2Key>", Xml_value(any_str(Player_WEAPON_2_KEY), false), "</weap2Key>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<weap3Key>", Xml_value(any_str(Player_WEAPON_3_KEY), false), "</weap3Key>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<weapNextKey>", Xml_value(any_str(Player_WEAPON_NEXT_KEY), false), "</weapNextKey>"))));
-	Xml_appendChild(_loc4_, any_obj(Xml_parse(AS3_CAT("<weapPrevKey>", Xml_value(any_str(Player_WEAPON_PREV_KEY), false), "</weapPrevKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<hasWonGame>", Xml_value(any_bool(self->hasWonGame), false), "</hasWonGame>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<hasWonHardMode>", Xml_value(any_bool(self->hasWonHardMode), false), "</hasWonHardMode>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<hasWonInsaneMode>", Xml_value(any_bool(self->hasWonInsaneMode), false), "</hasWonInsaneMode>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<hasFullClear>", Xml_value(any_bool(self->hasFullClear), false), "</hasFullClear>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<hasWonBossRush>", Xml_value(any_bool(self->hasWonBossRush), false), "</hasWonBossRush>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<bestBossRushTime>", Xml_value(any_num(ShadowNumber_get_value(self->bestBossRushTime)), false), "</bestBossRushTime>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<bestMainTime>", Xml_value(any_num(ShadowNumber_get_value(self->bestMainTime)), false), "</bestMainTime>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<bestHardTime>", Xml_value(any_num(ShadowNumber_get_value(self->bestHardTime)), false), "</bestHardTime>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<bestInsaneTime>", Xml_value(any_num(ShadowNumber_get_value(self->bestInsaneTime)), false), "</bestInsaneTime>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<mapKey>", Xml_value(any_str(Player_MAP_KEY), false), "</mapKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<jumpKey>", Xml_value(any_str(Player_JUMP_KEY), false), "</jumpKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<shootKey>", Xml_value(any_str(Player_SHOOT_KEY), false), "</shootKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<strafeKey>", Xml_value(any_str(Player_STRAFE_KEY), false), "</strafeKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<upKey>", Xml_value(any_str(Player_UP_KEY), false), "</upKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<downKey>", Xml_value(any_str(Player_DOWN_KEY), false), "</downKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<leftKey>", Xml_value(any_str(Player_LEFT_KEY), false), "</leftKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<rightKey>", Xml_value(any_str(Player_RIGHT_KEY), false), "</rightKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<jumpAltKey>", Xml_value(any_str(Player_ALT_JUMP_KEY), false), "</jumpAltKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<shootAltKey>", Xml_value(any_str(Player_ALT_SHOOT_KEY), false), "</shootAltKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<strafeAltKey>", Xml_value(any_str(Player_ALT_STRAFE_KEY), false), "</strafeAltKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<upAltKey>", Xml_value(any_str(Player_ALT_UP_KEY), false), "</upAltKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<downAltKey>", Xml_value(any_str(Player_ALT_DOWN_KEY), false), "</downAltKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<leftAltKey>", Xml_value(any_str(Player_ALT_LEFT_KEY), false), "</leftAltKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<rightAltKey>", Xml_value(any_str(Player_ALT_RIGHT_KEY), false), "</rightAltKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<weap1Key>", Xml_value(any_str(Player_WEAPON_1_KEY), false), "</weap1Key>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<weap2Key>", Xml_value(any_str(Player_WEAPON_2_KEY), false), "</weap2Key>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<weap3Key>", Xml_value(any_str(Player_WEAPON_3_KEY), false), "</weap3Key>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<weapNextKey>", Xml_value(any_str(Player_WEAPON_NEXT_KEY), false), "</weapNextKey>"))));
+	Xml_appendChild(_loc4_, any_obj(Xml_parseStrict(AS3_CAT("<weapPrevKey>", Xml_value(any_str(Player_WEAPON_PREV_KEY), false), "</weapPrevKey>"))));
 	dyn_delete(any_obj(AS3_NN(SaveData *, PlayState_saveData)->xml), any_str("vars"));
 	Xml_setChild(AS3_NN(SaveData *, PlayState_saveData)->xml, "vars", any_obj(_loc4_));
 	UniqueBlocks_saveAll((UniqueBlocks *)PlayState_uniqueBlocks);
@@ -2691,6 +2739,10 @@ void Player_setHasDevastator(Player *self, bool param1)
 
 void Player_setHelixFragments(Player *self, int32_t param1)
 {
+	FlxText *_t1;
+	const char *_t2;
+	FlxText *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	CipherInt_set_value(self->_helixFragments, param1);
 	if (CipherInt_get_value(self->_helixFragments) > Player_MAX_HELIX_FRAGMENTS) {
@@ -2700,11 +2752,11 @@ void Player_setHelixFragments(Player *self, int32_t param1)
 		if (CipherInt_get_value(self->_helixFragments) == 0) {
 			AS3_NN(FlxSprite *, AS3_NN(Subscreen *, AS3_NN(MiniMap *, PlayState_miniMap)->subscreen)->helixSprite)->visible = false;
 			AS3_NN(FlxText *, AS3_NN(Subscreen *, AS3_NN(MiniMap *, PlayState_miniMap)->subscreen)->helixText)->visible = false;
-			FlxText_set_text(AS3_NN(Subscreen *, AS3_NN(MiniMap *, PlayState_miniMap)->subscreen)->helixText, AS3_CAT("x ", as3_num_toString(CipherInt_get_value(self->_helixFragments), 10)));
+			_t1 = AS3_NN(Subscreen *, AS3_NN(MiniMap *, PlayState_miniMap)->subscreen)->helixText, FlxText_set_text(_t1, (_t2 = AS3_CAT("x ", as3_num_toString(CipherInt_get_value(self->_helixFragments), 10))));
 		} else {
 			AS3_NN(FlxSprite *, AS3_NN(Subscreen *, AS3_NN(MiniMap *, PlayState_miniMap)->subscreen)->helixSprite)->visible = true;
 			AS3_NN(FlxText *, AS3_NN(Subscreen *, AS3_NN(MiniMap *, PlayState_miniMap)->subscreen)->helixText)->visible = true;
-			FlxText_set_text(AS3_NN(Subscreen *, AS3_NN(MiniMap *, PlayState_miniMap)->subscreen)->helixText, AS3_CAT("x ", as3_num_toString(CipherInt_get_value(self->_helixFragments), 10)));
+			_t3 = AS3_NN(Subscreen *, AS3_NN(MiniMap *, PlayState_miniMap)->subscreen)->helixText, FlxText_set_text(_t3, (_t4 = AS3_CAT("x ", as3_num_toString(CipherInt_get_value(self->_helixFragments), 10))));
 		}
 	}
 }

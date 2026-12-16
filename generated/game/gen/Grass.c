@@ -106,7 +106,6 @@ Grass *Grass_new(int32_t param1, int32_t param2)
 
 void Grass_ctor(Grass *self, int32_t param1, int32_t param2)
 {
-	Number _t1;
 	param1 -= Grass_IMG_OFS_X;
 	param2 -= Grass_IMG_OFS_Y;
 	SUPER(Item_ctor((Item *)self, param1, param2, false));
@@ -118,7 +117,7 @@ void Grass_ctor(Grass *self, int32_t param1, int32_t param2)
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_hardMode) {
 		self->hp = 1;
 	} else if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_easyMode) {
-		_t1 = ((Number)self->hp * 2), self->hp = AS3_INT(_t1), _t1;
+		self->hp = AS3_INT(((Number)self->hp * 2));
 	}
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);

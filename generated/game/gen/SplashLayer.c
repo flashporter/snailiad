@@ -78,16 +78,19 @@ SplashLayer *SplashLayer_new(void)
 
 void SplashLayer_ctor(SplashLayer *self)
 {
+	SplashLayer *_t1;
+	FlxPoint *_t2;
+	SplashLayer *_t3;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	FlxMouse_show((FlxMouse *)FlxG_mouse, NULL, 0, 0);
 	FlxG_noPause = true;
-	AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(SplashLayer *, _t1), AS3_NN(SplashLayer *, _t1)->bg, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxSprite *, self->bg)->y = 0;
 	AS3_NN(FlxSprite *, self->bg)->x = 0;
 	FlxSprite_createGraphic((FlxSprite *)self->bg, FlxG_width, FlxG_height, 4278190080u, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, self->bg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg, false);
-	AS3_STORE_FIELD(SponsorSplash *, self, self->splash, SponsorSplash_new());
+	_t3 = self, AS3_STORE_FIELD(SponsorSplash *, AS3_NN(SplashLayer *, _t3), AS3_NN(SplashLayer *, _t3)->splash, SponsorSplash_new());
 	FlxSprite_set_alpha((FlxSprite *)self->splash, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->splash, false);
 }

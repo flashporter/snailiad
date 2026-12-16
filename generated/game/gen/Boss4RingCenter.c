@@ -110,20 +110,22 @@ Boss4RingCenter *Boss4RingCenter_new(int32_t param1, int32_t param2)
 void Boss4RingCenter_ctor(Boss4RingCenter *self, int32_t param1, int32_t param2)
 {
 	int32_t _loc3_ = 0;
-	As3List *_t1;
-	int32_t _t2;
-	EnemyBullet *_t3;
+	Boss4RingCenter *_t1;
+	As3List *_t2;
+	int32_t _t3;
+	EnemyBullet *_t4;
+	Boss4RingCenter *_t5;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 99999, 0, 0, true));
-	AS3_STORE_FIELD(As3List *, self, self->_rings, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss4RingCenter *, _t1), AS3_NN(Boss4RingCenter *, _t1)->_rings, List_new());
 	_loc3_ = 0;
 	while (_loc3_ < Boss4RingCenter_RING_NUM) {
-		_t1 = self->_rings, _t2 = _loc3_, _t3 = EnemyBulletPool_getBullet((EnemyBulletPool *)PlayState_enemyBulletPool, 8), List_set(_t1, _t2, any_obj(_t3));
+		_t2 = self->_rings, _t3 = _loc3_, _t4 = EnemyBulletPool_getBullet((EnemyBulletPool *)PlayState_enemyBulletPool, 8), List_set(_t2, _t3, any_obj(_t4));
 		if (any_to_bool(List_get(self->_rings, _loc3_))) {
 			dyn_callv_site(&_dx1, &Boss4RingCenter_class, List_get(self->_rings, _loc3_), "shoot", 5, (Any[]){any_num(self->x), any_num(self->y), any_num(0), any_num(0), any_num(Boss4RingCenter_RING_LIFETIME)});
 		}
 		_loc3_++;
 	}
-	self->_theta = Math_atan2((AS3_NN(Player *, PlayState_player)->y - self->y), (AS3_NN(Player *, PlayState_player)->x - self->x));
+	_t5 = self, AS3_NN(Boss4RingCenter *, _t5)->_theta = Math_atan2((AS3_NN(Player *, PlayState_player)->y - self->y), (AS3_NN(Player *, PlayState_player)->x - self->x));
 	if (AS3_NN(Player *, PlayState_player)->_slugMode) {
 		self->_acceleration = 170;
 		self->TURN_SPEED = 0.4;
@@ -148,15 +150,17 @@ void Boss4RingCenter_destroy(Boss4RingCenter *self)
 void Boss4RingCenter_updateRingPos(Boss4RingCenter *self)
 {
 	int32_t _loc1_ = 0;
-	Number _t1;
+	Any _t1;
 	Number _t2;
 	Number _t3;
-	Number _t4;
+	Any _t4;
+	Number _t5;
+	Number _t6;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	while (_loc1_ < Boss4RingCenter_RING_NUM) {
-		dyn_set_site(&_dx2, &Boss4RingCenter_class, List_get(self->_rings, _loc1_), "x", any_num((_t1 = self->x, (_t1 + (_t2 = self->_radius, (_t2 * cos((self->_ringTheta + (((Number)(2 * Math_PI) / Boss4RingCenter_RING_NUM) * _loc1_)))))))));
-		dyn_set_site(&_dx3, &Boss4RingCenter_class, List_get(self->_rings, _loc1_), "y", any_num((_t3 = self->y, (_t3 + (_t4 = self->_radius, (_t4 * sin((self->_ringTheta + (((Number)(2 * Math_PI) / Boss4RingCenter_RING_NUM) * _loc1_)))))))));
+		_t1 = List_get(self->_rings, _loc1_), dyn_set_site(&_dx2, &Boss4RingCenter_class, _t1, "x", any_num((_t2 = self->x, (_t2 + (_t3 = self->_radius, (_t3 * cos((self->_ringTheta + (((Number)(2 * Math_PI) / Boss4RingCenter_RING_NUM) * _loc1_)))))))));
+		_t4 = List_get(self->_rings, _loc1_), dyn_set_site(&_dx3, &Boss4RingCenter_class, _t4, "y", any_num((_t5 = self->y, (_t5 + (_t6 = self->_radius, (_t6 * sin((self->_ringTheta + (((Number)(2 * Math_PI) / Boss4RingCenter_RING_NUM) * _loc1_)))))))));
 		_loc1_++;
 	}
 }
@@ -181,8 +185,10 @@ void Boss4RingCenter_updateAim(Boss4RingCenter *self)
 
 void Boss4RingCenter_update(Boss4RingCenter *self)
 {
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
+	FlxPoint *_t3;
+	Number _t4;
 	AS3_SELF(self);
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
 		return;
@@ -190,8 +196,8 @@ void Boss4RingCenter_update(Boss4RingCenter *self)
 	self->_radius += (self->RADIUS_VEL * FlxG_elapsed);
 	self->_ringTheta += ((FlxG_elapsed * Math_PI) * Boss4RingCenter_RING_THETA_VEL);
 	self->_velocity += (self->_acceleration * FlxG_elapsed);
-	AS3_NN(FlxPoint *, self->velocity)->x = (_t1 = self->_velocity, (_t1 * cos(self->_theta)));
-	AS3_NN(FlxPoint *, self->velocity)->y = (_t2 = self->_velocity, (_t2 * sin(self->_theta)));
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (_t2 = self->_velocity, (_t2 * cos(self->_theta)));
+	_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->y = (_t4 = self->_velocity, (_t4 * sin(self->_theta)));
 	Boss4RingCenter_updateRingPos((Boss4RingCenter *)self);
 	Boss4RingCenter_updateAim((Boss4RingCenter *)self);
 	SUPER(Enemy_update((Enemy *)self));

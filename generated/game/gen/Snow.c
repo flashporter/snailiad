@@ -96,6 +96,9 @@ Snow *Snow_new(void)
 
 void Snow_ctor(Snow *self)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	Snow *_t3;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	self->oldScrollX = FlxG_scroll->x;
 	self->oldScrollY = FlxG_scroll->y;
@@ -106,14 +109,15 @@ void Snow_ctor(Snow *self)
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->x = (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_width);
 	self->y = (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_height);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
-	AS3_NN(FlxPoint *, self->velocity)->y = (30 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 60));
-	self->elapsed = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * Math_PI) * 2);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->y = (30 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 60));
+	_t3 = self, AS3_NN(Snow *, _t3)->elapsed = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * Math_PI) * 2);
 	self->speed = 40;
 }
 
 void Snow_update(Snow *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	self->x += (FlxG_scroll->x - self->oldScrollX);
 	self->y += (FlxG_scroll->y - self->oldScrollY);
@@ -130,7 +134,7 @@ void Snow_update(Snow *self)
 	} else if (self->y < (-self->height)) {
 		self->y += FlxG_height;
 	}
-	AS3_NN(FlxPoint *, self->velocity)->x = (((sin((self->elapsed * 4)) - 1)) * self->speed);
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (((sin((self->elapsed * 4)) - 1)) * self->speed);
 	SUPER(FlxSprite_update((FlxSprite *)self));
 }
 

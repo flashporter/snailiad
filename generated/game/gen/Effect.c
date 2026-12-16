@@ -208,7 +208,7 @@ As3List *Effect_stripUnchangedValues(As3List *param1)
 		if (!any_eq(dyn_get_site(&_dx1, &Effect_class, List_get(param1, _loc2_), "stripUnchangedValues"), any_bool(false))) {
 			for (_l1 = any_keys(dyn_get_site(&_dx2, &Effect_class, List_get(param1, _loc2_), "start")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				_loc3_ = List_get(_l1, _i1);
-				if (any_eq(dyn_index_in(&Effect_class, dyn_get_site(&_dx3, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_), dyn_index_in(&Effect_class, dyn_get_site(&_dx4, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)) || (((as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_dx5, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_)), "number") && as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_dx6, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)), "number")) && isnan(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_dx7, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_)))) && isnan(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_dx8, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_))))) {
+				if (any_eq(dyn_index_in(&Effect_class, dyn_get_site(&_dx3, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_), dyn_index_in(&Effect_class, dyn_get_site(&_dx4, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)) || (((as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_dx5, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_)), "number") && as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_dx6, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)), "number")) && isnan((Number)(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_dx7, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_))))) && isnan((Number)(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_dx8, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)))))) {
 					dyn_delete(dyn_get_site(&_dx9, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_);
 					dyn_delete(dyn_get_site(&_dx10, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_);
 				}
@@ -282,6 +282,14 @@ void Effect_set_filter(Effect *self, const char *param1)
 {
 	int _s1;
 	const char *_t2;
+	Effect *_t3;
+	Effect *_t4;
+	Effect *_t5;
+	Effect *_t6;
+	Effect *_t7;
+	Effect *_t8;
+	Effect *_t9;
+	Effect *_t10;
 	AS3_SELF(self);
 	if (!(Effect_get_customFilter(self) != NULL)) {
 		AS3_STORE_FIELD(const char *, self, self->_filter, param1);
@@ -290,36 +298,36 @@ void Effect_set_filter(Effect *self, const char *param1)
 		switch (_s1) {
 		case 0:
 		case 1:
-			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, (EffectTargetFilter *)AddRemoveEffectTargetFilter_new());
+			_t3 = self, AS3_STORE_FIELD(EffectTargetFilter *, AS3_NN(Effect *, _t3), AS3_NN(Effect *, _t3)->filterObject, (EffectTargetFilter *)AddRemoveEffectTargetFilter_new());
 			AS3_NN(AddRemoveEffectTargetFilter *, ((AddRemoveEffectTargetFilter *)as3_cast((void *)self->filterObject, &AddRemoveEffectTargetFilter_class)))->add = as3_streq(param1, "add");
 			break;
 		case 2:
 		case 3:
-			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, (EffectTargetFilter *)HideShowEffectTargetFilter_new());
+			_t4 = self, AS3_STORE_FIELD(EffectTargetFilter *, AS3_NN(Effect *, _t4), AS3_NN(Effect *, _t4)->filterObject, (EffectTargetFilter *)HideShowEffectTargetFilter_new());
 			AS3_NN(HideShowEffectTargetFilter *, ((HideShowEffectTargetFilter *)as3_cast((void *)self->filterObject, &HideShowEffectTargetFilter_class)))->show = as3_streq(param1, "show");
 			break;
 		case 4:
-			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
+			_t5 = self, AS3_STORE_FIELD(EffectTargetFilter *, AS3_NN(Effect *, _t5), AS3_NN(Effect *, _t5)->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB(As3List *, AS3_NN(EffectTargetFilter *, self->filterObject)->filterProperties, LIST(any_str("x"), any_str("y")));
 			break;
 		case 5:
-			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
+			_t6 = self, AS3_STORE_FIELD(EffectTargetFilter *, AS3_NN(Effect *, _t6), AS3_NN(Effect *, _t6)->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB(As3List *, AS3_NN(EffectTargetFilter *, self->filterObject)->filterProperties, LIST(any_str("width"), any_str("height")));
 			break;
 		case 6:
-			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
+			_t7 = self, AS3_STORE_FIELD(EffectTargetFilter *, AS3_NN(Effect *, _t7), AS3_NN(Effect *, _t7)->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB_ANY(AS3_NN(EffectTargetFilter *, self->filterObject)->requiredSemantics, any_obj(Dict_of(1, "added", any_bool(true))));
 			break;
 		case 7:
-			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
+			_t8 = self, AS3_STORE_FIELD(EffectTargetFilter *, AS3_NN(Effect *, _t8), AS3_NN(Effect *, _t8)->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB_ANY(AS3_NN(EffectTargetFilter *, self->filterObject)->requiredSemantics, any_obj(Dict_of(1, "removed", any_bool(true))));
 			break;
 		case 8:
-			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
+			_t9 = self, AS3_STORE_FIELD(EffectTargetFilter *, AS3_NN(Effect *, _t9), AS3_NN(Effect *, _t9)->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB_ANY(AS3_NN(EffectTargetFilter *, self->filterObject)->requiredSemantics, any_obj(Dict_of(1, "replaced", any_bool(true))));
 			break;
 		case 9:
-			AS3_STORE_FIELD(EffectTargetFilter *, self, self->filterObject, EffectTargetFilter_new());
+			_t10 = self, AS3_STORE_FIELD(EffectTargetFilter *, AS3_NN(Effect *, _t10), AS3_NN(Effect *, _t10)->filterObject, EffectTargetFilter_new());
 			AS3_STORE_WB_ANY(AS3_NN(EffectTargetFilter *, self->filterObject)->requiredSemantics, any_obj(Dict_of(1, "replacement", any_bool(true))));
 			break;
 		case 10:
@@ -608,7 +616,9 @@ As3List *Effect_play(Effect *self, As3List *param1, bool param2)
 	As3List *_loc3_ = NULL;
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
-	void *_t1;
+	Effect *_t1;
+	Effect *_t2;
+	void *_t3;
 	AS3_SELF(self);
 	_loc6_ = NULL;
 	self->effectStopped = false;
@@ -618,9 +628,9 @@ As3List *Effect_play(Effect *self, As3List *param1, bool param2)
 			LayoutManager_validateNow((LayoutManager *)((LayoutManager_inited ? (void)0 : LayoutManager_static_init()), LayoutManager_getInstance()));
 		}
 		if (!self->endValuesCaptured) {
-			AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
+			_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Effect *, _t1), AS3_NN(Effect *, _t1)->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
 		}
-		AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_stripUnchangedValues(self->propertyChangesArray));
+		_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Effect *, _t2), AS3_NN(Effect *, _t2)->propertyChangesArray, Effect_stripUnchangedValues(self->propertyChangesArray));
 		Effect_applyStartValues((Effect *)self, self->propertyChangesArray, Effect_get_targets(self));
 		LayoutManager_validateNow((LayoutManager *)((LayoutManager_inited ? (void)0 : LayoutManager_static_init()), LayoutManager_getInstance()));
 		self->applyEndValuesWhenDone = true;
@@ -629,7 +639,7 @@ As3List *Effect_play(Effect *self, As3List *param1, bool param2)
 	_loc4_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		_loc6_ = (void *)(_t1 = ((void *)List_getObj(_loc3_, _loc5_)), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance"));
+		_loc6_ = (void *)(_t3 = ((void *)List_getObj(_loc3_, _loc5_)), _t3 == NULL || as3_is_IEffectInstance(_t3) ? (IEffectInstance *)_t3 : (IEffectInstance *)as3_cast_fail(any_obj(_t3), "IEffectInstance"));
 		dyn_set_site(&_dx13, &Effect_class, any_obj(_loc6_), "playReversed", any_bool(param2));
 		V_IEffectInstance_startEffect(_loc6_);
 		_loc5_++;
@@ -750,9 +760,10 @@ bool Effect_filterInstance(Effect *self, As3List *param1, Any param2)
 
 void Effect_captureStartValues(Effect *self)
 {
+	Effect *_t1;
 	AS3_SELF(self);
 	if ((int64_t)(AS3_NN(As3List *, Effect_get_targets(self))->length) > (int64_t)0) {
-		AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_captureValues((Effect *)self, NULL, true, NULL));
+		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Effect *, _t1), AS3_NN(Effect *, _t1)->propertyChangesArray, Effect_captureValues((Effect *)self, NULL, true, NULL));
 		self->_callValidateNow = true;
 	}
 	self->endValuesCaptured = false;
@@ -761,18 +772,20 @@ void Effect_captureStartValues(Effect *self)
 void Effect_captureMoreStartValues(Effect *self, As3List *param1)
 {
 	As3List *_loc2_ = NULL;
+	Effect *_t1;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	if ((int64_t)(AS3_NN(As3List *, param1)->length) > (int64_t)0) {
 		_loc2_ = Effect_captureValues((Effect *)self, NULL, true, NULL);
-		AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, ((self->propertyChangesArray != NULL) ? List_concat(AS3_NN(As3List *, self->propertyChangesArray), any_obj(_loc2_)) : _loc2_));
+		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Effect *, _t1), AS3_NN(Effect *, _t1)->propertyChangesArray, ((self->propertyChangesArray != NULL) ? List_concat(AS3_NN(As3List *, self->propertyChangesArray), any_obj(_loc2_)) : _loc2_));
 	}
 }
 
 void Effect_captureEndValues(Effect *self)
 {
+	Effect *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3List *, self, self->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Effect *, _t1), AS3_NN(Effect *, _t1)->propertyChangesArray, Effect_captureValues((Effect *)self, self->propertyChangesArray, false, NULL));
 	self->endValuesCaptured = true;
 }
 
@@ -912,7 +925,7 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 				_loc10_ = any_coerce_str(List_get(_loc3_, _loc7_));
 				_loc11_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx22, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_));
 				_loc12_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx23, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_));
-				if ((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx24, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_)) && !any_eq(_loc12_, _loc11_)) && ((!(any_is_num(_loc11_)) || !((isnan(any_to_num(_loc12_)) && isnan(any_to_num(_loc11_))))))) {
+				if ((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx24, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_)) && !any_eq(_loc12_, _loc11_)) && ((!(any_is_num(_loc11_)) || !((isnan((Number)(any_to_num(_loc12_))) && isnan((Number)(any_to_num(_loc11_)))))))) {
 					Effect_applyValueToTarget((Effect *)self, _loc8_, any_coerce_str(List_get(_loc3_, _loc7_)), dyn_index_in(&Effect_class, dyn_get_site(&_dx25, &Effect_class, List_get(param1, _loc5_), "start"), List_get(_loc3_, _loc7_)), dyn_get_site(&_dx26, &Effect_class, List_get(param1, _loc5_), "start"));
 				}
 				_loc7_++;
@@ -923,7 +936,7 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 				_loc13_ = any_coerce_str(List_get(Effect_get_relevantStyles(self), _loc7_));
 				_loc14_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx27, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_));
 				_loc15_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx28, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_));
-				if (((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx29, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_)) && !any_eq(_loc15_, _loc14_)) && ((!(any_is_num(_loc14_)) || !((isnan(any_to_num(_loc15_)) && isnan(any_to_num(_loc14_))))))) && as3_is_IStyleClient(any_to_inst(_loc8_))) {
+				if (((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx29, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_)) && !any_eq(_loc15_, _loc14_)) && ((!(any_is_num(_loc14_)) || !((isnan((Number)(any_to_num(_loc15_))) && isnan((Number)(any_to_num(_loc14_)))))))) && as3_is_IStyleClient(any_to_inst(_loc8_))) {
 					if (!any_strict_eq(dyn_index_in(&Effect_class, dyn_get_site(&_dx30, &Effect_class, List_get(param1, _loc5_), "end"), List_get(Effect_get_relevantStyles(self), _loc7_)), ANY_UNDEF)) {
 						dyn_callv_site(&_dx31, &Effect_class, _loc8_, "setStyle", 2, (Any[]){List_get(Effect_get_relevantStyles(self), _loc7_), dyn_index_in(&Effect_class, dyn_get_site(&_dx32, &Effect_class, List_get(param1, _loc5_), "start"), List_get(Effect_get_relevantStyles(self), _loc7_))});
 					} else {
@@ -988,7 +1001,7 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 				_loc10_ = any_coerce_str(List_get(_loc3_, _loc7_));
 				_loc11_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx35, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc10_));
 				_loc12_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx36, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_));
-				if ((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx37, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_)) && !any_eq(_loc12_, _loc11_)) && ((!(any_is_num(_loc12_)) || !((isnan(any_to_num(_loc12_)) && isnan(any_to_num(_loc11_))))))) {
+				if ((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx37, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_)) && !any_eq(_loc12_, _loc11_)) && ((!(any_is_num(_loc12_)) || !((isnan((Number)(any_to_num(_loc12_))) && isnan((Number)(any_to_num(_loc11_)))))))) {
 					Effect_applyValueToTarget((Effect *)self, _loc8_, _loc10_, dyn_index_in(&Effect_class, dyn_get_site(&_dx38, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc10_)), dyn_get_site(&_dx39, &Effect_class, List_get(param1, _loc5_), "end"));
 				}
 				_loc7_++;
@@ -999,7 +1012,7 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 				_loc13_ = any_coerce_str(List_get(Effect_get_relevantStyles(self), _loc7_));
 				_loc14_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx40, &Effect_class, List_get(param1, _loc5_), "start"), any_str(_loc13_));
 				_loc15_ = dyn_index_in(&Effect_class, dyn_get_site(&_dx41, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_));
-				if (((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx42, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_)) && !any_eq(_loc15_, _loc14_)) && ((!(any_is_num(_loc15_)) || !((isnan(any_to_num(_loc15_)) && isnan(any_to_num(_loc14_))))))) && as3_is_IStyleClient(any_to_inst(_loc8_))) {
+				if (((dyn_has_in(AS3_SCOPE_PUBLIC, dyn_get_site(&_dx42, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_)) && !any_eq(_loc15_, _loc14_)) && ((!(any_is_num(_loc15_)) || !((isnan((Number)(any_to_num(_loc15_))) && isnan((Number)(any_to_num(_loc14_)))))))) && as3_is_IStyleClient(any_to_inst(_loc8_))) {
 					if (!any_strict_eq(dyn_index_in(&Effect_class, dyn_get_site(&_dx43, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_)), ANY_UNDEF)) {
 						dyn_callv_site(&_dx44, &Effect_class, _loc8_, "setStyle", 2, (Any[]){any_str(_loc13_), dyn_index_in(&Effect_class, dyn_get_site(&_dx45, &Effect_class, List_get(param1, _loc5_), "end"), any_str(_loc13_))});
 					} else {

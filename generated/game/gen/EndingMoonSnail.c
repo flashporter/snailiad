@@ -94,6 +94,7 @@ EndingMoonSnail *EndingMoonSnail_new(int32_t param1, int32_t param2, int32_t par
 
 void EndingMoonSnail_ctor(EndingMoonSnail *self, int32_t param1, int32_t param2, int32_t param3)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SleepyMoonSnail_)), true, true, AS3_UINT(EndingMoonSnail_IMG_WIDTH), AS3_UINT(EndingMoonSnail_IMG_HEIGHT), false);
 	self->width = EndingMoonSnail_IMG_WIDTH;
@@ -102,7 +103,7 @@ void EndingMoonSnail_ctor(EndingMoonSnail *self, int32_t param1, int32_t param2,
 	FlxSprite_set_alpha((FlxSprite *)self, 0);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 }
 
 void EndingMoonSnail_setTargetAlpha(EndingMoonSnail *self, Number param1)

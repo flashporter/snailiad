@@ -52,17 +52,24 @@ bool ContextMenu_get_isSupported(void)
 
 void ContextMenu_hideBuiltInItems(ContextMenu *self)
 {
+	ContextMenuBuiltInItems *_t1;
+	ContextMenuBuiltInItems *_t2;
+	ContextMenuBuiltInItems *_t3;
+	ContextMenuBuiltInItems *_t4;
+	ContextMenuBuiltInItems *_t5;
+	ContextMenuBuiltInItems *_t6;
 	AS3_SELF(self);
-	AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->forwardAndBack = (AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->loop = (AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->play = (AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->print = false)));
-	AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->quality = (AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->rewind = (AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->save = (AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->zoom = false)));
+	_t1 = self->builtInItems, AS3_NN(ContextMenuBuiltInItems *, _t1)->forwardAndBack = ((_t2 = self->builtInItems, AS3_NN(ContextMenuBuiltInItems *, _t2)->loop = ((_t3 = self->builtInItems, AS3_NN(ContextMenuBuiltInItems *, _t3)->play = (AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->print = false)))));
+	_t4 = self->builtInItems, AS3_NN(ContextMenuBuiltInItems *, _t4)->quality = ((_t5 = self->builtInItems, AS3_NN(ContextMenuBuiltInItems *, _t5)->rewind = ((_t6 = self->builtInItems, AS3_NN(ContextMenuBuiltInItems *, _t6)->save = (AS3_NN(ContextMenuBuiltInItems *, self->builtInItems)->zoom = false)))));
 }
 
 ContextMenu *ContextMenu_clone(ContextMenu *self)
 {
 	ContextMenu *c = NULL;
+	ContextMenu *_t1;
 	AS3_SELF(self);
 	c = ContextMenu_new();
-	AS3_STORE_FIELD(As3List *, AS3_NN(ContextMenu *, c), AS3_NN(ContextMenu *, c)->customItems, List_slice(AS3_NN(As3List *, self->customItems), 0, 16777215));
+	_t1 = c, AS3_STORE_FIELD(As3List *, AS3_NN(ContextMenu *, _t1), AS3_NN(ContextMenu *, _t1)->customItems, List_slice(AS3_NN(As3List *, self->customItems), 0, 16777215));
 	return c;
 	return NULL;
 }

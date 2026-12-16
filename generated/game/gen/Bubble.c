@@ -106,6 +106,7 @@ Bubble *Bubble_new(int32_t param1, int32_t param2)
 
 void Bubble_ctor(Bubble *self, int32_t param1, int32_t param2)
 {
+	Bubble *_t1;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, Bubble_MAX_HP, Bubble_DEFENSE, Bubble_OFFENSE, true));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Bubble_)), true, true, AS3_UINT(Bubble_IMG_WIDTH), AS3_UINT(Bubble_IMG_HEIGHT), false);
 	self->width = Bubble_IMG_WIDTH;
@@ -114,7 +115,7 @@ void Bubble_ctor(Bubble *self, int32_t param1, int32_t param2)
 	param2 -= Bubble_IMG_OFS_Y;
 	self->originX = param1;
 	self->originY = param2;
-	self->speed = (4 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 16));
+	_t1 = self, AS3_NN(Bubble *, _t1)->speed = (4 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 16));
 	Bubble_updatePosition((Bubble *)self);
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 8)))), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);

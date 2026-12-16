@@ -314,8 +314,12 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 	Event *_loc5_ = NULL;
 	Event *_loc6_ = NULL;
 	Event *_loc7_ = NULL;
-	Number _t1;
-	Number _t2;
+	CursorManagerImpl *_t1;
+	CursorManagerImpl *_t2;
+	Number _t3;
+	Number _t4;
+	Sprite *_t5;
+	Sprite *_t6;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
@@ -331,7 +335,7 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 				_loc2_ = Event_new("initialize", false, true);
 			}
 			if (!(_loc2_ != NULL) || V_EventDispatcher_dispatchEvent(self, _loc2_)) {
-				AS3_STORE_FIELD(Sprite *, self, self->cursorHolder, (Sprite *)FlexSprite_new());
+				_t1 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(CursorManagerImpl *, _t1), AS3_NN(CursorManagerImpl *, _t1)->cursorHolder, (Sprite *)FlexSprite_new());
 				AS3_STORE_WB(const char *, AS3_NN(Sprite *, self->cursorHolder)->name, "cursorHolder");
 				AS3_NN(Sprite *, self->cursorHolder)->mouseEnabled = false;
 				AS3_NN(Sprite *, self->cursorHolder)->mouseChildren = false;
@@ -346,7 +350,7 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 			if (V_DisplayObjectContainer_get_numChildren(self->cursorHolder) > 0) {
 				V_DisplayObjectContainer_removeChildAt(self->cursorHolder, 0);
 			}
-			AS3_STORE_FIELD(DisplayObject *, self, self->currentCursor, AS3_ANY_TO(DisplayObject *, as3_newv(AS3_NN(CursorQueueItem *, _loc1_)->cursorClass, 0, NULL), &DisplayObject_class));
+			_t2 = self, AS3_STORE_FIELD(DisplayObject *, AS3_NN(CursorManagerImpl *, _t2), AS3_NN(CursorManagerImpl *, _t2)->currentCursor, AS3_ANY_TO(DisplayObject *, as3_newv(AS3_NN(CursorQueueItem *, _loc1_)->cursorClass, 0, NULL), &DisplayObject_class));
 			if (self->currentCursor != NULL) {
 				if (as3_is((void *)self->currentCursor, &InteractiveObject_class)) {
 					AS3_NN(InteractiveObject *, ((InteractiveObject *)as3_cast((void *)self->currentCursor, &InteractiveObject_class)))->mouseEnabled = false;
@@ -357,17 +361,17 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 				V_DisplayObjectContainer_addChild(self->cursorHolder, self->currentCursor);
 				CursorManagerImpl_addContextMenuHandlers((CursorManagerImpl *)self);
 				if (as3_is(self->systemManager, &SystemManager_class)) {
-					_loc3_ = (_t1 = (V_DisplayObject_get_mouseX(((SystemManager *)as3_cast((void *)self->systemManager, &SystemManager_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x), Point_alloc(_t1, (V_DisplayObject_get_mouseY(((SystemManager *)as3_cast((void *)self->systemManager, &SystemManager_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y)));
+					_loc3_ = (_t3 = (V_DisplayObject_get_mouseX(((SystemManager *)as3_cast((void *)self->systemManager, &SystemManager_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x), Point_alloc(_t3, (V_DisplayObject_get_mouseY(((SystemManager *)as3_cast((void *)self->systemManager, &SystemManager_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y)));
 					_loc3_ = V_DisplayObject_localToGlobal(((SystemManager *)as3_cast((void *)self->systemManager, &SystemManager_class)), _loc3_);
 					_loc3_ = V_DisplayObject_globalToLocal(V_DisplayObject_get_parent(self->cursorHolder), _loc3_);
 					AS3_NN(Sprite *, self->cursorHolder)->x = _loc3_->x;
 					AS3_NN(Sprite *, self->cursorHolder)->y = _loc3_->y;
 				} else if (as3_is(self->systemManager, &DisplayObject_class)) {
-					_loc3_ = (_t2 = (V_DisplayObject_get_mouseX(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x), Point_alloc(_t2, (V_DisplayObject_get_mouseY(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y)));
+					_loc3_ = (_t4 = (V_DisplayObject_get_mouseX(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x), Point_alloc(_t4, (V_DisplayObject_get_mouseY(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y)));
 					_loc3_ = V_DisplayObject_localToGlobal(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class)), _loc3_);
 					_loc3_ = V_DisplayObject_globalToLocal(V_DisplayObject_get_parent(self->cursorHolder), _loc3_);
-					AS3_NN(Sprite *, self->cursorHolder)->x = (V_DisplayObject_get_mouseX(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x);
-					AS3_NN(Sprite *, self->cursorHolder)->y = (V_DisplayObject_get_mouseY(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y);
+					_t5 = self->cursorHolder, AS3_NN(Sprite *, _t5)->x = (V_DisplayObject_get_mouseX(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x);
+					_t6 = self->cursorHolder, AS3_NN(Sprite *, _t6)->y = (V_DisplayObject_get_mouseY(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y);
 				} else {
 					AS3_NN(Sprite *, self->cursorHolder)->x = AS3_NN(CursorQueueItem *, _loc1_)->x;
 					AS3_NN(Sprite *, self->cursorHolder)->y = AS3_NN(CursorQueueItem *, _loc1_)->y;

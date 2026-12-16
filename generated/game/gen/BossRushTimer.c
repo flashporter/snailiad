@@ -93,14 +93,16 @@ BossRushTimer *BossRushTimer_new(void)
 
 void BossRushTimer_ctor(BossRushTimer *self)
 {
+	BossRushTimer *_t1;
+	FlxPoint *_t2;
 	SUPER(FlxText_ctor((FlxText *)self, 0, 4, (uint32_t)(((int64_t)FlxG_width - 4)), NULL, true));
-	AS3_STORE_FIELD(ShadowNumber *, self, self->now, ShadowNumber_new(0));
+	_t1 = self, AS3_STORE_FIELD(ShadowNumber *, AS3_NN(BossRushTimer *, _t1), AS3_NN(BossRushTimer *, _t1)->now, ShadowNumber_new(0));
 	FlxText_set_font((FlxText *)self, Fonts_normal);
 	FlxText_set_size((FlxText *)self, 20);
 	V_FlxSprite_set_color((FlxText *)self, 16777215);
 	FlxText_set_shadow((FlxText *)self, 1);
 	FlxText_set_alignment((FlxText *)self, "right");
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t2 = self->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxText_setShadowDistance((FlxText *)self, 1);
 	ShadowNumber_set_value(self->now, 0);
 	self->going = false;

@@ -174,6 +174,8 @@ Boss3Rush *Boss3Rush_new(int32_t param1, int32_t param2)
 
 void Boss3Rush_ctor(Boss3Rush *self, int32_t param1, int32_t param2)
 {
+	Boss3Rush *_t1;
+	Boss3Rush *_t2;
 	self->_shotNum = self->SHOT_NUM;
 	SUPER(Boss_ctor((Boss *)self, param1, param2, Boss3Rush_MAX_HP, Boss3Rush_DEFENSE, Boss3Rush_OFFENSE, false));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss3Rush_)), true, true, AS3_UINT(Boss3Rush_IMG_WIDTH), AS3_UINT(Boss3Rush_IMG_HEIGHT), false);
@@ -196,8 +198,8 @@ void Boss3Rush_ctor(Boss3Rush *self, int32_t param1, int32_t param2)
 		self->SHOT_NUM += 2;
 		self->_bossSpeed += 0.3;
 	}
-	AS3_STORE_FIELD(As3List *, self, self->_spawn, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->_shields, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss3Rush *, _t1), AS3_NN(Boss3Rush *, _t1)->_spawn, List_new());
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss3Rush *, _t2), AS3_NN(Boss3Rush *, _t2)->_shields, List_new());
 }
 
 int32_t Boss3Rush_countSpawn(Boss3Rush *self)
@@ -238,10 +240,9 @@ void Boss3Rush_destroy(Boss3Rush *self)
 
 Number Boss3Rush_getDecision(Boss3Rush *self)
 {
-	Number _t1;
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
-	_t1 = as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss3Rush_DECISION_TABLE)->length), self->_decisionTableIndex = AS3_INT(_t1), _t1;
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss3Rush_DECISION_TABLE)->length));
 	return any_to_num(List_get(Boss3Rush_DECISION_TABLE, self->_decisionTableIndex));
 	return NAN;
 }

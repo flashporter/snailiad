@@ -116,6 +116,10 @@ EnemySpikey2 *EnemySpikey2_new(int32_t param1, int32_t param2, bool param3)
 
 void EnemySpikey2_ctor(EnemySpikey2 *self, int32_t param1, int32_t param2, bool param3)
 {
+	EnemySpikey2 *_t1;
+	EnemySpikey2 *_t2;
+	EnemySpikey2 *_t3;
+	EnemySpikey2 *_t4;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, self->MAX_HP, EnemySpikey2_DEFENSE, EnemySpikey2_OFFENSE, false));
 	self->_clockwise = param3;
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_hardMode) {
@@ -139,19 +143,19 @@ void EnemySpikey2_ctor(EnemySpikey2 *self, int32_t param1, int32_t param2, bool 
 	FlxSprite_addAnimation((FlxSprite *)self, "left", LIST(any_num(12), any_num(13), any_num(14), any_num(15)), 6, true);
 	if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, param1, (int32_t)(uint32_t)(((int64_t)param2 + 16)))) {
 		self->mode = EnemySpikey2_MODE_BOTTOM;
-		self->vx = (self->_clockwise ? AS3_INT((-(Number)EnemySpikey2_SPEED)) : EnemySpikey2_SPEED);
+		_t1 = self, AS3_NN(EnemySpikey2 *, _t1)->vx = (self->_clockwise ? AS3_INT((-(Number)EnemySpikey2_SPEED)) : EnemySpikey2_SPEED);
 		FlxSprite_play((FlxSprite *)self, "bottom", false);
 	} else if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, (int32_t)(uint32_t)(((int64_t)param1 + 16)), param2)) {
 		self->mode = EnemySpikey2_MODE_RIGHT;
-		self->vy = (self->_clockwise ? EnemySpikey2_SPEED : AS3_INT((-(Number)EnemySpikey2_SPEED)));
+		_t2 = self, AS3_NN(EnemySpikey2 *, _t2)->vy = (self->_clockwise ? EnemySpikey2_SPEED : AS3_INT((-(Number)EnemySpikey2_SPEED)));
 		FlxSprite_play((FlxSprite *)self, "right", false);
 	} else if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, param1, (int32_t)(uint32_t)(((int64_t)param2 - 16)))) {
 		self->mode = EnemySpikey2_MODE_TOP;
-		self->vx = (self->_clockwise ? EnemySpikey2_SPEED : AS3_INT((-(Number)EnemySpikey2_SPEED)));
+		_t3 = self, AS3_NN(EnemySpikey2 *, _t3)->vx = (self->_clockwise ? EnemySpikey2_SPEED : AS3_INT((-(Number)EnemySpikey2_SPEED)));
 		FlxSprite_play((FlxSprite *)self, "top", false);
 	} else if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, (int32_t)(uint32_t)(((int64_t)param1 - 16)), param2)) {
 		self->mode = EnemySpikey2_MODE_LEFT;
-		self->vy = (self->_clockwise ? AS3_INT((-(Number)EnemySpikey2_SPEED)) : EnemySpikey2_SPEED);
+		_t4 = self, AS3_NN(EnemySpikey2 *, _t4)->vy = (self->_clockwise ? AS3_INT((-(Number)EnemySpikey2_SPEED)) : EnemySpikey2_SPEED);
 		FlxSprite_play((FlxSprite *)self, "left", false);
 	} else {
 		self->mode = EnemySpikey2_MODE_FALLING;
@@ -399,12 +403,13 @@ void EnemySpikey2_update(EnemySpikey2 *self)
 
 void EnemySpikey2_hitBottom(EnemySpikey2 *self, FlxObject *param1, Number param2)
 {
+	EnemySpikey2 *_t1;
 	AS3_SELF(self);
 	if (self->mode == EnemySpikey2_MODE_FALLING) {
 		self->mode = EnemySpikey2_MODE_BOTTOM;
 		AS3_NN(FlxPoint *, self->acceleration)->y = 0;
 		AS3_NN(FlxPoint *, self->velocity)->y = 0;
-		self->vx = (self->_clockwise ? AS3_INT((-(Number)EnemySpikey2_SPEED)) : EnemySpikey2_SPEED);
+		_t1 = self, AS3_NN(EnemySpikey2 *, _t1)->vx = (self->_clockwise ? AS3_INT((-(Number)EnemySpikey2_SPEED)) : EnemySpikey2_SPEED);
 		self->vy = 0;
 		FlxSprite_play((FlxSprite *)self, "bottom", false);
 	}

@@ -135,9 +135,12 @@ Boss1Rush *Boss1Rush_new(int32_t param1, int32_t param2)
 void Boss1Rush_ctor(Boss1Rush *self, int32_t param1, int32_t param2)
 {
 	int32_t _loc3_ = 0;
-	As3List *_t1;
-	int32_t _t2;
-	Boss1RushHand *_t3;
+	Boss1Rush *_t1;
+	Boss1Rush *_t2;
+	Boss1Rush *_t3;
+	As3List *_t4;
+	int32_t _t5;
+	Boss1RushHand *_t6;
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_hardMode) {
 		self->HAND_NUM += 24;
 	}
@@ -158,14 +161,14 @@ void Boss1Rush_ctor(Boss1Rush *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "normal2", LIST(any_num(4)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "shoot2", LIST(any_num(5)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal0", false);
-	AS3_STORE_FIELD(As3List *, self, self->_hand, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->_handThetaCur, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->_handThetaSpeed, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss1Rush *, _t1), AS3_NN(Boss1Rush *, _t1)->_hand, List_new());
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss1Rush *, _t2), AS3_NN(Boss1Rush *, _t2)->_handThetaCur, List_new());
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss1Rush *, _t3), AS3_NN(Boss1Rush *, _t3)->_handThetaSpeed, List_new());
 	_loc3_ = 0;
 	while (_loc3_ < self->HAND_NUM) {
 		List_set(self->_handThetaCur, _loc3_, any_num(((Number)(2 * Math_PI) / self->HAND_NUM)));
 		List_set(self->_handThetaSpeed, _loc3_, any_num((2.5 + (_loc3_ * 0.75))));
-		_t1 = self->_hand, _t2 = _loc3_, _t3 = Boss1RushHand_new(AS3_INT(self->x), AS3_INT(self->y)), List_set(_t1, _t2, any_obj(_t3));
+		_t4 = self->_hand, _t5 = _loc3_, _t6 = Boss1RushHand_new(AS3_INT(self->x), AS3_INT(self->y)), List_set(_t4, _t5, any_obj(_t6));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, AS3_ITEM_TO(FlxObject *, List_get(self->_hand, _loc3_), List_getObj(self->_hand, _loc3_), &FlxObject_class), false);
 		_loc3_++;
 	}
@@ -211,18 +214,24 @@ void Boss1Rush_update(Boss1Rush *self)
 	Number _loc3_ = NAN;
 	Number _loc4_ = NAN;
 	int32_t _loc5_ = 0;
-	int32_t _t1;
-	Number _t2;
-	int32_t _t3;
-	Number _t4;
+	Boss1Rush *_t1;
+	int32_t _t2;
+	Number _t3;
+	int32_t _t4;
 	Number _t5;
-	Number _t6;
-	As3List *_t7;
-	int32_t _t8;
+	Enemy *_t6;
+	Number _t7;
+	Enemy *_t8;
 	Number _t9;
-	Any _t10;
-	Number _t11;
-	Number _t12;
+	Boss1Rush *_t10;
+	As3List *_t11;
+	int32_t _t12;
+	Number _t13;
+	Any _t14;
+	Any _t15;
+	Number _t16;
+	Any _t17;
+	Number _t18;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc2_ = NAN;
@@ -233,7 +242,7 @@ void Boss1Rush_update(Boss1Rush *self)
 	}
 	self->_totalElapsed += FlxG_elapsed;
 	if (!self->_createdChildren) {
-		AS3_STORE_FIELD(Enemy *, self, self->_eyes, (Enemy *)Boss1Eyes_new(AS3_INT(self->x), AS3_INT(self->y)));
+		_t1 = self, AS3_STORE_FIELD(Enemy *, AS3_NN(Boss1Rush *, _t1), AS3_NN(Boss1Rush *, _t1)->_eyes, (Enemy *)Boss1Eyes_new(AS3_INT(self->x), AS3_INT(self->y)));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->_eyes, false);
 		self->_createdChildren = true;
 	}
@@ -241,12 +250,12 @@ void Boss1Rush_update(Boss1Rush *self)
 	_loc2_ = Math_atan2((self->y - AS3_NN(Player *, PlayState_player)->y), (self->x - AS3_NN(Player *, PlayState_player)->x));
 	_loc3_ = _loc1_;
 	_loc4_ = sin((((Number)3 / 7) * _loc3_));
-	self->x = (_t1 = self->_originX, (_t1 + ((_t2 = ((Number)9 * 16), (_t2 * cos(_loc3_))) * _loc4_)));
-	self->y = (_t3 = self->_originY, (_t3 + ((_t4 = ((Number)7 * 16), (_t4 * sin(_loc3_))) * _loc4_)));
-	AS3_NN(Enemy *, self->_eyes)->x = ((_t5 = self->x, (_t5 - (cos(_loc2_) * 2))) + 0.5);
-	AS3_NN(Enemy *, self->_eyes)->y = (_t6 = self->y, (_t6 - (sin(_loc2_) * 2.5)));
+	self->x = (_t2 = self->_originX, (_t2 + ((_t3 = ((Number)9 * 16), (_t3 * cos(_loc3_))) * _loc4_)));
+	self->y = (_t4 = self->_originY, (_t4 + ((_t5 = ((Number)7 * 16), (_t5 * sin(_loc3_))) * _loc4_)));
+	_t6 = self->_eyes, AS3_NN(Enemy *, _t6)->x = ((_t7 = self->x, (_t7 - (cos(_loc2_) * 2))) + 0.5);
+	_t8 = self->_eyes, AS3_NN(Enemy *, _t8)->y = (_t9 = self->y, (_t9 - (sin(_loc2_) * 2.5)));
 	Boss1Rush_fire((Boss1Rush *)self, _loc1_);
-	self->_handRadius = (40 + (90 * sin(sin(((Number)(_loc1_ * 5) / 3)))));
+	_t10 = self, AS3_NN(Boss1Rush *, _t10)->_handRadius = (40 + (90 * sin(sin(((Number)(_loc1_ * 5) / 3)))));
 	if (self->_handRadius < 50) {
 		self->_handRadius = 50;
 	}
@@ -254,9 +263,9 @@ void Boss1Rush_update(Boss1Rush *self)
 	self->_radiusMultCur = ((self->_radiusMultCur * 0.9) + (self->_radiusMultTarget * 0.1));
 	_loc5_ = 0;
 	while (_loc5_ < self->HAND_NUM) {
-		_t7 = self->_handThetaCur, _t8 = _loc5_, _t10 = any_add(List_get(self->_handThetaCur, _loc5_), any_num(((_t9 = (any_to_num(List_get(self->_handThetaSpeed, _loc5_)) * FlxG_elapsed), (_t9 * ((1 + sin(((Number)(_loc1_ * 5) / 4)))))) * 1.2))), List_set(_t7, _t8, _t10);
-		dyn_set_site(&_dx1, &Boss1Rush_class, List_get(self->_hand, _loc5_), "x", any_num((_t11 = ((self->x - 12) + 24), (_t11 - (sin(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
-		dyn_set_site(&_dx2, &Boss1Rush_class, List_get(self->_hand, _loc5_), "y", any_num((_t12 = ((self->y - 12) + 24), (_t12 + (cos(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
+		_t11 = self->_handThetaCur, _t12 = _loc5_, _t14 = any_add(List_get(self->_handThetaCur, _loc5_), any_num(((_t13 = (any_to_num(List_get(self->_handThetaSpeed, _loc5_)) * FlxG_elapsed), (_t13 * ((1 + sin(((Number)(_loc1_ * 5) / 4)))))) * 1.2))), List_set(_t11, _t12, _t14);
+		_t15 = List_get(self->_hand, _loc5_), dyn_set_site(&_dx1, &Boss1Rush_class, _t15, "x", any_num((_t16 = ((self->x - 12) + 24), (_t16 - (sin(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
+		_t17 = List_get(self->_hand, _loc5_), dyn_set_site(&_dx2, &Boss1Rush_class, _t17, "y", any_num((_t18 = ((self->y - 12) + 24), (_t18 + (cos(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
 		if (self->_radiusMultTarget == 0) {
 			dyn_set_site(&_dx3, &Boss1Rush_class, List_get(self->_hand, _loc5_), "solid", any_bool(false));
 		} else {

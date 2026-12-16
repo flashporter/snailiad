@@ -91,6 +91,7 @@ MapRate *MapRate_new(void)
 
 void MapRate_ctor(MapRate *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxText_ctor((FlxText *)self, 0, (Number)(((int64_t)FlxG_height - 27)), AS3_UINT((((int64_t)FlxG_width - 7) - ((Number)57 * 2))), NULL, true));
 	self->relY = (int32_t)(uint32_t)(((int64_t)FlxG_height - 27));
 	FlxText_set_font((FlxText *)self, Fonts_normal);
@@ -98,7 +99,7 @@ void MapRate_ctor(MapRate *self)
 	V_FlxSprite_set_color((FlxText *)self, 16777215);
 	FlxText_set_shadow((FlxText *)self, 1);
 	FlxText_set_alignment((FlxText *)self, "right");
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxText_setShadowDistance((FlxText *)self, 1);
 }
 

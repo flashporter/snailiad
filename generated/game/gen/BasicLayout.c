@@ -54,26 +54,26 @@ void BasicLayout_ctor(BasicLayout *self)
 
 bool BasicLayout_constraintsDetermineWidth(void *param1)
 {
-	return (!(isnan(V_ILayoutElement_get_percentWidth(param1))) || (!(isnan(LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_left(param1)))) && !(isnan(LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_right(param1))))));
+	return (!(isnan((Number)(V_ILayoutElement_get_percentWidth(param1)))) || (!(isnan((Number)(LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_left(param1))))) && !(isnan((Number)(LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_right(param1)))))));
 	return false;
 }
 
 bool BasicLayout_constraintsDetermineHeight(void *param1)
 {
-	return (!(isnan(V_ILayoutElement_get_percentHeight(param1))) || (!(isnan(LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_top(param1)))) && !(isnan(LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_bottom(param1))))));
+	return (!(isnan((Number)(V_ILayoutElement_get_percentHeight(param1)))) || (!(isnan((Number)(LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_top(param1))))) && !(isnan((Number)(LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_bottom(param1)))))));
 	return false;
 }
 
 Number BasicLayout_maxSizeToFitIn(Number param1, Number param2, Number param3, Number param4, Number param5)
 {
 	Number _t1;
-	if (!(isnan(param2))) {
+	if (!(isnan((Number)param2))) {
 		return (_t1 = param1, (_t1 - (2 * Math_abs(param2))));
 	}
-	if (!(isnan(param3))) {
+	if (!(isnan((Number)param3))) {
 		return (param1 - param3);
 	}
-	if (!(isnan(param4))) {
+	if (!(isnan((Number)param4))) {
 		return (param1 - param4);
 	}
 	return (param1 - param5);
@@ -113,6 +113,14 @@ void BasicLayout_measure(BasicLayout *self)
 	int32_t _loc7_ = 0;
 	Number _t1;
 	Number _t2;
+	GroupBase *_t3;
+	Number _t4;
+	GroupBase *_t5;
+	Number _t6;
+	GroupBase *_t7;
+	Number _t8;
+	GroupBase *_t9;
+	Number _t10;
 	AS3_SELF(self);
 	_loc8_ = NULL;
 	_loc9_ = NAN;
@@ -150,25 +158,25 @@ void BasicLayout_measure(BasicLayout *self)
 			_loc13_ = LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_right(_loc8_));
 			_loc14_ = LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_top(_loc8_));
 			_loc15_ = LayoutElementHelper_parseConstraintValue(V_ILayoutElement_get_bottom(_loc8_));
-			if (!(isnan(_loc12_)) && !(isnan(_loc13_))) {
+			if (!(isnan((Number)_loc12_)) && !(isnan((Number)_loc13_))) {
 				_loc16_ = (_loc12_ + _loc13_);
-			} else if (!(isnan(_loc9_))) {
+			} else if (!(isnan((Number)_loc9_))) {
 				_loc16_ = (Math_abs(_loc9_) * 2);
-			} else if (!(isnan(_loc12_)) || !(isnan(_loc13_))) {
-				_loc16_ = (isnan(_loc12_) ? 0 : _loc12_);
-				_loc16_ = (_t1 = _loc16_, (_t1 + ((isnan(_loc13_) ? 0 : _loc13_))));
+			} else if (!(isnan((Number)_loc12_)) || !(isnan((Number)_loc13_))) {
+				_loc16_ = (isnan((Number)_loc12_) ? 0 : _loc12_);
+				_loc16_ = (_t1 = _loc16_, (_t1 + ((isnan((Number)_loc13_) ? 0 : _loc13_))));
 			} else {
 				_loc16_ = V_ILayoutElement_getBoundsXAtSize(_loc8_, NAN, NAN, true);
 			}
-			if (!(isnan(_loc14_)) && !(isnan(_loc15_))) {
+			if (!(isnan((Number)_loc14_)) && !(isnan((Number)_loc15_))) {
 				_loc17_ = (_loc14_ + _loc15_);
-			} else if (!(isnan(_loc10_))) {
+			} else if (!(isnan((Number)_loc10_))) {
 				_loc17_ = (Math_abs(_loc10_) * 2);
-			} else if (!(isnan(_loc11_))) {
+			} else if (!(isnan((Number)_loc11_))) {
 				_loc17_ = Math_round((_loc11_ - V_ILayoutElement_get_baselinePosition(_loc8_)));
-			} else if (!(isnan(_loc14_)) || !(isnan(_loc15_))) {
-				_loc17_ = (isnan(_loc14_) ? 0 : _loc14_);
-				_loc17_ = (_t2 = _loc17_, (_t2 + ((isnan(_loc15_) ? 0 : _loc15_))));
+			} else if (!(isnan((Number)_loc14_)) || !(isnan((Number)_loc15_))) {
+				_loc17_ = (isnan((Number)_loc14_) ? 0 : _loc14_);
+				_loc17_ = (_t2 = _loc17_, (_t2 + ((isnan((Number)_loc15_) ? 0 : _loc15_))));
 			} else {
 				_loc17_ = V_ILayoutElement_getBoundsYAtSize(_loc8_, NAN, NAN, true);
 			}
@@ -183,10 +191,10 @@ void BasicLayout_measure(BasicLayout *self)
 		}
 		_loc7_++;
 	}
-	UIComponent_set_measuredWidth((UIComponent *)_loc1_, ceil(Math_max(_loc2_, _loc4_)));
-	UIComponent_set_measuredHeight((UIComponent *)_loc1_, ceil(Math_max(_loc3_, _loc5_)));
-	UIComponent_set_measuredMinWidth((UIComponent *)_loc1_, ceil(_loc4_));
-	UIComponent_set_measuredMinHeight((UIComponent *)_loc1_, ceil(_loc5_));
+	_t3 = _loc1_, UIComponent_set_measuredWidth((UIComponent *)_t3, (_t4 = ceil(Math_max(_loc2_, _loc4_))));
+	_t5 = _loc1_, UIComponent_set_measuredHeight((UIComponent *)_t5, (_t6 = ceil(Math_max(_loc3_, _loc5_))));
+	_t7 = _loc1_, UIComponent_set_measuredMinWidth((UIComponent *)_t7, (_t8 = ceil(_loc4_)));
+	_t9 = _loc1_, UIComponent_set_measuredMinHeight((UIComponent *)_t9, (_t10 = ceil(_loc5_)));
 }
 
 void BasicLayout_updateDisplayList(BasicLayout *self, Number param1, Number param2)
@@ -276,40 +284,40 @@ void BasicLayout_updateDisplayList(BasicLayout *self, Number param1, Number para
 			_loc19_ = NAN;
 			_loc20_ = NAN;
 			_loc21_ = NAN;
-			if (!(isnan(_loc16_))) {
+			if (!(isnan((Number)_loc16_))) {
 				_loc26_ = param1;
-				if (!(isnan(_loc12_))) {
+				if (!(isnan((Number)_loc12_))) {
 					_loc26_ -= _loc12_;
 				}
-				if (!(isnan(_loc13_))) {
+				if (!(isnan((Number)_loc13_))) {
 					_loc26_ -= _loc13_;
 				}
 				_loc20_ = Math_round((_t1 = _loc26_, (_t1 * Math_min((_loc16_ * 0.01), 1))));
 				_loc18_ = Math_min(V_ILayoutElement_getMaxBoundsWidth(_loc8_, true), (_t2 = param1, _t3 = _loc9_, _t4 = _loc12_, _t5 = _loc13_, BasicLayout_maxSizeToFitIn(_t2, _t3, _t4, _t5, V_ILayoutElement_getLayoutBoundsX(_loc8_, true))));
-			} else if (!(isnan(_loc12_)) && !(isnan(_loc13_))) {
+			} else if (!(isnan((Number)_loc12_)) && !(isnan((Number)_loc13_))) {
 				_loc20_ = ((param1 - _loc13_) - _loc12_);
 			}
-			if (!(isnan(_loc17_))) {
+			if (!(isnan((Number)_loc17_))) {
 				_loc27_ = param2;
-				if (!(isnan(_loc14_))) {
+				if (!(isnan((Number)_loc14_))) {
 					_loc27_ -= _loc14_;
 				}
-				if (!(isnan(_loc15_))) {
+				if (!(isnan((Number)_loc15_))) {
 					_loc27_ -= _loc15_;
 				}
 				_loc21_ = Math_round((_t6 = _loc27_, (_t6 * Math_min((_loc17_ * 0.01), 1))));
 				_loc19_ = Math_min(V_ILayoutElement_getMaxBoundsHeight(_loc8_, true), (_t7 = param2, _t8 = _loc10_, _t9 = _loc14_, _t10 = _loc15_, BasicLayout_maxSizeToFitIn(_t7, _t8, _t9, _t10, V_ILayoutElement_getLayoutBoundsY(_loc8_, true))));
-			} else if (!(isnan(_loc14_)) && !(isnan(_loc15_))) {
+			} else if (!(isnan((Number)_loc14_)) && !(isnan((Number)_loc15_))) {
 				_loc21_ = ((param2 - _loc15_) - _loc14_);
 			}
-			if (!(isnan(_loc20_))) {
-				if (isnan(_loc18_)) {
+			if (!(isnan((Number)_loc20_))) {
+				if (isnan((Number)_loc18_)) {
 					_loc18_ = V_ILayoutElement_getMaxBoundsWidth(_loc8_, true);
 				}
 				_loc20_ = Math_max(V_ILayoutElement_getMinBoundsWidth(_loc8_, true), Math_min(_loc18_, _loc20_));
 			}
-			if (!(isnan(_loc21_))) {
-				if (isnan(_loc19_)) {
+			if (!(isnan((Number)_loc21_))) {
+				if (isnan((Number)_loc19_)) {
 					_loc19_ = V_ILayoutElement_getMaxBoundsHeight(_loc8_, true);
 				}
 				_loc21_ = Math_max(V_ILayoutElement_getMinBoundsHeight(_loc8_, true), Math_min(_loc19_, _loc21_));
@@ -319,22 +327,22 @@ void BasicLayout_updateDisplayList(BasicLayout *self, Number param1, Number para
 			_loc23_ = V_ILayoutElement_getLayoutBoundsHeight(_loc8_, true);
 			_loc24_ = NAN;
 			_loc25_ = NAN;
-			if (!(isnan(_loc9_))) {
+			if (!(isnan((Number)_loc9_))) {
 				_loc24_ = Math_round((((Number)((param1 - _loc22_)) / 2) + _loc9_));
-			} else if (!(isnan(_loc12_))) {
+			} else if (!(isnan((Number)_loc12_))) {
 				_loc24_ = _loc12_;
-			} else if (!(isnan(_loc13_))) {
+			} else if (!(isnan((Number)_loc13_))) {
 				_loc24_ = ((param1 - _loc22_) - _loc13_);
 			} else {
 				_loc24_ = V_ILayoutElement_getLayoutBoundsX(_loc8_, true);
 			}
-			if (!(isnan(_loc10_))) {
+			if (!(isnan((Number)_loc10_))) {
 				_loc25_ = Math_round((((Number)((param2 - _loc23_)) / 2) + _loc10_));
-			} else if (!(isnan(_loc11_))) {
+			} else if (!(isnan((Number)_loc11_))) {
 				_loc25_ = Math_round((_t11 = _loc11_, (_t11 - V_ILayoutElement_get_baselinePosition((_t12 = _loc8_, _t12 == NULL || as3_is_IVisualElement(_t12) ? (IVisualElement *)_t12 : (IVisualElement *)as3_cast_fail(any_obj(_t12), "IVisualElement"))))));
-			} else if (!(isnan(_loc14_))) {
+			} else if (!(isnan((Number)_loc14_))) {
 				_loc25_ = _loc14_;
-			} else if (!(isnan(_loc15_))) {
+			} else if (!(isnan((Number)_loc15_))) {
 				_loc25_ = ((param2 - _loc23_) - _loc15_);
 			} else {
 				_loc25_ = V_ILayoutElement_getLayoutBoundsY(_loc8_, true);

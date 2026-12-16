@@ -92,13 +92,14 @@ StarInward *StarInward_new(void)
 
 void StarInward_ctor(StarInward *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Star_)), true, true, AS3_UINT(StarInward_IMG_WIDTH), AS3_UINT(StarInward_IMG_HEIGHT), false);
 	self->width = StarInward_IMG_WIDTH;
 	self->height = StarInward_IMG_HEIGHT;
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 32)))), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	StarInward_placeRandom((StarInward *)self);
 }
 
@@ -108,8 +109,10 @@ void StarInward_placeRandom(StarInward *self)
 	Number _loc4_ = NAN;
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
+	FlxPoint *_t3;
+	Number _t4;
 	AS3_SELF(self);
 	_loc3_ = NAN;
 	_loc4_ = NAN;
@@ -135,8 +138,8 @@ void StarInward_placeRandom(StarInward *self)
 	_loc2_ = AS3_INT(((Number)FlxG_height / 2));
 	_loc3_ = Math_atan2((_loc2_ - self->y), (_loc1_ - self->x));
 	_loc4_ = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 120) + 60);
-	AS3_NN(FlxPoint *, self->velocity)->x = (_t1 = _loc4_, (_t1 * cos(_loc3_)));
-	AS3_NN(FlxPoint *, self->velocity)->y = (_t2 = _loc4_, (_t2 * sin(_loc3_)));
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (_t2 = _loc4_, (_t2 * cos(_loc3_)));
+	_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->y = (_t4 = _loc4_, (_t4 * sin(_loc3_)));
 }
 
 void StarInward_update(StarInward *self)

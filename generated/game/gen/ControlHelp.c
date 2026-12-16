@@ -118,15 +118,17 @@ ControlHelp *ControlHelp_new(bool param1)
 
 void ControlHelp_ctor(ControlHelp *self, bool param1)
 {
+	ControlHelp *_t1;
+	FlxPoint *_t2;
 	self->targetX = AS3_INT((-(Number)ControlHelp_IMG_WIDTH));
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(ControlHelp *, _t1), AS3_NN(ControlHelp *, _t1)->bg, FlxSprite_new(0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->bg, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ControlHelpBg_)), false, false, AS3_UINT(ControlHelp_IMG_WIDTH), AS3_UINT(ControlHelp_IMG_HEIGHT), false);
 	AS3_NN(FlxSprite *, self->bg)->width = ControlHelp_IMG_WIDTH;
 	AS3_NN(FlxSprite *, self->bg)->height = ControlHelp_IMG_HEIGHT;
 	AS3_NN(FlxSprite *, self->bg)->x = (-(Number)ControlHelp_IMG_WIDTH);
 	AS3_NN(FlxSprite *, self->bg)->y = 200;
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, self->bg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
 	FlxSprite_addAnimation((FlxSprite *)self->bg, "nogun", LIST(any_num(0)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self->bg, "gun", LIST(any_num(1)), 0, true);
 	AS3_NN(FlxSprite *, self->bg)->x = (-500);
@@ -175,6 +177,7 @@ void ControlHelp_updateLetterPositions(ControlHelp *self)
 void ControlHelp_createAndAddSingleLetter(ControlHelp *self, int32_t param1, int32_t param2, int32_t param3)
 {
 	FlxSprite *_loc4_ = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc4_ = NULL;
 	List_set(self->textX, param1, any_num((((Number)param2 * ControlHelp_TEXTPOS_SPACING) + ControlHelp_TEXTPOS_BASE)));
@@ -241,7 +244,7 @@ void ControlHelp_createAndAddSingleLetter(ControlHelp *self, int32_t param1, int
 	FlxSprite_addAnimation((FlxSprite *)_loc4_, "DOWN", LIST(any_num(55)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)_loc4_, "RIGHT", LIST(any_num(56)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)_loc4_, "SPACE", LIST(any_num(57)), 0, true);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc4_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc4_)->scrollFactor)->y = 0);
+	_t1 = AS3_NN(FlxSprite *, _loc4_)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc4_)->scrollFactor)->y = 0);
 	AS3_NN(FlxSprite *, _loc4_)->visible = true;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc4_, false);
 	List_set(self->letters, param1, any_obj(_loc4_));
@@ -249,10 +252,13 @@ void ControlHelp_createAndAddSingleLetter(ControlHelp *self, int32_t param1, int
 
 void ControlHelp_createAndAddAllLetters(ControlHelp *self)
 {
+	ControlHelp *_t1;
+	ControlHelp *_t2;
+	ControlHelp *_t3;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3List *, self, self->letters, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->textX, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->textY, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(ControlHelp *, _t1), AS3_NN(ControlHelp *, _t1)->letters, List_new());
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(ControlHelp *, _t2), AS3_NN(ControlHelp *, _t2)->textX, List_new());
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(ControlHelp *, _t3), AS3_NN(ControlHelp *, _t3)->textY, List_new());
 	ControlHelp_createAndAddSingleLetter((ControlHelp *)self, ControlHelp_TEXT_JUMP1, 0, 1);
 	ControlHelp_createAndAddSingleLetter((ControlHelp *)self, ControlHelp_TEXT_SHOOT1, 1, 1);
 	ControlHelp_createAndAddSingleLetter((ControlHelp *)self, ControlHelp_TEXT_UP1, 5, 0);

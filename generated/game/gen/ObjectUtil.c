@@ -118,13 +118,13 @@ bool ObjectUtil_isSimple(Any param1)
 
 int32_t ObjectUtil_numericCompare(Number param1, Number param2)
 {
-	if (isnan(param1) && isnan(param2)) {
+	if (isnan((Number)param1) && isnan((Number)param2)) {
 		return 0;
 	}
-	if (isnan(param1)) {
+	if (isnan((Number)param1)) {
 		return 1;
 	}
-	if (isnan(param2)) {
+	if (isnan((Number)param2)) {
 		return (-1);
 	}
 	if (param1 < param2) {
@@ -426,13 +426,13 @@ int32_t ObjectUtil_internalCompare(Any param1, Any param2, int32_t param3, int32
 			if ((param4 != (-1)) && (param3 > param4)) {
 				_loc8_ = (_t4 = any_to_str(param1), ObjectUtil_stringCompare(_t4, any_to_str(param2), false));
 			} else if (as3_is(any_to_inst(param1), &As3List_class) && as3_is(any_to_inst(param2), &As3List_class)) {
-				_loc8_ = ObjectUtil_arrayCompare(((As3List *)any_to_obj(param1)), ((As3List *)any_to_obj(param2)), param3, param4, param5);
+				_loc8_ = ObjectUtil_arrayCompare((As3List *)as3_as(any_to_inst(param1), &As3List_class), (As3List *)as3_as(any_to_inst(param2), &As3List_class), param3, param4, param5);
 			} else if (as3_is(any_to_inst(param1), &Date_class) && as3_is(any_to_inst(param2), &Date_class)) {
 				_loc8_ = ObjectUtil_dateCompare(AS3_AS(any_to_inst(param1), Date), AS3_AS(any_to_inst(param2), Date));
 			} else if (as3_is_IList(any_to_inst(param1)) && as3_is_IList(any_to_inst(param2))) {
 				_loc8_ = ObjectUtil_listCompare((void *)as3_as_IList(any_to_inst(param1)), (void *)as3_as_IList(any_to_inst(param2)), param3, param4, param5);
 			} else if (as3_is(any_to_inst(param1), &ByteArray_class) && as3_is(any_to_inst(param2), &ByteArray_class)) {
-				_loc8_ = ObjectUtil_byteArrayCompare(((As3Bytes *)any_to_obj(param1)), ((As3Bytes *)any_to_obj(param2)));
+				_loc8_ = ObjectUtil_byteArrayCompare((As3Bytes *)as3_as(any_to_inst(param1), &As3Bytes_class), (As3Bytes *)as3_as(any_to_inst(param2), &As3Bytes_class));
 			} else {
 				if (!as3_streq(any_className(param1), any_className(param2))) {
 					return 1;
@@ -605,17 +605,17 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 			if (!any_eq(dyn_index_in(&ObjectUtil_class, excludeObject, any_str(p)), any_num(1))) {
 				if (isArray) {
 					pi = parseInt(p);
-					if (isnan(pi)) {
-						List_push(AS3_NN(As3List *, propertyNames), any_obj(QName_new(any_str(""), any_str(p))));
+					if (isnan((Number)pi)) {
+						List_push(AS3_NN(As3List *, propertyNames), any_obj(QName_new(LIST(any_str(""), any_str(p)))));
 					} else {
 						List_push(AS3_NN(As3List *, propertyNames), any_num(pi));
 					}
 				} else {
-					List_push(AS3_NN(As3List *, propertyNames), any_obj(QName_new(any_str(""), any_str(p))));
+					List_push(AS3_NN(As3List *, propertyNames), any_obj(QName_new(LIST(any_str(""), any_str(p)))));
 				}
 			}
 		}
-		numericIndex = (isArray && !(isnan(as3_str_num(p))));
+		numericIndex = (isArray && !(isnan((Number)(as3_str_num(p)))));
 	}
 	if (!(((isArray || isDict) || as3_streq(className, "Object")))) {
 		if (as3_streq(className, "XML")) {
@@ -624,7 +624,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 			while (i < n) {
 				p = Xml_name(((As3Xml *)any_to_obj(List_get(properties, i))));
 				if (!any_eq(dyn_index_in(&ObjectUtil_class, excludeObject, any_str(p)), any_num(1))) {
-					List_push(AS3_NN(As3List *, propertyNames), any_obj(QName_new(any_str(""), any_str(AS3_CAT("@", p)))));
+					List_push(AS3_NN(As3List *, propertyNames), any_obj(QName_new(LIST(any_str(""), any_str(AS3_CAT("@", p))))));
 				}
 				i++;
 			}
@@ -640,7 +640,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 					if (!((!(dyn_bool_site(&_dx16, &ObjectUtil_class, options, "includeTransient")) && ObjectUtil_internalHasMetadata(metadataInfo, p, "Transient")))) {
 						if (uris != NULL) {
 							if (((int64_t)(AS3_NN(As3List *, uris)->length) == (int64_t)1) && as3_streq(any_to_str(List_get(uris, 0)), "*")) {
-								qName = QName_new(any_str(uri), any_str(p));
+								qName = QName_new(LIST(any_str(uri), any_str(p)));
 								{
 									As3Try _try13;
 									bool _try13_pass = false;
@@ -664,7 +664,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 								while ((int64_t)j < (int64_t)(AS3_NN(As3List *, uris)->length)) {
 									uri = any_coerce_str(List_get(uris, j));
 									if (as3_streq(as3_str_toString(AS3_NN(const char *, Xml_attr(prop, "uri"))), uri)) {
-										qName = QName_new(any_str(uri), any_str(p));
+										qName = QName_new(LIST(any_str(uri), any_str(p)));
 										{
 											As3Try _try14;
 											bool _try14_pass = false;
@@ -688,7 +688,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 								}
 							}
 						} else if (as3_strlen(AS3_NN(const char *, uri)) == 0) {
-							qName = QName_new(any_str(uri), any_str(p));
+							qName = QName_new(LIST(any_str(uri), any_str(p)));
 							{
 								As3Try _try15;
 								bool _try15_pass = false;
@@ -832,7 +832,7 @@ Any ObjectUtil_recordMetadata(As3List *volatile param1)
 				if (!list_has_item(_l2, _i2))
 					continue;
 				prop = any_to_xml(List_get(_l2, _i2));
-				propName = as3_str_toString(AS3_NN(const char *, Xml_attribute(prop, "name")));
+				propName = as3_str_toString(AS3_NN(const char *, Xml_attr(prop, "name")));
 				metadataList = Xml_child(prop, "metadata");
 				if ((int32_t)AS3_NN(As3List *, metadataList)->length > 0) {
 					if (any_is_null(result)) {
@@ -844,23 +844,23 @@ Any ObjectUtil_recordMetadata(As3List *volatile param1)
 						if (!list_has_item(_l3, _i3))
 							continue;
 						md = any_to_xml(List_get(_l3, _i3));
-						mdName = as3_str_toString(AS3_NN(const char *, Xml_attribute(md, "name")));
+						mdName = as3_str_toString(AS3_NN(const char *, Xml_attr(md, "name")));
 						argsList = Xml_child(md, "arg");
 						value = any_obj(Dict_new());
 						for (_l4 = argsList, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 							if (!list_has_item(_l4, _i4))
 								continue;
 							arg = any_to_xml(List_get(_l4, _i4));
-							argKey = as3_str_toString(AS3_NN(const char *, Xml_attribute(arg, "key")));
+							argKey = as3_str_toString(AS3_NN(const char *, Xml_attr(arg, "key")));
 							if (argKey != NULL) {
-								argValue = as3_str_toString(AS3_NN(const char *, Xml_attribute(arg, "value")));
+								argValue = as3_str_toString(AS3_NN(const char *, Xml_attr(arg, "value")));
 								dyn_index_set_in(&ObjectUtil_class, value, any_str(argKey), any_str(argValue));
 							}
 						}
 						existing = dyn_index_in(&ObjectUtil_class, metadata, any_str(mdName));
 						if (!any_is_null(existing)) {
 							if (as3_is(any_to_inst(existing), &As3List_class)) {
-								existingArray = ((As3List *)any_to_obj(existing));
+								existingArray = (As3List *)as3_as(any_to_inst(existing), &As3List_class);
 							} else {
 								existingArray = LIST(existing);
 								dyn_delete(metadata, any_str(mdName));

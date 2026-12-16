@@ -57,11 +57,12 @@ bool EmbeddedFont_get_italic(EmbeddedFont *self)
 
 void EmbeddedFont_initialize(EmbeddedFont *self, const char *param1, bool param2, bool param3)
 {
+	EmbeddedFont *_t1;
 	AS3_SELF(self);
 	self->_bold = param2;
 	self->_italic = param3;
 	AS3_STORE_FIELD(const char *, self, self->_fontName, param1);
-	AS3_STORE_FIELD(const char *, self, self->_fontStyle, V_IEmbeddedFontRegistry_getFontStyle(((EmbeddedFontRegistry_inited ? (void)0 : EmbeddedFontRegistry_static_init()), EmbeddedFontRegistry_getInstance()), param2, param3));
+	_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(EmbeddedFont *, _t1), AS3_NN(EmbeddedFont *, _t1)->_fontStyle, V_IEmbeddedFontRegistry_getFontStyle(((EmbeddedFontRegistry_inited ? (void)0 : EmbeddedFontRegistry_static_init()), EmbeddedFontRegistry_getInstance()), param2, param3));
 }
 
 void EmbeddedFont_static_init(void)

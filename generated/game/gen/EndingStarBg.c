@@ -88,9 +88,12 @@ EndingStarBg *EndingStarBg_new(void)
 
 void EndingStarBg_ctor(EndingStarBg *self)
 {
+	EndingStarBg *_t1;
+	FlxPoint *_t2;
+	EndingStarBg *_t3;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(0, 0, NULL));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EndingStarBg *, _t1), AS3_NN(EndingStarBg *, _t1)->_bg, FlxSprite_new(0, 0, NULL));
+	_t2 = AS3_NN(FlxSprite *, self->_bg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
 	FlxSprite_createGraphic((FlxSprite *)self->_bg, FlxG_width, FlxG_height, 4278190080u, false, NULL);
 	FlxSprite_set_alpha(self->_bg, 1);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bg, false);
@@ -98,7 +101,7 @@ void EndingStarBg_ctor(EndingStarBg *self)
 	self->g = 0;
 	self->b = 0;
 	EndingStarBg_setTargetRgb((EndingStarBg *)self, 0, 0, 0);
-	AS3_STORE_FIELD(StarOutwardLayer *, self, self->_stars, StarOutwardLayer_new());
+	_t3 = self, AS3_STORE_FIELD(StarOutwardLayer *, AS3_NN(EndingStarBg *, _t3), AS3_NN(EndingStarBg *, _t3)->_stars, StarOutwardLayer_new());
 	StarOutwardLayer_makeStars((StarOutwardLayer *)self->_stars);
 	StarOutwardLayer_setAlpha((StarOutwardLayer *)self->_stars, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_stars, false);
@@ -184,6 +187,9 @@ void EndingStarBg_setRgb(EndingStarBg *self, uint32_t param1, uint32_t param2, u
 
 void EndingStarBg_update(EndingStarBg *self)
 {
+	EndingStarBg *_t1;
+	EndingStarBg *_t2;
+	EndingStarBg *_t3;
 	AS3_SELF(self);
 	if (self->_fadingOut) {
 		self->_fade -= (FlxG_elapsed * EndingStarBg_FADE_SPEED);
@@ -199,9 +205,9 @@ void EndingStarBg_update(EndingStarBg *self)
 		}
 		EndingStarBg_setAlpha((EndingStarBg *)self, self->_fade);
 	} else {
-		self->r = Utility_integrate(self->r, self->targetR, self->bgColorSpeed, FlxG_elapsed, 0.1);
-		self->g = Utility_integrate(self->g, self->targetG, self->bgColorSpeed, FlxG_elapsed, 0.1);
-		self->b = Utility_integrate(self->b, self->targetB, self->bgColorSpeed, FlxG_elapsed, 0.1);
+		_t1 = self, AS3_NN(EndingStarBg *, _t1)->r = Utility_integrate(self->r, self->targetR, self->bgColorSpeed, FlxG_elapsed, 0.1);
+		_t2 = self, AS3_NN(EndingStarBg *, _t2)->g = Utility_integrate(self->g, self->targetG, self->bgColorSpeed, FlxG_elapsed, 0.1);
+		_t3 = self, AS3_NN(EndingStarBg *, _t3)->b = Utility_integrate(self->b, self->targetB, self->bgColorSpeed, FlxG_elapsed, 0.1);
 		EndingStarBg_setRgb((EndingStarBg *)self, AS3_UINT(self->r), AS3_UINT(self->g), AS3_UINT(self->b));
 	}
 	SUPER(FlxGroup_update((FlxGroup *)self));

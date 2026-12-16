@@ -214,6 +214,7 @@ void PlayState_ctor(PlayState *self)
 
 void PlayState_loadGame(bool param1)
 {
+	FlxGroup *_t1;
 	if (PlayState_player != NULL) {
 		pkgfn_clearInterval_call(AS3_NN(Player *, PlayState_player)->deathFadeInterval);
 		pkgfn_clearInterval_call(AS3_NN(Player *, PlayState_player)->reviveInterval);
@@ -222,7 +223,7 @@ void PlayState_loadGame(bool param1)
 		AS3_NN(Player *, PlayState_player)->dead = true;
 	}
 	V_FlxObject_kill(AS3_NN(PlayState *, PlayState_This)->defaultGroup);
-	AS3_STORE_WB(As3List *, AS3_NN(FlxGroup *, AS3_NN(PlayState *, PlayState_This)->defaultGroup)->members, List_new());
+	_t1 = AS3_NN(PlayState *, PlayState_This)->defaultGroup, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t1), AS3_NN(FlxGroup *, _t1)->members, List_new());
 	PlayState_area = (-1);
 	PlayState_hasJumped = false;
 	PlayState_bossRush = false;
@@ -241,11 +242,12 @@ void PlayState_loadGameFromTown(void)
 
 void PlayState_startBossRush(void)
 {
+	FlxGroup *_t1;
 	if (PlayState_player != NULL) {
 		AS3_NN(Player *, PlayState_player)->dead = true;
 	}
 	V_FlxObject_kill(AS3_NN(PlayState *, PlayState_This)->defaultGroup);
-	AS3_STORE_WB(As3List *, AS3_NN(FlxGroup *, AS3_NN(PlayState *, PlayState_This)->defaultGroup)->members, List_new());
+	_t1 = AS3_NN(PlayState *, PlayState_This)->defaultGroup, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t1), AS3_NN(FlxGroup *, _t1)->members, List_new());
 	PlayState_bossRush = true;
 	PlayState_startedGame = true;
 	PlayState_isBossRushComplete = false;
@@ -325,6 +327,7 @@ void PlayState_addTitleScreen(void)
 void PlayState_setup(void)
 {
 	int32_t _loc1_ = 0;
+	PlayState *_t1;
 	PlayState_config = Configurable_new();
 	if (!(PlayState_saveData != NULL)) {
 		PlayState_saveData = SaveData_new();
@@ -335,7 +338,7 @@ void PlayState_setup(void)
 		List_set(PlayState_bossesKilled, _loc1_, any_bool(false));
 		_loc1_++;
 	}
-	AS3_STORE_FIELD(FlxGroup *, AS3_NN(PlayState *, PlayState_This), AS3_NN(PlayState *, PlayState_This)->defaultGroup, FlxGroup_new());
+	_t1 = PlayState_This, AS3_STORE_FIELD(FlxGroup *, AS3_NN(PlayState *, _t1), AS3_NN(PlayState *, _t1)->defaultGroup, FlxGroup_new());
 	SaveData_loadAll((SaveData *)PlayState_saveData);
 	PlayState_worldMap = WorldMap_new();
 	PlayState_dialogue = Dialogue_new();
@@ -617,7 +620,7 @@ void PlayState_setArea(int32_t param1)
 		return;
 	}
 	PlayState_area = param1;
-	_loc2_ = (_t1 = any_str(NativeText_lang("PlayState.setArea#1", "SNAIL TOWN")), _t2 = any_str(NativeText_lang("PlayState.setArea#7", "SHRINE OF IRIS")), LIST(_t1, any_str("MARE CARELIA"), any_str("SPIRALIS SILERE"), any_str("AMASTRIDA ABYSSUS"), any_str("LUX LIRATA"), any_str("?\??"), _t2, any_str("BOSS RUSH")));
+	_loc2_ = (_t1 = any_str(NativeText_lang("PlayState.setArea#1", "SNAIL TOWN")), _t2 = any_str(NativeText_lang("PlayState.setArea#7", "SHRINE OF IRIS")), LIST(_t1, any_str("MARE CARELIA"), any_str("SPIRALIS SILERE"), any_str("AMASTRIDA ABYSSUS"), any_str("LUX LIRATA"), any_str("?\?\?"), _t2, any_str("BOSS RUSH")));
 	AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), any_coerce_str(List_get(_loc2_, PlayState_area)));
 	Radar_setNumber((Radar *)(AS3_NN(Hud *, PlayState_hud)->radar));
 }

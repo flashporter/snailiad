@@ -117,14 +117,15 @@ void Door_ctor(Door *self, int32_t param1, int32_t param2, int32_t param3, int32
 	int32_t _loc8_ = 0;
 	int32_t _loc9_ = 0;
 	int32_t _loc7_ = 0;
-	int _s1;
-	int32_t _t2;
+	Door *_t1;
+	int _s2;
+	int32_t _t3;
 	_loc6_ = 0;
 	_loc8_ = 0;
 	_loc9_ = 0;
 	SUPER(Item_ctor((Item *)self, param1, param2, false));
 	self->_doorType = param4;
-	AS3_STORE_FIELD(FixBlocks *, self, self->fixBlocks, FixBlocks_new());
+	_t1 = self, AS3_STORE_FIELD(FixBlocks *, AS3_NN(Door *, _t1), AS3_NN(Door *, _t1)->fixBlocks, FixBlocks_new());
 	self->_bossNum = param5;
 	if ((self->_bossNum != 0) && ((PlayState_inited ? (void)0 : PlayState_static_init()), PlayState_isBossDead(self->_bossNum))) {
 		self->_doorType = 0;
@@ -155,9 +156,9 @@ void Door_ctor(Door *self, int32_t param1, int32_t param2, int32_t param3, int32
 	}
 	_loc6_ = 0;
 	_loc7_ = 0;
-	_t2 = param3;
-	_s1 = (_t2 == Door_SIDE_RIGHT) ? 0 : (_t2 == Door_SIDE_LEFT) ? 1 : (_t2 == Door_SIDE_TOP) ? 2 : (_t2 == Door_SIDE_BOTTOM) ? 3 : 4;
-	switch (_s1) {
+	_t3 = param3;
+	_s2 = (_t3 == Door_SIDE_RIGHT) ? 0 : (_t3 == Door_SIDE_LEFT) ? 1 : (_t3 == Door_SIDE_TOP) ? 2 : (_t3 == Door_SIDE_BOTTOM) ? 3 : 4;
+	switch (_s2) {
 	case 0:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_DoorVert_)), true, true, AS3_UINT(Door_LEFTRIGHTDOOR_WIDTH), AS3_UINT(Door_LEFTRIGHTDOOR_HEIGHT), false);
 		self->width = Door_LEFTRIGHTDOOR_WIDTH;
@@ -298,9 +299,10 @@ void Door_update(Door *self)
 
 void Door_hitRight(Door *self, FlxObject *param1, Number param2)
 {
+	Player *_t1;
 	AS3_SELF(self);
 	if (as3_is((void *)param1, &Player_class)) {
-		AS3_NN(Player *, PlayState_player)->x = AS3_INT(AS3_NN(Player *, PlayState_player)->x);
+		_t1 = PlayState_player, AS3_NN(Player *, _t1)->x = AS3_INT(AS3_NN(Player *, PlayState_player)->x);
 	}
 	SUPER(FlxObject_hitRight((FlxObject *)self, param1, param2));
 }

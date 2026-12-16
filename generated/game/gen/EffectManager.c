@@ -319,23 +319,23 @@ void EffectManager_cacheOrUncacheTargetAsBitmap(void *param1, bool param2, bool 
 	}
 	if (param2) {
 		if (param3) {
-			dyn_set_site(&_dx11, &EffectManager_class, _loc6_, "bitmapEffectsCount", any_add(dyn_get_site(&_dx11, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(1)));
+			dyn_set_site(&_dx11, &EffectManager_class, _loc6_, "bitmapEffectsCount", any_num(((+(any_to_num(dyn_get_site(&_dx11, &EffectManager_class, _loc6_, "bitmapEffectsCount")))) + 1)));
 			if (any_eq(dyn_get_site(&_dx12, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0)) && as3_is_IDeferredInstantiationUIComponent(param1)) {
 				V_IDeferredInstantiationUIComponent_set_cacheHeuristic((void *)(_t1 = param1, _t1 == NULL || as3_is_IDeferredInstantiationUIComponent(_t1) ? (IDeferredInstantiationUIComponent *)_t1 : (IDeferredInstantiationUIComponent *)as3_cast_fail(any_obj(_t1), "IDeferredInstantiationUIComponent")), true);
 			}
-		} else if ((((_t2 = any_to_num(dyn_get_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount")), dyn_set_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount", any_add(dyn_get_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(1))), _t2) == 0) && as3_is_IDeferredInstantiationUIComponent(param1)) && as3_streq(V_IDeferredInstantiationUIComponent_get_cachePolicy((_t3 = param1, _t3 == NULL || as3_is_IDeferredInstantiationUIComponent(_t3) ? (IDeferredInstantiationUIComponent *)_t3 : (IDeferredInstantiationUIComponent *)as3_cast_fail(any_obj(_t3), "IDeferredInstantiationUIComponent"))), UIComponentCachePolicy_AUTO)) {
+		} else if ((((_t2 = any_to_num(dyn_get_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount")), dyn_set_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount", any_num(((+(any_to_num(dyn_get_site(&_dx13, &EffectManager_class, _loc6_, "vectorEffectsCount")))) + 1))), _t2) == 0) && as3_is_IDeferredInstantiationUIComponent(param1)) && as3_streq(V_IDeferredInstantiationUIComponent_get_cachePolicy((_t3 = param1, _t3 == NULL || as3_is_IDeferredInstantiationUIComponent(_t3) ? (IDeferredInstantiationUIComponent *)_t3 : (IDeferredInstantiationUIComponent *)as3_cast_fail(any_obj(_t3), "IDeferredInstantiationUIComponent"))), UIComponentCachePolicy_AUTO)) {
 			V_IFlexDisplayObject_set_cacheAsBitmap(param1, false);
 		}
 	} else {
 		if (param3) {
 			if (!any_eq(dyn_get_site(&_dx14, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0))) {
-				dyn_set_site(&_dx15, &EffectManager_class, _loc6_, "bitmapEffectsCount", any_num((any_to_num(dyn_get_site(&_dx15, &EffectManager_class, _loc6_, "bitmapEffectsCount")) - 1)));
+				dyn_set_site(&_dx15, &EffectManager_class, _loc6_, "bitmapEffectsCount", any_num(((+(any_to_num(dyn_get_site(&_dx15, &EffectManager_class, _loc6_, "bitmapEffectsCount")))) - 1)));
 			}
 			if (as3_is_IDeferredInstantiationUIComponent(param1)) {
 				V_IDeferredInstantiationUIComponent_set_cacheHeuristic((void *)(_t4 = param1, _t4 == NULL || as3_is_IDeferredInstantiationUIComponent(_t4) ? (IDeferredInstantiationUIComponent *)_t4 : (IDeferredInstantiationUIComponent *)as3_cast_fail(any_obj(_t4), "IDeferredInstantiationUIComponent")), false);
 			}
 		} else if (!any_eq(dyn_get_site(&_dx16, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0))) {
-			if (any_eq(dyn_set_site(&_dx17, &EffectManager_class, _loc6_, "vectorEffectsCount", any_num((any_to_num(dyn_get_site(&_dx17, &EffectManager_class, _loc6_, "vectorEffectsCount")) - 1))), any_num(0)) && !any_eq(dyn_get_site(&_dx18, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0))) {
+			if (any_eq(dyn_set_site(&_dx17, &EffectManager_class, _loc6_, "vectorEffectsCount", any_num(((+(any_to_num(dyn_get_site(&_dx17, &EffectManager_class, _loc6_, "vectorEffectsCount")))) - 1))), any_num(0)) && !any_eq(dyn_get_site(&_dx18, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0))) {
 				_loc4_ = AS3_INT(any_to_num(dyn_get_site(&_dx19, &EffectManager_class, _loc6_, "bitmapEffectsCount")));
 				_loc5_ = 0;
 				while (_loc5_ < _loc4_) {

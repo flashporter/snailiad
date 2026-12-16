@@ -104,11 +104,13 @@ EnemyBirdGenerator *EnemyBirdGenerator_new(int32_t param1, int32_t param2)
 
 void EnemyBirdGenerator_ctor(EnemyBirdGenerator *self, int32_t param1, int32_t param2)
 {
+	EnemyBirdGenerator *_t1;
+	Number _t2;
 	AS3_STORE_FIELD(As3List *, self, self->TIMEOUTS, List_ofNums(_table16, 60));
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 9999, 0, 0, false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->visible = false;
-	self->listPos = AS3_INT(as3_mod(Math_abs(AS3_INT((((Number)param1 * 23) - ((Number)param2 * 17)))), AS3_NN(As3List *, self->TIMEOUTS)->length));
+	_t1 = self, (_t2 = as3_mod(Math_abs(AS3_INT((((Number)param1 * 23) - ((Number)param2 * 17)))), AS3_NN(As3List *, self->TIMEOUTS)->length), AS3_NN(EnemyBirdGenerator *, _t1)->listPos = AS3_INT(_t2), _t2);
 	self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 	self->active = true;
 }
@@ -132,7 +134,6 @@ void EnemyBirdGenerator_update(EnemyBirdGenerator *self)
 	Number _loc2_ = NAN;
 	Enemy *_loc3_ = NULL;
 	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc2_ = NAN;
@@ -143,13 +144,13 @@ void EnemyBirdGenerator_update(EnemyBirdGenerator *self)
 	self->timeout -= FlxG_elapsed;
 	if (self->timeout < 0) {
 		++self->listPos;
-		_t1 = as3_mod(self->listPos, AS3_NN(As3List *, self->TIMEOUTS)->length), self->listPos = AS3_INT(_t1), _t1;
+		self->listPos = AS3_INT(as3_mod(self->listPos, AS3_NN(As3List *, self->TIMEOUTS)->length));
 		self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 		_loc1_ = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.5) ? (((-FlxG_scroll->x) + FlxG_width) - 8) : ((-FlxG_scroll->x) - 8));
 		if (Math_abs((AS3_NN(Player *, PlayState_player)->x - _loc1_)) < 75) {
 			return;
 		}
-		_loc2_ = (_t2 = (-FlxG_scroll->y), (_t2 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_height)));
+		_loc2_ = (_t1 = (-FlxG_scroll->y), (_t1 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_height)));
 		_loc3_ = (Enemy *)EnemyBird_new(AS3_INT(_loc1_), AS3_INT(_loc2_));
 		if (V_Enemy_collideTerrain(_loc3_)) {
 			FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)_loc3_, false);

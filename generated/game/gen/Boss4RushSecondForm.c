@@ -178,18 +178,20 @@ Boss4RushSecondForm *Boss4RushSecondForm_new(int32_t param1, int32_t param2)
 
 void Boss4RushSecondForm_ctor(Boss4RushSecondForm *self, int32_t param1, int32_t param2)
 {
-	Number _t1;
+	Boss4RushSecondForm *_t1;
 	Number _t2;
+	Boss4RushSecondForm *_t3;
+	Boss4RushSecondForm *_t4;
 	self->_healAmount = AS3_INT(((Number)(Player_hpPerHeart((Player *)PlayState_player)) / 2));
 	self->_healNum = AS3_INT(((Number)(Player_getMaxHp((Player *)PlayState_player)) / self->_healAmount));
-	_t1 = (param1 + (((Number)7 * 16) + 8)), param1 = AS3_INT(_t1), _t1;
-	_t2 = (param2 - (((Number)2 * 16) + 12)), param2 = AS3_INT(_t2), _t2;
+	param1 = AS3_INT((param1 + (((Number)7 * 16) + 8)));
+	param2 = AS3_INT((param2 - (((Number)2 * 16) + 12)));
 	self->_originX = param1;
 	self->_originY = param2;
 	param1 -= 20;
 	SUPER(Boss_ctor((Boss *)self, param1, param2, Boss4RushSecondForm_MAX_HP, Boss4RushSecondForm_DEFENSE, Boss4RushSecondForm_OFFENSE, true));
-	self->_decisionTableIndex = AS3_INT(as3_mod(AS3_INT(AS3_NN(Player *, PlayState_player)->x), AS3_NN(As3List *, Boss4RushSecondForm_DECISION_TABLE)->length));
-	AS3_STORE_FIELD(As3List *, self, self->_zzz, List_new());
+	_t1 = self, (_t2 = as3_mod(AS3_INT(AS3_NN(Player *, PlayState_player)->x), AS3_NN(As3List *, Boss4RushSecondForm_DECISION_TABLE)->length), AS3_NN(Boss4RushSecondForm *, _t1)->_decisionTableIndex = AS3_INT(_t2), _t2);
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss4RushSecondForm *, _t3), AS3_NN(Boss4RushSecondForm *, _t3)->_zzz, List_new());
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4RushSecondForm_)), true, true, AS3_UINT(Boss4RushSecondForm_IMG_WIDTH), AS3_UINT(Boss4RushSecondForm_IMG_HEIGHT), false);
 	self->width = Boss4RushSecondForm_IMG_WIDTH;
 	self->height = Boss4RushSecondForm_IMG_HEIGHT;
@@ -207,7 +209,7 @@ void Boss4RushSecondForm_ctor(Boss4RushSecondForm *self, int32_t param1, int32_t
 	AS3_STORE_FIELD(Boss4SecondFormBulletGroups *, self, self->_bulletGroups, PlayState_boss4SecondFormBulletGroups);
 	FlxSprite_set_alpha((FlxSprite *)self, 0);
 	V_FlxObject_set_solid((FlxSprite *)self, false);
-	AS3_STORE_FIELD(Boss4SecondFormBg *, self, self->bg, Boss4SecondFormBg_new());
+	_t4 = self, AS3_STORE_FIELD(Boss4SecondFormBg *, AS3_NN(Boss4RushSecondForm *, _t4), AS3_NN(Boss4RushSecondForm *, _t4)->bg, Boss4SecondFormBg_new());
 	FlxGroup_add((FlxGroup *)PlayState_bossBgLayer, (FlxObject *)self->bg, false);
 }
 
@@ -232,10 +234,9 @@ void Boss4RushSecondForm_destroy(Boss4RushSecondForm *self)
 
 Number Boss4RushSecondForm_getDecision(Boss4RushSecondForm *self)
 {
-	Number _t1;
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
-	_t1 = as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4RushSecondForm_DECISION_TABLE)->length), self->_decisionTableIndex = AS3_INT(_t1), _t1;
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4RushSecondForm_DECISION_TABLE)->length));
 	return any_to_num(List_get(Boss4RushSecondForm_DECISION_TABLE, self->_decisionTableIndex));
 	return NAN;
 }
@@ -591,9 +592,11 @@ void Boss4RushSecondForm_facePlayer(Boss4RushSecondForm *self)
 void Boss4RushSecondForm_aimStrafe(Boss4RushSecondForm *self)
 {
 	Number _loc1_ = NAN;
+	Boss4RushSecondForm *_t1;
+	Number _t2;
 	AS3_SELF(self);
 	_loc1_ = Math_atan2((AS3_NN(Player *, PlayState_player)->y - ((self->y + ((Number)self->height / 2)))), (AS3_NN(Player *, PlayState_player)->x - ((self->x + ((Number)self->width / 2)))));
-	self->_strafeNum = AS3_INT((2.3 + ((Number)(5 * (Number)(((int64_t)Boss4RushSecondForm_MAX_HP - self->_hp))) / Boss4RushSecondForm_MAX_HP)));
+	_t1 = self, (_t2 = (2.3 + ((Number)(5 * (Number)(((int64_t)Boss4RushSecondForm_MAX_HP - self->_hp))) / Boss4RushSecondForm_MAX_HP)), AS3_NN(Boss4RushSecondForm *, _t1)->_strafeNum = AS3_INT(_t2), _t2);
 	if (self->_strafeNum < 4) {
 		self->_strafeNum = 4;
 	}
@@ -694,8 +697,10 @@ void Boss4RushSecondForm_shootStrafeMultiWay(Boss4RushSecondForm *self)
 void Boss4RushSecondForm_pickSmashDir(Boss4RushSecondForm *self, bool param1)
 {
 	Number _loc2_ = NAN;
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
+	FlxPoint *_t3;
+	Number _t4;
 	AS3_SELF(self);
 	_loc2_ = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 2) * Math_PI);
 	if ((Boss4RushSecondForm_getDecision((Boss4RushSecondForm *)self) > 0.15) || param1) {
@@ -703,8 +708,8 @@ void Boss4RushSecondForm_pickSmashDir(Boss4RushSecondForm *self, bool param1)
 	}
 	AS3_NN(FlxPoint *, self->velocity)->x = 0;
 	AS3_NN(FlxPoint *, self->velocity)->y = 0;
-	AS3_NN(FlxPoint *, self->acceleration)->x = (_t1 = (self->SMASH_SPEED * self->_bossSpeed), (_t1 * cos(_loc2_)));
-	AS3_NN(FlxPoint *, self->acceleration)->y = (_t2 = (self->SMASH_SPEED * self->_bossSpeed), (_t2 * sin(_loc2_)));
+	_t1 = self->acceleration, AS3_NN(FlxPoint *, _t1)->x = (_t2 = (self->SMASH_SPEED * self->_bossSpeed), (_t2 * cos(_loc2_)));
+	_t3 = self->acceleration, AS3_NN(FlxPoint *, _t3)->y = (_t4 = (self->SMASH_SPEED * self->_bossSpeed), (_t4 * sin(_loc2_)));
 	if ((self->_lastHitDir == Boss4RushSecondForm_HIT_RIGHT) && (AS3_NN(FlxPoint *, self->acceleration)->x > 0)) {
 		AS3_NN(FlxPoint *, self->acceleration)->x *= (-1);
 	}

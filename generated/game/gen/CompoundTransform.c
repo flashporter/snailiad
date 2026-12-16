@@ -342,41 +342,31 @@ void CompoundTransform_invalidate(CompoundTransform *self, uint32_t param1, bool
 {
 	int _s1;
 	uint32_t _t2;
-	Number _t3;
-	Number _t4;
-	Number _t5;
-	Number _t6;
-	Number _t7;
-	Number _t8;
-	Number _t9;
-	Number _t10;
-	Number _t11;
-	Number _t12;
 	AS3_SELF(self);
 	_t2 = param1;
 	_s1 = (_t2 == CompoundTransform_INVALIDATE_FROM_PROPERTY) ? 0 : (_t2 == CompoundTransform_INVALIDATE_FROM_MATRIX) ? 1 : (_t2 == CompoundTransform_INVALIDATE_FROM_MATRIX3D) ? 2 : -1;
 	switch (_s1) {
 	case 0:
 		self->sourceOfTruth = CompoundTransform_SOURCE_PROPERTIES;
-		_t3 = ((int32_t)(self->_flags) | (int32_t)(CompoundTransform_PROPERTIES_VALID)), self->_flags = AS3_UINT(_t3), _t3;
-		_t4 = ((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_MATRIX_VALID))), self->_flags = AS3_UINT(_t4), _t4;
-		_t5 = ((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_MATRIX3D_VALID))), self->_flags = AS3_UINT(_t5), _t5;
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_PROPERTIES_VALID)));
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_MATRIX_VALID))));
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_MATRIX3D_VALID))));
 		break;
 	case 1:
 		self->sourceOfTruth = CompoundTransform_SOURCE_MATRIX;
-		_t6 = ((int32_t)(self->_flags) | (int32_t)(CompoundTransform_MATRIX_VALID)), self->_flags = AS3_UINT(_t6), _t6;
-		_t7 = ((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_PROPERTIES_VALID))), self->_flags = AS3_UINT(_t7), _t7;
-		_t8 = ((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_MATRIX3D_VALID))), self->_flags = AS3_UINT(_t8), _t8;
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_MATRIX_VALID)));
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_PROPERTIES_VALID))));
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_MATRIX3D_VALID))));
 		break;
 	case 2:
 		self->sourceOfTruth = CompoundTransform_SOURCE_MATRIX3D;
-		_t9 = ((int32_t)(self->_flags) | (int32_t)(CompoundTransform_MATRIX3D_VALID)), self->_flags = AS3_UINT(_t9), _t9;
-		_t10 = ((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_PROPERTIES_VALID))), self->_flags = AS3_UINT(_t10), _t10;
-		_t11 = ((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_MATRIX_VALID))), self->_flags = AS3_UINT(_t11), _t11;
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_MATRIX3D_VALID)));
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_PROPERTIES_VALID))));
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_MATRIX_VALID))));
 		;
 	}
 	if (param2) {
-		_t12 = ((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_M3D_FLAGS_VALID))), self->_flags = AS3_UINT(_t12), _t12;
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_M3D_FLAGS_VALID))));
 	}
 }
 
@@ -386,9 +376,6 @@ void CompoundTransform_update3DFlags(CompoundTransform *self)
 	As3List *_loc2_ = NULL;
 	int _s1;
 	uint32_t _t2;
-	Number _t3;
-	Number _t4;
-	Number _t5;
 	AS3_SELF(self);
 	_loc1_ = false;
 	_loc2_ = NULL;
@@ -409,11 +396,11 @@ void CompoundTransform_update3DFlags(CompoundTransform *self)
 			;
 		}
 		if (_loc1_) {
-			_t3 = ((int32_t)(self->_flags) | (int32_t)(CompoundTransform_IS_3D)), self->_flags = AS3_UINT(_t3), _t3;
+			self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_IS_3D)));
 		} else {
-			_t4 = ((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_IS_3D))), self->_flags = AS3_UINT(_t4), _t4;
+			self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(CompoundTransform_IS_3D))));
 		}
-		_t5 = ((int32_t)(self->_flags) | (int32_t)(CompoundTransform_M3D_FLAGS_VALID)), self->_flags = AS3_UINT(_t5), _t5;
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_M3D_FLAGS_VALID)));
 	}
 }
 
@@ -444,7 +431,7 @@ void CompoundTransform_translateBy(CompoundTransform *self, Number param1, Numbe
 Matrix *CompoundTransform_get_matrix(CompoundTransform *self)
 {
 	Matrix *_loc1_ = NULL;
-	Number _t1;
+	CompoundTransform *_t1;
 	AS3_SELF(self);
 	if (((int32_t)(self->_flags) & (int32_t)(CompoundTransform_MATRIX_VALID)) != 0) {
 		return self->_matrix;
@@ -454,21 +441,22 @@ Matrix *CompoundTransform_get_matrix(CompoundTransform *self)
 	}
 	_loc1_ = self->_matrix;
 	if (_loc1_ == NULL) {
-		_loc1_ = (AS3_STORE_FIELD(Matrix *, self, self->_matrix, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix))));
+		_loc1_ = ((_t1 = self, AS3_STORE_FIELD(Matrix *, AS3_NN(CompoundTransform *, _t1), AS3_NN(CompoundTransform *, _t1)->_matrix, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)))));
 	} else {
 		Matrix_identity((Matrix *)_loc1_);
 	}
 	(AdvancedLayoutFeatures_inited ? (void)0 : AdvancedLayoutFeatures_static_init()), AdvancedLayoutFeatures_build2DMatrix(_loc1_, self->_transformX, self->_transformY, self->_scaleX, self->_scaleY, self->_rotationZ, self->_x, self->_y);
-	_t1 = ((int32_t)(self->_flags) | (int32_t)(CompoundTransform_MATRIX_VALID)), self->_flags = AS3_UINT(_t1), _t1;
+	self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_MATRIX_VALID)));
 	return _loc1_;
 	return NULL;
 }
 
 void CompoundTransform_set_matrix(CompoundTransform *self, Matrix *param1)
 {
+	CompoundTransform *_t1;
 	AS3_SELF(self);
 	if (self->_matrix == NULL) {
-		AS3_STORE_FIELD(Matrix *, self, self->_matrix, Matrix_clone((Matrix *)param1));
+		_t1 = self, AS3_STORE_FIELD(Matrix *, AS3_NN(CompoundTransform *, _t1), AS3_NN(CompoundTransform *, _t1)->_matrix, Matrix_clone((Matrix *)param1));
 	} else {
 		Matrix_identity((Matrix *)self->_matrix);
 		Matrix_concat((Matrix *)self->_matrix, (const Matrix *)param1);
@@ -480,7 +468,6 @@ void CompoundTransform_validatePropertiesFromMatrix(CompoundTransform *self)
 {
 	As3List *_loc1_ = NULL;
 	Vector3D *_loc2_ = NULL;
-	Number _t1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
@@ -514,13 +501,13 @@ void CompoundTransform_validatePropertiesFromMatrix(CompoundTransform *self)
 		self->_scaleY = any_to_num(List_get(CompoundTransform_decomposition, 4));
 		self->_scaleZ = 1;
 	}
-	_t1 = ((int32_t)(self->_flags) | (int32_t)(CompoundTransform_PROPERTIES_VALID)), self->_flags = AS3_UINT(_t1), _t1;
+	self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_PROPERTIES_VALID)));
 }
 
 Matrix3D *CompoundTransform_get_matrix3D(CompoundTransform *self)
 {
 	Matrix3D *_loc1_ = NULL;
-	Number _t1;
+	CompoundTransform *_t1;
 	AS3_SELF(self);
 	if (((int32_t)(self->_flags) & (int32_t)(CompoundTransform_MATRIX3D_VALID)) != 0) {
 		return self->_matrix3D;
@@ -530,21 +517,22 @@ Matrix3D *CompoundTransform_get_matrix3D(CompoundTransform *self)
 	}
 	_loc1_ = self->_matrix3D;
 	if (_loc1_ == NULL) {
-		_loc1_ = (AS3_STORE_FIELD(Matrix3D *, self, self->_matrix3D, Matrix3D_new(NULL)));
+		_loc1_ = ((_t1 = self, AS3_STORE_FIELD(Matrix3D *, AS3_NN(CompoundTransform *, _t1), AS3_NN(CompoundTransform *, _t1)->_matrix3D, Matrix3D_new(NULL))));
 	} else {
 		Matrix3D_identity((Matrix3D *)_loc1_);
 	}
 	(AdvancedLayoutFeatures_inited ? (void)0 : AdvancedLayoutFeatures_static_init()), AdvancedLayoutFeatures_build3DMatrix(_loc1_, CompoundTransform_get_transformX(self), CompoundTransform_get_transformY(self), CompoundTransform_get_transformZ(self), self->_scaleX, self->_scaleY, self->_scaleZ, self->_rotationX, self->_rotationY, self->_rotationZ, self->_x, self->_y, self->_z);
-	_t1 = ((int32_t)(self->_flags) | (int32_t)(CompoundTransform_MATRIX3D_VALID)), self->_flags = AS3_UINT(_t1), _t1;
+	self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_MATRIX3D_VALID)));
 	return _loc1_;
 	return NULL;
 }
 
 void CompoundTransform_set_matrix3D(CompoundTransform *self, Matrix3D *param1)
 {
+	CompoundTransform *_t1;
 	AS3_SELF(self);
 	if (self->_matrix3D == NULL) {
-		AS3_STORE_FIELD(Matrix3D *, self, self->_matrix3D, Matrix3D_clone((Matrix3D *)param1));
+		_t1 = self, AS3_STORE_FIELD(Matrix3D *, AS3_NN(CompoundTransform *, _t1), AS3_NN(CompoundTransform *, _t1)->_matrix3D, Matrix3D_clone((Matrix3D *)param1));
 	} else {
 		Matrix3D_identity((Matrix3D *)self->_matrix3D);
 		Matrix3D_append((Matrix3D *)self->_matrix3D, param1);

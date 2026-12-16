@@ -220,10 +220,9 @@ bool TransformOffsets_get_is3D(TransformOffsets *self)
 
 void TransformOffsets_invalidate(TransformOffsets *self, bool param1, bool param2)
 {
-	Number _t1;
 	AS3_SELF(self);
 	if (param1) {
-		_t1 = ((int32_t)(self->_flags) & (~(int32_t)(TransformOffsets_M3D_FLAGS_VALID))), self->_flags = AS3_UINT(_t1), _t1;
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(TransformOffsets_M3D_FLAGS_VALID))));
 	}
 	if (param2) {
 		V_EventDispatcher_dispatchEvent(self, Event_new(Event_CHANGE, false, false));
@@ -233,19 +232,16 @@ void TransformOffsets_invalidate(TransformOffsets *self, bool param1, bool param
 void TransformOffsets_update3DFlags(TransformOffsets *self)
 {
 	bool _loc1_ = false;
-	Number _t1;
-	Number _t2;
-	Number _t3;
 	AS3_SELF(self);
 	_loc1_ = false;
 	if ((((int32_t)(self->_flags) & (int32_t)(TransformOffsets_M3D_FLAGS_VALID))) == 0) {
 		_loc1_ = ((((Math_abs((self->_scaleZ - 1)) > TransformOffsets_EPSILON) || (as3_mod(((Math_abs(self->_rotationX) + TransformOffsets_EPSILON)), 360) > (2 * TransformOffsets_EPSILON))) || (as3_mod(((Math_abs(self->_rotationY) + TransformOffsets_EPSILON)), 360) > (2 * TransformOffsets_EPSILON))) || (Math_abs(self->_z) > TransformOffsets_EPSILON));
 		if (_loc1_) {
-			_t1 = ((int32_t)(self->_flags) | (int32_t)(TransformOffsets_IS_3D)), self->_flags = AS3_UINT(_t1), _t1;
+			self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(TransformOffsets_IS_3D)));
 		} else {
-			_t2 = ((int32_t)(self->_flags) & (~(int32_t)(TransformOffsets_IS_3D))), self->_flags = AS3_UINT(_t2), _t2;
+			self->_flags = AS3_UINT(((int32_t)(self->_flags) & (~(int32_t)(TransformOffsets_IS_3D))));
 		}
-		_t3 = ((int32_t)(self->_flags) | (int32_t)(TransformOffsets_M3D_FLAGS_VALID)), self->_flags = AS3_UINT(_t3), _t3;
+		self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(TransformOffsets_M3D_FLAGS_VALID)));
 	}
 }
 

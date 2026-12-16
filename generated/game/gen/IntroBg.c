@@ -84,15 +84,18 @@ void IntroBg_ctor(IntroBg *self)
 	int32_t _loc3_ = 0;
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
+	IntroBg *_t1;
+	FlxPoint *_t2;
+	IntroBg *_t3;
 	_loc3_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(0, 0, NULL));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(IntroBg *, _t1), AS3_NN(IntroBg *, _t1)->_bg, FlxSprite_new(0, 0, NULL));
+	_t2 = AS3_NN(FlxSprite *, self->_bg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
 	FlxSprite_createGraphic((FlxSprite *)self->_bg, FlxG_width, FlxG_height, 4278202416u, false, NULL);
 	FlxSprite_set_alpha(self->_bg, 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bg, false);
 	IntroBg_fadeIn((IntroBg *)self);
-	AS3_STORE_FIELD(As3List *, self, self->_spirals, List_new());
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(IntroBg *, _t3), AS3_NN(IntroBg *, _t3)->_spirals, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < 6) {
 		_loc3_ = 0;

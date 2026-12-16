@@ -163,6 +163,8 @@ void FlxNGPreloader_ctor(FlxNGPreloader *self)
 void FlxNGPreloader_create(FlxNGPreloader *self)
 {
 	Bitmap *_loc1_ = NULL;
+	Sprite *_t1;
+	FlxNGPreloader *_t2;
 	AS3_SELF(self);
 	if (!(as3_str_truthy(self->NewgroundsAPIId))) {
 		As3_traceOn ? as3_trace("[NewgroundsAPI] :: No API ID set! Please set NewgroundsAPIId in your preloader.") : (void)0;
@@ -177,7 +179,7 @@ void FlxNGPreloader_create(FlxNGPreloader *self)
 		Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adContainer)), (-4), 254);
 		Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adContainer)), (-4), (-4));
 		Graphics_endFill((Graphics *)(Sprite_get_graphics(self->_adContainer)));
-		AS3_NN(Sprite *, self->_adContainer)->scaleX = Math_min(1, ((Number)(AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth) / 325));
+		_t1 = self->_adContainer, AS3_NN(Sprite *, _t1)->scaleX = Math_min(1, ((Number)(AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth) / 325));
 		AS3_NN(Sprite *, self->_adContainer)->scaleY = AS3_NN(Sprite *, self->_adContainer)->scaleX;
 	}
 	V_DisplayObjectContainer_addChild(self->_preloader, (DisplayObject *)self->_adContainer);
@@ -194,7 +196,7 @@ void FlxNGPreloader_create(FlxNGPreloader *self)
 	AS3_NN(Shape *, self->_loadBarMask)->scaleX = 0;
 	AS3_NN(Shape *, self->_loadBarMask)->y = AS3_NN(Bitmap *, _loc1_)->y;
 	V_DisplayObjectContainer_addChild(self->_preloader, (DisplayObject *)self->_loadBarMask);
-	AS3_STORE_FIELD(Bitmap *, self, self->_loadBar, Bitmap_new((BitmapData *)FlxLoaderBar_new(0, 0), "auto", false));
+	_t2 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxNGPreloader *, _t2), AS3_NN(FlxNGPreloader *, _t2)->_loadBar, Bitmap_new((BitmapData *)FlxLoaderBar_new(0, 0), "auto", false));
 	AS3_NN(Bitmap *, self->_loadBar)->y = AS3_NN(Bitmap *, _loc1_)->y;
 	V_DisplayObjectContainer_addChild(self->_preloader, (DisplayObject *)self->_loadBar);
 	V_DisplayObject_set_mask((DisplayObject *)self->_loadBar, (DisplayObject *)self->_loadBarMask);
@@ -219,6 +221,7 @@ void FlxNGPreloader_enterFrameHandler(FlxNGPreloader *self, Event *param1)
 {
 	Sprite *_loc3_ = NULL;
 	Number _loc2_ = NAN;
+	Shape *_t1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	if (!self->_initialized) {
@@ -228,7 +231,7 @@ void FlxNGPreloader_enterFrameHandler(FlxNGPreloader *self, Event *param1)
 		return;
 	}
 	_loc2_ = ((Number)(AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->bytesLoaded) / (AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->bytesTotal));
-	AS3_NN(Shape *, self->_loadBarMask)->scaleX = ((Number)(AS3_UINT((_loc2_ * 200))) / 200);
+	_t1 = self->_loadBarMask, AS3_NN(Shape *, _t1)->scaleX = ((Number)(AS3_UINT((_loc2_ * 200))) / 200);
 	if (_loc2_ >= 1) {
 		V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)FlxNGPreloader_enterFrameHandler), false);
 		if (self->autoPlay) {
@@ -270,10 +273,11 @@ void FlxNGPreloader_startGame(FlxNGPreloader *self)
 
 void FlxNGPreloader_adsApprovedHandler(FlxNGPreloader *self, APIEvent *param1)
 {
+	FlxNGPreloader *_t1;
 	AS3_SELF(self);
 	(API_inited ? (void)0 : API_static_init()), API_removeEventListener(APIEvent_ADS_APPROVED, any_fn(self, (void *)FlxNGPreloader_adsApprovedHandler), false);
 	if (self->_adContainer != NULL) {
-		AS3_STORE_FIELD(FlashAd *, self, self->_ad, FlashAd_new(false));
+		_t1 = self, AS3_STORE_FIELD(FlashAd *, AS3_NN(FlxNGPreloader *, _t1), AS3_NN(FlxNGPreloader *, _t1)->_ad, FlashAd_new(false));
 		V_DisplayObjectContainer_addChild(self->_adContainer, (DisplayObject *)self->_ad);
 		V_DisplayObjectContainer_addChild(self->_preloader, (DisplayObject *)self->_adContainer);
 		AS3_NN(Sprite *, self->_adContainer)->visible = true;

@@ -22,7 +22,8 @@ ElementFormat *ElementFormat_new(FontDescription *fontDescription, Number fontSi
 
 void ElementFormat_ctor(ElementFormat *self, FontDescription *fontDescription, Number fontSize, uint32_t color)
 {
-	AS3_STORE_FIELD(FontDescription *, self, self->fontDescription, ((fontDescription != NULL) ? fontDescription : FontDescription_new("_serif", "normal", "normal", "device", "cff", "horizontalStem")));
+	ElementFormat *_t1;
+	_t1 = self, AS3_STORE_FIELD(FontDescription *, AS3_NN(ElementFormat *, _t1), AS3_NN(ElementFormat *, _t1)->fontDescription, ((fontDescription != NULL) ? fontDescription : FontDescription_new("_serif", "normal", "normal", "device", "cff", "horizontalStem")));
 	self->fontSize = fontSize;
 	self->color = color;
 }

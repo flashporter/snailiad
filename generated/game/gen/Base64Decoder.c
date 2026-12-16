@@ -48,10 +48,11 @@ Base64Decoder *Base64Decoder_new(void)
 
 void Base64Decoder_ctor(Base64Decoder *self)
 {
+	Base64Decoder *_t1;
 	AS3_STORE_FIELD(As3List *, self, self->work, LIST(any_num(0), any_num(0), any_num(0), any_num(0)));
 	AS3_STORE_FIELD(void *, self, self->resourceManager, ResourceManager_getInstance());
 	/* super() */ (void)0;
-	AS3_STORE_FIELD(As3Bytes *, self, self->data, As3Bytes_new());
+	_t1 = self, AS3_STORE_FIELD(As3Bytes *, AS3_NN(Base64Decoder *, _t1), AS3_NN(Base64Decoder *, _t1)->data, As3Bytes_new());
 }
 
 void Base64Decoder_copyByteArray(As3Bytes *param1, As3Bytes *param2, uint32_t param3)
@@ -138,8 +139,9 @@ As3Bytes *Base64Decoder_flush(Base64Decoder *self)
 
 void Base64Decoder_reset(Base64Decoder *self)
 {
+	Base64Decoder *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3Bytes *, self, self->data, As3Bytes_new());
+	_t1 = self, AS3_STORE_FIELD(As3Bytes *, AS3_NN(Base64Decoder *, _t1), AS3_NN(Base64Decoder *, _t1)->data, As3Bytes_new());
 	self->count = 0;
 	self->filled = 0;
 }

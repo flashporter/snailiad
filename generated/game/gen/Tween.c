@@ -81,10 +81,10 @@ void Tween_ctor(Tween *self, Any param1, Any param2, Any param3, Number param4, 
 	AS3_STORE_WB_ANY(self->listener, param1);
 	AS3_STORE_WB_ANY(self->startValue, param2);
 	AS3_STORE_WB_ANY(self->endValue, param3);
-	if (!(isnan(param4)) && (param4 != (-1))) {
+	if (!(isnan((Number)param4)) && (param4 != (-1))) {
 		self->duration = param4;
 	}
-	if (!(isnan(param5)) && (param5 != (-1))) {
+	if (!(isnan((Number)param5)) && (param5 != (-1))) {
 		self->maxDelay = ((Number)1000 / param5);
 	}
 	AS3_STORE_WB_ANY(self->updateFunction, param6);
@@ -99,6 +99,7 @@ void Tween_ctor(Tween *self, Any param1, Any param2, Any param3, Number param4, 
 
 void Tween_addTween(Tween *param1)
 {
+	Tween *_t1;
 	AS3_NN(Tween *, param1)->id = (int32_t)(AS3_NN(As3List *, Tween_activeTweens)->length);
 	List_push(AS3_NN(As3List *, Tween_activeTweens), any_obj(param1));
 	if (!(Tween_timer != NULL)) {
@@ -108,10 +109,10 @@ void Tween_addTween(Tween *param1)
 	} else {
 		Timer_start((Timer *)Tween_timer);
 	}
-	if (isnan(Tween_intervalTime)) {
+	if (isnan((Number)Tween_intervalTime)) {
 		Tween_intervalTime = as3_getTimer();
 	}
-	AS3_NN(Tween *, param1)->startTime = (AS3_NN(Tween *, param1)->previousUpdateTime = Tween_intervalTime);
+	_t1 = param1, AS3_NN(Tween *, _t1)->startTime = (AS3_NN(Tween *, param1)->previousUpdateTime = Tween_intervalTime);
 }
 
 void Tween_removeTweenAt(int32_t param1)

@@ -82,6 +82,8 @@ CSSStyleDeclaration *CSSStyleDeclaration_new(Any param1, void *param2, bool para
 
 void CSSStyleDeclaration_ctor(CSSStyleDeclaration *self, Any param1, void *param2, bool param3)
 {
+	CSSStyleDeclaration *_t1;
+	const char *_t2;
 	AS3_STORE_FIELD(As3Dict *, self, self->clones, Dict_newWeak(true));
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
 	if (!(param2 != NULL)) {
@@ -92,7 +94,7 @@ void CSSStyleDeclaration_ctor(CSSStyleDeclaration *self, Any param1, void *param
 		if (as3_is(any_to_inst(param1), &CSSSelector_class)) {
 			CSSStyleDeclaration_set_selector(self, AS3_AS(any_to_inst(param1), CSSSelector));
 		} else {
-			CSSStyleDeclaration_set_selectorString(self, any_to_str(param1));
+			_t1 = self, CSSStyleDeclaration_set_selectorString(_t1, (_t2 = any_to_str(param1)));
 		}
 		if (param3) {
 			V_IStyleManager_setStyleDeclaration(param2, CSSStyleDeclaration_get_selectorString(self), self, false);
@@ -155,9 +157,10 @@ void CSSStyleDeclaration_set_selector(CSSStyleDeclaration *self, CSSSelector *pa
 
 const char *CSSStyleDeclaration_get_selectorString(CSSStyleDeclaration *self)
 {
+	CSSStyleDeclaration *_t1;
 	AS3_SELF(self);
 	if ((self->_selectorString == NULL) && (self->_selector != NULL)) {
-		AS3_STORE_FIELD(const char *, self, self->_selectorString, CSSSelector_toString((CSSSelector *)self->_selector));
+		_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(CSSStyleDeclaration *, _t1), AS3_NN(CSSStyleDeclaration *, _t1)->_selectorString, CSSSelector_toString((CSSSelector *)self->_selector));
 	}
 	return self->_selectorString;
 	return NULL;
@@ -167,13 +170,15 @@ void CSSStyleDeclaration_set_selectorString(CSSStyleDeclaration *self, const cha
 {
 	CSSCondition *_loc2_ = NULL;
 	const char *_t1;
+	CSSStyleDeclaration *_t2;
+	CSSStyleDeclaration *_t3;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	if (as3_streq(as3_str_charAt(AS3_NN(const char *, param1), 0), ".")) {
 		_loc2_ = (_t1 = CSSConditionKind_CLASS, CSSCondition_new(_t1, as3_str_substr(AS3_NN(const char *, param1), 1, 0x7fffffff)));
-		AS3_STORE_FIELD(CSSSelector *, self, self->_selector, CSSSelector_new("", LIST(any_obj(_loc2_)), NULL));
+		_t2 = self, AS3_STORE_FIELD(CSSSelector *, AS3_NN(CSSStyleDeclaration *, _t2), AS3_NN(CSSStyleDeclaration *, _t2)->_selector, CSSSelector_new("", LIST(any_obj(_loc2_)), NULL));
 	} else {
-		AS3_STORE_FIELD(CSSSelector *, self, self->_selector, CSSSelector_new(param1, NULL, NULL));
+		_t3 = self, AS3_STORE_FIELD(CSSSelector *, AS3_NN(CSSStyleDeclaration *, _t3), AS3_NN(CSSStyleDeclaration *, _t3)->_selector, CSSSelector_new(param1, NULL, NULL));
 	}
 	AS3_STORE_FIELD(const char *, self, self->_selectorString, param1);
 }
@@ -364,6 +369,7 @@ void CSSStyleDeclaration_setLocalStyle(CSSStyleDeclaration *self, const char *pa
 	Any _loc4_ = ANY_NULL;
 	Number _loc5_ = NAN;
 	Any _loc3_ = ANY_NULL;
+	CSSStyleDeclaration *_t1;
 	AS3_SELF(self);
 	_loc4_ = any_obj(NULL);
 	_loc5_ = NAN;
@@ -374,7 +380,7 @@ void CSSStyleDeclaration_setLocalStyle(CSSStyleDeclaration *self, const char *pa
 	}
 	if (any_is_str(param2)) {
 		if (!(self->styleManager != NULL)) {
-			AS3_STORE_FIELD(void *, self, self->styleManager, (void *)as3_as_IStyleManager2(any_to_inst(((Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_getInstance("mx.styles::IStyleManager2")))));
+			_t1 = self, AS3_STORE_FIELD(void *, AS3_NN(CSSStyleDeclaration *, _t1), AS3_NN(CSSStyleDeclaration *, _t1)->styleManager, (void *)as3_as_IStyleManager2(any_to_inst(((Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_getInstance("mx.styles::IStyleManager2")))));
 		}
 		_loc5_ = (Number)(V_IStyleManager_getColorName(self->styleManager, param2));
 		if (_loc5_ != CSSStyleDeclaration_NOT_A_COLOR) {

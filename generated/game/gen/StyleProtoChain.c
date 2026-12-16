@@ -119,6 +119,10 @@ void StyleProtoChain_initProtoChain(void *param1)
 	void *_t1;
 	Any _t2;
 	void *_t3;
+	void *_t4;
+	Any _t5;
+	void *_t6;
+	Any _t7;
 	_loc3_ = 0;
 	_loc4_ = 0;
 	_loc14_ = any_obj(NULL);
@@ -189,7 +193,7 @@ void StyleProtoChain_initProtoChain(void *param1)
 		}
 	} else {
 		if (_loc9_) {
-			_loc16_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx4, &StyleProtoChain_class, _loc10_, "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), ""))})));
+			_loc16_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx4, &StyleProtoChain_class, _loc10_, "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), any_str("")))})));
 			_loc3_ = (int32_t)(AS3_NN(As3List *, _loc16_)->length);
 			_loc4_ = 0;
 			while (_loc4_ < _loc3_) {
@@ -229,8 +233,8 @@ void StyleProtoChain_initProtoChain(void *param1)
 		}
 	}
 	_loc7_ = V_IStyleClient_get_styleDeclaration(param1);
-	V_IStyleClient_set_inheritingStyles(param1, ((_loc7_ != NULL) ? V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc14_, (DisplayObject *)_loc5_, any_obj(NULL)) : _loc14_));
-	V_IStyleClient_set_nonInheritingStyles(param1, ((_loc7_ != NULL) ? V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc11_, (DisplayObject *)_loc5_, any_obj(NULL)) : _loc11_));
+	_t4 = param1, V_IStyleClient_set_inheritingStyles(_t4, (_t5 = ((_loc7_ != NULL) ? V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc14_, (DisplayObject *)_loc5_, any_obj(NULL)) : _loc14_)));
+	_t6 = param1, V_IStyleClient_set_nonInheritingStyles(_t6, (_t7 = ((_loc7_ != NULL) ? V_CSSStyleDeclaration_addStyleToProtoChain(_loc7_, _loc11_, (DisplayObject *)_loc5_, any_obj(NULL)) : _loc11_)));
 }
 
 void StyleProtoChain_initProtoChainForUIComponentStyleName(void *param1)
@@ -245,6 +249,10 @@ void StyleProtoChain_initProtoChainForUIComponentStyleName(void *param1)
 	int32_t _loc8_ = 0;
 	int32_t _loc9_ = 0;
 	void *_t1;
+	void *_t2;
+	Any _t3;
+	void *_t4;
+	Any _t5;
 	_loc10_ = NULL;
 	_loc2_ = StyleProtoChain_getStyleManager(any_obj(param1));
 	_loc3_ = (void *)(_t1 = ((void *)any_to_obj(V_ISimpleStyleClient_get_styleName(param1))), _t1 == NULL || as3_is_IStyleClient(_t1) ? (IStyleClient *)_t1 : (IStyleClient *)as3_cast_fail(any_obj(_t1), "IStyleClient"));
@@ -280,8 +288,8 @@ void StyleProtoChain_initProtoChainForUIComponentStyleName(void *param1)
 		}
 		_loc9_++;
 	}
-	V_IStyleClient_set_inheritingStyles(param1, ((V_IStyleClient_get_styleDeclaration(param1) != NULL) ? V_CSSStyleDeclaration_addStyleToProtoChain(V_IStyleClient_get_styleDeclaration(param1), _loc6_, _loc4_, any_obj(NULL)) : _loc6_));
-	V_IStyleClient_set_nonInheritingStyles(param1, ((V_IStyleClient_get_styleDeclaration(param1) != NULL) ? V_CSSStyleDeclaration_addStyleToProtoChain(V_IStyleClient_get_styleDeclaration(param1), _loc5_, _loc4_, any_obj(NULL)) : _loc5_));
+	_t2 = param1, V_IStyleClient_set_inheritingStyles(_t2, (_t3 = ((V_IStyleClient_get_styleDeclaration(param1) != NULL) ? V_CSSStyleDeclaration_addStyleToProtoChain(V_IStyleClient_get_styleDeclaration(param1), _loc6_, _loc4_, any_obj(NULL)) : _loc6_)));
+	_t4 = param1, V_IStyleClient_set_nonInheritingStyles(_t4, (_t5 = ((V_IStyleClient_get_styleDeclaration(param1) != NULL) ? V_CSSStyleDeclaration_addStyleToProtoChain(V_IStyleClient_get_styleDeclaration(param1), _loc5_, _loc4_, any_obj(NULL)) : _loc5_)));
 }
 
 Any StyleProtoChain_addProperties(Any param1, void *param2, bool param3)
@@ -359,7 +367,7 @@ Any StyleProtoChain_addProperties(Any param1, void *param2, bool param3)
 					param1 = (_t4 = param1, _t6 = (void *)(_t5 = ((void *)any_to_obj(_loc8_)), _t5 == NULL || as3_is_IStyleClient(_t5) ? (IStyleClient *)_t5 : (IStyleClient *)as3_cast_fail(any_obj(_t5), "IStyleClient")), StyleProtoChain_addProperties(_t4, _t6, param3));
 				}
 			} else {
-				_loc14_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx8, &StyleProtoChain_class, _loc8_, "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), ""))})));
+				_loc14_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx8, &StyleProtoChain_class, _loc8_, "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), any_str("")))})));
 				_loc15_ = 0;
 				while ((int64_t)_loc15_ < (int64_t)(AS3_NN(As3List *, _loc14_)->length)) {
 					if (dyn_bool_site(&_dx9, &StyleProtoChain_class, List_get(_loc14_, _loc15_), "length")) {
@@ -400,14 +408,22 @@ void StyleProtoChain_initTextField(void *param1)
 	Any _loc6_ = ANY_NULL;
 	int32_t _loc7_ = 0;
 	void *_t1;
-	Any _t2;
-	void *_t3;
+	void *_t2;
+	Any _t3;
 	void *_t4;
-	void *_t5;
+	Any _t5;
 	void *_t6;
 	void *_t7;
 	Any _t8;
-	Any _t9;
+	void *_t9;
+	void *_t10;
+	Any _t11;
+	void *_t12;
+	void *_t13;
+	Any _t14;
+	void *_t15;
+	Any _t16;
+	Any _t17;
 	_loc8_ = NULL;
 	_loc9_ = 0;
 	_loc10_ = NULL;
@@ -418,17 +434,17 @@ void StyleProtoChain_initTextField(void *param1)
 		if (as3_streq(any_typeof(_loc3_), "object")) {
 			if (!(as3_is(any_to_inst(_loc3_), &CSSStyleDeclaration_class))) {
 				if (as3_is(any_to_inst(_loc3_), &StyleProxy_class)) {
-					V_IUITextField_set_inheritingStyles(param1, V_IStyleClient_get_inheritingStyles((_t1 = ((void *)any_to_obj(_loc3_)), _t1 == NULL || as3_is_IStyleClient(_t1) ? (IStyleClient *)_t1 : (IStyleClient *)as3_cast_fail(any_obj(_t1), "IStyleClient"))));
-					V_IUITextField_set_nonInheritingStyles(param1, (_t2 = V_IStyleManager_get_stylesRoot(_loc2_), _t4 = (void *)(_t3 = ((void *)any_to_obj(_loc3_)), _t3 == NULL || as3_is_IStyleClient(_t3) ? (IStyleClient *)_t3 : (IStyleClient *)as3_cast_fail(any_obj(_t3), "IStyleClient")), StyleProtoChain_addProperties(_t2, _t4, false)));
+					_t1 = param1, V_IUITextField_set_inheritingStyles(_t1, (_t3 = V_IStyleClient_get_inheritingStyles((_t2 = ((void *)any_to_obj(_loc3_)), _t2 == NULL || as3_is_IStyleClient(_t2) ? (IStyleClient *)_t2 : (IStyleClient *)as3_cast_fail(any_obj(_t2), "IStyleClient")))));
+					_t4 = param1, V_IUITextField_set_nonInheritingStyles(_t4, (_t8 = (_t5 = V_IStyleManager_get_stylesRoot(_loc2_), _t7 = (void *)(_t6 = ((void *)any_to_obj(_loc3_)), _t6 == NULL || as3_is_IStyleClient(_t6) ? (IStyleClient *)_t6 : (IStyleClient *)as3_cast_fail(any_obj(_t6), "IStyleClient")), StyleProtoChain_addProperties(_t5, _t7, false))));
 					return;
 				}
-				V_IUITextField_set_inheritingStyles(param1, V_IStyleClient_get_inheritingStyles((_t5 = ((void *)any_to_obj(_loc3_)), _t5 == NULL || as3_is_IStyleClient(_t5) ? (IStyleClient *)_t5 : (IStyleClient *)as3_cast_fail(any_obj(_t5), "IStyleClient"))));
-				V_IUITextField_set_nonInheritingStyles(param1, V_IStyleClient_get_nonInheritingStyles((_t6 = ((void *)any_to_obj(_loc3_)), _t6 == NULL || as3_is_IStyleClient(_t6) ? (IStyleClient *)_t6 : (IStyleClient *)as3_cast_fail(any_obj(_t6), "IStyleClient"))));
+				_t9 = param1, V_IUITextField_set_inheritingStyles(_t9, (_t11 = V_IStyleClient_get_inheritingStyles((_t10 = ((void *)any_to_obj(_loc3_)), _t10 == NULL || as3_is_IStyleClient(_t10) ? (IStyleClient *)_t10 : (IStyleClient *)as3_cast_fail(any_obj(_t10), "IStyleClient")))));
+				_t12 = param1, V_IUITextField_set_nonInheritingStyles(_t12, (_t14 = V_IStyleClient_get_nonInheritingStyles((_t13 = ((void *)any_to_obj(_loc3_)), _t13 == NULL || as3_is_IStyleClient(_t13) ? (IStyleClient *)_t13 : (IStyleClient *)as3_cast_fail(any_obj(_t13), "IStyleClient")))));
 				return;
 			}
 			List_push(AS3_NN(As3List *, _loc4_), any_obj(((CSSStyleDeclaration *)any_cast(_loc3_, &CSSStyleDeclaration_class))));
 		} else {
-			_loc8_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx10, &StyleProtoChain_class, _loc3_, "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), ""))})));
+			_loc8_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx10, &StyleProtoChain_class, _loc3_, "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), any_str("")))})));
 			_loc9_ = 0;
 			while ((int64_t)_loc9_ < (int64_t)(AS3_NN(As3List *, _loc8_)->length)) {
 				if (dyn_bool_site(&_dx11, &StyleProtoChain_class, List_get(_loc8_, _loc9_), "length")) {
@@ -438,7 +454,7 @@ void StyleProtoChain_initTextField(void *param1)
 			}
 		}
 	}
-	_loc5_ = V_IStyleClient_get_inheritingStyles((_t7 = (void *)V_IFlexDisplayObject_get_parent(param1), _t7 == NULL || as3_is_IStyleClient(_t7) ? (IStyleClient *)_t7 : (IStyleClient *)as3_cast_fail(any_obj(_t7), "IStyleClient")));
+	_loc5_ = V_IStyleClient_get_inheritingStyles((_t15 = (void *)V_IFlexDisplayObject_get_parent(param1), _t15 == NULL || as3_is_IStyleClient(_t15) ? (IStyleClient *)_t15 : (IStyleClient *)as3_cast_fail(any_obj(_t15), "IStyleClient")));
 	_loc6_ = V_IStyleManager_get_stylesRoot(_loc2_);
 	if (!(any_to_bool(_loc5_))) {
 		_loc5_ = V_IStyleManager_get_stylesRoot(_loc2_);
@@ -447,8 +463,8 @@ void StyleProtoChain_initTextField(void *param1)
 	while ((int64_t)_loc7_ < (int64_t)(AS3_NN(As3List *, _loc4_)->length)) {
 		_loc10_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc4_, _loc7_), List_getObj(_loc4_, _loc7_), &CSSStyleDeclaration_class);
 		if (_loc10_ != NULL) {
-			_loc5_ = (_t8 = _loc5_, V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, _t8, ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), any_obj(NULL)));
-			_loc6_ = (_t9 = _loc6_, V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, _t9, ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), any_obj(NULL)));
+			_loc5_ = (_t16 = _loc5_, V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, _t16, ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), any_obj(NULL)));
+			_loc6_ = (_t17 = _loc6_, V_CSSStyleDeclaration_addStyleToProtoChain(_loc10_, _t17, ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), any_obj(NULL)));
 		}
 		_loc7_++;
 	}
@@ -462,6 +478,8 @@ void StyleProtoChain_setStyle(void *param1, const char *param2, Any param3)
 	bool _loc5_ = false;
 	bool _loc6_ = false;
 	bool _loc7_ = false;
+	void *_t1;
+	CSSStyleDeclaration *_t2;
 	_loc4_ = StyleProtoChain_getStyleManager(any_obj(param1));
 	if (as3_streq(param2, "styleName")) {
 		V_ISimpleStyleClient_set_styleName(param1, param3);
@@ -474,7 +492,7 @@ void StyleProtoChain_setStyle(void *param1, const char *param2, Any param3)
 	_loc6_ = !any_eq(V_IStyleClient_get_inheritingStyles(param1), StyleProtoChain_STYLE_UNINITIALIZED);
 	_loc7_ = !any_eq(V_IStyleClient_getStyle(param1, param2), param3);
 	if (!(V_IStyleClient_get_styleDeclaration(param1) != NULL)) {
-		V_IStyleClient_set_styleDeclaration(param1, CSSStyleDeclaration_new(any_obj(NULL), _loc4_, true));
+		_t1 = param1, V_IStyleClient_set_styleDeclaration(_t1, (_t2 = CSSStyleDeclaration_new(any_obj(NULL), _loc4_, true)));
 		CSSStyleDeclaration_setLocalStyle((CSSStyleDeclaration *)(V_IStyleClient_get_styleDeclaration(param1)), param2, param3);
 		if (_loc6_) {
 			V_IStyleClient_regenerateStyleCache(param1, _loc5_);

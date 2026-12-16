@@ -46,6 +46,7 @@ ObjectProxy *ObjectProxy_new(Any param1, const char *param2, int32_t param3)
 
 void ObjectProxy_ctor(ObjectProxy *self, Any param1, const char *param2, int32_t param3)
 {
+	ObjectProxy *_t1;
 	AS3_STORE_FIELD(const void *, self, self->proxyClass, &ObjectProxy_class);
 	/* super() */ (void)0;
 	if (!(any_to_bool(param1))) {
@@ -54,7 +55,7 @@ void ObjectProxy_ctor(ObjectProxy *self, Any param1, const char *param2, int32_t
 	AS3_STORE_WB_ANY(self->_item, param1);
 	self->_proxyLevel = param3;
 	AS3_STORE_WB_ANY(self->notifiers, any_obj(Dict_new()));
-	AS3_STORE_FIELD(EventDispatcher *, self, self->dispatcher, EventDispatcher_new((void *)self));
+	_t1 = self, AS3_STORE_FIELD(EventDispatcher *, AS3_NN(ObjectProxy *, _t1), AS3_NN(ObjectProxy *, _t1)->dispatcher, EventDispatcher_new((void *)self));
 	if (as3_str_truthy(param2)) {
 		AS3_STORE_FIELD(const char *, self, self->_id, param2);
 	}
@@ -82,9 +83,10 @@ void ObjectProxy_set_type(ObjectProxy *self, QName *param1)
 
 const char *ObjectProxy_get_uid(ObjectProxy *self)
 {
+	ObjectProxy *_t1;
 	AS3_SELF(self);
 	if (self->_id == NULL) {
-		AS3_STORE_FIELD(const char *, self, self->_id, ((UIDUtil_inited ? (void)0 : UIDUtil_static_init()), UIDUtil_createUID()));
+		_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(ObjectProxy *, _t1), AS3_NN(ObjectProxy *, _t1)->_id, ((UIDUtil_inited ? (void)0 : UIDUtil_static_init()), UIDUtil_createUID()));
 	}
 	return self->_id;
 	return NULL;
@@ -291,6 +293,7 @@ void ObjectProxy_setupPropertyList(ObjectProxy *self)
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	ObjectProxy *_t2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if (as3_streq(any_className(self->_item), "Object")) {
@@ -300,7 +303,7 @@ void ObjectProxy_setupPropertyList(ObjectProxy *self)
 			List_push(AS3_NN(As3List *, self->propertyList), any_str(_loc1_));
 		}
 	} else {
-		AS3_STORE_FIELD(As3List *, self, self->propertyList, ((As3List *)any_to_obj(dyn_get_site(&_dx6, &ObjectProxy_class, ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_getClassInfo(self->_item, NULL, any_obj(Dict_of(2, "includeReadOnly", any_bool(true), "uris", any_obj(LIST(any_str("*"))))))), "properties"))));
+		_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(ObjectProxy *, _t2), AS3_NN(ObjectProxy *, _t2)->propertyList, ((As3List *)any_to_obj(dyn_get_site(&_dx6, &ObjectProxy_class, ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_getClassInfo(self->_item, NULL, any_obj(Dict_of(2, "includeReadOnly", any_bool(true), "uris", any_obj(LIST(any_str("*"))))))), "properties"))));
 	}
 }
 

@@ -48,7 +48,7 @@ DescribeTypeCacheRecord *DescribeTypeCache_describeType(Any param1)
 		return AS3_ANY_TO(DescribeTypeCacheRecord *, dyn_index_in(&DescribeTypeCache_class, DescribeTypeCache_typeCache, any_str(_loc3_)), &DescribeTypeCacheRecord_class);
 	}
 	if (any_is_str(param1)) {
-		param1 = any_raw(as3_getDefinitionByName(any_to_str(param1)));
+		param1 = any_classref(as3_getDefinitionByName(any_to_str(param1)));
 	}
 	_loc4_ = (As3Xml *)DescribeTypeCache_describeType(param1);
 	_loc5_ = DescribeTypeCacheRecord_new();

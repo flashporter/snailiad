@@ -99,30 +99,30 @@ As3Xml *SaveData_initVars(SaveData *self)
 		Xml_appendChild(_loc13_, any_obj(Xml_parse("<toggleFire>true</toggleFire>")));
 	}
 	if (_loc8_) {
-		Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<hideMiniMap>", Xml_value(any_bool(_loc8_), false), "</hideMiniMap>"))));
+		Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<hideMiniMap>", Xml_value(any_bool(_loc8_), false), "</hideMiniMap>"))));
 	}
 	if (_loc7_) {
-		Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<hideTab>", Xml_value(any_bool(_loc7_), false), "</hideTab>"))));
+		Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<hideTab>", Xml_value(any_bool(_loc7_), false), "</hideTab>"))));
 	}
 	if (_loc1_) {
-		Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<hasWonGame>", Xml_value(any_bool(_loc1_), false), "</hasWonGame>"))));
+		Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<hasWonGame>", Xml_value(any_bool(_loc1_), false), "</hasWonGame>"))));
 	}
 	if (_loc3_) {
-		Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<hasWonHardMode>", Xml_value(any_bool(_loc3_), false), "</hasWonHardMode>"))));
+		Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<hasWonHardMode>", Xml_value(any_bool(_loc3_), false), "</hasWonHardMode>"))));
 	}
 	if (_loc4_) {
-		Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<hasWonInsaneMode>", Xml_value(any_bool(_loc4_), false), "</hasWonInsaneMode>"))));
+		Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<hasWonInsaneMode>", Xml_value(any_bool(_loc4_), false), "</hasWonInsaneMode>"))));
 	}
 	if (_loc6_) {
-		Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<hasFullClear>", Xml_value(any_bool(_loc6_), false), "</hasFullClear>"))));
+		Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<hasFullClear>", Xml_value(any_bool(_loc6_), false), "</hasFullClear>"))));
 	}
 	if (_loc5_) {
-		Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<hasWonBossRush>", Xml_value(any_bool(_loc5_), false), "</hasWonBossRush>"))));
+		Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<hasWonBossRush>", Xml_value(any_bool(_loc5_), false), "</hasWonBossRush>"))));
 	}
-	Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<bestBossRushTime>", Xml_value(any_num(_loc9_), false), "</bestBossRushTime>"))));
-	Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<bestMainTime>", Xml_value(any_num(_loc10_), false), "</bestMainTime>"))));
-	Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<bestHardTime>", Xml_value(any_num(_loc11_), false), "</bestHardTime>"))));
-	Xml_appendChild(_loc13_, any_obj(Xml_parse(AS3_CAT("<bestInsaneTime>", Xml_value(any_num(_loc12_), false), "</bestInsaneTime>"))));
+	Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<bestBossRushTime>", Xml_value(any_num(_loc9_), false), "</bestBossRushTime>"))));
+	Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<bestMainTime>", Xml_value(any_num(_loc10_), false), "</bestMainTime>"))));
+	Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<bestHardTime>", Xml_value(any_num(_loc11_), false), "</bestHardTime>"))));
+	Xml_appendChild(_loc13_, any_obj(Xml_parseStrict(AS3_CAT("<bestInsaneTime>", Xml_value(any_num(_loc12_), false), "</bestInsaneTime>"))));
 	if (SaveData_isVarSet((SaveData *)self, "mapKey")) {
 		Xml_appendChild(_loc13_, any_obj(XmlList_child(Xml_child(self->xml, "vars"), "mapKey")));
 	}
@@ -190,11 +190,12 @@ As3Xml *SaveData_initVars(SaveData *self)
 void SaveData_eraseMostHard(SaveData *self)
 {
 	As3Xml *_loc1_ = NULL;
+	SaveData *_t1;
 	AS3_SELF(self);
 	SaveData_loadAll((SaveData *)self);
 	_loc1_ = SaveData_initVars((SaveData *)self);
 	Xml_appendChild(_loc1_, any_obj(Xml_parse("<hardMode>true</hardMode>")));
-	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+	_t1 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(SaveData *, _t1), AS3_NN(SaveData *, _t1)->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 	Xml_appendChild(self->xml, any_obj(_loc1_));
 	SaveData_saveAll((SaveData *)self);
 }
@@ -202,12 +203,13 @@ void SaveData_eraseMostHard(SaveData *self)
 void SaveData_eraseMostInsane(SaveData *self)
 {
 	As3Xml *_loc1_ = NULL;
+	SaveData *_t1;
 	AS3_SELF(self);
 	SaveData_loadAll((SaveData *)self);
 	_loc1_ = SaveData_initVars((SaveData *)self);
 	Xml_appendChild(_loc1_, any_obj(Xml_parse("<hardMode>true</hardMode>")));
 	Xml_appendChild(_loc1_, any_obj(Xml_parse("<insaneMode>true</insaneMode>")));
-	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+	_t1 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(SaveData *, _t1), AS3_NN(SaveData *, _t1)->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 	Xml_appendChild(self->xml, any_obj(_loc1_));
 	SaveData_saveAll((SaveData *)self);
 }
@@ -215,11 +217,12 @@ void SaveData_eraseMostInsane(SaveData *self)
 void SaveData_eraseMostEasy(SaveData *self)
 {
 	As3Xml *_loc1_ = NULL;
+	SaveData *_t1;
 	AS3_SELF(self);
 	SaveData_loadAll((SaveData *)self);
 	_loc1_ = SaveData_initVars((SaveData *)self);
 	Xml_appendChild(_loc1_, any_obj(Xml_parse("<easyMode>true</easyMode>")));
-	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+	_t1 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(SaveData *, _t1), AS3_NN(SaveData *, _t1)->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 	Xml_appendChild(self->xml, any_obj(_loc1_));
 	SaveData_saveAll((SaveData *)self);
 }
@@ -227,10 +230,11 @@ void SaveData_eraseMostEasy(SaveData *self)
 void SaveData_eraseMost(SaveData *self)
 {
 	As3Xml *_loc1_ = NULL;
+	SaveData *_t1;
 	AS3_SELF(self);
 	SaveData_loadAll((SaveData *)self);
 	_loc1_ = SaveData_initVars((SaveData *)self);
-	AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+	_t1 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(SaveData *, _t1), AS3_NN(SaveData *, _t1)->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 	Xml_appendChild(self->xml, any_obj(_loc1_));
 	SaveData_saveAll((SaveData *)self);
 }
@@ -258,55 +262,59 @@ void SaveData_loadAll(SaveData *self)
 	const char *volatile xmlStr = NULL;
 	const char *volatile newsum = NULL;
 	Any volatile data = ANY_NULL;
+	SaveData *_t1;
+	SaveData *_t2;
+	SaveData *_t4;
+	SaveData *_t5;
 	AS3_SELF(self);
 	ba = NULL;
 	xmlStr = NULL;
 	newsum = NULL;
 	data = FlxSave_read((FlxSave *)self, "z");
 	if ((any_is_null(data) || !(as3_is(any_to_inst(data), &ByteArray_class))) || !(dyn_bool_site(&_dx6, NULL, data, "length"))) {
-		AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+		_t1 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(SaveData *, _t1), AS3_NN(SaveData *, _t1)->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 		Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 		return;
 	}
 	checksumdata = FlxSave_read((FlxSave *)self, "y");
 	if ((any_is_null(checksumdata) || !(any_is_str(checksumdata))) || !(dyn_bool_site(&_dx7, NULL, checksumdata, "length"))) {
-		AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+		_t2 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(SaveData *, _t2), AS3_NN(SaveData *, _t2)->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 		Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 		return;
 	}
 	oldsum = any_coerce_str(any_as_prim(checksumdata, 's'));
 	{
-		As3Try _try1;
-		bool _try1_pass = false;
-		as3_try_enter(&_try1);
-		if (setjmp(_try1.jb) == 0) {
-			ba = ((As3Bytes *)any_to_obj(data));
+		As3Try _try3;
+		bool _try3_pass = false;
+		as3_try_enter(&_try3);
+		if (setjmp(_try3.jb) == 0) {
+			ba = (As3Bytes *)as3_as(any_to_inst(data), &As3Bytes_class);
 			xmlStr = ((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_uncompress(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_cipherString(As3Bytes_toString(ba)))));
 			newsum = ((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_MD5(xmlStr));
 			if (!as3_streq(newsum, oldsum)) {
 				FlxG_log(any_str("Checksum failure"));
-				AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
+				_t4 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(SaveData *, _t4), AS3_NN(SaveData *, _t4)->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 				Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 				as3_try_leave();
 				return;
 			}
-			AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_parse(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_uncompress(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_cipherString(As3Bytes_toString(ba)))))));
+			_t5 = self, AS3_STORE_FIELD(As3Xml *, AS3_NN(SaveData *, _t5), AS3_NN(SaveData *, _t5)->xml, Xml_parseStrict(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_uncompress(((Cipher_inited ? (void)0 : Cipher_static_init()), Cipher_cipherString(As3Bytes_toString(ba)))))));
 			if (!(dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->xml), any_str("vars")))) {
 				Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 			}
 			as3_try_leave();
 		}
-		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
+		else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
+			Error *error = AS3_ANY_TO(Error *, _try3.error, &Error_class);
 			(void)error;
 			AS3_STORE_FIELD(As3Xml *, self, self->xml, Xml_new(any_obj(Xml_parse("<SaveData/>"))));
 			Xml_appendChild(self->xml, any_obj(Xml_parse("<vars/>")));
 			FlxG_log(any_str(AS3_CAT("Caught error \"", AS3_NN(Error *, error)->message, "\", creating new empty XML ", Xml_toString(self->xml))));
 		}
 		else
-			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
-		if (_try1_pass)
-			as3_throw(_try1.error);
+			_try3_pass = true; /* no catch for this error: on to the next try, after finally */
+		if (_try3_pass)
+			as3_throw(_try3.error);
 	}
 }
 

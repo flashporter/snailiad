@@ -190,23 +190,26 @@ Boss2 *Boss2_new(int32_t param1, int32_t param2)
 
 void Boss2_ctor(Boss2 *self, int32_t param1, int32_t param2)
 {
-	Number _t1;
-	Number _t2;
-	As3List *_t3;
-	FlxObject *_t4;
-	As3List *_t5;
-	FlxObject *_t6;
-	As3List *_t7;
-	FlxObject *_t8;
-	As3List *_t9;
-	FlxObject *_t10;
+	Boss2 *_t1;
+	Boss2 *_t2;
+	Boss2 *_t3;
+	Boss2 *_t4;
+	Boss2 *_t5;
+	As3List *_t6;
+	FlxObject *_t7;
+	As3List *_t8;
+	FlxObject *_t9;
+	As3List *_t10;
+	FlxObject *_t11;
+	As3List *_t12;
+	FlxObject *_t13;
 	AS3_STORE_FIELD(As3List *, self, self->TIMEOUTS, List_ofNums(_table2, 60));
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_insaneMode) {
 		self->_bossSpeed = 1;
-		_t1 = ((Number)self->MAX_HP * 2), self->MAX_HP = AS3_INT(_t1), _t1;
+		self->MAX_HP = AS3_INT(((Number)self->MAX_HP * 2));
 	} else if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_hardMode) {
 		self->_bossSpeed = 0.9;
-		_t2 = (self->MAX_HP * 1.4), self->MAX_HP = AS3_INT(_t2), _t2;
+		self->MAX_HP = AS3_INT((self->MAX_HP * 1.4));
 	}
 	SUPER(Boss_ctor((Boss *)self, param1, param2, self->MAX_HP, Boss2_DEFENSE, Boss2_OFFENSE, true));
 	self->y += 41;
@@ -216,19 +219,19 @@ void Boss2_ctor(Boss2 *self, int32_t param1, int32_t param2)
 	self->lfooty = Boss2_RAISED_Y;
 	self->rfooty = Boss2_RAISED_Y;
 	V_FlxObject_set_solid((FlxSprite *)self, false);
-	AS3_STORE_FIELD(Boss2Foot *, self, self->lfoot, Boss2Foot_new(AS3_INT((self->x + Boss2_LFOOT_OFS_X)), AS3_INT((self->y + self->lfooty)), true));
-	AS3_STORE_FIELD(Boss2Foot *, self, self->rfoot, Boss2Foot_new(AS3_INT(self->x), AS3_INT((self->y + self->rfooty)), false));
+	_t1 = self, AS3_STORE_FIELD(Boss2Foot *, AS3_NN(Boss2 *, _t1), AS3_NN(Boss2 *, _t1)->lfoot, Boss2Foot_new(AS3_INT((self->x + Boss2_LFOOT_OFS_X)), AS3_INT((self->y + self->lfooty)), true));
+	_t2 = self, AS3_STORE_FIELD(Boss2Foot *, AS3_NN(Boss2 *, _t2), AS3_NN(Boss2 *, _t2)->rfoot, Boss2Foot_new(AS3_INT(self->x), AS3_INT((self->y + self->rfooty)), false));
 	FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->lfoot, false);
 	FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->rfoot, false);
-	AS3_STORE_FIELD(Boss2Eye *, self, self->leye, Boss2Eye_new(AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->x + Boss2_LEYE_OFS_X)), AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->y + Boss2_LEYE_OFS_Y)), true));
-	AS3_STORE_FIELD(Boss2Eye *, self, self->reye, Boss2Eye_new(AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->x + Boss2_REYE_OFS_X)), AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->y + Boss2_REYE_OFS_Y)), false));
+	_t3 = self, AS3_STORE_FIELD(Boss2Eye *, AS3_NN(Boss2 *, _t3), AS3_NN(Boss2 *, _t3)->leye, Boss2Eye_new(AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->x + Boss2_LEYE_OFS_X)), AS3_INT((AS3_NN(Boss2Foot *, self->lfoot)->y + Boss2_LEYE_OFS_Y)), true));
+	_t4 = self, AS3_STORE_FIELD(Boss2Eye *, AS3_NN(Boss2 *, _t4), AS3_NN(Boss2 *, _t4)->reye, Boss2Eye_new(AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->x + Boss2_REYE_OFS_X)), AS3_INT((AS3_NN(Boss2Foot *, self->rfoot)->y + Boss2_REYE_OFS_Y)), false));
 	FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->leye, false);
 	FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->reye, false);
-	AS3_STORE_FIELD(As3List *, self, self->cannons, List_new());
-	_t3 = self->cannons, _t4 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x - 160) - 32)), AS3_INT((self->y - 25))), false), List_set(_t3, 0, any_obj(_t4));
-	_t5 = self->cannons, _t6 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x + 160) - 32)), AS3_INT((self->y - 25))), false), List_set(_t5, 1, any_obj(_t6));
-	_t7 = self->cannons, _t8 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x - 256) - 32)), AS3_INT((self->y - 25))), false), List_set(_t7, 2, any_obj(_t8));
-	_t9 = self->cannons, _t10 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x + 256) - 32)), AS3_INT((self->y - 25))), false), List_set(_t9, 3, any_obj(_t10));
+	_t5 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss2 *, _t5), AS3_NN(Boss2 *, _t5)->cannons, List_new());
+	_t6 = self->cannons, _t7 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x - 160) - 32)), AS3_INT((self->y - 25))), false), List_set(_t6, 0, any_obj(_t7));
+	_t8 = self->cannons, _t9 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x + 160) - 32)), AS3_INT((self->y - 25))), false), List_set(_t8, 1, any_obj(_t9));
+	_t10 = self->cannons, _t11 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x - 256) - 32)), AS3_INT((self->y - 25))), false), List_set(_t10, 2, any_obj(_t11));
+	_t12 = self->cannons, _t13 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x + 256) - 32)), AS3_INT((self->y - 25))), false), List_set(_t12, 3, any_obj(_t13));
 	self->visible = false;
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
@@ -262,27 +265,39 @@ void Boss2_destroy(Boss2 *self)
 void Boss2_moveChildren(Boss2 *self)
 {
 	Number _loc1_ = NAN;
-	Number _t1;
-	Number _t2;
-	As3List *_t3;
-	Number _t4;
-	Number _t5;
+	Boss2 *_t1;
+	As3List *_t2;
+	Number _t3;
+	Boss2 *_t4;
+	As3List *_t5;
 	Number _t6;
-	As3List *_t7;
-	Number _t8;
-	Number _t9;
+	Boss2 *_t7;
+	Boss2 *_t8;
+	Boss2 *_t9;
 	Number _t10;
-	Number _t11;
+	Boss2 *_t11;
 	Number _t12;
 	Number _t13;
-	Number _t14;
+	Boss2 *_t14;
 	Number _t15;
-	Number _t16;
+	Boss2 *_t16;
+	Number _t17;
+	Number _t18;
+	Boss2 *_t19;
+	Number _t20;
+	Boss2 *_t21;
+	Number _t22;
+	Number _t23;
+	Boss2 *_t24;
+	Number _t25;
+	Boss2 *_t26;
+	Number _t27;
+	Number _t28;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	if (self->lmode == Boss2_FOOTMODE_STOMP) {
 		self->lfootyVel += 0.2;
-		_t1 = (self->lfooty + self->lfootyVel), self->lfooty = AS3_INT(_t1), _t1;
+		self->lfooty = AS3_INT((self->lfooty + self->lfootyVel));
 		if (self->lfooty > 0) {
 			self->lfooty = 0;
 			self->lmode = Boss2_FOOTMODE_WAITRAISE;
@@ -304,13 +319,13 @@ void Boss2_moveChildren(Boss2 *self)
 	}
 	if ((self->mode > Boss2_MODE_INTRO3) && (self->lmode == Boss2_FOOTMODE_RAISE)) {
 		self->lfootyVel -= 0.2;
-		_t2 = (self->lfooty + self->lfootyVel), self->lfooty = AS3_INT(_t2), _t2;
+		self->lfooty = AS3_INT((self->lfooty + self->lfootyVel));
 		if (self->lfooty < Boss2_RAISED_Y) {
 			self->lfooty = Boss2_RAISED_Y;
 			self->lmode = Boss2_FOOTMODE_MOVE;
 			AS3_NN(Boss2Eye *, self->leye)->shouldAttack = true;
 			self->lfootRaiseTimeout = 1000000;
-			self->lfootStompTimeout = (Number)(((int64_t)(AS3_INT((any_to_num((_t3 = self->TIMEOUTS, _t4 = as3_mod(++self->lfootStompTimeoutIndex, AS3_NN(As3List *, self->TIMEOUTS)->length), List_get(_t3, AS3_INT(_t4)))) * 360))) + 60));
+			_t1 = self, AS3_NN(Boss2 *, _t1)->lfootStompTimeout = (Number)(((int64_t)(AS3_INT((any_to_num((_t2 = self->TIMEOUTS, _t3 = as3_mod(++self->lfootStompTimeoutIndex, AS3_NN(As3List *, self->TIMEOUTS)->length), List_get(_t2, AS3_INT(_t3)))) * 360))) + 60));
 			if (self->mode == Boss2_MODE_SYNC) {
 				self->lfootStompTimeout = 10;
 			}
@@ -318,7 +333,7 @@ void Boss2_moveChildren(Boss2 *self)
 	}
 	if (self->rmode == Boss2_FOOTMODE_STOMP) {
 		self->rfootyVel += 0.2;
-		_t5 = (self->rfooty + self->rfootyVel), self->rfooty = AS3_INT(_t5), _t5;
+		self->rfooty = AS3_INT((self->rfooty + self->rfootyVel));
 		if (self->rfooty > 0) {
 			self->rfooty = 0;
 			self->rmode = Boss2_FOOTMODE_WAITRAISE;
@@ -340,13 +355,13 @@ void Boss2_moveChildren(Boss2 *self)
 	}
 	if ((self->mode > Boss2_MODE_INTRO3) && (self->rmode == Boss2_FOOTMODE_RAISE)) {
 		self->rfootyVel -= 0.2;
-		_t6 = (self->rfooty + self->rfootyVel), self->rfooty = AS3_INT(_t6), _t6;
+		self->rfooty = AS3_INT((self->rfooty + self->rfootyVel));
 		if (self->rfooty < Boss2_RAISED_Y) {
 			self->rfooty = Boss2_RAISED_Y;
 			self->rmode = Boss2_FOOTMODE_MOVE;
 			AS3_NN(Boss2Eye *, self->reye)->shouldAttack = true;
 			self->rfootRaiseTimeout = 1000000;
-			self->rfootStompTimeout = (Number)(((int64_t)(AS3_INT((any_to_num((_t7 = self->TIMEOUTS, _t8 = as3_mod(++self->lfootStompTimeoutIndex, AS3_NN(As3List *, self->TIMEOUTS)->length), List_get(_t7, AS3_INT(_t8)))) * 360))) + 60));
+			_t4 = self, AS3_NN(Boss2 *, _t4)->rfootStompTimeout = (Number)(((int64_t)(AS3_INT((any_to_num((_t5 = self->TIMEOUTS, _t6 = as3_mod(++self->lfootStompTimeoutIndex, AS3_NN(As3List *, self->TIMEOUTS)->length), List_get(_t5, AS3_INT(_t6)))) * 360))) + 60));
 			if (self->mode == Boss2_MODE_SYNC) {
 				self->rfootStompTimeout = 10;
 			}
@@ -357,7 +372,7 @@ void Boss2_moveChildren(Boss2 *self)
 		if (self->mode == Boss2_MODE_HUNT) {
 			self->lfootxtarget = (AS3_NN(Player *, PlayState_player)->x - self->x);
 		} else {
-			self->lfootxtarget = (sin(((Number)self->ltheta / 15)) * 160);
+			_t7 = self, AS3_NN(Boss2 *, _t7)->lfootxtarget = (sin(((Number)self->ltheta / 15)) * 160);
 		}
 		if ((self->rfootx - self->lfootxtarget) < Boss2_MIN_DIST) {
 			self->lfootxtarget = (self->rfootx - Boss2_MIN_DIST);
@@ -379,7 +394,7 @@ void Boss2_moveChildren(Boss2 *self)
 		if (self->mode == Boss2_MODE_HUNT) {
 			self->rfootxtarget = (AS3_NN(Player *, PlayState_player)->x - self->x);
 		} else {
-			self->rfootxtarget = (sin((((Number)self->rtheta / 15.5) + ((Number)Math_PI / 3))) * 160);
+			_t8 = self, AS3_NN(Boss2 *, _t8)->rfootxtarget = (sin((((Number)self->rtheta / 15.5) + ((Number)Math_PI / 3))) * 160);
 		}
 		if ((self->rfootxtarget - self->lfootx) < Boss2_MIN_DIST) {
 			self->rfootxtarget = (self->lfootx + Boss2_MIN_DIST);
@@ -439,14 +454,14 @@ void Boss2_moveChildren(Boss2 *self)
 				if (self->lsteporiginx == Boss2_NO_ORIGIN) {
 					self->lsteporiginx = (self->lfootx - self->stepradius);
 				}
-				self->lfootx = (_t9 = self->lsteporiginx, (_t9 + (cos(self->lsteptheta) * self->stepradius)));
-				self->lfooty = AS3_INT((_t10 = self->lsteporiginy, (_t10 - ((sin(self->lsteptheta) * self->stepradius) * 3.4))));
+				_t9 = self, AS3_NN(Boss2 *, _t9)->lfootx = (_t10 = self->lsteporiginx, (_t10 + (cos(self->lsteptheta) * self->stepradius)));
+				_t11 = self, (_t13 = (_t12 = self->lsteporiginy, (_t12 - ((sin(self->lsteptheta) * self->stepradius) * 3.4))), AS3_NN(Boss2 *, _t11)->lfooty = AS3_INT(_t13), _t13);
 			} else {
 				if (self->lsteporiginx == Boss2_NO_ORIGIN) {
 					self->lsteporiginx = (self->lfootx + self->stepradius);
 				}
-				self->lfootx = (_t11 = self->lsteporiginx, (_t11 - (cos(self->lsteptheta) * self->stepradius)));
-				self->lfooty = AS3_INT((_t12 = self->lsteporiginy, (_t12 - ((sin(self->lsteptheta) * self->stepradius) * 3.4))));
+				_t14 = self, AS3_NN(Boss2 *, _t14)->lfootx = (_t15 = self->lsteporiginx, (_t15 - (cos(self->lsteptheta) * self->stepradius)));
+				_t16 = self, (_t18 = (_t17 = self->lsteporiginy, (_t17 - ((sin(self->lsteptheta) * self->stepradius) * 3.4))), AS3_NN(Boss2 *, _t16)->lfooty = AS3_INT(_t18), _t18);
 			}
 		}
 	} else if (self->rmode == Boss2_FOOTMODE_STEPNOW) {
@@ -473,14 +488,14 @@ void Boss2_moveChildren(Boss2 *self)
 				if (self->rsteporiginx == Boss2_NO_ORIGIN) {
 					self->rsteporiginx = (self->rfootx - self->stepradius);
 				}
-				self->rfootx = (_t13 = self->rsteporiginx, (_t13 + (cos(self->rsteptheta) * self->stepradius)));
-				self->rfooty = AS3_INT((_t14 = self->rsteporiginy, (_t14 - ((sin(self->rsteptheta) * self->stepradius) * 3.4))));
+				_t19 = self, AS3_NN(Boss2 *, _t19)->rfootx = (_t20 = self->rsteporiginx, (_t20 + (cos(self->rsteptheta) * self->stepradius)));
+				_t21 = self, (_t23 = (_t22 = self->rsteporiginy, (_t22 - ((sin(self->rsteptheta) * self->stepradius) * 3.4))), AS3_NN(Boss2 *, _t21)->rfooty = AS3_INT(_t23), _t23);
 			} else {
 				if (self->rsteporiginx == Boss2_NO_ORIGIN) {
 					self->rsteporiginx = (self->rfootx + self->stepradius);
 				}
-				self->rfootx = (_t15 = self->rsteporiginx, (_t15 - (cos(self->rsteptheta) * self->stepradius)));
-				self->rfooty = AS3_INT((_t16 = self->rsteporiginy, (_t16 - ((sin(self->rsteptheta) * self->stepradius) * 3.4))));
+				_t24 = self, AS3_NN(Boss2 *, _t24)->rfootx = (_t25 = self->rsteporiginx, (_t25 - (cos(self->rsteptheta) * self->stepradius)));
+				_t26 = self, (_t28 = (_t27 = self->rsteporiginy, (_t27 - ((sin(self->rsteptheta) * self->stepradius) * 3.4))), AS3_NN(Boss2 *, _t26)->rfooty = AS3_INT(_t28), _t28);
 			}
 		}
 	}

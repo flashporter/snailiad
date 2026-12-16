@@ -59,7 +59,7 @@ void BindingManager_setEnabled(Any param1, bool param2)
 	_loc4_ = 0;
 	_loc5_ = NULL;
 	if (as3_is_IBindingClient(any_to_inst(param1)) && dyn_bool_site(&_dx6, &BindingManager_class, param1, "_bindings")) {
-		_loc3_ = ((As3List *)any_to_obj(dyn_get_site(&_dx7, &BindingManager_class, param1, "_bindings")));
+		_loc3_ = (As3List *)as3_as(any_to_inst(dyn_get_site(&_dx7, &BindingManager_class, param1, "_bindings")), &As3List_class);
 		_loc4_ = 0;
 		while (_loc4_ < AS3_NN(As3List *, _loc3_)->length) {
 			_loc5_ = AS3_ITEM_TO(Binding *, List_get(_loc3_, (int32_t)(_loc4_)), List_getObj(_loc3_, (int32_t)(_loc4_)), &Binding_class);

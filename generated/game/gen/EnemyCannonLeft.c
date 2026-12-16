@@ -106,6 +106,8 @@ EnemyCannonLeft *EnemyCannonLeft_new(int32_t param1, int32_t param2, bool param3
 
 void EnemyCannonLeft_ctor(EnemyCannonLeft *self, int32_t param1, int32_t param2, bool param3)
 {
+	EnemyCannonLeft *_t1;
+	EnemyCannonLeft *_t2;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, EnemyCannonLeft_MAX_HP, EnemyCannonLeft_DEFENSE, EnemyCannonLeft_OFFENSE, false));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyCannonLeft_)), true, true, AS3_UINT(EnemyCannonLeft_IMG_WIDTH), AS3_UINT(EnemyCannonLeft_IMG_HEIGHT), false);
 	self->width = EnemyCannonLeft_IMG_WIDTH;
@@ -118,10 +120,10 @@ void EnemyCannonLeft_ctor(EnemyCannonLeft *self, int32_t param1, int32_t param2,
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	if (param3) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
-		AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
+		_t1 = self, AS3_STORE_FIELD(FlxObject *, AS3_NN(EnemyCannonLeft *, _t1), AS3_NN(EnemyCannonLeft *, _t1)->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	} else {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_RIGHT);
-		AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
+		_t2 = self, AS3_STORE_FIELD(FlxObject *, AS3_NN(EnemyCannonLeft *, _t2), AS3_NN(EnemyCannonLeft *, _t2)->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	}
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->active = true;

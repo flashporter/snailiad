@@ -92,13 +92,14 @@ StarOutward *StarOutward_new(void)
 
 void StarOutward_ctor(StarOutward *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Star_)), true, true, AS3_UINT(StarOutward_IMG_WIDTH), AS3_UINT(StarOutward_IMG_HEIGHT), false);
 	self->width = StarOutward_IMG_WIDTH;
 	self->height = StarOutward_IMG_HEIGHT;
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 32)))), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	StarOutward_placeRandom((StarOutward *)self);
 }
 
@@ -106,10 +107,12 @@ void StarOutward_placeRandom(StarOutward *self)
 {
 	Number _loc1_ = NAN;
 	Number _loc2_ = NAN;
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
-	Number _t3;
+	FlxPoint *_t3;
 	Number _t4;
+	Number _t5;
+	Number _t6;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc2_ = NAN;
@@ -117,10 +120,10 @@ void StarOutward_placeRandom(StarOutward *self)
 	self->y = (((Number)FlxG_height / 2) - ((Number)self->height / 2));
 	_loc1_ = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * Math_PI) * 2);
 	_loc2_ = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 120) + 60);
-	AS3_NN(FlxPoint *, self->velocity)->x = (_t1 = _loc2_, (_t1 * cos(_loc1_)));
-	AS3_NN(FlxPoint *, self->velocity)->y = (_t2 = _loc2_, (_t2 * sin(_loc1_)));
-	self->x += (_t3 = ((Number)self->width / 2), (_t3 * cos(_loc1_)));
-	self->y += (_t4 = ((Number)self->height / 2), (_t4 * sin(_loc1_)));
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (_t2 = _loc2_, (_t2 * cos(_loc1_)));
+	_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->y = (_t4 = _loc2_, (_t4 * sin(_loc1_)));
+	self->x += (_t5 = ((Number)self->width / 2), (_t5 * cos(_loc1_)));
+	self->y += (_t6 = ((Number)self->height / 2), (_t6 * sin(_loc1_)));
 }
 
 void StarOutward_update(StarOutward *self)

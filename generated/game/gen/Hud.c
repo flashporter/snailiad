@@ -77,18 +77,24 @@ Hud *Hud_new(void)
 
 void Hud_ctor(Hud *self)
 {
+	Hud *_t1;
+	Hud *_t2;
+	Hud *_t3;
+	Hud *_t4;
+	Hud *_t5;
+	Hud *_t6;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(HeartHud *, self, self->heartHud, HeartHud_new());
+	_t1 = self, AS3_STORE_FIELD(HeartHud *, AS3_NN(Hud *, _t1), AS3_NN(Hud *, _t1)->heartHud, HeartHud_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->heartHud, false);
-	AS3_STORE_FIELD(BossBarHud *, self, self->bossBarHud, BossBarHud_new());
+	_t2 = self, AS3_STORE_FIELD(BossBarHud *, AS3_NN(Hud *, _t2), AS3_NN(Hud *, _t2)->bossBarHud, BossBarHud_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bossBarHud, false);
-	AS3_STORE_FIELD(AreaName *, self, self->areaName, AreaName_new());
+	_t3 = self, AS3_STORE_FIELD(AreaName *, AS3_NN(Hud *, _t3), AS3_NN(Hud *, _t3)->areaName, AreaName_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->areaName, false);
-	AS3_STORE_FIELD(ItemName *, self, self->itemName, ItemName_new());
+	_t4 = self, AS3_STORE_FIELD(ItemName *, AS3_NN(Hud *, _t4), AS3_NN(Hud *, _t4)->itemName, ItemName_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->itemName, false);
-	AS3_STORE_FIELD(ItemRate *, self, self->itemRate, ItemRate_new());
+	_t5 = self, AS3_STORE_FIELD(ItemRate *, AS3_NN(Hud *, _t5), AS3_NN(Hud *, _t5)->itemRate, ItemRate_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->itemRate, false);
-	AS3_STORE_FIELD(Radar *, self, self->radar, Radar_new());
+	_t6 = self, AS3_STORE_FIELD(Radar *, AS3_NN(Hud *, _t6), AS3_NN(Hud *, _t6)->radar, Radar_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->radar, false);
 }
 

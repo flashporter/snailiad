@@ -106,6 +106,8 @@ EnemyCannonLeft2 *EnemyCannonLeft2_new(int32_t param1, int32_t param2, bool para
 
 void EnemyCannonLeft2_ctor(EnemyCannonLeft2 *self, int32_t param1, int32_t param2, bool param3)
 {
+	EnemyCannonLeft2 *_t1;
+	EnemyCannonLeft2 *_t2;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, EnemyCannonLeft2_MAX_HP, EnemyCannonLeft2_DEFENSE, EnemyCannonLeft2_OFFENSE, false));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyCannonLeft2_)), true, true, AS3_UINT(EnemyCannonLeft2_IMG_WIDTH), AS3_UINT(EnemyCannonLeft2_IMG_HEIGHT), false);
 	self->width = EnemyCannonLeft2_IMG_WIDTH;
@@ -118,10 +120,10 @@ void EnemyCannonLeft2_ctor(EnemyCannonLeft2 *self, int32_t param1, int32_t param
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	if (param3) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
-		AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon2_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
+		_t1 = self, AS3_STORE_FIELD(FlxObject *, AS3_NN(EnemyCannonLeft2 *, _t1), AS3_NN(EnemyCannonLeft2 *, _t1)->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon2_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	} else {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_RIGHT);
-		AS3_STORE_FIELD(FlxObject *, self, self->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon2_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
+		_t2 = self, AS3_STORE_FIELD(FlxObject *, AS3_NN(EnemyCannonLeft2 *, _t2), AS3_NN(EnemyCannonLeft2 *, _t2)->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon2_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	}
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->active = true;

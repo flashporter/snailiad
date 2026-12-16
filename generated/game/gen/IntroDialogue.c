@@ -81,15 +81,17 @@ IntroDialogue *IntroDialogue_new(void)
 
 void IntroDialogue_ctor(IntroDialogue *self)
 {
+	IntroDialogue *_t1;
+	FlxPoint *_t2;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	self->_active = false;
-	AS3_STORE_FIELD(FlxText *, self, self->_msg, FlxText_new(0, 170, FlxG_width, NULL, true));
+	_t1 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(IntroDialogue *, _t1), AS3_NN(IntroDialogue *, _t1)->_msg, FlxText_new(0, 170, FlxG_width, NULL, true));
 	FlxText_set_font(self->_msg, Fonts_normal);
 	FlxText_set_size(self->_msg, 20);
 	V_FlxSprite_set_color(self->_msg, 16777215);
 	FlxText_set_shadow(self->_msg, 1);
 	FlxText_set_alignment(self->_msg, "left");
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_msg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_msg)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxText *, self->_msg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_msg)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, self->_msg)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_msg, false);
 }
@@ -132,6 +134,8 @@ void IntroDialogue_update(IntroDialogue *self)
 {
 	int32_t _loc1_ = 0;
 	const char *_loc2_ = NULL;
+	FlxText *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = NULL;
@@ -148,7 +152,7 @@ void IntroDialogue_update(IntroDialogue *self)
 			}
 			self->_oldLetters = _loc1_;
 		}
-		FlxText_set_text(self->_msg, as3_str_substr(AS3_NN(const char *, self->_fullMsg), 0, _loc1_));
+		_t1 = self->_msg, FlxText_set_text(_t1, (_t2 = as3_str_substr(AS3_NN(const char *, self->_fullMsg), 0, _loc1_)));
 	}
 }
 

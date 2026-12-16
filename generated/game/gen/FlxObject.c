@@ -70,6 +70,19 @@ FlxObject *FlxObject_new(Number param1, Number param2, Number param3, Number par
 
 void FlxObject_ctor(FlxObject *self, Number param1, Number param2, Number param3, Number param4)
 {
+	FlxObject *_t1;
+	FlxObject *_t2;
+	FlxObject *_t3;
+	FlxObject *_t4;
+	FlxObject *_t5;
+	FlxObject *_t6;
+	FlxObject *_t7;
+	FlxObject *_t8;
+	FlxObject *_t9;
+	FlxObject *_t10;
+	FlxObject *_t11;
+	FlxObject *_t12;
+	FlxObject *_t13;
 	SUPER(FlxRect_ctor((FlxRect *)self, param1, param2, param3, param4));
 	self->exists = true;
 	self->active = true;
@@ -81,29 +94,29 @@ void FlxObject_ctor(FlxObject *self, Number param1, Number param2, Number param3
 	self->collideRight = true;
 	self->collideTop = true;
 	self->collideBottom = true;
-	AS3_STORE_FIELD(FlxPoint *, self, self->origin, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxPoint *, self, self->velocity, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxPoint *, self, self->acceleration, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxPoint *, self, self->drag, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxPoint *, self, self->maxVelocity, FlxPoint_new(10000, 10000));
+	_t1 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, _t1), AS3_NN(FlxObject *, _t1)->origin, FlxPoint_new(0, 0));
+	_t2 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, _t2), AS3_NN(FlxObject *, _t2)->velocity, FlxPoint_new(0, 0));
+	_t3 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, _t3), AS3_NN(FlxObject *, _t3)->acceleration, FlxPoint_new(0, 0));
+	_t4 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, _t4), AS3_NN(FlxObject *, _t4)->drag, FlxPoint_new(0, 0));
+	_t5 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, _t5), AS3_NN(FlxObject *, _t5)->maxVelocity, FlxPoint_new(10000, 10000));
 	self->angle = 0;
 	self->angularVelocity = 0;
 	self->angularAcceleration = 0;
 	self->angularDrag = 0;
 	self->maxAngular = 10000;
 	self->thrust = 0;
-	AS3_STORE_FIELD(FlxPoint *, self, self->scrollFactor, FlxPoint_new(1, 1));
+	_t6 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, _t6), AS3_NN(FlxObject *, _t6)->scrollFactor, FlxPoint_new(1, 1));
 	self->_flicker = false;
 	self->_flickerTimer = (-1);
 	self->health = 1;
 	self->dead = false;
-	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxRect *, self, self->_rect, FlxRect_new(0, 0, 0, 0));
-	AS3_STORE_FIELD(Point *, self, self->_flashPoint, Point_alloc(0, 0));
-	AS3_STORE_FIELD(FlxRect *, self, self->colHullX, FlxRect_new(0, 0, 0, 0));
-	AS3_STORE_FIELD(FlxRect *, self, self->colHullY, FlxRect_new(0, 0, 0, 0));
-	AS3_STORE_FIELD(FlxPoint *, self, self->colVector, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(As3List *, self, self->colOffsets, LIST(any_obj(FlxPoint_new(0, 0))));
+	_t7 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, _t7), AS3_NN(FlxObject *, _t7)->_point, FlxPoint_new(0, 0));
+	_t8 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxObject *, _t8), AS3_NN(FlxObject *, _t8)->_rect, FlxRect_new(0, 0, 0, 0));
+	_t9 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxObject *, _t9), AS3_NN(FlxObject *, _t9)->_flashPoint, Point_alloc(0, 0));
+	_t10 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxObject *, _t10), AS3_NN(FlxObject *, _t10)->colHullX, FlxRect_new(0, 0, 0, 0));
+	_t11 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxObject *, _t11), AS3_NN(FlxObject *, _t11)->colHullY, FlxRect_new(0, 0, 0, 0));
+	_t12 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, _t12), AS3_NN(FlxObject *, _t12)->colVector, FlxPoint_new(0, 0));
+	_t13 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxObject *, _t13), AS3_NN(FlxObject *, _t13)->colOffsets, LIST(any_obj(FlxPoint_new(0, 0))));
 	self->_group = false;
 }
 
@@ -181,6 +194,7 @@ void FlxObject_updateMotion(FlxObject *self)
 	Number _loc6_ = NAN;
 	Number _loc3_ = NAN;
 	Number _loc4_ = NAN;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc2_ = NULL;
@@ -206,7 +220,7 @@ void FlxObject_updateMotion(FlxObject *self)
 		} else {
 			_loc6_ = ((AS3_NN(FlxPoint *, _loc5_)->y > 0) ? AS3_NN(FlxPoint *, _loc5_)->y : (-(AS3_NN(FlxPoint *, _loc5_)->y)));
 		}
-		AS3_NN(FlxPoint *, self->maxVelocity)->x = (AS3_NN(FlxPoint *, self->maxVelocity)->y = ((_loc6_ > 0) ? _loc6_ : (-_loc6_)));
+		_t1 = self->maxVelocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->maxVelocity)->y = ((_loc6_ > 0) ? _loc6_ : (-_loc6_)));
 	} else {
 		_loc2_ = FlxObject__pZero;
 	}
@@ -380,14 +394,16 @@ bool FlxObject_flickering(FlxObject *self)
 
 FlxPoint *FlxObject_getScreenXY(FlxObject *self, FlxPoint *param1)
 {
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
+	FlxPoint *_t3;
+	Number _t4;
 	AS3_SELF(self);
 	if (param1 == NULL) {
 		param1 = FlxPoint_new(0, 0);
 	}
-	AS3_NN(FlxPoint *, param1)->x = (_t1 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->x + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t1 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->x * AS3_NN(FlxPoint *, self->scrollFactor)->x)))));
-	AS3_NN(FlxPoint *, param1)->y = (_t2 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->y + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t2 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->y * AS3_NN(FlxPoint *, self->scrollFactor)->y)))));
+	_t1 = param1, AS3_NN(FlxPoint *, _t1)->x = (_t2 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->x + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t2 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->x * AS3_NN(FlxPoint *, self->scrollFactor)->x)))));
+	_t3 = param1, AS3_NN(FlxPoint *, _t3)->y = (_t4 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->y + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t4 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->y * AS3_NN(FlxPoint *, self->scrollFactor)->y)))));
 	return param1;
 	return NULL;
 }

@@ -32,19 +32,21 @@ ResourceBundle *ResourceBundle_new(const char *param1, const char *param2)
 
 void ResourceBundle_ctor(ResourceBundle *self, const char *param1, const char *param2)
 {
+	ResourceBundle *_t1;
 	AS3_STORE_WB_ANY(self->_content, any_obj(Dict_new()));
 	/* super() */ (void)0;
 	AS3_STORE_FIELD(const char *, self, self->_locale, param1);
 	AS3_STORE_FIELD(const char *, self, self->_bundleName, param2);
-	AS3_STORE_WB_ANY(self->_content, ResourceBundle_getContent((ResourceBundle *)self));
+	_t1 = self, AS3_STORE_WB_ANY(AS3_NN(ResourceBundle *, _t1)->_content, ResourceBundle_getContent((ResourceBundle *)self));
 }
 
 const void *ResourceBundle_getClassByName(const char *param1, ApplicationDomain *param2)
 {
 	const void *_loc3_ = NULL;
+	Any _t1;
 	_loc3_ = NULL;
 	if (ApplicationDomain_hasDefinition((ApplicationDomain *)param2, param1)) {
-		_loc3_ = any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)param2, param1));
+		_loc3_ = ((_t1 = ApplicationDomain_getDefinition((ApplicationDomain *)param2, param1)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL);
 	}
 	return _loc3_;
 	return NULL;

@@ -53,6 +53,8 @@ void RSLItem_load(RSLItem *self, Any param1, Any param2, Any param3, Any param4,
 {
 	Loader *_loc6_ = NULL;
 	LoaderContext *_loc7_ = NULL;
+	RSLItem *_t1;
+	LoaderContext *_t2;
 	AS3_SELF(self);
 	_loc6_ = NULL;
 	AS3_STORE_WB_ANY(self->chainedProgressHandler, param1);
@@ -62,13 +64,13 @@ void RSLItem_load(RSLItem *self, Any param1, Any param2, Any param3, Any param4,
 	AS3_STORE_WB_ANY(self->chainedRSLErrorHandler, param5);
 	_loc6_ = Loader_new();
 	_loc7_ = LoaderContext_new(false, NULL, any_obj(NULL));
-	AS3_STORE_FIELD(URLRequest *, self, self->urlRequest, URLRequest_new(((LoaderUtil_inited ? (void)0 : LoaderUtil_static_init()), LoaderUtil_createAbsoluteURL(self->rootURL, self->url))));
+	_t1 = self, AS3_STORE_FIELD(URLRequest *, AS3_NN(RSLItem *, _t1), AS3_NN(RSLItem *, _t1)->urlRequest, URLRequest_new(((LoaderUtil_inited ? (void)0 : LoaderUtil_static_init()), LoaderUtil_createAbsoluteURL(self->rootURL, self->url))));
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc6_), ProgressEvent_PROGRESS, any_fn(self, (void *)RSLItem_itemProgressHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc6_), Event_COMPLETE, any_fn(self, (void *)RSLItem_itemCompleteHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc6_), IOErrorEvent_IO_ERROR, any_fn(self, (void *)RSLItem_itemErrorHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc6_), SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)RSLItem_itemErrorHandler), false, 0, false);
 	if (self->moduleFactory != NULL) {
-		AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _loc7_), AS3_NN(LoaderContext *, _loc7_)->applicationDomain, AS3_ANY_TO(ApplicationDomain *, dyn_index_in(&RSLItem_class, V_IFlexModuleFactory_info(self->moduleFactory), any_str("currentDomain")), &ApplicationDomain_class));
+		_t2 = _loc7_, AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _t2), AS3_NN(LoaderContext *, _t2)->applicationDomain, AS3_ANY_TO(ApplicationDomain *, dyn_index_in(&RSLItem_class, V_IFlexModuleFactory_info(self->moduleFactory), any_str("currentDomain")), &ApplicationDomain_class));
 	} else {
 		AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _loc7_), AS3_NN(LoaderContext *, _loc7_)->applicationDomain, ApplicationDomain_get_currentDomain());
 	}
@@ -96,8 +98,9 @@ void RSLItem_itemCompleteHandler(RSLItem *self, Event *param1)
 
 void RSLItem_itemErrorHandler(RSLItem *self, ErrorEvent *param1)
 {
+	RSLItem *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(const char *, self, self->errorText, pkgfn_decodeURI_call(AS3_NN(ErrorEvent *, param1)->text));
+	_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(RSLItem *, _t1), AS3_NN(RSLItem *, _t1)->errorText, pkgfn_decodeURI_call(AS3_NN(ErrorEvent *, param1)->text));
 	self->completed = true;
 	self->loaded = 0;
 	self->total = 0;

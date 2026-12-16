@@ -106,11 +106,9 @@ void PlayerBullet_ctor(PlayerBullet *self, int32_t param1)
 
 void PlayerBullet_shoot(PlayerBullet *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4)
 {
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
-	_t1 = (param1 - ((Number)self->width / 2)), param1 = AS3_INT(_t1), _t1;
-	_t2 = (param2 - ((Number)self->height / 2)), param2 = AS3_INT(_t2), _t2;
+	param1 = AS3_INT((param1 - ((Number)self->width / 2)));
+	param2 = AS3_INT((param2 - ((Number)self->height / 2)));
 	SUPER(FlxObject_reset((FlxObject *)self, param1, param2));
 	V_FlxObject_set_solid((FlxSprite *)self, true);
 	self->exists = true;

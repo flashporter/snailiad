@@ -96,12 +96,13 @@ MenuBall *MenuBall_new(void)
 
 void MenuBall_ctor(MenuBall *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_PlayerBullet1_)), true, true, AS3_UINT(MenuBall_WIDTH), AS3_UINT(MenuBall_HEIGHT), false);
 	self->width = MenuBall_WIDTH;
 	self->height = MenuBall_HEIGHT;
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 }
 
 void MenuBall_playBounceFx(MenuBall *self, int32_t param1)

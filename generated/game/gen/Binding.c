@@ -159,9 +159,10 @@ void Binding_execute(Binding *self, Any volatile param1)
 
 void Binding_registerDisabledExecute(Binding *self, Any param1)
 {
+	Binding *_t1;
 	AS3_SELF(self);
 	if (!any_is_null(param1)) {
-		AS3_STORE_FIELD(As3Dict *, self, self->disabledRequests, ((self->disabledRequests != NULL) ? self->disabledRequests : Dict_newWeak(true)));
+		_t1 = self, AS3_STORE_FIELD(As3Dict *, AS3_NN(Binding *, _t1), AS3_NN(Binding *, _t1)->disabledRequests, ((self->disabledRequests != NULL) ? self->disabledRequests : Dict_newWeak(true)));
 		Dict_set(self->disabledRequests, param1, any_bool(true));
 	}
 }
@@ -270,7 +271,7 @@ void Binding_innerExecute(Binding *self)
 		As3_traceOn ? as3_trace(AS3_CAT("Binding: destString = ", self->destString, ", srcFunc result = ", any_to_str(_loc1_))) : (void)0;
 	}
 	if (self->hasHadValue || self->wrappedFunctionSuccessful) {
-		if (!(((as3_is(any_to_inst(self->lastValue), &As3Xml_class) && any_to_bool(dyn_callv_site(&_dx2, &Binding_class, self->lastValue, "hasComplexContent", 0, NULL))) && any_strict_eq(self->lastValue, _loc1_))) && !((((as3_is(any_to_inst(self->lastValue), &As3List_class) && any_to_bool(dyn_callv_site(&_dx3, &Binding_class, self->lastValue, "hasComplexContent", 0, NULL))) && as3_is(any_to_inst(_loc1_), &As3List_class)) && Binding_nodeSeqEqual((Binding *)self, ((As3List *)any_to_obj(self->lastValue)), ((As3List *)any_to_obj(_loc1_)))))) {
+		if (!(((as3_is(any_to_inst(self->lastValue), &As3Xml_class) && any_to_bool(dyn_callv_site(&_dx2, &Binding_class, self->lastValue, "hasComplexContent", 0, NULL))) && any_strict_eq(self->lastValue, _loc1_))) && !((((as3_is(any_to_inst(self->lastValue), &As3List_class) && any_to_bool(dyn_callv_site(&_dx3, &Binding_class, self->lastValue, "hasComplexContent", 0, NULL))) && as3_is(any_to_inst(_loc1_), &As3List_class)) && Binding_nodeSeqEqual((Binding *)self, (As3List *)as3_as(any_to_inst(self->lastValue), &As3List_class), (As3List *)as3_as(any_to_inst(_loc1_), &As3List_class))))) {
 			dyn_callv_site(&_dx4, &Binding_class, self->destFunc, "call", 2, (Any[]){self->document, _loc1_});
 			AS3_STORE_WB_ANY(self->lastValue, _loc1_);
 			self->hasHadValue = true;

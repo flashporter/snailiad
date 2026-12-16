@@ -125,6 +125,7 @@ void EnemyBat_touch(EnemyBat *self, Player *param1)
 
 void EnemyBat_update(EnemyBat *self)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
 		return;
@@ -137,7 +138,7 @@ void EnemyBat_update(EnemyBat *self)
 			} else {
 				AS3_NN(FlxPoint *, self->velocity)->x = EnemyBat_SPEED;
 			}
-			AS3_NN(FlxPoint *, self->velocity)->y = ((Number)(Math_sqrt(Math_abs(((AS3_NN(Player *, PlayState_player)->y - self->y) + 40))) * EnemyBat_SPEED) / 4);
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->y = ((Number)(Math_sqrt(Math_abs(((AS3_NN(Player *, PlayState_player)->y - self->y) + 40))) * EnemyBat_SPEED) / 4);
 			AS3_NN(FlxPoint *, self->acceleration)->y = ((-EnemyBat_SPEED) * 2);
 			FlxSprite_play((FlxSprite *)self, "flying", false);
 			self->moveTimeout = 9999999999.0;

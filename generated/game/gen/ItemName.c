@@ -97,6 +97,7 @@ ItemName *ItemName_new(void)
 
 void ItemName_ctor(ItemName *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxText_ctor((FlxText *)self, 0, (((Number)FlxG_height / 2) + 40), FlxG_width, NULL, true));
 	FlxText_set_font((FlxText *)self, Fonts_normal);
 	FlxText_set_size((FlxText *)self, 20);
@@ -104,7 +105,7 @@ void ItemName_ctor(ItemName *self)
 	ItemName__colorNum = 0;
 	FlxText_set_shadow((FlxText *)self, 1);
 	FlxText_set_alignment((FlxText *)self, "center");
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxText_set_outline((FlxText *)self, true);
 	FlxText_set_outlineColor((FlxText *)self, 4278190080u);
 }

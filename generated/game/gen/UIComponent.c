@@ -1744,6 +1744,7 @@ void *UIComponent_get_systemManager(UIComponent *self)
 	DisplayObject *_loc1_ = NULL;
 	DisplayObjectContainer *_loc2_ = NULL;
 	void *_loc3_ = NULL;
+	UIComponent *_t1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
@@ -1754,7 +1755,7 @@ void *UIComponent_get_systemManager(UIComponent *self)
 			if ((_loc1_ != NULL) && !(as3_is((void *)_loc1_, &Stage_class))) {
 				AS3_STORE_FIELD(void *, self, self->_systemManager, (void *)as3_as_ISystemManager((void *)_loc1_));
 			} else if (_loc1_ != NULL) {
-				AS3_STORE_FIELD(void *, self, self->_systemManager, (void *)as3_as_ISystemManager((void *)V_DisplayObjectContainer_getChildAt(((Stage *)as3_cast((void *)_loc1_, &Stage_class)), 0)));
+				_t1 = self, AS3_STORE_FIELD(void *, AS3_NN(UIComponent *, _t1), AS3_NN(UIComponent *, _t1)->_systemManager, (void *)as3_as_ISystemManager((void *)V_DisplayObjectContainer_getChildAt(((Stage *)as3_cast((void *)_loc1_, &Stage_class)), 0)));
 			} else {
 				_loc2_ = V_DisplayObject_get_parent(self);
 				while (_loc2_ != NULL) {
@@ -2229,7 +2230,7 @@ void UIComponent_set_percentWidth(UIComponent *self, Number param1)
 	if (self->_percentWidth == param1) {
 		return;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		self->_explicitWidth = NAN;
 	}
 	self->_percentWidth = param1;
@@ -2249,7 +2250,7 @@ void UIComponent_set_percentHeight(UIComponent *self, Number param1)
 	if (self->_percentHeight == param1) {
 		return;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		self->_explicitHeight = NAN;
 	}
 	self->_percentHeight = param1;
@@ -2259,7 +2260,7 @@ void UIComponent_set_percentHeight(UIComponent *self, Number param1)
 Number UIComponent_get_minWidth(UIComponent *self)
 {
 	AS3_SELF(self);
-	if (!(isnan(UIComponent_get_explicitMinWidth(self)))) {
+	if (!(isnan((Number)(UIComponent_get_explicitMinWidth(self))))) {
 		return UIComponent_get_explicitMinWidth(self);
 	}
 	return UIComponent_get_measuredMinWidth(self);
@@ -2278,7 +2279,7 @@ void UIComponent_set_minWidth(UIComponent *self, Number param1)
 Number UIComponent_get_minHeight(UIComponent *self)
 {
 	AS3_SELF(self);
-	if (!(isnan(UIComponent_get_explicitMinHeight(self)))) {
+	if (!(isnan((Number)(UIComponent_get_explicitMinHeight(self))))) {
 		return UIComponent_get_explicitMinHeight(self);
 	}
 	return UIComponent_get_measuredMinHeight(self);
@@ -2297,7 +2298,7 @@ void UIComponent_set_minHeight(UIComponent *self, Number param1)
 Number UIComponent_get_maxWidth(UIComponent *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(UIComponent_get_explicitMaxWidth(self))) ? UIComponent_get_explicitMaxWidth(self) : UIComponent_DEFAULT_MAX_WIDTH);
+	return (!(isnan((Number)(UIComponent_get_explicitMaxWidth(self)))) ? UIComponent_get_explicitMaxWidth(self) : UIComponent_DEFAULT_MAX_WIDTH);
 	return NAN;
 }
 
@@ -2313,7 +2314,7 @@ void UIComponent_set_maxWidth(UIComponent *self, Number param1)
 Number UIComponent_get_maxHeight(UIComponent *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(UIComponent_get_explicitMaxHeight(self))) ? UIComponent_get_explicitMaxHeight(self) : UIComponent_DEFAULT_MAX_HEIGHT);
+	return (!(isnan((Number)(UIComponent_get_explicitMaxHeight(self)))) ? UIComponent_get_explicitMaxHeight(self) : UIComponent_DEFAULT_MAX_HEIGHT);
 	return NAN;
 }
 
@@ -2415,7 +2416,7 @@ void UIComponent_set_explicitWidth(UIComponent *self, Number param1)
 	if (self->_explicitWidth == param1) {
 		return;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		self->_percentWidth = NAN;
 	}
 	self->_explicitWidth = param1;
@@ -2437,7 +2438,7 @@ void UIComponent_set_explicitHeight(UIComponent *self, Number param1)
 	if (self->_explicitHeight == param1) {
 		return;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		self->_percentHeight = NAN;
 	}
 	self->_explicitHeight = param1;
@@ -2448,12 +2449,13 @@ void UIComponent_set_explicitHeight(UIComponent *self, Number param1)
 
 bool UIComponent_get_hasComplexLayoutMatrix(UIComponent *self)
 {
+	UIComponent *_t1;
 	AS3_SELF(self);
 	if (!self->_hasComplexLayoutMatrix) {
 		return false;
 	}
 	if (self->_layoutFeatures == NULL) {
-		self->_hasComplexLayoutMatrix = !((MatrixUtil_inited ? (void)0 : MatrixUtil_static_init()), MatrixUtil_isDeltaIdentity(V_Transform_get_matrix(DisplayObject_get_transform((DisplayObject *)self))));
+		_t1 = self, AS3_NN(UIComponent *, _t1)->_hasComplexLayoutMatrix = !((MatrixUtil_inited ? (void)0 : MatrixUtil_static_init()), MatrixUtil_isDeltaIdentity(V_Transform_get_matrix(DisplayObject_get_transform((DisplayObject *)self))));
 		return self->_hasComplexLayoutMatrix;
 	}
 	return !((MatrixUtil_inited ? (void)0 : MatrixUtil_static_init()), MatrixUtil_isDeltaIdentity(AdvancedLayoutFeatures_get_layoutMatrix(self->_layoutFeatures)));
@@ -2705,9 +2707,10 @@ void UIComponent_set_toolTip(UIComponent *self, const char *param1)
 
 const char *UIComponent_get_uid(UIComponent *self)
 {
+	UIComponent *_t1;
 	AS3_SELF(self);
 	if (!(as3_str_truthy(self->_uid))) {
-		AS3_STORE_FIELD(const char *, self, self->_uid, FlexSprite_toString((FlexSprite *)self));
+		_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(UIComponent *, _t1), AS3_NN(UIComponent *, _t1)->_uid, FlexSprite_toString((FlexSprite *)self));
 	}
 	return self->_uid;
 	return NULL;
@@ -2825,16 +2828,17 @@ void UIComponent_setBorderColorForErrorString(UIComponent *self)
 {
 	void *_loc1_ = NULL;
 	DisplayObject *_loc2_ = NULL;
+	UIComponent *_t1;
 	AS3_SELF(self);
 	if (!(as3_str_truthy(self->_errorString)) || (as3_strlen(AS3_NN(const char *, self->_errorString)) == 0)) {
-		if (!(isnan(self->origBorderColor))) {
+		if (!(isnan((Number)self->origBorderColor))) {
 			UIComponent_setStyle((UIComponent *)self, "borderColor", any_num(self->origBorderColor));
 			self->saveBorderColor = true;
 		}
 	} else {
 		if (self->saveBorderColor) {
 			self->saveBorderColor = false;
-			self->origBorderColor = any_to_num(UIComponent_getStyle((UIComponent *)self, "borderColor"));
+			_t1 = self, AS3_NN(UIComponent *, _t1)->origBorderColor = any_to_num(UIComponent_getStyle((UIComponent *)self, "borderColor"));
 		}
 		UIComponent_setStyle((UIComponent *)self, "borderColor", UIComponent_getStyle((UIComponent *)self, "errorColor"));
 	}
@@ -3017,7 +3021,7 @@ void UIComponent_addingChild(UIComponent *self, DisplayObject *param1)
 	void *_t5;
 	void *_t6;
 	void *_t7;
-	void *_t8;
+	IFlexModule *_t8;
 	void *_t9;
 	void *_t10;
 	void *_t11;
@@ -3028,6 +3032,8 @@ void UIComponent_addingChild(UIComponent *self, DisplayObject *param1)
 	void *_t16;
 	void *_t17;
 	void *_t18;
+	void *_t19;
+	void *_t20;
 	AS3_SELF(self);
 	if (as3_is_IUIComponent((void *)param1) && !(any_to_bool(V_IUIComponent_get_document((_t1 = (void *)param1, _t1 == NULL || as3_is_IUIComponent(_t1) ? (IUIComponent *)_t1 : (IUIComponent *)as3_cast_fail(any_obj(_t1), "IUIComponent")))))) {
 		V_IUIComponent_set_document((void *)(_t2 = (void *)param1, _t2 == NULL || as3_is_IUIComponent(_t2) ? (IUIComponent *)_t2 : (IUIComponent *)as3_cast_fail(any_obj(_t2), "IUIComponent")), (any_to_bool(UIComponent_get_document(self)) ? UIComponent_get_document(self) : FlexGlobals_topLevelApplication));
@@ -3038,19 +3044,19 @@ void UIComponent_addingChild(UIComponent *self, DisplayObject *param1)
 		} else if (as3_is_IFlexModule(any_to_inst(UIComponent_get_document(self))) && !any_is_null(dyn_get_site(&_dx14, &UIComponent_class, UIComponent_get_document(self), "moduleFactory"))) {
 			V_IFlexModule_set_moduleFactory((void *)(_t5 = (void *)param1, _t5 == NULL || as3_is_IFlexModule(_t5) ? (IFlexModule *)_t5 : (IFlexModule *)as3_cast_fail(any_obj(_t5), "IFlexModule")), ((void *)any_to_obj(dyn_get_site(&_dx15, &UIComponent_class, UIComponent_get_document(self), "moduleFactory"))));
 		} else if (as3_is_IFlexModule((void *)V_DisplayObject_get_parent(self)) && (V_IFlexModule_get_moduleFactory((_t6 = (void *)V_DisplayObject_get_parent(self), _t6 == NULL || as3_is_IFlexModule(_t6) ? (IFlexModule *)_t6 : (IFlexModule *)as3_cast_fail(any_obj(_t6), "IFlexModule"))) != NULL)) {
-			V_IFlexModule_set_moduleFactory((void *)(_t8 = (void *)param1, _t8 == NULL || as3_is_IFlexModule(_t8) ? (IFlexModule *)_t8 : (IFlexModule *)as3_cast_fail(any_obj(_t8), "IFlexModule")), V_IFlexModule_get_moduleFactory((_t7 = (void *)V_DisplayObject_get_parent(self), _t7 == NULL || as3_is_IFlexModule(_t7) ? (IFlexModule *)_t7 : (IFlexModule *)as3_cast_fail(any_obj(_t7), "IFlexModule"))));
+			_t8 = (_t7 = (void *)param1, _t7 == NULL || as3_is_IFlexModule(_t7) ? (IFlexModule *)_t7 : (IFlexModule *)as3_cast_fail(any_obj(_t7), "IFlexModule")), V_IFlexModule_set_moduleFactory((void *)_t8, (_t10 = V_IFlexModule_get_moduleFactory((_t9 = (void *)V_DisplayObject_get_parent(self), _t9 == NULL || as3_is_IFlexModule(_t9) ? (IFlexModule *)_t9 : (IFlexModule *)as3_cast_fail(any_obj(_t9), "IFlexModule")))));
 		}
 	}
-	if ((as3_is_IFontContextComponent((void *)param1) && as3_is((void *)(intptr_t)(!(param1 != NULL)), &UIComponent_class)) && (V_IFontContextComponent_get_fontContext((_t9 = (void *)param1, _t9 == NULL || as3_is_IFontContextComponent(_t9) ? (IFontContextComponent *)_t9 : (IFontContextComponent *)as3_cast_fail(any_obj(_t9), "IFontContextComponent"))) == NULL)) {
-		V_IFontContextComponent_set_fontContext((void *)(_t10 = (void *)param1, _t10 == NULL || as3_is_IFontContextComponent(_t10) ? (IFontContextComponent *)_t10 : (IFontContextComponent *)as3_cast_fail(any_obj(_t10), "IFontContextComponent")), UIComponent_get_moduleFactory(self));
+	if ((as3_is_IFontContextComponent((void *)param1) && as3_is((void *)(intptr_t)(!(param1 != NULL)), &UIComponent_class)) && (V_IFontContextComponent_get_fontContext((_t11 = (void *)param1, _t11 == NULL || as3_is_IFontContextComponent(_t11) ? (IFontContextComponent *)_t11 : (IFontContextComponent *)as3_cast_fail(any_obj(_t11), "IFontContextComponent"))) == NULL)) {
+		V_IFontContextComponent_set_fontContext((void *)(_t12 = (void *)param1, _t12 == NULL || as3_is_IFontContextComponent(_t12) ? (IFontContextComponent *)_t12 : (IFontContextComponent *)as3_cast_fail(any_obj(_t12), "IFontContextComponent")), UIComponent_get_moduleFactory(self));
 	}
 	if (as3_is_IUIComponent((void *)param1)) {
-		V_IUIComponent_parentChanged((_t11 = (void *)param1, _t11 == NULL || as3_is_IUIComponent(_t11) ? (IUIComponent *)_t11 : (IUIComponent *)as3_cast_fail(any_obj(_t11), "IUIComponent")), (DisplayObjectContainer *)self);
+		V_IUIComponent_parentChanged((_t13 = (void *)param1, _t13 == NULL || as3_is_IUIComponent(_t13) ? (IUIComponent *)_t13 : (IUIComponent *)as3_cast_fail(any_obj(_t13), "IUIComponent")), (DisplayObjectContainer *)self);
 	}
 	if (as3_is_ILayoutManagerClient((void *)param1)) {
-		V_ILayoutManagerClient_set_nestLevel((void *)(_t12 = (void *)param1, _t12 == NULL || as3_is_ILayoutManagerClient(_t12) ? (ILayoutManagerClient *)_t12 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t12), "ILayoutManagerClient")), (int32_t)(uint32_t)(((int64_t)(UIComponent_get_nestLevel(self)) + 1)));
+		V_ILayoutManagerClient_set_nestLevel((void *)(_t14 = (void *)param1, _t14 == NULL || as3_is_ILayoutManagerClient(_t14) ? (ILayoutManagerClient *)_t14 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t14), "ILayoutManagerClient")), (int32_t)(uint32_t)(((int64_t)(UIComponent_get_nestLevel(self)) + 1)));
 	} else if (as3_is_IUITextField((void *)param1)) {
-		V_IUITextField_set_nestLevel((void *)(_t13 = (void *)param1, _t13 == NULL || as3_is_IUITextField(_t13) ? (IUITextField *)_t13 : (IUITextField *)as3_cast_fail(any_obj(_t13), "IUITextField")), (int32_t)(uint32_t)(((int64_t)(UIComponent_get_nestLevel(self)) + 1)));
+		V_IUITextField_set_nestLevel((void *)(_t15 = (void *)param1, _t15 == NULL || as3_is_IUITextField(_t15) ? (IUITextField *)_t15 : (IUITextField *)as3_cast_fail(any_obj(_t15), "IUITextField")), (int32_t)(uint32_t)(((int64_t)(UIComponent_get_nestLevel(self)) + 1)));
 	}
 	if (as3_is((void *)param1, &InteractiveObject_class)) {
 		if (V_InteractiveObject_get_doubleClickEnabled(self)) {
@@ -3058,15 +3064,15 @@ void UIComponent_addingChild(UIComponent *self, DisplayObject *param1)
 		}
 	}
 	if (as3_is_IStyleClient((void *)param1)) {
-		V_IStyleClient_regenerateStyleCache((_t14 = (void *)param1, _t14 == NULL || as3_is_IStyleClient(_t14) ? (IStyleClient *)_t14 : (IStyleClient *)as3_cast_fail(any_obj(_t14), "IStyleClient")), true);
-	} else if (as3_is_IUITextField((void *)param1) && any_to_bool(V_IUITextField_get_inheritingStyles((_t15 = (void *)param1, _t15 == NULL || as3_is_IUITextField(_t15) ? (IUITextField *)_t15 : (IUITextField *)as3_cast_fail(any_obj(_t15), "IUITextField"))))) {
-		(StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), StyleProtoChain_initTextField((void *)(_t16 = (void *)param1, _t16 == NULL || as3_is_IUITextField(_t16) ? (IUITextField *)_t16 : (IUITextField *)as3_cast_fail(any_obj(_t16), "IUITextField")));
+		V_IStyleClient_regenerateStyleCache((_t16 = (void *)param1, _t16 == NULL || as3_is_IStyleClient(_t16) ? (IStyleClient *)_t16 : (IStyleClient *)as3_cast_fail(any_obj(_t16), "IStyleClient")), true);
+	} else if (as3_is_IUITextField((void *)param1) && any_to_bool(V_IUITextField_get_inheritingStyles((_t17 = (void *)param1, _t17 == NULL || as3_is_IUITextField(_t17) ? (IUITextField *)_t17 : (IUITextField *)as3_cast_fail(any_obj(_t17), "IUITextField"))))) {
+		(StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), StyleProtoChain_initTextField((void *)(_t18 = (void *)param1, _t18 == NULL || as3_is_IUITextField(_t18) ? (IUITextField *)_t18 : (IUITextField *)as3_cast_fail(any_obj(_t18), "IUITextField")));
 	}
 	if (as3_is_ISimpleStyleClient((void *)param1)) {
-		V_ISimpleStyleClient_styleChanged((_t17 = (void *)param1, _t17 == NULL || as3_is_ISimpleStyleClient(_t17) ? (ISimpleStyleClient *)_t17 : (ISimpleStyleClient *)as3_cast_fail(any_obj(_t17), "ISimpleStyleClient")), NULL);
+		V_ISimpleStyleClient_styleChanged((_t19 = (void *)param1, _t19 == NULL || as3_is_ISimpleStyleClient(_t19) ? (ISimpleStyleClient *)_t19 : (ISimpleStyleClient *)as3_cast_fail(any_obj(_t19), "ISimpleStyleClient")), NULL);
 	}
 	if (as3_is_IStyleClient((void *)param1)) {
-		V_IStyleClient_notifyStyleChangeInChildren((_t18 = (void *)param1, _t18 == NULL || as3_is_IStyleClient(_t18) ? (IStyleClient *)_t18 : (IStyleClient *)as3_cast_fail(any_obj(_t18), "IStyleClient")), NULL, true);
+		V_IStyleClient_notifyStyleChangeInChildren((_t20 = (void *)param1, _t20 == NULL || as3_is_IStyleClient(_t20) ? (IStyleClient *)_t20 : (IStyleClient *)as3_cast_fail(any_obj(_t20), "IStyleClient")), NULL, true);
 	}
 	if (as3_is((void *)param1, &UIComponent_class)) {
 		UIComponent_initThemeColor((UIComponent *)((UIComponent *)as3_cast((void *)param1, &UIComponent_class)));
@@ -3403,6 +3409,22 @@ void UIComponent_commitProperties(UIComponent *self)
 	UIComponent *_loc4_ = NULL;
 	int _s1;
 	const char *_t2;
+	UIComponent *_t3;
+	ColorShader *_t4;
+	UIComponent *_t5;
+	ColorDodgeShader *_t6;
+	UIComponent *_t7;
+	ColorBurnShader *_t8;
+	UIComponent *_t9;
+	ExclusionShader *_t10;
+	UIComponent *_t11;
+	HueShader *_t12;
+	UIComponent *_t13;
+	LuminosityShader *_t14;
+	UIComponent *_t15;
+	SaturationShader *_t16;
+	UIComponent *_t17;
+	SoftLightShader *_t18;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc2_ = NAN;
@@ -3411,13 +3433,13 @@ void UIComponent_commitProperties(UIComponent *self)
 	if (((FlexVersion_inited ? (void)0 : FlexVersion_static_init()), FlexVersion_get_compatibilityVersion()) < FlexVersion_VERSION_4_0) {
 		if (self->_scaleX != self->oldScaleX) {
 			_loc1_ = Math_abs(((Number)self->_scaleX / self->oldScaleX));
-			if (!(isnan(UIComponent_get_explicitMinWidth(self)))) {
+			if (!(isnan((Number)(UIComponent_get_explicitMinWidth(self))))) {
 				UIComponent_set_explicitMinWidth(self, (UIComponent_get_explicitMinWidth(self) * _loc1_));
 			}
-			if (!(isnan(UIComponent_get_explicitWidth(self)))) {
+			if (!(isnan((Number)(UIComponent_get_explicitWidth(self))))) {
 				UIComponent_set_explicitWidth(self, (UIComponent_get_explicitWidth(self) * _loc1_));
 			}
-			if (!(isnan(UIComponent_get_explicitMaxWidth(self)))) {
+			if (!(isnan((Number)(UIComponent_get_explicitMaxWidth(self))))) {
 				UIComponent_set_explicitMaxWidth(self, (UIComponent_get_explicitMaxWidth(self) * _loc1_));
 			}
 			self->_width *= _loc1_;
@@ -3425,13 +3447,13 @@ void UIComponent_commitProperties(UIComponent *self)
 		}
 		if (self->_scaleY != self->oldScaleY) {
 			_loc2_ = Math_abs(((Number)self->_scaleY / self->oldScaleY));
-			if (!(isnan(UIComponent_get_explicitMinHeight(self)))) {
+			if (!(isnan((Number)(UIComponent_get_explicitMinHeight(self))))) {
 				UIComponent_set_explicitMinHeight(self, (UIComponent_get_explicitMinHeight(self) * _loc2_));
 			}
-			if (!(isnan(UIComponent_get_explicitHeight(self)))) {
+			if (!(isnan((Number)(UIComponent_get_explicitHeight(self))))) {
 				UIComponent_set_explicitHeight(self, (UIComponent_get_explicitHeight(self) * _loc2_));
 			}
-			if (!(isnan(UIComponent_get_explicitMaxHeight(self)))) {
+			if (!(isnan((Number)(UIComponent_get_explicitMaxHeight(self))))) {
 				UIComponent_set_explicitMaxHeight(self, (UIComponent_get_explicitMaxHeight(self) * _loc2_));
 			}
 			self->_height *= _loc2_;
@@ -3477,28 +3499,28 @@ void UIComponent_commitProperties(UIComponent *self)
 			_s1 = as3_streq(_t2, "color") ? 0 : as3_streq(_t2, "colordodge") ? 1 : as3_streq(_t2, "colorburn") ? 2 : as3_streq(_t2, "exclusion") ? 3 : as3_streq(_t2, "hue") ? 4 : as3_streq(_t2, "luminosity") ? 5 : as3_streq(_t2, "saturation") ? 6 : as3_streq(_t2, "softlight") ? 7 : -1;
 			switch (_s1) {
 			case 0:
-				UIComponent_set_$blendShader(self, (Shader *)ColorShader_new());
+				_t3 = self, UIComponent_set_$blendShader(_t3, (Shader *)(_t4 = ColorShader_new()));
 				break;
 			case 1:
-				UIComponent_set_$blendShader(self, (Shader *)ColorDodgeShader_new());
+				_t5 = self, UIComponent_set_$blendShader(_t5, (Shader *)(_t6 = ColorDodgeShader_new()));
 				break;
 			case 2:
-				UIComponent_set_$blendShader(self, (Shader *)ColorBurnShader_new());
+				_t7 = self, UIComponent_set_$blendShader(_t7, (Shader *)(_t8 = ColorBurnShader_new()));
 				break;
 			case 3:
-				UIComponent_set_$blendShader(self, (Shader *)ExclusionShader_new());
+				_t9 = self, UIComponent_set_$blendShader(_t9, (Shader *)(_t10 = ExclusionShader_new()));
 				break;
 			case 4:
-				UIComponent_set_$blendShader(self, (Shader *)HueShader_new());
+				_t11 = self, UIComponent_set_$blendShader(_t11, (Shader *)(_t12 = HueShader_new()));
 				break;
 			case 5:
-				UIComponent_set_$blendShader(self, (Shader *)LuminosityShader_new());
+				_t13 = self, UIComponent_set_$blendShader(_t13, (Shader *)(_t14 = LuminosityShader_new()));
 				break;
 			case 6:
-				UIComponent_set_$blendShader(self, (Shader *)SaturationShader_new());
+				_t15 = self, UIComponent_set_$blendShader(_t15, (Shader *)(_t16 = SaturationShader_new()));
 				break;
 			case 7:
-				UIComponent_set_$blendShader(self, (Shader *)SoftLightShader_new());
+				_t17 = self, UIComponent_set_$blendShader(_t17, (Shader *)(_t18 = SoftLightShader_new()));
 				;
 			}
 		}
@@ -3537,7 +3559,7 @@ void UIComponent_validateSize(UIComponent *self, bool param1)
 bool UIComponent_canSkipMeasurement(UIComponent *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(UIComponent_get_explicitWidth(self))) && !(isnan(UIComponent_get_explicitHeight(self))));
+	return (!(isnan((Number)(UIComponent_get_explicitWidth(self)))) && !(isnan((Number)(UIComponent_get_explicitHeight(self)))));
 	return false;
 }
 
@@ -3548,6 +3570,10 @@ bool UIComponent_measureSizes(UIComponent *self)
 	Number _loc4_ = NAN;
 	Number _loc5_ = NAN;
 	bool _loc1_ = false;
+	UIComponent *_t1;
+	UIComponent *_t2;
+	UIComponent *_t3;
+	UIComponent *_t4;
 	AS3_SELF(self);
 	_loc2_ = NAN;
 	_loc3_ = NAN;
@@ -3576,16 +3602,16 @@ bool UIComponent_measureSizes(UIComponent *self)
 		}
 		V_UIComponent_measure(self);
 		self->invalidateSizeFlag = false;
-		if (!(isnan(UIComponent_get_explicitMinWidth(self))) && (UIComponent_get_measuredWidth(self) < UIComponent_get_explicitMinWidth(self))) {
+		if (!(isnan((Number)(UIComponent_get_explicitMinWidth(self)))) && (UIComponent_get_measuredWidth(self) < UIComponent_get_explicitMinWidth(self))) {
 			UIComponent_set_measuredWidth(self, UIComponent_get_explicitMinWidth(self));
 		}
-		if (!(isnan(UIComponent_get_explicitMaxWidth(self))) && (UIComponent_get_measuredWidth(self) > UIComponent_get_explicitMaxWidth(self))) {
+		if (!(isnan((Number)(UIComponent_get_explicitMaxWidth(self)))) && (UIComponent_get_measuredWidth(self) > UIComponent_get_explicitMaxWidth(self))) {
 			UIComponent_set_measuredWidth(self, UIComponent_get_explicitMaxWidth(self));
 		}
-		if (!(isnan(UIComponent_get_explicitMinHeight(self))) && (UIComponent_get_measuredHeight(self) < UIComponent_get_explicitMinHeight(self))) {
+		if (!(isnan((Number)(UIComponent_get_explicitMinHeight(self)))) && (UIComponent_get_measuredHeight(self) < UIComponent_get_explicitMinHeight(self))) {
 			UIComponent_set_measuredHeight(self, UIComponent_get_explicitMinHeight(self));
 		}
-		if (!(isnan(UIComponent_get_explicitMaxHeight(self))) && (UIComponent_get_measuredHeight(self) > UIComponent_get_explicitMaxHeight(self))) {
+		if (!(isnan((Number)(UIComponent_get_explicitMaxHeight(self)))) && (UIComponent_get_measuredHeight(self) > UIComponent_get_explicitMaxHeight(self))) {
 			UIComponent_set_measuredHeight(self, UIComponent_get_explicitMaxHeight(self));
 		}
 		if (((FlexVersion_inited ? (void)0 : FlexVersion_static_init()), FlexVersion_get_compatibilityVersion()) < FlexVersion_VERSION_4_0) {
@@ -3600,29 +3626,29 @@ bool UIComponent_measureSizes(UIComponent *self)
 		}
 	}
 	UIComponent_adjustSizesForScaleChanges((UIComponent *)self);
-	if (isnan(self->oldMinWidth)) {
-		self->oldMinWidth = (!(isnan(UIComponent_get_explicitMinWidth(self))) ? UIComponent_get_explicitMinWidth(self) : UIComponent_get_measuredMinWidth(self));
-		self->oldMinHeight = (!(isnan(UIComponent_get_explicitMinHeight(self))) ? UIComponent_get_explicitMinHeight(self) : UIComponent_get_measuredMinHeight(self));
-		self->oldExplicitWidth = (!(isnan(UIComponent_get_explicitWidth(self))) ? UIComponent_get_explicitWidth(self) : UIComponent_get_measuredWidth(self));
-		self->oldExplicitHeight = (!(isnan(UIComponent_get_explicitHeight(self))) ? UIComponent_get_explicitHeight(self) : UIComponent_get_measuredHeight(self));
+	if (isnan((Number)self->oldMinWidth)) {
+		_t1 = self, AS3_NN(UIComponent *, _t1)->oldMinWidth = (!(isnan((Number)(UIComponent_get_explicitMinWidth(self)))) ? UIComponent_get_explicitMinWidth(self) : UIComponent_get_measuredMinWidth(self));
+		_t2 = self, AS3_NN(UIComponent *, _t2)->oldMinHeight = (!(isnan((Number)(UIComponent_get_explicitMinHeight(self)))) ? UIComponent_get_explicitMinHeight(self) : UIComponent_get_measuredMinHeight(self));
+		_t3 = self, AS3_NN(UIComponent *, _t3)->oldExplicitWidth = (!(isnan((Number)(UIComponent_get_explicitWidth(self)))) ? UIComponent_get_explicitWidth(self) : UIComponent_get_measuredWidth(self));
+		_t4 = self, AS3_NN(UIComponent *, _t4)->oldExplicitHeight = (!(isnan((Number)(UIComponent_get_explicitHeight(self)))) ? UIComponent_get_explicitHeight(self) : UIComponent_get_measuredHeight(self));
 		_loc1_ = true;
 	} else {
-		_loc3_ = (!(isnan(UIComponent_get_explicitMinWidth(self))) ? UIComponent_get_explicitMinWidth(self) : UIComponent_get_measuredMinWidth(self));
+		_loc3_ = (!(isnan((Number)(UIComponent_get_explicitMinWidth(self)))) ? UIComponent_get_explicitMinWidth(self) : UIComponent_get_measuredMinWidth(self));
 		if (_loc3_ != self->oldMinWidth) {
 			self->oldMinWidth = _loc3_;
 			_loc1_ = true;
 		}
-		_loc3_ = (!(isnan(UIComponent_get_explicitMinHeight(self))) ? UIComponent_get_explicitMinHeight(self) : UIComponent_get_measuredMinHeight(self));
+		_loc3_ = (!(isnan((Number)(UIComponent_get_explicitMinHeight(self)))) ? UIComponent_get_explicitMinHeight(self) : UIComponent_get_measuredMinHeight(self));
 		if (_loc3_ != self->oldMinHeight) {
 			self->oldMinHeight = _loc3_;
 			_loc1_ = true;
 		}
-		_loc3_ = (!(isnan(UIComponent_get_explicitWidth(self))) ? UIComponent_get_explicitWidth(self) : UIComponent_get_measuredWidth(self));
+		_loc3_ = (!(isnan((Number)(UIComponent_get_explicitWidth(self)))) ? UIComponent_get_explicitWidth(self) : UIComponent_get_measuredWidth(self));
 		if (_loc3_ != self->oldExplicitWidth) {
 			self->oldExplicitWidth = _loc3_;
 			_loc1_ = true;
 		}
-		_loc3_ = (!(isnan(UIComponent_get_explicitHeight(self))) ? UIComponent_get_explicitHeight(self) : UIComponent_get_measuredHeight(self));
+		_loc3_ = (!(isnan((Number)(UIComponent_get_explicitHeight(self)))) ? UIComponent_get_explicitHeight(self) : UIComponent_get_measuredHeight(self));
 		if (_loc3_ != self->oldExplicitHeight) {
 			self->oldExplicitHeight = _loc3_;
 			_loc1_ = true;
@@ -3656,7 +3682,7 @@ void UIComponent_adjustSizesForScaleChanges(UIComponent *self)
 			if (as3_truthy(UIComponent_get_explicitMinWidth(self))) {
 				UIComponent_set_explicitMinWidth(self, (UIComponent_get_explicitMinWidth(self) * _loc3_));
 			}
-			if (!(isnan(UIComponent_get_explicitWidth(self)))) {
+			if (!(isnan((Number)(UIComponent_get_explicitWidth(self))))) {
 				UIComponent_set_explicitWidth(self, (UIComponent_get_explicitWidth(self) * _loc3_));
 			}
 			if (as3_truthy(UIComponent_get_explicitMaxWidth(self))) {
@@ -3685,14 +3711,14 @@ void UIComponent_adjustSizesForScaleChanges(UIComponent *self)
 Number UIComponent_getExplicitOrMeasuredWidth(UIComponent *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(UIComponent_get_explicitWidth(self))) ? UIComponent_get_explicitWidth(self) : UIComponent_get_measuredWidth(self));
+	return (!(isnan((Number)(UIComponent_get_explicitWidth(self)))) ? UIComponent_get_explicitWidth(self) : UIComponent_get_measuredWidth(self));
 	return NAN;
 }
 
 Number UIComponent_getExplicitOrMeasuredHeight(UIComponent *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(UIComponent_get_explicitHeight(self))) ? UIComponent_get_explicitHeight(self) : UIComponent_get_measuredHeight(self));
+	return (!(isnan((Number)(UIComponent_get_explicitHeight(self)))) ? UIComponent_get_explicitHeight(self) : UIComponent_get_measuredHeight(self));
 	return NAN;
 }
 
@@ -3725,7 +3751,7 @@ void UIComponent_setUnscaledWidth(UIComponent *self, Number param1)
 	if (self->_explicitWidth == _loc2_) {
 		return;
 	}
-	if (!(isnan(_loc2_))) {
+	if (!(isnan((Number)_loc2_))) {
 		self->_percentWidth = NAN;
 	}
 	self->_explicitWidth = _loc2_;
@@ -3762,7 +3788,7 @@ void UIComponent_setUnscaledHeight(UIComponent *self, Number param1)
 	if (self->_explicitHeight == _loc2_) {
 		return;
 	}
-	if (!(isnan(_loc2_))) {
+	if (!(isnan((Number)_loc2_))) {
 		self->_percentHeight = NAN;
 	}
 	self->_explicitHeight = _loc2_;
@@ -3787,6 +3813,7 @@ TextLineMetrics *UIComponent_measureHTMLText(UIComponent *self, const char *para
 void UIComponent_validateMatrix(UIComponent *self)
 {
 	PerspectiveProjection *_loc1_ = NULL;
+	PerspectiveProjection *_t1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if ((self->_layoutFeatures != NULL) && (AS3_NN(AdvancedLayoutFeatures *, self->_layoutFeatures)->updatePending == true)) {
@@ -3795,7 +3822,7 @@ void UIComponent_validateMatrix(UIComponent *self)
 	if (self->_maintainProjectionCenter) {
 		_loc1_ = V_Transform_get_perspectiveProjection(DisplayObject_get_transform((DisplayObject *)self));
 		if (_loc1_ != NULL) {
-			AS3_STORE_FIELD(Point *, AS3_NN(PerspectiveProjection *, _loc1_), AS3_NN(PerspectiveProjection *, _loc1_)->projectionCenter, Point_alloc(((Number)(UIComponent_get_unscaledWidth(self)) / 2), ((Number)(UIComponent_get_unscaledHeight(self)) / 2)));
+			_t1 = _loc1_, AS3_STORE_FIELD(Point *, AS3_NN(PerspectiveProjection *, _t1), AS3_NN(PerspectiveProjection *, _t1)->projectionCenter, Point_alloc(((Number)(UIComponent_get_unscaledWidth(self)) / 2), ((Number)(UIComponent_get_unscaledHeight(self)) / 2)));
 		}
 	}
 }
@@ -3988,7 +4015,7 @@ void UIComponent_drawRoundRect(UIComponent *self, Number param1, Number param2, 
 	if (!any_strict_eq(param6, any_obj(NULL))) {
 		if (as3_is(any_to_inst(param6), &As3List_class)) {
 			if (as3_is(any_to_inst(param7), &As3List_class)) {
-				_loc14_ = ((As3List *)any_to_obj(param7));
+				_loc14_ = (As3List *)as3_as(any_to_inst(param7), &As3List_class);
 			} else {
 				_loc14_ = LIST(param7, param7);
 			}
@@ -4009,9 +4036,9 @@ void UIComponent_drawRoundRect(UIComponent *self, Number param1, Number param2, 
 				}
 			}
 			if (as3_streq(param9, GradientType_RADIAL)) {
-				Graphics_beginGradientFill((Graphics *)_loc12_, GradientType_RADIAL, ((As3List *)any_to_obj(param6)), _loc14_, param10, _loc15_, "pad", "rgb", 0);
+				Graphics_beginGradientFill((Graphics *)_loc12_, GradientType_RADIAL, (As3List *)as3_as(any_to_inst(param6), &As3List_class), _loc14_, param10, _loc15_, "pad", "rgb", 0);
 			} else {
-				Graphics_beginGradientFill((Graphics *)_loc12_, GradientType_LINEAR, ((As3List *)any_to_obj(param6)), _loc14_, param10, _loc15_, "pad", "rgb", 0);
+				Graphics_beginGradientFill((Graphics *)_loc12_, GradientType_LINEAR, (As3List *)as3_as(any_to_inst(param6), &As3List_class), _loc14_, param10, _loc15_, "pad", "rgb", 0);
 			}
 		} else {
 			_t4 = AS3_UINT(any_to_num(param6)), Graphics_beginFill((Graphics *)_loc12_, _t4, any_to_num(param7));
@@ -4299,7 +4326,7 @@ void UIComponent_adjustFocusRect(UIComponent *self, DisplayObject *param1)
 		_loc2_ = V_DisplayObject_get_width(param1);
 		_loc3_ = V_DisplayObject_get_height(param1);
 	}
-	if (isnan(_loc2_) || isnan(_loc3_)) {
+	if (isnan((Number)_loc2_) || isnan((Number)_loc3_)) {
 		return;
 	}
 	_loc4_ = UIComponent_get_focusManager(self);
@@ -4428,11 +4455,12 @@ uint32_t UIComponent_mapKeycodeForLayoutDirection(UIComponent *self, KeyboardEve
 
 void UIComponent_setCurrentState(UIComponent *self, const char *param1, bool param2)
 {
+	UIComponent *_t1;
 	AS3_SELF(self);
 	param1 = (UIComponent_isBaseState((UIComponent *)self, param1) ? UIComponent_getDefaultState((UIComponent *)self) : param1);
 	if (!as3_streq(param1, UIComponent_get_currentState(self)) && !((UIComponent_isBaseState((UIComponent *)self, param1) && UIComponent_isBaseState((UIComponent *)self, UIComponent_get_currentState(self))))) {
 		AS3_STORE_FIELD(const char *, self, self->requestedCurrentState, param1);
-		self->playStateTransition = ((as3_is_IStateClient2((void *)self) && UIComponent_isBaseState((UIComponent *)self, UIComponent_get_currentState(self))) ? false : param2);
+		_t1 = self, AS3_NN(UIComponent *, _t1)->playStateTransition = ((as3_is_IStateClient2((void *)self) && UIComponent_isBaseState((UIComponent *)self, UIComponent_get_currentState(self))) ? false : param2);
 		if (UIComponent_get_initialized(self)) {
 			UIComponent_commitCurrentState((UIComponent *)self);
 		} else {
@@ -4472,7 +4500,9 @@ void UIComponent_commitCurrentState(UIComponent *self)
 	const char *_loc4_ = NULL;
 	State *_loc5_ = NULL;
 	Number _t1;
-	Number _t2;
+	void *_t2;
+	Number _t3;
+	Number _t4;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc6_ = NAN;
@@ -4526,8 +4556,8 @@ void UIComponent_commitCurrentState(UIComponent *self)
 		AS3_STORE_FIELD(const char *, self, self->transitionToState, self->_currentState);
 		V_IEventDispatcher_addEventListener(AS3_NN(Transition *, _loc1_)->effect, EffectEvent_EFFECT_END, any_fn(self, (void *)UIComponent_transition_effectEndHandler), false, 0, false);
 		V_IEffect_play(AS3_NN(Transition *, _loc1_)->effect, NULL, false);
-		if (!(isnan(_loc6_)) && (V_IEffect_get_duration(AS3_NN(Transition *, _loc1_)->effect) != 0)) {
-			V_IEffect_set_playheadTime(AS3_NN(Transition *, _loc1_)->effect, (_t2 = ((1 - _loc6_)), (_t2 * UIComponent_getTotalDuration((UIComponent *)self, AS3_NN(Transition *, _loc1_)->effect))));
+		if (!(isnan((Number)_loc6_)) && (V_IEffect_get_duration(AS3_NN(Transition *, _loc1_)->effect) != 0)) {
+			_t2 = AS3_NN(Transition *, _loc1_)->effect, V_IEffect_set_playheadTime(_t2, (_t4 = (_t3 = ((1 - _loc6_)), (_t3 * UIComponent_getTotalDuration((UIComponent *)self, AS3_NN(Transition *, _loc1_)->effect)))));
 		}
 	}
 }
@@ -4845,12 +4875,13 @@ Any UIComponent_getStyle(UIComponent *self, const char *param1)
 
 void UIComponent_setStyle(UIComponent *self, const char *param1, Any param2)
 {
+	UIComponent *_t1;
 	AS3_SELF(self);
 	if (UIComponent_get_moduleFactory(self) != NULL) {
 		(StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), StyleProtoChain_setStyle((void *)self, param1, param2);
 	} else {
 		if (!(any_to_bool(self->deferredSetStyles))) {
-			AS3_STORE_WB_ANY(self->deferredSetStyles, any_obj(Dict_new()));
+			_t1 = self, AS3_STORE_WB_ANY(AS3_NN(UIComponent *, _t1)->deferredSetStyles, any_obj(Dict_new()));
 		}
 		dyn_index_set_in(&UIComponent_class, self->deferredSetStyles, any_str(param1), param2);
 	}
@@ -4976,11 +5007,11 @@ bool UIComponent_initThemeColor(UIComponent *self)
 			}
 		}
 	}
-	if (((!any_strict_eq(_loc2_, any_obj(NULL)) && V_IStyleManager_isValidStyleValue(UIComponent_get_styleManager(self), _loc2_)) && isnan(_loc3_)) && isnan(_loc4_)) {
+	if (((!any_strict_eq(_loc2_, any_obj(NULL)) && V_IStyleManager_isValidStyleValue(UIComponent_get_styleManager(self), _loc2_)) && isnan((Number)_loc3_)) && isnan((Number)_loc4_)) {
 		UIComponent_setThemeColor((UIComponent *)self, _loc2_);
 		return true;
 	}
-	return (((!any_strict_eq(_loc2_, any_obj(NULL)) && V_IStyleManager_isValidStyleValue(UIComponent_get_styleManager(self), _loc2_)) && !(isnan(_loc3_))) && !(isnan(_loc4_)));
+	return (((!any_strict_eq(_loc2_, any_obj(NULL)) && V_IStyleManager_isValidStyleValue(UIComponent_get_styleManager(self), _loc2_)) && !(isnan((Number)_loc3_))) && !(isnan((Number)_loc4_)));
 	return false;
 }
 
@@ -4996,7 +5027,7 @@ void UIComponent_setThemeColor(UIComponent *self, Any param1)
 	} else {
 		_loc2_ = any_to_num(param1);
 	}
-	if (isnan(_loc2_)) {
+	if (isnan((Number)_loc2_)) {
 		_loc2_ = (Number)(V_IStyleManager_getColorName(UIComponent_get_styleManager(self), param1));
 	}
 	_loc3_ = (Number)(ColorUtil_adjustBrightness2(AS3_UINT(_loc2_), 50));
@@ -5011,6 +5042,7 @@ UITextFormat *UIComponent_determineTextFormatFromStyles(UIComponent *self)
 	const char *_loc3_ = NULL;
 	UITextFormat *_loc1_ = NULL;
 	void *_t1;
+	UITextFormat *_t2;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NULL;
@@ -5042,7 +5074,7 @@ UITextFormat *UIComponent_determineTextFormatFromStyles(UIComponent *self)
 		AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->gridFitType, any_coerce_str(dyn_get_site(&_dx64, &UIComponent_class, self->_inheritingStyles, "fontGridFitType")));
 		AS3_NN(UITextFormat *, _loc1_)->sharpness = any_to_num(dyn_get_site(&_dx65, &UIComponent_class, self->_inheritingStyles, "fontSharpness"));
 		AS3_NN(UITextFormat *, _loc1_)->thickness = any_to_num(dyn_get_site(&_dx66, &UIComponent_class, self->_inheritingStyles, "fontThickness"));
-		AS3_NN(UITextFormat *, _loc1_)->useFTE = (as3_streq(UIComponent_getTextFieldClassName((UIComponent *)self), "mx.core::UIFTETextField") || as3_streq(UIComponent_getTextInputClassName((UIComponent *)self), "mx.controls::MXFTETextInput"));
+		_t2 = _loc1_, AS3_NN(UITextFormat *, _t2)->useFTE = (as3_streq(UIComponent_getTextFieldClassName((UIComponent *)self), "mx.core::UIFTETextField") || as3_streq(UIComponent_getTextInputClassName((UIComponent *)self), "mx.controls::MXFTETextInput"));
 		if (AS3_NN(UITextFormat *, _loc1_)->useFTE) {
 			AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->direction, any_coerce_str(dyn_get_site(&_dx67, &UIComponent_class, self->_inheritingStyles, "direction")));
 			AS3_STORE_FIELD(const char *, AS3_NN(UITextFormat *, _loc1_), AS3_NN(UITextFormat *, _loc1_)->locale, any_coerce_str(dyn_get_site(&_dx68, &UIComponent_class, self->_inheritingStyles, "locale")));
@@ -5081,10 +5113,11 @@ void UIComponent_registerEffects(UIComponent *self, As3List *param1)
 
 void UIComponent_addOverlay(UIComponent *self, uint32_t param1, RoundedRectangle *param2)
 {
+	UIComponent *_t1;
 	AS3_SELF(self);
 	if (!(self->effectOverlay != NULL)) {
 		self->effectOverlayColor = param1;
-		AS3_STORE_FIELD(UIComponent *, self, self->effectOverlay, UIComponent_new());
+		_t1 = self, AS3_STORE_FIELD(UIComponent *, AS3_NN(UIComponent *, _t1), AS3_NN(UIComponent *, _t1)->effectOverlay, UIComponent_new());
 		AS3_STORE_WB(const char *, AS3_NN(UIComponent *, self->effectOverlay)->name, "overlay");
 		UIComponent_set_$visible(self->effectOverlay, true);
 		UIComponent_fillOverlay((UIComponent *)self, self->effectOverlay, param1, param2);
@@ -5653,20 +5686,30 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 	ValidationResult *_loc4_ = NULL;
 	int32_t _loc5_ = 0;
 	int32_t _loc2_ = 0;
+	UIComponent *_t1;
+	UIComponent *_t2;
+	UIComponent *_t3;
+	const char *_t4;
+	UIComponent *_t5;
+	const char *_t6;
+	UIComponent *_t7;
+	const char *_t8;
+	UIComponent *_t9;
+	const char *_t10;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc4_ = NULL;
 	_loc5_ = 0;
 	if (self->errorObjectArray == NULL) {
-		AS3_STORE_FIELD(As3List *, self, self->errorObjectArray, List_new());
-		AS3_STORE_FIELD(As3List *, self, self->errorArray, List_new());
+		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(UIComponent *, _t1), AS3_NN(UIComponent *, _t1)->errorObjectArray, List_new());
+		_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(UIComponent *, _t2), AS3_NN(UIComponent *, _t2)->errorArray, List_new());
 	}
 	_loc2_ = List_indexOf(AS3_NN(As3List *, self->errorObjectArray), AS3_NN(ValidationResultEvent *, param1)->target);
 	if (as3_streq(AS3_NN(ValidationResultEvent *, param1)->type, ValidationResultEvent_VALID)) {
 		if (_loc2_ != (-1)) {
 			List_spliceDrop(AS3_NN(As3List *, self->errorObjectArray), _loc2_, 1, NULL);
 			List_spliceDrop(AS3_NN(As3List *, self->errorArray), _loc2_, 1, NULL);
-			UIComponent_set_errorString(self, List_join(AS3_NN(As3List *, self->errorArray), "\n"));
+			_t3 = self, UIComponent_set_errorString(_t3, (_t4 = List_join(AS3_NN(As3List *, self->errorArray), "\n")));
 			if ((int64_t)(AS3_NN(As3List *, self->errorArray)->length) == (int64_t)0) {
 				V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_VALID, false, false));
 			}
@@ -5682,7 +5725,7 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 					} else if (_loc2_ != (-1)) {
 						List_spliceDrop(AS3_NN(As3List *, self->errorObjectArray), _loc2_, 1, NULL);
 						List_spliceDrop(AS3_NN(As3List *, self->errorArray), _loc2_, 1, NULL);
-						UIComponent_set_errorString(self, List_join(AS3_NN(As3List *, self->errorArray), "\n"));
+						_t5 = self, UIComponent_set_errorString(_t5, (_t6 = List_join(AS3_NN(As3List *, self->errorArray), "\n")));
 						if ((int64_t)(AS3_NN(As3List *, self->errorArray)->length) == (int64_t)0) {
 							V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_VALID, false, false));
 						}
@@ -5696,12 +5739,12 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 		}
 		if (as3_str_truthy(_loc3_) && (_loc2_ != (-1))) {
 			List_set(self->errorArray, _loc2_, any_str(_loc3_));
-			UIComponent_set_errorString(self, List_join(AS3_NN(As3List *, self->errorArray), "\n"));
+			_t7 = self, UIComponent_set_errorString(_t7, (_t8 = List_join(AS3_NN(As3List *, self->errorArray), "\n")));
 			V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_INVALID, false, false));
 		} else if (as3_str_truthy(_loc3_) && (_loc2_ == (-1))) {
 			List_push(AS3_NN(As3List *, self->errorObjectArray), AS3_NN(ValidationResultEvent *, param1)->target);
 			List_push(AS3_NN(As3List *, self->errorArray), any_str(_loc3_));
-			UIComponent_set_errorString(self, List_join(AS3_NN(As3List *, self->errorArray), "\n"));
+			_t9 = self, UIComponent_set_errorString(_t9, (_t10 = List_join(AS3_NN(As3List *, self->errorArray), "\n")));
 			V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_INVALID, false, false));
 		}
 	}
@@ -5783,6 +5826,7 @@ Any UIComponent_createInFontContext(UIComponent *self, const void *param1)
 	void *_loc8_ = NULL;
 	Any _loc9_ = ANY_NULL;
 	const char *_t1;
+	UIComponent *_t2;
 	AS3_SELF(self);
 	self->hasFontContextBeenSaved = true;
 	_loc2_ = (_t1 = any_coerce_str(UIComponent_getStyle((UIComponent *)self, "fontFamily")), StringUtil_trimArrayElements(_t1, ","));
@@ -5797,7 +5841,7 @@ Any UIComponent_createInFontContext(UIComponent *self, const void *param1)
 			param1 = any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)(ApplicationDomain_get_currentDomain()), _loc7_));
 		}
 	}
-	AS3_STORE_FIELD(void *, self, self->oldEmbeddedFontContext, UIComponent_getFontContext((UIComponent *)self, _loc2_, _loc5_, _loc6_, any_bool(as3_streq(_loc7_, "mx.core::UIFTETextField"))));
+	_t2 = self, AS3_STORE_FIELD(void *, AS3_NN(UIComponent *, _t2), AS3_NN(UIComponent *, _t2)->oldEmbeddedFontContext, UIComponent_getFontContext((UIComponent *)self, _loc2_, _loc5_, _loc6_, any_bool(as3_streq(_loc7_, "mx.core::UIFTETextField"))));
 	_loc8_ = ((self->oldEmbeddedFontContext != NULL) ? self->oldEmbeddedFontContext : UIComponent_get_moduleFactory(self));
 	_loc9_ = UIComponent_createInModuleContext((UIComponent *)self, _loc8_, _loc7_);
 	if (any_is_null(_loc9_)) {
@@ -6175,10 +6219,12 @@ void UIComponent_set_postLayoutTransformOffsets(UIComponent *self, TransformOffs
 
 void UIComponent_set_maintainProjectionCenter(UIComponent *self, bool param1)
 {
+	Transform *_t1;
+	PerspectiveProjection *_t2;
 	AS3_SELF(self);
 	self->_maintainProjectionCenter = param1;
 	if (param1 && (V_Transform_get_perspectiveProjection(DisplayObject_get_transform((DisplayObject *)self)) == NULL)) {
-		V_Transform_set_perspectiveProjection(DisplayObject_get_transform((DisplayObject *)self), PerspectiveProjection_new());
+		_t1 = DisplayObject_get_transform((DisplayObject *)self), V_Transform_set_perspectiveProjection(_t1, (_t2 = PerspectiveProjection_new()));
 	}
 	V_UIComponent_invalidateDisplayList(self);
 }
@@ -6260,7 +6306,7 @@ void UIComponent_transformAround(UIComponent *self, Vector3D *param1, Vector3D *
 		self->_includeInLayout = false;
 	}
 	if (self->_layoutFeatures == NULL) {
-		_loc10_ = (((((((param2 != NULL) && ((((!(isnan(AS3_NN(Vector3D *, param2)->x)) && (AS3_NN(Vector3D *, param2)->x != 1)) || (!(isnan(AS3_NN(Vector3D *, param2)->y)) && (AS3_NN(Vector3D *, param2)->y != 1))) || (!(isnan(AS3_NN(Vector3D *, param2)->z)) && (AS3_NN(Vector3D *, param2)->z != 1))))) || ((param3 != NULL) && ((((!(isnan(AS3_NN(Vector3D *, param3)->x)) && (AS3_NN(Vector3D *, param3)->x != 0)) || (!(isnan(AS3_NN(Vector3D *, param3)->y)) && (AS3_NN(Vector3D *, param3)->y != 0))) || (!(isnan(AS3_NN(Vector3D *, param3)->z)) && (AS3_NN(Vector3D *, param3)->z != 0)))))) || (((param4 != NULL) && (AS3_NN(Vector3D *, param4)->z != 0)) && !(isnan(AS3_NN(Vector3D *, param4)->z)))) || (param5 != NULL)) || (param6 != NULL)) || ((param7 != NULL) && (((((param4 == NULL) || (AS3_NN(Vector3D *, param7)->x != AS3_NN(Vector3D *, param4)->x)) || (AS3_NN(Vector3D *, param7)->y != AS3_NN(Vector3D *, param4)->y)) || (AS3_NN(Vector3D *, param7)->z != AS3_NN(Vector3D *, param4)->z)))));
+		_loc10_ = (((((((param2 != NULL) && ((((!(isnan((Number)(AS3_NN(Vector3D *, param2)->x))) && (AS3_NN(Vector3D *, param2)->x != 1)) || (!(isnan((Number)(AS3_NN(Vector3D *, param2)->y))) && (AS3_NN(Vector3D *, param2)->y != 1))) || (!(isnan((Number)(AS3_NN(Vector3D *, param2)->z))) && (AS3_NN(Vector3D *, param2)->z != 1))))) || ((param3 != NULL) && ((((!(isnan((Number)(AS3_NN(Vector3D *, param3)->x))) && (AS3_NN(Vector3D *, param3)->x != 0)) || (!(isnan((Number)(AS3_NN(Vector3D *, param3)->y))) && (AS3_NN(Vector3D *, param3)->y != 0))) || (!(isnan((Number)(AS3_NN(Vector3D *, param3)->z))) && (AS3_NN(Vector3D *, param3)->z != 0)))))) || (((param4 != NULL) && (AS3_NN(Vector3D *, param4)->z != 0)) && !(isnan((Number)(AS3_NN(Vector3D *, param4)->z))))) || (param5 != NULL)) || (param6 != NULL)) || ((param7 != NULL) && (((((param4 == NULL) || (AS3_NN(Vector3D *, param7)->x != AS3_NN(Vector3D *, param4)->x)) || (AS3_NN(Vector3D *, param7)->y != AS3_NN(Vector3D *, param4)->y)) || (AS3_NN(Vector3D *, param7)->z != AS3_NN(Vector3D *, param4)->z)))));
 		if (_loc10_) {
 			UIComponent_initAdvancedLayoutFeatures((UIComponent *)self);
 		}
@@ -6290,7 +6336,7 @@ void UIComponent_transformAround(UIComponent *self, Vector3D *param1, Vector3D *
 			UIComponent_xformPt->y = AS3_NN(Vector3D *, param1)->y;
 			_loc14_ = Matrix_transformPoint((Matrix *)(V_Transform_get_matrix(V_DisplayObject_get_transform(self))), (const Point *)UIComponent_xformPt);
 		}
-		if ((param3 != NULL) && !(isnan(AS3_NN(Vector3D *, param3)->z))) {
+		if ((param3 != NULL) && !(isnan((Number)(AS3_NN(Vector3D *, param3)->z)))) {
 			V_DisplayObject_set_rotation(self, AS3_NN(Vector3D *, param3)->z);
 		}
 		if (param2 != NULL) {
@@ -6594,8 +6640,8 @@ void UIComponent_static_init(void)
 		return;
 	UIComponent_inited = true;
 	FlexSprite_static_init();
-	UIComponent_fakeMouseX = QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("_mouseX"));
-	UIComponent_fakeMouseY = QName_new(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("_mouseY"));
+	UIComponent_fakeMouseX = QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("_mouseX")));
+	UIComponent_fakeMouseY = QName_new(LIST(any_str("http://www.adobe.com/2006/flex/mx/internal"), any_str("_mouseY")));
 }
 
 static const char *UIComponent__IFlexDisplayObject_get_name(void *self)

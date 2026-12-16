@@ -59,31 +59,35 @@ WorldMap *WorldMap_new(void)
 
 void WorldMap_ctor(WorldMap *self)
 {
-	const char *_t1;
+	WorldMap *_t1;
 	const char *_t2;
-	const char *_t3;
+	WorldMap *_t3;
 	const char *_t4;
+	WorldMap *_t5;
+	const char *_t6;
+	WorldMap *_t7;
+	const char *_t8;
 	AS3_STORE_FIELD(const void *, self, self->WorldMapSkyTxt, &WorldMap_WorldMapSkyTxt_class);
 	AS3_STORE_FIELD(const void *, self, self->WorldMapBgTxt, &WorldMap_WorldMapBgTxt_class);
 	AS3_STORE_FIELD(const void *, self, self->WorldMapFgTxt, &WorldMap_WorldMapFgTxt_class);
 	AS3_STORE_FIELD(const void *, self, self->WorldMapSpTxt, &WorldMap_WorldMapSpTxt_class);
 	/* super() */ (void)0;
-	AS3_STORE_FIELD(FlxTilemap *, self, self->skymap, FlxTilemap_new());
+	_t1 = self, AS3_STORE_FIELD(FlxTilemap *, AS3_NN(WorldMap *, _t1), AS3_NN(WorldMap *, _t1)->skymap, FlxTilemap_new());
 	AS3_NN(FlxTilemap *, self->skymap)->collideIndex = (uint32_t)(((int64_t)WorldMap_FG_OFFSET + 1));
 	AS3_NN(FlxTilemap *, self->skymap)->startingIndex = 1;
-	_t1 = any_coerce_str(as3_newv(self->WorldMapSkyTxt, 0, NULL)), FlxTilemap_loadMap((FlxTilemap *)self->skymap, _t1, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TileSheet_)), AS3_UINT(WorldMap_TILE_SIZE), AS3_UINT(WorldMap_TILE_SIZE), "sky");
-	AS3_STORE_FIELD(FlxTilemap *, self, self->bgmap, FlxTilemap_new());
+	_t2 = any_coerce_str(as3_newv(self->WorldMapSkyTxt, 0, NULL)), FlxTilemap_loadMap((FlxTilemap *)self->skymap, _t2, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TileSheet_)), AS3_UINT(WorldMap_TILE_SIZE), AS3_UINT(WorldMap_TILE_SIZE), "sky");
+	_t3 = self, AS3_STORE_FIELD(FlxTilemap *, AS3_NN(WorldMap *, _t3), AS3_NN(WorldMap *, _t3)->bgmap, FlxTilemap_new());
 	AS3_NN(FlxTilemap *, self->bgmap)->collideIndex = (uint32_t)(((int64_t)WorldMap_FG_OFFSET + 1));
 	AS3_NN(FlxTilemap *, self->bgmap)->startingIndex = 1;
-	_t2 = any_coerce_str(as3_newv(self->WorldMapBgTxt, 0, NULL)), FlxTilemap_loadMap((FlxTilemap *)self->bgmap, _t2, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TileSheet_)), AS3_UINT(WorldMap_TILE_SIZE), AS3_UINT(WorldMap_TILE_SIZE), "bg");
-	AS3_STORE_FIELD(FlxTilemap *, self, self->fgmap, FlxTilemap_new());
+	_t4 = any_coerce_str(as3_newv(self->WorldMapBgTxt, 0, NULL)), FlxTilemap_loadMap((FlxTilemap *)self->bgmap, _t4, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TileSheet_)), AS3_UINT(WorldMap_TILE_SIZE), AS3_UINT(WorldMap_TILE_SIZE), "bg");
+	_t5 = self, AS3_STORE_FIELD(FlxTilemap *, AS3_NN(WorldMap *, _t5), AS3_NN(WorldMap *, _t5)->fgmap, FlxTilemap_new());
 	AS3_NN(FlxTilemap *, self->fgmap)->collideIndex = (uint32_t)(((int64_t)WorldMap_FG_OFFSET + 1));
 	AS3_NN(FlxTilemap *, self->fgmap)->startingIndex = 1;
-	_t3 = any_coerce_str(as3_newv(self->WorldMapFgTxt, 0, NULL)), FlxTilemap_loadMap((FlxTilemap *)self->fgmap, _t3, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TileSheet_)), AS3_UINT(WorldMap_TILE_SIZE), AS3_UINT(WorldMap_TILE_SIZE), "fg");
-	AS3_STORE_FIELD(FlxTilemap *, self, self->spmap, FlxTilemap_new());
+	_t6 = any_coerce_str(as3_newv(self->WorldMapFgTxt, 0, NULL)), FlxTilemap_loadMap((FlxTilemap *)self->fgmap, _t6, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TileSheet_)), AS3_UINT(WorldMap_TILE_SIZE), AS3_UINT(WorldMap_TILE_SIZE), "fg");
+	_t7 = self, AS3_STORE_FIELD(FlxTilemap *, AS3_NN(WorldMap *, _t7), AS3_NN(WorldMap *, _t7)->spmap, FlxTilemap_new());
 	AS3_NN(FlxTilemap *, self->spmap)->collideIndex = (uint32_t)(((int64_t)WorldMap_FG_OFFSET + 1));
 	AS3_NN(FlxTilemap *, self->spmap)->startingIndex = 1;
-	_t4 = any_coerce_str(as3_newv(self->WorldMapSpTxt, 0, NULL)), FlxTilemap_loadMap((FlxTilemap *)self->spmap, _t4, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TileSheet_)), AS3_UINT(WorldMap_TILE_SIZE), AS3_UINT(WorldMap_TILE_SIZE), "sp");
+	_t8 = any_coerce_str(as3_newv(self->WorldMapSpTxt, 0, NULL)), FlxTilemap_loadMap((FlxTilemap *)self->spmap, _t8, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TileSheet_)), AS3_UINT(WorldMap_TILE_SIZE), AS3_UINT(WorldMap_TILE_SIZE), "sp");
 }
 
 void WorldMap_destroy(WorldMap *self)
@@ -283,14 +287,12 @@ bool WorldMap_isEdge(WorldMap *self, int32_t param1, int32_t param2)
 void WorldMap_findRoomBounds(WorldMap *self, int32_t param1, int32_t param2)
 {
 	int32_t _loc3_ = 0;
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	_loc3_ = 0;
 	param1 += 8;
 	param2 += 8;
-	_t1 = ((Number)param1 / 16), param1 = AS3_INT(_t1), _t1;
-	_t2 = ((Number)param2 / 16), param2 = AS3_INT(_t2), _t2;
+	param1 = AS3_INT(((Number)param1 / 16));
+	param2 = AS3_INT(((Number)param2 / 16));
 	self->tileMinX = param1;
 	while (self->tileMinX > 0) {
 		if (WorldMap_isEdge((WorldMap *)self, self->tileMinX, param2)) {
@@ -397,6 +399,17 @@ void WorldMap_processSpecialTiles(WorldMap *self)
 	uint32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
+	FlxGroup *_t1;
+	FlxGroup *_t2;
+	FlxGroup *_t3;
+	FlxGroup *_t4;
+	FlxGroup *_t5;
+	FlxGroup *_t6;
+	FlxGroup *_t7;
+	FlxGroup *_t8;
+	FlxGroup *_t9;
+	const void *_t10;
+	WorldMap *_t11;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -417,31 +430,31 @@ void WorldMap_processSpecialTiles(WorldMap *self)
 	Boss4BulletGroups_destroyAll((Boss4BulletGroups *)PlayState_boss4BulletGroups);
 	PlayerBulletGroups_destroyAll((PlayerBulletGroups *)PlayState_playerBulletGroups);
 	Boss4SecondFormBulletGroups_destroyAll((Boss4SecondFormBulletGroups *)PlayState_boss4SecondFormBulletGroups);
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_enemies), AS3_NN(FlxGroup *, PlayState_enemies)->members, List_new());
+	_t1 = PlayState_enemies, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t1), AS3_NN(FlxGroup *, _t1)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_enemies)->members, 0, ANY_UNDEF);
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_enemiesNoCollide), AS3_NN(FlxGroup *, PlayState_enemiesNoCollide)->members, List_new());
+	_t2 = PlayState_enemiesNoCollide, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t2), AS3_NN(FlxGroup *, _t2)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_enemiesNoCollide)->members, 0, ANY_UNDEF);
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_items), AS3_NN(FlxGroup *, PlayState_items)->members, List_new());
+	_t3 = PlayState_items, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t3), AS3_NN(FlxGroup *, _t3)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_items)->members, 0, ANY_UNDEF);
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_solidItems), AS3_NN(FlxGroup *, PlayState_solidItems)->members, List_new());
+	_t4 = PlayState_solidItems, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t4), AS3_NN(FlxGroup *, _t4)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_solidItems)->members, 0, ANY_UNDEF);
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_npcs), AS3_NN(FlxGroup *, PlayState_npcs)->members, List_new());
+	_t5 = PlayState_npcs, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t5), AS3_NN(FlxGroup *, _t5)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_npcs)->members, 0, ANY_UNDEF);
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_emitters), AS3_NN(FlxGroup *, PlayState_emitters)->members, List_new());
+	_t6 = PlayState_emitters, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t6), AS3_NN(FlxGroup *, _t6)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_emitters)->members, 0, ANY_UNDEF);
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_sprites), AS3_NN(FlxGroup *, PlayState_sprites)->members, List_new());
+	_t7 = PlayState_sprites, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t7), AS3_NN(FlxGroup *, _t7)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_sprites)->members, 0, ANY_UNDEF);
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_bossBgLayer), AS3_NN(FlxGroup *, PlayState_bossBgLayer)->members, List_new());
+	_t8 = PlayState_bossBgLayer, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t8), AS3_NN(FlxGroup *, _t8)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_bossBgLayer)->members, 0, ANY_UNDEF);
 	Dialogue_stop((Dialogue *)PlayState_dialogue, (-1));
 	BossBarHud_removeBar((BossBarHud *)(AS3_NN(Hud *, PlayState_hud)->bossBarHud));
-	AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, PlayState_bubbles), AS3_NN(FlxGroup *, PlayState_bubbles)->members, List_new());
+	_t9 = PlayState_bubbles, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t9), AS3_NN(FlxGroup *, _t9)->members, List_new());
 	List_setLength(AS3_NN(FlxGroup *, PlayState_bubbles)->members, 0, ANY_UNDEF);
 	AiTriggerPool_destroyAll((AiTriggerPool *)PlayState_aiTriggerPool);
 	StarLayer_destroyAll((StarLayer *)PlayState_starLayer);
 	SnowLayer_destroyAll((SnowLayer *)PlayState_snowLayer);
-	PlayState_doors = List_new();
-	AS3_STORE_FIELD(As3List *, self, self->waterLevelY, List_new());
+	_t10 = &PlayState_class, AS3_STORE_WB(As3List *, PlayState_doors, List_new());
+	_t11 = self, AS3_STORE_FIELD(As3List *, AS3_NN(WorldMap *, _t11), AS3_NN(WorldMap *, _t11)->waterLevelY, List_new());
 	self->fakeMinX = self->minX;
 	self->fakeMaxX = self->maxX;
 	self->fakeMinY = self->minY;
@@ -1104,6 +1117,10 @@ void WorldMap_makeBossRush(WorldMap *self, int32_t param1, int32_t param2, int32
 
 void WorldMap_checkFakeBounds(WorldMap *self, int32_t param1, int32_t param2)
 {
+	WorldMap *_t1;
+	WorldMap *_t2;
+	WorldMap *_t3;
+	WorldMap *_t4;
 	AS3_SELF(self);
 	if (param1 >= (self->fakeMaxX - 16)) {
 		self->dFakeMaxX = self->maxX;
@@ -1120,28 +1137,28 @@ void WorldMap_checkFakeBounds(WorldMap *self, int32_t param1, int32_t param2)
 	if (self->dFakeMaxX != self->fakeMaxX) {
 		self->fakeMaxX = (((Number)(((self->fakeMaxX * 90) + (self->dFakeMaxX * 10))) / 100) + 0.4);
 		if (self->fakeMaxX > self->maxX) {
-			self->dFakeMaxX = (self->fakeMaxX = self->maxX);
+			_t1 = self, AS3_NN(WorldMap *, _t1)->dFakeMaxX = (self->fakeMaxX = self->maxX);
 		}
 		WorldMap_setTileBounds((WorldMap *)self, self->tileMinX, self->tileMinY, ((Number)self->fakeMaxX / 16), self->tileMaxY, false);
 	}
 	if (self->dFakeMaxY != self->fakeMaxY) {
 		self->fakeMaxY = (((Number)(((self->fakeMaxY * 90) + (self->dFakeMaxY * 10))) / 100) + 0.4);
 		if (self->fakeMaxY > self->maxY) {
-			self->dFakeMaxY = (self->fakeMaxY = self->maxY);
+			_t2 = self, AS3_NN(WorldMap *, _t2)->dFakeMaxY = (self->fakeMaxY = self->maxY);
 		}
 		WorldMap_setTileBounds((WorldMap *)self, self->tileMinX, self->tileMinY, self->tileMaxX, ((Number)self->fakeMaxY / 16), false);
 	}
 	if (self->dFakeMinX != self->fakeMinX) {
 		self->fakeMinX = (((Number)(((self->fakeMinX * 90) + (self->dFakeMinX * 10))) / 100) - 0.4);
 		if (self->fakeMinX < ((int64_t)self->minX - 16)) {
-			self->dFakeMinX = (self->fakeMinX = (Number)(((int64_t)self->minX - 16)));
+			_t3 = self, AS3_NN(WorldMap *, _t3)->dFakeMinX = (self->fakeMinX = (Number)(((int64_t)self->minX - 16)));
 		}
 		WorldMap_setTileBounds((WorldMap *)self, ((Number)self->fakeMinX / 16), self->tileMinY, self->tileMaxX, self->tileMaxY, false);
 	}
 	if (self->dFakeMinY != self->fakeMinY) {
 		self->fakeMinY = (((Number)(((self->fakeMinY * 90) + (self->dFakeMinY * 10))) / 100) - 0.4);
 		if (self->fakeMinY < ((int64_t)self->minY - 16)) {
-			self->dFakeMinY = (self->fakeMinY = (Number)(((int64_t)self->minY - 16)));
+			_t4 = self, AS3_NN(WorldMap *, _t4)->dFakeMinY = (self->fakeMinY = (Number)(((int64_t)self->minY - 16)));
 		}
 		WorldMap_setTileBounds((WorldMap *)self, self->tileMinX, ((Number)self->fakeMinY / 16), self->tileMaxX, self->tileMaxY, false);
 	}

@@ -596,15 +596,16 @@ void ToolTip_set_text(ToolTip *self, const char *param1)
 void ToolTip_createChildren(ToolTip *self)
 {
 	const void *_loc1_ = NULL;
-	void *_t1;
+	ToolTip *_t1;
+	void *_t2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	SUPER(UIComponent_createChildren((UIComponent *)self));
 	if (!(self->border != NULL)) {
 		_loc1_ = any_to_classref(UIComponent_getStyle((UIComponent *)self, "borderSkin"));
-		AS3_STORE_FIELD(void *, self, self->border, ((void *)any_to_obj(as3_newv(_loc1_, 0, NULL))));
+		_t1 = self, AS3_STORE_FIELD(void *, AS3_NN(ToolTip *, _t1), AS3_NN(ToolTip *, _t1)->border, ((void *)any_to_obj(as3_newv(_loc1_, 0, NULL))));
 		if (as3_is_ISimpleStyleClient(self->border)) {
-			V_ISimpleStyleClient_set_styleName((void *)(_t1 = self->border, _t1 == NULL || as3_is_ISimpleStyleClient(_t1) ? (ISimpleStyleClient *)_t1 : (ISimpleStyleClient *)as3_cast_fail(any_obj(_t1), "ISimpleStyleClient")), any_obj(self));
+			V_ISimpleStyleClient_set_styleName((void *)(_t2 = self->border, _t2 == NULL || as3_is_ISimpleStyleClient(_t2) ? (ISimpleStyleClient *)_t2 : (ISimpleStyleClient *)as3_cast_fail(any_obj(_t2), "ISimpleStyleClient")), any_obj(self));
 		}
 		V_DisplayObjectContainer_addChild(self, ((DisplayObject *)as3_cast((void *)self->border, &DisplayObject_class)));
 	}
@@ -706,11 +707,12 @@ void ToolTip_styleChanged(ToolTip *self, const char *param1)
 
 void ToolTip_createTextField(ToolTip *self, int32_t param1)
 {
-	void *_t1;
-	DisplayObject *_t2;
+	ToolTip *_t1;
+	void *_t2;
+	DisplayObject *_t3;
 	AS3_SELF(self);
 	if (!(self->textField != NULL)) {
-		AS3_STORE_FIELD(void *, self, self->textField, (void *)(_t1 = ((void *)any_to_obj(UIComponent_createInFontContext((UIComponent *)self, &UITextField_class))), _t1 == NULL || as3_is_IUITextField(_t1) ? (IUITextField *)_t1 : (IUITextField *)as3_cast_fail(any_obj(_t1), "IUITextField")));
+		_t1 = self, AS3_STORE_FIELD(void *, AS3_NN(ToolTip *, _t1), AS3_NN(ToolTip *, _t1)->textField, (void *)(_t2 = ((void *)any_to_obj(UIComponent_createInFontContext((UIComponent *)self, &UITextField_class))), _t2 == NULL || as3_is_IUITextField(_t2) ? (IUITextField *)_t2 : (IUITextField *)as3_cast_fail(any_obj(_t2), "IUITextField")));
 		V_IUITextField_set_autoSize(self->textField, TextFieldAutoSize_LEFT);
 		V_IUITextField_set_mouseEnabled(self->textField, false);
 		V_IUITextField_set_multiline(self->textField, true);
@@ -720,7 +722,7 @@ void ToolTip_createTextField(ToolTip *self, int32_t param1)
 		if (param1 == (-1)) {
 			V_DisplayObjectContainer_addChild(self, ((DisplayObject *)as3_cast((void *)self->textField, &DisplayObject_class)));
 		} else {
-			_t2 = ((DisplayObject *)as3_cast((void *)self->textField, &DisplayObject_class)), V_DisplayObjectContainer_addChildAt(self, _t2, param1);
+			_t3 = ((DisplayObject *)as3_cast((void *)self->textField, &DisplayObject_class)), V_DisplayObjectContainer_addChildAt(self, _t3, param1);
 		}
 	}
 }

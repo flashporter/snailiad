@@ -106,6 +106,7 @@ EnemyCannonTopBossRush *EnemyCannonTopBossRush_new(int32_t param1, int32_t param
 
 void EnemyCannonTopBossRush_ctor(EnemyCannonTopBossRush *self, int32_t param1, int32_t param2)
 {
+	EnemyCannonTopBossRush *_t1;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, EnemyCannonTopBossRush_MAX_HP, EnemyCannonTopBossRush_DEFENSE, EnemyCannonTopBossRush_OFFENSE, false));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyCannonTop_)), true, true, AS3_UINT(EnemyCannonTopBossRush_IMG_WIDTH), AS3_UINT(EnemyCannonTopBossRush_IMG_HEIGHT), false);
 	self->width = EnemyCannonTopBossRush_IMG_WIDTH;
@@ -114,7 +115,7 @@ void EnemyCannonTopBossRush_ctor(EnemyCannonTopBossRush *self, int32_t param1, i
 	param2 -= EnemyCannonTopBossRush_IMG_OFS_Y;
 	self->originX = param1;
 	self->originY = param2;
-	AS3_STORE_FIELD(FlxObject *, self, self->actualCannonBossRush, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonBossRush_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
+	_t1 = self, AS3_STORE_FIELD(FlxObject *, AS3_NN(EnemyCannonTopBossRush *, _t1), AS3_NN(EnemyCannonTopBossRush *, _t1)->actualCannonBossRush, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonBossRush_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);

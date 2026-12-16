@@ -22,19 +22,20 @@ void FlxMonitor_ctor(FlxMonitor *self, uint32_t param1, Number param2)
 {
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
-	As3List *_t1;
-	uint32_t _t2;
-	Number _t3;
+	FlxMonitor *_t1;
+	As3List *_t2;
+	uint32_t _t3;
+	Number _t4;
 	/* super() */ (void)0;
 	self->_size = param1;
 	if ((int64_t)self->_size <= (int64_t)0) {
 		self->_size = 1;
 	}
 	self->_itr = 0;
-	AS3_STORE_FIELD(As3List *, self, self->_data, List_newLength((Number)(self->_size)));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxMonitor *, _t1), AS3_NN(FlxMonitor *, _t1)->_data, List_newLength((Number)(self->_size)));
 	_loc3_ = 0;
 	while (_loc3_ < self->_size) {
-		_t1 = self->_data, _t2 = _loc4_ = _loc3_++, _t3 = param2, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+		_t2 = self->_data, _t3 = _loc4_ = _loc3_++, _t4 = param2, List_set(_t2, (int32_t)(_t3), any_num(_t4));
 	}
 }
 

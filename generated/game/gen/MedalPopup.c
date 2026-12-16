@@ -178,7 +178,7 @@ Number MedalPopup_get_popupTime(MedalPopup *self)
 void MedalPopup_set_popupTime(MedalPopup *self, Number param1)
 {
 	AS3_SELF(self);
-	if (isnan(param1)) {
+	if (isnan((Number)param1)) {
 		param1 = 3;
 	}
 	Timer_set_delay(self->_popDelay, (param1 * 1000));
@@ -189,22 +189,23 @@ void MedalPopup_enterFrameHandler(MedalPopup *self, Event *volatile param1)
 	uint32_t volatile myIndex = 0;
 	uint32_t volatile topIndex = 0;
 	Event *volatile event = NULL;
+	MedalPopup *_t1;
 	AS3_SELF(self);
 	myIndex = 0;
 	topIndex = 0;
 	event = param1;
 	if ((AS3_NN(As3List *, self->_medalQueue)->length != 0) && !self->visible) {
-		AS3_STORE_FIELD(Medal *, self, self->_medal, AS3_ANY_TO(Medal *, List_pop(AS3_NN(As3List *, self->_medalQueue)), &Medal_class));
+		_t1 = self, AS3_STORE_FIELD(Medal *, AS3_NN(MedalPopup *, _t1), AS3_NN(MedalPopup *, _t1)->_medal, AS3_ANY_TO(Medal *, List_pop(AS3_NN(As3List *, self->_medalQueue)), &Medal_class));
 		Timer_start((Timer *)self->_popDelay);
 		MovieClip_gotoAndPlay((MovieClip *)self, any_str("medal_show"), NULL);
 		self->visible = true;
 	}
 	if (self->visible && (V_DisplayObject_get_parent(self) != NULL)) {
 		{
-			As3Try _try1;
-			bool _try1_pass = false;
-			as3_try_enter(&_try1);
-			if (setjmp(_try1.jb) == 0) {
+			As3Try _try2;
+			bool _try2_pass = false;
+			as3_try_enter(&_try2);
+			if (setjmp(_try2.jb) == 0) {
 				myIndex = AS3_UINT(V_DisplayObjectContainer_getChildIndex(V_DisplayObject_get_parent(self), (DisplayObject *)self));
 				topIndex = (uint32_t)(((int64_t)(V_DisplayObjectContainer_get_numChildren(V_DisplayObject_get_parent(self))) - 1));
 				if (myIndex != topIndex) {
@@ -212,14 +213,14 @@ void MedalPopup_enterFrameHandler(MedalPopup *self, Event *volatile param1)
 				}
 				as3_try_leave();
 			}
-			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
+			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
+				Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 				(void)error;
 			}
 			else
-				_try1_pass = true; /* no catch for this error: on to the next try, after finally */
-			if (_try1_pass)
-				as3_throw(_try1.error);
+				_try2_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try2_pass)
+				as3_throw(_try2.error);
 		}
 	}
 }
@@ -234,19 +235,22 @@ void MedalPopup_onMedalUnlocked(MedalPopup *self, APIEvent *param1)
 
 void MedalPopup_showMedalInfo(MedalPopup *self)
 {
+	MedalPopup *_t1;
+	TextField *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	if (!(self->_medal != NULL)) {
 		return;
 	}
 	if (self->medalContainer != NULL) {
-		AS3_STORE_FIELD(Bitmap *, self, self->_medalIcon, Medal_createIconBitmap((Medal *)self->_medal));
+		_t1 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(MedalPopup *, _t1), AS3_NN(MedalPopup *, _t1)->_medalIcon, Medal_createIconBitmap((Medal *)self->_medal));
 		V_DisplayObjectContainer_addChild(self->medalContainer, (DisplayObject *)self->_medalIcon);
 	}
 	if (self->medalNameText != NULL) {
 		V_TextField_set_text(self->medalNameText, Medal_get_name(self->_medal));
 	}
 	if (self->medalValueText != NULL) {
-		V_TextField_set_text(self->medalValueText, AS3_CAT(as3_num_toString(Medal_get_value(self->_medal), 10), "pts"));
+		_t2 = self->medalValueText, V_TextField_set_text(_t2, (_t3 = AS3_CAT(as3_num_toString(Medal_get_value(self->_medal), 10), "pts")));
 	}
 	Timer_start((Timer *)self->_popDelay);
 	MovieClip_stop((MovieClip *)self);

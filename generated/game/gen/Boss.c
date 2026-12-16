@@ -104,8 +104,9 @@ Boss *Boss_new(int32_t param1, int32_t param2, int32_t param3, int32_t param4, i
 
 void Boss_ctor(Boss *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4, int32_t param5, bool param6)
 {
+	Boss *_t1;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, param3, param4, param5, false));
-	self->_startTime = as3_getTimer();
+	_t1 = self, AS3_NN(Boss *, _t1)->_startTime = as3_getTimer();
 	self->_introDone = false;
 	self->_delayIntro = param6;
 	if (!self->_delayIntro) {
@@ -116,8 +117,9 @@ void Boss_ctor(Boss *self, int32_t param1, int32_t param2, int32_t param3, int32
 
 void Boss_resetStartTime(Boss *self)
 {
+	Boss *_t1;
 	AS3_SELF(self);
-	self->_startTime = as3_getTimer();
+	_t1 = self, AS3_NN(Boss *, _t1)->_startTime = as3_getTimer();
 }
 
 void Boss_touch(Boss *self, Player *param1)

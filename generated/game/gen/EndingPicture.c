@@ -92,6 +92,7 @@ EndingPicture *EndingPicture_new(int32_t param1)
 
 void EndingPicture_ctor(EndingPicture *self, int32_t param1)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	self->x = 0;
 	self->y = 0;
@@ -113,7 +114,7 @@ void EndingPicture_ctor(EndingPicture *self, int32_t param1)
 		;
 	}
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

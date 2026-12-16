@@ -175,23 +175,28 @@ void Boss2RushEye_update(Boss2RushEye *self)
 {
 	Number _loc2_ = NAN;
 	Number _loc1_ = NAN;
-	Number _t1;
-	Number _t2;
+	Boss2RushEye *_t1;
+	Boss2RushEye *_t2;
+	Boss2RushPupil *_t3;
+	Number _t4;
+	Boss2RushPupil *_t5;
+	Number _t6;
+	Boss2RushEye *_t7;
 	AS3_SELF(self);
 	_loc2_ = NAN;
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
 		return;
 	}
 	if (!self->_addedChildren) {
-		AS3_STORE_FIELD(Boss2RushPupil *, self, self->pupil, Boss2RushPupil_new(AS3_INT(self->x), AS3_INT(self->y)));
+		_t1 = self, AS3_STORE_FIELD(Boss2RushPupil *, AS3_NN(Boss2RushEye *, _t1), AS3_NN(Boss2RushEye *, _t1)->pupil, Boss2RushPupil_new(AS3_INT(self->x), AS3_INT(self->y)));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->pupil, false);
-		AS3_STORE_FIELD(Boss2RushEyelid *, self, self->eyelid, Boss2RushEyelid_new(AS3_INT(self->x), AS3_INT(self->y)));
+		_t2 = self, AS3_STORE_FIELD(Boss2RushEyelid *, AS3_NN(Boss2RushEye *, _t2), AS3_NN(Boss2RushEye *, _t2)->eyelid, Boss2RushEyelid_new(AS3_INT(self->x), AS3_INT(self->y)));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)self->eyelid, false);
 		self->_addedChildren = true;
 	}
 	_loc1_ = Math_atan2((AS3_NN(Player *, PlayState_player)->y - ((self->y - 20))), (AS3_NN(Player *, PlayState_player)->x - self->x));
-	AS3_NN(Boss2RushPupil *, self->pupil)->x = (_t1 = self->x, (_t1 + (cos(_loc1_) * 20)));
-	AS3_NN(Boss2RushPupil *, self->pupil)->y = (_t2 = self->y, (_t2 + (sin(_loc1_) * 10)));
+	_t3 = self->pupil, AS3_NN(Boss2RushPupil *, _t3)->x = (_t4 = self->x, (_t4 + (cos(_loc1_) * 20)));
+	_t5 = self->pupil, AS3_NN(Boss2RushPupil *, _t5)->y = (_t6 = self->y, (_t6 + (sin(_loc1_) * 10)));
 	if (self->shouldAttack) {
 		self->_clusterTimeout -= FlxG_elapsed;
 		if (self->_clusterTimeout < 0) {
@@ -222,7 +227,7 @@ void Boss2RushEye_update(Boss2RushEye *self)
 	if (self->isOpen) {
 		self->_blinkTimeout -= FlxG_elapsed;
 		if (self->_blinkTimeout < 0) {
-			self->_blinkTimeout = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 8) + 1);
+			_t7 = self, AS3_NN(Boss2RushEye *, _t7)->_blinkTimeout = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 8) + 1);
 			Boss2RushEyelid_playBlink((Boss2RushEyelid *)self->eyelid, self->mode);
 		}
 		if (self->_willClose) {

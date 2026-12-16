@@ -119,15 +119,17 @@ void DustRing_updatePositions(DustRing *self)
 {
 	Number _loc2_ = NAN;
 	int32_t _loc1_ = 0;
-	int32_t _t1;
+	Any _t1;
 	int32_t _t2;
+	Any _t3;
+	int32_t _t4;
 	AS3_SELF(self);
 	_loc2_ = NAN;
 	_loc1_ = 0;
 	while (_loc1_ < DustRing_DUST_NUM) {
 		_loc2_ = ((((Number)(Math_PI * 2) / DustRing_DUST_NUM) * _loc1_) + (self->elapsed * DustRing_SPIN_SPEED));
-		dyn_set_site(&_dx1, &DustRing_class, List_get(self->members, _loc1_), "x", any_num((_t1 = self->originX, (_t1 + (cos(_loc2_) * self->radius)))));
-		dyn_set_site(&_dx2, &DustRing_class, List_get(self->members, _loc1_), "y", any_num((_t2 = self->originY, (_t2 + (sin(_loc2_) * self->radius)))));
+		_t1 = List_get(self->members, _loc1_), dyn_set_site(&_dx1, &DustRing_class, _t1, "x", any_num((_t2 = self->originX, (_t2 + (cos(_loc2_) * self->radius)))));
+		_t3 = List_get(self->members, _loc1_), dyn_set_site(&_dx2, &DustRing_class, _t3, "y", any_num((_t4 = self->originY, (_t4 + (sin(_loc2_) * self->radius)))));
 		_loc1_++;
 	}
 }

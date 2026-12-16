@@ -215,11 +215,12 @@ void GraphicElement_set_postLayoutTransformOffsets(GraphicElement *self, Transfo
 
 void GraphicElement_allocateLayoutFeatures(GraphicElement *self)
 {
+	GraphicElement *_t1;
 	AS3_SELF(self);
 	if (self->layoutFeatures != NULL) {
 		return;
 	}
-	AS3_STORE_FIELD(AdvancedLayoutFeatures *, self, self->layoutFeatures, AdvancedLayoutFeatures_new());
+	_t1 = self, AS3_STORE_FIELD(AdvancedLayoutFeatures *, AS3_NN(GraphicElement *, _t1), AS3_NN(GraphicElement *, _t1)->layoutFeatures, AdvancedLayoutFeatures_new());
 	AdvancedLayoutFeatures_set_layoutX(self->layoutFeatures, self->_x);
 	AdvancedLayoutFeatures_set_layoutY(self->layoutFeatures, self->_y);
 	AdvancedLayoutFeatures_set_layoutWidth(self->layoutFeatures, self->_width);
@@ -418,7 +419,7 @@ void GraphicElement_set_explicitHeight(GraphicElement *self, Number param1)
 	if (self->_explicitHeight == param1) {
 		return;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		GraphicElement_set_percentHeight(self, NAN);
 	}
 	self->_explicitHeight = param1;
@@ -491,7 +492,7 @@ void GraphicElement_set_explicitWidth(GraphicElement *self, Number param1)
 	if (self->_explicitWidth == param1) {
 		return;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		GraphicElement_set_percentWidth(self, NAN);
 	}
 	self->_explicitWidth = param1;
@@ -720,7 +721,7 @@ void GraphicElement_set_luminosityClip(GraphicElement *self, bool param1)
 Number GraphicElement_get_maxHeight(GraphicElement *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(self->_maxHeight)) ? self->_maxHeight : GraphicElement_DEFAULT_MAX_HEIGHT);
+	return (!(isnan((Number)self->_maxHeight)) ? self->_maxHeight : GraphicElement_DEFAULT_MAX_HEIGHT);
 	return NAN;
 }
 
@@ -738,7 +739,7 @@ void GraphicElement_set_maxHeight(GraphicElement *self, Number param1)
 Number GraphicElement_get_maxWidth(GraphicElement *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(self->_maxWidth)) ? self->_maxWidth : GraphicElement_DEFAULT_MAX_WIDTH);
+	return (!(isnan((Number)self->_maxWidth)) ? self->_maxWidth : GraphicElement_DEFAULT_MAX_WIDTH);
 	return NAN;
 }
 
@@ -808,7 +809,7 @@ void GraphicElement_set_measuredY(GraphicElement *self, Number param1)
 Number GraphicElement_get_minHeight(GraphicElement *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(self->_minHeight)) ? self->_minHeight : GraphicElement_DEFAULT_MIN_HEIGHT);
+	return (!(isnan((Number)self->_minHeight)) ? self->_minHeight : GraphicElement_DEFAULT_MIN_HEIGHT);
 	return NAN;
 }
 
@@ -826,7 +827,7 @@ void GraphicElement_set_minHeight(GraphicElement *self, Number param1)
 Number GraphicElement_get_minWidth(GraphicElement *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(self->_minWidth)) ? self->_minWidth : GraphicElement_DEFAULT_MIN_WIDTH);
+	return (!(isnan((Number)self->_minWidth)) ? self->_minWidth : GraphicElement_DEFAULT_MIN_WIDTH);
 	return NAN;
 }
 
@@ -854,7 +855,7 @@ void GraphicElement_set_percentHeight(GraphicElement *self, Number param1)
 	if (self->_percentHeight == param1) {
 		return;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		GraphicElement_set_explicitHeight(self, NAN);
 	}
 	self->_percentHeight = param1;
@@ -874,7 +875,7 @@ void GraphicElement_set_percentWidth(GraphicElement *self, Number param1)
 	if (self->_percentWidth == param1) {
 		return;
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		GraphicElement_set_explicitWidth(self, NAN);
 	}
 	self->_percentWidth = param1;
@@ -1118,11 +1119,12 @@ void GraphicElement_setColorTransform(GraphicElement *self, ColorTransform *para
 void GraphicElement_applyColorTransform(GraphicElement *self, ColorTransform *param1, bool param2)
 {
 	bool _loc3_ = false;
+	GraphicElement *_t1;
 	AS3_SELF(self);
 	_loc3_ = false;
 	if (self->_colorTransform != param1) {
 		_loc3_ = GraphicElement_get_needsDisplayObject(self);
-		AS3_STORE_FIELD(ColorTransform *, self, self->_colorTransform, as3_copy((ColorTransform[]){{param1->redMultiplier, param1->greenMultiplier, param1->blueMultiplier, param1->alphaMultiplier, param1->redOffset, param1->greenOffset, param1->blueOffset, param1->alphaOffset}}, sizeof(ColorTransform)));
+		_t1 = self, AS3_STORE_FIELD(ColorTransform *, AS3_NN(GraphicElement *, _t1), AS3_NN(GraphicElement *, _t1)->_colorTransform, as3_copy((ColorTransform[]){{param1->redMultiplier, param1->greenMultiplier, param1->blueMultiplier, param1->alphaMultiplier, param1->redOffset, param1->greenOffset, param1->blueOffset, param1->alphaOffset}}, sizeof(ColorTransform)));
 		if (param2) {
 			self->_alpha = param1->alphaMultiplier;
 			self->_effectiveAlpha = self->_alpha;
@@ -1896,6 +1898,23 @@ void GraphicElement_commitProperties(GraphicElement *self)
 	bool _loc1_ = false;
 	int _s1;
 	const char *_t2;
+	DisplayObject *_t3;
+	ColorShader *_t4;
+	DisplayObject *_t5;
+	ColorDodgeShader *_t6;
+	DisplayObject *_t7;
+	ColorBurnShader *_t8;
+	DisplayObject *_t9;
+	ExclusionShader *_t10;
+	DisplayObject *_t11;
+	HueShader *_t12;
+	DisplayObject *_t13;
+	LuminosityShader *_t14;
+	DisplayObject *_t15;
+	SaturationShader *_t16;
+	DisplayObject *_t17;
+	SoftLightShader *_t18;
+	GraphicElement *_t19;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc1_ = false;
@@ -1932,28 +1951,28 @@ void GraphicElement_commitProperties(GraphicElement *self)
 				_s1 = as3_streq(_t2, "color") ? 0 : as3_streq(_t2, "colordodge") ? 1 : as3_streq(_t2, "colorburn") ? 2 : as3_streq(_t2, "exclusion") ? 3 : as3_streq(_t2, "hue") ? 4 : as3_streq(_t2, "luminosity") ? 5 : as3_streq(_t2, "saturation") ? 6 : as3_streq(_t2, "softlight") ? 7 : -1;
 				switch (_s1) {
 				case 0:
-					DisplayObject_set_blendShader(GraphicElement_get_displayObject(self), (Shader *)ColorShader_new());
+					_t3 = GraphicElement_get_displayObject(self), DisplayObject_set_blendShader(_t3, (Shader *)(_t4 = ColorShader_new()));
 					break;
 				case 1:
-					DisplayObject_set_blendShader(GraphicElement_get_displayObject(self), (Shader *)ColorDodgeShader_new());
+					_t5 = GraphicElement_get_displayObject(self), DisplayObject_set_blendShader(_t5, (Shader *)(_t6 = ColorDodgeShader_new()));
 					break;
 				case 2:
-					DisplayObject_set_blendShader(GraphicElement_get_displayObject(self), (Shader *)ColorBurnShader_new());
+					_t7 = GraphicElement_get_displayObject(self), DisplayObject_set_blendShader(_t7, (Shader *)(_t8 = ColorBurnShader_new()));
 					break;
 				case 3:
-					DisplayObject_set_blendShader(GraphicElement_get_displayObject(self), (Shader *)ExclusionShader_new());
+					_t9 = GraphicElement_get_displayObject(self), DisplayObject_set_blendShader(_t9, (Shader *)(_t10 = ExclusionShader_new()));
 					break;
 				case 4:
-					DisplayObject_set_blendShader(GraphicElement_get_displayObject(self), (Shader *)HueShader_new());
+					_t11 = GraphicElement_get_displayObject(self), DisplayObject_set_blendShader(_t11, (Shader *)(_t12 = HueShader_new()));
 					break;
 				case 5:
-					DisplayObject_set_blendShader(GraphicElement_get_displayObject(self), (Shader *)LuminosityShader_new());
+					_t13 = GraphicElement_get_displayObject(self), DisplayObject_set_blendShader(_t13, (Shader *)(_t14 = LuminosityShader_new()));
 					break;
 				case 6:
-					DisplayObject_set_blendShader(GraphicElement_get_displayObject(self), (Shader *)SaturationShader_new());
+					_t15 = GraphicElement_get_displayObject(self), DisplayObject_set_blendShader(_t15, (Shader *)(_t16 = SaturationShader_new()));
 					break;
 				case 7:
-					DisplayObject_set_blendShader(GraphicElement_get_displayObject(self), (Shader *)SoftLightShader_new());
+					_t17 = GraphicElement_get_displayObject(self), DisplayObject_set_blendShader(_t17, (Shader *)(_t18 = SoftLightShader_new()));
 					;
 				}
 			}
@@ -1976,7 +1995,7 @@ void GraphicElement_commitProperties(GraphicElement *self)
 						} else if (as3_is((void *)GraphicElement_get_displayObject(self), &Shape_class)) {
 							Graphics_clear((Graphics *)(Shape_get_graphics(((Shape *)as3_cast((void *)(GraphicElement_get_displayObject(self)), &Shape_class)))));
 						}
-						AS3_STORE_FIELD(InvalidatingSprite *, self, self->_drawnDisplayObject, InvalidatingSprite_new());
+						_t19 = self, AS3_STORE_FIELD(InvalidatingSprite *, AS3_NN(GraphicElement *, _t19), AS3_NN(GraphicElement *, _t19)->_drawnDisplayObject, InvalidatingSprite_new());
 						V_DisplayObjectContainer_addChild(((Sprite *)as3_cast((void *)(GraphicElement_get_displayObject(self)), &Sprite_class)), (DisplayObject *)self->_drawnDisplayObject);
 					}
 				}
@@ -2031,7 +2050,7 @@ void GraphicElement_validateSize(GraphicElement *self)
 bool GraphicElement_canSkipMeasurement(GraphicElement *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(GraphicElement_get_explicitWidth(self))) && !(isnan(GraphicElement_get_explicitHeight(self))));
+	return (!(isnan((Number)(GraphicElement_get_explicitWidth(self)))) && !(isnan((Number)(GraphicElement_get_explicitHeight(self)))));
 	return false;
 }
 
@@ -2051,16 +2070,16 @@ bool GraphicElement_measureSizes(GraphicElement *self)
 	if (!(GraphicElement_canSkipMeasurement((GraphicElement *)self))) {
 		GraphicElement_measure((GraphicElement *)self);
 	}
-	if (!(isnan(GraphicElement_get_explicitMinWidth(self))) && (GraphicElement_get_measuredWidth(self) < GraphicElement_get_explicitMinWidth(self))) {
+	if (!(isnan((Number)(GraphicElement_get_explicitMinWidth(self)))) && (GraphicElement_get_measuredWidth(self) < GraphicElement_get_explicitMinWidth(self))) {
 		GraphicElement_set_measuredWidth(self, GraphicElement_get_explicitMinWidth(self));
 	}
-	if (!(isnan(GraphicElement_get_explicitMaxWidth(self))) && (GraphicElement_get_measuredWidth(self) > GraphicElement_get_explicitMaxWidth(self))) {
+	if (!(isnan((Number)(GraphicElement_get_explicitMaxWidth(self)))) && (GraphicElement_get_measuredWidth(self) > GraphicElement_get_explicitMaxWidth(self))) {
 		GraphicElement_set_measuredWidth(self, GraphicElement_get_explicitMaxWidth(self));
 	}
-	if (!(isnan(GraphicElement_get_explicitMinHeight(self))) && (GraphicElement_get_measuredHeight(self) < GraphicElement_get_explicitMinHeight(self))) {
+	if (!(isnan((Number)(GraphicElement_get_explicitMinHeight(self)))) && (GraphicElement_get_measuredHeight(self) < GraphicElement_get_explicitMinHeight(self))) {
 		GraphicElement_set_measuredHeight(self, GraphicElement_get_explicitMinHeight(self));
 	}
-	if (!(isnan(GraphicElement_get_explicitMaxHeight(self))) && (GraphicElement_get_measuredHeight(self) > GraphicElement_get_explicitMaxHeight(self))) {
+	if (!(isnan((Number)(GraphicElement_get_explicitMaxHeight(self)))) && (GraphicElement_get_measuredHeight(self) > GraphicElement_get_explicitMaxHeight(self))) {
 		GraphicElement_set_measuredHeight(self, GraphicElement_get_explicitMaxHeight(self));
 	}
 	if ((((_t1 = _loc1_, (_t1 != GraphicElement_preferredWidthPreTransform((GraphicElement *)self))) || (_t2 = _loc2_, (_t2 != GraphicElement_preferredHeightPreTransform((GraphicElement *)self)))) || (_loc3_ != GraphicElement_get_measuredX(self))) || (_loc4_ != GraphicElement_get_measuredY(self))) {
@@ -2183,10 +2202,10 @@ Number GraphicElement_getBoundsXAtSize(GraphicElement *self, Number param1, Numb
 	if (!(_loc5_ != NULL)) {
 		return ((Rectangle_get_left(_loc4_) + GraphicElement_get_measuredX(self)) + GraphicElement_get_x(self));
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		param1 -= _loc4_->width;
 	}
-	if (!(isnan(param2))) {
+	if (!(isnan((Number)param2))) {
 		param2 -= _loc4_->height;
 	}
 	_loc6_ = (_t1 = param1, _t2 = param2, _t3 = _loc5_, _t4 = GraphicElement_preferredWidthPreTransform((GraphicElement *)self), _t5 = GraphicElement_preferredHeightPreTransform((GraphicElement *)self), ((MatrixUtil_inited ? (void)0 : MatrixUtil_static_init()), MatrixUtil_fitBounds(_t1, _t2, _t3, _t4, _t5, GraphicElement_get_minWidth(self), GraphicElement_get_minHeight(self), GraphicElement_get_maxWidth(self), GraphicElement_get_maxHeight(self))));
@@ -2216,10 +2235,10 @@ Number GraphicElement_getBoundsYAtSize(GraphicElement *self, Number param1, Numb
 	if (!(_loc5_ != NULL)) {
 		return ((Rectangle_get_top(_loc4_) + GraphicElement_get_measuredY(self)) + GraphicElement_get_y(self));
 	}
-	if (!(isnan(param1))) {
+	if (!(isnan((Number)param1))) {
 		param1 -= _loc4_->width;
 	}
-	if (!(isnan(param2))) {
+	if (!(isnan((Number)param2))) {
 		param2 -= _loc4_->height;
 	}
 	_loc6_ = (_t1 = param1, _t2 = param2, _t3 = _loc5_, _t4 = GraphicElement_preferredWidthPreTransform((GraphicElement *)self), _t5 = GraphicElement_preferredHeightPreTransform((GraphicElement *)self), ((MatrixUtil_inited ? (void)0 : MatrixUtil_static_init()), MatrixUtil_fitBounds(_t1, _t2, _t3, _t4, _t5, GraphicElement_get_minWidth(self), GraphicElement_get_minHeight(self), GraphicElement_get_maxWidth(self), GraphicElement_get_maxHeight(self))));
@@ -2305,14 +2324,14 @@ Number GraphicElement_transformHeightForLayout(GraphicElement *self, Number para
 Number GraphicElement_preferredWidthPreTransform(GraphicElement *self)
 {
 	AS3_SELF(self);
-	return (isnan(GraphicElement_get_explicitWidth(self)) ? GraphicElement_get_measuredWidth(self) : GraphicElement_get_explicitWidth(self));
+	return (isnan((Number)(GraphicElement_get_explicitWidth(self))) ? GraphicElement_get_measuredWidth(self) : GraphicElement_get_explicitWidth(self));
 	return NAN;
 }
 
 Number GraphicElement_preferredHeightPreTransform(GraphicElement *self)
 {
 	AS3_SELF(self);
-	return (isnan(GraphicElement_get_explicitHeight(self)) ? GraphicElement_get_measuredHeight(self) : GraphicElement_get_explicitHeight(self));
+	return (isnan((Number)(GraphicElement_get_explicitHeight(self))) ? GraphicElement_get_measuredHeight(self) : GraphicElement_get_explicitHeight(self));
 	return NAN;
 }
 
@@ -2368,12 +2387,12 @@ void GraphicElement_setLayoutBoundsSize(GraphicElement *self, Number param1, Num
 	_loc6_ = NULL;
 	_loc7_ = NAN;
 	_loc8_ = NAN;
-	if (!(isnan(param1)) || !(isnan(param2))) {
+	if (!(isnan((Number)param1)) || !(isnan((Number)param2))) {
 		_loc5_ = GraphicElement_getStrokeExtents((GraphicElement *)self, param3);
-		if (!(isnan(param1))) {
+		if (!(isnan((Number)param1))) {
 			param1 -= _loc5_->width;
 		}
-		if (!(isnan(param2))) {
+		if (!(isnan((Number)param2))) {
 			param2 -= _loc5_->height;
 		}
 	}
@@ -2381,10 +2400,10 @@ void GraphicElement_setLayoutBoundsSize(GraphicElement *self, Number param1, Num
 		_loc4_ = AdvancedLayoutFeatures_get_layoutMatrix(self->layoutFeatures);
 	}
 	if (!(_loc4_ != NULL)) {
-		if (isnan(param1)) {
+		if (isnan((Number)param1)) {
 			param1 = GraphicElement_preferredWidthPreTransform((GraphicElement *)self);
 		}
-		if (isnan(param2)) {
+		if (isnan((Number)param2)) {
 			param2 = GraphicElement_preferredHeightPreTransform((GraphicElement *)self);
 		}
 	} else {

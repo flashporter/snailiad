@@ -69,7 +69,7 @@ bool CSSCondition_matchesStyleClient(CSSCondition *self, void *param1)
 	_loc2_ = false;
 	if (as3_streq(CSSCondition_get_kind(self), CSSConditionKind_CLASS)) {
 		if (!any_is_null(V_ISimpleStyleClient_get_styleName(param1)) && any_is_str(V_ISimpleStyleClient_get_styleName(param1))) {
-			_loc3_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &CSSCondition_class, V_ISimpleStyleClient_get_styleName(param1), "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), ""))})));
+			_loc3_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &CSSCondition_class, V_ISimpleStyleClient_get_styleName(param1), "split", 1, (Any[]){any_obj(RegExp_new(any_str("\\s+"), any_str("")))})));
 			_loc4_ = 0;
 			while (_loc4_ < AS3_NN(As3List *, _loc3_)->length) {
 				if (as3_streq(any_to_str(List_get(_loc3_, (int32_t)(_loc4_))), CSSCondition_get_value(self))) {

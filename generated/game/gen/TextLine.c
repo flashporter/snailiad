@@ -131,11 +131,13 @@ TextLine *TextLine_new(const char *text, ElementFormat *format, Number width)
 void TextLine_ctor(TextLine *self, const char *text, ElementFormat *format, Number width)
 {
 	TextField *tf = NULL;
+	TextField *_t1;
+	TextFormat *_t2;
 	SUPER(DisplayObjectContainer_ctor((DisplayObjectContainer *)self));
 	tf = TextField_new();
 	TextField_set_autoSize(tf, TextFieldAutoSize_LEFT);
 	if (format != NULL) {
-		TextField_set_defaultTextFormat(tf, TextFormat_new(AS3_NN(FontDescription *, AS3_NN(ElementFormat *, format)->fontDescription)->fontName, any_num(AS3_NN(ElementFormat *, format)->fontSize), any_num(AS3_NN(ElementFormat *, format)->color), any_bool(as3_streq(AS3_NN(FontDescription *, AS3_NN(ElementFormat *, format)->fontDescription)->fontWeight, "bold")), any_bool(as3_streq(AS3_NN(FontDescription *, AS3_NN(ElementFormat *, format)->fontDescription)->fontPosture, "italic")), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+		_t1 = tf, TextField_set_defaultTextFormat(_t1, (_t2 = TextFormat_new(AS3_NN(FontDescription *, AS3_NN(ElementFormat *, format)->fontDescription)->fontName, any_num(AS3_NN(ElementFormat *, format)->fontSize), any_num(AS3_NN(ElementFormat *, format)->color), any_bool(as3_streq(AS3_NN(FontDescription *, AS3_NN(ElementFormat *, format)->fontDescription)->fontWeight, "bold")), any_bool(as3_streq(AS3_NN(FontDescription *, AS3_NN(ElementFormat *, format)->fontDescription)->fontPosture, "italic")), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	}
 	V_TextField_set_text(tf, text);
 	self->rawTextLength = as3_strlen(AS3_NN(const char *, text));

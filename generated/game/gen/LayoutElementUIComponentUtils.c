@@ -50,11 +50,11 @@ Number LayoutElementUIComponentUtils_getMinUBoundsWidth(void *param1)
 {
 	Number _loc2_ = NAN;
 	_loc2_ = NAN;
-	if (!(isnan(V_IUIComponent_get_explicitMinWidth(param1)))) {
+	if (!(isnan((Number)(V_IUIComponent_get_explicitMinWidth(param1))))) {
 		_loc2_ = V_IUIComponent_get_explicitMinWidth(param1);
 	} else {
-		_loc2_ = (isnan(V_IUIComponent_get_measuredMinWidth(param1)) ? 0 : V_IUIComponent_get_measuredMinWidth(param1));
-		if (!(isnan(V_IUIComponent_get_explicitMaxWidth(param1)))) {
+		_loc2_ = (isnan((Number)(V_IUIComponent_get_measuredMinWidth(param1))) ? 0 : V_IUIComponent_get_measuredMinWidth(param1));
+		if (!(isnan((Number)(V_IUIComponent_get_explicitMaxWidth(param1))))) {
 			_loc2_ = Math_min(_loc2_, V_IUIComponent_get_explicitMaxWidth(param1));
 		}
 	}
@@ -69,11 +69,11 @@ Number LayoutElementUIComponentUtils_getMinUBoundsHeight(void *param1)
 {
 	Number _loc2_ = NAN;
 	_loc2_ = NAN;
-	if (!(isnan(V_IUIComponent_get_explicitMinHeight(param1)))) {
+	if (!(isnan((Number)(V_IUIComponent_get_explicitMinHeight(param1))))) {
 		_loc2_ = V_IUIComponent_get_explicitMinHeight(param1);
 	} else {
-		_loc2_ = (isnan(V_IUIComponent_get_measuredMinHeight(param1)) ? 0 : V_IUIComponent_get_measuredMinHeight(param1));
-		if (!(isnan(V_IUIComponent_get_explicitMaxHeight(param1)))) {
+		_loc2_ = (isnan((Number)(V_IUIComponent_get_measuredMinHeight(param1))) ? 0 : V_IUIComponent_get_measuredMinHeight(param1));
+		if (!(isnan((Number)(V_IUIComponent_get_explicitMaxHeight(param1))))) {
 			_loc2_ = Math_min(_loc2_, V_IUIComponent_get_explicitMaxHeight(param1));
 		}
 	}
@@ -88,7 +88,7 @@ Number LayoutElementUIComponentUtils_getMaxUBoundsWidth(void *param1)
 {
 	Number _loc2_ = NAN;
 	_loc2_ = NAN;
-	if (!(isnan(V_IUIComponent_get_explicitMaxWidth(param1)))) {
+	if (!(isnan((Number)(V_IUIComponent_get_explicitMaxWidth(param1))))) {
 		_loc2_ = V_IUIComponent_get_explicitMaxWidth(param1);
 	} else {
 		_loc2_ = LayoutElementUIComponentUtils_DEFAULT_MAX_WIDTH;
@@ -104,7 +104,7 @@ Number LayoutElementUIComponentUtils_getMaxUBoundsHeight(void *param1)
 {
 	Number _loc2_ = NAN;
 	_loc2_ = NAN;
-	if (!(isnan(V_IUIComponent_get_explicitMaxHeight(param1)))) {
+	if (!(isnan((Number)(V_IUIComponent_get_explicitMaxHeight(param1))))) {
 		_loc2_ = V_IUIComponent_get_explicitMaxHeight(param1);
 	} else {
 		_loc2_ = LayoutElementUIComponentUtils_DEFAULT_MAX_HEIGHT;
@@ -353,10 +353,10 @@ void LayoutElementUIComponentUtils_setLayoutBoundsSize(void *param1, Number para
 	Number _t8;
 	Number _t9;
 	if (!(param4 != NULL)) {
-		if (isnan(param2)) {
+		if (isnan((Number)param2)) {
 			param2 = LayoutElementUIComponentUtils_getPreferredUBoundsWidth(param1);
 		}
-		if (isnan(param3)) {
+		if (isnan((Number)param3)) {
 			param3 = LayoutElementUIComponentUtils_getPreferredUBoundsHeight(param1);
 		}
 		if (((FlexVersion_inited ? (void)0 : FlexVersion_static_init()), FlexVersion_get_compatibilityVersion()) < FlexVersion_VERSION_4_0) {

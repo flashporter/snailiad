@@ -89,19 +89,20 @@ void HeartHud_ctor(HeartHud *self)
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	int32_t _loc1_ = 0;
-	int32_t _t1;
-	As3List *_t2;
-	int32_t _t3;
-	HeartHudSingle *_t4;
+	HeartHud *_t1;
+	int32_t _t2;
+	As3List *_t3;
+	int32_t _t4;
+	HeartHudSingle *_t5;
 	_loc2_ = 0;
 	_loc3_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(As3List *, self, self->_hearts, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(HeartHud *, _t1), AS3_NN(HeartHud *, _t1)->_hearts, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < HeartHud_HEARTS_MAX) {
 		_loc2_ = AS3_INT((HeartHud_POS_X + (as3_mod(_loc1_, HeartHud_HEARTS_PER_ROW) * HeartHud_HEART_WIDTH)));
-		_loc3_ = AS3_INT((_t1 = HeartHud_POS_Y, (_t1 + ((Number)(AS3_INT(((Number)_loc1_ / HeartHud_HEARTS_PER_ROW))) * HeartHud_HEART_HEIGHT))));
-		_t2 = self->_hearts, _t3 = _loc1_, _t4 = HeartHudSingle_new(_loc2_, _loc3_), List_set(_t2, _t3, any_obj(_t4));
+		_loc3_ = AS3_INT((_t2 = HeartHud_POS_Y, (_t2 + ((Number)(AS3_INT(((Number)_loc1_ / HeartHud_HEARTS_PER_ROW))) * HeartHud_HEART_HEIGHT))));
+		_t3 = self->_hearts, _t4 = _loc1_, _t5 = HeartHudSingle_new(_loc2_, _loc3_), List_set(_t3, _t4, any_obj(_t5));
 		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->_hearts, _loc1_), List_getObj(self->_hearts, _loc1_), &FlxObject_class), false);
 		_loc1_++;
 	}
@@ -128,20 +129,16 @@ void HeartHud_setMaxHp(HeartHud *self, int32_t param1, Player *param2)
 {
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
-	Number _t1;
+	int32_t _t1;
 	int32_t _t2;
-	Number _t3;
-	Number _t4;
-	int32_t _t5;
-	Number _t6;
 	AS3_SELF(self);
 	_loc3_ = param1;
 	if (PlayState_player != NULL) {
-		_t1 = ((Number)_loc3_ * 4), _loc3_ = AS3_INT(_t1), _t1;
-		_t3 = (_t2 = _loc3_, ((Number)_t2 / (Player_hpPerHeart((Player *)PlayState_player)))), _loc3_ = AS3_INT(_t3), _t3;
+		_loc3_ = AS3_INT(((Number)_loc3_ * 4));
+		_loc3_ = AS3_INT((_t1 = _loc3_, ((Number)_t1 / (Player_hpPerHeart((Player *)PlayState_player)))));
 	} else if (param2 != NULL) {
-		_t4 = ((Number)_loc3_ * 4), _loc3_ = AS3_INT(_t4), _t4;
-		_t6 = (_t5 = _loc3_, ((Number)_t5 / (Player_hpPerHeart((Player *)param2)))), _loc3_ = AS3_INT(_t6), _t6;
+		_loc3_ = AS3_INT(((Number)_loc3_ * 4));
+		_loc3_ = AS3_INT((_t2 = _loc3_, ((Number)_t2 / (Player_hpPerHeart((Player *)param2)))));
 	}
 	_loc4_ = 0;
 	while (_loc4_ < HeartHud_HEARTS_MAX) {
@@ -154,20 +151,16 @@ void HeartHud_setCurHp(HeartHud *self, int32_t param1, Player *param2)
 {
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
-	Number _t1;
+	int32_t _t1;
 	int32_t _t2;
-	Number _t3;
-	Number _t4;
-	int32_t _t5;
-	Number _t6;
 	AS3_SELF(self);
 	_loc3_ = param1;
 	if (PlayState_player != NULL) {
-		_t1 = ((Number)_loc3_ * 4), _loc3_ = AS3_INT(_t1), _t1;
-		_t3 = (_t2 = _loc3_, ((Number)_t2 / (Player_hpPerHeart((Player *)PlayState_player)))), _loc3_ = AS3_INT(_t3), _t3;
+		_loc3_ = AS3_INT(((Number)_loc3_ * 4));
+		_loc3_ = AS3_INT((_t1 = _loc3_, ((Number)_t1 / (Player_hpPerHeart((Player *)PlayState_player)))));
 	} else if (param2 != NULL) {
-		_t4 = ((Number)_loc3_ * 4), _loc3_ = AS3_INT(_t4), _t4;
-		_t6 = (_t5 = _loc3_, ((Number)_t5 / (Player_hpPerHeart((Player *)param2)))), _loc3_ = AS3_INT(_t6), _t6;
+		_loc3_ = AS3_INT(((Number)_loc3_ * 4));
+		_loc3_ = AS3_INT((_t2 = _loc3_, ((Number)_t2 / (Player_hpPerHeart((Player *)param2)))));
 	}
 	_loc4_ = 0;
 	while (_loc4_ < HeartHud_HEARTS_MAX) {

@@ -419,6 +419,8 @@ Number BitmapAsset_get_scaleX(BitmapAsset *self)
 
 void BitmapAsset_set_scaleX(BitmapAsset *self, Number param1)
 {
+	void *_t1;
+	Number _t2;
 	AS3_SELF(self);
 	if (V_DisplayObject_get_scaleX(self) == param1) {
 		return;
@@ -427,7 +429,7 @@ void BitmapAsset_set_scaleX(BitmapAsset *self, Number param1)
 		self->scaleX = param1;
 	} else {
 		V_IAssetLayoutFeatures_set_layoutScaleX(self->layoutFeatures, param1);
-		V_IAssetLayoutFeatures_set_layoutWidth(self->layoutFeatures, (Math_abs(param1) * BitmapAsset_get_measuredWidth(self)));
+		_t1 = self->layoutFeatures, V_IAssetLayoutFeatures_set_layoutWidth(_t1, (_t2 = (Math_abs(param1) * BitmapAsset_get_measuredWidth(self))));
 		BitmapAsset_validateTransformMatrix((BitmapAsset *)self);
 	}
 }
@@ -441,6 +443,7 @@ Number BitmapAsset_get_scaleY(BitmapAsset *self)
 
 void BitmapAsset_set_scaleY(BitmapAsset *self, Number param1)
 {
+	BitmapAsset *_t1;
 	AS3_SELF(self);
 	if (V_DisplayObject_get_scaleY(self) == param1) {
 		return;
@@ -449,7 +452,7 @@ void BitmapAsset_set_scaleY(BitmapAsset *self, Number param1)
 		self->scaleY = param1;
 	} else {
 		V_IAssetLayoutFeatures_set_layoutScaleY(self->layoutFeatures, param1);
-		self->_height = (Math_abs(param1) * BitmapAsset_get_measuredHeight(self));
+		_t1 = self, AS3_NN(BitmapAsset *, _t1)->_height = (Math_abs(param1) * BitmapAsset_get_measuredHeight(self));
 		BitmapAsset_validateTransformMatrix((BitmapAsset *)self);
 	}
 }
@@ -564,13 +567,14 @@ void BitmapAsset_initAdvancedLayoutFeatures(BitmapAsset *self)
 {
 	ApplicationDomain *_loc1_ = NULL;
 	void *_loc2_ = NULL;
+	BitmapAsset *_t1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
 	if (self->layoutFeaturesClass == NULL) {
 		_loc1_ = ApplicationDomain_get_currentDomain();
 		if (ApplicationDomain_hasDefinition((ApplicationDomain *)_loc1_, "mx.core::AdvancedLayoutFeatures")) {
-			AS3_STORE_FIELD(const void *, self, self->layoutFeaturesClass, any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)_loc1_, "mx.core::AdvancedLayoutFeatures")));
+			_t1 = self, AS3_STORE_FIELD(const void *, AS3_NN(BitmapAsset *, _t1), AS3_NN(BitmapAsset *, _t1)->layoutFeaturesClass, any_to_classref(ApplicationDomain_getDefinition((ApplicationDomain *)_loc1_, "mx.core::AdvancedLayoutFeatures")));
 		}
 		if (BitmapAsset_MatrixUtilClass == NULL) {
 			if (ApplicationDomain_hasDefinition((ApplicationDomain *)_loc1_, "mx.utils::MatrixUtil")) {

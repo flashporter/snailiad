@@ -136,8 +136,6 @@ void EnemySnelk_hurt(EnemySnelk *self, Number param1)
 void EnemySnelk_update(EnemySnelk *self)
 {
 	int32_t _loc1_ = 0;
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
@@ -155,7 +153,7 @@ void EnemySnelk_update(EnemySnelk *self)
 				_loc1_ = 100;
 			}
 			if (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.8) {
-				_t1 = ((Number)_loc1_ * (-1)), _loc1_ = AS3_INT(_t1), _t1;
+				_loc1_ = AS3_INT(((Number)_loc1_ * (-1)));
 			}
 		} else if (self->x > AS3_NN(Player *, PlayState_player)->x) {
 			_loc1_ = 140;
@@ -165,7 +163,7 @@ void EnemySnelk_update(EnemySnelk *self)
 		AS3_NN(FlxPoint *, self->velocity)->x = _loc1_;
 		AS3_NN(FlxPoint *, self->velocity)->y = ((-240) * any_to_num(List_get(EnemySnelk_HOP_HEIGHT, self->hopNum)));
 		++self->hopNum;
-		_t2 = as3_mod(self->hopNum, AS3_NN(As3List *, EnemySnelk_HOP_HEIGHT)->length), self->hopNum = AS3_INT(_t2), _t2;
+		self->hopNum = AS3_INT(as3_mod(self->hopNum, AS3_NN(As3List *, EnemySnelk_HOP_HEIGHT)->length));
 		self->hopTimeout = 1;
 	}
 	if (AS3_NN(FlxPoint *, self->velocity)->x < 0) {

@@ -50,10 +50,13 @@ FlxInput *FlxInput_new(void)
 void FlxInput_ctor(FlxInput *self)
 {
 	int32_t _loc1_ = 0;
+	FlxInput *_t1;
+	FlxInput *_t2;
+	FlxInput *_t3;
 	/* super() */ (void)0;
-	AS3_STORE_WB_ANY(self->_lookup, any_obj(Dict_new()));
-	AS3_STORE_FIELD(As3List *, self, self->_map, List_newLength((Number)(self->_t)));
-	AS3_STORE_FIELD(As3List *, self, self->_lastKeys, List_new());
+	_t1 = self, AS3_STORE_WB_ANY(AS3_NN(FlxInput *, _t1)->_lookup, any_obj(Dict_new()));
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxInput *, _t2), AS3_NN(FlxInput *, _t2)->_map, List_newLength((Number)(self->_t)));
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxInput *, _t3), AS3_NN(FlxInput *, _t3)->_lastKeys, List_new());
 	_loc1_ = 0;
 	while (_loc1_ < self->_ringLength) {
 		List_set(self->_lastKeys, _loc1_, any_str(" "));
@@ -138,7 +141,6 @@ bool FlxInput_justReleased(FlxInput *self, const char *param1)
 void FlxInput_handleKeyDown(FlxInput *self, KeyboardEvent *param1)
 {
 	Any _loc2_ = ANY_NULL;
-	Number _t1;
 	AS3_SELF(self);
 	_loc2_ = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, param1)->keyCode));
 	if (any_is_null(_loc2_)) {
@@ -152,7 +154,7 @@ void FlxInput_handleKeyDown(FlxInput *self, KeyboardEvent *param1)
 	dyn_index_set_in(&FlxInput_class, any_obj(self), dyn_get_site(&_dx17, &FlxInput_class, _loc2_, "name"), any_bool(true));
 	List_set(self->_lastKeys, self->_ringPos, dyn_get_site(&_dx18, &FlxInput_class, _loc2_, "name"));
 	++self->_ringPos;
-	_t1 = as3_mod(self->_ringPos, self->_ringLength), self->_ringPos = AS3_INT(_t1), _t1;
+	self->_ringPos = AS3_INT(as3_mod(self->_ringPos, self->_ringLength));
 }
 
 const char *FlxInput_getLastKeys(FlxInput *self, int32_t param1)

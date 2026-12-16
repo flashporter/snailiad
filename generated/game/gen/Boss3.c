@@ -173,6 +173,8 @@ Boss3 *Boss3_new(int32_t param1, int32_t param2)
 
 void Boss3_ctor(Boss3 *self, int32_t param1, int32_t param2)
 {
+	Boss3 *_t1;
+	Boss3 *_t2;
 	self->_shotNum = self->SHOT_NUM;
 	SUPER(Boss_ctor((Boss *)self, param1, param2, Boss3_MAX_HP, Boss3_DEFENSE, Boss3_OFFENSE, false));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss3_)), true, true, AS3_UINT(Boss3_IMG_WIDTH), AS3_UINT(Boss3_IMG_HEIGHT), false);
@@ -195,8 +197,8 @@ void Boss3_ctor(Boss3 *self, int32_t param1, int32_t param2)
 		self->SHOT_NUM += 2;
 		self->_bossSpeed += 0.2;
 	}
-	AS3_STORE_FIELD(As3List *, self, self->_spawn, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->_shields, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss3 *, _t1), AS3_NN(Boss3 *, _t1)->_spawn, List_new());
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss3 *, _t2), AS3_NN(Boss3 *, _t2)->_shields, List_new());
 }
 
 void Boss3_destroy(Boss3 *self)
@@ -220,10 +222,9 @@ void Boss3_destroy(Boss3 *self)
 
 Number Boss3_getDecision(Boss3 *self)
 {
-	Number _t1;
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
-	_t1 = as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss3_DECISION_TABLE)->length), self->_decisionTableIndex = AS3_INT(_t1), _t1;
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss3_DECISION_TABLE)->length));
 	return any_to_num(List_get(Boss3_DECISION_TABLE, self->_decisionTableIndex));
 	return NAN;
 }

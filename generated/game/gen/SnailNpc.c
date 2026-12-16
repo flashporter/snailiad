@@ -626,6 +626,7 @@ void SnailNpc_update(SnailNpc *self)
 {
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -634,7 +635,7 @@ void SnailNpc_update(SnailNpc *self)
 	}
 	if ((self->_snailNum == 39) || (self->_snailNum == 38)) {
 		self->_elapsed += FlxG_elapsed;
-		AS3_NN(FlxPoint *, self->offset)->y = (sin((self->_elapsed * 0.5)) * 5);
+		_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->y = (sin((self->_elapsed * 0.5)) * 5);
 	}
 	if (self->_talkOpen) {
 		switch (self->_snailNum) {

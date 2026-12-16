@@ -157,7 +157,9 @@ void Platform4b_update(Platform4b *self)
 	int32_t _t1;
 	Number _t2;
 	Number _t3;
-	int32_t _t4;
+	Player *_t4;
+	int32_t _t5;
+	Player *_t6;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -205,18 +207,18 @@ void Platform4b_update(Platform4b *self)
 						AS3_NN(Player *, PlayState_player)->y += _loc3_;
 						AS3_NN(FlxPoint *, AS3_NN(Player *, PlayState_player)->velocity)->x = 0;
 						if (_loc5_ < 0) {
-							AS3_NN(Player *, PlayState_player)->x = (AS3_INT(self->x) + self->width);
+							_t4 = PlayState_player, AS3_NN(Player *, _t4)->x = (AS3_INT(self->x) + self->width);
 						}
 					}
 				}
 			} else if ((int64_t)(AS3_NN(Player *, PlayState_player)->_gravityDir) == (int64_t)Player_GRAV_RIGHT) {
-				_loc5_ = (int32_t)(uint32_t)((_t4 = AS3_INT(self->x), ((int64_t)_t4 - (AS3_INT((AS3_NN(Player *, PlayState_player)->x + AS3_NN(Player *, PlayState_player)->width))))));
+				_loc5_ = (int32_t)(uint32_t)((_t5 = AS3_INT(self->x), ((int64_t)_t5 - (AS3_INT((AS3_NN(Player *, PlayState_player)->x + AS3_NN(Player *, PlayState_player)->width))))));
 				if (((Math_abs(_loc5_) < 3) && ((AS3_NN(Player *, PlayState_player)->y + AS3_NN(Player *, PlayState_player)->height) > self->y)) && (AS3_NN(Player *, PlayState_player)->y < (self->y + self->height))) {
 					if (!(Player_pressedJump((Player *)PlayState_player))) {
 						AS3_NN(Player *, PlayState_player)->y += _loc3_;
 						AS3_NN(FlxPoint *, AS3_NN(Player *, PlayState_player)->velocity)->x = 0;
 						if (_loc5_ > 0) {
-							AS3_NN(Player *, PlayState_player)->x = (AS3_INT(self->x) - AS3_NN(Player *, PlayState_player)->width);
+							_t6 = PlayState_player, AS3_NN(Player *, _t6)->x = (AS3_INT(self->x) - AS3_NN(Player *, PlayState_player)->width);
 						}
 					}
 				}

@@ -98,6 +98,11 @@ FlxTilemap *FlxTilemap_new(void)
 
 void FlxTilemap_ctor(FlxTilemap *self)
 {
+	FlxTilemap *_t1;
+	FlxTilemap *_t2;
+	FlxTilemap *_t3;
+	FlxObject *_t4;
+	FlxTilemap *_t5;
 	AS3_STORE_WB_ANY(self->getTile, any_fn(self, (void *)FlxTilemap_getTileNoWrap));
 	AS3_STORE_WB_ANY(self->setTile, any_fn(self, (void *)FlxTilemap_setTileNoWrap));
 	SUPER(FlxObject_ctor((FlxObject *)self, 0, 0, 0, 0));
@@ -109,18 +114,18 @@ void FlxTilemap_ctor(FlxTilemap *self)
 	self->heightInTiles = 0;
 	self->totalTiles = 0;
 	AS3_STORE_FIELD(BitmapData *, self, self->_buffer, NULL);
-	AS3_STORE_FIELD(FlxPoint *, self, self->_bufferLoc, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(Rectangle *, self, self->_flashRect2, Rectangle_alloc(0, 0, 0, 0));
+	_t1 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxTilemap *, _t1), AS3_NN(FlxTilemap *, _t1)->_bufferLoc, FlxPoint_new(0, 0));
+	_t2 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(FlxTilemap *, _t2), AS3_NN(FlxTilemap *, _t2)->_flashRect2, Rectangle_alloc(0, 0, 0, 0));
 	AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, self->_flashRect2);
 	AS3_STORE_FIELD(As3List *, self, self->_data, NULL);
 	self->_tileWidth = 0;
 	self->_tileHeight = 0;
 	AS3_STORE_FIELD(As3List *, self, self->_rects, NULL);
 	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, NULL);
-	AS3_STORE_FIELD(FlxObject *, self, self->_block, FlxObject_new(0, 0, 0, 0));
-	AS3_NN(FlxObject *, self->_block)->width = (AS3_NN(FlxObject *, self->_block)->height = 0);
+	_t3 = self, AS3_STORE_FIELD(FlxObject *, AS3_NN(FlxTilemap *, _t3), AS3_NN(FlxTilemap *, _t3)->_block, FlxObject_new(0, 0, 0, 0));
+	_t4 = self->_block, AS3_NN(FlxObject *, _t4)->width = (AS3_NN(FlxObject *, self->_block)->height = 0);
 	V_FlxObject_set_fixed(self->_block, true);
-	AS3_STORE_FIELD(As3List *, self, self->_callbacks, List_new());
+	_t5 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxTilemap *, _t5), AS3_NN(FlxTilemap *, _t5)->_callbacks, List_new());
 	V_FlxObject_set_fixed(self, true);
 }
 
@@ -224,12 +229,24 @@ FlxTilemap *FlxTilemap_loadMap(FlxTilemap *self, const char *param1, const void 
 	uint32_t _loc9_ = 0;
 	uint32_t _loc12_ = 0;
 	uint32_t _loc13_ = 0;
-	As3List *_t1;
-	uint32_t _t2;
-	As3List *_t3;
-	uint32_t _t4;
-	Number _t5;
-	Number _t6;
+	FlxTilemap *_t1;
+	As3List *_t2;
+	uint32_t _t3;
+	As3List *_t4;
+	uint32_t _t5;
+	FlxTilemap *_t6;
+	FlxTilemap *_t7;
+	Number _t8;
+	Number _t9;
+	Number _t10;
+	FlxTilemap *_t11;
+	FlxTilemap *_t12;
+	FlxTilemap *_t13;
+	FlxTilemap *_t14;
+	Number _t15;
+	FlxTilemap *_t16;
+	Number _t17;
+	FlxTilemap *_t18;
 	AS3_SELF(self);
 	_loc7_ = NULL;
 	_loc10_ = 0;
@@ -238,10 +255,10 @@ FlxTilemap *FlxTilemap_loadMap(FlxTilemap *self, const char *param1, const void 
 	_loc6_ = as3_getTimer();
 	_loc8_ = as3_str_split(AS3_NN(const char *, param1), "\n", 0x7fffffff);
 	self->heightInTiles = AS3_NN(As3List *, _loc8_)->length;
-	AS3_STORE_FIELD(As3List *, self, self->_data, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxTilemap *, _t1), AS3_NN(FlxTilemap *, _t1)->_data, List_new());
 	_loc9_ = 0;
 	while (_loc9_ < self->heightInTiles) {
-		_loc7_ = as3_split_nums((_t1 = _loc8_, _t2 = _loc9_++, List_get(_t1, (int32_t)(_t2))), ",", &FlxTilemap_class);
+		_loc7_ = as3_split_nums((_t2 = _loc8_, _t3 = _loc9_++, List_get(_t2, (int32_t)(_t3))), ",", &FlxTilemap_class);
 		if ((int64_t)(AS3_NN(As3List *, _loc7_)->length) <= (int64_t)1) {
 			--self->heightInTiles;
 		} else {
@@ -254,7 +271,7 @@ FlxTilemap *FlxTilemap_loadMap(FlxTilemap *self, const char *param1, const void 
 				if (!(_loc10_ < self->widthInTiles)) {
 					break;
 				}
-				List_push(AS3_NN(As3List *, self->_data), any_num(AS3_UINT(any_to_num((_t3 = _loc7_, _t4 = _loc10_++, List_get(_t3, (int32_t)(_t4)))))));
+				List_push(AS3_NN(As3List *, self->_data), any_num(AS3_UINT(any_to_num((_t4 = _loc7_, _t5 = _loc10_++, List_get(_t4, (int32_t)(_t5)))))));
 			}
 		}
 	}
@@ -262,13 +279,13 @@ FlxTilemap *FlxTilemap_loadMap(FlxTilemap *self, const char *param1, const void 
 	self->_wrapCenterOffsetY = AS3_UINT((((Number)4294967295u / 2) - as3_mod(((Number)4294967295u / 2), self->heightInTiles)));
 	self->totalTiles = AS3_UINT(((Number)self->widthInTiles * self->heightInTiles));
 	if (self->auto_ > FlxTilemap_OFF) {
-		self->collideIndex = AS3_UINT((_t6 = (_t5 = 1, self->drawIndex = AS3_UINT(_t5), _t5), self->startingIndex = AS3_UINT(_t6), _t6));
+		_t6 = self, (_t10 = (_t7 = self, (_t9 = (_t8 = 1, self->drawIndex = AS3_UINT(_t8), _t8), AS3_NN(FlxTilemap *, _t7)->startingIndex = AS3_UINT(_t9), _t9)), AS3_NN(FlxTilemap *, _t6)->collideIndex = AS3_UINT(_t10), _t10);
 		_loc11_ = 0;
 		while (_loc11_ < self->totalTiles) {
 			FlxTilemap_autoTile((FlxTilemap *)self, _loc11_++);
 		}
 	}
-	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, FlxG_addBitmap(param2, false, false, NULL));
+	_t11 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxTilemap *, _t11), AS3_NN(FlxTilemap *, _t11)->_pixels, FlxG_addBitmap(param2, false, false, NULL));
 	self->_tileWidth = param3;
 	if ((int64_t)self->_tileWidth == (int64_t)0) {
 		self->_tileWidth = AS3_UINT(self->_pixels->height);
@@ -281,23 +298,23 @@ FlxTilemap *FlxTilemap_loadMap(FlxTilemap *self, const char *param1, const void 
 	AS3_NN(FlxObject *, self->_block)->height = (Number)(self->_tileHeight);
 	self->width = ((Number)self->widthInTiles * self->_tileWidth);
 	self->height = ((Number)self->heightInTiles * self->_tileHeight);
-	AS3_STORE_FIELD(As3List *, self, self->_rects, List_newLength((Number)(self->totalTiles)));
+	_t12 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxTilemap *, _t12), AS3_NN(FlxTilemap *, _t12)->_rects, List_newLength((Number)(self->totalTiles)));
 	_loc11_ = 0;
 	while (_loc11_ < self->totalTiles) {
 		FlxTilemap_updateTile((FlxTilemap *)self, _loc11_++);
 	}
 	_loc12_ = AS3_UINT((((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_ceil(((Number)FlxG_width / self->_tileWidth))) + 1)) * self->_tileWidth));
 	_loc13_ = AS3_UINT((((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_ceil(((Number)FlxG_height / self->_tileHeight))) + 1)) * self->_tileHeight));
-	AS3_STORE_FIELD(BitmapData *, self, self->_buffer, BitmapData_new((int32_t)(_loc12_), (int32_t)(_loc13_), true, 0));
-	self->_screenRows = AS3_UINT((ceil(((Number)FlxG_height / self->_tileHeight)) + 1));
+	_t13 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxTilemap *, _t13), AS3_NN(FlxTilemap *, _t13)->_buffer, BitmapData_new((int32_t)(_loc12_), (int32_t)(_loc13_), true, 0));
+	_t14 = self, (_t15 = (ceil(((Number)FlxG_height / self->_tileHeight)) + 1), AS3_NN(FlxTilemap *, _t14)->_screenRows = AS3_UINT(_t15), _t15);
 	if (self->_screenRows > self->heightInTiles) {
 		self->_screenRows = self->heightInTiles;
 	}
-	self->_screenCols = AS3_UINT((ceil(((Number)FlxG_width / self->_tileWidth)) + 1));
+	_t16 = self, (_t17 = (ceil(((Number)FlxG_width / self->_tileWidth)) + 1), AS3_NN(FlxTilemap *, _t16)->_screenCols = AS3_UINT(_t17), _t17);
 	if (self->_screenCols > self->widthInTiles) {
 		self->_screenCols = self->widthInTiles;
 	}
-	AS3_STORE_FIELD(const char *, self, self->_bbKey, any_String(any_classref(param2)));
+	_t18 = self, AS3_STORE_FIELD(const char *, AS3_NN(FlxTilemap *, _t18), AS3_NN(FlxTilemap *, _t18)->_bbKey, any_String(any_classref(param2)));
 	FlxTilemap_generateBoundingTiles((FlxTilemap *)self);
 	V_FlxObject_refreshHulls(self);
 	self->_flashRect->x = 0;
@@ -319,8 +336,11 @@ void FlxTilemap_generateBoundingTiles(FlxTilemap *self)
 	uint32_t _loc1_ = 0;
 	const char *_loc2_ = NULL;
 	bool _loc3_ = false;
-	Number _t1;
-	Number _t2;
+	FlxTilemap *_t1;
+	Rectangle *_t2;
+	Rectangle *_t3;
+	Rectangle *_t4;
+	Rectangle *_t5;
 	AS3_SELF(self);
 	_loc4_ = false;
 	_loc5_ = NULL;
@@ -335,7 +355,7 @@ void FlxTilemap_generateBoundingTiles(FlxTilemap *self)
 	_loc1_ = FlxObject_getBoundingColor((FlxObject *)self);
 	_loc2_ = AS3_CAT(self->_bbKey, ":BBTILES", as3_num_str(_loc1_));
 	_loc3_ = FlxG_checkBitmapCache(_loc2_);
-	AS3_STORE_FIELD(BitmapData *, self, self->_bbPixels, FlxG_createBitmap(AS3_UINT(self->_pixels->width), AS3_UINT(self->_pixels->height), 0, true, _loc2_));
+	_t1 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxTilemap *, _t1), AS3_NN(FlxTilemap *, _t1)->_bbPixels, FlxG_createBitmap(AS3_UINT(self->_pixels->width), AS3_UINT(self->_pixels->height), 0, true, _loc2_));
 	if (!_loc3_) {
 		self->_flashRect->width = self->_pixels->width;
 		self->_flashRect->height = self->_pixels->height;
@@ -352,11 +372,11 @@ void FlxTilemap_generateBoundingTiles(FlxTilemap *self)
 		_loc5_ = FlxG_createBitmap(self->_tileWidth, self->_tileHeight, 0, true, _loc2_);
 		if (!_loc3_) {
 			BitmapData_fillRect((BitmapData *)_loc5_, (*self->_flashRect), _loc1_);
-			self->_flashRect->x = (self->_flashRect->y = 1);
+			_t2 = self->_flashRect, _t2->x = (self->_flashRect->y = 1);
 			self->_flashRect->width -= 2;
 			self->_flashRect->height -= 2;
 			BitmapData_fillRect((BitmapData *)_loc5_, (*self->_flashRect), 0);
-			self->_flashRect->x = (self->_flashRect->y = 0);
+			_t3 = self->_flashRect, _t3->x = (self->_flashRect->y = 0);
 			self->_flashRect->width = (Number)(self->_tileWidth);
 			self->_flashRect->height = (Number)(self->_tileHeight);
 		}
@@ -367,11 +387,11 @@ void FlxTilemap_generateBoundingTiles(FlxTilemap *self)
 		_loc6_ = FlxG_createBitmap(self->_tileWidth, self->_tileHeight, 0, true, _loc2_);
 		if (!_loc3_) {
 			BitmapData_fillRect((BitmapData *)_loc6_, (*self->_flashRect), _loc1_);
-			self->_flashRect->x = (self->_flashRect->y = 1);
+			_t4 = self->_flashRect, _t4->x = (self->_flashRect->y = 1);
 			self->_flashRect->width -= 2;
 			self->_flashRect->height -= 2;
 			BitmapData_fillRect((BitmapData *)_loc6_, (*self->_flashRect), 0);
-			self->_flashRect->x = (self->_flashRect->y = 0);
+			_t5 = self->_flashRect, _t5->x = (self->_flashRect->y = 0);
 			self->_flashRect->width = (Number)(self->_tileWidth);
 			self->_flashRect->height = (Number)(self->_tileHeight);
 		}
@@ -387,9 +407,9 @@ void FlxTilemap_generateBoundingTiles(FlxTilemap *self)
 				} else {
 					BitmapData_copyPixels((BitmapData *)self->_bbPixels, (const BitmapData *)_loc6_, (*self->_flashRect), (*self->_flashPoint), true);
 				}
-				_t1 = ((int64_t)_loc8_ + self->_tileWidth), _loc8_ = AS3_UINT(_t1), _t1;
+				_loc8_ = (uint32_t)(((int64_t)_loc8_ + self->_tileWidth));
 			}
-			_t2 = ((int64_t)_loc7_ + self->_tileHeight), _loc7_ = AS3_UINT(_t2), _t2;
+			_loc7_ = (uint32_t)(((int64_t)_loc7_ + self->_tileHeight));
 		}
 		self->_flashRect->x = 0;
 		self->_flashRect->y = 0;
@@ -407,9 +427,9 @@ void FlxTilemap_renderTilemap(FlxTilemap *self)
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
-	As3List *_t1;
-	uint32_t _t2;
-	Number _t3;
+	FlxTilemap *_t1;
+	As3List *_t2;
+	uint32_t _t3;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc6_ = 0;
@@ -447,14 +467,14 @@ void FlxTilemap_renderTilemap(FlxTilemap *self)
 		_loc6_ = 0;
 		self->_flashPoint->x = 0;
 		while (_loc6_ < self->_screenCols) {
-			AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, ((Rectangle *)((void *)(_t1 = self->_rects, _t2 = _loc7_++, List_getObj(_t1, (int32_t)(_t2))))));
+			_t1 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(FlxTilemap *, _t1), AS3_NN(FlxTilemap *, _t1)->_flashRect, ((Rectangle *)((void *)(_t2 = self->_rects, _t3 = _loc7_++, List_getObj(_t2, (int32_t)(_t3))))));
 			if (self->_flashRect != NULL) {
 				BitmapData_copyPixels((BitmapData *)self->_buffer, (const BitmapData *)_loc1_, (*self->_flashRect), (*self->_flashPoint), true);
 			}
 			self->_flashPoint->x += self->_tileWidth;
 			_loc6_++;
 		}
-		_t3 = ((int64_t)_loc4_ + self->widthInTiles), _loc4_ = AS3_INT(_t3), _t3;
+		_loc4_ = (int32_t)(uint32_t)(((int64_t)_loc4_ + self->widthInTiles));
 		self->_flashPoint->y += self->_tileHeight;
 		_loc5_++;
 	}
@@ -527,8 +547,9 @@ bool FlxTilemap_overlaps(FlxTilemap *self, FlxObject *param1)
 	uint32_t _loc11_ = 0;
 	bool _loc12_ = false;
 	uint32_t _loc13_ = 0;
-	As3List *_t1;
-	uint32_t _t2;
+	FlxObject *_t1;
+	As3List *_t2;
+	uint32_t _t3;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = 0;
@@ -562,7 +583,7 @@ bool FlxTilemap_overlaps(FlxTilemap *self, FlxObject *param1)
 	_loc13_ = 0;
 	while (_loc13_ < _loc11_) {
 		AS3_NN(FlxObject *, self->_block)->x = any_to_num(dyn_get_site(&_dx2, &FlxTilemap_class, List_get(_loc4_, (int32_t)(_loc13_)), "x"));
-		AS3_NN(FlxObject *, self->_block)->y = any_to_num(dyn_get_site(&_dx3, &FlxTilemap_class, (_t1 = _loc4_, _t2 = _loc13_++, List_get(_t1, (int32_t)(_t2))), "y"));
+		_t1 = self->_block, AS3_NN(FlxObject *, _t1)->y = any_to_num(dyn_get_site(&_dx3, &FlxTilemap_class, (_t2 = _loc4_, _t3 = _loc13_++, List_get(_t2, (int32_t)(_t3))), "y"));
 		if (V_FlxObject_overlaps(self->_block, param1)) {
 			return true;
 		}
@@ -607,7 +628,6 @@ void FlxTilemap_preCollide(FlxTilemap *self, FlxObject *param1)
 	As3List *_t3;
 	uint32_t _t4;
 	FlxPoint *_t5;
-	Number _t6;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = 0;
@@ -643,7 +663,7 @@ void FlxTilemap_preCollide(FlxTilemap *self, FlxObject *param1)
 			}
 			_loc3_++;
 		}
-		_t6 = ((int64_t)_loc4_ + self->widthInTiles), _loc4_ = AS3_UINT(_t6), _t6;
+		_loc4_ = (uint32_t)(((int64_t)_loc4_ + self->widthInTiles));
 		_loc2_++;
 	}
 	if (AS3_NN(As3List *, self->colOffsets)->length != _loc5_) {
@@ -859,8 +879,6 @@ bool FlxTilemap_ray(FlxTilemap *self, Number param1, Number param2, Number param
 	Number _loc14_ = NAN;
 	Number _loc15_ = NAN;
 	uint32_t _loc18_ = 0;
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	_loc16_ = 0;
 	_loc17_ = 0;
@@ -892,8 +910,8 @@ bool FlxTilemap_ray(FlxTilemap *self, Number param1, Number param2, Number param
 			_loc16_ = AS3_UINT(((Number)_loc14_ / self->_tileWidth));
 			_loc17_ = AS3_UINT(((Number)_loc15_ / self->_tileHeight));
 			if (any_to_num(any_as_prim(List_get(self->_data, AS3_INT((((Number)_loc17_ * self->widthInTiles) + _loc16_))), 'u')) >= self->collideIndex) {
-				_t1 = ((Number)_loc16_ * self->_tileWidth), _loc16_ = AS3_UINT(_t1), _t1;
-				_t2 = ((Number)_loc17_ * self->_tileHeight), _loc17_ = AS3_UINT(_t2), _t2;
+				_loc16_ = AS3_UINT(((Number)_loc16_ * self->_tileWidth));
+				_loc17_ = AS3_UINT(((Number)_loc17_ * self->_tileHeight));
 				_loc19_ = 0;
 				_loc20_ = 0;
 				_loc22_ = (_loc14_ - _loc12_);
@@ -975,7 +993,6 @@ void FlxTilemap_updateTile(FlxTilemap *self, uint32_t param1)
 {
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
-	Number _t1;
 	AS3_SELF(self);
 	if (any_to_num(List_get(self->_data, (int32_t)(param1))) < self->drawIndex) {
 		List_set(self->_rects, (int32_t)(param1), any_obj(NULL));
@@ -985,7 +1002,7 @@ void FlxTilemap_updateTile(FlxTilemap *self, uint32_t param1)
 	_loc3_ = 0;
 	if ((int64_t)_loc2_ >= (int64_t)self->_pixels->width) {
 		_loc3_ = AS3_UINT(((Number)(AS3_UINT(((Number)_loc2_ / self->_pixels->width))) * self->_tileHeight));
-		_t1 = as3_mod(_loc2_, self->_pixels->width), _loc2_ = AS3_UINT(_t1), _t1;
+		_loc2_ = AS3_UINT(as3_mod(_loc2_, self->_pixels->width));
 	}
 	List_setNewRect(self->_rects, (int32_t)(param1), (Number)(_loc2_), (Number)(_loc3_), (Number)(self->_tileWidth), (Number)(self->_tileHeight));
 }

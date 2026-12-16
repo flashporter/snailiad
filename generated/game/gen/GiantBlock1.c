@@ -124,9 +124,8 @@ void GiantBlock1_touch(GiantBlock1 *self, Player *param1)
 
 void GiantBlock1_hurt(GiantBlock1 *self, Number param1)
 {
-	Number _t1;
+	int32_t _t1;
 	int32_t _t2;
-	int32_t _t3;
 	AS3_SELF(self);
 	if (self->_lastHurt > 0) {
 		return;
@@ -135,10 +134,10 @@ void GiantBlock1_hurt(GiantBlock1 *self, Number param1)
 	if (param1 <= 0) {
 		Sfx_playEnemyPingOffArmor();
 	} else {
-		_t1 = (self->_hp - param1), self->_hp = AS3_INT(_t1), _t1;
+		self->_hp = AS3_INT((self->_hp - param1));
 		if (self->_hp <= 0) {
 			Sfx_playEnemyKilled();
-			_t2 = AS3_INT(self->x), _t3 = AS3_INT(self->y), ExplosionPool_boom((ExplosionPool *)PlayState_explosionPool, _t2, _t3, 0, 10, AS3_INT(((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 3) + 1)));
+			_t1 = AS3_INT(self->x), _t2 = AS3_INT(self->y), ExplosionPool_boom((ExplosionPool *)PlayState_explosionPool, _t1, _t2, 0, 10, AS3_INT(((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 3) + 1)));
 			V_FlxObject_kill(self);
 		} else {
 			Sfx_playRandomExplode();

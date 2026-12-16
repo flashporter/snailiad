@@ -141,6 +141,8 @@ TextLineMetrics *UITextFormat_measure(UITextFormat *self, const char *param1, bo
 	void *_loc5_ = NULL;
 	Any _loc6_ = ANY_NULL;
 	TextLineMetrics *_loc7_ = NULL;
+	TextLineMetrics *_t1;
+	TextLineMetrics *_t2;
 	AS3_SELF(self);
 	if (!(as3_str_truthy(param1))) {
 		param1 = "";
@@ -178,8 +180,8 @@ TextLineMetrics *UITextFormat_measure(UITextFormat *self, const char *param1, bo
 		AS3_NN(TextLineMetrics *, _loc7_)->width = any_to_num(any_add(any_num(AS3_NN(TextLineMetrics *, _loc7_)->width), self->indent));
 	}
 	if (param3) {
-		AS3_NN(TextLineMetrics *, _loc7_)->width = ceil(AS3_NN(TextLineMetrics *, _loc7_)->width);
-		AS3_NN(TextLineMetrics *, _loc7_)->height = ceil(AS3_NN(TextLineMetrics *, _loc7_)->height);
+		_t1 = _loc7_, AS3_NN(TextLineMetrics *, _t1)->width = ceil(AS3_NN(TextLineMetrics *, _loc7_)->width);
+		_t2 = _loc7_, AS3_NN(TextLineMetrics *, _t2)->height = ceil(AS3_NN(TextLineMetrics *, _loc7_)->height);
 	}
 	return _loc7_;
 	return NULL;

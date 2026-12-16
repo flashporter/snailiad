@@ -111,13 +111,15 @@ EnemyPincer *EnemyPincer_new(int32_t param1, int32_t param2)
 
 void EnemyPincer_ctor(EnemyPincer *self, int32_t param1, int32_t param2)
 {
+	EnemyPincer *_t1;
+	Number _t2;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, EnemyPincer_MAX_HP, EnemyPincer_DEFENSE, EnemyPincer_OFFENSE, false));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyPincer_)), true, true, AS3_UINT(EnemyPincer_IMG_WIDTH), AS3_UINT(EnemyPincer_IMG_HEIGHT), false);
 	self->width = EnemyPincer_IMG_WIDTH;
 	self->height = EnemyPincer_IMG_HEIGHT;
 	param1 -= EnemyPincer_IMG_OFS_X;
 	param2 -= EnemyPincer_IMG_OFS_Y;
-	self->moveTimeoutIndex = AS3_INT(as3_mod(AS3_INT((((Number)param1 / 16) + ((Number)param2 / 8))), AS3_NN(As3List *, EnemyPincer_MOVE_TIMEOUT)->length));
+	_t1 = self, (_t2 = as3_mod(AS3_INT((((Number)param1 / 16) + ((Number)param2 / 8))), AS3_NN(As3List *, EnemyPincer_MOVE_TIMEOUT)->length), AS3_NN(EnemyPincer *, _t1)->moveTimeoutIndex = AS3_INT(_t2), _t2);
 	self->moveTimeout = any_to_num(List_get(EnemyPincer_MOVE_TIMEOUT, self->moveTimeoutIndex));
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
@@ -153,7 +155,7 @@ void EnemyPincer_shoot(EnemyPincer *self, Number param1)
 void EnemyPincer_update(EnemyPincer *self)
 {
 	Number _loc1_ = NAN;
-	Number _t1;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
@@ -163,14 +165,14 @@ void EnemyPincer_update(EnemyPincer *self)
 		self->moveTimeout -= FlxG_elapsed;
 		if ((self->moveTimeout < 0) && (Math_abs((AS3_NN(Player *, PlayState_player)->x - self->x)) < self->REACT_DISTANCE)) {
 			++self->moveTimeoutIndex;
-			_t1 = as3_mod(self->moveTimeoutIndex, AS3_NN(As3List *, EnemyPincer_MOVE_TIMEOUT)->length), self->moveTimeoutIndex = AS3_INT(_t1), _t1;
+			self->moveTimeoutIndex = AS3_INT(as3_mod(self->moveTimeoutIndex, AS3_NN(As3List *, EnemyPincer_MOVE_TIMEOUT)->length));
 			self->moveTimeout = any_to_num(List_get(EnemyPincer_MOVE_TIMEOUT, self->moveTimeoutIndex));
 			if ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.9) && self->landed) {
 				AS3_NN(FlxPoint *, self->velocity)->y = ((-130) * any_to_num(List_get(EnemyPincer_JUMP_HEIGHT, self->moveTimeoutIndex)));
 				self->landed = false;
 			}
 			if (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.77) {
-				AS3_NN(FlxPoint *, self->velocity)->x = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) < 0.5) ? (-EnemyPincer_SPEED) : EnemyPincer_SPEED);
+				_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) < 0.5) ? (-EnemyPincer_SPEED) : EnemyPincer_SPEED);
 			} else if (AS3_NN(Player *, PlayState_player)->x < self->x) {
 				AS3_NN(FlxPoint *, self->velocity)->x = (-EnemyPincer_SPEED);
 			} else {

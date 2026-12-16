@@ -157,11 +157,12 @@ EndingEnemy *EndingEnemy_new(int32_t param1, int32_t param2, int32_t param3)
 
 void EndingEnemy_ctor(EndingEnemy *self, int32_t param1, int32_t param2, int32_t param3)
 {
-	int _s1;
-	int32_t _t2;
+	FlxPoint *_t1;
+	int _s2;
+	int32_t _t3;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	self->active = true;
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	self->_type = param3;
 	if (param3 == EndingEnemy_TYPE_NONE) {
 		self->width = 0;
@@ -169,9 +170,9 @@ void EndingEnemy_ctor(EndingEnemy *self, int32_t param1, int32_t param2, int32_t
 		self->visible = false;
 		return;
 	}
-	_t2 = param3;
-	_s1 = (_t2 == EndingEnemy_TYPE_SPIKEY) ? 0 : (_t2 == EndingEnemy_TYPE_SPIKEY2) ? 1 : (_t2 == EndingEnemy_TYPE_BABYFISH) ? 2 : (_t2 == EndingEnemy_TYPE_BABYFISH2) ? 3 : (_t2 == EndingEnemy_TYPE_FLOATSPIKE) ? 4 : (_t2 == EndingEnemy_TYPE_FLOATSPIKE2) ? 5 : (_t2 == EndingEnemy_TYPE_BLOB1) ? 6 : (_t2 == EndingEnemy_TYPE_BLOB2) ? 7 : (_t2 == EndingEnemy_TYPE_BLOB3) ? 8 : (_t2 == EndingEnemy_TYPE_BLOB4) ? 9 : (_t2 == EndingEnemy_TYPE_CHIRPY) ? 10 : (_t2 == EndingEnemy_TYPE_CHIRPY2) ? 11 : (_t2 == EndingEnemy_TYPE_BATTY_BAT) ? 12 : (_t2 == EndingEnemy_TYPE_FIREBALL) ? 13 : (_t2 == EndingEnemy_TYPE_ICEBALL) ? 14 : (_t2 == EndingEnemy_TYPE_SECRET_SNELK) ? 15 : (_t2 == EndingEnemy_TYPE_KITTY) ? 16 : (_t2 == EndingEnemy_TYPE_DANDELION) ? 17 : (_t2 == EndingEnemy_TYPE_CANNON_HUB) ? 18 : (_t2 == EndingEnemy_TYPE_CANNON) ? 19 : (_t2 == EndingEnemy_TYPE_CANNON2_HUB) ? 20 : (_t2 == EndingEnemy_TYPE_CANNON2) ? 21 : (_t2 == EndingEnemy_TYPE_SNAKEY) ? 22 : (_t2 == EndingEnemy_TYPE_BLUE_SNAKEY) ? 23 : (_t2 == EndingEnemy_TYPE_SKY_SNAKE) ? 24 : (_t2 == EndingEnemy_TYPE_SPIDER) ? 25 : (_t2 == EndingEnemy_TYPE_SPIDER_MAMA) ? 26 : (_t2 == EndingEnemy_TYPE_GRAVITY_TURTLE) ? 27 : (_t2 == EndingEnemy_TYPE_CHERRY_TURTLE) ? 28 : (_t2 == EndingEnemy_TYPE_JELLYFISH) ? 29 : (_t2 == EndingEnemy_TYPE_SEAHORSE) ? 30 : (_t2 == EndingEnemy_TYPE_TALLFISH) ? 31 : (_t2 == EndingEnemy_TYPE_TALLFISH2) ? 32 : (_t2 == EndingEnemy_TYPE_WALLEYE) ? 33 : (_t2 == EndingEnemy_TYPE_PINCER) ? 34 : (_t2 == EndingEnemy_TYPE_SKY_PINCER) ? 35 : (_t2 == EndingEnemy_TYPE_GEAR) ? 36 : (_t2 == EndingEnemy_TYPE_FEDERATION_DRONE) ? 37 : (_t2 == EndingEnemy_TYPE_BALLOON) ? 38 : (_t2 == EndingEnemy_TYPE_SHELLBREAKER) ? 39 : (_t2 == EndingEnemy_TYPE_SHELLBREAKER_EYES) ? 40 : (_t2 == EndingEnemy_TYPE_SHELLBREAKER_HAND1) ? 41 : (_t2 == EndingEnemy_TYPE_SHELLBREAKER_HAND2) ? 42 : (_t2 == EndingEnemy_TYPE_SHELLBREAKER_HAND3) ? 43 : (_t2 == EndingEnemy_TYPE_SHELLBREAKER_HAND4) ? 44 : (_t2 == EndingEnemy_TYPE_SHELLBREAKER_HAND5) ? 45 : (_t2 == EndingEnemy_TYPE_SHELLBREAKER_HAND6) ? 46 : (_t2 == EndingEnemy_TYPE_STOMPY_LFOOT) ? 47 : (_t2 == EndingEnemy_TYPE_STOMPY_RFOOT) ? 48 : (_t2 == EndingEnemy_TYPE_STOMPY_EYE) ? 49 : (_t2 == EndingEnemy_TYPE_STOMPY_EYELID) ? 50 : (_t2 == EndingEnemy_TYPE_STOMPY_PUPIL) ? 51 : (_t2 == EndingEnemy_TYPE_SPACE_BOX) ? 52 : (_t2 == EndingEnemy_TYPE_BABY_BOX) ? 53 : (_t2 == EndingEnemy_TYPE_MOON_SNAIL) ? 54 : (_t2 == EndingEnemy_TYPE_GIGA_SNAIL) ? 55 : (_t2 == EndingEnemy_TYPE_SNAILY_SNAIL) ? 56 : (_t2 == EndingEnemy_TYPE_SLUGGY_SLUG) ? 57 : (_t2 == EndingEnemy_TYPE_AURIPLANE) ? 58 : (_t2 == EndingEnemy_TYPE_XDANOND) ? 59 : (_t2 == EndingEnemy_TYPE_ADAMATOMIC) ? 60 : (_t2 == EndingEnemy_TYPE_TARSH) ? 61 : (_t2 == EndingEnemy_TYPE_THE_END) ? 62 : -1;
-	switch (_s1) {
+	_t3 = param3;
+	_s2 = (_t3 == EndingEnemy_TYPE_SPIKEY) ? 0 : (_t3 == EndingEnemy_TYPE_SPIKEY2) ? 1 : (_t3 == EndingEnemy_TYPE_BABYFISH) ? 2 : (_t3 == EndingEnemy_TYPE_BABYFISH2) ? 3 : (_t3 == EndingEnemy_TYPE_FLOATSPIKE) ? 4 : (_t3 == EndingEnemy_TYPE_FLOATSPIKE2) ? 5 : (_t3 == EndingEnemy_TYPE_BLOB1) ? 6 : (_t3 == EndingEnemy_TYPE_BLOB2) ? 7 : (_t3 == EndingEnemy_TYPE_BLOB3) ? 8 : (_t3 == EndingEnemy_TYPE_BLOB4) ? 9 : (_t3 == EndingEnemy_TYPE_CHIRPY) ? 10 : (_t3 == EndingEnemy_TYPE_CHIRPY2) ? 11 : (_t3 == EndingEnemy_TYPE_BATTY_BAT) ? 12 : (_t3 == EndingEnemy_TYPE_FIREBALL) ? 13 : (_t3 == EndingEnemy_TYPE_ICEBALL) ? 14 : (_t3 == EndingEnemy_TYPE_SECRET_SNELK) ? 15 : (_t3 == EndingEnemy_TYPE_KITTY) ? 16 : (_t3 == EndingEnemy_TYPE_DANDELION) ? 17 : (_t3 == EndingEnemy_TYPE_CANNON_HUB) ? 18 : (_t3 == EndingEnemy_TYPE_CANNON) ? 19 : (_t3 == EndingEnemy_TYPE_CANNON2_HUB) ? 20 : (_t3 == EndingEnemy_TYPE_CANNON2) ? 21 : (_t3 == EndingEnemy_TYPE_SNAKEY) ? 22 : (_t3 == EndingEnemy_TYPE_BLUE_SNAKEY) ? 23 : (_t3 == EndingEnemy_TYPE_SKY_SNAKE) ? 24 : (_t3 == EndingEnemy_TYPE_SPIDER) ? 25 : (_t3 == EndingEnemy_TYPE_SPIDER_MAMA) ? 26 : (_t3 == EndingEnemy_TYPE_GRAVITY_TURTLE) ? 27 : (_t3 == EndingEnemy_TYPE_CHERRY_TURTLE) ? 28 : (_t3 == EndingEnemy_TYPE_JELLYFISH) ? 29 : (_t3 == EndingEnemy_TYPE_SEAHORSE) ? 30 : (_t3 == EndingEnemy_TYPE_TALLFISH) ? 31 : (_t3 == EndingEnemy_TYPE_TALLFISH2) ? 32 : (_t3 == EndingEnemy_TYPE_WALLEYE) ? 33 : (_t3 == EndingEnemy_TYPE_PINCER) ? 34 : (_t3 == EndingEnemy_TYPE_SKY_PINCER) ? 35 : (_t3 == EndingEnemy_TYPE_GEAR) ? 36 : (_t3 == EndingEnemy_TYPE_FEDERATION_DRONE) ? 37 : (_t3 == EndingEnemy_TYPE_BALLOON) ? 38 : (_t3 == EndingEnemy_TYPE_SHELLBREAKER) ? 39 : (_t3 == EndingEnemy_TYPE_SHELLBREAKER_EYES) ? 40 : (_t3 == EndingEnemy_TYPE_SHELLBREAKER_HAND1) ? 41 : (_t3 == EndingEnemy_TYPE_SHELLBREAKER_HAND2) ? 42 : (_t3 == EndingEnemy_TYPE_SHELLBREAKER_HAND3) ? 43 : (_t3 == EndingEnemy_TYPE_SHELLBREAKER_HAND4) ? 44 : (_t3 == EndingEnemy_TYPE_SHELLBREAKER_HAND5) ? 45 : (_t3 == EndingEnemy_TYPE_SHELLBREAKER_HAND6) ? 46 : (_t3 == EndingEnemy_TYPE_STOMPY_LFOOT) ? 47 : (_t3 == EndingEnemy_TYPE_STOMPY_RFOOT) ? 48 : (_t3 == EndingEnemy_TYPE_STOMPY_EYE) ? 49 : (_t3 == EndingEnemy_TYPE_STOMPY_EYELID) ? 50 : (_t3 == EndingEnemy_TYPE_STOMPY_PUPIL) ? 51 : (_t3 == EndingEnemy_TYPE_SPACE_BOX) ? 52 : (_t3 == EndingEnemy_TYPE_BABY_BOX) ? 53 : (_t3 == EndingEnemy_TYPE_MOON_SNAIL) ? 54 : (_t3 == EndingEnemy_TYPE_GIGA_SNAIL) ? 55 : (_t3 == EndingEnemy_TYPE_SNAILY_SNAIL) ? 56 : (_t3 == EndingEnemy_TYPE_SLUGGY_SLUG) ? 57 : (_t3 == EndingEnemy_TYPE_AURIPLANE) ? 58 : (_t3 == EndingEnemy_TYPE_XDANOND) ? 59 : (_t3 == EndingEnemy_TYPE_ADAMATOMIC) ? 60 : (_t3 == EndingEnemy_TYPE_TARSH) ? 61 : (_t3 == EndingEnemy_TYPE_THE_END) ? 62 : -1;
+	switch (_s2) {
 	case 0:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySpikey_)), true, true, 16, 16, false);
 		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 6, true);
@@ -451,26 +452,31 @@ void EndingEnemy_ctor(EndingEnemy *self, int32_t param1, int32_t param2, int32_t
 
 void EndingEnemy_update(EndingEnemy *self)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	FlxPoint *_t3;
+	FlxPoint *_t4;
+	FlxPoint *_t5;
 	AS3_SELF(self);
 	if (self->y < ((-self->height) - 60)) {
 		V_FlxObject_kill(self);
 	}
 	if (self->_hand) {
 		self->_handTheta += (FlxG_elapsed * 4);
-		AS3_NN(FlxPoint *, self->offset)->x = (48 * cos(self->_handTheta));
-		AS3_NN(FlxPoint *, self->offset)->y = (48 * sin(self->_handTheta));
+		_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (48 * cos(self->_handTheta));
+		_t2 = self->offset, AS3_NN(FlxPoint *, _t2)->y = (48 * sin(self->_handTheta));
 	}
 	if (self->_type == EndingEnemy_TYPE_FLOATSPIKE) {
 		self->_handTheta += (FlxG_elapsed * 0.8);
-		AS3_NN(FlxPoint *, self->offset)->y = (2 * sin(self->_handTheta));
+		_t3 = self->offset, AS3_NN(FlxPoint *, _t3)->y = (2 * sin(self->_handTheta));
 	}
 	if (self->_type == EndingEnemy_TYPE_FLOATSPIKE2) {
 		self->_handTheta += (FlxG_elapsed * 0.85);
-		AS3_NN(FlxPoint *, self->offset)->y = (2 * cos(self->_handTheta));
+		_t4 = self->offset, AS3_NN(FlxPoint *, _t4)->y = (2 * cos(self->_handTheta));
 	}
 	if ((self->_type == EndingEnemy_TYPE_DANDELION) || (self->_type == EndingEnemy_TYPE_BALLOON)) {
 		self->_handTheta += (FlxG_elapsed * 0.8);
-		AS3_NN(FlxPoint *, self->offset)->x = (36 * cos(self->_handTheta));
+		_t5 = self->offset, AS3_NN(FlxPoint *, _t5)->x = (36 * cos(self->_handTheta));
 	}
 	SUPER(FlxSprite_update((FlxSprite *)self));
 }

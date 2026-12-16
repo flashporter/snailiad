@@ -189,9 +189,8 @@ void Enemy_hurt(Enemy *self, Number param1)
 	int32_t _t1;
 	int32_t _t2;
 	const char *_t3;
-	Number _t4;
+	int32_t _t4;
 	int32_t _t5;
-	int32_t _t6;
 	AS3_SELF(self);
 	if (self->_hurtTimeout > 0) {
 		return;
@@ -207,10 +206,10 @@ void Enemy_hurt(Enemy *self, Number param1)
 		Sfx_playEnemyPingOffArmor();
 		self->_hurtTimeout = Enemy_HURT_TIMEOUT;
 	} else {
-		_t4 = (self->_hp - param1), self->_hp = AS3_INT(_t4), _t4;
+		self->_hp = AS3_INT((self->_hp - param1));
 		if (self->_hp <= 0) {
 			Sfx_playEnemyKilled();
-			_t5 = AS3_INT(self->x), _t6 = AS3_INT(self->y), ExplosionPool_boom((ExplosionPool *)PlayState_explosionPool, _t5, _t6, 0, 10, AS3_INT(((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 3) + 1)));
+			_t4 = AS3_INT(self->x), _t5 = AS3_INT(self->y), ExplosionPool_boom((ExplosionPool *)PlayState_explosionPool, _t4, _t5, 0, 10, AS3_INT(((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 3) + 1)));
 			V_FlxObject_kill(self);
 		} else {
 			Sfx_playRandomExplode();

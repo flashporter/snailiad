@@ -93,6 +93,7 @@ IntroSpiral *IntroSpiral_new(int32_t param1, int32_t param2)
 
 void IntroSpiral_ctor(IntroSpiral *self, int32_t param1, int32_t param2)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_IntroSpiral_)), true, true, AS3_UINT(IntroSpiral_IMG_WIDTH), AS3_UINT(IntroSpiral_IMG_HEIGHT), false);
 	self->width = IntroSpiral_IMG_WIDTH;
@@ -104,7 +105,7 @@ void IntroSpiral_ctor(IntroSpiral *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(as3_mod((((int64_t)3 + IntroSpiral_spiralNum)), 4))), 2.3, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	AS3_NN(FlxPoint *, self->velocity)->x = (-34);
 	AS3_NN(FlxPoint *, self->velocity)->y = (-34);
 }

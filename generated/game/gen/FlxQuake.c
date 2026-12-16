@@ -43,6 +43,10 @@ void FlxQuake_stop(FlxQuake *self)
 
 void FlxQuake_update(FlxQuake *self)
 {
+	FlxQuake *_t1;
+	Number _t2;
+	FlxQuake *_t3;
+	Number _t4;
 	AS3_SELF(self);
 	if (self->_timer > 0) {
 		self->_timer -= FlxG_elapsed;
@@ -51,8 +55,8 @@ void FlxQuake_update(FlxQuake *self)
 			self->x = 0;
 			self->y = 0;
 		} else {
-			self->x = AS3_INT(((((((Math_random() * self->_intensity) * FlxG_width) * 2) - (self->_intensity * FlxG_width))) * self->_zoom));
-			self->y = AS3_INT(((((((Math_random() * self->_intensity) * FlxG_height) * 2) - (self->_intensity * FlxG_height))) * self->_zoom));
+			_t1 = self, (_t2 = ((((((Math_random() * self->_intensity) * FlxG_width) * 2) - (self->_intensity * FlxG_width))) * self->_zoom), AS3_NN(FlxQuake *, _t1)->x = AS3_INT(_t2), _t2);
+			_t3 = self, (_t4 = ((((((Math_random() * self->_intensity) * FlxG_height) * 2) - (self->_intensity * FlxG_height))) * self->_zoom), AS3_NN(FlxQuake *, _t3)->y = AS3_INT(_t4), _t4);
 		}
 	}
 }

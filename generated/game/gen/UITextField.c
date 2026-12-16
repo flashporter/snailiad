@@ -1204,14 +1204,14 @@ void UITextField_initialize(UITextField *self)
 Number UITextField_getExplicitOrMeasuredWidth(UITextField *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(UITextField_get_explicitWidth(self))) ? UITextField_get_explicitWidth(self) : UITextField_get_measuredWidth(self));
+	return (!(isnan((Number)(UITextField_get_explicitWidth(self)))) ? UITextField_get_explicitWidth(self) : UITextField_get_measuredWidth(self));
 	return NAN;
 }
 
 Number UITextField_getExplicitOrMeasuredHeight(UITextField *self)
 {
 	AS3_SELF(self);
-	return (!(isnan(UITextField_get_explicitHeight(self))) ? UITextField_get_explicitHeight(self) : UITextField_get_measuredHeight(self));
+	return (!(isnan((Number)(UITextField_get_explicitHeight(self)))) ? UITextField_get_explicitHeight(self) : UITextField_get_measuredHeight(self));
 	return NAN;
 }
 
@@ -1314,12 +1314,13 @@ void UITextField_validateNow(UITextField *self)
 	bool _loc1_ = false;
 	TextFormat *_loc2_ = NULL;
 	void *_loc3_ = NULL;
-	const char *_t1;
-	bool _t2;
+	UITextField *_t1;
+	const char *_t2;
 	bool _t3;
-	Any _t4;
-	void *_t5;
+	bool _t4;
+	Any _t5;
 	void *_t6;
+	void *_t7;
 	AS3_SELF(self);
 	_loc1_ = false;
 	_loc2_ = NULL;
@@ -1327,15 +1328,15 @@ void UITextField_validateNow(UITextField *self)
 	if (!(V_DisplayObject_get_parent(self) != NULL)) {
 		return;
 	}
-	if (!(isnan(UITextField_get_explicitWidth(self))) && (TextField_get_width((TextField *)self) != UITextField_get_explicitWidth(self))) {
+	if (!(isnan((Number)(UITextField_get_explicitWidth(self)))) && (TextField_get_width((TextField *)self) != UITextField_get_explicitWidth(self))) {
 		V_DisplayObject_set_width(self, ((UITextField_get_explicitWidth(self) > 4) ? UITextField_get_explicitWidth(self) : 4));
 	}
-	if (!(isnan(UITextField_get_explicitHeight(self))) && (TextField_get_height((TextField *)self) != UITextField_get_explicitHeight(self))) {
+	if (!(isnan((Number)(UITextField_get_explicitHeight(self)))) && (TextField_get_height((TextField *)self) != UITextField_get_explicitHeight(self))) {
 		TextField_set_height((TextField *)self, UITextField_get_explicitHeight(self));
 	}
 	if (self->styleChangedFlag) {
 		_loc1_ = self->mirror;
-		self->mirror = as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "layoutDirection")), LayoutDirection_RTL);
+		_t1 = self, AS3_NN(UITextField *, _t1)->mirror = as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "layoutDirection")), LayoutDirection_RTL);
 		if (self->mirror || _loc1_) {
 			UITextField_validateTransformMatrix((UITextField *)self);
 		}
@@ -1343,7 +1344,7 @@ void UITextField_validateNow(UITextField *self)
 	if (self->styleChangedFlag) {
 		_loc2_ = UITextField_getTextStyles((UITextField *)self);
 		if (as3_str_truthy(AS3_NN(TextFormat *, _loc2_)->font)) {
-			_loc3_ = ((UITextField_noEmbeddedFonts || !(UITextField_get_embeddedFontRegistry() != NULL)) ? NULL : (_t1 = AS3_NN(TextFormat *, _loc2_)->font, _t2 = any_to_bool(AS3_NN(TextFormat *, _loc2_)->bold), _t3 = any_to_bool(AS3_NN(TextFormat *, _loc2_)->italic), _t4 = any_obj(self), _t5 = UITextField_get_moduleFactory(self), _t6 = UITextField_creatingSystemManager((UITextField *)self), V_IEmbeddedFontRegistry_getAssociatedModuleFactory(UITextField_get_embeddedFontRegistry(), _t1, _t2, _t3, _t4, _t5, _t6, any_bool(false))));
+			_loc3_ = ((UITextField_noEmbeddedFonts || !(UITextField_get_embeddedFontRegistry() != NULL)) ? NULL : (_t2 = AS3_NN(TextFormat *, _loc2_)->font, _t3 = any_to_bool(AS3_NN(TextFormat *, _loc2_)->bold), _t4 = any_to_bool(AS3_NN(TextFormat *, _loc2_)->italic), _t5 = any_obj(self), _t6 = UITextField_get_moduleFactory(self), _t7 = UITextField_creatingSystemManager((UITextField *)self), V_IEmbeddedFontRegistry_getAssociatedModuleFactory(UITextField_get_embeddedFontRegistry(), _t2, _t3, _t4, _t5, _t6, _t7, any_bool(false))));
 			self->embedFonts = (_loc3_ != NULL);
 		} else {
 			self->embedFonts = any_to_bool(UITextField_getStyle((UITextField *)self, "embedFonts"));
@@ -1390,7 +1391,19 @@ TextFormat *UITextField_getTextStyles(UITextField *self)
 	const char *_loc2_ = NULL;
 	const char *_loc3_ = NULL;
 	Any _loc4_ = ANY_UNDEF;
-	const char *_t1;
+	TextFormat *_t1;
+	TextFormat *_t2;
+	TextFormat *_t3;
+	TextFormat *_t4;
+	const char *_t5;
+	TextFormat *_t6;
+	TextFormat *_t7;
+	TextFormat *_t8;
+	TextFormat *_t9;
+	TextFormat *_t10;
+	TextFormat *_t11;
+	TextFormat *_t12;
+	TextFormat *_t13;
 	AS3_SELF(self);
 	_loc1_ = TextFormat_new(NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 	_loc2_ = any_coerce_str(UITextField_getStyle((UITextField *)self, "textAlign"));
@@ -1403,19 +1416,19 @@ TextFormat *UITextField_getTextStyles(UITextField *self)
 		_loc2_ = TextFormatAlign_RIGHT;
 	}
 	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc1_), AS3_NN(TextFormat *, _loc1_)->align, _loc2_);
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->bold, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "fontWeight")), "bold")));
+	_t1 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t1)->bold, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "fontWeight")), "bold")));
 	if (UITextField_get_enabled(self)) {
 		if (self->explicitColor == StyleManager_NOT_A_COLOR) {
-			AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->color, UITextField_getStyle((UITextField *)self, "color"));
+			_t2 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t2)->color, UITextField_getStyle((UITextField *)self, "color"));
 		} else {
 			AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->color, any_num(self->explicitColor));
 		}
 	} else {
-		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->color, UITextField_getStyle((UITextField *)self, "disabledColor"));
+		_t3 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t3)->color, UITextField_getStyle((UITextField *)self, "disabledColor"));
 	}
-	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc1_), AS3_NN(TextFormat *, _loc1_)->font, (_t1 = any_coerce_str(UITextField_getStyle((UITextField *)self, "fontFamily")), StringUtil_trimArrayElements(_t1, ",")));
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->indent, UITextField_getStyle((UITextField *)self, "textIndent"));
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->italic, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "fontStyle")), "italic")));
+	_t4 = _loc1_, AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _t4), AS3_NN(TextFormat *, _t4)->font, (_t5 = any_coerce_str(UITextField_getStyle((UITextField *)self, "fontFamily")), StringUtil_trimArrayElements(_t5, ",")));
+	_t6 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t6)->indent, UITextField_getStyle((UITextField *)self, "textIndent"));
+	_t7 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t7)->italic, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "fontStyle")), "italic")));
 	_loc4_ = UITextField_getStyle((UITextField *)self, "kerning");
 	if (as3_streq(any_to_str(_loc4_), "auto") || as3_streq(any_to_str(_loc4_), "on")) {
 		_loc4_ = any_bool(true);
@@ -1423,12 +1436,12 @@ TextFormat *UITextField_getTextStyles(UITextField *self)
 		_loc4_ = any_bool(false);
 	}
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->kerning, _loc4_);
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->leading, UITextField_getStyle((UITextField *)self, "leading"));
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->leftMargin, (UITextField_get_ignorePadding(self) ? any_num(0) : UITextField_getStyle((UITextField *)self, "paddingLeft")));
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->letterSpacing, UITextField_getStyle((UITextField *)self, "letterSpacing"));
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->rightMargin, (UITextField_get_ignorePadding(self) ? any_num(0) : UITextField_getStyle((UITextField *)self, "paddingRight")));
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->size, UITextField_getStyle((UITextField *)self, "fontSize"));
-	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc1_)->underline, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "textDecoration")), "underline")));
+	_t8 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t8)->leading, UITextField_getStyle((UITextField *)self, "leading"));
+	_t9 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t9)->leftMargin, (UITextField_get_ignorePadding(self) ? any_num(0) : UITextField_getStyle((UITextField *)self, "paddingLeft")));
+	_t10 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t10)->letterSpacing, UITextField_getStyle((UITextField *)self, "letterSpacing"));
+	_t11 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t11)->rightMargin, (UITextField_get_ignorePadding(self) ? any_num(0) : UITextField_getStyle((UITextField *)self, "paddingRight")));
+	_t12 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t12)->size, UITextField_getStyle((UITextField *)self, "fontSize"));
+	_t13 = _loc1_, AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _t13)->underline, any_bool(as3_streq(any_to_str(UITextField_getStyle((UITextField *)self, "textDecoration")), "underline")));
 	AS3_STORE_FIELD(TextFormat *, self, self->cachedTextFormat, _loc1_);
 	return _loc1_;
 	return NULL;
@@ -1465,6 +1478,7 @@ bool UITextField_truncateToFit(UITextField *self, const char *param1)
 	const char *_loc4_ = NULL;
 	const char *_loc2_ = NULL;
 	Number _loc3_ = NAN;
+	const char *_t1;
 	AS3_SELF(self);
 	_loc4_ = NULL;
 	if (!(as3_str_truthy(param1))) {
@@ -1475,7 +1489,7 @@ bool UITextField_truncateToFit(UITextField *self, const char *param1)
 	AS3_STORE_FIELD(const char *, self, self->untruncatedText, _loc2_);
 	_loc3_ = V_DisplayObject_get_width(self);
 	if (!as3_streq(_loc2_, "") && ((TextField_get_textWidth((TextField *)self) + UITextField_TEXT_WIDTH_PADDING) > (_loc3_ + 1e-14))) {
-		_loc4_ = (TextField_set_text((TextField *)self, _loc2_), _loc2_);
+		_loc4_ = (TextField_set_text((TextField *)self, (_t1 = _loc2_)), _t1);
 		as3_str_slice(AS3_NN(const char *, _loc2_), 0, as3_floor((((Number)_loc3_ / ((TextField_get_textWidth((TextField *)self) + UITextField_TEXT_WIDTH_PADDING))) * as3_strlen(AS3_NN(const char *, _loc2_)))));
 		while ((as3_strlen(AS3_NN(const char *, _loc4_)) > 1) && ((TextField_get_textWidth((TextField *)self) + UITextField_TEXT_WIDTH_PADDING) > _loc3_)) {
 			_loc4_ = as3_str_slice(AS3_NN(const char *, _loc4_), 0, (-1));

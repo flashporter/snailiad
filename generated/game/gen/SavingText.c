@@ -95,13 +95,14 @@ SavingText *SavingText_new(void)
 
 void SavingText_ctor(SavingText *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxText_ctor((FlxText *)self, 0, (((Number)FlxG_height / 2) - 38), FlxG_width, NULL, true));
 	FlxText_set_font((FlxText *)self, Fonts_normal);
 	FlxText_set_size((FlxText *)self, 20);
 	V_FlxSprite_set_color((FlxText *)self, 16777215);
 	FlxText_set_shadow((FlxText *)self, 1);
 	FlxText_set_alignment((FlxText *)self, "center");
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxText_setShadowDistance((FlxText *)self, 1);
 }
 

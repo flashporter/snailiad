@@ -244,17 +244,20 @@ void ToolTipManagerImpl_set_toolTipClass(ToolTipManagerImpl *self, const void *p
 
 void ToolTipManagerImpl_initialize(ToolTipManagerImpl *self)
 {
+	ToolTipManagerImpl *_t1;
+	ToolTipManagerImpl *_t2;
+	ToolTipManagerImpl *_t3;
 	AS3_SELF(self);
 	if (!(self->showTimer != NULL)) {
-		AS3_STORE_FIELD(Timer *, self, self->showTimer, Timer_new(0, 1));
+		_t1 = self, AS3_STORE_FIELD(Timer *, AS3_NN(ToolTipManagerImpl *, _t1), AS3_NN(ToolTipManagerImpl *, _t1)->showTimer, Timer_new(0, 1));
 		V_EventDispatcher_addEventListener(self->showTimer, TimerEvent_TIMER, any_fn(self, (void *)ToolTipManagerImpl_showTimer_timerHandler), false, 0, false);
 	}
 	if (!(self->hideTimer != NULL)) {
-		AS3_STORE_FIELD(Timer *, self, self->hideTimer, Timer_new(0, 1));
+		_t2 = self, AS3_STORE_FIELD(Timer *, AS3_NN(ToolTipManagerImpl *, _t2), AS3_NN(ToolTipManagerImpl *, _t2)->hideTimer, Timer_new(0, 1));
 		V_EventDispatcher_addEventListener(self->hideTimer, TimerEvent_TIMER, any_fn(self, (void *)ToolTipManagerImpl_hideTimer_timerHandler), false, 0, false);
 	}
 	if (!(self->scrubTimer != NULL)) {
-		AS3_STORE_FIELD(Timer *, self, self->scrubTimer, Timer_new(0, 1));
+		_t3 = self, AS3_STORE_FIELD(Timer *, AS3_NN(ToolTipManagerImpl *, _t3), AS3_NN(ToolTipManagerImpl *, _t3)->scrubTimer, Timer_new(0, 1));
 	}
 	self->initialized = true;
 }
@@ -339,12 +342,14 @@ void ToolTipManagerImpl_checkIfTargetChanged(ToolTipManagerImpl *self, DisplayOb
 
 void ToolTipManagerImpl_findTarget(ToolTipManagerImpl *self, DisplayObject *param1)
 {
-	void *_t1;
+	ToolTipManagerImpl *_t1;
 	void *_t2;
+	ToolTipManagerImpl *_t3;
+	void *_t4;
 	AS3_SELF(self);
 	while (param1 != NULL) {
 		if (as3_is_IValidatorListener((void *)param1)) {
-			AS3_STORE_FIELD(const char *, self, self->currentText, V_IValidatorListener_get_errorString((_t1 = (void *)param1, _t1 == NULL || as3_is_IValidatorListener(_t1) ? (IValidatorListener *)_t1 : (IValidatorListener *)as3_cast_fail(any_obj(_t1), "IValidatorListener"))));
+			_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(ToolTipManagerImpl *, _t1), AS3_NN(ToolTipManagerImpl *, _t1)->currentText, V_IValidatorListener_get_errorString((_t2 = (void *)param1, _t2 == NULL || as3_is_IValidatorListener(_t2) ? (IValidatorListener *)_t2 : (IValidatorListener *)as3_cast_fail(any_obj(_t2), "IValidatorListener"))));
 			if ((self->currentText != NULL) && !as3_streq(self->currentText, "")) {
 				ToolTipManagerImpl_set_currentTarget(self, param1);
 				self->isError = true;
@@ -352,7 +357,7 @@ void ToolTipManagerImpl_findTarget(ToolTipManagerImpl *self, DisplayObject *para
 			}
 		}
 		if (as3_is_IToolTipManagerClient((void *)param1)) {
-			AS3_STORE_FIELD(const char *, self, self->currentText, V_IToolTipManagerClient_get_toolTip((_t2 = (void *)param1, _t2 == NULL || as3_is_IToolTipManagerClient(_t2) ? (IToolTipManagerClient *)_t2 : (IToolTipManagerClient *)as3_cast_fail(any_obj(_t2), "IToolTipManagerClient"))));
+			_t3 = self, AS3_STORE_FIELD(const char *, AS3_NN(ToolTipManagerImpl *, _t3), AS3_NN(ToolTipManagerImpl *, _t3)->currentText, V_IToolTipManagerClient_get_toolTip((_t4 = (void *)param1, _t4 == NULL || as3_is_IToolTipManagerClient(_t4) ? (IToolTipManagerClient *)_t4 : (IToolTipManagerClient *)as3_cast_fail(any_obj(_t4), "IToolTipManagerClient"))));
 			if (self->currentText != NULL) {
 				ToolTipManagerImpl_set_currentTarget(self, param1);
 				self->isError = false;
@@ -405,20 +410,24 @@ void ToolTipManagerImpl_createTip(ToolTipManagerImpl *self)
 {
 	ToolTipEvent *_loc1_ = NULL;
 	void *_loc2_ = NULL;
-	void *_t1;
-	void *_t2;
+	ToolTipManagerImpl *_t1;
+	Any _t2;
 	void *_t3;
+	void *_t4;
+	IFlexModule *_t5;
+	void *_t6;
+	void *_t7;
 	AS3_SELF(self);
 	_loc1_ = ToolTipEvent_new(ToolTipEvent_TOOL_TIP_CREATE, false, false, NULL);
 	V_EventDispatcher_dispatchEvent(ToolTipManagerImpl_get_currentTarget(self), (Event *)_loc1_);
 	if (AS3_NN(ToolTipEvent *, _loc1_)->toolTip != NULL) {
 		ToolTipManagerImpl_set_currentToolTip(self, AS3_NN(ToolTipEvent *, _loc1_)->toolTip);
 	} else {
-		ToolTipManagerImpl_set_currentToolTip(self, ((void *)any_to_obj(as3_newv(ToolTipManagerImpl_get_toolTipClass(self), 0, NULL))));
+		_t1 = self, ToolTipManagerImpl_set_currentToolTip(_t1, ((void *)any_to_obj((_t2 = as3_newv(ToolTipManagerImpl_get_toolTipClass(self), 0, NULL)))));
 	}
 	V_IFlexDisplayObject_set_visible(ToolTipManagerImpl_get_currentToolTip(self), false);
-	if ((as3_is_IFlexModule(ToolTipManagerImpl_get_currentToolTip(self)) && (V_IFlexModule_get_moduleFactory((_t1 = ToolTipManagerImpl_get_currentToolTip(self), _t1 == NULL || as3_is_IFlexModule(_t1) ? (IFlexModule *)_t1 : (IFlexModule *)as3_cast_fail(any_obj(_t1), "IFlexModule"))) == NULL)) && as3_is_IFlexModule((void *)ToolTipManagerImpl_get_currentTarget(self))) {
-		V_IFlexModule_set_moduleFactory((void *)(_t3 = ToolTipManagerImpl_get_currentToolTip(self), _t3 == NULL || as3_is_IFlexModule(_t3) ? (IFlexModule *)_t3 : (IFlexModule *)as3_cast_fail(any_obj(_t3), "IFlexModule")), V_IFlexModule_get_moduleFactory((_t2 = (void *)ToolTipManagerImpl_get_currentTarget(self), _t2 == NULL || as3_is_IFlexModule(_t2) ? (IFlexModule *)_t2 : (IFlexModule *)as3_cast_fail(any_obj(_t2), "IFlexModule"))));
+	if ((as3_is_IFlexModule(ToolTipManagerImpl_get_currentToolTip(self)) && (V_IFlexModule_get_moduleFactory((_t3 = ToolTipManagerImpl_get_currentToolTip(self), _t3 == NULL || as3_is_IFlexModule(_t3) ? (IFlexModule *)_t3 : (IFlexModule *)as3_cast_fail(any_obj(_t3), "IFlexModule"))) == NULL)) && as3_is_IFlexModule((void *)ToolTipManagerImpl_get_currentTarget(self))) {
+		_t5 = (_t4 = ToolTipManagerImpl_get_currentToolTip(self), _t4 == NULL || as3_is_IFlexModule(_t4) ? (IFlexModule *)_t4 : (IFlexModule *)as3_cast_fail(any_obj(_t4), "IFlexModule")), V_IFlexModule_set_moduleFactory((void *)_t5, (_t7 = V_IFlexModule_get_moduleFactory((_t6 = (void *)ToolTipManagerImpl_get_currentTarget(self), _t6 == NULL || as3_is_IFlexModule(_t6) ? (IFlexModule *)_t6 : (IFlexModule *)as3_cast_fail(any_obj(_t6), "IFlexModule")))));
 	}
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "createTip")) {
 		if (!(V_EventDispatcher_dispatchEvent(self, Event_new("createTip", false, true)))) {
@@ -530,7 +539,7 @@ void ToolTipManagerImpl_positionTip(ToolTipManagerImpl *self)
 			} else if (((_loc3_ + V_IFlexDisplayObject_get_width(ToolTipManagerImpl_get_currentToolTip(self))) + 4) > _loc5_) {
 				_loc10_ = ((_loc5_ - _loc3_) - 4);
 			}
-			if (!(isnan(_loc10_))) {
+			if (!(isnan((Number)_loc10_))) {
 				_loc11_ = any_to_num(dyn_get_site(&_dx1, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth"));
 				dyn_set_site(&_dx2, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc10_));
 				if (as3_is_IStyleClient(ToolTipManagerImpl_get_currentToolTip(self))) {
@@ -547,7 +556,7 @@ void ToolTipManagerImpl_positionTip(ToolTipManagerImpl *self)
 				_loc4_ = (Rectangle_get_top(_loc8_) - ((V_IFlexDisplayObject_get_height(ToolTipManagerImpl_get_currentToolTip(self)) + 2)));
 			} else {
 				_loc4_ = (Rectangle_get_bottom(_loc8_) + 2);
-				if (!(isnan(_loc10_))) {
+				if (!(isnan((Number)_loc10_))) {
 					dyn_set_site(&_dx3, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc10_));
 				}
 				if (as3_is_IStyleClient(ToolTipManagerImpl_get_currentToolTip(self))) {
@@ -557,7 +566,7 @@ void ToolTipManagerImpl_positionTip(ToolTipManagerImpl *self)
 			}
 		}
 		ToolTipManagerImpl_sizeTip((ToolTipManagerImpl *)self, ToolTipManagerImpl_get_currentToolTip(self));
-		if (!(isnan(_loc11_))) {
+		if (!(isnan((Number)_loc11_))) {
 			dyn_set_site(&_dx4, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc11_));
 		} else if (_loc2_) {
 			_loc3_ = ((Rectangle_get_right(_loc8_) + 2) - V_IFlexDisplayObject_get_width(ToolTipManagerImpl_get_currentToolTip(self)));
@@ -677,13 +686,15 @@ void *ToolTipManagerImpl_createToolTip(ToolTipManagerImpl *self, const char *par
 	DynamicEvent *_loc8_ = NULL;
 	ToolTip *_loc6_ = NULL;
 	void *_loc7_ = NULL;
-	void *_t1;
+	ToolTip *_t1;
+	void *_t2;
+	void *_t3;
 	AS3_SELF(self);
 	_loc8_ = NULL;
 	_loc6_ = ToolTip_new();
 	_loc7_ = (void *)((param5 != NULL) ? as3_as_ISystemManager(V_IUIComponent_get_systemManager(param5)) : as3_as_ISystemManager(any_to_inst(dyn_get_site(&_dx7, &ToolTipManagerImpl_class, FlexGlobals_topLevelApplication, "systemManager"))));
 	if (as3_is_IFlexModule(param5)) {
-		UIComponent_set_moduleFactory((UIComponent *)_loc6_, V_IFlexModule_get_moduleFactory((_t1 = param5, _t1 == NULL || as3_is_IFlexModule(_t1) ? (IFlexModule *)_t1 : (IFlexModule *)as3_cast_fail(any_obj(_t1), "IFlexModule"))));
+		_t1 = _loc6_, UIComponent_set_moduleFactory((UIComponent *)_t1, (_t3 = V_IFlexModule_get_moduleFactory((_t2 = param5, _t2 == NULL || as3_is_IFlexModule(_t2) ? (IFlexModule *)_t2 : (IFlexModule *)as3_cast_fail(any_obj(_t2), "IFlexModule")))));
 	} else {
 		UIComponent_set_moduleFactory((UIComponent *)_loc6_, _loc7_);
 	}

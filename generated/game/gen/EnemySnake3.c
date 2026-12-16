@@ -118,11 +118,10 @@ EnemySnake3 *EnemySnake3_new(int32_t param1, int32_t param2)
 
 void EnemySnake3_ctor(EnemySnake3 *self, int32_t param1, int32_t param2)
 {
-	Number _t1;
-	Number _t2;
-	Number _t3;
+	EnemySnake3 *_t1;
+	EnemySnake3 *_t2;
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_easyMode) {
-		_t1 = (self->MAX_HP * 0.7), self->MAX_HP = AS3_INT(_t1), _t1;
+		self->MAX_HP = AS3_INT((self->MAX_HP * 0.7));
 		self->Y_SPEED = 120;
 	}
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, self->MAX_HP, EnemySnake3_DEFENSE, EnemySnake3_OFFENSE, false));
@@ -131,10 +130,10 @@ void EnemySnake3_ctor(EnemySnake3 *self, int32_t param1, int32_t param2)
 	self->height = EnemySnake3_IMG_HEIGHT;
 	param1 -= EnemySnake3_IMG_OFS_X;
 	param2 -= EnemySnake3_IMG_OFS_Y;
-	self->thetaOffsetIndex = AS3_INT((((Number)self->x / 16) + ((Number)self->y / 4)));
-	_t2 = as3_mod(self->thetaOffsetIndex, AS3_NN(As3List *, EnemySnake3_THETA_OFFSET)->length), self->thetaOffsetIndex = AS3_INT(_t2), _t2;
-	self->moveTimeoutIndex = AS3_INT((((Number)self->x / 16) + ((Number)self->y / 4)));
-	_t3 = as3_mod(self->moveTimeoutIndex, AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT)->length), self->moveTimeoutIndex = AS3_INT(_t3), _t3;
+	_t1 = self, AS3_NN(EnemySnake3 *, _t1)->thetaOffsetIndex = AS3_INT((((Number)self->x / 16) + ((Number)self->y / 4)));
+	self->thetaOffsetIndex = AS3_INT(as3_mod(self->thetaOffsetIndex, AS3_NN(As3List *, EnemySnake3_THETA_OFFSET)->length));
+	_t2 = self, AS3_NN(EnemySnake3 *, _t2)->moveTimeoutIndex = AS3_INT((((Number)self->x / 16) + ((Number)self->y / 4)));
+	self->moveTimeoutIndex = AS3_INT(as3_mod(self->moveTimeoutIndex, AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT)->length));
 	self->moveTimeout = ((Number)(any_to_num(List_get(EnemySnake3_MOVE_TIMEOUT, self->moveTimeoutIndex))) / 4);
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
@@ -170,7 +169,8 @@ void EnemySnake3_shoot(EnemySnake3 *self, Number param1)
 void EnemySnake3_update(EnemySnake3 *self)
 {
 	Number _loc1_ = NAN;
-	Number _t1;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	if ((*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_realState)) != PlayState_STATE_GAME) {
@@ -182,9 +182,9 @@ void EnemySnake3_update(EnemySnake3 *self)
 			_loc1_ = Math_atan2((AS3_NN(Player *, PlayState_player)->y - self->y), (AS3_NN(Player *, PlayState_player)->x - self->x));
 			_loc1_ = any_to_num(any_add(any_num(_loc1_), List_get(EnemySnake3_THETA_OFFSET, self->thetaOffsetIndex)));
 			++self->thetaOffsetIndex;
-			_t1 = as3_mod(self->thetaOffsetIndex, AS3_NN(As3List *, EnemySnake3_THETA_OFFSET)->length), self->thetaOffsetIndex = AS3_INT(_t1), _t1;
-			AS3_NN(FlxPoint *, self->velocity)->x = (cos(_loc1_) * self->X_SPEED);
-			AS3_NN(FlxPoint *, self->velocity)->y = (sin(_loc1_) * self->Y_SPEED);
+			self->thetaOffsetIndex = AS3_INT(as3_mod(self->thetaOffsetIndex, AS3_NN(As3List *, EnemySnake3_THETA_OFFSET)->length));
+			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (cos(_loc1_) * self->X_SPEED);
+			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(_loc1_) * self->Y_SPEED);
 			++self->moveTimeout;
 			self->moveTimeout = as3_mod(self->moveTimeout, AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT)->length);
 			self->moveTimeout = any_to_num(List_get(EnemySnake3_MOVE_TIMEOUT, self->moveTimeoutIndex));

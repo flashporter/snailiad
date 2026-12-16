@@ -82,11 +82,15 @@ BossBarHud *BossBarHud_new(void)
 
 void BossBarHud_ctor(BossBarHud *self)
 {
+	BossBarHud *_t1;
+	BossBarHud *_t2;
+	BossBarHud *_t3;
+	BossBarHud *_t4;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
-	AS3_STORE_FIELD(FlxSprite *, self, self->_border, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_FIELD(FlxSprite *, self, self->_bar, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_FIELD(FlxSprite *, self, self->_leftSide, FlxSprite_new(0, 0, NULL));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(BossBarHud *, _t1), AS3_NN(BossBarHud *, _t1)->_border, FlxSprite_new(0, 0, NULL));
+	_t2 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(BossBarHud *, _t2), AS3_NN(BossBarHud *, _t2)->_bg, FlxSprite_new(0, 0, NULL));
+	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(BossBarHud *, _t3), AS3_NN(BossBarHud *, _t3)->_bar, FlxSprite_new(0, 0, NULL));
+	_t4 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(BossBarHud *, _t4), AS3_NN(BossBarHud *, _t4)->_leftSide, FlxSprite_new(0, 0, NULL));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_border, false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bar, false);
 }
@@ -103,27 +107,32 @@ void BossBarHud_destroy(BossBarHud *self)
 
 void BossBarHud_makeBar(BossBarHud *self, int32_t param1)
 {
+	BossBarHud *_t1;
+	FlxPoint *_t2;
+	FlxPoint *_t3;
+	FlxPoint *_t4;
+	FlxPoint *_t5;
 	AS3_SELF(self);
 	self->_maxHp = param1;
 	self->_pixelsPerHp = ((Number)self->X_WIDTH / param1);
-	self->_pxWidth = AS3_INT((((Number)param1 / 2) * self->_pixelsPerHp));
+	_t1 = self, AS3_NN(BossBarHud *, _t1)->_pxWidth = AS3_INT((((Number)param1 / 2) * self->_pixelsPerHp));
 	AS3_NN(FlxSprite *, self->_border)->y = (Number)(((int64_t)self->Y_POS - 1));
 	AS3_NN(FlxSprite *, self->_border)->x = ((((Number)FlxG_width / 2) - self->_pxWidth) - 1);
 	FlxSprite_createGraphic((FlxSprite *)self->_border, AS3_UINT(((param1 * self->_pixelsPerHp) + 2)), 10, 1073741823, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_border)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_border)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, self->_border)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_border)->scrollFactor)->y = 0);
 	AS3_NN(FlxSprite *, self->_leftSide)->y = (Number)(((int64_t)self->Y_POS - 1));
 	AS3_NN(FlxSprite *, self->_leftSide)->x = ((((Number)FlxG_width / 2) - self->_pxWidth) - 1);
 	FlxSprite_createGraphic((FlxSprite *)self->_leftSide, 1, 10, 4294967295u, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_leftSide)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_leftSide)->scrollFactor)->y = 0);
+	_t3 = AS3_NN(FlxSprite *, self->_leftSide)->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_leftSide)->scrollFactor)->y = 0);
 	AS3_NN(FlxSprite *, self->_bg)->y = self->Y_POS;
 	AS3_NN(FlxSprite *, self->_bg)->x = (((Number)FlxG_width / 2) - self->_pxWidth);
 	FlxSprite_createGraphic((FlxSprite *)self->_bg, AS3_UINT((param1 * self->_pixelsPerHp)), 8, 419430400, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
+	_t4 = AS3_NN(FlxSprite *, self->_bg)->scrollFactor, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scale)->x = 1;
 	AS3_NN(FlxSprite *, self->_bar)->y = self->Y_POS;
 	AS3_NN(FlxSprite *, self->_bar)->x = (((Number)FlxG_width / 2) - self->_pxWidth);
 	FlxSprite_createGraphic((FlxSprite *)self->_bar, AS3_UINT((param1 * self->_pixelsPerHp)), 8, 4294736124u, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bar)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bar)->scrollFactor)->y = 0);
+	_t5 = AS3_NN(FlxSprite *, self->_bar)->scrollFactor, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bar)->scrollFactor)->y = 0);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bar)->scale)->x = 0;
 	AS3_NN(FlxSprite *, self->_border)->visible = true;
 	AS3_NN(FlxSprite *, self->_bg)->visible = true;
@@ -151,9 +160,10 @@ void BossBarHud_removeBar(BossBarHud *self)
 
 void BossBarHud_setCurHp(BossBarHud *self, int32_t param1)
 {
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	AS3_NN(FlxSprite *, self->_bar)->x = (((Number)FlxG_width / 2) - ((((Number)self->_maxHp / 2) * self->_pixelsPerHp) * ((1 + ((1 - ((Number)param1 / self->_maxHp)))))));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bar)->scale)->x = ((Number)(AS3_INT(((Number)((Number)self->_pxWidth * param1) / self->_maxHp))) / self->_pxWidth);
+	_t1 = AS3_NN(FlxSprite *, self->_bar)->scale, AS3_NN(FlxPoint *, _t1)->x = ((Number)(AS3_INT(((Number)((Number)self->_pxWidth * param1) / self->_maxHp))) / self->_pxWidth);
 	self->_justFlashed = 1;
 	if (param1 <= 0) {
 		BossBarHud_removeBar((BossBarHud *)self);

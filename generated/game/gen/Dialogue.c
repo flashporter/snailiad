@@ -83,24 +83,28 @@ Dialogue *Dialogue_new(void)
 
 void Dialogue_ctor(Dialogue *self)
 {
+	Dialogue *_t1;
+	FlxPoint *_t2;
+	Dialogue *_t3;
+	FlxPoint *_t4;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	self->_active = false;
-	AS3_STORE_FIELD(FlxText *, self, self->_msg, FlxText_new(20, 20, FlxG_width, NULL, true));
+	_t1 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(Dialogue *, _t1), AS3_NN(Dialogue *, _t1)->_msg, FlxText_new(20, 20, FlxG_width, NULL, true));
 	FlxText_set_font(self->_msg, Fonts_normal);
 	FlxText_set_size(self->_msg, 20);
 	V_FlxSprite_set_color(self->_msg, 16777215);
 	FlxText_set_shadow(self->_msg, 1);
 	FlxText_set_alignment(self->_msg, "left");
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_msg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_msg)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxText *, self->_msg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_msg)->scrollFactor)->y = 0);
 	AS3_NN(FlxText *, self->_msg)->visible = false;
-	AS3_STORE_FIELD(FlxSprite *, self, self->_bg, FlxSprite_new(16, 20, NULL));
+	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Dialogue *, _t3), AS3_NN(Dialogue *, _t3)->_bg, FlxSprite_new(16, 20, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->_bg, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Dialogue_)), true, true, AS3_UINT(Dialogue_IMG_WIDTH), AS3_UINT(Dialogue_IMG_HEIGHT), false);
 	AS3_NN(FlxSprite *, self->_bg)->visible = false;
 	FlxSprite_addAnimation((FlxSprite *)self->_bg, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 60, false);
 	FlxSprite_addAnimation((FlxSprite *)self->_bg, "alt", LIST(any_num(4), any_num(5), any_num(6), any_num(7)), 60, false);
 	AS3_NN(FlxSprite *, self->_bg)->exists = true;
 	V_FlxObject_set_solid(self->_bg, false);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
+	_t4 = AS3_NN(FlxSprite *, self->_bg)->scrollFactor, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_bg, false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_msg, false);
 }
@@ -166,6 +170,8 @@ void Dialogue_update(Dialogue *self)
 {
 	int32_t _loc1_ = 0;
 	const char *_loc2_ = NULL;
+	FlxText *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = NULL;
@@ -184,7 +190,7 @@ void Dialogue_update(Dialogue *self)
 			}
 			self->_oldLetters = _loc1_;
 		}
-		FlxText_set_text(self->_msg, as3_str_substr(AS3_NN(const char *, self->_fullMsg), 0, _loc1_));
+		_t1 = self->_msg, FlxText_set_text(_t1, (_t2 = as3_str_substr(AS3_NN(const char *, self->_fullMsg), 0, _loc1_)));
 	}
 }
 

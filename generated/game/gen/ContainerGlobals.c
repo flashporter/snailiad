@@ -33,6 +33,8 @@ void ContainerGlobals_checkFocus(InteractiveObject *param1, InteractiveObject *p
 	void *_t2;
 	void *_t3;
 	void *_t4;
+	const void *_t5;
+	const void *_t6;
 	_loc6_ = NULL;
 	_loc7_ = NULL;
 	_loc3_ = param2;
@@ -66,10 +68,10 @@ void ContainerGlobals_checkFocus(InteractiveObject *param1, InteractiveObject *p
 			}
 			_loc7_ = (void *)as3_as_IButton(V_IFocusManagerContainer_get_defaultButton((_t4 = (void *)_loc4_, _t4 == NULL || as3_is_IFocusManagerContainer(_t4) ? (IFocusManagerContainer *)_t4 : (IFocusManagerContainer *)as3_cast_fail(any_obj(_t4), "IFocusManagerContainer"))));
 			if (_loc7_ != NULL) {
-				ContainerGlobals_focusedContainer = ((InteractiveObject *)(void *)_loc4_);
+				_t5 = &ContainerGlobals_class, AS3_STORE_WB(InteractiveObject *, ContainerGlobals_focusedContainer, ((InteractiveObject *)(void *)_loc4_));
 				V_IFocusManager_set_defaultButton(_loc6_, (void *)as3_as_IButton(_loc7_));
 			} else {
-				ContainerGlobals_focusedContainer = ((InteractiveObject *)(void *)_loc4_);
+				_t6 = &ContainerGlobals_class, AS3_STORE_WB(InteractiveObject *, ContainerGlobals_focusedContainer, ((InteractiveObject *)(void *)_loc4_));
 				V_IFocusManager_set_defaultButton(_loc6_, NULL);
 			}
 		}

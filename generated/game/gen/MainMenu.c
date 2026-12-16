@@ -191,15 +191,17 @@ MainMenu *MainMenu_new(void)
 
 void MainMenu_ctor(MainMenu *self)
 {
+	MainMenu *_t1;
+	MainMenu *_t2;
 	AS3_STORE_FIELD(As3List *, self, self->hasEnding, LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	self->timeSinceLastMove = 0;
 	self->miniGame = false;
 	MainMenu_checkSaveVars((MainMenu *)self);
 	MainMenu_setupBackground((MainMenu *)self);
-	AS3_STORE_FIELD(SponsorMoreGames *, self, self->sponsorMoreGames, SponsorMoreGames_new());
+	_t1 = self, AS3_STORE_FIELD(SponsorMoreGames *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->sponsorMoreGames, SponsorMoreGames_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->sponsorMoreGames, false);
-	AS3_STORE_FIELD(JayIsGames *, self, self->jayIsGames, JayIsGames_new());
+	_t2 = self, AS3_STORE_FIELD(JayIsGames *, AS3_NN(MainMenu *, _t2), AS3_NN(MainMenu *, _t2)->jayIsGames, JayIsGames_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->jayIsGames, false);
 	MainMenu_setupCursors((MainMenu *)self);
 	if (MainMenu_clickedToPlay) {
@@ -301,8 +303,9 @@ void MainMenu_checkSaveVars(MainMenu *self)
 
 void MainMenu_makeEnterKeyGraphic(MainMenu *self)
 {
+	MainMenu *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(EnterKeyLayer *, self, self->enterKeyLayer, EnterKeyLayer_new());
+	_t1 = self, AS3_STORE_FIELD(EnterKeyLayer *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->enterKeyLayer, EnterKeyLayer_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->enterKeyLayer, false);
 }
 
@@ -318,6 +321,7 @@ void MainMenu_makeClickToPlay(MainMenu *self)
 	FlxText *_loc1_ = NULL;
 	Number _t1;
 	uint32_t _t2;
+	FlxPoint *_t3;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	FlxMouse_show((FlxMouse *)FlxG_mouse, NULL, 0, 0);
@@ -327,13 +331,19 @@ void MainMenu_makeClickToPlay(MainMenu *self)
 	V_FlxSprite_set_color(_loc1_, 16777215);
 	FlxText_set_shadow(_loc1_, 1);
 	FlxText_set_alignment(_loc1_, "center");
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
+	_t3 = AS3_NN(FlxText *, _loc1_)->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc1_, false);
 	AS3_STORE_FIELD(FlxText *, self, self->clickToPlayText, _loc1_);
 }
 
 void MainMenu_clearMenu(MainMenu *self)
 {
+	MainMenu *_t1;
+	MainMenu *_t2;
+	MainMenu *_t3;
+	MainMenu *_t4;
+	MainMenu *_t5;
+	MainMenu *_t6;
 	AS3_SELF(self);
 	self->menuScrollY = 0;
 	self->isMenuMain = false;
@@ -342,20 +352,21 @@ void MainMenu_clearMenu(MainMenu *self)
 	if (self->textGroup != NULL) {
 		V_FlxObject_kill(self->textGroup);
 	}
-	AS3_STORE_FIELD(FlxGroup *, self, self->textGroup, FlxGroup_new());
+	_t1 = self, AS3_STORE_FIELD(FlxGroup *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->textGroup, FlxGroup_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->textGroup, false);
 	MainMenu_putEnterKeyGraphicOnTop((MainMenu *)self);
-	AS3_STORE_FIELD(As3List *, self, self->optionText, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->optionTextY, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->optionTextWidth, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->actions, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->doFade, List_new());
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MainMenu *, _t2), AS3_NN(MainMenu *, _t2)->optionText, List_new());
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MainMenu *, _t3), AS3_NN(MainMenu *, _t3)->optionTextY, List_new());
+	_t4 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MainMenu *, _t4), AS3_NN(MainMenu *, _t4)->optionTextWidth, List_new());
+	_t5 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MainMenu *, _t5), AS3_NN(MainMenu *, _t5)->actions, List_new());
+	_t6 = self, AS3_STORE_FIELD(As3List *, AS3_NN(MainMenu *, _t6), AS3_NN(MainMenu *, _t6)->doFade, List_new());
 	self->optionNum = 0;
 }
 
 int32_t MainMenu_addOption(MainMenu *self, const char *param1, Any param2, bool param3, int32_t param4)
 {
 	FlxText *_loc5_ = NULL;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc5_ = FlxText_new(0, ((Number)20 * self->optionNum), FlxG_width, NULL, true);
 	FlxText_set_font(_loc5_, Fonts_normal);
@@ -364,7 +375,7 @@ int32_t MainMenu_addOption(MainMenu *self, const char *param1, Any param2, bool 
 	FlxText_set_shadow(_loc5_, 1);
 	FlxText_set_alignment(_loc5_, "center");
 	FlxText_set_text(_loc5_, param1);
-	AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->y = 0);
+	_t1 = AS3_NN(FlxText *, _loc5_)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxText *, _loc5_)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self->textGroup, (FlxObject *)_loc5_, false);
 	if (as3_streq(param1, NativeText_lang("MainMenu.addOption#2", "LOAD GAME"))) {
 		self->loadGameOption = self->optionNum;
@@ -444,37 +455,44 @@ void MainMenu_moveOption(MainMenu *self, int32_t param1)
 
 void MainMenu_setupBackground(MainMenu *self)
 {
+	MainMenu *_t1;
+	FlxPoint *_t2;
+	MainMenu *_t3;
+	MainMenu *_t4;
+	FlxPoint *_t5;
+	MainMenu *_t6;
+	MainMenu *_t7;
 	AS3_SELF(self);
 	if (PlayState_startedGame) {
-		AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
+		_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->bg, FlxSprite_new(0, 0, NULL));
 		AS3_NN(FlxSprite *, self->bg)->y = 0;
 		AS3_NN(FlxSprite *, self->bg)->x = 0;
 		FlxSprite_createGraphic((FlxSprite *)self->bg, FlxG_width, FlxG_height, 4278190080u, false, NULL);
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
+		_t2 = AS3_NN(FlxSprite *, self->bg)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
 		self->targetAlpha = 0.65;
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg, false);
 		FlxSprite_set_alpha(self->bg, 0);
 		self->elapsed = 0;
 		self->menuOfsY = 0;
-		AS3_STORE_FIELD(TitleText *, self, self->titleText, TitleText_new(false));
+		_t3 = self, AS3_STORE_FIELD(TitleText *, AS3_NN(MainMenu *, _t3), AS3_NN(MainMenu *, _t3)->titleText, TitleText_new(false));
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->titleText, false);
 		self->menuOfsY = 27;
 	} else {
 		FlxFlash_start((FlxFlash *)FlxG_flash, 4278190080u, 0.34, any_obj(NULL), false);
-		AS3_STORE_FIELD(FlxSprite *, self, self->bg, FlxSprite_new(0, 0, NULL));
+		_t4 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(MainMenu *, _t4), AS3_NN(MainMenu *, _t4)->bg, FlxSprite_new(0, 0, NULL));
 		AS3_NN(FlxSprite *, self->bg)->y = 0;
 		AS3_NN(FlxSprite *, self->bg)->x = 0;
 		self->targetAlpha = 1;
 		FlxSprite_createGraphic((FlxSprite *)self->bg, FlxG_width, FlxG_height, self->bgColor, false, NULL);
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
+		_t5 = AS3_NN(FlxSprite *, self->bg)->scrollFactor, AS3_NN(FlxPoint *, _t5)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bg)->scrollFactor)->y = 0);
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->bg, false);
-		AS3_STORE_FIELD(StarLayer *, self, self->starLayer, StarLayer_new());
+		_t6 = self, AS3_STORE_FIELD(StarLayer *, AS3_NN(MainMenu *, _t6), AS3_NN(MainMenu *, _t6)->starLayer, StarLayer_new());
 		StarLayer_makeStars((StarLayer *)self->starLayer);
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->starLayer, false);
 		FlxSprite_set_alpha(self->bg, 1);
 		self->elapsed = 9;
 		self->menuOfsY = 0;
-		AS3_STORE_FIELD(TitleText *, self, self->titleText, TitleText_new(true));
+		_t7 = self, AS3_STORE_FIELD(TitleText *, AS3_NN(MainMenu *, _t7), AS3_NN(MainMenu *, _t7)->titleText, TitleText_new(true));
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->titleText, false);
 		self->menuOfsY = 27;
 		(Music_inited ? (void)0 : Music_static_init()), Music_playTitle();
@@ -493,15 +511,18 @@ void MainMenu_eraseFade(MainMenu *self)
 
 void MainMenu_eraseFade2(MainMenu *self)
 {
+	MainMenu *_t1;
+	FlxPoint *_t2;
+	MainMenu *_t3;
 	AS3_SELF(self);
 	FlxFade_stop((FlxFade *)FlxG_fade);
-	AS3_STORE_FIELD(FlxSprite *, self, self->red, FlxSprite_new(0, 0, NULL));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->red, FlxSprite_new(0, 0, NULL));
 	AS3_NN(FlxSprite *, self->red)->y = 0;
 	AS3_NN(FlxSprite *, self->red)->x = 0;
 	FlxSprite_createGraphic((FlxSprite *)self->red, FlxG_width, FlxG_height, 4289658880u, false, NULL);
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->red)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->red)->scrollFactor)->y = 0);
+	_t2 = AS3_NN(FlxSprite *, self->red)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->red)->scrollFactor)->y = 0);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->red, false);
-	self->fadeInterval = pkgfn_setInterval_call(any_fn(self, (void *)MainMenu_eraseFade3), 1000, List_new());
+	_t3 = self, AS3_NN(MainMenu *, _t3)->fadeInterval = pkgfn_setInterval_call(any_fn(self, (void *)MainMenu_eraseFade3), 1000, List_new());
 }
 
 void MainMenu_eraseFade3(MainMenu *self)
@@ -516,6 +537,8 @@ void MainMenu_eraseFade3(MainMenu *self)
 void MainMenu_resetMenu(MainMenu *self)
 {
 	SaveData *_loc1_ = NULL;
+	MainMenu *_t1;
+	MainMenu *_t2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	FlxFlash_stop((FlxFlash *)FlxG_flash);
@@ -553,11 +576,11 @@ void MainMenu_resetMenu(MainMenu *self)
 	MainMenu_setupBackground((MainMenu *)self);
 	V_FlxObject_kill(self->sponsorMoreGames);
 	FlxGroup_remove((FlxGroup *)self, (FlxObject *)self->sponsorMoreGames, false);
-	AS3_STORE_FIELD(SponsorMoreGames *, self, self->sponsorMoreGames, SponsorMoreGames_new());
+	_t1 = self, AS3_STORE_FIELD(SponsorMoreGames *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->sponsorMoreGames, SponsorMoreGames_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->sponsorMoreGames, false);
 	V_FlxObject_kill(self->jayIsGames);
 	FlxGroup_remove((FlxGroup *)self, (FlxObject *)self->jayIsGames, false);
-	AS3_STORE_FIELD(JayIsGames *, self, self->jayIsGames, JayIsGames_new());
+	_t2 = self, AS3_STORE_FIELD(JayIsGames *, AS3_NN(MainMenu *, _t2), AS3_NN(MainMenu *, _t2)->jayIsGames, JayIsGames_new());
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->jayIsGames, false);
 	MainMenu_setupCursors((MainMenu *)self);
 	MainMenu_makeMainOptions((MainMenu *)self);
@@ -608,6 +631,7 @@ void MainMenu_updateMenuScroll(MainMenu *self)
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
 	int32_t _loc7_ = 0;
+	MainMenu *_t1;
 	AS3_SELF(self);
 	_loc1_ = (int32_t)(uint32_t)(((int64_t)self->optionNum - 9));
 	if ((_loc1_ <= 0) || (self->optionNum < 8)) {
@@ -639,7 +663,7 @@ void MainMenu_updateMenuScroll(MainMenu *self)
 	}
 	_loc5_ = AS3_INT((_loc2_ * _loc3_));
 	_loc6_ = AS3_INT(self->menuScrollY);
-	self->menuScrollY = Utility_integrate(self->menuScrollY, _loc5_, 3, FlxG_elapsed, 0.1);
+	_t1 = self, AS3_NN(MainMenu *, _t1)->menuScrollY = Utility_integrate(self->menuScrollY, _loc5_, 3, FlxG_elapsed, 0.1);
 	if (self->menuScrollY < 0) {
 		self->menuScrollY = 0;
 	}
@@ -654,9 +678,11 @@ void MainMenu_updateMenuScroll(MainMenu *self)
 
 void MainMenu_setupCursors(MainMenu *self)
 {
+	MainMenu *_t1;
+	MainMenu *_t2;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(MainMenuCursor *, self, self->cursorL, MainMenuCursor_new());
-	AS3_STORE_FIELD(MainMenuCursor *, self, self->cursorR, MainMenuCursor_new());
+	_t1 = self, AS3_STORE_FIELD(MainMenuCursor *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->cursorL, MainMenuCursor_new());
+	_t2 = self, AS3_STORE_FIELD(MainMenuCursor *, AS3_NN(MainMenu *, _t2), AS3_NN(MainMenu *, _t2)->cursorR, MainMenuCursor_new());
 	FlxSprite_set_facing((FlxSprite *)self->cursorR, AS3_UINT(FlxRect_get_left((FlxRect *)self)));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->cursorL, false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->cursorR, false);
@@ -846,7 +872,7 @@ void MainMenu_reallySetKey(MainMenu *self, int32_t param1, const char *param2)
 				_t3 = Xml_child(Xml_parent(Xml_first(_loc5_)), "*"), _t4 = Xml_childIndex(Xml_first(_loc5_)), dyn_delete(any_obj(_t3), any_num(_t4));
 			}
 		}
-		Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc4_)->xml, "vars", 0), any_obj(Xml_parse(AS3_CAT("<", Xml_value(any_str(_loc3_), false), ">", Xml_value(any_str(param2), false), "</", Xml_value(any_str(_loc3_), false), ">"))));
+		Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc4_)->xml, "vars", 0), any_obj(Xml_parseStrict(AS3_CAT("<", Xml_value(any_str(_loc3_), false), ">", Xml_value(any_str(param2), false), "</", Xml_value(any_str(_loc3_), false), ">"))));
 		SaveData_saveAll((SaveData *)_loc4_);
 	}
 	_t6 = param1;
@@ -1241,9 +1267,11 @@ void MainMenu_selectNewGameModeSetOldOption(MainMenu *self)
 
 void MainMenu_soundOptionsMenu(MainMenu *self, int32_t param1, bool param2)
 {
-	const char *_t1;
+	MainMenu *_t1;
 	const char *_t2;
-	const char *_t3;
+	MainMenu *_t3;
+	const char *_t4;
+	const char *_t5;
 	AS3_SELF(self);
 	MainMenu_clearMenu((MainMenu *)self);
 	self->escToOptions = true;
@@ -1252,10 +1280,10 @@ void MainMenu_soundOptionsMenu(MainMenu *self, int32_t param1, bool param2)
 	}
 	SponsorMoreGames_hide((SponsorMoreGames *)self->sponsorMoreGames);
 	JayIsGames_hide((JayIsGames *)self->jayIsGames);
-	self->soundVolOption = (_t1 = AS3_CAT(NativeText_lang("MainMenu.soundOptionsMenu#1", "VOLUME: "), as3_num_toString(AS3_INT(((FlxG_get_volume() * 10) + 0.0001)), 10)), MainMenu_addOption((MainMenu *)self, _t1, any_fn(self, (void *)MainMenu_doNothing), false, 0));
-	self->musicVolOption = (_t2 = AS3_CAT(NativeText_lang("MainMenu.soundOptionsMenu#2", "MUSIC: "), (((FlxG_get_musicVolume() == 0) ? NativeText_lang("MainMenu.soundOptionsMenu#3", "OFF") : NativeText_lang("MainMenu.soundOptionsMenu#4", "ON")))), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_toggleMusicVol), false, 0));
+	_t1 = self, AS3_NN(MainMenu *, _t1)->soundVolOption = (_t2 = AS3_CAT(NativeText_lang("MainMenu.soundOptionsMenu#1", "VOLUME: "), as3_num_toString(AS3_INT(((FlxG_get_volume() * 10) + 0.0001)), 10)), MainMenu_addOption((MainMenu *)self, _t2, any_fn(self, (void *)MainMenu_doNothing), false, 0));
+	_t3 = self, AS3_NN(MainMenu *, _t3)->musicVolOption = (_t4 = AS3_CAT(NativeText_lang("MainMenu.soundOptionsMenu#2", "MUSIC: "), (((FlxG_get_musicVolume() == 0) ? NativeText_lang("MainMenu.soundOptionsMenu#3", "OFF") : NativeText_lang("MainMenu.soundOptionsMenu#4", "ON")))), MainMenu_addOption((MainMenu *)self, _t4, any_fn(self, (void *)MainMenu_toggleMusicVol), false, 0));
 	MainMenu_addOption((MainMenu *)self, "", any_obj(NULL), false, 0);
-	_t3 = NativeText_lang("MainMenu.soundOptionsMenu#6", "BACK TO OPTIONS"), MainMenu_addOption((MainMenu *)self, _t3, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
+	_t5 = NativeText_lang("MainMenu.soundOptionsMenu#6", "BACK TO OPTIONS"), MainMenu_addOption((MainMenu *)self, _t5, any_fn(self, (void *)MainMenu_makeOptionsMenu), false, 0);
 	self->curOption = param1;
 	MainMenu_centerMenu((MainMenu *)self);
 }
@@ -1282,7 +1310,7 @@ void MainMenu_toggleHideMiniMap(MainMenu *self)
 			_t1 = Xml_child(Xml_parent(Xml_first(_loc2_)), "*"), _t2 = Xml_childIndex(Xml_first(_loc2_)), dyn_delete(any_obj(_t1), any_num(_t2));
 		}
 	}
-	Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), any_obj(Xml_parse(AS3_CAT("<hideMiniMap>", Xml_value(any_bool(PlayState_hideMiniMap), false), "</hideMiniMap>"))));
+	Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), any_obj(Xml_parseStrict(AS3_CAT("<hideMiniMap>", Xml_value(any_bool(PlayState_hideMiniMap), false), "</hideMiniMap>"))));
 	SaveData_saveAll((SaveData *)_loc1_);
 	_t3 = self->curOption, _t4 = AS3_CAT(NativeText_lang("MainMenu.toggleHideMiniMap#3", "HIDE MINIMAP: "), ((PlayState_hideMiniMap ? NativeText_lang("MainMenu.toggleHideMiniMap#4", "HIDE") : NativeText_lang("MainMenu.toggleHideMiniMap#5", "SHOW")))), MainMenu_changeOption((MainMenu *)self, _t3, _t4, any_fn(self, (void *)MainMenu_toggleHideMiniMap), 0);
 }
@@ -1309,7 +1337,7 @@ void MainMenu_toggleHideTab(MainMenu *self)
 			_t1 = Xml_child(Xml_parent(Xml_first(_loc2_)), "*"), _t2 = Xml_childIndex(Xml_first(_loc2_)), dyn_delete(any_obj(_t1), any_num(_t2));
 		}
 	}
-	Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), any_obj(Xml_parse(AS3_CAT("<hideTab>", Xml_value(any_bool(PlayState_hideTab), false), "</hideTab>"))));
+	Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), any_obj(Xml_parseStrict(AS3_CAT("<hideTab>", Xml_value(any_bool(PlayState_hideTab), false), "</hideTab>"))));
 	SaveData_saveAll((SaveData *)_loc1_);
 	_t3 = self->curOption, _t4 = AS3_CAT(NativeText_lang("MainMenu.toggleHideTab#3", "HIDE BOTTOM KEYS: "), ((PlayState_hideTab ? NativeText_lang("MainMenu.toggleHideTab#4", "HIDE") : NativeText_lang("MainMenu.toggleHideTab#5", "SHOW")))), MainMenu_changeOption((MainMenu *)self, _t3, _t4, any_fn(self, (void *)MainMenu_toggleHideTab), 0);
 }
@@ -1423,13 +1451,14 @@ void MainMenu_showHighScores(MainMenu *self)
 
 void MainMenu_showEnding(MainMenu *self, int32_t param1)
 {
+	MainMenu *_t1;
 	AS3_SELF(self);
 	FlxMouse_hide((FlxMouse *)FlxG_mouse);
 	self->endingOption = self->curOption;
 	MainMenu_clearMenu((MainMenu *)self);
 	self->endingShow = true;
 	MainMenu_addOption((MainMenu *)self, "", any_fn(self, (void *)MainMenu_showEndingsMenu), false, 0);
-	AS3_STORE_FIELD(EndingGroup *, self, self->endingGroup, EndingGroup_new(param1));
+	_t1 = self, AS3_STORE_FIELD(EndingGroup *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->endingGroup, EndingGroup_new(param1));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->endingGroup, false);
 	MainMenu_miniGame_destroyBall((MainMenu *)self);
 	self->miniGame = false;
@@ -1541,7 +1570,7 @@ void MainMenu_toggleShootingMode(MainMenu *self)
 		}
 	}
 	if ((*((Player_inited ? (void)0 : Player_static_init()), &Player_firingMode)) == Player_FIRING_MODE_TOGGLE) {
-		Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc2_)->xml, "vars", 0), any_obj(Xml_parse(AS3_CAT("<", _loc1_, ">true</", _loc1_, ">"))));
+		Xml_appendChild(Xml_childAt(AS3_NN(SaveData *, _loc2_)->xml, "vars", 0), any_obj(Xml_parseStrict(AS3_CAT("<", _loc1_, ">true</", _loc1_, ">"))));
 	}
 	SaveData_saveAll((SaveData *)_loc2_);
 }
@@ -1679,10 +1708,11 @@ void MainMenu_setVol(MainMenu *self, Number param1)
 void MainMenu_miniGame_pickRandomTarget(MainMenu *self)
 {
 	int32_t _loc1_ = 0;
+	MainMenu *_t1;
 	AS3_SELF(self);
 	_loc1_ = 30;
 	do {
-		self->miniGame_targetNum = AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * self->optionNum));
+		_t1 = self, AS3_NN(MainMenu *, _t1)->miniGame_targetNum = AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * self->optionNum));
 		if (--_loc1_ < 0) {
 			self->miniGame_targetNum = self->curOption;
 			break;
@@ -1708,11 +1738,13 @@ void MainMenu_miniGame_destroyBall(MainMenu *self)
 
 void MainMenu_miniGame_makeNewBall(MainMenu *self)
 {
+	MainMenu *_t1;
+	MenuBall *_t2;
 	AS3_SELF(self);
 	MainMenu_miniGame_destroyBall((MainMenu *)self);
-	AS3_STORE_FIELD(MenuBall *, self, self->miniGame_ball, MenuBall_new());
+	_t1 = self, AS3_STORE_FIELD(MenuBall *, AS3_NN(MainMenu *, _t1), AS3_NN(MainMenu *, _t1)->miniGame_ball, MenuBall_new());
 	AS3_NN(MenuBall *, self->miniGame_ball)->x = (Number)((self->miniGame_right ? ((int64_t)FlxG_width - self->MINIGAME_BALL_START_DISTANCE) : ((int64_t)0 + self->MINIGAME_BALL_START_DISTANCE)));
-	AS3_NN(MenuBall *, self->miniGame_ball)->y = AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_height));
+	_t2 = self->miniGame_ball, AS3_NN(MenuBall *, _t2)->y = AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_height));
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->miniGame_ball, false);
 }
 
@@ -1749,8 +1781,8 @@ void MainMenu_miniGame_aimBall(MainMenu *self)
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
 	Number _loc7_ = NAN;
-	Number _t1;
-	Number _t2;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	_loc2_ = false;
 	_loc1_ = true;
@@ -1764,19 +1796,20 @@ void MainMenu_miniGame_aimBall(MainMenu *self)
 	_loc5_ = (self->miniGame_right ? AS3_INT((((Number)FlxG_width * 2) - self->miniGame_targetX)) : (int32_t)(uint32_t)(((int64_t)0 - self->miniGame_targetX)));
 	_loc6_ = ((as3_mod(_loc4_, 2) == 1) ? (int32_t)(uint32_t)(((int64_t)FlxG_height - self->miniGame_targetY)) : (int32_t)(uint32_t)(((int64_t)0 + self->miniGame_targetY)));
 	if (_loc2_) {
-		_t1 = (_loc6_ - ((Number)FlxG_height * _loc4_)), _loc6_ = AS3_INT(_t1), _t1;
+		_loc6_ = AS3_INT((_loc6_ - ((Number)FlxG_height * _loc4_)));
 	} else {
-		_t2 = (_loc6_ + ((Number)FlxG_height * _loc4_)), _loc6_ = AS3_INT(_t2), _t2;
+		_loc6_ = AS3_INT((_loc6_ + ((Number)FlxG_height * _loc4_)));
 	}
 	_loc7_ = Math_atan2((_loc6_ - AS3_NN(MenuBall *, self->miniGame_ball)->y), (_loc5_ - AS3_NN(MenuBall *, self->miniGame_ball)->x));
-	AS3_NN(FlxPoint *, AS3_NN(MenuBall *, self->miniGame_ball)->velocity)->x = (cos(_loc7_) * _loc3_);
-	AS3_NN(FlxPoint *, AS3_NN(MenuBall *, self->miniGame_ball)->velocity)->y = (sin(_loc7_) * _loc3_);
+	_t1 = AS3_NN(MenuBall *, self->miniGame_ball)->velocity, AS3_NN(FlxPoint *, _t1)->x = (cos(_loc7_) * _loc3_);
+	_t2 = AS3_NN(MenuBall *, self->miniGame_ball)->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(_loc7_) * _loc3_);
 }
 
 void MainMenu_miniGame_start(MainMenu *self)
 {
+	MainMenu *_t1;
 	AS3_SELF(self);
-	self->miniGame_right = (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.5);
+	_t1 = self, AS3_NN(MainMenu *, _t1)->miniGame_right = (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.5);
 	self->miniGame_missed = false;
 	MainMenu_miniGame_makeNewBall((MainMenu *)self);
 	MainMenu_miniGame_startRound((MainMenu *)self);
@@ -1969,9 +2002,12 @@ void MainMenu_update(MainMenu *self)
 {
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
-	As3List *_t1;
-	Number _t2;
-	int32_t _t3;
+	Any _t1;
+	As3List *_t2;
+	Number _t3;
+	FlxSprite *_t4;
+	Number _t5;
+	int32_t _t6;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -1981,7 +2017,7 @@ void MainMenu_update(MainMenu *self)
 	}
 	self->colorNum += (FlxG_elapsed * self->colorFps);
 	if (MainMenu_clickedToPlay) {
-		dyn_set_site(&_dx18, &MainMenu_class, List_get(self->optionText, self->curOption), "color", (_t1 = MainMenu_colors, _t2 = as3_mod(AS3_INT(self->colorNum), AS3_NN(As3List *, MainMenu_colors)->length), List_get(_t1, AS3_INT(_t2))));
+		_t1 = List_get(self->optionText, self->curOption), dyn_set_site(&_dx18, &MainMenu_class, _t1, "color", (_t2 = MainMenu_colors, _t3 = as3_mod(AS3_INT(self->colorNum), AS3_NN(As3List *, MainMenu_colors)->length), List_get(_t2, AS3_INT(_t3))));
 	}
 	if (self->justinSnaily) {
 		MainMenu_updateJustinSnaily((MainMenu *)self);
@@ -1990,7 +2026,7 @@ void MainMenu_update(MainMenu *self)
 	}
 	if (self->bg != NULL) {
 		self->elapsed += FlxG_elapsed;
-		FlxSprite_set_alpha(self->bg, Utility_integrate(FlxSprite_get_alpha(self->bg), self->targetAlpha, 1, self->elapsed, 0.1));
+		_t4 = self->bg, FlxSprite_set_alpha(_t4, (_t5 = Utility_integrate(FlxSprite_get_alpha(self->bg), self->targetAlpha, 1, self->elapsed, 0.1)));
 	}
 	if (self->fading) {
 		return;
@@ -2031,7 +2067,7 @@ void MainMenu_update(MainMenu *self)
 		if (FlxInput_justPressed((FlxInput *)FlxG_keys, "ESCAPE")) {
 			self->isWaitingForControls = false;
 		} else if (((((((((((((((((((((((((((((((((((((((((((((((((((((((FlxInput_justPressed((FlxInput *)FlxG_keys, "A") || FlxInput_justPressed((FlxInput *)FlxG_keys, "B")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "C")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "D")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "E")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "F")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "G")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "H")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "I")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "J")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "K")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "L")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "M")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "N")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "O")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "P")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "Q")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "R")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "S")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "T")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "U")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "V")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "W")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "X")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "Y")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "Z")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "QUOTE")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "ONE")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "TWO")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "THREE")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "FOUR")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "FIVE")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "SIX")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "SEVEN")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "EIGHT")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "NINE")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "ZERO")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "MINUS")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "PLUS")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "TAB")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "LBRACKET")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "RBRACKET")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "SEMICOLON")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "BACKSLASH")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "SLASH")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "COMMA")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "PERIOD")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "ALT")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "CONTROL")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "SHIFT")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "ENTER")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "SPACE")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "UP")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "LEFT")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "DOWN")) || FlxInput_justPressed((FlxInput *)FlxG_keys, "RIGHT")) {
-			_t3 = self->keyToSet, MainMenu_reallySetKey((MainMenu *)self, _t3, FlxInput_getLastKeys((FlxInput *)FlxG_keys, 1));
+			_t6 = self->keyToSet, MainMenu_reallySetKey((MainMenu *)self, _t6, FlxInput_getLastKeys((FlxInput *)FlxG_keys, 1));
 		}
 		SUPER(FlxGroup_update((FlxGroup *)self));
 		return;
