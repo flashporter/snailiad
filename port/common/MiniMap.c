@@ -9,7 +9,7 @@ void MiniMap_toggleMapSize(MiniMap *self)
 	(void)self;
 }
 
-/* as2c-base: de40b5169df2 */
+/* as2c-base: 1344851fbab4 */
 void MiniMap_ctor(MiniMap *self)
 {
 	int32_t _loc1_ = 0;

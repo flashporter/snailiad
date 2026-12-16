@@ -3,7 +3,7 @@
 
 const BitmapData *SN_story[6];
 
-/* as2c-base: 3e2116afe021 */
+/* as2c-base: 8976cafeb34e */
 void IntroPicture_ctor(IntroPicture *self, int32_t param1)
 {
 	IntroPicture_ctor__base(self, param1);
