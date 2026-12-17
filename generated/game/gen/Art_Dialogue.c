@@ -153,6 +153,7 @@ static const As3GcRef Art_Dialogue_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Dialogue, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_Dialogue, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Dialogue, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Dialogue, _clipBd), 0},
 	{(uint16_t)offsetof(Art_Dialogue, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Dialogue, _ct), 0},
 	{(uint16_t)offsetof(Art_Dialogue, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_Dialogue_class = {
 	"Art_Dialogue", &BitmapAsset_class, (void *(*)(void))Art_Dialogue_new,
 	.gvt = &Art_Dialogue_gvt,
 	.gcRefs = Art_Dialogue_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_Dialogue *Art_Dialogue_new(void)

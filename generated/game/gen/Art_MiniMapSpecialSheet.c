@@ -153,6 +153,7 @@ static const As3GcRef Art_MiniMapSpecialSheet_gcRefs[] = {
 	{(uint16_t)offsetof(Art_MiniMapSpecialSheet, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_MiniMapSpecialSheet, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_MiniMapSpecialSheet, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_MiniMapSpecialSheet, _clipBd), 0},
 	{(uint16_t)offsetof(Art_MiniMapSpecialSheet, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_MiniMapSpecialSheet, _ct), 0},
 	{(uint16_t)offsetof(Art_MiniMapSpecialSheet, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_MiniMapSpecialSheet_class = {
 	"Art_MiniMapSpecialSheet", &BitmapAsset_class, (void *(*)(void))Art_MiniMapSpecialSheet_new,
 	.gvt = &Art_MiniMapSpecialSheet_gvt,
 	.gcRefs = Art_MiniMapSpecialSheet_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_MiniMapSpecialSheet *Art_MiniMapSpecialSheet_new(void)

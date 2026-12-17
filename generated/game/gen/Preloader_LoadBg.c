@@ -153,6 +153,7 @@ static const As3GcRef Preloader_LoadBg_gcRefs[] = {
 	{(uint16_t)offsetof(Preloader_LoadBg, opaqueBackground), 1},
 	{(uint16_t)offsetof(Preloader_LoadBg, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Preloader_LoadBg, scale9Grid), 0},
+	{(uint16_t)offsetof(Preloader_LoadBg, _clipBd), 0},
 	{(uint16_t)offsetof(Preloader_LoadBg, _cacheBd), 0},
 	{(uint16_t)offsetof(Preloader_LoadBg, _ct), 0},
 	{(uint16_t)offsetof(Preloader_LoadBg, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Preloader_LoadBg_class = {
 	"Preloader_LoadBg", &BitmapAsset_class, (void *(*)(void))Preloader_LoadBg_new,
 	.gvt = &Preloader_LoadBg_gvt,
 	.gcRefs = Preloader_LoadBg_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Preloader_LoadBg *Preloader_LoadBg_new(void)

@@ -153,6 +153,7 @@ static const As3GcRef Art_SponsorMoreGames_gcRefs[] = {
 	{(uint16_t)offsetof(Art_SponsorMoreGames, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_SponsorMoreGames, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_SponsorMoreGames, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_SponsorMoreGames, _clipBd), 0},
 	{(uint16_t)offsetof(Art_SponsorMoreGames, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_SponsorMoreGames, _ct), 0},
 	{(uint16_t)offsetof(Art_SponsorMoreGames, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_SponsorMoreGames_class = {
 	"Art_SponsorMoreGames", &BitmapAsset_class, (void *(*)(void))Art_SponsorMoreGames_new,
 	.gvt = &Art_SponsorMoreGames_gvt,
 	.gcRefs = Art_SponsorMoreGames_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_SponsorMoreGames *Art_SponsorMoreGames_new(void)

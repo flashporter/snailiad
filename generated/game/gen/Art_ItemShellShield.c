@@ -153,6 +153,7 @@ static const As3GcRef Art_ItemShellShield_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemShellShield, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_ItemShellShield, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemShellShield, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemShellShield, _clipBd), 0},
 	{(uint16_t)offsetof(Art_ItemShellShield, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_ItemShellShield, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemShellShield, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_ItemShellShield_class = {
 	"Art_ItemShellShield", &BitmapAsset_class, (void *(*)(void))Art_ItemShellShield_new,
 	.gvt = &Art_ItemShellShield_gvt,
 	.gcRefs = Art_ItemShellShield_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_ItemShellShield *Art_ItemShellShield_new(void)

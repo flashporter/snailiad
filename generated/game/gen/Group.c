@@ -414,6 +414,7 @@ static const As3GcRef Group_gcRefs[] = {
 	{(uint16_t)offsetof(Group, opaqueBackground), 1},
 	{(uint16_t)offsetof(Group, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Group, scale9Grid), 0},
+	{(uint16_t)offsetof(Group, _clipBd), 0},
 	{(uint16_t)offsetof(Group, _cacheBd), 0},
 	{(uint16_t)offsetof(Group, _ct), 0},
 	{(uint16_t)offsetof(Group, focusRect), 1},
@@ -489,7 +490,7 @@ const As3Class Group_class = {
 	"Group", &GroupBase_class, (void *(*)(void))Group_new,
 	.gvt = &Group_gvt,
 	.gcRefs = Group_gcRefs,
-	.gcRefCount = 83,
+	.gcRefCount = 84,
 };
 
 Group *Group_new(void)

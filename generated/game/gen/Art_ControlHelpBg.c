@@ -153,6 +153,7 @@ static const As3GcRef Art_ControlHelpBg_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ControlHelpBg, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_ControlHelpBg, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ControlHelpBg, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ControlHelpBg, _clipBd), 0},
 	{(uint16_t)offsetof(Art_ControlHelpBg, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_ControlHelpBg, _ct), 0},
 	{(uint16_t)offsetof(Art_ControlHelpBg, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_ControlHelpBg_class = {
 	"Art_ControlHelpBg", &BitmapAsset_class, (void *(*)(void))Art_ControlHelpBg_new,
 	.gvt = &Art_ControlHelpBg_gvt,
 	.gcRefs = Art_ControlHelpBg_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_ControlHelpBg *Art_ControlHelpBg_new(void)

@@ -153,6 +153,7 @@ static const As3GcRef Art_Boss1Shield_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss1Shield, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_Boss1Shield, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss1Shield, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss1Shield, _clipBd), 0},
 	{(uint16_t)offsetof(Art_Boss1Shield, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Boss1Shield, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss1Shield, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_Boss1Shield_class = {
 	"Art_Boss1Shield", &BitmapAsset_class, (void *(*)(void))Art_Boss1Shield_new,
 	.gvt = &Art_Boss1Shield_gvt,
 	.gcRefs = Art_Boss1Shield_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_Boss1Shield *Art_Boss1Shield_new(void)

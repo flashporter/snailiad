@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemySpikey2_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemySpikey2, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemySpikey2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemySpikey2, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemySpikey2, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemySpikey2, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemySpikey2, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemySpikey2, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemySpikey2_class = {
 	"Art_EnemySpikey2", &BitmapAsset_class, (void *(*)(void))Art_EnemySpikey2_new,
 	.gvt = &Art_EnemySpikey2_gvt,
 	.gcRefs = Art_EnemySpikey2_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemySpikey2 *Art_EnemySpikey2_new(void)

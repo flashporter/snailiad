@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemyDrone_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyDrone, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemyDrone, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyDrone, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyDrone, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemyDrone, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyDrone, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyDrone, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemyDrone_class = {
 	"Art_EnemyDrone", &BitmapAsset_class, (void *(*)(void))Art_EnemyDrone_new,
 	.gvt = &Art_EnemyDrone_gvt,
 	.gcRefs = Art_EnemyDrone_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemyDrone *Art_EnemyDrone_new(void)

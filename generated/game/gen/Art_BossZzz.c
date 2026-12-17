@@ -153,6 +153,7 @@ static const As3GcRef Art_BossZzz_gcRefs[] = {
 	{(uint16_t)offsetof(Art_BossZzz, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_BossZzz, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_BossZzz, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_BossZzz, _clipBd), 0},
 	{(uint16_t)offsetof(Art_BossZzz, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_BossZzz, _ct), 0},
 	{(uint16_t)offsetof(Art_BossZzz, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_BossZzz_class = {
 	"Art_BossZzz", &BitmapAsset_class, (void *(*)(void))Art_BossZzz_new,
 	.gvt = &Art_BossZzz_gvt,
 	.gcRefs = Art_BossZzz_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_BossZzz *Art_BossZzz_new(void)

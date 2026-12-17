@@ -153,6 +153,7 @@ static const As3GcRef Art_ExplosionBig_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ExplosionBig, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_ExplosionBig, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ExplosionBig, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ExplosionBig, _clipBd), 0},
 	{(uint16_t)offsetof(Art_ExplosionBig, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_ExplosionBig, _ct), 0},
 	{(uint16_t)offsetof(Art_ExplosionBig, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_ExplosionBig_class = {
 	"Art_ExplosionBig", &BitmapAsset_class, (void *(*)(void))Art_ExplosionBig_new,
 	.gvt = &Art_ExplosionBig_gvt,
 	.gcRefs = Art_ExplosionBig_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_ExplosionBig *Art_ExplosionBig_new(void)

@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemySnelk_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemySnelk, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemySnelk, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemySnelk, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemySnelk, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemySnelk, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemySnelk, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemySnelk, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemySnelk_class = {
 	"Art_EnemySnelk", &BitmapAsset_class, (void *(*)(void))Art_EnemySnelk_new,
 	.gvt = &Art_EnemySnelk_gvt,
 	.gcRefs = Art_EnemySnelk_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemySnelk *Art_EnemySnelk_new(void)

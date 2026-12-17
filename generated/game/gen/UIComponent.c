@@ -491,6 +491,7 @@ static const As3GcRef UIComponent_gcRefs[] = {
 	{(uint16_t)offsetof(UIComponent, opaqueBackground), 1},
 	{(uint16_t)offsetof(UIComponent, accessibilityProperties), 1},
 	{(uint16_t)offsetof(UIComponent, scale9Grid), 0},
+	{(uint16_t)offsetof(UIComponent, _clipBd), 0},
 	{(uint16_t)offsetof(UIComponent, _cacheBd), 0},
 	{(uint16_t)offsetof(UIComponent, _ct), 0},
 	{(uint16_t)offsetof(UIComponent, focusRect), 1},
@@ -555,7 +556,7 @@ const As3Class UIComponent_class = {
 	"UIComponent", &FlexSprite_class, (void *(*)(void))UIComponent_new,
 	.gvt = &UIComponent_gvt,
 	.gcRefs = UIComponent_gcRefs,
-	.gcRefCount = 72,
+	.gcRefCount = 73,
 };
 
 UIComponent *UIComponent_new(void)

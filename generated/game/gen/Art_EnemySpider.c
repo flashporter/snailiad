@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemySpider_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemySpider, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemySpider, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemySpider, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemySpider, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemySpider, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemySpider, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemySpider, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemySpider_class = {
 	"Art_EnemySpider", &BitmapAsset_class, (void *(*)(void))Art_EnemySpider_new,
 	.gvt = &Art_EnemySpider_gvt,
 	.gcRefs = Art_EnemySpider_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemySpider *Art_EnemySpider_new(void)

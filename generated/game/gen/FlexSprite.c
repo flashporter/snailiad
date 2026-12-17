@@ -103,6 +103,7 @@ static const As3GcRef FlexSprite_gcRefs[] = {
 	{(uint16_t)offsetof(FlexSprite, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlexSprite, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlexSprite, scale9Grid), 0},
+	{(uint16_t)offsetof(FlexSprite, _clipBd), 0},
 	{(uint16_t)offsetof(FlexSprite, _cacheBd), 0},
 	{(uint16_t)offsetof(FlexSprite, _ct), 0},
 	{(uint16_t)offsetof(FlexSprite, focusRect), 1},
@@ -116,7 +117,7 @@ const As3Class FlexSprite_class = {
 	"FlexSprite", &Sprite_class, (void *(*)(void))FlexSprite_new,
 	.gvt = &FlexSprite_gvt,
 	.gcRefs = FlexSprite_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 FlexSprite *FlexSprite_new(void)

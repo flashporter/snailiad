@@ -153,6 +153,7 @@ static const As3GcRef Art_Bubble_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Bubble, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_Bubble, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Bubble, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Bubble, _clipBd), 0},
 	{(uint16_t)offsetof(Art_Bubble, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Bubble, _ct), 0},
 	{(uint16_t)offsetof(Art_Bubble, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_Bubble_class = {
 	"Art_Bubble", &BitmapAsset_class, (void *(*)(void))Art_Bubble_new,
 	.gvt = &Art_Bubble_gvt,
 	.gcRefs = Art_Bubble_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_Bubble *Art_Bubble_new(void)

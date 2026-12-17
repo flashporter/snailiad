@@ -153,6 +153,7 @@ static const As3GcRef Art_Boss2Eyelid_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss2Eyelid, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_Boss2Eyelid, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss2Eyelid, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss2Eyelid, _clipBd), 0},
 	{(uint16_t)offsetof(Art_Boss2Eyelid, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Boss2Eyelid, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss2Eyelid, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_Boss2Eyelid_class = {
 	"Art_Boss2Eyelid", &BitmapAsset_class, (void *(*)(void))Art_Boss2Eyelid_new,
 	.gvt = &Art_Boss2Eyelid_gvt,
 	.gcRefs = Art_Boss2Eyelid_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_Boss2Eyelid *Art_Boss2Eyelid_new(void)

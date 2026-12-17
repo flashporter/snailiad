@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemyWalleye_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyWalleye, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemyWalleye, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyWalleye, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyWalleye, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemyWalleye, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyWalleye, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyWalleye, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemyWalleye_class = {
 	"Art_EnemyWalleye", &BitmapAsset_class, (void *(*)(void))Art_EnemyWalleye_new,
 	.gvt = &Art_EnemyWalleye_gvt,
 	.gcRefs = Art_EnemyWalleye_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemyWalleye *Art_EnemyWalleye_new(void)

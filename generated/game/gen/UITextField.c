@@ -132,7 +132,7 @@ static const GameVT UITextField_gvt = {
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
-	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
+	.DisplayObject_contentCacheKey = (void *)TextField_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
@@ -412,6 +412,7 @@ static const As3GcRef UITextField_gcRefs[] = {
 	{(uint16_t)offsetof(UITextField, opaqueBackground), 1},
 	{(uint16_t)offsetof(UITextField, accessibilityProperties), 1},
 	{(uint16_t)offsetof(UITextField, scale9Grid), 0},
+	{(uint16_t)offsetof(UITextField, _clipBd), 0},
 	{(uint16_t)offsetof(UITextField, _cacheBd), 0},
 	{(uint16_t)offsetof(UITextField, _ct), 0},
 	{(uint16_t)offsetof(UITextField, focusRect), 1},
@@ -426,6 +427,9 @@ static const As3GcRef UITextField_gcRefs[] = {
 	{(uint16_t)offsetof(UITextField, _default), 0},
 	{(uint16_t)offsetof(UITextField, _autoSize), 0},
 	{(uint16_t)offsetof(UITextField, _lines), 0},
+	{(uint16_t)offsetof(UITextField, _wasLines), 0},
+	{(uint16_t)offsetof(UITextField, _was), 0},
+	{(uint16_t)offsetof(UITextField, _wasBox), 0},
 	{(uint16_t)offsetof(UITextField, cachedTextFormat), 0},
 	{(uint16_t)offsetof(UITextField, explicitHTMLText), 0},
 	{(uint16_t)offsetof(UITextField, resourceManager), 0},
@@ -445,7 +449,7 @@ const As3Class UITextField_class = {
 	"UITextField", &FlexTextField_class, (void *(*)(void))UITextField_new,
 	.gvt = &UITextField_gvt,
 	.gcRefs = UITextField_gcRefs,
-	.gcRefCount = 41,
+	.gcRefCount = 45,
 };
 
 UITextField *UITextField_new(void)

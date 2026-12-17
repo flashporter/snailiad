@@ -153,6 +153,7 @@ static const As3GcRef Art_ControlHelpLetters_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ControlHelpLetters, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_ControlHelpLetters, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ControlHelpLetters, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ControlHelpLetters, _clipBd), 0},
 	{(uint16_t)offsetof(Art_ControlHelpLetters, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_ControlHelpLetters, _ct), 0},
 	{(uint16_t)offsetof(Art_ControlHelpLetters, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_ControlHelpLetters_class = {
 	"Art_ControlHelpLetters", &BitmapAsset_class, (void *(*)(void))Art_ControlHelpLetters_new,
 	.gvt = &Art_ControlHelpLetters_gvt,
 	.gcRefs = Art_ControlHelpLetters_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_ControlHelpLetters *Art_ControlHelpLetters_new(void)

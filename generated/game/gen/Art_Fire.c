@@ -153,6 +153,7 @@ static const As3GcRef Art_Fire_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Fire, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_Fire, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Fire, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Fire, _clipBd), 0},
 	{(uint16_t)offsetof(Art_Fire, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Fire, _ct), 0},
 	{(uint16_t)offsetof(Art_Fire, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_Fire_class = {
 	"Art_Fire", &BitmapAsset_class, (void *(*)(void))Art_Fire_new,
 	.gvt = &Art_Fire_gvt,
 	.gcRefs = Art_Fire_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_Fire *Art_Fire_new(void)

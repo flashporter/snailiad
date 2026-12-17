@@ -46,7 +46,7 @@ static const GameVT FlexTextField_gvt = {
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
-	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
+	.DisplayObject_contentCacheKey = (void *)TextField_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
@@ -96,6 +96,7 @@ static const As3GcRef FlexTextField_gcRefs[] = {
 	{(uint16_t)offsetof(FlexTextField, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlexTextField, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlexTextField, scale9Grid), 0},
+	{(uint16_t)offsetof(FlexTextField, _clipBd), 0},
 	{(uint16_t)offsetof(FlexTextField, _cacheBd), 0},
 	{(uint16_t)offsetof(FlexTextField, _ct), 0},
 	{(uint16_t)offsetof(FlexTextField, focusRect), 1},
@@ -110,12 +111,15 @@ static const As3GcRef FlexTextField_gcRefs[] = {
 	{(uint16_t)offsetof(FlexTextField, _default), 0},
 	{(uint16_t)offsetof(FlexTextField, _autoSize), 0},
 	{(uint16_t)offsetof(FlexTextField, _lines), 0},
+	{(uint16_t)offsetof(FlexTextField, _wasLines), 0},
+	{(uint16_t)offsetof(FlexTextField, _was), 0},
+	{(uint16_t)offsetof(FlexTextField, _wasBox), 0},
 };
 const As3Class FlexTextField_class = {
 	"FlexTextField", &TextField_class, (void *(*)(void))FlexTextField_new,
 	.gvt = &FlexTextField_gvt,
 	.gcRefs = FlexTextField_gcRefs,
-	.gcRefCount = 27,
+	.gcRefCount = 31,
 };
 
 FlexTextField *FlexTextField_new(void)

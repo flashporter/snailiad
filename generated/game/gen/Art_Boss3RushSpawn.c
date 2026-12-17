@@ -153,6 +153,7 @@ static const As3GcRef Art_Boss3RushSpawn_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss3RushSpawn, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_Boss3RushSpawn, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss3RushSpawn, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Boss3RushSpawn, _clipBd), 0},
 	{(uint16_t)offsetof(Art_Boss3RushSpawn, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Boss3RushSpawn, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss3RushSpawn, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_Boss3RushSpawn_class = {
 	"Art_Boss3RushSpawn", &BitmapAsset_class, (void *(*)(void))Art_Boss3RushSpawn_new,
 	.gvt = &Art_Boss3RushSpawn_gvt,
 	.gcRefs = Art_Boss3RushSpawn_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_Boss3RushSpawn *Art_Boss3RushSpawn_new(void)

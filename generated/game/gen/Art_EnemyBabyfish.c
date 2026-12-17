@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemyBabyfish_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyBabyfish, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemyBabyfish, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyBabyfish, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyBabyfish, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemyBabyfish, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyBabyfish, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyBabyfish, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemyBabyfish_class = {
 	"Art_EnemyBabyfish", &BitmapAsset_class, (void *(*)(void))Art_EnemyBabyfish_new,
 	.gvt = &Art_EnemyBabyfish_gvt,
 	.gcRefs = Art_EnemyBabyfish_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemyBabyfish *Art_EnemyBabyfish_new(void)

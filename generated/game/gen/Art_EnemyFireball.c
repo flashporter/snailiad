@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemyFireball_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyFireball, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemyFireball, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyFireball, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyFireball, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemyFireball, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyFireball, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyFireball, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemyFireball_class = {
 	"Art_EnemyFireball", &BitmapAsset_class, (void *(*)(void))Art_EnemyFireball_new,
 	.gvt = &Art_EnemyFireball_gvt,
 	.gcRefs = Art_EnemyFireball_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemyFireball *Art_EnemyFireball_new(void)

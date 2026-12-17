@@ -106,6 +106,7 @@ static const As3GcRef FlxKong_gcRefs[] = {
 	{(uint16_t)offsetof(FlxKong, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxKong, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxKong, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxKong, _clipBd), 0},
 	{(uint16_t)offsetof(FlxKong, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxKong, _ct), 0},
 	{(uint16_t)offsetof(FlxKong, focusRect), 1},
@@ -120,7 +121,7 @@ const As3Class FlxKong_class = {
 	"FlxKong", &Sprite_class, (void *(*)(void))FlxKong_new,
 	.gvt = &FlxKong_gvt,
 	.gcRefs = FlxKong_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 23,
 };
 
 FlxKong *FlxKong_new(void)

@@ -153,6 +153,7 @@ static const As3GcRef Art_PlayerBullet2_gcRefs[] = {
 	{(uint16_t)offsetof(Art_PlayerBullet2, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_PlayerBullet2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_PlayerBullet2, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_PlayerBullet2, _clipBd), 0},
 	{(uint16_t)offsetof(Art_PlayerBullet2, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_PlayerBullet2, _ct), 0},
 	{(uint16_t)offsetof(Art_PlayerBullet2, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_PlayerBullet2_class = {
 	"Art_PlayerBullet2", &BitmapAsset_class, (void *(*)(void))Art_PlayerBullet2_new,
 	.gvt = &Art_PlayerBullet2_gvt,
 	.gcRefs = Art_PlayerBullet2_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_PlayerBullet2 *Art_PlayerBullet2_new(void)

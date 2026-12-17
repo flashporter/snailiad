@@ -412,6 +412,7 @@ static const As3GcRef GroupBase_gcRefs[] = {
 	{(uint16_t)offsetof(GroupBase, opaqueBackground), 1},
 	{(uint16_t)offsetof(GroupBase, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GroupBase, scale9Grid), 0},
+	{(uint16_t)offsetof(GroupBase, _clipBd), 0},
 	{(uint16_t)offsetof(GroupBase, _cacheBd), 0},
 	{(uint16_t)offsetof(GroupBase, _ct), 0},
 	{(uint16_t)offsetof(GroupBase, focusRect), 1},
@@ -484,7 +485,7 @@ const As3Class GroupBase_class = {
 	"GroupBase", &UIComponent_class, (void *(*)(void))GroupBase_new,
 	.gvt = &GroupBase_gvt,
 	.gcRefs = GroupBase_gcRefs,
-	.gcRefCount = 80,
+	.gcRefCount = 81,
 };
 
 GroupBase *GroupBase_new(void)

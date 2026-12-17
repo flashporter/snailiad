@@ -153,6 +153,7 @@ static const As3GcRef Art_SnailySnail_gcRefs[] = {
 	{(uint16_t)offsetof(Art_SnailySnail, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_SnailySnail, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_SnailySnail, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_SnailySnail, _clipBd), 0},
 	{(uint16_t)offsetof(Art_SnailySnail, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_SnailySnail, _ct), 0},
 	{(uint16_t)offsetof(Art_SnailySnail, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_SnailySnail_class = {
 	"Art_SnailySnail", &BitmapAsset_class, (void *(*)(void))Art_SnailySnail_new,
 	.gvt = &Art_SnailySnail_gvt,
 	.gcRefs = Art_SnailySnail_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_SnailySnail *Art_SnailySnail_new(void)

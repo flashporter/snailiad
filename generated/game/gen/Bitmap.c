@@ -85,6 +85,7 @@ static const As3GcRef Bitmap_gcRefs[] = {
 	{(uint16_t)offsetof(Bitmap, opaqueBackground), 1},
 	{(uint16_t)offsetof(Bitmap, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Bitmap, scale9Grid), 0},
+	{(uint16_t)offsetof(Bitmap, _clipBd), 0},
 	{(uint16_t)offsetof(Bitmap, _cacheBd), 0},
 	{(uint16_t)offsetof(Bitmap, _ct), 0},
 	{(uint16_t)offsetof(Bitmap, bitmapData), 0},
@@ -94,7 +95,7 @@ const As3Class Bitmap_class = {
 	"Bitmap", &DisplayObject_class, NULL,
 	.gvt = &Bitmap_gvt,
 	.gcRefs = Bitmap_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Bitmap *Bitmap_new(BitmapData *bitmapData, const char *pixelSnapping, bool smoothing)

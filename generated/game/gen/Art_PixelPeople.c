@@ -153,6 +153,7 @@ static const As3GcRef Art_PixelPeople_gcRefs[] = {
 	{(uint16_t)offsetof(Art_PixelPeople, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_PixelPeople, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_PixelPeople, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_PixelPeople, _clipBd), 0},
 	{(uint16_t)offsetof(Art_PixelPeople, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_PixelPeople, _ct), 0},
 	{(uint16_t)offsetof(Art_PixelPeople, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_PixelPeople_class = {
 	"Art_PixelPeople", &BitmapAsset_class, (void *(*)(void))Art_PixelPeople_new,
 	.gvt = &Art_PixelPeople_gvt,
 	.gcRefs = Art_PixelPeople_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_PixelPeople *Art_PixelPeople_new(void)

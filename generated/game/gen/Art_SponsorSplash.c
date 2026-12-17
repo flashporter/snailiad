@@ -153,6 +153,7 @@ static const As3GcRef Art_SponsorSplash_gcRefs[] = {
 	{(uint16_t)offsetof(Art_SponsorSplash, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_SponsorSplash, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_SponsorSplash, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_SponsorSplash, _clipBd), 0},
 	{(uint16_t)offsetof(Art_SponsorSplash, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_SponsorSplash, _ct), 0},
 	{(uint16_t)offsetof(Art_SponsorSplash, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_SponsorSplash_class = {
 	"Art_SponsorSplash", &BitmapAsset_class, (void *(*)(void))Art_SponsorSplash_new,
 	.gvt = &Art_SponsorSplash_gvt,
 	.gcRefs = Art_SponsorSplash_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_SponsorSplash *Art_SponsorSplash_new(void)

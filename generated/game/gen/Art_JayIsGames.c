@@ -153,6 +153,7 @@ static const As3GcRef Art_JayIsGames_gcRefs[] = {
 	{(uint16_t)offsetof(Art_JayIsGames, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_JayIsGames, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_JayIsGames, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_JayIsGames, _clipBd), 0},
 	{(uint16_t)offsetof(Art_JayIsGames, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_JayIsGames, _ct), 0},
 	{(uint16_t)offsetof(Art_JayIsGames, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_JayIsGames_class = {
 	"Art_JayIsGames", &BitmapAsset_class, (void *(*)(void))Art_JayIsGames_new,
 	.gvt = &Art_JayIsGames_gvt,
 	.gcRefs = Art_JayIsGames_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_JayIsGames *Art_JayIsGames_new(void)

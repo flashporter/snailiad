@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemyCannonLeft_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyCannonLeft, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemyCannonLeft, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyCannonLeft, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemyCannonLeft, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemyCannonLeft, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyCannonLeft, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyCannonLeft, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemyCannonLeft_class = {
 	"Art_EnemyCannonLeft", &BitmapAsset_class, (void *(*)(void))Art_EnemyCannonLeft_new,
 	.gvt = &Art_EnemyCannonLeft_gvt,
 	.gcRefs = Art_EnemyCannonLeft_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemyCannonLeft *Art_EnemyCannonLeft_new(void)

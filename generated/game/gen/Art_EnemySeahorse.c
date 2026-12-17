@@ -153,6 +153,7 @@ static const As3GcRef Art_EnemySeahorse_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemySeahorse, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemySeahorse, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemySeahorse, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_EnemySeahorse, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemySeahorse, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemySeahorse, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemySeahorse, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_EnemySeahorse_class = {
 	"Art_EnemySeahorse", &BitmapAsset_class, (void *(*)(void))Art_EnemySeahorse_new,
 	.gvt = &Art_EnemySeahorse_gvt,
 	.gcRefs = Art_EnemySeahorse_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_EnemySeahorse *Art_EnemySeahorse_new(void)

@@ -102,6 +102,7 @@ static const As3GcRef FlxNGPreloader_gcRefs[] = {
 	{(uint16_t)offsetof(FlxNGPreloader, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxNGPreloader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxNGPreloader, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxNGPreloader, _clipBd), 0},
 	{(uint16_t)offsetof(FlxNGPreloader, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxNGPreloader, _ct), 0},
 	{(uint16_t)offsetof(FlxNGPreloader, focusRect), 1},
@@ -130,7 +131,7 @@ const As3Class FlxNGPreloader_class = {
 	"FlxNGPreloader", &MovieClip_class, (void *(*)(void))FlxNGPreloader_new,
 	.gvt = &FlxNGPreloader_gvt,
 	.gcRefs = FlxNGPreloader_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 38,
 };
 
 FlxNGPreloader *FlxNGPreloader_new(void)

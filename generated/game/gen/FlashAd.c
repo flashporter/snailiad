@@ -143,6 +143,7 @@ static const As3GcRef FlashAd_gcRefs[] = {
 	{(uint16_t)offsetof(FlashAd, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlashAd, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlashAd, scale9Grid), 0},
+	{(uint16_t)offsetof(FlashAd, _clipBd), 0},
 	{(uint16_t)offsetof(FlashAd, _cacheBd), 0},
 	{(uint16_t)offsetof(FlashAd, _ct), 0},
 	{(uint16_t)offsetof(FlashAd, focusRect), 1},
@@ -161,7 +162,7 @@ const As3Class FlashAd_class = {
 	"FlashAd", &Sprite_class, NULL,
 	.gvt = &FlashAd_gvt,
 	.gcRefs = FlashAd_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 FlashAd *FlashAd_new(bool param1)

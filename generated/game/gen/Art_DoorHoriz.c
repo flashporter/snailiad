@@ -153,6 +153,7 @@ static const As3GcRef Art_DoorHoriz_gcRefs[] = {
 	{(uint16_t)offsetof(Art_DoorHoriz, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_DoorHoriz, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_DoorHoriz, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_DoorHoriz, _clipBd), 0},
 	{(uint16_t)offsetof(Art_DoorHoriz, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_DoorHoriz, _ct), 0},
 	{(uint16_t)offsetof(Art_DoorHoriz, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_DoorHoriz_class = {
 	"Art_DoorHoriz", &BitmapAsset_class, (void *(*)(void))Art_DoorHoriz_new,
 	.gvt = &Art_DoorHoriz_gvt,
 	.gcRefs = Art_DoorHoriz_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_DoorHoriz *Art_DoorHoriz_new(void)

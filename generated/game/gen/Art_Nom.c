@@ -153,6 +153,7 @@ static const As3GcRef Art_Nom_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Nom, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_Nom, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Nom, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_Nom, _clipBd), 0},
 	{(uint16_t)offsetof(Art_Nom, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Nom, _ct), 0},
 	{(uint16_t)offsetof(Art_Nom, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_Nom_class = {
 	"Art_Nom", &BitmapAsset_class, (void *(*)(void))Art_Nom_new,
 	.gvt = &Art_Nom_gvt,
 	.gcRefs = Art_Nom_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_Nom *Art_Nom_new(void)

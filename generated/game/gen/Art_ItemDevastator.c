@@ -153,6 +153,7 @@ static const As3GcRef Art_ItemDevastator_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemDevastator, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_ItemDevastator, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemDevastator, scale9Grid), 0},
+	{(uint16_t)offsetof(Art_ItemDevastator, _clipBd), 0},
 	{(uint16_t)offsetof(Art_ItemDevastator, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_ItemDevastator, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemDevastator, bitmapData), 0},
@@ -165,7 +166,7 @@ const As3Class Art_ItemDevastator_class = {
 	"Art_ItemDevastator", &BitmapAsset_class, (void *(*)(void))Art_ItemDevastator_new,
 	.gvt = &Art_ItemDevastator_gvt,
 	.gcRefs = Art_ItemDevastator_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Art_ItemDevastator *Art_ItemDevastator_new(void)
