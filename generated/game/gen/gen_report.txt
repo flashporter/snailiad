@@ -126,7 +126,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 15
   FlxU.as:329: public static function getClass(param1:String) : Class
   FlxU.as:331: return getDefinitionByName(param1) as Class;
-  Loader.as:128: return getDefinitionByName(name) as Class;
+  Loader.as:130: return getDefinitionByName(name) as Class;
   ApplicationDomain.as:25: return getDefinitionByName(name);
   ApplicationDomain.as:31: return getDefinitionByName(name) != null;
   FlxNGPreloader.as:136: var _loc1_:Class = Class(getDefinitionByName(this.className));
