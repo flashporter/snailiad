@@ -518,8 +518,8 @@ void GraphicElement_set_filters(GraphicElement *self, As3List *param1)
 	AS3_SELF(self);
 	_loc5_ = NULL;
 	_loc2_ = 0;
-	_loc3_ = ((self->_filters != NULL) ? (int32_t)(AS3_NN(As3List *, self->_filters)->length) : 0);
-	_loc4_ = ((param1 != NULL) ? (int32_t)(AS3_NN(As3List *, param1)->length) : 0);
+	_loc3_ = ((self->_filters != NULL) ? (int32_t)(List_length(AS3_NN(As3List *, self->_filters))) : 0);
+	_loc4_ = ((param1 != NULL) ? (int32_t)(List_length(AS3_NN(As3List *, param1))) : 0);
 	if ((_loc3_ == 0) && (_loc4_ == 0)) {
 		return;
 	}
@@ -1617,7 +1617,7 @@ bool GraphicElement_get_needsDisplayObject(GraphicElement *self)
 	Any _t7;
 	AS3_SELF(self);
 	_loc2_ = NULL;
-	_loc1_ = any_to_bool(((_t7 = ((_t6 = ((_t5 = ((_t4 = ((_t3 = ((_t2 = any_bool(GraphicElement_get_alwaysCreateDisplayObject(self))), any_to_bool(_t2) ? _t2 : ((_t1 = any_obj(self->_filters)), any_to_bool(_t1) ? any_bool(((int64_t)(AS3_NN(As3List *, self->_filters)->length) > (int64_t)0)) : _t1))), any_to_bool(_t3) ? _t3 : any_bool((!as3_streq(self->_blendMode, BlendMode_NORMAL) && !as3_streq(self->_blendMode, "auto"))))), any_to_bool(_t4) ? _t4 : any_obj(self->_mask))), any_to_bool(_t5) ? _t5 : any_bool(((self->layoutFeatures != NULL) && (((((((((AdvancedLayoutFeatures_get_layoutScaleX(self->layoutFeatures) != 1) || (AdvancedLayoutFeatures_get_layoutScaleY(self->layoutFeatures) != 1)) || (AdvancedLayoutFeatures_get_layoutScaleZ(self->layoutFeatures) != 1)) || (AdvancedLayoutFeatures_get_layoutRotationX(self->layoutFeatures) != 0)) || (AdvancedLayoutFeatures_get_layoutRotationY(self->layoutFeatures) != 0)) || (AdvancedLayoutFeatures_get_layoutRotationZ(self->layoutFeatures) != 0)) || (AdvancedLayoutFeatures_get_layoutZ(self->layoutFeatures) != 0)) || AdvancedLayoutFeatures_get_mirror(self->layoutFeatures))))))), any_to_bool(_t6) ? _t6 : any_bool((self->_colorTransform != NULL)))), any_to_bool(_t7) ? _t7 : any_bool((self->_effectiveAlpha != 1))));
+	_loc1_ = any_to_bool(((_t7 = ((_t6 = ((_t5 = ((_t4 = ((_t3 = ((_t2 = any_bool(GraphicElement_get_alwaysCreateDisplayObject(self))), any_to_bool(_t2) ? _t2 : ((_t1 = any_obj(self->_filters)), any_to_bool(_t1) ? any_bool(((int64_t)(List_length(AS3_NN(As3List *, self->_filters))) > (int64_t)0)) : _t1))), any_to_bool(_t3) ? _t3 : any_bool((!as3_streq(self->_blendMode, BlendMode_NORMAL) && !as3_streq(self->_blendMode, "auto"))))), any_to_bool(_t4) ? _t4 : any_obj(self->_mask))), any_to_bool(_t5) ? _t5 : any_bool(((self->layoutFeatures != NULL) && (((((((((AdvancedLayoutFeatures_get_layoutScaleX(self->layoutFeatures) != 1) || (AdvancedLayoutFeatures_get_layoutScaleY(self->layoutFeatures) != 1)) || (AdvancedLayoutFeatures_get_layoutScaleZ(self->layoutFeatures) != 1)) || (AdvancedLayoutFeatures_get_layoutRotationX(self->layoutFeatures) != 0)) || (AdvancedLayoutFeatures_get_layoutRotationY(self->layoutFeatures) != 0)) || (AdvancedLayoutFeatures_get_layoutRotationZ(self->layoutFeatures) != 0)) || (AdvancedLayoutFeatures_get_layoutZ(self->layoutFeatures) != 0)) || AdvancedLayoutFeatures_get_mirror(self->layoutFeatures))))))), any_to_bool(_t6) ? _t6 : any_bool((self->_colorTransform != NULL)))), any_to_bool(_t7) ? _t7 : any_bool((self->_effectiveAlpha != 1))));
 	if ((self->layoutFeatures != NULL) && (AdvancedLayoutFeatures_get_postLayoutTransformOffsets(self->layoutFeatures) != NULL)) {
 		_loc2_ = AdvancedLayoutFeatures_get_postLayoutTransformOffsets(self->layoutFeatures);
 		_loc1_ = (_loc1_ || (((((((TransformOffsets_get_scaleX(_loc2_) != 1) || (TransformOffsets_get_scaleY(_loc2_) != 1)) || (TransformOffsets_get_scaleZ(_loc2_) != 1)) || (TransformOffsets_get_rotationX(_loc2_) != 0)) || (TransformOffsets_get_rotationY(_loc2_) != 0)) || (TransformOffsets_get_rotationZ(_loc2_) != 0)) || (TransformOffsets_get_z(_loc2_) != 0)));

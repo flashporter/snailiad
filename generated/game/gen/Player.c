@@ -1421,7 +1421,7 @@ void Player_switchToPrevWeapon(Player *self)
 		_t1 = any_to_num(_loc1_), _loc1_ = any_num(((+(any_to_num(_loc1_))) - 1)), _t1;
 		_loc1_ = any_add(_loc1_, any_num(3));
 		_loc1_ = any_num(as3_mod(any_to_num(_loc1_), 3));
-	} while (!(any_to_bool(dyn_index_in(&Player_class, any_obj(self->_hasWeapon), _loc1_))));
+	} while (!(any_to_bool(List_index_in(&Player_class, self->_hasWeapon, _loc1_))));
 	Player_switchToWeapon((Player *)self, AS3_INT(any_to_num(_loc1_)));
 }
 

@@ -154,6 +154,7 @@ static const As3GcRef Art_EnemyBalloon_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyBalloon, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyBalloon, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyBalloon, _clipBd), 0},
+	{(uint16_t)offsetof(Art_EnemyBalloon, _filterBd), 0},
 	{(uint16_t)offsetof(Art_EnemyBalloon, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyBalloon, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyBalloon, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_EnemyBalloon_class = {
 	"Art_EnemyBalloon", &BitmapAsset_class, (void *(*)(void))Art_EnemyBalloon_new,
 	.gvt = &Art_EnemyBalloon_gvt,
 	.gcRefs = Art_EnemyBalloon_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_EnemyBalloon *Art_EnemyBalloon_new(void)

@@ -413,6 +413,7 @@ static const As3GcRef UITextField_gcRefs[] = {
 	{(uint16_t)offsetof(UITextField, accessibilityProperties), 1},
 	{(uint16_t)offsetof(UITextField, scale9Grid), 0},
 	{(uint16_t)offsetof(UITextField, _clipBd), 0},
+	{(uint16_t)offsetof(UITextField, _filterBd), 0},
 	{(uint16_t)offsetof(UITextField, _cacheBd), 0},
 	{(uint16_t)offsetof(UITextField, _ct), 0},
 	{(uint16_t)offsetof(UITextField, focusRect), 1},
@@ -427,6 +428,7 @@ static const As3GcRef UITextField_gcRefs[] = {
 	{(uint16_t)offsetof(UITextField, _default), 0},
 	{(uint16_t)offsetof(UITextField, _autoSize), 0},
 	{(uint16_t)offsetof(UITextField, _lines), 0},
+	{(uint16_t)offsetof(UITextField, _runs), 0},
 	{(uint16_t)offsetof(UITextField, _wasLines), 0},
 	{(uint16_t)offsetof(UITextField, _was), 0},
 	{(uint16_t)offsetof(UITextField, _wasBox), 0},
@@ -449,7 +451,7 @@ const As3Class UITextField_class = {
 	"UITextField", &FlexTextField_class, (void *(*)(void))UITextField_new,
 	.gvt = &UITextField_gvt,
 	.gcRefs = UITextField_gcRefs,
-	.gcRefCount = 45,
+	.gcRefCount = 47,
 };
 
 UITextField *UITextField_new(void)

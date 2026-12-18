@@ -154,6 +154,7 @@ static const As3GcRef Art_MiniMapSheet_gcRefs[] = {
 	{(uint16_t)offsetof(Art_MiniMapSheet, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_MiniMapSheet, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_MiniMapSheet, _clipBd), 0},
+	{(uint16_t)offsetof(Art_MiniMapSheet, _filterBd), 0},
 	{(uint16_t)offsetof(Art_MiniMapSheet, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_MiniMapSheet, _ct), 0},
 	{(uint16_t)offsetof(Art_MiniMapSheet, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_MiniMapSheet_class = {
 	"Art_MiniMapSheet", &BitmapAsset_class, (void *(*)(void))Art_MiniMapSheet_new,
 	.gvt = &Art_MiniMapSheet_gvt,
 	.gcRefs = Art_MiniMapSheet_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_MiniMapSheet *Art_MiniMapSheet_new(void)

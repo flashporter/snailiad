@@ -473,10 +473,10 @@ void CipherInt_ctor(CipherInt *self, int32_t param1)
 		CipherInt__globalHashIndex = AS3_INT((107 + ((Number)(as3_getTimer()) * 79)));
 	}
 	CipherInt__globalHashIndex += 53;
-	CipherInt__globalHashIndex = AS3_INT(as3_mod(CipherInt__globalHashIndex, AS3_NN(As3List *, CipherInt_NOISE)->length));
+	CipherInt__globalHashIndex = AS3_INT(as3_mod(CipherInt__globalHashIndex, List_length(AS3_NN(As3List *, CipherInt_NOISE))));
 	self->_localHashIndex = CipherInt__globalHashIndex;
 	CipherInt__globalCipherIndex += 59;
-	CipherInt__globalCipherIndex = AS3_INT(as3_mod(CipherInt__globalCipherIndex, AS3_NN(As3List *, CipherInt_NOISE)->length));
+	CipherInt__globalCipherIndex = AS3_INT(as3_mod(CipherInt__globalCipherIndex, List_length(AS3_NN(As3List *, CipherInt_NOISE))));
 	self->_localCipherIndex = CipherInt__globalCipherIndex;
 	CipherInt_set_value(self, param1);
 }
@@ -485,10 +485,10 @@ void CipherInt_set_value(CipherInt *self, int32_t param1)
 {
 	AS3_SELF(self);
 	self->_localCipherIndex += 67;
-	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, AS3_NN(As3List *, CipherInt_NOISE)->length));
+	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, List_length(AS3_NN(As3List *, CipherInt_NOISE))));
 	self->_value = (param1 ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localCipherIndex))));
 	self->_localHashIndex += 113;
-	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, AS3_NN(As3List *, CipherInt_NOISE)->length));
+	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, List_length(AS3_NN(As3List *, CipherInt_NOISE))));
 	self->_hash = (self->_value ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localHashIndex))));
 }
 

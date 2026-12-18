@@ -165,7 +165,7 @@ void ItemRate_update(ItemRate *self)
 		return;
 	}
 	ItemRate__colorNum += (FlxG_elapsed * 30);
-	V_FlxSprite_set_color((FlxText *)self, AS3_UINT(any_to_num((_t1 = ItemRate__colors, _t2 = as3_mod(AS3_INT(ItemRate__colorNum), AS3_NN(As3List *, ItemRate__colors)->length), List_get(_t1, AS3_INT(_t2))))));
+	V_FlxSprite_set_color((FlxText *)self, AS3_UINT(any_to_num((_t1 = ItemRate__colors, _t2 = as3_mod(AS3_INT(ItemRate__colorNum), List_length(AS3_NN(As3List *, ItemRate__colors))), List_getN(_t1, _t2)))));
 	ItemRate__fadeOutStart -= FlxG_elapsed;
 	ItemRate__fadeOutEnd -= FlxG_elapsed;
 	if (ItemRate__fadeOutEnd < 0) {

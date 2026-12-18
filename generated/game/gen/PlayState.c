@@ -176,6 +176,7 @@ static const As3GcRef PlayState_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState, _ct), 0},
 	{(uint16_t)offsetof(PlayState, focusRect), 1},
@@ -190,7 +191,7 @@ const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, (void *(*)(void))PlayState_new,
 	.gvt = &PlayState_gvt,
 	.gcRefs = PlayState_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 PlayState *PlayState_new(void)

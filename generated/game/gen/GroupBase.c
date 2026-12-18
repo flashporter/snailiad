@@ -413,6 +413,7 @@ static const As3GcRef GroupBase_gcRefs[] = {
 	{(uint16_t)offsetof(GroupBase, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GroupBase, scale9Grid), 0},
 	{(uint16_t)offsetof(GroupBase, _clipBd), 0},
+	{(uint16_t)offsetof(GroupBase, _filterBd), 0},
 	{(uint16_t)offsetof(GroupBase, _cacheBd), 0},
 	{(uint16_t)offsetof(GroupBase, _ct), 0},
 	{(uint16_t)offsetof(GroupBase, focusRect), 1},
@@ -485,7 +486,7 @@ const As3Class GroupBase_class = {
 	"GroupBase", &UIComponent_class, (void *(*)(void))GroupBase_new,
 	.gvt = &GroupBase_gvt,
 	.gcRefs = GroupBase_gcRefs,
-	.gcRefCount = 81,
+	.gcRefCount = 82,
 };
 
 GroupBase *GroupBase_new(void)
@@ -1136,8 +1137,8 @@ void GroupBase_updateDisplayList(GroupBase *self, Number param1, Number param2)
 	}
 	if (self->luminositySettingsChanged) {
 		self->luminositySettingsChanged = false;
-		if (((self->GroupBase___mask != NULL) && as3_streq(self->_maskType, MaskType_LUMINOSITY)) && ((int64_t)(AS3_NN(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters)->length) > (int64_t)0)) {
-			_loc5_ = (int32_t)(AS3_NN(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters)->length);
+		if (((self->GroupBase___mask != NULL) && as3_streq(self->_maskType, MaskType_LUMINOSITY)) && ((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters))) > (int64_t)0)) {
+			_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters)));
 			_loc4_ = 0;
 			while (_loc4_ < _loc5_) {
 				if (as3_is(any_to_inst(List_get(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_)), &ShaderFilter_class) && as3_is((void *)AS3_NN(ShaderFilter *, ((ShaderFilter *)any_cast(List_get(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_), &ShaderFilter_class)))->shader, &LuminosityMaskShader_class)) {

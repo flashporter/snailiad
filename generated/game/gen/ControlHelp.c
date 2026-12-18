@@ -168,7 +168,7 @@ void ControlHelp_updateLetterPositions(ControlHelp *self)
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->letters)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->letters)))) {
 		dyn_set_site(&_dx17, &ControlHelp_class, List_get(self->letters, _loc1_), "x", any_add(List_get(self->textX, _loc1_), any_num(AS3_NN(FlxSprite *, self->bg)->x)));
 		_loc1_++;
 	}
@@ -280,7 +280,7 @@ void ControlHelp_destroy(ControlHelp *self)
 	int32_t _t1;
 	AS3_SELF(self);
 	_loc1_ = 0;
-	while (_t1 = _loc1_, (_t1 < any_to_num(any_callv(any_num(AS3_NN(As3List *, self->letters)->length), 0, NULL)))) {
+	while (_t1 = _loc1_, (_t1 < any_to_num(any_callv(any_num(List_length(AS3_NN(As3List *, self->letters))), 0, NULL)))) {
 		List_set(self->letters, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}

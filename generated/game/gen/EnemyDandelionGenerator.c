@@ -108,7 +108,7 @@ void EnemyDandelionGenerator_ctor(EnemyDandelionGenerator *self, int32_t param1,
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 9999, 0, 0, false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->visible = false;
-	self->listPos = AS3_INT(as3_mod(((((Number)param1 * 4) + ((Number)param2 * 20))), AS3_NN(As3List *, self->TIMEOUTS)->length));
+	self->listPos = AS3_INT(as3_mod(((((Number)param1 * 4) + ((Number)param2 * 20))), List_length(AS3_NN(As3List *, self->TIMEOUTS))));
 	self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 	self->timeout = as3_mod(self->timeout, as3_mod(param1, 20));
 }
@@ -142,7 +142,7 @@ void EnemyDandelionGenerator_update(EnemyDandelionGenerator *self)
 	self->timeout -= FlxG_elapsed;
 	if (self->timeout < 0) {
 		++self->listPos;
-		self->listPos = AS3_INT(as3_mod(self->listPos, AS3_NN(As3List *, self->TIMEOUTS)->length));
+		self->listPos = AS3_INT(as3_mod(self->listPos, List_length(AS3_NN(As3List *, self->TIMEOUTS))));
 		self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 		_loc1_ = (_t1 = (-FlxG_scroll->x), (_t1 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_width)));
 		_loc2_ = (((-FlxG_scroll->y) + FlxG_height) - 8);

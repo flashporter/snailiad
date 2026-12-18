@@ -133,10 +133,10 @@ void EffectManager_endEffectsForTarget(void *param1)
 	int32_t _loc2_ = 0;
 	Number _loc3_ = NAN;
 	_loc4_ = NULL;
-	_loc2_ = (int32_t)(AS3_NN(As3List *, EffectManager_effectsPlaying)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, EffectManager_effectsPlaying)));
 	_loc3_ = (int32_t)(uint32_t)(((int64_t)_loc2_ - 1));
 	while (_loc3_ >= 0) {
-		_loc4_ = AS3_ANY_TO(EffectInstance *, dyn_get_site(&_dx1, &EffectManager_class, List_get(EffectManager_effectsPlaying, AS3_INT(_loc3_)), "instance"), &EffectInstance_class);
+		_loc4_ = AS3_ANY_TO(EffectInstance *, dyn_get_site(&_dx1, &EffectManager_class, List_getN(EffectManager_effectsPlaying, _loc3_), "instance"), &EffectInstance_class);
 		if (any_eq(EffectInstance_get_target(_loc4_), any_obj(param1))) {
 			V_EffectInstance_end(_loc4_);
 		}
@@ -247,8 +247,8 @@ bool EffectManager_animateSameProperty(Effect *param1, Effect *param2, EffectIns
 	if (any_eq(Effect_get_target(param1), EffectInstance_get_target(param3))) {
 		_loc4_ = V_Effect_getAffectedProperties(param1);
 		_loc5_ = V_Effect_getAffectedProperties(param2);
-		_loc6_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
-		_loc7_ = (int32_t)(AS3_NN(As3List *, _loc5_)->length);
+		_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
+		_loc7_ = (int32_t)(List_length(AS3_NN(As3List *, _loc5_)));
 		_loc8_ = 0;
 		while (_loc8_ < _loc6_) {
 			_loc9_ = 0;
@@ -304,7 +304,7 @@ void EffectManager_cacheOrUncacheTargetAsBitmap(void *param1, bool param2, bool 
 	_loc4_ = 0;
 	_loc5_ = 0;
 	_loc6_ = any_obj(NULL);
-	_loc4_ = (int32_t)(AS3_NN(As3List *, EffectManager_targetsInfo)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, EffectManager_targetsInfo)));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		if (any_eq(dyn_get_site(&_dx10, &EffectManager_class, List_get(EffectManager_targetsInfo, _loc5_), "target"), any_obj(param1))) {
@@ -347,7 +347,7 @@ void EffectManager_cacheOrUncacheTargetAsBitmap(void *param1, bool param2, bool 
 			}
 		}
 		if (any_eq(dyn_get_site(&_dx20, &EffectManager_class, _loc6_, "bitmapEffectsCount"), any_num(0)) && any_eq(dyn_get_site(&_dx21, &EffectManager_class, _loc6_, "vectorEffectsCount"), any_num(0))) {
-			_loc4_ = (int32_t)(AS3_NN(As3List *, EffectManager_targetsInfo)->length);
+			_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, EffectManager_targetsInfo)));
 			_loc5_ = 0;
 			while (_loc5_ < _loc4_) {
 				if (any_eq(dyn_get_site(&_dx22, &EffectManager_class, List_get(EffectManager_targetsInfo, _loc5_), "target"), any_obj(param1))) {
@@ -445,7 +445,7 @@ void EffectManager_eventHandler(Event *param1)
 			}
 			if (UIComponent_get_isEffectStarted(((UIComponent *)any_cast(AS3_NN(Event *, param1)->target, &UIComponent_class)))) {
 				_loc4_ = 0;
-				while (_t1 = _loc4_, ((int64_t)_t1 < (int64_t)(AS3_NN(As3List *, AS3_NN(UIComponent *, ((UIComponent *)any_cast(AS3_NN(Event *, param1)->target, &UIComponent_class)))->_effectsStarted)->length))) {
+				while (_t1 = _loc4_, ((int64_t)_t1 < (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(UIComponent *, ((UIComponent *)any_cast(AS3_NN(Event *, param1)->target, &UIComponent_class)))->_effectsStarted))))) {
 					if (as3_streq(any_to_str(dyn_get_site(&_dx25, &EffectManager_class, dyn_get_site(&_dx24, &EffectManager_class, (_t2 = AS3_NN(UIComponent *, ((UIComponent *)any_cast(AS3_NN(Event *, param1)->target, &UIComponent_class)))->_effectsStarted, _t3 = _loc4_, List_get(_t2, _t3)), "triggerEvent"), "type")), Event_REMOVED)) {
 						return;
 					}
@@ -514,10 +514,10 @@ void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 	}
 	if (as3_is_IUIComponent(any_to_inst(Effect_get_target(_loc3_)))) {
 		_loc11_ = V_IUIComponent_get_tweeningProperties((_t1 = ((void *)any_to_obj(Effect_get_target(_loc3_))), _t1 == NULL || as3_is_IUIComponent(_t1) ? (IUIComponent *)_t1 : (IUIComponent *)as3_cast_fail(any_obj(_t1), "IUIComponent")));
-		if (((_loc11_ != NULL)) && ((int64_t)(AS3_NN(As3List *, _loc11_)->length) > (int64_t)0)) {
+		if (((_loc11_ != NULL)) && ((int64_t)(List_length(AS3_NN(As3List *, _loc11_))) > (int64_t)0)) {
 			_loc12_ = V_Effect_getAffectedProperties(_loc3_);
-			_loc4_ = (int32_t)(AS3_NN(As3List *, _loc11_)->length);
-			_loc6_ = (int32_t)(AS3_NN(As3List *, _loc12_)->length);
+			_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, _loc11_)));
+			_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc12_)));
 			_loc5_ = 0;
 			while (_loc5_ < _loc4_) {
 				_loc7_ = 0;
@@ -541,14 +541,14 @@ void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 	if (as3_is(any_to_inst(Effect_get_target(_loc3_)), &UIComponent_class) && UIComponent_get_isEffectStarted(((UIComponent *)any_cast(Effect_get_target(_loc3_), &UIComponent_class)))) {
 		_loc13_ = V_Effect_getAffectedProperties(_loc3_);
 		_loc5_ = 0;
-		while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, _loc13_)->length)) {
+		while ((int64_t)_loc5_ < (int64_t)(List_length(AS3_NN(As3List *, _loc13_)))) {
 			_loc14_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx27, &EffectManager_class, Effect_get_target(_loc3_), "getEffectsForProperty", 1, (Any[]){List_get(_loc13_, _loc5_)})));
-			if ((int64_t)(AS3_NN(As3List *, _loc14_)->length) > (int64_t)0) {
+			if ((int64_t)(List_length(AS3_NN(As3List *, _loc14_))) > (int64_t)0) {
 				if (as3_streq(AS3_NN(Event *, param1)->type, ResizeEvent_RESIZE)) {
 					return;
 				}
 				_loc7_ = 0;
-				while ((int64_t)_loc7_ < (int64_t)(AS3_NN(As3List *, _loc14_)->length)) {
+				while ((int64_t)_loc7_ < (int64_t)(List_length(AS3_NN(As3List *, _loc14_)))) {
 					_loc15_ = AS3_ITEM_TO(EffectInstance *, List_get(_loc14_, _loc7_), List_getObj(_loc14_, _loc7_), &EffectInstance_class);
 					if (as3_streq(AS3_NN(Event *, param1)->type, FlexEvent_SHOW) && AS3_NN(EffectInstance *, _loc15_)->hideOnEffectEnd) {
 						dyn_callv_site(&_dx28, &EffectManager_class, EffectInstance_get_target(_loc15_), "removeEventListener", 2, (Any[]){any_str(FlexEvent_SHOW), any_fn(_loc15_, (void *)EffectInstance_eventHandler)});
@@ -565,7 +565,7 @@ void EffectManager_createAndPlayEffect(Event *param1, Any param2)
 	V_EventDispatcher_addEventListener(_loc3_, EffectEvent_EFFECT_END, any_fn(NULL, (void *)EffectManager_effectEndHandler), false, 0, false);
 	EffectManager_set_lastEffectCreated(_loc3_);
 	_loc8_ = Effect_play((Effect *)_loc3_, NULL, false);
-	_loc4_ = (int32_t)(AS3_NN(As3List *, _loc8_)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, _loc8_)));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		List_push(AS3_NN(As3List *, EffectManager_effectsPlaying), any_obj(EffectNode_new(_loc3_, AS3_ITEM_TO(EffectInstance *, List_get(_loc8_, _loc5_), List_getObj(_loc8_, _loc5_), &EffectInstance_class))));
@@ -600,10 +600,10 @@ void EffectManager_effectEndHandler(EffectEvent *param1)
 	_loc5_ = NULL;
 	_loc6_ = NULL;
 	_loc2_ = AS3_NN(EffectEvent *, param1)->effectInstance;
-	_loc3_ = (int32_t)(AS3_NN(As3List *, EffectManager_effectsPlaying)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, EffectManager_effectsPlaying)));
 	_loc4_ = (int32_t)(uint32_t)(((int64_t)_loc3_ - 1));
 	while (_loc4_ >= 0) {
-		if (any_eq(dyn_get_site(&_dx29, &EffectManager_class, List_get(EffectManager_effectsPlaying, AS3_INT(_loc4_)), "instance"), any_obj(_loc2_))) {
+		if (any_eq(dyn_get_site(&_dx29, &EffectManager_class, List_getN(EffectManager_effectsPlaying, _loc4_), "instance"), any_obj(_loc2_))) {
 			List_spliceDrop(AS3_NN(As3List *, EffectManager_effectsPlaying), AS3_INT(_loc4_), 1, NULL);
 			break;
 		}

@@ -136,14 +136,14 @@ Any PriorityQueue_removeLargestChild(PriorityQueue *self, void *param1)
 	_loc2_ = any_num(self->maxPriority);
 	_loc3_ = V_ILayoutManagerClient_get_nestLevel(param1);
 	while (_loc3_ <= any_to_num(_loc2_)) {
-		if (any_to_bool(dyn_index_in(&PriorityQueue_class, any_obj(self->arrayOfDictionaries), _loc2_)) && (any_to_num(dyn_get_site(&_dx9, &PriorityQueue_class, dyn_index_in(&PriorityQueue_class, any_obj(self->arrayOfDictionaries), _loc2_), "length")) > 0)) {
+		if (any_to_bool(List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_)) && (any_to_num(dyn_get_site(&_dx9, &PriorityQueue_class, List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_), "length")) > 0)) {
 			if (any_eq(_loc2_, any_num(V_ILayoutManagerClient_get_nestLevel(param1)))) {
-				if (any_to_bool(dyn_index_in(&PriorityQueue_class, dyn_get_site(&_dx10, &PriorityQueue_class, dyn_index_in(&PriorityQueue_class, any_obj(self->arrayOfDictionaries), _loc2_), "items"), any_obj(param1)))) {
+				if (any_to_bool(dyn_index_in(&PriorityQueue_class, dyn_get_site(&_dx10, &PriorityQueue_class, List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_), "items"), any_obj(param1)))) {
 					_t1 = (void *)((ILayoutManagerClient *)param1), PriorityQueue_removeChild((PriorityQueue *)self, _t1, AS3_INT(any_to_num(_loc2_)));
 					return any_obj(param1);
 				}
 			} else {
-				for (_l2 = any_keys(dyn_get_site(&_dx11, &PriorityQueue_class, dyn_index_in(&PriorityQueue_class, any_obj(self->arrayOfDictionaries), _loc2_), "items")), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+				for (_l2 = any_keys(dyn_get_site(&_dx11, &PriorityQueue_class, List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_), "items")), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 					_loc4_ = List_get(_l2, _i2);
 					if (as3_is(any_to_inst(_loc4_), &DisplayObject_class) && (_t3 = ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), PriorityQueue_contains((PriorityQueue *)self, _t3, ((DisplayObject *)any_cast(_loc4_, &DisplayObject_class))))) {
 						_t5 = (void *)(_t4 = ((void *)any_to_obj(_loc4_)), _t4 == NULL || as3_is_ILayoutManagerClient(_t4) ? (ILayoutManagerClient *)_t4 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t4), "ILayoutManagerClient")), PriorityQueue_removeChild((PriorityQueue *)self, _t5, AS3_INT(any_to_num(_loc2_)));

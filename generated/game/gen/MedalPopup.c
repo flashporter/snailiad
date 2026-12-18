@@ -106,6 +106,7 @@ static const As3GcRef MedalPopup_gcRefs[] = {
 	{(uint16_t)offsetof(MedalPopup, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MedalPopup, scale9Grid), 0},
 	{(uint16_t)offsetof(MedalPopup, _clipBd), 0},
+	{(uint16_t)offsetof(MedalPopup, _filterBd), 0},
 	{(uint16_t)offsetof(MedalPopup, _cacheBd), 0},
 	{(uint16_t)offsetof(MedalPopup, _ct), 0},
 	{(uint16_t)offsetof(MedalPopup, focusRect), 1},
@@ -133,7 +134,7 @@ const As3Class MedalPopup_class = {
 	"MedalPopup", &MovieClip_class, (void *(*)(void))MedalPopup_new,
 	.gvt = &MedalPopup_gvt,
 	.gcRefs = MedalPopup_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 38,
 };
 
 MedalPopup *MedalPopup_new(void)
@@ -195,7 +196,7 @@ void MedalPopup_enterFrameHandler(MedalPopup *self, Event *volatile param1)
 	myIndex = 0;
 	topIndex = 0;
 	event = param1;
-	if ((AS3_NN(As3List *, self->_medalQueue)->length != 0) && !self->visible) {
+	if ((List_length(AS3_NN(As3List *, self->_medalQueue)) != 0) && !self->visible) {
 		_t1 = self, AS3_STORE_FIELD(Medal *, AS3_NN(MedalPopup *, _t1), AS3_NN(MedalPopup *, _t1)->_medal, AS3_ANY_TO(Medal *, List_pop(AS3_NN(As3List *, self->_medalQueue)), &Medal_class));
 		Timer_start((Timer *)self->_popDelay);
 		MovieClip_gotoAndPlay((MovieClip *)self, any_str("medal_show"), NULL);

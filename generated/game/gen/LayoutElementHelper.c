@@ -40,7 +40,7 @@ Number LayoutElementHelper_parseConstraintValue(Any param1)
 		return NAN;
 	}
 	_loc3_ = LayoutElementHelper_parseConstraintExp(_loc2_);
-	if (!(_loc3_ != NULL) || ((int64_t)(AS3_NN(As3List *, _loc3_)->length) < (int64_t)1)) {
+	if (!(_loc3_ != NULL) || ((int64_t)(List_length(AS3_NN(As3List *, _loc3_))) < (int64_t)1)) {
 		return NAN;
 	}
 	return any_to_num(List_get(_loc3_, 0));

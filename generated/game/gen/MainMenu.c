@@ -1916,7 +1916,7 @@ void MainMenu_updateJustinSnaily(MainMenu *self)
 	self->justinSnailyElapsed += FlxG_elapsed;
 	_loc1_ = LIST(any_num(0), any_num(2.0022), any_num(2.26774), any_num(2.44484), any_num(2.60571), any_num(2.71435), any_num(2.85117), any_num(3.65991), any_num(3.80471), any_num(4.02601), any_num(4.15476), any_num(4.36403), any_num(4.55724), any_num(5.6));
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, _loc1_)->length)) {
+	while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, _loc1_)))) {
 		if (self->justinSnailyElapsed > any_to_num(List_get(_loc1_, _loc3_))) {
 			_loc2_ = _loc3_;
 		}
@@ -2017,7 +2017,7 @@ void MainMenu_update(MainMenu *self)
 	}
 	self->colorNum += (FlxG_elapsed * self->colorFps);
 	if (MainMenu_clickedToPlay) {
-		_t1 = List_get(self->optionText, self->curOption), dyn_set_site(&_dx18, &MainMenu_class, _t1, "color", (_t2 = MainMenu_colors, _t3 = as3_mod(AS3_INT(self->colorNum), AS3_NN(As3List *, MainMenu_colors)->length), List_get(_t2, AS3_INT(_t3))));
+		_t1 = List_get(self->optionText, self->curOption), dyn_set_site(&_dx18, &MainMenu_class, _t1, "color", (_t2 = MainMenu_colors, _t3 = as3_mod(AS3_INT(self->colorNum), List_length(AS3_NN(As3List *, MainMenu_colors))), List_getN(_t2, _t3)));
 	}
 	if (self->justinSnaily) {
 		MainMenu_updateJustinSnaily((MainMenu *)self);

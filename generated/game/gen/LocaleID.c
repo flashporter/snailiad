@@ -54,9 +54,9 @@ void LocaleID_appendElements(As3List *param1, As3List *param2)
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, param2)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, param2));
 	while (_loc3_ < _loc4_) {
-		List_push(AS3_NN(As3List *, param1), List_get(param2, (int32_t)(_loc3_)));
+		List_push(AS3_NN(As3List *, param1), List_getU(param2, _loc3_));
 		_loc3_++;
 	}
 }
@@ -81,7 +81,7 @@ LocaleID *LocaleID_fromString(const char *param1)
 	_loc3_ = LocaleID_STATE_PRIMARY_LANGUAGE;
 	_loc4_ = as3_str_split(AS3_NN(const char *, RegExp_stringReplace(param1, RegExp_new(any_str("-"), any_str("g")), any_str("_"))), "_", 0x7fffffff);
 	_loc6_ = 0;
-	_loc7_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+	_loc7_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 	while (_loc6_ < _loc7_) {
 		_loc8_ = any_coerce_str(dyn_callv_site(&_dx1, &LocaleID_class, List_get(_loc4_, _loc6_), "toLowerCase", 0, NULL));
 		if (_loc3_ == LocaleID_STATE_PRIMARY_LANGUAGE) {
@@ -99,7 +99,7 @@ LocaleID *LocaleID_fromString(const char *param1)
 				_loc10_ = as3_str_toLowerCase(AS3_NN(const char *, as3_str_charAt(AS3_NN(const char *, _loc8_), 0)));
 				if ((_loc3_ <= LocaleID_STATE_EXTENDED_LANGUAGES) && (_loc9_ == 3)) {
 					List_push(AS3_NN(As3List *, AS3_NN(LocaleID *, _loc2_)->extended_langs), any_str(_loc8_));
-					if ((int64_t)(AS3_NN(As3List *, AS3_NN(LocaleID *, _loc2_)->extended_langs)->length) == (int64_t)3) {
+					if ((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(LocaleID *, _loc2_)->extended_langs))) == (int64_t)3) {
 						_loc3_ = LocaleID_STATE_SCRIPT;
 					}
 				} else if ((_loc3_ <= LocaleID_STATE_SCRIPT) && (_loc9_ == 4)) {
@@ -196,7 +196,7 @@ const char *LocaleID_toString(LocaleID *self)
 			LocaleID_appendElements(_loc1_, ((As3List *)any_to_obj(dyn_index_in(&LocaleID_class, self->extensions, any_str(_loc2_)))));
 		}
 	}
-	if ((int64_t)(AS3_NN(As3List *, self->privates)->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->privates))) > (int64_t)0) {
 		List_push(AS3_NN(As3List *, _loc1_), any_str("x"));
 		LocaleID_appendElements(_loc1_, self->privates);
 	}
@@ -230,8 +230,8 @@ bool LocaleID_transformToParent(LocaleID *self)
 	_loc2_ = NULL;
 	_loc3_ = NULL;
 	_loc4_ = NULL;
-	if ((int64_t)(AS3_NN(As3List *, self->privates)->length) > (int64_t)0) {
-		List_spliceDrop(AS3_NN(As3List *, self->privates), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->privates)->length) - 1)), 1, NULL);
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->privates))) > (int64_t)0) {
+		List_spliceDrop(AS3_NN(As3List *, self->privates), (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->privates))) - 1)), 1, NULL);
 		return true;
 	}
 	_loc1_ = NULL;
@@ -243,15 +243,15 @@ bool LocaleID_transformToParent(LocaleID *self)
 	}
 	if (as3_str_truthy(_loc1_)) {
 		_loc3_ = ((As3List *)any_to_obj(dyn_index_in(&LocaleID_class, self->extensions, any_str(_loc1_))));
-		if ((int64_t)(AS3_NN(As3List *, _loc3_)->length) == (int64_t)1) {
+		if ((int64_t)(List_length(AS3_NN(As3List *, _loc3_))) == (int64_t)1) {
 			dyn_delete(self->extensions, any_str(_loc1_));
 			return true;
 		}
-		List_spliceDrop(AS3_NN(As3List *, _loc3_), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc3_)->length) - 1)), 1, NULL);
+		List_spliceDrop(AS3_NN(As3List *, _loc3_), (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, _loc3_))) - 1)), 1, NULL);
 		return true;
 	}
-	if ((int64_t)(AS3_NN(As3List *, self->variants)->length) > (int64_t)0) {
-		List_spliceDrop(AS3_NN(As3List *, self->variants), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->variants)->length) - 1)), 1, NULL);
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->variants))) > (int64_t)0) {
+		List_spliceDrop(AS3_NN(As3List *, self->variants), (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->variants))) - 1)), 1, NULL);
 		return true;
 	}
 	if (!as3_streq(self->script, "")) {
@@ -274,8 +274,8 @@ bool LocaleID_transformToParent(LocaleID *self)
 			return true;
 		}
 	}
-	if ((int64_t)(AS3_NN(As3List *, self->extended_langs)->length) > (int64_t)0) {
-		List_spliceDrop(AS3_NN(As3List *, self->extended_langs), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->extended_langs)->length) - 1)), 1, NULL);
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->extended_langs))) > (int64_t)0) {
+		List_spliceDrop(AS3_NN(As3List *, self->extended_langs), (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->extended_langs))) - 1)), 1, NULL);
 		return true;
 	}
 	return false;

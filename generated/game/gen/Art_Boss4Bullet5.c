@@ -154,6 +154,7 @@ static const As3GcRef Art_Boss4Bullet5_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss4Bullet5, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss4Bullet5, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Boss4Bullet5, _clipBd), 0},
+	{(uint16_t)offsetof(Art_Boss4Bullet5, _filterBd), 0},
 	{(uint16_t)offsetof(Art_Boss4Bullet5, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Boss4Bullet5, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss4Bullet5, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_Boss4Bullet5_class = {
 	"Art_Boss4Bullet5", &BitmapAsset_class, (void *(*)(void))Art_Boss4Bullet5_new,
 	.gvt = &Art_Boss4Bullet5_gvt,
 	.gcRefs = Art_Boss4Bullet5_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_Boss4Bullet5 *Art_Boss4Bullet5_new(void)

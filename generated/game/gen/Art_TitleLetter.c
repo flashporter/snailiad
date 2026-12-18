@@ -154,6 +154,7 @@ static const As3GcRef Art_TitleLetter_gcRefs[] = {
 	{(uint16_t)offsetof(Art_TitleLetter, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_TitleLetter, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_TitleLetter, _clipBd), 0},
+	{(uint16_t)offsetof(Art_TitleLetter, _filterBd), 0},
 	{(uint16_t)offsetof(Art_TitleLetter, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_TitleLetter, _ct), 0},
 	{(uint16_t)offsetof(Art_TitleLetter, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_TitleLetter_class = {
 	"Art_TitleLetter", &BitmapAsset_class, (void *(*)(void))Art_TitleLetter_new,
 	.gvt = &Art_TitleLetter_gvt,
 	.gcRefs = Art_TitleLetter_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_TitleLetter *Art_TitleLetter_new(void)

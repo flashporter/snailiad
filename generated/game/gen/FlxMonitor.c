@@ -35,7 +35,7 @@ void FlxMonitor_ctor(FlxMonitor *self, uint32_t param1, Number param2)
 	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxMonitor *, _t1), AS3_NN(FlxMonitor *, _t1)->_data, List_newLength((Number)(self->_size)));
 	_loc3_ = 0;
 	while (_loc3_ < self->_size) {
-		_t2 = self->_data, _t3 = _loc4_ = _loc3_++, _t4 = param2, List_set(_t2, (int32_t)(_t3), any_num(_t4));
+		_t2 = self->_data, _t3 = _loc4_ = _loc3_++, _t4 = param2, List_setU(_t2, _t3, any_num(_t4));
 	}
 }
 
@@ -45,7 +45,7 @@ void FlxMonitor_add(FlxMonitor *self, Number param1)
 	uint32_t _t2;
 	Number _t3;
 	AS3_SELF(self);
-	_t1 = self->_data, _t2 = self->_itr++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+	_t1 = self->_data, _t2 = self->_itr++, _t3 = param1, List_setU(_t1, _t2, any_num(_t3));
 	if (self->_itr >= self->_size) {
 		self->_itr = 0;
 	}
@@ -62,7 +62,7 @@ Number FlxMonitor_average(FlxMonitor *self)
 	_loc1_ = 0;
 	_loc2_ = 0;
 	while (_loc2_ < self->_size) {
-		_loc1_ = any_to_num((_t3 = _loc1_, any_add(any_num(_t3), (_t1 = self->_data, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))))));
+		_loc1_ = any_to_num((_t3 = _loc1_, any_add(any_num(_t3), (_t1 = self->_data, _t2 = _loc2_++, List_getU(_t1, _t2)))));
 	}
 	return ((Number)_loc1_ / self->_size);
 	return NAN;

@@ -154,6 +154,7 @@ static const As3GcRef Art_Smoke_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Smoke, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Smoke, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Smoke, _clipBd), 0},
+	{(uint16_t)offsetof(Art_Smoke, _filterBd), 0},
 	{(uint16_t)offsetof(Art_Smoke, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Smoke, _ct), 0},
 	{(uint16_t)offsetof(Art_Smoke, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_Smoke_class = {
 	"Art_Smoke", &BitmapAsset_class, (void *(*)(void))Art_Smoke_new,
 	.gvt = &Art_Smoke_gvt,
 	.gcRefs = Art_Smoke_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_Smoke *Art_Smoke_new(void)

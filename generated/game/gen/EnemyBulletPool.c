@@ -92,7 +92,7 @@ void EnemyBulletPool_ctor(EnemyBulletPool *self)
 	AS3_STORE_FIELD(As3List *, self, self->groups, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->bulletLists, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->MAX_BULLET, LIST(any_num(40), any_num(200), any_num(100), any_num(10), any_num(60), any_num(10), any_num(10), any_num(90), any_num(20)));
-	self->MAX_WEAPON = (int32_t)(AS3_NN(As3List *, self->MAX_BULLET)->length);
+	self->MAX_WEAPON = (int32_t)(List_length(AS3_NN(As3List *, self->MAX_BULLET)));
 	_loc2_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	_loc1_ = 0;

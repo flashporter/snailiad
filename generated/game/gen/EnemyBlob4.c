@@ -115,7 +115,7 @@ void EnemyBlob4_ctor(EnemyBlob4 *self, int32_t param1, int32_t param2)
 	self->height = EnemyBlob4_IMG_HEIGHT;
 	param1 -= EnemyBlob4_IMG_OFS_X;
 	param2 -= EnemyBlob4_IMG_OFS_Y;
-	self->hopNum = AS3_INT(as3_mod(param1, AS3_NN(As3List *, EnemyBlob4_HOP_TIMEOUTS)->length));
+	self->hopNum = AS3_INT(as3_mod(param1, List_length(AS3_NN(As3List *, EnemyBlob4_HOP_TIMEOUTS))));
 	self->hopTimeout = any_to_num(List_get(EnemyBlob4_HOP_TIMEOUTS, self->hopNum));
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(12)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "quiver", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(12), any_num(13), any_num(14), any_num(15), any_num(12), any_num(12), any_num(13), any_num(13), any_num(14), any_num(14), any_num(15), any_num(15), any_num(12), any_num(12), any_num(12), any_num(13), any_num(13), any_num(13), any_num(14), any_num(14), any_num(14), any_num(15)), 12, false);
@@ -151,7 +151,7 @@ void EnemyBlob4_update(EnemyBlob4 *self)
 				AS3_NN(FlxPoint *, self->velocity)->y = ((-200) * any_to_num(List_get(EnemyBlob4_HOP_HEIGHT, self->hopNum)));
 			}
 			++self->hopNum;
-			self->hopNum = AS3_INT(as3_mod(self->hopNum, AS3_NN(As3List *, EnemyBlob4_HOP_TIMEOUTS)->length));
+			self->hopNum = AS3_INT(as3_mod(self->hopNum, List_length(AS3_NN(As3List *, EnemyBlob4_HOP_TIMEOUTS))));
 			self->hopTimeout = any_to_num(List_get(EnemyBlob4_HOP_TIMEOUTS, self->hopNum));
 		}
 		self->shotTimeout -= FlxG_elapsed;

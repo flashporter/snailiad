@@ -92,7 +92,7 @@ void ExplosionPool_ctor(ExplosionPool *self)
 	AS3_STORE_FIELD(As3List *, self, self->groups, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->explosionLists, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->MAX_EXPLOSIONS, LIST(any_num(120), any_num(120), any_num(20), any_num(20)));
-	self->TYPE_NUM = (int32_t)(AS3_NN(As3List *, self->MAX_EXPLOSIONS)->length);
+	self->TYPE_NUM = (int32_t)(List_length(AS3_NN(As3List *, self->MAX_EXPLOSIONS)));
 	_loc2_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	_loc1_ = 0;

@@ -154,6 +154,7 @@ static const As3GcRef Art_Star_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Star, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Star, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Star, _clipBd), 0},
+	{(uint16_t)offsetof(Art_Star, _filterBd), 0},
 	{(uint16_t)offsetof(Art_Star, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Star, _ct), 0},
 	{(uint16_t)offsetof(Art_Star, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_Star_class = {
 	"Art_Star", &BitmapAsset_class, (void *(*)(void))Art_Star_new,
 	.gvt = &Art_Star_gvt,
 	.gcRefs = Art_Star_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_Star *Art_Star_new(void)

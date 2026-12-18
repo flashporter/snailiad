@@ -119,7 +119,7 @@ void EnemyKitty_ctor(EnemyKitty *self, int32_t param1, int32_t param2)
 	self->height = EnemyKitty_IMG_HEIGHT;
 	param1 -= EnemyKitty_IMG_OFS_X;
 	param2 -= EnemyKitty_IMG_OFS_Y;
-	self->hopNum = AS3_INT(as3_mod(param1, AS3_NN(As3List *, EnemyKitty_HOP_TIMEOUTS)->length));
+	self->hopNum = AS3_INT(as3_mod(param1, List_length(AS3_NN(As3List *, EnemyKitty_HOP_TIMEOUTS))));
 	self->hopTimeout = any_to_num(List_get(EnemyKitty_HOP_TIMEOUTS, self->hopNum));
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "up", LIST(any_num(1)), 0, true);
@@ -190,7 +190,7 @@ void EnemyKitty_update(EnemyKitty *self)
 					}
 				}
 				++self->hopNum;
-				self->hopNum = AS3_INT(as3_mod(self->hopNum, AS3_NN(As3List *, EnemyKitty_HOP_TIMEOUTS)->length));
+				self->hopNum = AS3_INT(as3_mod(self->hopNum, List_length(AS3_NN(As3List *, EnemyKitty_HOP_TIMEOUTS))));
 				self->hopTimeout = any_to_num(List_get(EnemyKitty_HOP_TIMEOUTS, self->hopNum));
 			}
 		}

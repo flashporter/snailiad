@@ -97,9 +97,9 @@ void FlexVersion_set_compatibilityVersionString(const char *param1)
 	uint32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
 	_loc2_ = as3_str_split(AS3_NN(const char *, param1), ".", 0x7fffffff);
-	_loc3_ = AS3_UINT(parseInt(any_to_str(List_get(_loc2_, 0))));
-	_loc4_ = AS3_UINT(parseInt(any_to_str(List_get(_loc2_, 1))));
-	_loc5_ = AS3_UINT(parseInt(any_to_str(List_get(_loc2_, 2))));
+	_loc3_ = AS3_UINT(parseInt(any_coerce_str(List_get(_loc2_, 0))));
+	_loc4_ = AS3_UINT(parseInt(any_coerce_str(List_get(_loc2_, 1))));
+	_loc5_ = AS3_UINT(parseInt(any_coerce_str(List_get(_loc2_, 2))));
 	FlexVersion_set_compatibilityVersion((uint32_t)(((int64_t)((int64_t)(((int32_t)((uint32_t)(int32_t)(_loc3_) << (24 & 31)))) + (((int32_t)((uint32_t)(int32_t)(_loc4_) << (16 & 31))))) + _loc5_)));
 }
 
@@ -110,9 +110,9 @@ void FlexVersion_changeCompatibilityVersionString(const char *param1)
 	uint32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
 	_loc2_ = as3_str_split(AS3_NN(const char *, param1), ".", 0x7fffffff);
-	_loc3_ = AS3_UINT(parseInt(any_to_str(List_get(_loc2_, 0))));
-	_loc4_ = AS3_UINT(parseInt(any_to_str(List_get(_loc2_, 1))));
-	_loc5_ = AS3_UINT(parseInt(any_to_str(List_get(_loc2_, 2))));
+	_loc3_ = AS3_UINT(parseInt(any_coerce_str(List_get(_loc2_, 0))));
+	_loc4_ = AS3_UINT(parseInt(any_coerce_str(List_get(_loc2_, 1))));
+	_loc5_ = AS3_UINT(parseInt(any_coerce_str(List_get(_loc2_, 2))));
 	FlexVersion__compatibilityVersion = (uint32_t)(((int64_t)((int64_t)(((int32_t)((uint32_t)(int32_t)(_loc3_) << (24 & 31)))) + (((int32_t)((uint32_t)(int32_t)(_loc4_) << (16 & 31))))) + _loc5_));
 }
 

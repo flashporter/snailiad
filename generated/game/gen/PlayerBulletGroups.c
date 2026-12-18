@@ -177,7 +177,7 @@ PlayerBullet *PlayerBulletGroups_getBullet(PlayerBulletGroups *self, int32_t par
 {
 	AS3_SELF(self);
 	if (param2) {
-		return AS3_ANY_TO(PlayerBullet *, dyn_callv_site(&_dx3, &PlayerBulletGroups_class, List_get(self->groups, (int32_t)(uint32_t)(((int64_t)param1 + 3))), "getFirstAvail", 0, NULL), &PlayerBullet_class);
+		return AS3_ANY_TO(PlayerBullet *, dyn_callv_site(&_dx3, &PlayerBulletGroups_class, List_getN(self->groups, (Number)(((int64_t)param1 + 3))), "getFirstAvail", 0, NULL), &PlayerBullet_class);
 	}
 	return AS3_ANY_TO(PlayerBullet *, dyn_callv_site(&_dx4, &PlayerBulletGroups_class, List_get(self->groups, param1), "getFirstAvail", 0, NULL), &PlayerBullet_class);
 	return NULL;

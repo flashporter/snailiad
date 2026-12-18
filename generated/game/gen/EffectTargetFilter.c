@@ -85,13 +85,13 @@ bool EffectTargetFilter_defaultFilterFunction(EffectTargetFilter *self, As3List 
 	_loc6_ = NULL;
 	_loc7_ = 0;
 	_loc8_ = 0;
-	_loc3_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc4_ = 0;
 	for (; _loc4_ < _loc3_; _loc4_++) {
 		_loc5_ = AS3_ITEM_TO(PropertyChanges *, List_get(param1, _loc4_), List_getObj(param1, _loc4_), &PropertyChanges_class);
 		if (any_eq(AS3_NN(PropertyChanges *, _loc5_)->target, param2)) {
 			_loc6_ = List_concat(AS3_NN(As3List *, self->filterProperties), any_obj(self->filterStyles));
-			_loc7_ = (int32_t)(AS3_NN(As3List *, _loc6_)->length);
+			_loc7_ = (int32_t)(List_length(AS3_NN(As3List *, _loc6_)));
 			_loc8_ = 0;
 			while (_loc8_ < _loc7_) {
 				if (!any_strict_eq(dyn_index_in(NULL, AS3_NN(PropertyChanges *, _loc5_)->start, List_get(_loc6_, _loc8_)), ANY_UNDEF) && !any_eq(dyn_index_in(NULL, AS3_NN(PropertyChanges *, _loc5_)->end, List_get(_loc6_, _loc8_)), dyn_index_in(NULL, AS3_NN(PropertyChanges *, _loc5_)->start, List_get(_loc6_, _loc8_)))) {

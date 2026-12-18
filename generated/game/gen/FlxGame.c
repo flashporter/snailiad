@@ -108,6 +108,7 @@ static const As3GcRef FlxGame_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame, _clipBd), 0},
+	{(uint16_t)offsetof(FlxGame, _filterBd), 0},
 	{(uint16_t)offsetof(FlxGame, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame, _ct), 0},
 	{(uint16_t)offsetof(FlxGame, focusRect), 1},
@@ -132,7 +133,7 @@ const As3Class FlxGame_class = {
 	"FlxGame", &Sprite_class, NULL,
 	.gvt = &FlxGame_gvt,
 	.gcRefs = FlxGame_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 34,
 };
 
 FlxGame *FlxGame_new(uint32_t param1, uint32_t param2, const void *param3, uint32_t param4)
@@ -200,11 +201,11 @@ void FlxGame_showSoundTray(FlxGame *self, bool param1)
 		_loc2_ = 0;
 	}
 	_loc3_ = 0;
-	while (_loc3_ < AS3_NN(As3List *, self->_soundTrayBars)->length) {
+	while (_loc3_ < List_length(AS3_NN(As3List *, self->_soundTrayBars))) {
 		if (_loc3_ < _loc2_) {
-			dyn_set_site(&_dx1, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(1));
+			dyn_set_site(&_dx1, NULL, List_getU(self->_soundTrayBars, _loc3_), "alpha", any_num(1));
 		} else {
-			dyn_set_site(&_dx2, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(0.5));
+			dyn_set_site(&_dx2, NULL, List_getU(self->_soundTrayBars, _loc3_), "alpha", any_num(0.5));
 		}
 		_loc3_++;
 	}
@@ -279,9 +280,9 @@ void FlxGame_onKeyUp(FlxGame *self, KeyboardEvent *param1)
 	}
 	FlxInput_handleKeyUp((FlxInput *)FlxG_keys, param1);
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, FlxG_gamepads)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, FlxG_gamepads));
 	while (_loc2_ < _loc3_) {
-		dyn_callv_site(&_dx3, NULL, (_t1 = FlxG_gamepads, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), "handleKeyUp", 1, (Any[]){any_obj(param1)});
+		dyn_callv_site(&_dx3, NULL, (_t1 = FlxG_gamepads, _t2 = _loc2_++, List_getU(_t1, _t2)), "handleKeyUp", 1, (Any[]){any_obj(param1)});
 	}
 }
 
@@ -294,9 +295,9 @@ void FlxGame_onKeyDown(FlxGame *self, KeyboardEvent *param1)
 	AS3_SELF(self);
 	FlxInput_handleKeyDown((FlxInput *)FlxG_keys, param1);
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, FlxG_gamepads)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, FlxG_gamepads));
 	while (_loc2_ < _loc3_) {
-		dyn_callv_site(&_dx4, NULL, (_t1 = FlxG_gamepads, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), "handleKeyDown", 1, (Any[]){any_obj(param1)});
+		dyn_callv_site(&_dx4, NULL, (_t1 = FlxG_gamepads, _t2 = _loc2_++, List_getU(_t1, _t2)), "handleKeyDown", 1, (Any[]){any_obj(param1)});
 	}
 }
 

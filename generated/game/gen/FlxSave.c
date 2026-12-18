@@ -141,7 +141,7 @@ void FlxSave_writeArray(FlxSave *self, const char *param1, As3List *param2)
 	const char *_t1;
 	AS3_SELF(self);
 	_loc3_ = LIST(any_obj(param2));
-	_t1 = param1, FlxSave_write((FlxSave *)self, _t1, any_obj(List_splice(AS3_NN(As3List *, _loc3_), 0, (int32_t)(AS3_NN(As3List *, param2)->length), NULL)), 0);
+	_t1 = param1, FlxSave_write((FlxSave *)self, _t1, any_obj(List_splice(AS3_NN(As3List *, _loc3_), 0, (int32_t)(List_length(AS3_NN(As3List *, param2))), NULL)), 0);
 }
 
 As3List *FlxSave_readArray(FlxSave *self, const char *param1)

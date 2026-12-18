@@ -154,6 +154,7 @@ static const As3GcRef Art_Grass_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Grass, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Grass, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Grass, _clipBd), 0},
+	{(uint16_t)offsetof(Art_Grass, _filterBd), 0},
 	{(uint16_t)offsetof(Art_Grass, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Grass, _ct), 0},
 	{(uint16_t)offsetof(Art_Grass, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_Grass_class = {
 	"Art_Grass", &BitmapAsset_class, (void *(*)(void))Art_Grass_new,
 	.gvt = &Art_Grass_gvt,
 	.gcRefs = Art_Grass_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_Grass *Art_Grass_new(void)

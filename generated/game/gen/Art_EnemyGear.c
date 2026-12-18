@@ -154,6 +154,7 @@ static const As3GcRef Art_EnemyGear_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyGear, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyGear, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyGear, _clipBd), 0},
+	{(uint16_t)offsetof(Art_EnemyGear, _filterBd), 0},
 	{(uint16_t)offsetof(Art_EnemyGear, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyGear, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyGear, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_EnemyGear_class = {
 	"Art_EnemyGear", &BitmapAsset_class, (void *(*)(void))Art_EnemyGear_new,
 	.gvt = &Art_EnemyGear_gvt,
 	.gcRefs = Art_EnemyGear_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_EnemyGear *Art_EnemyGear_new(void)

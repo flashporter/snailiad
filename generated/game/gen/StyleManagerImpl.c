@@ -517,11 +517,11 @@ void StyleManagerImpl_clearStyleDeclaration(StyleManagerImpl *self, const char *
 	if ((_loc3_ != NULL) && as3_str_truthy(CSSStyleDeclaration_get_subject(_loc3_))) {
 		_loc4_ = (As3List *)as3_as(any_to_inst(dyn_index_in(&StyleManagerImpl_class, self->_subjects, any_str(CSSStyleDeclaration_get_subject(_loc3_)))), &As3List_class);
 		if (_loc4_ != NULL) {
-			_loc5_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1));
+			_loc5_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1));
 			while (_loc5_ >= 0) {
-				_loc6_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc4_, AS3_INT(_loc5_)), List_getObj(_loc4_, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
+				_loc6_ = AS3_ANY_TO(CSSStyleDeclaration *, List_getN(_loc4_, _loc5_), &CSSStyleDeclaration_class);
 				if (((_loc6_ != NULL)) && as3_streq(CSSStyleDeclaration_get_selectorString(_loc6_), param1)) {
-					if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) == (int64_t)1) {
+					if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) == (int64_t)1) {
 						dyn_delete(self->_subjects, any_str(CSSStyleDeclaration_get_subject(_loc3_)));
 					} else {
 						List_spliceDrop(AS3_NN(As3List *, _loc4_), AS3_INT(_loc5_), 1, NULL);
@@ -537,12 +537,12 @@ void StyleManagerImpl_clearStyleDeclaration(StyleManagerImpl *self, const char *
 				continue;
 			_loc4_ = ((As3List *)List_getObj(_l1, _i1));
 			if (_loc4_ != NULL) {
-				_loc5_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1));
+				_loc5_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1));
 				while (_loc5_ >= 0) {
-					_loc6_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc4_, AS3_INT(_loc5_)), List_getObj(_loc4_, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
+					_loc6_ = AS3_ANY_TO(CSSStyleDeclaration *, List_getN(_loc4_, _loc5_), &CSSStyleDeclaration_class);
 					if (((_loc6_ != NULL)) && as3_streq(CSSStyleDeclaration_get_selectorString(_loc6_), param1)) {
 						_loc7_ = true;
-						if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) == (int64_t)1) {
+						if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) == (int64_t)1) {
 							dyn_delete(self->_subjects, any_str(CSSStyleDeclaration_get_subject(_loc6_)));
 						} else {
 							List_spliceDrop(AS3_NN(As3List *, _loc4_), AS3_INT(_loc5_), 1, NULL);
@@ -572,7 +572,7 @@ void StyleManagerImpl_styleDeclarationsChanged(StyleManagerImpl *self)
 	_loc4_ = NULL;
 	_loc5_ = any_obj(NULL);
 	_loc1_ = (*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers));
-	_loc2_ = (int32_t)(AS3_NN(As3List *, _loc1_)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, _loc1_)));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
 		_loc4_ = ((void *)List_getObj(_loc1_, _loc3_));
@@ -748,7 +748,7 @@ void StyleManagerImpl_getColorNames(StyleManagerImpl *self, As3List *param1)
 	if (!(param1 != NULL)) {
 		return;
 	}
-	_loc2_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
 		if (!any_is_null(List_get(param1, _loc3_)) && isnan((Number)(any_to_num(List_get(param1, _loc3_))))) {

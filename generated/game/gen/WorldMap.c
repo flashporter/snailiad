@@ -137,7 +137,7 @@ bool WorldMap_enemySolidAt(WorldMap *self, int32_t param1, int32_t param2)
 	_loc3_ = 0;
 	if (PlayState_doors != NULL) {
 		_loc3_ = 0;
-		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, PlayState_doors)->length)) {
+		while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, PlayState_doors)))) {
 			if ((((dyn_bool_site(&_dx1, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > any_to_num(dyn_get_site(&_dx2, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x")))) && (param1 < any_to_num(any_add(dyn_get_site(&_dx3, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_dx4, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > any_to_num(dyn_get_site(&_dx5, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y")))) && (param2 < any_to_num(any_add(dyn_get_site(&_dx6, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_dx7, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
 				return true;
 			}
@@ -155,7 +155,7 @@ bool WorldMap_solidAt(WorldMap *self, int32_t param1, int32_t param2)
 	_loc3_ = 0;
 	if (PlayState_doors != NULL) {
 		_loc3_ = 0;
-		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, PlayState_doors)->length)) {
+		while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, PlayState_doors)))) {
 			if ((((dyn_bool_site(&_dx8, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > any_to_num(dyn_get_site(&_dx9, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x")))) && (param1 < any_to_num(any_add(dyn_get_site(&_dx10, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_dx11, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > any_to_num(dyn_get_site(&_dx12, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y")))) && (param2 < any_to_num(any_add(dyn_get_site(&_dx13, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_dx14, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
 				return true;
 			}
@@ -419,7 +419,7 @@ void WorldMap_processSpecialTiles(WorldMap *self)
 	_loc6_ = 0;
 	if (PlayState_doors != NULL) {
 		_loc3_ = 0;
-		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, PlayState_doors)->length)) {
+		while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, PlayState_doors)))) {
 			if (any_to_bool(List_get(PlayState_doors, _loc3_)) && dyn_bool_site(&_dx15, &WorldMap_class, List_get(PlayState_doors, _loc3_), "fixBlocks")) {
 				dyn_callv_site(&_dx17, &WorldMap_class, dyn_get_site(&_dx16, &WorldMap_class, List_get(PlayState_doors, _loc3_), "fixBlocks"), "repairAll", 0, NULL);
 			}
@@ -591,8 +591,8 @@ void WorldMap_processSpecialTiles(WorldMap *self)
 				break;
 			case 336:
 				AiTriggerPool_addNew((AiTriggerPool *)PlayState_aiTriggerPool, _loc5_, _loc6_, 3);
-				if (!(any_to_bool(List_get(self->waterLevelY, AS3_INT(((Number)_loc5_ / 16))))) || (any_to_num(List_get(self->waterLevelY, AS3_INT(((Number)_loc5_ / 16)))) < _loc6_)) {
-					List_set(self->waterLevelY, AS3_INT(((Number)_loc5_ / 16)), any_num(_loc6_));
+				if (!(any_to_bool(List_getN(self->waterLevelY, ((Number)_loc5_ / 16)))) || (any_to_num(List_getN(self->waterLevelY, ((Number)_loc5_ / 16))) < _loc6_)) {
+					List_setN(self->waterLevelY, ((Number)_loc5_ / 16), any_num(_loc6_));
 				}
 				break;
 			case 337:

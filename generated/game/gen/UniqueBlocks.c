@@ -57,7 +57,7 @@ void UniqueBlocks_saveAll(UniqueBlocks *self)
 	_loc3_ = NULL;
 	_loc1_ = Xml_parse("<uniqueBlocks/>");
 	_loc2_ = 0;
-	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->blocks)->length)) {
+	while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, self->blocks)))) {
 		_loc3_ = Xml_parse("<b/>");
 		Xml_setAttr(_loc3_, "x", any_to_str(dyn_get_site(&_dx1, NULL, List_get(self->blocks, _loc2_), "x")));
 		Xml_setAttr(_loc3_, "y", any_to_str(dyn_get_site(&_dx2, NULL, List_get(self->blocks, _loc2_), "y")));

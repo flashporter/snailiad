@@ -130,7 +130,7 @@ void Boss4SecondFormBg_setAlpha(Boss4SecondFormBg *self, Number param1)
 	StarInwardLayer_setAlpha((StarInwardLayer *)self->_stars, param1);
 	self->_oldAlpha = param1;
 	_loc2_ = 0;
-	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, PlayState_doors)->length)) {
+	while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, PlayState_doors)))) {
 		dyn_set_site(&_dx1, &Boss4SecondFormBg_class, List_get(PlayState_doors, _loc2_), "alpha", any_num((1 - param1)));
 		_loc2_++;
 	}

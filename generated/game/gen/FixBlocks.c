@@ -53,7 +53,7 @@ void FixBlocks_repairAll(FixBlocks *self)
 	FixBlocks *_t1;
 	AS3_SELF(self);
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->blocks)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->blocks)))) {
 		dyn_callv_site(&_dx1, NULL, List_get(self->blocks, _loc1_), "repair", 0, NULL);
 		_loc1_++;
 	}

@@ -415,6 +415,7 @@ static const As3GcRef Group_gcRefs[] = {
 	{(uint16_t)offsetof(Group, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Group, scale9Grid), 0},
 	{(uint16_t)offsetof(Group, _clipBd), 0},
+	{(uint16_t)offsetof(Group, _filterBd), 0},
 	{(uint16_t)offsetof(Group, _cacheBd), 0},
 	{(uint16_t)offsetof(Group, _ct), 0},
 	{(uint16_t)offsetof(Group, focusRect), 1},
@@ -490,7 +491,7 @@ const As3Class Group_class = {
 	"Group", &GroupBase_class, (void *(*)(void))Group_new,
 	.gvt = &Group_gvt,
 	.gcRefs = Group_gcRefs,
-	.gcRefCount = 84,
+	.gcRefCount = 85,
 };
 
 Group *Group_new(void)
@@ -744,18 +745,18 @@ void Group_setMXMLContent(Group *self, As3List *param1)
 	_loc3_ = 0;
 	_loc4_ = NULL;
 	if ((self->_mxmlContent != NULL) && (self->_mxmlContent != param1)) {
-		_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_mxmlContent)->length) - 1));
+		_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_mxmlContent))) - 1));
 		while (_loc2_ >= 0) {
-			Group_elementRemoved((Group *)self, ((void *)List_getObj(self->_mxmlContent, AS3_INT(_loc2_))), AS3_INT(_loc2_), true);
+			Group_elementRemoved((Group *)self, ((void *)any_to_obj(List_getN(self->_mxmlContent, _loc2_))), AS3_INT(_loc2_), true);
 			_loc2_--;
 		}
 	}
 	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Group *, _t1), AS3_NN(Group *, _t1)->_mxmlContent, ((param1 != NULL) ? List_slice(AS3_NN(As3List *, param1), 0, 0x7fffffff) : NULL));
 	if (self->_mxmlContent != NULL) {
-		_loc3_ = (int32_t)(AS3_NN(As3List *, self->_mxmlContent)->length);
+		_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, self->_mxmlContent)));
 		_loc2_ = 0;
 		while (_loc2_ < _loc3_) {
-			_loc4_ = ((void *)List_getObj(self->_mxmlContent, AS3_INT(_loc2_)));
+			_loc4_ = ((void *)any_to_obj(List_getN(self->_mxmlContent, _loc2_)));
 			if ((V_IVisualElement_get_parent(_loc4_) != NULL) && ((void *)V_IVisualElement_get_parent(_loc4_) != (void *)self)) {
 				as3_throw(any_obj(Error_new(V_IResourceManager_getString(UIComponent_get_resourceManager((UIComponent *)self), "components", "mxmlElementNoMultipleParents", LIST(any_obj(_loc4_)), NULL), 0)));
 			}
@@ -1152,7 +1153,7 @@ int32_t Group_get_numElements(Group *self)
 	if (self->_mxmlContent == NULL) {
 		return 0;
 	}
-	return (int32_t)(AS3_NN(As3List *, self->_mxmlContent)->length);
+	return (int32_t)(List_length(AS3_NN(As3List *, self->_mxmlContent)));
 	return 0;
 }
 
@@ -1168,7 +1169,7 @@ void Group_checkForRangeError(Group *self, int32_t param1, bool param2)
 {
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
-	_loc3_ = ((self->_mxmlContent == NULL) ? (-1) : (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_mxmlContent)->length) - 1)));
+	_loc3_ = ((self->_mxmlContent == NULL) ? (-1) : (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_mxmlContent))) - 1)));
 	if (param2) {
 		_loc3_++;
 	}

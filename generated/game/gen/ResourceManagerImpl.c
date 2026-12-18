@@ -103,7 +103,7 @@ void ResourceManagerImpl_ctor(ResourceManagerImpl *self)
 	if (any_to_bool(_loc1_)) {
 		ResourceManagerImpl_processInfo((ResourceManagerImpl *)self, _loc1_);
 	}
-	if (AS3_NN(As3List *, (*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)))->length != 0) {
+	if (List_length(AS3_NN(As3List *, (*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)))) != 0) {
 		dyn_callv_site(&_dx1, &ResourceManagerImpl_class, List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0), "addEventListener", 2, (Any[]){any_str(FlexEvent_NEW_CHILD_APPLICATION), any_fn(self, (void *)ResourceManagerImpl_newChildApplicationHandler)});
 	}
 }
@@ -143,8 +143,8 @@ void ResourceManagerImpl_installCompiledResourceBundles(ResourceManagerImpl *sel
 	_loc7_ = NULL;
 	_loc8_ = 0;
 	_loc9_ = NULL;
-	_loc4_ = ((param2 != NULL) ? (int32_t)(AS3_NN(As3List *, param2)->length) : 0);
-	_loc5_ = ((param3 != NULL) ? (int32_t)(AS3_NN(As3List *, param3)->length) : 0);
+	_loc4_ = ((param2 != NULL) ? (int32_t)(List_length(AS3_NN(As3List *, param2))) : 0);
+	_loc5_ = ((param3 != NULL) ? (int32_t)(List_length(AS3_NN(As3List *, param3))) : 0);
 	_loc6_ = 0;
 	while (_loc6_ < _loc4_) {
 		_loc7_ = any_coerce_str(List_get(param2, _loc6_));
@@ -224,7 +224,7 @@ void ResourceManagerImpl_processInfo(ResourceManagerImpl *self, Any param1)
 	As3List *_t2;
 	AS3_SELF(self);
 	_loc2_ = ((As3List *)any_to_obj(dyn_index_in(&ResourceManagerImpl_class, param1, any_str("compiledLocales"))));
-	ResourceBundle_locale_static = any_coerce_str((((_loc2_ != NULL) && ((int64_t)(AS3_NN(As3List *, _loc2_)->length) > (int64_t)0)) ? List_get(_loc2_, 0) : any_str("en_US")));
+	ResourceBundle_locale_static = any_coerce_str((((_loc2_ != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) > (int64_t)0)) ? List_get(_loc2_, 0) : any_str("en_US")));
 	_loc3_ = any_coerce_str(dyn_index_in(&ResourceManagerImpl_class, SystemManagerGlobals_parameters, any_str("localeChain")));
 	if ((_loc3_ != NULL) && !as3_streq(_loc3_, "")) {
 		_t1 = self, ResourceManagerImpl_set_localeChain(_t1, (_t2 = as3_str_split(AS3_NN(const char *, _loc3_), ",", 0x7fffffff)));
@@ -310,7 +310,7 @@ void ResourceManagerImpl_unloadResourceModule(ResourceManagerImpl *self, const c
 	if (AS3_NN(ResourceModuleInfo *, _loc3_)->resourceModule != NULL) {
 		_loc4_ = V_IResourceModule_get_resourceBundles(AS3_NN(ResourceModuleInfo *, _loc3_)->resourceModule);
 		if (_loc4_ != NULL) {
-			_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+			_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 			_loc6_ = 0;
 			while (_loc6_ < _loc5_) {
 				_loc7_ = any_coerce_str(dyn_get_site(&_dx3, &ResourceManagerImpl_class, List_get(_loc4_, _loc6_), "locale"));
@@ -357,7 +357,7 @@ void ResourceManagerImpl_removeResourceBundle(ResourceManagerImpl *self, const c
 {
 	AS3_SELF(self);
 	dyn_delete(dyn_index_in(&ResourceManagerImpl_class, self->localeMap, any_str(param1)), any_str(param2));
-	if ((int64_t)(AS3_NN(As3List *, ResourceManagerImpl_getBundleNamesForLocale((ResourceManagerImpl *)self, param1))->length) == (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, ResourceManagerImpl_getBundleNamesForLocale((ResourceManagerImpl *)self, param1)))) == (int64_t)0) {
 		dyn_delete(self->localeMap, any_str(param1));
 	}
 }
@@ -431,7 +431,7 @@ void *ResourceManagerImpl_findResourceBundleWithResource(ResourceManagerImpl *se
 	if (!(self->_localeChain != NULL)) {
 		return NULL;
 	}
-	_loc3_ = (int32_t)(AS3_NN(As3List *, self->_localeChain)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, self->_localeChain)));
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
 		_loc5_ = any_coerce_str(List_get(ResourceManagerImpl_get_localeChain(self), _loc4_));
@@ -496,7 +496,7 @@ As3List *ResourceManagerImpl_getStringArray(ResourceManagerImpl *self, const cha
 	}
 	_loc5_ = dyn_index_in(&ResourceManagerImpl_class, V_IResourceBundle_get_content(_loc4_), any_str(param2));
 	_loc6_ = as3_str_split(AS3_NN(const char *, any_String(_loc5_)), ",", 0x7fffffff);
-	_loc7_ = (int32_t)(AS3_NN(As3List *, _loc6_)->length);
+	_loc7_ = (int32_t)(List_length(AS3_NN(As3List *, _loc6_)));
 	_loc8_ = 0;
 	while (_loc8_ < _loc7_) {
 		_t1 = _loc6_, _t2 = _loc8_, _t3 = StringUtil_trim(any_coerce_str(List_get(_loc6_, _loc8_))), List_set(_t1, _t2, any_str(_t3));
@@ -596,7 +596,7 @@ void ResourceManagerImpl_supportNonFrameworkApps(ResourceManagerImpl *self)
 		return;
 	}
 	self->initializedForNonFrameworkApp = true;
-	if ((int64_t)(AS3_NN(As3List *, ResourceManagerImpl_getLocales((ResourceManagerImpl *)self))->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, ResourceManagerImpl_getLocales((ResourceManagerImpl *)self)))) > (int64_t)0) {
 		return;
 	}
 	_loc1_ = ApplicationDomain_get_currentDomain();

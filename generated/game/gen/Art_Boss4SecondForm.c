@@ -154,6 +154,7 @@ static const As3GcRef Art_Boss4SecondForm_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss4SecondForm, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss4SecondForm, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Boss4SecondForm, _clipBd), 0},
+	{(uint16_t)offsetof(Art_Boss4SecondForm, _filterBd), 0},
 	{(uint16_t)offsetof(Art_Boss4SecondForm, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Boss4SecondForm, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss4SecondForm, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_Boss4SecondForm_class = {
 	"Art_Boss4SecondForm", &BitmapAsset_class, (void *(*)(void))Art_Boss4SecondForm_new,
 	.gvt = &Art_Boss4SecondForm_gvt,
 	.gcRefs = Art_Boss4SecondForm_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_Boss4SecondForm *Art_Boss4SecondForm_new(void)

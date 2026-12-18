@@ -17,7 +17,6 @@ static As3DynSite _dx13; /* a dynamic access's site */
 static As3DynSite _dx14; /* a dynamic access's site */
 static As3DynSite _dx15; /* a dynamic access's site */
 static As3DynSite _dx16; /* a dynamic access's site */
-static As3DynSite _dx17; /* a dynamic access's site */
 
 static Number SystemManager__DisplayObject_get_x(void *self);
 static Number SystemManager__DisplayObject_get_y(void *self);
@@ -252,6 +251,7 @@ static const As3GcRef SystemManager_gcRefs[] = {
 	{(uint16_t)offsetof(SystemManager, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SystemManager, scale9Grid), 0},
 	{(uint16_t)offsetof(SystemManager, _clipBd), 0},
+	{(uint16_t)offsetof(SystemManager, _filterBd), 0},
 	{(uint16_t)offsetof(SystemManager, _cacheBd), 0},
 	{(uint16_t)offsetof(SystemManager, _ct), 0},
 	{(uint16_t)offsetof(SystemManager, focusRect), 1},
@@ -291,7 +291,7 @@ const As3Class SystemManager_class = {
 	"SystemManager", &MovieClip_class, (void *(*)(void))SystemManager_new,
 	.gvt = &SystemManager_gvt,
 	.gcRefs = SystemManager_gcRefs,
-	.gcRefCount = 49,
+	.gcRefCount = 50,
 };
 
 SystemManager *SystemManager_new(void)
@@ -336,7 +336,7 @@ void SystemManager_ctor(SystemManager *self)
 		AS3_STORE_WB(const char *, AS3_NN(Stage *, V_DisplayObject_get_stage(self))->scaleMode, StageScaleMode_NO_SCALE);
 		AS3_STORE_WB(const char *, AS3_NN(Stage *, V_DisplayObject_get_stage(self))->align, StageAlign_TOP_LEFT);
 	}
-	if (((int64_t)(AS3_NN(As3List *, (*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)))->length) > (int64_t)0) && !(V_DisplayObject_get_stage(self) != NULL)) {
+	if (((int64_t)(List_length(AS3_NN(As3List *, (*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers))))) > (int64_t)0) && !(V_DisplayObject_get_stage(self) != NULL)) {
 		self->topLevel = false;
 	}
 	if (!(V_DisplayObject_get_stage(self) != NULL)) {
@@ -1340,7 +1340,7 @@ void SystemManager_initialize(SystemManager *self)
 		self->_width = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width;
 		self->_height = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->height;
 	}
-	_t1 = self, AS3_STORE_FIELD(Preloader *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->preloader, Preloader_new());
+	_t1 = self, AS3_STORE_FIELD(mx_preloaders_Preloader *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->preloader, mx_preloaders_Preloader_new());
 	V_EventDispatcher_addEventListener(self->preloader, FlexEvent_PRELOADER_DOC_FRAME_READY, any_fn(self, (void *)SystemManager_preloader_preloaderDocFrameReadyHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->preloader, Event_COMPLETE, any_fn(self, (void *)SystemManager_preloader_completeHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->preloader, FlexEvent_PRELOADER_DONE, any_fn(self, (void *)SystemManager_preloader_preloaderDoneHandler), false, 0, false);
@@ -1357,10 +1357,10 @@ void SystemManager_initialize(SystemManager *self)
 	}
 	_loc4_ = ((_t5 = dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("preloader"))), _t5.tag == ANY_T_CLASS ? any_to_classref(_t5) : NULL);
 	_loc5_ = List_new();
-	if ((_loc2_ != NULL) && ((int64_t)(AS3_NN(As3List *, _loc2_)->length) > (int64_t)0)) {
+	if ((_loc2_ != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) > (int64_t)0)) {
 		_loc11_ = ((LoaderUtil_inited ? (void)0 : LoaderUtil_static_init()), LoaderUtil_normalizeURL(DisplayObject_get_loaderInfo((DisplayObject *)self)));
 		_loc12_ = any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, "mx.core::CrossDomainRSLItem"));
-		_loc6_ = (int32_t)(AS3_NN(As3List *, _loc2_)->length);
+		_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc2_)));
 		_loc7_ = 0;
 		while (_loc7_ < _loc6_) {
 			_loc13_ = as3_newv(_loc12_, 7, (Any[]){dyn_index_in(&SystemManager_class, List_get(_loc2_, _loc7_), any_str("rsls")), dyn_index_in(&SystemManager_class, List_get(_loc2_, _loc7_), any_str("policyFiles")), dyn_index_in(&SystemManager_class, List_get(_loc2_, _loc7_), any_str("digests")), dyn_index_in(&SystemManager_class, List_get(_loc2_, _loc7_), any_str("types")), dyn_index_in(&SystemManager_class, List_get(_loc2_, _loc7_), any_str("isSigned")), any_str(_loc11_), any_obj(self)});
@@ -1368,11 +1368,11 @@ void SystemManager_initialize(SystemManager *self)
 			_loc7_++;
 		}
 	}
-	if ((_loc1_ != NULL) && ((int64_t)(AS3_NN(As3List *, _loc1_)->length) > (int64_t)0)) {
+	if ((_loc1_ != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, _loc1_))) > (int64_t)0)) {
 		if (_loc11_ == NULL) {
 			_loc11_ = ((LoaderUtil_inited ? (void)0 : LoaderUtil_static_init()), LoaderUtil_normalizeURL(DisplayObject_get_loaderInfo((DisplayObject *)self)));
 		}
-		_loc6_ = (int32_t)(AS3_NN(As3List *, _loc1_)->length);
+		_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc1_)));
 		_loc7_ = 0;
 		while (_loc7_ < _loc6_) {
 			_loc14_ = RSLItem_new(any_coerce_str(dyn_get_site(&_dx9, &SystemManager_class, List_get(_loc1_, _loc7_), "url")), _loc11_, (void *)self);
@@ -1383,7 +1383,7 @@ void SystemManager_initialize(SystemManager *self)
 	_loc8_ = any_coerce_str(dyn_index_in(&SystemManager_class, AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->parameters, any_str("resourceModuleURLs")));
 	_loc9_ = (as3_str_truthy(_loc8_) ? as3_str_split(AS3_NN(const char *, _loc8_), ",", 0x7fffffff) : NULL);
 	_loc10_ = AS3_ANY_TO(ApplicationDomain *, ((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : any_obj(AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain))), &ApplicationDomain_class);
-	dyn_callv_site(&_dx10, &SystemManager_class, any_obj(self->preloader), "initialize", 13, (Any[]){any_bool(_loc3_), any_classref(_loc4_), any_num(SystemManager_get_preloaderBackgroundColor(self)), any_num(SystemManager_get_preloaderBackgroundAlpha(self)), SystemManager_get_preloaderBackgroundImage(self), any_str(SystemManager_get_preloaderBackgroundSize(self)), any_num((self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width)), any_num((self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageHeight : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->height)), any_obj(NULL), any_obj(NULL), any_obj(_loc5_), any_obj(_loc9_), any_obj(_loc10_)});
+	mx_preloaders_Preloader_initialize((mx_preloaders_Preloader *)self->preloader, _loc3_, _loc4_, SystemManager_get_preloaderBackgroundColor(self), SystemManager_get_preloaderBackgroundAlpha(self), SystemManager_get_preloaderBackgroundImage(self), SystemManager_get_preloaderBackgroundSize(self), (self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width), (self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageHeight : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->height), NULL, NULL, _loc5_, _loc9_, _loc10_);
 }
 
 DisplayObject *SystemManager_rawChildren_addChild(SystemManager *self, DisplayObject *param1)
@@ -1573,7 +1573,7 @@ bool SystemManager_isFontFaceEmbedded(SystemManager *self, TextFormat *param1)
 	_loc3_ = any_to_bool(AS3_NN(TextFormat *, param1)->bold);
 	_loc4_ = any_to_bool(AS3_NN(TextFormat *, param1)->italic);
 	_loc5_ = ((Font_inited ? (void)0 : Font_static_init()), Font_enumerateFonts(false));
-	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc5_)->length);
+	_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc5_)));
 	_loc7_ = 0;
 	while (_loc7_ < _loc6_) {
 		_loc9_ = ((Font *)any_cast(List_get(_loc5_, _loc7_), &Font_class));
@@ -1596,7 +1596,7 @@ bool SystemManager_isFontFaceEmbedded(SystemManager *self, TextFormat *param1)
 		return false;
 	}
 	_loc8_ = dyn_index_in(&SystemManager_class, SystemManager_get_embeddedFontList(self), any_str(_loc2_));
-	return !((((_loc3_ && !(dyn_bool_site(&_dx11, &SystemManager_class, _loc8_, "bold"))) || (_loc4_ && !(dyn_bool_site(&_dx12, &SystemManager_class, _loc8_, "italic")))) || ((!_loc3_ && !_loc4_) && !(dyn_bool_site(&_dx13, &SystemManager_class, _loc8_, "regular")))));
+	return !((((_loc3_ && !(dyn_bool_site(&_dx10, &SystemManager_class, _loc8_, "bold"))) || (_loc4_ && !(dyn_bool_site(&_dx11, &SystemManager_class, _loc8_, "italic")))) || ((!_loc3_ && !_loc4_) && !(dyn_bool_site(&_dx12, &SystemManager_class, _loc8_, "regular")))));
 	return false;
 }
 
@@ -1726,7 +1726,7 @@ void SystemManager_preloader_preloaderDoneHandler(SystemManager *self, Event *pa
 	V_EventDispatcher_removeEventListener(self->preloader, FlexEvent_PRELOADER_DONE, any_fn(self, (void *)SystemManager_preloader_preloaderDoneHandler), false);
 	V_EventDispatcher_removeEventListener(self->preloader, RSLEvent_RSL_COMPLETE, any_fn(self, (void *)SystemManager_preloader_rslCompleteHandler), false);
 	SystemChildrenList_removeChild((SystemChildrenList *)self->_popUpChildren, (DisplayObject *)self->preloader);
-	AS3_STORE_FIELD(Preloader *, self, self->preloader, NULL);
+	AS3_STORE_FIELD(mx_preloaders_Preloader *, self, self->preloader, NULL);
 	_t1 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(SystemManager *, _t1), AS3_NN(SystemManager *, _t1)->mouseCatcher, (Sprite *)FlexSprite_new());
 	AS3_STORE_WB(const char *, AS3_NN(Sprite *, self->mouseCatcher)->name, "mouseCatcher");
 	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(+(SystemManager_get_noTopMostIndex(self))) + 1)));
@@ -1785,7 +1785,7 @@ void SystemManager_kickOff(SystemManager *self)
 		return;
 	}
 	if (!(SystemManager_isTopLevel((SystemManager *)self))) {
-		dyn_callv_site(&_dx14, &SystemManager_class, List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0), "dispatchEvent", 1, (Any[]){any_obj(FocusEvent_new(FlexEvent_NEW_CHILD_APPLICATION, false, false, any_obj(self), false, 0))});
+		dyn_callv_site(&_dx13, &SystemManager_class, List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0), "dispatchEvent", 1, (Any[]){any_obj(FocusEvent_new(FlexEvent_NEW_CHILD_APPLICATION, false, false, any_obj(self), false, 0))});
 	}
 	(Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_registerClass("mx.core::IEmbeddedFontRegistry", any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, "mx.core::EmbeddedFontRegistry")));
 	(Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_registerClass("mx.styles::IStyleManager", any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, "mx.styles::StyleManagerImpl")));
@@ -1808,8 +1808,8 @@ void SystemManager_kickOff(SystemManager *self)
 	(Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_registerClass("mx.managers::IDragManager", _loc1_);
 	(Singleton_inited ? (void)0 : Singleton_static_init()), Singleton_registerClass("mx.core::ITextFieldFactory", any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, "mx.core::TextFieldFactory")));
 	_loc4_ = ((As3List *)any_to_obj(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("mixins"))));
-	if (((_loc4_ != NULL)) && ((int64_t)(AS3_NN(As3List *, _loc4_)->length) > (int64_t)0)) {
-		_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+	if (((_loc4_ != NULL)) && ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) > (int64_t)0)) {
+		_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 		_loc6_ = 0;
 		while (_loc6_ < _loc5_) {
 			_loc7_ = any_to_classref(SystemManager_getDefinitionByName((SystemManager *)self, any_coerce_str(List_get(_loc4_, _loc6_))));
@@ -1851,7 +1851,7 @@ void SystemManager_keyDownHandler(SystemManager *self, KeyboardEvent *param1)
 		case 8:
 			Event_stopImmediatePropagation((Event *)param1);
 			_loc2_ = KeyboardEvent_new(AS3_NN(KeyboardEvent *, param1)->type, AS3_NN(KeyboardEvent *, param1)->bubbles, true, AS3_NN(KeyboardEvent *, param1)->charCode, AS3_NN(KeyboardEvent *, param1)->keyCode, AS3_NN(KeyboardEvent *, param1)->keyLocation, AS3_NN(KeyboardEvent *, param1)->ctrlKey, AS3_NN(KeyboardEvent *, param1)->altKey, AS3_NN(KeyboardEvent *, param1)->shiftKey);
-			dyn_callv_site(&_dx15, &SystemManager_class, AS3_NN(KeyboardEvent *, param1)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
+			dyn_callv_site(&_dx14, &SystemManager_class, AS3_NN(KeyboardEvent *, param1)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
 			;
 		}
 	}
@@ -1865,7 +1865,7 @@ void SystemManager_mouseWheelHandler(SystemManager *self, MouseEvent *param1)
 	if (!(AS3_NN(MouseEvent *, param1)->cancelable)) {
 		Event_stopImmediatePropagation((Event *)param1);
 		_loc2_ = MouseEvent_new(AS3_NN(MouseEvent *, param1)->type, AS3_NN(MouseEvent *, param1)->bubbles, true, AS3_NN(MouseEvent *, param1)->localX, AS3_NN(MouseEvent *, param1)->localY, AS3_NN(MouseEvent *, param1)->relatedObject, AS3_NN(MouseEvent *, param1)->ctrlKey, AS3_NN(MouseEvent *, param1)->altKey, AS3_NN(MouseEvent *, param1)->shiftKey, AS3_NN(MouseEvent *, param1)->buttonDown, AS3_NN(MouseEvent *, param1)->delta);
-		dyn_callv_site(&_dx16, &SystemManager_class, AS3_NN(MouseEvent *, param1)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
+		dyn_callv_site(&_dx15, &SystemManager_class, AS3_NN(MouseEvent *, param1)->target, "dispatchEvent", 1, (Any[]){any_obj(_loc2_)});
 	}
 }
 
@@ -2354,7 +2354,7 @@ void SystemManager_deployMouseShields(SystemManager *self, bool param1)
 	_loc2_ = NULL;
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "deployMouseShields")) {
 		_loc2_ = DynamicEvent_new("deployMouseShields", false, false);
-		dyn_set_site(&_dx17, &SystemManager_class, any_obj(_loc2_), "deploy", any_bool(param1));
+		dyn_set_site(&_dx16, &SystemManager_class, any_obj(_loc2_), "deploy", any_bool(param1));
 		V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_);
 	}
 }

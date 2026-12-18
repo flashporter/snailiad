@@ -154,6 +154,7 @@ static const As3GcRef Art_IntroSpiral_gcRefs[] = {
 	{(uint16_t)offsetof(Art_IntroSpiral, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_IntroSpiral, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_IntroSpiral, _clipBd), 0},
+	{(uint16_t)offsetof(Art_IntroSpiral, _filterBd), 0},
 	{(uint16_t)offsetof(Art_IntroSpiral, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_IntroSpiral, _ct), 0},
 	{(uint16_t)offsetof(Art_IntroSpiral, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_IntroSpiral_class = {
 	"Art_IntroSpiral", &BitmapAsset_class, (void *(*)(void))Art_IntroSpiral_new,
 	.gvt = &Art_IntroSpiral_gvt,
 	.gcRefs = Art_IntroSpiral_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_IntroSpiral *Art_IntroSpiral_new(void)

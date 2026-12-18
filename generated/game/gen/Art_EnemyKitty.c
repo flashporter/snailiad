@@ -154,6 +154,7 @@ static const As3GcRef Art_EnemyKitty_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyKitty, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyKitty, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyKitty, _clipBd), 0},
+	{(uint16_t)offsetof(Art_EnemyKitty, _filterBd), 0},
 	{(uint16_t)offsetof(Art_EnemyKitty, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyKitty, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyKitty, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_EnemyKitty_class = {
 	"Art_EnemyKitty", &BitmapAsset_class, (void *(*)(void))Art_EnemyKitty_new,
 	.gvt = &Art_EnemyKitty_gvt,
 	.gcRefs = Art_EnemyKitty_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_EnemyKitty *Art_EnemyKitty_new(void)

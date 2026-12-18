@@ -1,6 +1,16 @@
 /* mx/utils/DescribeTypeCacheRecord.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const GameVT DescribeTypeCacheRecord_gvt = {
+	.Proxy_getProperty = (void *)DescribeTypeCacheRecord_getProperty,
+	.Proxy_setProperty = (void *)Proxy_setProperty,
+	.Proxy_callProperty = (void *)Proxy_callProperty,
+	.Proxy_hasProperty = (void *)DescribeTypeCacheRecord_hasProperty,
+	.Proxy_deleteProperty = (void *)Proxy_deleteProperty,
+	.Proxy_nextNameIndex = (void *)Proxy_nextNameIndex,
+	.Proxy_nextName = (void *)Proxy_nextName,
+	.Proxy_nextValue = (void *)Proxy_nextValue,
+};
 static const As3GcRef DescribeTypeCacheRecord_gcRefs[] = {
 	{(uint16_t)offsetof(DescribeTypeCacheRecord, _dyn), 0},
 	{(uint16_t)offsetof(DescribeTypeCacheRecord, cache), 1},
@@ -8,7 +18,8 @@ static const As3GcRef DescribeTypeCacheRecord_gcRefs[] = {
 	{(uint16_t)offsetof(DescribeTypeCacheRecord, typeName), 0},
 };
 const As3Class DescribeTypeCacheRecord_class = {
-	"DescribeTypeCacheRecord", NULL, (void *(*)(void))DescribeTypeCacheRecord_new,
+	"DescribeTypeCacheRecord", &Proxy_class, (void *(*)(void))DescribeTypeCacheRecord_new,
+	.gvt = &DescribeTypeCacheRecord_gvt,
 	.gcRefs = DescribeTypeCacheRecord_gcRefs,
 	.gcRefCount = 4,
 };
@@ -17,6 +28,7 @@ DescribeTypeCacheRecord *DescribeTypeCacheRecord_new(void)
 {
 	DescribeTypeCacheRecord *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DescribeTypeCacheRecord_class;
+	Proxy_fields((Proxy *)self);
 	DescribeTypeCacheRecord_ctor(self);
 	return self;
 }
@@ -24,7 +36,7 @@ DescribeTypeCacheRecord *DescribeTypeCacheRecord_new(void)
 void DescribeTypeCacheRecord_ctor(DescribeTypeCacheRecord *self)
 {
 	AS3_STORE_WB_ANY(self->cache, any_obj(Dict_new()));
-	/* super() */ (void)0;
+	SUPER(Proxy_ctor((Proxy *)self));
 }
 
 Any DescribeTypeCacheRecord_getProperty(DescribeTypeCacheRecord *self, Any param1)

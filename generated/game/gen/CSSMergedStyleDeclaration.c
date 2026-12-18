@@ -97,10 +97,10 @@ void CSSMergedStyleDeclaration_ctor(CSSMergedStyleDeclaration *self, CSSStyleDec
 	if ((param1 != NULL) && (AS3_NN(CSSStyleDeclaration *, param1)->effects != NULL)) {
 		AS3_STORE_FIELD(As3List *, self, self->effects, List_new());
 		_loc8_ = AS3_NN(CSSStyleDeclaration *, param1)->effects;
-		_loc7_ = AS3_NN(As3List *, _loc8_)->length;
+		_loc7_ = List_length(AS3_NN(As3List *, _loc8_));
 		_loc6_ = 0;
 		while (_loc6_ < _loc7_) {
-			List_set(self->effects, (int32_t)(_loc6_), List_get(_loc8_, (int32_t)(_loc6_)));
+			List_setU(self->effects, _loc6_, List_getU(_loc8_, _loc6_));
 			_loc6_++;
 		}
 	}
@@ -109,12 +109,12 @@ void CSSMergedStyleDeclaration_ctor(CSSMergedStyleDeclaration *self, CSSStyleDec
 			AS3_STORE_FIELD(As3List *, self, self->effects, List_new());
 		}
 		_loc8_ = AS3_NN(CSSStyleDeclaration *, param2)->effects;
-		_loc7_ = AS3_NN(As3List *, _loc8_)->length;
+		_loc7_ = List_length(AS3_NN(As3List *, _loc8_));
 		_loc6_ = 0;
 		while (_loc6_ < _loc7_) {
-			List_set(self->effects, (int32_t)(_loc6_), List_get(_loc8_, (int32_t)(_loc6_)));
-			if (List_indexOf(AS3_NN(As3List *, self->effects), List_get(_loc8_, (int32_t)(_loc6_))) == (-1)) {
-				List_set(self->effects, (int32_t)(_loc6_), List_get(_loc8_, (int32_t)(_loc6_)));
+			List_setU(self->effects, _loc6_, List_getU(_loc8_, _loc6_));
+			if (List_indexOf(AS3_NN(As3List *, self->effects), List_getU(_loc8_, _loc6_)) == (-1)) {
+				List_setU(self->effects, _loc6_, List_getU(_loc8_, _loc6_));
 			}
 			_loc6_++;
 		}

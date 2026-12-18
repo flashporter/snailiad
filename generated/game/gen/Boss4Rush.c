@@ -262,7 +262,7 @@ void Boss4Rush_ctor(Boss4Rush *self, int32_t param1, int32_t param2)
 	self->_originX = param1;
 	self->_originY = param2;
 	_t1 = self, (_t3 = (_t2 = Player_getMaxHp((Player *)PlayState_player), ((int64_t)_t2 + (Player_getPercentComplete((Player *)PlayState_player)))), AS3_NN(Boss4Rush *, _t1)->_decisionTableIndex = AS3_INT(_t3), _t3);
-	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4Rush_DECISION_TABLE)->length));
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, List_length(AS3_NN(As3List *, Boss4Rush_DECISION_TABLE))));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4Rush_)), true, true, AS3_UINT(Boss4Rush_IMG_WIDTH), AS3_UINT(Boss4Rush_IMG_HEIGHT), false);
 	_loc3_ = 0;
 	while (_loc3_ < 2) {
@@ -308,7 +308,7 @@ void Boss4Rush_setMode(Boss4Rush *self, int32_t param1, bool param2)
 	self->_isAttacking = false;
 	self->_actionTimeout = self->ACTION_TIMEOUT;
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, self->_shadowBall)->length)) {
+	while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, self->_shadowBall)))) {
 		dyn_set_site(&_dx1, &Boss4Rush_class, List_get(self->_shadowBall, _loc3_), "visible", any_bool(false));
 		_loc3_++;
 	}
@@ -513,7 +513,7 @@ void Boss4Rush_updateAiTeleport(Boss4Rush *self)
 		self->visible = false;
 		V_FlxObject_set_solid((FlxSprite *)self, false);
 		_loc4_ = 0;
-		while ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->_shadowBall)->length)) {
+		while ((int64_t)_loc4_ < (int64_t)(List_length(AS3_NN(As3List *, self->_shadowBall)))) {
 			dyn_set_site(&_dx2, &Boss4Rush_class, List_get(self->_shadowBall, _loc4_), "x", any_num(self->_teleStartX));
 			dyn_set_site(&_dx3, &Boss4Rush_class, List_get(self->_shadowBall, _loc4_), "y", any_num(self->_teleStartY));
 			dyn_set_site(&_dx4, &Boss4Rush_class, List_get(self->_shadowBall, _loc4_), "visible", any_bool(true));
@@ -532,9 +532,9 @@ void Boss4Rush_updateAiTeleport(Boss4Rush *self)
 		_loc3_ = (_t4 = (Math_PI * 2), (_t4 * Boss4Rush_normalizedSigmoid((Boss4Rush *)self, (((1 - ((Number)self->_modeElapsed / Boss4Rush_TELEPORT_TIME))) * 2))));
 	}
 	_loc4_ = 0;
-	while ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->_shadowBall)->length)) {
-		_t5 = List_get(self->_shadowBall, _loc4_), dyn_set_site(&_dx5, &Boss4Rush_class, _t5, "x", any_num((_t6 = ((self->_teleStartX * ((1 - _loc1_))) + (self->_teleEndX * _loc1_)), (_t6 + (cos((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
-		_t7 = List_get(self->_shadowBall, _loc4_), dyn_set_site(&_dx6, &Boss4Rush_class, _t7, "y", any_num((_t8 = ((self->_teleStartY * ((1 - _loc1_))) + (self->_teleEndY * _loc1_)), (_t8 - (sin((_loc3_ + (((Number)(Math_PI * 2) / (AS3_NN(As3List *, self->_shadowBall)->length)) * _loc4_))) * _loc2_)))));
+	while ((int64_t)_loc4_ < (int64_t)(List_length(AS3_NN(As3List *, self->_shadowBall)))) {
+		_t5 = List_get(self->_shadowBall, _loc4_), dyn_set_site(&_dx5, &Boss4Rush_class, _t5, "x", any_num((_t6 = ((self->_teleStartX * ((1 - _loc1_))) + (self->_teleEndX * _loc1_)), (_t6 + (cos((_loc3_ + (((Number)(Math_PI * 2) / (List_length(AS3_NN(As3List *, self->_shadowBall)))) * _loc4_))) * _loc2_)))));
+		_t7 = List_get(self->_shadowBall, _loc4_), dyn_set_site(&_dx6, &Boss4Rush_class, _t7, "y", any_num((_t8 = ((self->_teleStartY * ((1 - _loc1_))) + (self->_teleEndY * _loc1_)), (_t8 - (sin((_loc3_ + (((Number)(Math_PI * 2) / (List_length(AS3_NN(As3List *, self->_shadowBall)))) * _loc4_))) * _loc2_)))));
 		_loc4_++;
 	}
 	AS3_NN(FlxPoint *, self->velocity)->x = 0;
@@ -761,7 +761,7 @@ Number Boss4Rush_getDecision(Boss4Rush *self)
 {
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
-	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4Rush_DECISION_TABLE)->length));
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, List_length(AS3_NN(As3List *, Boss4Rush_DECISION_TABLE))));
 	return any_to_num(List_get(Boss4Rush_DECISION_TABLE, self->_decisionTableIndex));
 	return NAN;
 }

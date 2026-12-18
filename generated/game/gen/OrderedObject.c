@@ -3,13 +3,24 @@
 
 static As3DynSite _dx1; /* a dynamic access's site */
 
+static const GameVT OrderedObject_gvt = {
+	.Proxy_getProperty = (void *)OrderedObject_getProperty,
+	.Proxy_setProperty = (void *)OrderedObject_setProperty,
+	.Proxy_callProperty = (void *)OrderedObject_callProperty,
+	.Proxy_hasProperty = (void *)OrderedObject_hasProperty,
+	.Proxy_deleteProperty = (void *)OrderedObject_deleteProperty,
+	.Proxy_nextNameIndex = (void *)OrderedObject_nextNameIndex,
+	.Proxy_nextName = (void *)OrderedObject_nextName,
+	.Proxy_nextValue = (void *)OrderedObject_nextValue,
+};
 static const As3GcRef OrderedObject_gcRefs[] = {
 	{(uint16_t)offsetof(OrderedObject, _dyn), 0},
 	{(uint16_t)offsetof(OrderedObject, propertyList), 0},
 	{(uint16_t)offsetof(OrderedObject, _item), 1},
 };
 const As3Class OrderedObject_class = {
-	"OrderedObject", NULL, NULL,
+	"OrderedObject", &Proxy_class, NULL,
+	.gvt = &OrderedObject_gvt,
 	.gcRefs = OrderedObject_gcRefs,
 	.gcRefCount = 3,
 };
@@ -18,6 +29,7 @@ OrderedObject *OrderedObject_new(Any param1)
 {
 	OrderedObject *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &OrderedObject_class;
+	Proxy_fields((Proxy *)self);
 	AS3_STORE_WB_ANY(self->_item, ANY_NULL);
 	OrderedObject_ctor(self, param1);
 	return self;
@@ -25,7 +37,7 @@ OrderedObject *OrderedObject_new(Any param1)
 
 void OrderedObject_ctor(OrderedObject *self, Any param1)
 {
-	/* super() */ (void)0;
+	SUPER(Proxy_ctor((Proxy *)self));
 	if (!(any_to_bool(param1))) {
 		param1 = any_obj(Dict_new());
 	}
@@ -36,14 +48,14 @@ void OrderedObject_ctor(OrderedObject *self, Any param1)
 Any OrderedObject_getObjectProperty(OrderedObject *self, Any param1)
 {
 	AS3_SELF(self);
-	return OrderedObject_getProperty((OrderedObject *)self, param1);
+	return V_Proxy_getProperty(self, param1);
 	return ANY_UNDEF;
 }
 
 void OrderedObject_setObjectProperty(OrderedObject *self, Any param1, Any param2)
 {
 	AS3_SELF(self);
-	OrderedObject_setProperty((OrderedObject *)self, param1, param2);
+	V_Proxy_setProperty(self, param1, param2);
 }
 
 Any OrderedObject_getProperty(OrderedObject *self, Any param1)
@@ -73,7 +85,7 @@ bool OrderedObject_deleteProperty(OrderedObject *self, Any param1)
 	_loc3_ = dyn_delete(self->_item, param1);
 	_loc4_ = (-1);
 	_loc5_ = 0;
-	while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, self->propertyList)->length)) {
+	while ((int64_t)_loc5_ < (int64_t)(List_length(AS3_NN(As3List *, self->propertyList)))) {
 		if (any_eq(List_get(self->propertyList, _loc5_), param1)) {
 			_loc4_ = _loc5_;
 			break;
@@ -97,14 +109,14 @@ bool OrderedObject_hasProperty(OrderedObject *self, Any param1)
 const char *OrderedObject_nextName(OrderedObject *self, int32_t param1)
 {
 	AS3_SELF(self);
-	return any_coerce_str(List_get(self->propertyList, (int32_t)(uint32_t)(((int64_t)param1 - 1))));
+	return any_coerce_str(List_getN(self->propertyList, (Number)(((int64_t)param1 - 1))));
 	return NULL;
 }
 
 int32_t OrderedObject_nextNameIndex(OrderedObject *self, int32_t param1)
 {
 	AS3_SELF(self);
-	if ((int64_t)param1 < (int64_t)(AS3_NN(As3List *, self->propertyList)->length)) {
+	if ((int64_t)param1 < (int64_t)(List_length(AS3_NN(As3List *, self->propertyList)))) {
 		return (int32_t)(uint32_t)(((int64_t)param1 + 1));
 	}
 	return 0;
@@ -114,7 +126,7 @@ int32_t OrderedObject_nextNameIndex(OrderedObject *self, int32_t param1)
 Any OrderedObject_nextValue(OrderedObject *self, int32_t param1)
 {
 	AS3_SELF(self);
-	return dyn_index_in(&OrderedObject_class, self->_item, List_get(self->propertyList, (int32_t)(uint32_t)(((int64_t)param1 - 1))));
+	return dyn_index_in(&OrderedObject_class, self->_item, List_getN(self->propertyList, (Number)(((int64_t)param1 - 1))));
 	return ANY_UNDEF;
 }
 
@@ -128,7 +140,7 @@ void OrderedObject_setProperty(OrderedObject *self, Any param1, Any param2)
 	if (!any_strict_eq(_loc3_, param2)) {
 		dyn_index_set_in(&OrderedObject_class, self->_item, param1, param2);
 		_loc4_ = 0;
-		while ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->propertyList)->length)) {
+		while ((int64_t)_loc4_ < (int64_t)(List_length(AS3_NN(As3List *, self->propertyList)))) {
 			if (any_eq(List_get(self->propertyList, _loc4_), param1)) {
 				return;
 			}

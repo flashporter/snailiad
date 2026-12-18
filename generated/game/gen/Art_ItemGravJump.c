@@ -154,6 +154,7 @@ static const As3GcRef Art_ItemGravJump_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemGravJump, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemGravJump, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ItemGravJump, _clipBd), 0},
+	{(uint16_t)offsetof(Art_ItemGravJump, _filterBd), 0},
 	{(uint16_t)offsetof(Art_ItemGravJump, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_ItemGravJump, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemGravJump, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_ItemGravJump_class = {
 	"Art_ItemGravJump", &BitmapAsset_class, (void *(*)(void))Art_ItemGravJump_new,
 	.gvt = &Art_ItemGravJump_gvt,
 	.gcRefs = Art_ItemGravJump_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_ItemGravJump *Art_ItemGravJump_new(void)

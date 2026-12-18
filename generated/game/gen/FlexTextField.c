@@ -97,6 +97,7 @@ static const As3GcRef FlexTextField_gcRefs[] = {
 	{(uint16_t)offsetof(FlexTextField, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlexTextField, scale9Grid), 0},
 	{(uint16_t)offsetof(FlexTextField, _clipBd), 0},
+	{(uint16_t)offsetof(FlexTextField, _filterBd), 0},
 	{(uint16_t)offsetof(FlexTextField, _cacheBd), 0},
 	{(uint16_t)offsetof(FlexTextField, _ct), 0},
 	{(uint16_t)offsetof(FlexTextField, focusRect), 1},
@@ -111,6 +112,7 @@ static const As3GcRef FlexTextField_gcRefs[] = {
 	{(uint16_t)offsetof(FlexTextField, _default), 0},
 	{(uint16_t)offsetof(FlexTextField, _autoSize), 0},
 	{(uint16_t)offsetof(FlexTextField, _lines), 0},
+	{(uint16_t)offsetof(FlexTextField, _runs), 0},
 	{(uint16_t)offsetof(FlexTextField, _wasLines), 0},
 	{(uint16_t)offsetof(FlexTextField, _was), 0},
 	{(uint16_t)offsetof(FlexTextField, _wasBox), 0},
@@ -119,7 +121,7 @@ const As3Class FlexTextField_class = {
 	"FlexTextField", &TextField_class, (void *(*)(void))FlexTextField_new,
 	.gvt = &FlexTextField_gvt,
 	.gcRefs = FlexTextField_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 33,
 };
 
 FlexTextField *FlexTextField_new(void)

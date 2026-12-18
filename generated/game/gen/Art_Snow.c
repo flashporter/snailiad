@@ -154,6 +154,7 @@ static const As3GcRef Art_Snow_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Snow, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Snow, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Snow, _clipBd), 0},
+	{(uint16_t)offsetof(Art_Snow, _filterBd), 0},
 	{(uint16_t)offsetof(Art_Snow, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Snow, _ct), 0},
 	{(uint16_t)offsetof(Art_Snow, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_Snow_class = {
 	"Art_Snow", &BitmapAsset_class, (void *(*)(void))Art_Snow_new,
 	.gvt = &Art_Snow_gvt,
 	.gcRefs = Art_Snow_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_Snow *Art_Snow_new(void)

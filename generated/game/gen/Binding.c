@@ -90,10 +90,10 @@ void Binding_defaultDestFunc(Binding *self, Any param1)
 	if (as3_streq(any_to_str(List_get(_loc2_, 0)), "this")) {
 		_loc4_++;
 	}
-	while ((int64_t)_loc4_ < (int64_t)((int64_t)(AS3_NN(As3List *, _loc2_)->length) - 1)) {
-		_loc3_ = (_t1 = _loc3_, _t4 = (_t2 = _loc2_, _t3 = _loc4_++, List_get(_t2, (int32_t)(_t3))), dyn_index_in(&Binding_class, _t1, _t4));
+	while ((int64_t)_loc4_ < (int64_t)((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) - 1)) {
+		_loc3_ = (_t1 = _loc3_, _t4 = (_t2 = _loc2_, _t3 = _loc4_++, List_getU(_t2, _t3)), dyn_index_in(&Binding_class, _t1, _t4));
 	}
-	dyn_index_set_in(&Binding_class, _loc3_, List_get(_loc2_, (int32_t)(_loc4_)), param1);
+	dyn_index_set_in(&Binding_class, _loc3_, List_getU(_loc2_, _loc4_), param1);
 }
 
 Any Binding_defaultSrcFunc(Binding *self)

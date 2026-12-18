@@ -28,12 +28,12 @@ void QName_ctor(QName *self, As3List *args)
 	Any b = ANY_UNDEF;
 	Any n = ANY_UNDEF;
 	QName *q = NULL;
-	a = (((int64_t)(AS3_NN(As3List *, args)->length) > (int64_t)0) ? List_get(args, 0) : ANY_UNDEF);
-	b = (((int64_t)(AS3_NN(As3List *, args)->length) > (int64_t)1) ? List_get(args, 1) : ANY_UNDEF);
-	if (((int64_t)(AS3_NN(As3List *, args)->length) < (int64_t)2) || any_strict_eq(a, ANY_UNDEF)) {
+	a = (((int64_t)(List_length(AS3_NN(As3List *, args))) > (int64_t)0) ? List_get(args, 0) : ANY_UNDEF);
+	b = (((int64_t)(List_length(AS3_NN(As3List *, args))) > (int64_t)1) ? List_get(args, 1) : ANY_UNDEF);
+	if (((int64_t)(List_length(AS3_NN(As3List *, args))) < (int64_t)2) || any_strict_eq(a, ANY_UNDEF)) {
 		/* the name alone, or with an undefined URI (avmplus QNameClass::construct: "ns undefined same as */
 		/* unspecified"): a QName is copied, undefined is "", null is "null", "*" is any name in any namespace */
-		n = (((int64_t)(AS3_NN(As3List *, args)->length) < (int64_t)2) ? a : b);
+		n = (((int64_t)(List_length(AS3_NN(As3List *, args))) < (int64_t)2) ? a : b);
 		q = AS3_AS(any_to_inst(n), QName);
 		AS3_STORE_FIELD(const char *, self, self->localName, ((q != NULL) ? AS3_NN(QName *, q)->localName : (any_strict_eq(n, ANY_UNDEF) ? "" : any_String(n))));
 		AS3_STORE_FIELD(const char *, self, self->uri, ((q != NULL) ? AS3_NN(QName *, q)->uri : (as3_streq(self->localName, "*") ? NULL : "")));

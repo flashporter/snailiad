@@ -190,7 +190,7 @@ void Boss4RushSecondForm_ctor(Boss4RushSecondForm *self, int32_t param1, int32_t
 	self->_originY = param2;
 	param1 -= 20;
 	SUPER(Boss_ctor((Boss *)self, param1, param2, Boss4RushSecondForm_MAX_HP, Boss4RushSecondForm_DEFENSE, Boss4RushSecondForm_OFFENSE, true));
-	_t1 = self, (_t2 = as3_mod(AS3_INT(AS3_NN(Player *, PlayState_player)->x), AS3_NN(As3List *, Boss4RushSecondForm_DECISION_TABLE)->length), AS3_NN(Boss4RushSecondForm *, _t1)->_decisionTableIndex = AS3_INT(_t2), _t2);
+	_t1 = self, (_t2 = as3_mod(AS3_INT(AS3_NN(Player *, PlayState_player)->x), List_length(AS3_NN(As3List *, Boss4RushSecondForm_DECISION_TABLE))), AS3_NN(Boss4RushSecondForm *, _t1)->_decisionTableIndex = AS3_INT(_t2), _t2);
 	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss4RushSecondForm *, _t3), AS3_NN(Boss4RushSecondForm *, _t3)->_zzz, List_new());
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4RushSecondForm_)), true, true, AS3_UINT(Boss4RushSecondForm_IMG_WIDTH), AS3_UINT(Boss4RushSecondForm_IMG_HEIGHT), false);
 	self->width = Boss4RushSecondForm_IMG_WIDTH;
@@ -236,7 +236,7 @@ Number Boss4RushSecondForm_getDecision(Boss4RushSecondForm *self)
 {
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
-	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4RushSecondForm_DECISION_TABLE)->length));
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, List_length(AS3_NN(As3List *, Boss4RushSecondForm_DECISION_TABLE))));
 	return any_to_num(List_get(Boss4RushSecondForm_DECISION_TABLE, self->_decisionTableIndex));
 	return NAN;
 }

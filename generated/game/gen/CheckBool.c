@@ -473,10 +473,10 @@ void CheckBool_ctor(CheckBool *self, bool param1)
 		CheckBool__globalHashIndex = AS3_INT((107 + ((Number)(as3_getTimer()) * 79)));
 	}
 	CheckBool__globalHashIndex += 53;
-	CheckBool__globalHashIndex = AS3_INT(as3_mod(CheckBool__globalHashIndex, AS3_NN(As3List *, CheckBool_NOISE)->length));
+	CheckBool__globalHashIndex = AS3_INT(as3_mod(CheckBool__globalHashIndex, List_length(AS3_NN(As3List *, CheckBool_NOISE))));
 	self->_localHashIndex = CheckBool__globalHashIndex;
 	CheckBool__globalCipherIndex += 59;
-	CheckBool__globalCipherIndex = AS3_INT(as3_mod(CheckBool__globalCipherIndex, AS3_NN(As3List *, CheckBool_NOISE)->length));
+	CheckBool__globalCipherIndex = AS3_INT(as3_mod(CheckBool__globalCipherIndex, List_length(AS3_NN(As3List *, CheckBool_NOISE))));
 	self->_localCipherIndex = CheckBool__globalCipherIndex;
 	CheckBool_set_value(self, param1);
 }
@@ -485,10 +485,10 @@ void CheckBool_set_value(CheckBool *self, bool param1)
 {
 	AS3_SELF(self);
 	self->_localCipherIndex += 67;
-	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, AS3_NN(As3List *, CheckBool_NOISE)->length));
-	self->_value = AS3_INT(any_to_num(List_get(CheckBool_NOISE, AS3_INT(as3_mod((((int64_t)self->_localCipherIndex + ((param1 ? 409 : 0)))), AS3_NN(As3List *, CheckBool_NOISE)->length)))));
+	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, List_length(AS3_NN(As3List *, CheckBool_NOISE))));
+	self->_value = AS3_INT(any_to_num(List_getN(CheckBool_NOISE, as3_mod((((int64_t)self->_localCipherIndex + ((param1 ? 409 : 0)))), List_length(AS3_NN(As3List *, CheckBool_NOISE))))));
 	self->_localHashIndex += 113;
-	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, AS3_NN(As3List *, CheckBool_NOISE)->length));
+	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, List_length(AS3_NN(As3List *, CheckBool_NOISE))));
 	self->_hash = (self->_value ^ AS3_INT(any_to_num(List_get(CheckBool_NOISE, self->_localHashIndex))));
 }
 
@@ -501,7 +501,7 @@ bool CheckBool_get_value(CheckBool *self)
 			return false;
 		}
 	}
-	return any_eq(any_num(self->_value), List_get(CheckBool_NOISE, AS3_INT(as3_mod((((int64_t)self->_localCipherIndex + 409)), AS3_NN(As3List *, CheckBool_NOISE)->length))));
+	return any_eq(any_num(self->_value), List_getN(CheckBool_NOISE, as3_mod((((int64_t)self->_localCipherIndex + 409)), List_length(AS3_NN(As3List *, CheckBool_NOISE)))));
 	return false;
 }
 

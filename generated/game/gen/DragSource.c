@@ -71,7 +71,7 @@ bool DragSource_hasFormat(DragSource *self, const char *param1)
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_formats)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_formats)));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
 		if (as3_streq(any_to_str(List_get(self->_formats, _loc3_)), param1)) {

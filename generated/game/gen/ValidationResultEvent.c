@@ -48,7 +48,7 @@ const char *ValidationResultEvent_get_message(ValidationResultEvent *self)
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc1_ = "";
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->results)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->results)));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
 		if (dyn_bool_site(&_dx1, NULL, List_get(self->results, _loc3_), "isError")) {

@@ -40,13 +40,13 @@ const char *LoaderUtil_normalizeURL(LoaderInfo *param1)
 	_loc4_ = NULL;
 	_loc5_ = any_obj(NULL);
 	_loc2_ = AS3_NN(LoaderInfo *, param1)->url;
-	_loc6_ = AS3_NN(As3List *, LoaderUtil_urlFilters)->length;
+	_loc6_ = List_length(AS3_NN(As3List *, LoaderUtil_urlFilters));
 	_loc7_ = 0;
 	while (_loc7_ < _loc6_) {
-		_loc4_ = any_coerce_str(dyn_get_site(&_dx1, &LoaderUtil_class, List_get(LoaderUtil_urlFilters, (int32_t)(_loc7_)), "searchString"));
+		_loc4_ = any_coerce_str(dyn_get_site(&_dx1, &LoaderUtil_class, List_getU(LoaderUtil_urlFilters, _loc7_), "searchString"));
 		_loc3_ = as3_str_indexOf(AS3_NN(const char *, _loc2_), _loc4_, 0);
 		if (_loc3_ != (-1)) {
-			_loc5_ = dyn_get_site(&_dx2, &LoaderUtil_class, List_get(LoaderUtil_urlFilters, (int32_t)(_loc7_)), "filterFunction");
+			_loc5_ = dyn_get_site(&_dx2, &LoaderUtil_class, List_getU(LoaderUtil_urlFilters, _loc7_), "filterFunction");
 			_loc2_ = any_coerce_str(any_callv(_loc5_, 2, (Any[]){any_str(_loc2_), any_num(_loc3_)}));
 		}
 		_loc7_++;

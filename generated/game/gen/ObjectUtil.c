@@ -287,7 +287,7 @@ const char *ObjectUtil_internalToString(Any volatile param1, int32_t volatile pa
 		isDict = as3_is(any_to_inst(value), &As3Dict_class);
 		indent += 2;
 		j = 0;
-		while ((int64_t)j < (int64_t)(AS3_NN(As3List *, properties)->length)) {
+		while ((int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, properties)))) {
 			str = ObjectUtil_newline(str, indent);
 			prop = List_get(properties, j);
 			if (isArray) {
@@ -447,7 +447,7 @@ int32_t ObjectUtil_internalCompare(Any param1, Any param2, int32_t param3, int32
 					}
 				}
 				_loc18_ = 0;
-				while ((int64_t)_loc18_ < (int64_t)(AS3_NN(As3List *, _loc12_)->length)) {
+				while ((int64_t)_loc18_ < (int64_t)(List_length(AS3_NN(As3List *, _loc12_)))) {
 					_loc15_ = AS3_ITEM_TO(QName *, List_get(_loc12_, _loc18_), List_getObj(_loc12_, _loc18_), &QName_class);
 					_loc16_ = dyn_index_in(&ObjectUtil_class, param1, any_obj(_loc15_));
 					_loc17_ = dyn_index_in(&ObjectUtil_class, param2, any_obj(_loc15_));
@@ -557,7 +557,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 				if (_t3 != NULL && !as3_streq(Xml_attr(_t3, "access"), "writeonly"))
 					List_push(_t4, any_obj(_t3));
 			}
-			properties = (As3List *)(intptr_t)((as3_str_num(XmlList_toString(_t4)) + as3_str_num(XmlList_toString(Xml_descendants(classInfo, "variable")))));
+			properties = ((As3List *)any_to_obj(as3_xml_add(any_obj(_t4), any_obj(Xml_descendants(classInfo, "variable")))));
 		} else {
 			_t5 = Xml_descendants(classInfo, "accessor");
 			_t8 = List_new();
@@ -566,7 +566,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 				if (_t7 != NULL && as3_streq(Xml_attr(_t7, "access"), "readwrite"))
 					List_push(_t8, any_obj(_t7));
 			}
-			properties = (As3List *)(intptr_t)((as3_str_num(XmlList_toString(_t8)) + as3_str_num(XmlList_toString(Xml_descendants(classInfo, "variable")))));
+			properties = ((As3List *)any_to_obj(as3_xml_add(any_obj(_t8), any_obj(Xml_descendants(classInfo, "variable")))));
 		}
 		numericIndex = false;
 	}
@@ -585,7 +585,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 	_t9 = result, _t10 = metadataInfo = ObjectUtil_recordMetadata(properties), dyn_index_set_in(&ObjectUtil_class, _t9, any_str("metadata"), _t10);
 	excludeObject = any_obj(Dict_new());
 	if (excludes != NULL) {
-		n = (int32_t)(AS3_NN(As3List *, excludes)->length);
+		n = (int32_t)(List_length(AS3_NN(As3List *, excludes)));
 		i = 0;
 		while (i < n) {
 			dyn_index_set_in(&ObjectUtil_class, excludeObject, List_get(excludes, i), any_num(1));
@@ -639,7 +639,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 				if (!any_eq(dyn_index_in(&ObjectUtil_class, excludeObject, any_str(p)), any_num(1))) {
 					if (!((!(dyn_bool_site(&_dx16, &ObjectUtil_class, options, "includeTransient")) && ObjectUtil_internalHasMetadata(metadataInfo, p, "Transient")))) {
 						if (uris != NULL) {
-							if (((int64_t)(AS3_NN(As3List *, uris)->length) == (int64_t)1) && as3_streq(any_to_str(List_get(uris, 0)), "*")) {
+							if (((int64_t)(List_length(AS3_NN(As3List *, uris))) == (int64_t)1) && as3_streq(any_to_str(List_get(uris, 0)), "*")) {
 								qName = QName_new(LIST(any_str(uri), any_str(p)));
 								{
 									As3Try _try13;
@@ -647,7 +647,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 									as3_try_enter(&_try13);
 									if (setjmp(_try13.jb) == 0) {
 										dyn_index_in(&ObjectUtil_class, obj, any_obj(qName));
-										AS3_NN(As3List *, propertyNames)->length;
+										List_length(AS3_NN(As3List *, propertyNames));
 										as3_try_leave();
 									}
 									else if (as3_is(any_to_inst(_try13.error), &Error_class)) {
@@ -661,7 +661,7 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 								}
 							} else {
 								j = 0;
-								while ((int64_t)j < (int64_t)(AS3_NN(As3List *, uris)->length)) {
+								while ((int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, uris)))) {
 									uri = any_coerce_str(List_get(uris, j));
 									if (as3_streq(as3_str_toString(AS3_NN(const char *, Xml_attr(prop, "uri"))), uri)) {
 										qName = QName_new(LIST(any_str(uri), any_str(p)));
@@ -717,8 +717,8 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 	List_sort(AS3_NN(As3List *, propertyNames), 1, any_num(((int32_t)(Array_CASEINSENSITIVE) | AS3_INT(((numericIndex ? (Number)(Array_NUMERIC) : 0))))));
 	if (!isDict) {
 		i = 0;
-		while (i < ((int64_t)(AS3_NN(As3List *, propertyNames)->length) - 1)) {
-			if (as3_streq(any_to_str(List_get(propertyNames, i)), any_to_str(List_get(propertyNames, (int32_t)(uint32_t)(((int64_t)i + 1)))))) {
+		while (i < ((int64_t)(List_length(AS3_NN(As3List *, propertyNames))) - 1)) {
+			if (as3_streq(any_to_str(List_get(propertyNames, i)), any_to_str(List_getN(propertyNames, (Number)(((int64_t)i + 1)))))) {
 				List_spliceDrop(AS3_NN(As3List *, propertyNames), i, 1, NULL);
 				i--;
 			}
@@ -906,8 +906,8 @@ const char *ObjectUtil_getCacheKey(Any param1, As3List *param2, Any param3)
 	_loc4_ = any_className(param1);
 	if (param2 != NULL) {
 		_loc5_ = 0;
-		while (_loc5_ < AS3_NN(As3List *, param2)->length) {
-			_loc6_ = any_coerce_str(any_as_prim(List_get(param2, (int32_t)(_loc5_)), 's'));
+		while (_loc5_ < List_length(AS3_NN(As3List *, param2))) {
+			_loc6_ = any_coerce_str(any_as_prim(List_getU(param2, _loc5_), 's'));
 			if (_loc6_ != NULL) {
 				_loc4_ = AS3_CAT_OWN(&_loc4__own, _loc4_, _loc6_);
 			}
@@ -938,8 +938,8 @@ int32_t ObjectUtil_arrayCompare(As3List *param1, As3List *param2, int32_t param3
 	As3List *_l2;
 	_loc7_ = any_obj(NULL);
 	_loc6_ = 0;
-	if (AS3_NN(As3List *, param1)->length != AS3_NN(As3List *, param2)->length) {
-		if (AS3_NN(As3List *, param1)->length < AS3_NN(As3List *, param2)->length) {
+	if (List_length(AS3_NN(As3List *, param1)) != List_length(AS3_NN(As3List *, param2))) {
+		if (List_length(AS3_NN(As3List *, param1)) < List_length(AS3_NN(As3List *, param2))) {
 			_loc6_ = (-1);
 		} else {
 			_loc6_ = 1;
@@ -950,7 +950,7 @@ int32_t ObjectUtil_arrayCompare(As3List *param1, As3List *param2, int32_t param3
 			if (!(dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param2), _loc7_))) {
 				return (-1);
 			}
-			_loc6_ = ObjectUtil_internalCompare(dyn_index_in(&ObjectUtil_class, any_obj(param1), _loc7_), dyn_index_in(&ObjectUtil_class, any_obj(param2), _loc7_), param3, param4, param5);
+			_loc6_ = ObjectUtil_internalCompare(List_index_in(&ObjectUtil_class, param1, _loc7_), List_index_in(&ObjectUtil_class, param2, _loc7_), param3, param4, param5);
 			if (_loc6_ != 0) {
 				return _loc6_;
 			}

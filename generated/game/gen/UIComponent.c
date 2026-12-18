@@ -492,6 +492,7 @@ static const As3GcRef UIComponent_gcRefs[] = {
 	{(uint16_t)offsetof(UIComponent, accessibilityProperties), 1},
 	{(uint16_t)offsetof(UIComponent, scale9Grid), 0},
 	{(uint16_t)offsetof(UIComponent, _clipBd), 0},
+	{(uint16_t)offsetof(UIComponent, _filterBd), 0},
 	{(uint16_t)offsetof(UIComponent, _cacheBd), 0},
 	{(uint16_t)offsetof(UIComponent, _ct), 0},
 	{(uint16_t)offsetof(UIComponent, focusRect), 1},
@@ -556,7 +557,7 @@ const As3Class UIComponent_class = {
 	"UIComponent", &FlexSprite_class, (void *(*)(void))UIComponent_new,
 	.gvt = &UIComponent_gvt,
 	.gcRefs = UIComponent_gcRefs,
-	.gcRefCount = 73,
+	.gcRefCount = 74,
 };
 
 UIComponent *UIComponent_new(void)
@@ -1500,7 +1501,7 @@ void UIComponent_set_filters(UIComponent *self, As3List *param1)
 	_loc3_ = 0;
 	_loc4_ = NULL;
 	if (self->_filters != NULL) {
-		_loc2_ = (int32_t)(AS3_NN(As3List *, self->_filters)->length);
+		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_filters)));
 		_loc3_ = 0;
 		while (_loc3_ < _loc2_) {
 			_loc4_ = (void *)as3_as_IEventDispatcher(any_to_inst(List_get(self->_filters, _loc3_)));
@@ -1513,7 +1514,7 @@ void UIComponent_set_filters(UIComponent *self, As3List *param1)
 	AS3_STORE_FIELD(As3List *, self, self->_filters, param1);
 	_loc5_ = List_new();
 	if (self->_filters != NULL) {
-		_loc2_ = (int32_t)(AS3_NN(As3List *, self->_filters)->length);
+		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_filters)));
 		_loc3_ = 0;
 		while (_loc3_ < _loc2_) {
 			if (as3_is_IBitmapFilter(any_to_inst(List_get(self->_filters, _loc3_)))) {
@@ -2506,7 +2507,7 @@ void UIComponent_set_layoutDirection(UIComponent *self, const char *param1)
 int32_t UIComponent_get_instanceIndex(UIComponent *self)
 {
 	AS3_SELF(self);
-	return ((self->_instanceIndices != NULL) ? AS3_INT(any_to_num(List_get(self->_instanceIndices, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_instanceIndices)->length) - 1))))) : (-1));
+	return ((self->_instanceIndices != NULL) ? AS3_INT(any_to_num(List_getN(self->_instanceIndices, (Number)(((int64_t)(List_length(AS3_NN(As3List *, self->_instanceIndices))) - 1))))) : (-1));
 	return 0;
 }
 
@@ -2526,7 +2527,7 @@ void UIComponent_set_instanceIndices(UIComponent *self, As3List *param1)
 void *UIComponent_get_repeater(UIComponent *self)
 {
 	AS3_SELF(self);
-	return ((void *)any_to_obj(((self->_repeaters != NULL) ? List_get(self->_repeaters, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_repeaters)->length) - 1))) : any_obj(NULL))));
+	return ((void *)any_to_obj(((self->_repeaters != NULL) ? List_getN(self->_repeaters, (Number)(((int64_t)(List_length(AS3_NN(As3List *, self->_repeaters))) - 1))) : any_obj(NULL))));
 	return NULL;
 }
 
@@ -2546,7 +2547,7 @@ void UIComponent_set_repeaters(UIComponent *self, As3List *param1)
 int32_t UIComponent_get_repeaterIndex(UIComponent *self)
 {
 	AS3_SELF(self);
-	return ((self->_repeaterIndices != NULL) ? AS3_INT(any_to_num(List_get(self->_repeaterIndices, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_repeaterIndices)->length) - 1))))) : (-1));
+	return ((self->_repeaterIndices != NULL) ? AS3_INT(any_to_num(List_getN(self->_repeaterIndices, (Number)(((int64_t)(List_length(AS3_NN(As3List *, self->_repeaterIndices))) - 1))))) : (-1));
 	return 0;
 }
 
@@ -2986,7 +2987,7 @@ void UIComponent_updateCallbacks(UIComponent *self)
 		V_ILayoutManager_invalidateProperties(UIComponentGlobals_layoutManager, (void *)self);
 	}
 	if ((UIComponent_get_systemManager(self) != NULL) && (((V_ISystemManager_get_stage(self->_systemManager) != NULL) || UIComponent_get_usingBridge(self)))) {
-		if (((int64_t)(AS3_NN(As3List *, self->methodQueue)->length) > (int64_t)0) && !self->listeningForRender) {
+		if (((int64_t)(List_length(AS3_NN(As3List *, self->methodQueue))) > (int64_t)0) && !self->listeningForRender) {
 			V_IEventDispatcher_addEventListener(self->_systemManager, FlexEvent_RENDER, any_fn(self, (void *)UIComponent_callLaterDispatcher), false, 0, false);
 			V_IEventDispatcher_addEventListener(self->_systemManager, FlexEvent_ENTER_FRAME, any_fn(self, (void *)UIComponent_callLaterDispatcher), false, 0, false);
 			self->listeningForRender = true;
@@ -4488,7 +4489,7 @@ bool UIComponent_isBaseState(UIComponent *self, const char *param1)
 const char *UIComponent_getDefaultState(UIComponent *self)
 {
 	AS3_SELF(self);
-	return any_coerce_str(((as3_is_IStateClient2((void *)self) && ((int64_t)(AS3_NN(As3List *, UIComponent_get_states(self))->length) > (int64_t)0)) ? dyn_get_site(&_dx38, &UIComponent_class, List_get(UIComponent_get_states(self), 0), "name") : any_obj(NULL)));
+	return any_coerce_str(((as3_is_IStateClient2((void *)self) && ((int64_t)(List_length(AS3_NN(As3List *, UIComponent_get_states(self)))) > (int64_t)0)) ? dyn_get_site(&_dx38, &UIComponent_class, List_get(UIComponent_get_states(self), 0), "name") : any_obj(NULL)));
 	return NULL;
 }
 
@@ -4607,7 +4608,7 @@ State *UIComponent_getState(UIComponent *self, const char *param1, bool param2)
 		return NULL;
 	}
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, UIComponent_get_states(self))->length)) {
+	while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, UIComponent_get_states(self))))) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx43, &UIComponent_class, List_get(UIComponent_get_states(self), _loc3_), "name")), param1)) {
 			return AS3_ITEM_TO(State *, List_get(UIComponent_get_states(self), _loc3_), List_getObj(UIComponent_get_states(self), _loc3_), &State_class);
 		}
@@ -4640,16 +4641,16 @@ const char *UIComponent_findCommonBaseState(UIComponent *self, const char *param
 	_loc5_ = UIComponent_getBaseStates((UIComponent *)self, _loc3_);
 	_loc6_ = UIComponent_getBaseStates((UIComponent *)self, _loc4_);
 	_loc7_ = "";
-	while (any_eq(List_get(_loc5_, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc5_)->length) - 1))), List_get(_loc6_, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc6_)->length) - 1))))) {
+	while (any_eq(List_getN(_loc5_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc5_))) - 1))), List_getN(_loc6_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc6_))) - 1))))) {
 		_loc7_ = any_coerce_str(List_pop(AS3_NN(As3List *, _loc5_)));
 		List_pop(AS3_NN(As3List *, _loc6_));
-		if (!(AS3_NN(As3List *, _loc5_)->length != 0) || !(AS3_NN(As3List *, _loc6_)->length != 0)) {
+		if (!(List_length(AS3_NN(As3List *, _loc5_)) != 0) || !(List_length(AS3_NN(As3List *, _loc6_)) != 0)) {
 			break;
 		}
 	}
-	if ((AS3_NN(As3List *, _loc5_)->length != 0) && as3_streq(any_to_str(List_get(_loc5_, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc5_)->length) - 1)))), AS3_NN(State *, _loc4_)->name)) {
+	if ((List_length(AS3_NN(As3List *, _loc5_)) != 0) && as3_streq(any_to_str(List_getN(_loc5_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc5_))) - 1)))), AS3_NN(State *, _loc4_)->name)) {
 		_loc7_ = AS3_NN(State *, _loc4_)->name;
-	} else if ((AS3_NN(As3List *, _loc6_)->length != 0) && as3_streq(any_to_str(List_get(_loc6_, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc6_)->length) - 1)))), AS3_NN(State *, _loc3_)->name)) {
+	} else if ((List_length(AS3_NN(As3List *, _loc6_)) != 0) && as3_streq(any_to_str(List_getN(_loc6_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc6_))) - 1)))), AS3_NN(State *, _loc3_)->name)) {
 		_loc7_ = AS3_NN(State *, _loc3_)->name;
 	}
 	return _loc7_;
@@ -4684,9 +4685,9 @@ void UIComponent_removeState(UIComponent *self, const char *param1, const char *
 	if (_loc3_ != NULL) {
 		State_dispatchExitState((State *)_loc3_);
 		_loc4_ = AS3_NN(State *, _loc3_)->overrides;
-		_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+		_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 		while (as3_truthy(_loc5_)) {
-			dyn_callv_site(&_dx44, &UIComponent_class, List_get(_loc4_, AS3_INT((_loc5_ - 1))), "remove", 1, (Any[]){any_obj(self)});
+			dyn_callv_site(&_dx44, &UIComponent_class, List_getN(_loc4_, (_loc5_ - 1)), "remove", 1, (Any[]){any_obj(self)});
 			_loc5_--;
 		}
 		if (!as3_streq(AS3_NN(State *, _loc3_)->basedOn, param2)) {
@@ -4713,7 +4714,7 @@ void UIComponent_applyState(UIComponent *self, const char *param1, const char *p
 		}
 		_loc4_ = AS3_NN(State *, _loc3_)->overrides;
 		_loc5_ = 0;
-		while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, _loc4_)->length)) {
+		while ((int64_t)_loc5_ < (int64_t)(List_length(AS3_NN(As3List *, _loc4_)))) {
 			dyn_callv_site(&_dx45, &UIComponent_class, List_get(_loc4_, _loc5_), "apply", 1, (Any[]){any_obj(self)});
 			_loc5_++;
 		}
@@ -4752,7 +4753,7 @@ Transition *UIComponent_getTransition(UIComponent *self, const char *param1, con
 		param2 = "";
 	}
 	_loc5_ = 0;
-	while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, UIComponent_get_transitions(self))->length)) {
+	while ((int64_t)_loc5_ < (int64_t)(List_length(AS3_NN(As3List *, UIComponent_get_transitions(self))))) {
 		_loc6_ = AS3_ITEM_TO(Transition *, List_get(UIComponent_get_transitions(self), _loc5_), List_getObj(UIComponent_get_transitions(self), _loc5_), &Transition_class);
 		if ((as3_streq(AS3_NN(Transition *, _loc6_)->fromState, "*") && as3_streq(AS3_NN(Transition *, _loc6_)->toState, "*")) && (_loc4_ < 1)) {
 			_loc3_ = _loc6_;
@@ -4968,9 +4969,9 @@ bool UIComponent_initThemeColor(UIComponent *self)
 	if (V_IStyleManager2_hasAdvancedSelectors(UIComponent_get_styleManager(self))) {
 		if (any_strict_eq(_loc2_, any_obj(NULL)) || !(V_IStyleManager_isValidStyleValue(UIComponent_get_styleManager(self), _loc2_))) {
 			_loc6_ = ((StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), StyleProtoChain_getMatchingStyleDeclarations((void *)self, NULL));
-			_loc5_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc6_)->length) - 1));
+			_loc5_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, _loc6_))) - 1));
 			while (_loc5_ >= 0) {
-				_loc7_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc6_, AS3_INT(_loc5_)), List_getObj(_loc6_, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
+				_loc7_ = AS3_ANY_TO(CSSStyleDeclaration *, List_getN(_loc6_, _loc5_), &CSSStyleDeclaration_class);
 				if (_loc7_ != NULL) {
 					_loc2_ = CSSStyleDeclaration_getStyle((CSSStyleDeclaration *)_loc7_, "themeColor");
 					_loc3_ = any_to_num(CSSStyleDeclaration_getStyle((CSSStyleDeclaration *)_loc7_, "rollOverColor"));
@@ -4994,8 +4995,8 @@ bool UIComponent_initThemeColor(UIComponent *self)
 		if (any_strict_eq(_loc2_, any_obj(NULL)) || !(V_IStyleManager_isValidStyleValue(UIComponent_get_styleManager(self), _loc2_))) {
 			_loc9_ = UIComponent_getClassStyleDeclarations((UIComponent *)self);
 			_loc5_ = 0;
-			while (_loc5_ < AS3_NN(As3List *, _loc9_)->length) {
-				_loc10_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_loc9_, AS3_INT(_loc5_)), List_getObj(_loc9_, AS3_INT(_loc5_)), &CSSStyleDeclaration_class);
+			while (_loc5_ < List_length(AS3_NN(As3List *, _loc9_))) {
+				_loc10_ = AS3_ANY_TO(CSSStyleDeclaration *, List_getN(_loc9_, _loc5_), &CSSStyleDeclaration_class);
 				if (_loc10_ != NULL) {
 					_loc2_ = CSSStyleDeclaration_getStyle((CSSStyleDeclaration *)_loc10_, "themeColor");
 					_loc3_ = any_to_num(CSSStyleDeclaration_getStyle((CSSStyleDeclaration *)_loc10_, "rollOverColor"));
@@ -5101,7 +5102,7 @@ void UIComponent_registerEffects(UIComponent *self, As3List *param1)
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc4_ = NULL;
-	_loc2_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
 		_loc4_ = ((EffectManager_inited ? (void)0 : EffectManager_static_init()), EffectManager_getEventForEffectTrigger(any_coerce_str(List_get(param1, _loc3_))));
@@ -5197,7 +5198,7 @@ void UIComponent_effectStarted(UIComponent *self, void *param1)
 	List_push(AS3_NN(As3List *, self->_effectsStarted), any_obj(param1));
 	_loc2_ = V_IEffect_getAffectedProperties(V_IEffectInstance_get_effect(param1));
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, _loc2_)->length)) {
+	while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, _loc2_)))) {
 		_loc4_ = any_coerce_str(List_get(_loc2_, _loc3_));
 		if (any_eq(dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc4_)), ANY_UNDEF)) {
 			dyn_index_set_in(&UIComponent_class, self->_affectedProperties, any_str(_loc4_), any_obj(List_new()));
@@ -5225,7 +5226,7 @@ void UIComponent_endEffectsStarted(UIComponent *self)
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
-	_loc1_ = (int32_t)(AS3_NN(As3List *, self->_effectsStarted)->length);
+	_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, self->_effectsStarted)));
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
 		dyn_callv_site(&_dx70, &UIComponent_class, List_get(self->_effectsStarted, _loc2_), "end", 0, NULL);
@@ -5259,17 +5260,17 @@ void UIComponent_processEffectFinished(UIComponent *self, As3List *param1)
 	_loc7_ = 0;
 	_loc8_ = NULL;
 	_loc9_ = 0;
-	_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_effectsStarted)->length) - 1));
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_effectsStarted))) - 1));
 	for (; _loc2_ >= 0; _loc2_--) {
 		_loc3_ = 0;
-		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, param1)->length)) {
+		while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, param1)))) {
 			_loc4_ = ((void *)List_getObj(param1, _loc3_));
-			if (any_eq(any_obj(_loc4_), List_get(self->_effectsStarted, AS3_INT(_loc2_)))) {
-				_loc5_ = ((void *)List_getObj(self->_effectsStarted, AS3_INT(_loc2_)));
+			if (any_eq(any_obj(_loc4_), List_getN(self->_effectsStarted, _loc2_))) {
+				_loc5_ = ((void *)any_to_obj(List_getN(self->_effectsStarted, _loc2_)));
 				List_spliceDrop(AS3_NN(As3List *, self->_effectsStarted), AS3_INT(_loc2_), 1, NULL);
 				_loc6_ = V_IEffect_getAffectedProperties(V_IEffectInstance_get_effect(_loc5_));
 				_loc7_ = 0;
-				while ((int64_t)_loc7_ < (int64_t)(AS3_NN(As3List *, _loc6_)->length)) {
+				while ((int64_t)_loc7_ < (int64_t)(List_length(AS3_NN(As3List *, _loc6_)))) {
 					_loc8_ = any_coerce_str(List_get(_loc6_, _loc7_));
 					if (!any_eq(dyn_index_in(&UIComponent_class, self->_affectedProperties, any_str(_loc8_)), ANY_UNDEF)) {
 						_loc9_ = 0;
@@ -5291,7 +5292,7 @@ void UIComponent_processEffectFinished(UIComponent *self, As3List *param1)
 			_loc3_++;
 		}
 	}
-	UIComponent_set_isEffectStarted(self, (((int64_t)(AS3_NN(As3List *, self->_effectsStarted)->length) > (int64_t)0) ? true : false));
+	UIComponent_set_isEffectStarted(self, (((int64_t)(List_length(AS3_NN(As3List *, self->_effectsStarted))) > (int64_t)0) ? true : false));
 	if ((_loc4_ != NULL) && V_IEffectInstance_get_hideFocusRing(_loc4_)) {
 		self->preventDrawFocus = false;
 	}
@@ -5328,7 +5329,7 @@ void UIComponent_createReferenceOnParentDocument(UIComponent *self, void *param1
 			if (!(as3_is(any_to_inst(_loc3_), &As3List_class))) {
 				_loc3_ = dyn_index_set_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self)), any_obj(List_new()));
 			}
-			_loc4_ = (int32_t)(AS3_NN(As3List *, _loc2_)->length);
+			_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, _loc2_)));
 			_loc5_ = 0;
 			while (_loc5_ < ((int64_t)_loc4_ - 1)) {
 				_loc6_ = dyn_index_in(&UIComponent_class, _loc3_, List_get(_loc2_, _loc5_));
@@ -5338,7 +5339,7 @@ void UIComponent_createReferenceOnParentDocument(UIComponent *self, void *param1
 				_loc3_ = _loc6_;
 				_loc5_++;
 			}
-			dyn_index_set_in(&UIComponent_class, _loc3_, List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc4_ - 1))), any_obj(self));
+			dyn_index_set_in(&UIComponent_class, _loc3_, List_getN(_loc2_, (Number)(((int64_t)_loc4_ - 1))), any_obj(self));
 			if (V_IEventDispatcher_hasEventListener(param1, "propertyChange")) {
 				_loc7_ = PropertyChangeEvent_createUpdateEvent(any_obj(param1), any_str(UIComponent_get_id(self)), dyn_index_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self))), dyn_index_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self))));
 				V_IEventDispatcher_dispatchEvent(param1, (Event *)_loc7_);
@@ -5377,7 +5378,7 @@ void UIComponent_deleteReferenceOnParentDocument(UIComponent *self, void *param1
 			}
 			_loc4_ = List_new();
 			List_push(AS3_NN(As3List *, _loc4_), _loc3_);
-			_loc5_ = (int32_t)(AS3_NN(As3List *, _loc2_)->length);
+			_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc2_)));
 			_loc6_ = 0;
 			while (_loc6_ < ((int64_t)_loc5_ - 1)) {
 				_loc8_ = dyn_index_in(&UIComponent_class, _loc3_, List_get(_loc2_, _loc6_));
@@ -5388,15 +5389,15 @@ void UIComponent_deleteReferenceOnParentDocument(UIComponent *self, void *param1
 				List_push(AS3_NN(As3List *, _loc4_), _loc3_);
 				_loc6_++;
 			}
-			dyn_callv_site(&_dx74, &UIComponent_class, _loc3_, "splice", 2, (Any[]){List_get(_loc2_, (int32_t)(uint32_t)(((int64_t)_loc5_ - 1))), any_num(1)});
-			_loc7_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1));
+			dyn_callv_site(&_dx74, &UIComponent_class, _loc3_, "splice", 2, (Any[]){List_getN(_loc2_, (Number)(((int64_t)_loc5_ - 1))), any_num(1)});
+			_loc7_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1));
 			while (_loc7_ > 0) {
-				if (any_eq(dyn_get_site(&_dx75, &UIComponent_class, List_get(_loc4_, AS3_INT(_loc7_)), "length"), any_num(0))) {
-					dyn_callv_site(&_dx76, &UIComponent_class, List_get(_loc4_, AS3_INT((_loc7_ - 1))), "splice", 2, (Any[]){List_get(_loc2_, AS3_INT(_loc7_)), any_num(1)});
+				if (any_eq(dyn_get_site(&_dx75, &UIComponent_class, List_getN(_loc4_, _loc7_), "length"), any_num(0))) {
+					dyn_callv_site(&_dx76, &UIComponent_class, List_getN(_loc4_, (_loc7_ - 1)), "splice", 2, (Any[]){List_getN(_loc2_, _loc7_), any_num(1)});
 				}
 				_loc7_--;
 			}
-			if (((int64_t)(AS3_NN(As3List *, _loc4_)->length) > (int64_t)0) && any_eq(dyn_get_site(&_dx77, &UIComponent_class, List_get(_loc4_, 0), "length"), any_num(0))) {
+			if (((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) > (int64_t)0) && any_eq(dyn_get_site(&_dx77, &UIComponent_class, List_get(_loc4_, 0), "length"), any_num(0))) {
 				dyn_index_set_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self)), any_obj(NULL));
 			} else if (V_IEventDispatcher_hasEventListener(param1, "propertyChange")) {
 				_loc9_ = PropertyChangeEvent_createUpdateEvent(any_obj(param1), any_str(UIComponent_get_id(self)), dyn_index_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self))), dyn_index_in(&UIComponent_class, any_obj(param1), any_str(UIComponent_get_id(self))));
@@ -5411,11 +5412,11 @@ Any UIComponent_getRepeaterItem(UIComponent *self, int32_t param1)
 	As3List *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = UIComponent_get_repeaters(self);
-	if ((int64_t)(AS3_NN(As3List *, _loc2_)->length) == (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) == (int64_t)0) {
 		return any_obj(NULL);
 	}
 	if (param1 == (-1)) {
-		param1 = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc2_)->length) - 1));
+		param1 = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) - 1));
 	}
 	return dyn_callv_site(&_dx78, &UIComponent_class, List_get(_loc2_, param1), "getItemAt", 1, (Any[]){List_get(UIComponent_get_repeaterIndices(self), param1)});
 	return ANY_NULL;
@@ -5494,7 +5495,7 @@ void UIComponent_callLaterDispatcher2(UIComponent *self, Event *param1)
 	}
 	_loc3_ = self->methodQueue;
 	AS3_STORE_FIELD(As3List *, self, self->methodQueue, List_new());
-	_loc4_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, _loc3_)));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		_loc6_ = ((MethodQueueElement *)any_cast(List_get(_loc3_, _loc5_), &MethodQueueElement_class));
@@ -5711,14 +5712,14 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 			List_spliceDrop(AS3_NN(As3List *, self->errorObjectArray), _loc2_, 1, NULL);
 			List_spliceDrop(AS3_NN(As3List *, self->errorArray), _loc2_, 1, NULL);
 			_t3 = self, UIComponent_set_errorString(_t3, (_t4 = List_join(AS3_NN(As3List *, self->errorArray), "\n")));
-			if ((int64_t)(AS3_NN(As3List *, self->errorArray)->length) == (int64_t)0) {
+			if ((int64_t)(List_length(AS3_NN(As3List *, self->errorArray))) == (int64_t)0) {
 				V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_VALID, false, false));
 			}
 		}
 	} else {
 		if (((UIComponent_get_validationSubField(self) != NULL) && !as3_streq(UIComponent_get_validationSubField(self), "")) && (AS3_NN(ValidationResultEvent *, param1)->results != NULL)) {
 			_loc5_ = 0;
-			while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, AS3_NN(ValidationResultEvent *, param1)->results)->length)) {
+			while ((int64_t)_loc5_ < (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(ValidationResultEvent *, param1)->results)))) {
 				_loc4_ = AS3_ITEM_TO(ValidationResult *, List_get(AS3_NN(ValidationResultEvent *, param1)->results, _loc5_), List_getObj(AS3_NN(ValidationResultEvent *, param1)->results, _loc5_), &ValidationResult_class);
 				if (as3_streq(AS3_NN(ValidationResult *, _loc4_)->subField, UIComponent_get_validationSubField(self))) {
 					if (AS3_NN(ValidationResult *, _loc4_)->isError) {
@@ -5727,7 +5728,7 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 						List_spliceDrop(AS3_NN(As3List *, self->errorObjectArray), _loc2_, 1, NULL);
 						List_spliceDrop(AS3_NN(As3List *, self->errorArray), _loc2_, 1, NULL);
 						_t5 = self, UIComponent_set_errorString(_t5, (_t6 = List_join(AS3_NN(As3List *, self->errorArray), "\n")));
-						if ((int64_t)(AS3_NN(As3List *, self->errorArray)->length) == (int64_t)0) {
+						if ((int64_t)(List_length(AS3_NN(As3List *, self->errorArray))) == (int64_t)0) {
 							V_EventDispatcher_dispatchEvent(self, (Event *)FlexEvent_new(FlexEvent_VALID, false, false));
 						}
 					}
@@ -5735,7 +5736,7 @@ void UIComponent_validationResultHandler(UIComponent *self, ValidationResultEven
 				}
 				_loc5_++;
 			}
-		} else if ((AS3_NN(ValidationResultEvent *, param1)->results != NULL) && ((int64_t)(AS3_NN(As3List *, AS3_NN(ValidationResultEvent *, param1)->results)->length) > (int64_t)0)) {
+		} else if ((AS3_NN(ValidationResultEvent *, param1)->results != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(ValidationResultEvent *, param1)->results))) > (int64_t)0)) {
 			_loc3_ = any_coerce_str(dyn_get_site(&_dx82, &UIComponent_class, List_get(AS3_NN(ValidationResultEvent *, param1)->results, 0), "errorMessage"));
 		}
 		if (as3_str_truthy(_loc3_) && (_loc2_ != (-1))) {

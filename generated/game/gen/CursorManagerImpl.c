@@ -106,10 +106,10 @@ void CursorManagerImpl_ctor(CursorManagerImpl *self, void *param1)
 		AS3_STORE_FIELD(void *, self, self->systemManager, (void *)as3_as_ISystemManager(any_to_inst(List_get((*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers)), 0))));
 	}
 	if (CursorManagerImpl_mixins != NULL) {
-		_loc2_ = (int32_t)(AS3_NN(As3List *, CursorManagerImpl_mixins)->length);
+		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, CursorManagerImpl_mixins)));
 		_loc3_ = 0;
 		while (_loc3_ < _loc2_) {
-			as3_newv(any_to_classref(List_get(CursorManagerImpl_mixins, _loc3_)), 1, (Any[]){any_obj(self)});
+			as3_new_value(List_get(CursorManagerImpl_mixins, _loc3_), 1, (Any[]){any_obj(self)});
 			_loc3_++;
 		}
 	}
@@ -256,7 +256,7 @@ void CursorManagerImpl_removeCursor(CursorManagerImpl *self, int32_t param1)
 	}
 	for (_l1 = any_keys(any_obj(self->cursorList)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc2_ = List_get(_l1, _i1);
-		_loc3_ = AS3_ANY_TO(CursorQueueItem *, dyn_index_in(&CursorManagerImpl_class, any_obj(self->cursorList), _loc2_), &CursorQueueItem_class);
+		_loc3_ = AS3_ANY_TO(CursorQueueItem *, List_index_in(&CursorManagerImpl_class, self->cursorList, _loc2_), &CursorQueueItem_class);
 		if (AS3_NN(CursorQueueItem *, _loc3_)->cursorID == param1) {
 			List_spliceDrop(AS3_NN(As3List *, self->cursorList), AS3_INT(any_to_num(_loc2_)), 1, NULL);
 			CursorManagerImpl_showCurrentCursor((CursorManagerImpl *)self);
@@ -300,7 +300,7 @@ void CursorManagerImpl_removeBusyCursor(CursorManagerImpl *self)
 			return;
 		}
 	}
-	if ((int64_t)(AS3_NN(As3List *, self->busyCursorList)->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->busyCursorList))) > (int64_t)0) {
 		CursorManagerImpl_removeCursor((CursorManagerImpl *)self, AS3_INT(any_to_num(List_pop(AS3_NN(As3List *, self->busyCursorList)))));
 	}
 }
@@ -328,7 +328,7 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 	_loc5_ = NULL;
 	_loc6_ = NULL;
 	_loc7_ = NULL;
-	if ((int64_t)(AS3_NN(As3List *, self->cursorList)->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->cursorList))) > (int64_t)0) {
 		if (!self->initialized) {
 			self->initialized = true;
 			if (EventDispatcher_hasEventListener((EventDispatcher *)self, "initialize")) {
@@ -508,7 +508,7 @@ int32_t CursorManagerImpl_findSource(CursorManagerImpl *self, Any param1)
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->sourceArray)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->sourceArray)));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
 		if (any_strict_eq(List_get(self->sourceArray, _loc3_), param1)) {
@@ -523,7 +523,7 @@ int32_t CursorManagerImpl_findSource(CursorManagerImpl *self, Any param1)
 void CursorManagerImpl_mouseOutHandler(CursorManagerImpl *self, MouseEvent *param1)
 {
 	AS3_SELF(self);
-	if (any_is_null(AS3_NN(MouseEvent *, param1)->relatedObject) && ((int64_t)(AS3_NN(As3List *, self->cursorList)->length) > (int64_t)0)) {
+	if (any_is_null(AS3_NN(MouseEvent *, param1)->relatedObject) && ((int64_t)(List_length(AS3_NN(As3List *, self->cursorList))) > (int64_t)0)) {
 		self->customCursorLeftStage = true;
 		CursorManagerImpl_hideCursor((CursorManagerImpl *)self);
 		Mouse_show();

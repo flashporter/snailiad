@@ -154,6 +154,7 @@ static const As3GcRef Art_ItemHiJump_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemHiJump, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemHiJump, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ItemHiJump, _clipBd), 0},
+	{(uint16_t)offsetof(Art_ItemHiJump, _filterBd), 0},
 	{(uint16_t)offsetof(Art_ItemHiJump, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_ItemHiJump, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemHiJump, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_ItemHiJump_class = {
 	"Art_ItemHiJump", &BitmapAsset_class, (void *(*)(void))Art_ItemHiJump_new,
 	.gvt = &Art_ItemHiJump_gvt,
 	.gcRefs = Art_ItemHiJump_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_ItemHiJump *Art_ItemHiJump_new(void)

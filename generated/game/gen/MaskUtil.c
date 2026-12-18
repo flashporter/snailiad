@@ -31,10 +31,10 @@ void MaskUtil_applyLuminositySettings(DisplayObject *param1, const char *param2,
 	int32_t _t2;
 	_loc5_ = 0;
 	_loc6_ = NULL;
-	if ((!(param1 != NULL) || !as3_streq(param2, MaskType_LUMINOSITY)) || ((int64_t)(AS3_NN(As3List *, AS3_NN(DisplayObject *, param1)->filters)->length) == (int64_t)0)) {
+	if ((!(param1 != NULL) || !as3_streq(param2, MaskType_LUMINOSITY)) || ((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(DisplayObject *, param1)->filters))) == (int64_t)0)) {
 		return;
 	}
-	_loc7_ = (int32_t)(AS3_NN(As3List *, AS3_NN(DisplayObject *, param1)->filters)->length);
+	_loc7_ = (int32_t)(List_length(AS3_NN(As3List *, AS3_NN(DisplayObject *, param1)->filters)));
 	_loc5_ = 0;
 	while (_loc5_ < _loc7_) {
 		if (as3_is(any_to_inst(List_get(AS3_NN(DisplayObject *, param1)->filters, _loc5_)), &ShaderFilter_class) && as3_is((void *)AS3_NN(ShaderFilter *, ((ShaderFilter *)any_cast(List_get(AS3_NN(DisplayObject *, param1)->filters, _loc5_), &ShaderFilter_class)))->shader, &LuminosityMaskShader_class)) {

@@ -14,6 +14,14 @@ static const GameVT ObjectProxy_gvt = {
 	.IEventDispatcher_dispatchEvent = (void *)ObjectProxy_dispatchEvent,
 	.IEventDispatcher_hasEventListener = (void *)ObjectProxy_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)ObjectProxy_willTrigger,
+	.Proxy_getProperty = (void *)ObjectProxy_getProperty,
+	.Proxy_setProperty = (void *)ObjectProxy_setProperty,
+	.Proxy_callProperty = (void *)ObjectProxy_callProperty,
+	.Proxy_hasProperty = (void *)ObjectProxy_hasProperty,
+	.Proxy_deleteProperty = (void *)ObjectProxy_deleteProperty,
+	.Proxy_nextNameIndex = (void *)ObjectProxy_nextNameIndex,
+	.Proxy_nextName = (void *)ObjectProxy_nextName,
+	.Proxy_nextValue = (void *)ObjectProxy_nextValue,
 	.IUID_get_uid = (void *)ObjectProxy_get_uid,
 	.IUID_set_uid = (void *)ObjectProxy_set_uid,
 };
@@ -28,7 +36,7 @@ static const As3GcRef ObjectProxy_gcRefs[] = {
 	{(uint16_t)offsetof(ObjectProxy, _id), 0},
 };
 const As3Class ObjectProxy_class = {
-	"ObjectProxy", NULL, NULL,
+	"ObjectProxy", &Proxy_class, NULL,
 	.gvt = &ObjectProxy_gvt,
 	.gcRefs = ObjectProxy_gcRefs,
 	.gcRefCount = 8,
@@ -38,6 +46,7 @@ ObjectProxy *ObjectProxy_new(Any param1, const char *param2, int32_t param3)
 {
 	ObjectProxy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ObjectProxy_class;
+	Proxy_fields((Proxy *)self);
 	AS3_STORE_WB_ANY(self->notifiers, ANY_NULL);
 	AS3_STORE_WB_ANY(self->_item, ANY_NULL);
 	ObjectProxy_ctor(self, param1, param2, param3);
@@ -48,7 +57,7 @@ void ObjectProxy_ctor(ObjectProxy *self, Any param1, const char *param2, int32_t
 {
 	ObjectProxy *_t1;
 	AS3_STORE_FIELD(const void *, self, self->proxyClass, &ObjectProxy_class);
-	/* super() */ (void)0;
+	SUPER(Proxy_ctor((Proxy *)self));
 	if (!(any_to_bool(param1))) {
 		param1 = any_obj(Dict_new());
 	}
@@ -164,7 +173,7 @@ bool ObjectProxy_hasProperty(ObjectProxy *self, Any param1)
 const char *ObjectProxy_nextName(ObjectProxy *self, int32_t param1)
 {
 	AS3_SELF(self);
-	return any_coerce_str(List_get(self->propertyList, (int32_t)(uint32_t)(((int64_t)param1 - 1))));
+	return any_coerce_str(List_getN(self->propertyList, (Number)(((int64_t)param1 - 1))));
 	return NULL;
 }
 
@@ -174,7 +183,7 @@ int32_t ObjectProxy_nextNameIndex(ObjectProxy *self, int32_t param1)
 	if (param1 == 0) {
 		ObjectProxy_setupPropertyList((ObjectProxy *)self);
 	}
-	if ((int64_t)param1 < (int64_t)(AS3_NN(As3List *, self->propertyList)->length)) {
+	if ((int64_t)param1 < (int64_t)(List_length(AS3_NN(As3List *, self->propertyList)))) {
 		return (int32_t)(uint32_t)(((int64_t)param1 + 1));
 	}
 	return 0;
@@ -184,7 +193,7 @@ int32_t ObjectProxy_nextNameIndex(ObjectProxy *self, int32_t param1)
 Any ObjectProxy_nextValue(ObjectProxy *self, int32_t param1)
 {
 	AS3_SELF(self);
-	return dyn_index_in(&ObjectProxy_class, self->_item, List_get(self->propertyList, (int32_t)(uint32_t)(((int64_t)param1 - 1))));
+	return dyn_index_in(&ObjectProxy_class, self->_item, List_getN(self->propertyList, (Number)(((int64_t)param1 - 1))));
 	return ANY_UNDEF;
 }
 

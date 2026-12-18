@@ -70,12 +70,12 @@ As3List *LocaleSorter_sortLocalesByPreference(As3List *param1, As3List *param2, 
 	preferenceLocales = LocaleSorter_trimAndNormalize(systemPreferences);
 	LocaleSorter_addUltimateFallbackLocale(preferenceLocales, ultimateFallbackLocale);
 	j = 0;
-	while ((int64_t)j < (int64_t)(AS3_NN(As3List *, locales)->length)) {
+	while ((int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, locales)))) {
 		dyn_index_set_in(&LocaleSorter_class, _env->hasLocale, List_get(locales, j), any_num(j));
 		j++;
 	}
 	i = 0;
-	l = (int32_t)(AS3_NN(As3List *, preferenceLocales)->length);
+	l = (int32_t)(List_length(AS3_NN(As3List *, preferenceLocales)));
 	while (i < l) {
 		plocale = LocaleID_fromString(any_coerce_str(List_get(preferenceLocales, i)));
 		any_callv(promote, 1, (Any[]){List_get(preferenceLocales, i)});
@@ -93,7 +93,7 @@ As3List *LocaleSorter_sortLocalesByPreference(As3List *param1, As3List *param2, 
 			j++;
 		}
 		j = 0;
-		k = (int32_t)(AS3_NN(As3List *, locales)->length);
+		k = (int32_t)(List_length(AS3_NN(As3List *, locales)));
 		while (j < k) {
 			locale = any_coerce_str(List_get(locales, j));
 			if (LocaleID_isSiblingOf((LocaleID *)plocale, LocaleID_fromString(locale))) {
@@ -105,7 +105,7 @@ As3List *LocaleSorter_sortLocalesByPreference(As3List *param1, As3List *param2, 
 	}
 	if (addAll) {
 		j = 0;
-		k = (int32_t)(AS3_NN(As3List *, locales)->length);
+		k = (int32_t)(List_length(AS3_NN(As3List *, locales)));
 		while (j < k) {
 			any_callv(promote, 1, (Any[]){List_get(locales, j)});
 			j++;
@@ -121,7 +121,7 @@ As3List *LocaleSorter_trimAndNormalize(As3List *param1)
 	int32_t _loc3_ = 0;
 	_loc2_ = List_new();
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, param1)->length)) {
+	while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, param1)))) {
 		List_push(AS3_NN(As3List *, _loc2_), any_str(LocaleSorter_normalizeLocale(any_coerce_str(List_get(param1, _loc3_)))));
 		_loc3_++;
 	}
@@ -156,7 +156,7 @@ static void LocaleSorter_fn1(LocaleSorter_sortLocalesByPreference_env *_penv, co
 {
 	(void)_penv;
 	if (!as3_streq(any_typeof(dyn_index_in(&LocaleSorter_class, _penv->hasLocale, any_str(param1))), "undefined")) {
-		List_push(AS3_NN(As3List *, _penv->result), dyn_index_in(&LocaleSorter_class, any_obj(_penv->appLocales), dyn_index_in(&LocaleSorter_class, _penv->hasLocale, any_str(param1))));
+		List_push(AS3_NN(As3List *, _penv->result), List_index_in(&LocaleSorter_class, _penv->appLocales, dyn_index_in(&LocaleSorter_class, _penv->hasLocale, any_str(param1))));
 		dyn_delete(_penv->hasLocale, any_str(param1));
 	}
 }

@@ -154,6 +154,7 @@ static const As3GcRef Art_EnemyBulletDonut_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyBulletDonut, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyBulletDonut, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletDonut, _clipBd), 0},
+	{(uint16_t)offsetof(Art_EnemyBulletDonut, _filterBd), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletDonut, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletDonut, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyBulletDonut, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_EnemyBulletDonut_class = {
 	"Art_EnemyBulletDonut", &BitmapAsset_class, (void *(*)(void))Art_EnemyBulletDonut_new,
 	.gvt = &Art_EnemyBulletDonut_gvt,
 	.gcRefs = Art_EnemyBulletDonut_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_EnemyBulletDonut *Art_EnemyBulletDonut_new(void)

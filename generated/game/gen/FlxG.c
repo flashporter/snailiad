@@ -140,9 +140,9 @@ void FlxG_resetInput(void)
 	FlxInput_reset((FlxInput *)FlxG_keys);
 	FlxMouse_reset((FlxMouse *)FlxG_mouse);
 	_loc1_ = 0;
-	_loc2_ = AS3_NN(As3List *, FlxG_gamepads)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, FlxG_gamepads));
 	while (_loc1_ < _loc2_) {
-		dyn_callv_site(&_dx1, NULL, (_t1 = FlxG_gamepads, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2))), "reset", 0, NULL);
+		dyn_callv_site(&_dx1, NULL, (_t1 = FlxG_gamepads, _t2 = _loc1_++, List_getU(_t1, _t2)), "reset", 0, NULL);
 	}
 }
 
@@ -172,17 +172,17 @@ FlxSound *FlxG_play(const void *param1, Number param2, bool param3)
 	uint32_t _t2;
 	FlxSound *_t3;
 	_loc4_ = 0;
-	_loc5_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc5_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	while (_loc4_ < _loc5_) {
-		if (!(AS3_NN(FlxSound *, (AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc4_))), FlxSound)))->active)) {
+		if (!(AS3_NN(FlxSound *, (AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc4_)), FlxSound)))->active)) {
 			break;
 		}
 		_loc4_++;
 	}
-	if (any_is_null(List_get(FlxG_sounds, (int32_t)(_loc4_)))) {
-		_t1 = FlxG_sounds, _t2 = _loc4_, _t3 = FlxSound_new(), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
+	if (any_is_null(List_getU(FlxG_sounds, _loc4_))) {
+		_t1 = FlxG_sounds, _t2 = _loc4_, _t3 = FlxSound_new(), List_setU(_t1, _t2, any_obj(_t3));
 	}
-	_loc6_ = AS3_ITEM_TO(FlxSound *, List_get(FlxG_sounds, (int32_t)(_loc4_)), List_getObj(FlxG_sounds, (int32_t)(_loc4_)), &FlxSound_class);
+	_loc6_ = AS3_ANY_TO(FlxSound *, List_getU(FlxG_sounds, _loc4_), &FlxSound_class);
 	FlxSound_loadEmbedded((FlxSound *)_loc6_, param1, param3);
 	FlxSound_set_volume(_loc6_, param2);
 	FlxSound_play((FlxSound *)_loc6_);
@@ -199,17 +199,17 @@ FlxSound *FlxG_stream(const char *param1, Number param2, bool param3)
 	uint32_t _t2;
 	FlxSound *_t3;
 	_loc4_ = 0;
-	_loc5_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc5_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	while (_loc4_ < _loc5_) {
-		if (!(AS3_NN(FlxSound *, (AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc4_))), FlxSound)))->active)) {
+		if (!(AS3_NN(FlxSound *, (AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc4_)), FlxSound)))->active)) {
 			break;
 		}
 		_loc4_++;
 	}
-	if (any_is_null(List_get(FlxG_sounds, (int32_t)(_loc4_)))) {
-		_t1 = FlxG_sounds, _t2 = _loc4_, _t3 = FlxSound_new(), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
+	if (any_is_null(List_getU(FlxG_sounds, _loc4_))) {
+		_t1 = FlxG_sounds, _t2 = _loc4_, _t3 = FlxSound_new(), List_setU(_t1, _t2, any_obj(_t3));
 	}
-	_loc6_ = AS3_ITEM_TO(FlxSound *, List_get(FlxG_sounds, (int32_t)(_loc4_)), List_getObj(FlxG_sounds, (int32_t)(_loc4_)), &FlxSound_class);
+	_loc6_ = AS3_ANY_TO(FlxSound *, List_getU(FlxG_sounds, _loc4_), &FlxSound_class);
 	FlxSound_loadStream((FlxSound *)_loc6_, param1, param3);
 	FlxSound_set_volume(_loc6_, param2);
 	FlxSound_play((FlxSound *)_loc6_);
@@ -290,9 +290,9 @@ void FlxG_destroySounds(bool param1)
 		V_FlxObject_destroy(FlxG_music);
 	}
 	_loc2_ = 0;
-	_loc4_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	while (_loc2_ < _loc4_) {
-		_loc3_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxSound);
+		_loc3_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxSound);
 		if ((_loc3_ != NULL) && ((param1 || !(AS3_NN(FlxSound *, _loc3_)->survive)))) {
 			V_FlxObject_destroy(_loc3_);
 		}
@@ -311,9 +311,9 @@ void FlxG_changeSounds(void)
 		FlxSound_updateTransform((FlxSound *)FlxG_music);
 	}
 	_loc1_ = 0;
-	_loc3_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	while (_loc1_ < _loc3_) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)))), FlxSound);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc1_++, List_getU(_t1, _t2))), FlxSound);
 		if ((_loc2_ != NULL) && AS3_NN(FlxSound *, _loc2_)->active) {
 			FlxSound_updateTransform((FlxSound *)_loc2_);
 		}
@@ -332,9 +332,9 @@ void FlxG_updateSounds(void)
 		V_FlxObject_update(FlxG_music);
 	}
 	_loc1_ = 0;
-	_loc3_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	while (_loc1_ < _loc3_) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)))), FlxSound);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc1_++, List_getU(_t1, _t2))), FlxSound);
 		if ((_loc2_ != NULL) && AS3_NN(FlxSound *, _loc2_)->active) {
 			V_FlxObject_update(_loc2_);
 		}
@@ -350,9 +350,9 @@ void FlxG_pauseSounds(void)
 	uint32_t _t2;
 	_loc2_ = NULL;
 	_loc1_ = 0;
-	_loc3_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	while (_loc1_ < _loc3_) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)))), FlxSound);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc1_++, List_getU(_t1, _t2))), FlxSound);
 		if ((_loc2_ != NULL) && AS3_NN(FlxSound *, _loc2_)->active) {
 			FlxSound_pause((FlxSound *)_loc2_);
 		}
@@ -371,9 +371,9 @@ void FlxG_playSounds(void)
 		FlxSound_play((FlxSound *)FlxG_music);
 	}
 	_loc1_ = 0;
-	_loc3_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	while (_loc1_ < _loc3_) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)))), FlxSound);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_sounds, _t2 = _loc1_++, List_getU(_t1, _t2))), FlxSound);
 		if ((_loc2_ != NULL) && AS3_NN(FlxSound *, _loc2_)->active) {
 			FlxSound_play((FlxSound *)_loc2_);
 		}
@@ -650,9 +650,9 @@ void FlxG_updateInput(void)
 	FlxInput_update((FlxInput *)FlxG_keys);
 	FlxMouse_update((FlxMouse *)FlxG_mouse, AS3_INT(V_DisplayObject_get_mouseX(FlxG_get_state())), AS3_INT(V_DisplayObject_get_mouseY(FlxG_get_state())), FlxG_scroll->x, FlxG_scroll->y);
 	_loc1_ = 0;
-	_loc2_ = AS3_NN(As3List *, FlxG_gamepads)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, FlxG_gamepads));
 	while (_loc1_ < _loc2_) {
-		dyn_callv_site(&_dx5, NULL, (_t1 = FlxG_gamepads, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2))), "update", 0, NULL);
+		dyn_callv_site(&_dx5, NULL, (_t1 = FlxG_gamepads, _t2 = _loc1_++, List_getU(_t1, _t2)), "update", 0, NULL);
 	}
 }
 

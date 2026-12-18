@@ -263,7 +263,7 @@ bool CSSStyleDeclaration_equals(CSSStyleDeclaration *self, CSSStyleDeclaration *
 		return false;
 	}
 	if (!any_is_null(V_CSSStyleDeclaration_get_factory(self))) {
-		if ((_t1 = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_factory(self)), 0, NULL), ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_compare(_t1, as3_newv(any_to_classref(V_CSSStyleDeclaration_get_factory(param1)), 0, NULL), (-1)))) != 0) {
+		if ((_t1 = as3_new_value(V_CSSStyleDeclaration_get_factory(self), 0, NULL), ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_compare(_t1, as3_new_value(V_CSSStyleDeclaration_get_factory(param1), 0, NULL), (-1)))) != 0) {
 			return false;
 		}
 	}
@@ -271,7 +271,7 @@ bool CSSStyleDeclaration_equals(CSSStyleDeclaration *self, CSSStyleDeclaration *
 		return false;
 	}
 	if (!any_is_null(V_CSSStyleDeclaration_get_defaultFactory(self))) {
-		if ((_t2 = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_defaultFactory(self)), 0, NULL), ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_compare(_t2, as3_newv(any_to_classref(V_CSSStyleDeclaration_get_defaultFactory(param1)), 0, NULL), (-1)))) != 0) {
+		if ((_t2 = as3_new_value(V_CSSStyleDeclaration_get_defaultFactory(self), 0, NULL), ((ObjectUtil_inited ? (void)0 : ObjectUtil_static_init()), ObjectUtil_compare(_t2, as3_new_value(V_CSSStyleDeclaration_get_defaultFactory(param1), 0, NULL), (-1)))) != 0) {
 			return false;
 		}
 	}
@@ -300,7 +300,7 @@ Any CSSStyleDeclaration_getStyle(CSSStyleDeclaration *self, const char *param1)
 	}
 	if (!any_is_null(V_CSSStyleDeclaration_get_factory(self))) {
 		dyn_set_site(&_dx1, &CSSStyleDeclaration_class, V_CSSStyleDeclaration_get_factory(self), "prototype", any_obj(Dict_new()));
-		_loc2_ = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_factory(self)), 0, NULL);
+		_loc2_ = as3_new_value(V_CSSStyleDeclaration_get_factory(self), 0, NULL);
 		_loc3_ = dyn_index_in(&CSSStyleDeclaration_class, _loc2_, any_str(param1));
 		if (!any_strict_eq(_loc3_, ANY_UNDEF)) {
 			return _loc3_;
@@ -308,7 +308,7 @@ Any CSSStyleDeclaration_getStyle(CSSStyleDeclaration *self, const char *param1)
 	}
 	if (!any_is_null(V_CSSStyleDeclaration_get_defaultFactory(self))) {
 		dyn_set_site(&_dx2, &CSSStyleDeclaration_class, V_CSSStyleDeclaration_get_defaultFactory(self), "prototype", any_obj(Dict_new()));
-		_loc2_ = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_defaultFactory(self)), 0, NULL);
+		_loc2_ = as3_new_value(V_CSSStyleDeclaration_get_defaultFactory(self), 0, NULL);
 		_loc3_ = dyn_index_in(&CSSStyleDeclaration_class, _loc2_, any_str(param1));
 		if (!any_strict_eq(_loc3_, ANY_UNDEF)) {
 			return _loc3_;
@@ -345,7 +345,7 @@ void CSSStyleDeclaration_setStyle(CSSStyleDeclaration *self, const char *param1,
 		CSSStyleDeclaration_setLocalStyle((CSSStyleDeclaration *)self, param1, param2);
 	}
 	_loc5_ = (*((SystemManagerGlobals_inited ? (void)0 : SystemManagerGlobals_static_init()), &SystemManagerGlobals_topLevelSystemManagers));
-	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc5_)->length);
+	_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc5_)));
 	if (_loc4_) {
 		_loc7_ = 0;
 		while (_loc7_ < _loc6_) {
@@ -388,7 +388,7 @@ void CSSStyleDeclaration_setLocalStyle(CSSStyleDeclaration *self, const char *pa
 		}
 	}
 	if (!any_is_null(V_CSSStyleDeclaration_get_defaultFactory(self))) {
-		_loc4_ = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_defaultFactory(self)), 0, NULL);
+		_loc4_ = as3_new_value(V_CSSStyleDeclaration_get_defaultFactory(self), 0, NULL);
 		if (!any_strict_eq(dyn_index_in(&CSSStyleDeclaration_class, _loc4_, any_str(param1)), param2)) {
 			if (!(any_to_bool(V_CSSStyleDeclaration_get_overrides(self)))) {
 				V_CSSStyleDeclaration_set_overrides(self, any_obj(Dict_new()));
@@ -399,7 +399,7 @@ void CSSStyleDeclaration_setLocalStyle(CSSStyleDeclaration *self, const char *pa
 		}
 	}
 	if (!any_is_null(V_CSSStyleDeclaration_get_factory(self))) {
-		_loc4_ = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_factory(self)), 0, NULL);
+		_loc4_ = as3_new_value(V_CSSStyleDeclaration_get_factory(self), 0, NULL);
 		if (!any_strict_eq(dyn_index_in(&CSSStyleDeclaration_class, _loc4_, any_str(param1)), param2)) {
 			if (!(any_to_bool(V_CSSStyleDeclaration_get_overrides(self)))) {
 				V_CSSStyleDeclaration_set_overrides(self, any_obj(Dict_new()));
@@ -431,11 +431,11 @@ Any CSSStyleDeclaration_createProtoChainRoot(CSSStyleDeclaration *self)
 	_loc1_ = any_obj(Dict_new());
 	if (!any_is_null(V_CSSStyleDeclaration_get_defaultFactory(self))) {
 		dyn_set_site(&_dx5, &CSSStyleDeclaration_class, V_CSSStyleDeclaration_get_defaultFactory(self), "prototype", _loc1_);
-		_loc1_ = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_defaultFactory(self)), 0, NULL);
+		_loc1_ = as3_new_value(V_CSSStyleDeclaration_get_defaultFactory(self), 0, NULL);
 	}
 	if (!any_is_null(V_CSSStyleDeclaration_get_factory(self))) {
 		dyn_set_site(&_dx6, &CSSStyleDeclaration_class, V_CSSStyleDeclaration_get_factory(self), "prototype", _loc1_);
-		_loc1_ = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_factory(self)), 0, NULL);
+		_loc1_ = as3_new_value(V_CSSStyleDeclaration_get_factory(self), 0, NULL);
 	}
 	Dict_set(self->clones, _loc1_, any_num(1));
 	return _loc1_;
@@ -486,21 +486,21 @@ Any CSSStyleDeclaration_addStyleToProtoChain(CSSStyleDeclaration *self, Any para
 	}
 	if (!any_is_null(V_CSSStyleDeclaration_get_defaultFactory(self))) {
 		dyn_set_site(&_dx7, &CSSStyleDeclaration_class, V_CSSStyleDeclaration_get_defaultFactory(self), "prototype", chain);
-		chain = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_defaultFactory(self)), 0, NULL);
+		chain = as3_new_value(V_CSSStyleDeclaration_get_defaultFactory(self), 0, NULL);
 		nodeAddedToChain = true;
 	}
 	objectFactory = any_obj(NULL);
 	if (!any_is_null(V_CSSStyleDeclaration_get_factory(self))) {
-		objectFactory = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_factory(self)), 0, NULL);
+		objectFactory = as3_new_value(V_CSSStyleDeclaration_get_factory(self), 0, NULL);
 		dyn_set_site(&_dx8, &CSSStyleDeclaration_class, V_CSSStyleDeclaration_get_factory(self), "prototype", chain);
-		chain = as3_newv(any_to_classref(V_CSSStyleDeclaration_get_factory(self)), 0, NULL);
+		chain = as3_new_value(V_CSSStyleDeclaration_get_factory(self), 0, NULL);
 		nodeAddedToChain = true;
 	}
 	if (any_to_bool(V_CSSStyleDeclaration_get_overrides(self))) {
 		if (any_is_null(V_CSSStyleDeclaration_get_defaultFactory(self)) && any_is_null(V_CSSStyleDeclaration_get_factory(self))) {
 			emptyObjectFactory = any_fn4(_env, (void *)CSSStyleDeclaration_fn1, CSSStyleDeclaration_fn1_thunk, 0);
 			dyn_set_site(&_dx9, &CSSStyleDeclaration_class, emptyObjectFactory, "prototype", chain);
-			chain = as3_newv(any_to_classref(emptyObjectFactory), 0, NULL);
+			chain = as3_new_value(emptyObjectFactory, 0, NULL);
 			nodeAddedToChain = true;
 		}
 		for (_l1 = any_keys(V_CSSStyleDeclaration_get_overrides(self)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
@@ -517,7 +517,7 @@ Any CSSStyleDeclaration_addStyleToProtoChain(CSSStyleDeclaration *self, Any para
 			filteredChain = any_obj(Dict_new());
 			filterObjectFactory = any_fn4(_env, (void *)CSSStyleDeclaration_fn2, CSSStyleDeclaration_fn2_thunk, 0);
 			dyn_set_site(&_dx10, &CSSStyleDeclaration_class, filterObjectFactory, "prototype", originalChain);
-			filteredChain = as3_newv(any_to_classref(filterObjectFactory), 0, NULL);
+			filteredChain = as3_new_value(filterObjectFactory, 0, NULL);
 			for (_l2 = any_keys(chain), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 				i = any_coerce_str(List_get(_l2, _i2));
 				if (!any_is_null(dyn_index_in(&CSSStyleDeclaration_class, filterMap, any_str(i)))) {

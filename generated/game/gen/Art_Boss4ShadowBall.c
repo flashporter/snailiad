@@ -154,6 +154,7 @@ static const As3GcRef Art_Boss4ShadowBall_gcRefs[] = {
 	{(uint16_t)offsetof(Art_Boss4ShadowBall, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_Boss4ShadowBall, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_Boss4ShadowBall, _clipBd), 0},
+	{(uint16_t)offsetof(Art_Boss4ShadowBall, _filterBd), 0},
 	{(uint16_t)offsetof(Art_Boss4ShadowBall, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_Boss4ShadowBall, _ct), 0},
 	{(uint16_t)offsetof(Art_Boss4ShadowBall, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_Boss4ShadowBall_class = {
 	"Art_Boss4ShadowBall", &BitmapAsset_class, (void *(*)(void))Art_Boss4ShadowBall_new,
 	.gvt = &Art_Boss4ShadowBall_gvt,
 	.gcRefs = Art_Boss4ShadowBall_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_Boss4ShadowBall *Art_Boss4ShadowBall_new(void)

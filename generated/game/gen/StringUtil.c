@@ -59,7 +59,7 @@ const char *StringUtil_trimArrayElements(const char *param1, const char *param2)
 	_loc5_ = 0;
 	if (!as3_streq(param1, "") && (param1 != NULL)) {
 		_loc3_ = as3_str_split(AS3_NN(const char *, param1), param2, 0x7fffffff);
-		_loc4_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
+		_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, _loc3_)));
 		_loc5_ = 0;
 		while (_loc5_ < _loc4_) {
 			_t1 = _loc3_, _t2 = _loc5_, _t3 = StringUtil_trim(any_coerce_str(List_get(_loc3_, _loc5_))), List_set(_t1, _t2, any_str(_t3));
@@ -104,10 +104,10 @@ const char *StringUtil_substitute(const char *param1, As3List *rest)
 	if (param1 == NULL) {
 		return "";
 	}
-	_loc3_ = AS3_NN(As3List *, rest)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, rest));
 	if (((int64_t)_loc3_ == (int64_t)1) && as3_is(any_to_inst(List_get(rest, 0)), &As3List_class)) {
 		_loc4_ = (As3List *)as3_as(any_to_inst(List_get(rest, 0)), &As3List_class);
-		_loc3_ = AS3_NN(As3List *, _loc4_)->length;
+		_loc3_ = List_length(AS3_NN(As3List *, _loc4_));
 	} else {
 		_loc4_ = rest;
 	}

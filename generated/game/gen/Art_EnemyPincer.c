@@ -154,6 +154,7 @@ static const As3GcRef Art_EnemyPincer_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyPincer, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyPincer, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyPincer, _clipBd), 0},
+	{(uint16_t)offsetof(Art_EnemyPincer, _filterBd), 0},
 	{(uint16_t)offsetof(Art_EnemyPincer, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyPincer, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyPincer, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_EnemyPincer_class = {
 	"Art_EnemyPincer", &BitmapAsset_class, (void *(*)(void))Art_EnemyPincer_new,
 	.gvt = &Art_EnemyPincer_gvt,
 	.gcRefs = Art_EnemyPincer_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_EnemyPincer *Art_EnemyPincer_new(void)

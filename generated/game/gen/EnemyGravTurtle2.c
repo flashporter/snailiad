@@ -124,7 +124,7 @@ void EnemyGravTurtle2_ctor(EnemyGravTurtle2 *self, int32_t param1, int32_t param
 	param2 -= EnemyGravTurtle2_IMG_OFS_Y;
 	self->elapsed = 0;
 	self->jumpTimeoutIndex = AS3_INT(((Number)self->y / 16));
-	self->jumpTimeoutIndex = AS3_INT(as3_mod(self->jumpTimeoutIndex, AS3_NN(As3List *, EnemyGravTurtle2_JUMP_TIMEOUT)->length));
+	self->jumpTimeoutIndex = AS3_INT(as3_mod(self->jumpTimeoutIndex, List_length(AS3_NN(As3List *, EnemyGravTurtle2_JUMP_TIMEOUT))));
 	self->jumpTimeout = any_to_num(List_get(EnemyGravTurtle2_JUMP_TIMEOUT, self->jumpTimeoutIndex));
 	self->flipTimeout = 99999999;
 	if (param3) {
@@ -168,7 +168,7 @@ void EnemyGravTurtle2_update(EnemyGravTurtle2 *self)
 		self->jumpTimeout -= FlxG_elapsed;
 		if (self->jumpTimeout < 0) {
 			++self->jumpTimeoutIndex;
-			self->jumpTimeoutIndex = AS3_INT(as3_mod(self->jumpTimeoutIndex, AS3_NN(As3List *, EnemyGravTurtle2_JUMP_TIMEOUT)->length));
+			self->jumpTimeoutIndex = AS3_INT(as3_mod(self->jumpTimeoutIndex, List_length(AS3_NN(As3List *, EnemyGravTurtle2_JUMP_TIMEOUT))));
 			self->jumpTimeout = any_to_num(List_get(EnemyGravTurtle2_JUMP_TIMEOUT, self->jumpTimeoutIndex));
 			self->flipTimeout = EnemyGravTurtle2_FLIP_TIMEOUT;
 			if (FlxSprite_get_facing((FlxSprite *)self) == FlxSprite_RIGHT) {

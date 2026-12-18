@@ -176,10 +176,10 @@ As3List *Effect_mergeArrays(As3List *param1, As3List *param2)
 	_loc5_ = 0;
 	if (param2 != NULL) {
 		_loc3_ = 0;
-		while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, param2)->length)) {
+		while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, param2)))) {
 			_loc4_ = true;
 			_loc5_ = 0;
-			while ((int64_t)_loc5_ < (int64_t)(AS3_NN(As3List *, param1)->length)) {
+			while ((int64_t)_loc5_ < (int64_t)(List_length(AS3_NN(As3List *, param1)))) {
 				if (any_eq(List_get(param1, _loc5_), List_get(param2, _loc3_))) {
 					_loc4_ = false;
 					break;
@@ -204,7 +204,7 @@ As3List *Effect_stripUnchangedValues(As3List *param1)
 	As3List *_l1;
 	_loc3_ = any_obj(NULL);
 	_loc2_ = 0;
-	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, param1)->length)) {
+	while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, param1)))) {
 		if (!any_eq(dyn_get_site(&_dx1, &Effect_class, List_get(param1, _loc2_), "stripUnchangedValues"), any_bool(false))) {
 			for (_l1 = any_keys(dyn_get_site(&_dx2, &Effect_class, List_get(param1, _loc2_), "start")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				_loc3_ = List_get(_l1, _i1);
@@ -353,7 +353,7 @@ void Effect_set_hideFocusRing(Effect *self, bool param1)
 bool Effect_get_isPlaying(Effect *self)
 {
 	AS3_SELF(self);
-	return ((self->_instances != NULL) && ((int64_t)(AS3_NN(As3List *, self->_instances)->length) > (int64_t)0));
+	return ((self->_instances != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, self->_instances))) > (int64_t)0));
 	return false;
 }
 
@@ -402,7 +402,7 @@ void Effect_set_relevantStyles(Effect *self, As3List *param1)
 Any Effect_get_target(Effect *self)
 {
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, self->_targets)->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->_targets))) > (int64_t)0) {
 		return List_get(self->_targets, 0);
 	}
 	return any_obj(NULL);
@@ -430,10 +430,10 @@ void Effect_set_targets(Effect *self, As3List *param1)
 	int32_t _loc2_ = 0;
 	Number _loc3_ = NAN;
 	AS3_SELF(self);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc3_ = (int32_t)(uint32_t)(((int64_t)_loc2_ - 1));
 	while (_loc3_ >= 0) {
-		if (any_is_null(List_get(param1, AS3_INT(_loc3_)))) {
+		if (any_is_null(List_getN(param1, _loc3_))) {
 			List_spliceDrop(AS3_NN(As3List *, param1), AS3_INT(_loc3_), 1, NULL);
 		}
 		_loc3_--;
@@ -460,7 +460,7 @@ Number Effect_get_playheadTime(Effect *self)
 	void *_t1;
 	AS3_SELF(self);
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_instances)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->_instances)))) {
 		if (any_to_bool(List_get(self->_instances, _loc1_))) {
 			return V_IEffectInstance_get_playheadTime((_t1 = ((void *)List_getObj(self->_instances, _loc1_)), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance")));
 		}
@@ -476,12 +476,12 @@ void Effect_set_playheadTime(Effect *self, Number param1)
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc2_ = false;
-	if ((int64_t)(AS3_NN(As3List *, self->_instances)->length) == (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->_instances))) == (int64_t)0) {
 		Effect_play((Effect *)self, NULL, false);
 		_loc2_ = true;
 	}
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, self->_instances)->length)) {
+	while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, self->_instances)))) {
 		if (any_to_bool(List_get(self->_instances, _loc3_))) {
 			V_EffectInstance_set_playheadTime(((EffectInstance *)any_cast(List_get(self->_instances, _loc3_), &EffectInstance_class)), param1);
 		}
@@ -513,7 +513,7 @@ As3List *Effect_createInstances(Effect *self, As3List *param1)
 		param1 = Effect_get_targets(self);
 	}
 	_loc2_ = List_new();
-	_loc3_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc4_ = 0;
 	_loc5_ = 0;
 	while (_loc5_ < _loc3_) {
@@ -557,7 +557,7 @@ void *Effect_createInstance(Effect *self, Any param1)
 		_loc2_ = (void *)(_t1 = ((void *)any_to_obj(as3_newv(self->instanceClass, 1, (Any[]){param1}))), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance"));
 		V_Effect_initInstance(self, _loc2_);
 		if (_loc5_) {
-			_loc6_ = (int32_t)(AS3_NN(As3List *, self->propertyChangesArray)->length);
+			_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, self->propertyChangesArray)));
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				if (any_eq(dyn_get_site(&_dx11, &Effect_class, List_get(self->propertyChangesArray, _loc7_), "target"), param1)) {
@@ -600,7 +600,7 @@ void Effect_deleteInstance(Effect *self, void *param1)
 	V_EventDispatcher_removeEventListener(((EventDispatcher *)as3_cast((void *)param1, &EventDispatcher_class)), EffectEvent_EFFECT_START, any_fn(self, (void *)Effect_effectStartHandler), false);
 	V_EventDispatcher_removeEventListener(((EventDispatcher *)as3_cast((void *)param1, &EventDispatcher_class)), EffectEvent_EFFECT_STOP, any_fn(self, (void *)Effect_effectStopHandler), false);
 	V_EventDispatcher_removeEventListener(((EventDispatcher *)as3_cast((void *)param1, &EventDispatcher_class)), EffectEvent_EFFECT_END, any_fn(self, (void *)Effect_effectEndHandler), false);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_instances)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_instances)));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
 		if (any_strict_eq(List_get(self->_instances, _loc3_), any_obj(param1))) {
@@ -636,7 +636,7 @@ As3List *Effect_play(Effect *self, As3List *param1, bool param2)
 		self->applyEndValuesWhenDone = true;
 	}
 	_loc3_ = Effect_createInstances((Effect *)self, param1);
-	_loc4_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, _loc3_)));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		_loc6_ = (void *)(_t3 = ((void *)List_getObj(_loc3_, _loc5_)), _t3 == NULL || as3_is_IEffectInstance(_t3) ? (IEffectInstance *)_t3 : (IEffectInstance *)as3_cast_fail(any_obj(_t3), "IEffectInstance"));
@@ -658,7 +658,7 @@ void Effect_pause(Effect *self)
 	_loc2_ = 0;
 	if (Effect_get_isPlaying(self) && !self->isPaused) {
 		self->isPaused = true;
-		_loc1_ = (int32_t)(AS3_NN(As3List *, self->_instances)->length);
+		_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, self->_instances)));
 		_loc2_ = 0;
 		while (_loc2_ < _loc1_) {
 			V_IEffectInstance_pause((_t1 = ((void *)List_getObj(self->_instances, _loc2_)), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance")));
@@ -675,10 +675,10 @@ void Effect_stop(Effect *self)
 	void *_t1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
-	_loc1_ = (int32_t)(AS3_NN(As3List *, self->_instances)->length);
+	_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, self->_instances)));
 	_loc2_ = _loc1_;
 	while (_loc2_ >= 0) {
-		_loc3_ = (void *)(_t1 = ((void *)List_getObj(self->_instances, AS3_INT(_loc2_))), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance"));
+		_loc3_ = (void *)(_t1 = ((void *)any_to_obj(List_getN(self->_instances, _loc2_))), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance"));
 		if (_loc3_ != NULL) {
 			V_IEffectInstance_stop(_loc3_);
 		}
@@ -696,7 +696,7 @@ void Effect_resume(Effect *self)
 	_loc2_ = 0;
 	if (Effect_get_isPlaying(self) && self->isPaused) {
 		self->isPaused = false;
-		_loc1_ = (int32_t)(AS3_NN(As3List *, self->_instances)->length);
+		_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, self->_instances)));
 		_loc2_ = 0;
 		while (_loc2_ < _loc1_) {
 			V_IEffectInstance_resume((_t1 = ((void *)List_getObj(self->_instances, _loc2_)), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance")));
@@ -714,7 +714,7 @@ void Effect_reverse(Effect *self)
 	_loc1_ = 0;
 	_loc2_ = 0;
 	if (Effect_get_isPlaying(self)) {
-		_loc1_ = (int32_t)(AS3_NN(As3List *, self->_instances)->length);
+		_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, self->_instances)));
 		_loc2_ = 0;
 		while (_loc2_ < _loc1_) {
 			V_IEffectInstance_reverse((_t1 = ((void *)List_getObj(self->_instances, _loc2_)), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance")));
@@ -736,10 +736,10 @@ void Effect_end(Effect *self, void *param1)
 	if (param1 != NULL) {
 		V_IEffectInstance_end(param1);
 	} else {
-		_loc2_ = (int32_t)(AS3_NN(As3List *, self->_instances)->length);
+		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_instances)));
 		_loc3_ = (int32_t)(uint32_t)(((int64_t)_loc2_ - 1));
 		while (_loc3_ >= 0) {
-			_loc4_ = (void *)(_t1 = ((void *)List_getObj(self->_instances, AS3_INT(_loc3_))), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance"));
+			_loc4_ = (void *)(_t1 = ((void *)any_to_obj(List_getN(self->_instances, _loc3_))), _t1 == NULL || as3_is_IEffectInstance(_t1) ? (IEffectInstance *)_t1 : (IEffectInstance *)as3_cast_fail(any_obj(_t1), "IEffectInstance"));
 			if (_loc4_ != NULL) {
 				V_IEffectInstance_end(_loc4_);
 			}
@@ -762,7 +762,7 @@ void Effect_captureStartValues(Effect *self)
 {
 	Effect *_t1;
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, Effect_get_targets(self))->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, Effect_get_targets(self)))) > (int64_t)0) {
 		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Effect *, _t1), AS3_NN(Effect *, _t1)->propertyChangesArray, Effect_captureValues((Effect *)self, NULL, true, NULL));
 		self->_callValidateNow = true;
 	}
@@ -775,7 +775,7 @@ void Effect_captureMoreStartValues(Effect *self, As3List *param1)
 	Effect *_t1;
 	AS3_SELF(self);
 	_loc2_ = NULL;
-	if ((int64_t)(AS3_NN(As3List *, param1)->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, param1))) > (int64_t)0) {
 		_loc2_ = Effect_captureValues((Effect *)self, NULL, true, NULL);
 		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Effect *, _t1), AS3_NN(Effect *, _t1)->propertyChangesArray, ((self->propertyChangesArray != NULL) ? List_concat(AS3_NN(As3List *, self->propertyChangesArray), any_obj(_loc2_)) : _loc2_));
 	}
@@ -813,7 +813,7 @@ As3List *Effect_captureValues(Effect *self, As3List *param1, bool param2, As3Lis
 	_loc12_ = ANY_UNDEF;
 	if (!(param1 != NULL)) {
 		param1 = List_new();
-		_loc4_ = (int32_t)(AS3_NN(As3List *, Effect_get_targets(self))->length);
+		_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, Effect_get_targets(self))));
 		_loc5_ = 0;
 		while (_loc5_ < _loc4_) {
 			List_push(AS3_NN(As3List *, param1), any_obj(PropertyChanges_new(List_get(Effect_get_targets(self), _loc5_))));
@@ -821,14 +821,14 @@ As3List *Effect_captureValues(Effect *self, As3List *param1, bool param2, As3Lis
 		}
 	}
 	_loc6_ = (!(self->filterObject != NULL) ? Effect_get_relevantProperties(self) : Effect_mergeArrays(Effect_get_relevantProperties(self), AS3_NN(EffectTargetFilter *, self->filterObject)->filterProperties));
-	if (((_loc6_ != NULL)) && ((int64_t)(AS3_NN(As3List *, _loc6_)->length) > (int64_t)0)) {
-		_loc4_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	if (((_loc6_ != NULL)) && ((int64_t)(List_length(AS3_NN(As3List *, _loc6_))) > (int64_t)0)) {
+		_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 		_loc5_ = 0;
 		while (_loc5_ < _loc4_) {
 			_loc8_ = dyn_get_site(&_dx14, &Effect_class, List_get(param1, _loc5_), "target");
-			if (((param3 == NULL) || ((int64_t)(AS3_NN(As3List *, param3)->length) == (int64_t)0)) || (List_indexOf(AS3_NN(As3List *, param3), _loc8_) >= 0)) {
+			if (((param3 == NULL) || ((int64_t)(List_length(AS3_NN(As3List *, param3))) == (int64_t)0)) || (List_indexOf(AS3_NN(As3List *, param3), _loc8_) >= 0)) {
 				_loc7_ = (param2 ? dyn_get_site(&_dx15, &Effect_class, List_get(param1, _loc5_), "start") : dyn_get_site(&_dx16, &Effect_class, List_get(param1, _loc5_), "end"));
-				_loc9_ = (int32_t)(AS3_NN(As3List *, _loc6_)->length);
+				_loc9_ = (int32_t)(List_length(AS3_NN(As3List *, _loc6_)));
 				_loc10_ = 0;
 				while (_loc10_ < _loc9_) {
 					if (any_strict_eq(dyn_index_in(&Effect_class, _loc7_, List_get(_loc6_, _loc10_)), ANY_UNDEF)) {
@@ -841,15 +841,15 @@ As3List *Effect_captureValues(Effect *self, As3List *param1, bool param2, As3Lis
 		}
 	}
 	_loc11_ = (!(self->filterObject != NULL) ? Effect_get_relevantStyles(self) : Effect_mergeArrays(Effect_get_relevantStyles(self), AS3_NN(EffectTargetFilter *, self->filterObject)->filterStyles));
-	if (((_loc11_ != NULL)) && ((int64_t)(AS3_NN(As3List *, _loc11_)->length) > (int64_t)0)) {
-		_loc4_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	if (((_loc11_ != NULL)) && ((int64_t)(List_length(AS3_NN(As3List *, _loc11_))) > (int64_t)0)) {
+		_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 		_loc5_ = 0;
 		while (_loc5_ < _loc4_) {
 			_loc8_ = dyn_get_site(&_dx17, &Effect_class, List_get(param1, _loc5_), "target");
-			if (((param3 == NULL) || ((int64_t)(AS3_NN(As3List *, param3)->length) == (int64_t)0)) || (List_indexOf(AS3_NN(As3List *, param3), _loc8_) >= 0)) {
+			if (((param3 == NULL) || ((int64_t)(List_length(AS3_NN(As3List *, param3))) == (int64_t)0)) || (List_indexOf(AS3_NN(As3List *, param3), _loc8_) >= 0)) {
 				if (as3_is_IStyleClient(any_to_inst(_loc8_))) {
 					_loc7_ = (param2 ? dyn_get_site(&_dx18, &Effect_class, List_get(param1, _loc5_), "start") : dyn_get_site(&_dx19, &Effect_class, List_get(param1, _loc5_), "end"));
-					_loc9_ = (int32_t)(AS3_NN(As3List *, _loc11_)->length);
+					_loc9_ = (int32_t)(List_length(AS3_NN(As3List *, _loc11_)));
 					_loc10_ = 0;
 					while (_loc10_ < _loc9_) {
 						if (any_strict_eq(dyn_index_in(&Effect_class, _loc7_, List_get(_loc11_, _loc10_)), ANY_UNDEF)) {
@@ -904,12 +904,12 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 	_loc14_ = ANY_UNDEF;
 	_loc15_ = ANY_UNDEF;
 	_loc3_ = Effect_get_relevantProperties(self);
-	_loc4_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		_loc8_ = dyn_get_site(&_dx21, &Effect_class, List_get(param1, _loc5_), "target");
 		_loc9_ = false;
-		_loc6_ = (int32_t)(AS3_NN(As3List *, param2)->length);
+		_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, param2)));
 		_loc7_ = 0;
 		while (_loc7_ < _loc6_) {
 			if (any_eq(List_get(param2, _loc7_), _loc8_)) {
@@ -919,7 +919,7 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 			_loc7_++;
 		}
 		if (_loc9_) {
-			_loc6_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
+			_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc3_)));
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				_loc10_ = any_coerce_str(List_get(_loc3_, _loc7_));
@@ -930,7 +930,7 @@ void Effect_applyStartValues(Effect *self, As3List *param1, As3List *param2)
 				}
 				_loc7_++;
 			}
-			_loc6_ = (int32_t)(AS3_NN(As3List *, Effect_get_relevantStyles(self))->length);
+			_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, Effect_get_relevantStyles(self))));
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				_loc13_ = any_coerce_str(List_get(Effect_get_relevantStyles(self), _loc7_));
@@ -980,12 +980,12 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 		return;
 	}
 	_loc3_ = Effect_get_relevantProperties(self);
-	_loc4_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		_loc8_ = dyn_get_site(&_dx34, &Effect_class, List_get(param1, _loc5_), "target");
 		_loc9_ = false;
-		_loc6_ = (int32_t)(AS3_NN(As3List *, param2)->length);
+		_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, param2)));
 		_loc7_ = 0;
 		while (_loc7_ < _loc6_) {
 			if (any_eq(List_get(param2, _loc7_), _loc8_)) {
@@ -995,7 +995,7 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 			_loc7_++;
 		}
 		if (_loc9_) {
-			_loc6_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
+			_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc3_)));
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				_loc10_ = any_coerce_str(List_get(_loc3_, _loc7_));
@@ -1006,7 +1006,7 @@ void Effect_applyEndValues(Effect *self, As3List *param1, As3List *param2)
 				}
 				_loc7_++;
 			}
-			_loc6_ = (int32_t)(AS3_NN(As3List *, Effect_get_relevantStyles(self))->length);
+			_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, Effect_get_relevantStyles(self))));
 			_loc7_ = 0;
 			while (_loc7_ < _loc6_) {
 				_loc13_ = any_coerce_str(List_get(Effect_get_relevantStyles(self), _loc7_));
@@ -1082,7 +1082,7 @@ void Effect_effectEndHandler(Effect *self, EffectEvent *param1)
 	bool _loc2_ = false;
 	void *_loc3_ = NULL;
 	AS3_SELF(self);
-	_loc2_ = (!(self->_instances != NULL) || ((int64_t)(AS3_NN(As3List *, self->_instances)->length) == (int64_t)1));
+	_loc2_ = (!(self->_instances != NULL) || ((int64_t)(List_length(AS3_NN(As3List *, self->_instances))) == (int64_t)1));
 	if ((self->applyEndValuesWhenDone && !self->effectStopped) && _loc2_) {
 		Effect_applyEndValues((Effect *)self, self->propertyChangesArray, Effect_get_targets(self));
 	}

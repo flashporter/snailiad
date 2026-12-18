@@ -154,6 +154,7 @@ static const As3GcRef Art_HeartHudSingle_gcRefs[] = {
 	{(uint16_t)offsetof(Art_HeartHudSingle, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_HeartHudSingle, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_HeartHudSingle, _clipBd), 0},
+	{(uint16_t)offsetof(Art_HeartHudSingle, _filterBd), 0},
 	{(uint16_t)offsetof(Art_HeartHudSingle, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_HeartHudSingle, _ct), 0},
 	{(uint16_t)offsetof(Art_HeartHudSingle, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_HeartHudSingle_class = {
 	"Art_HeartHudSingle", &BitmapAsset_class, (void *(*)(void))Art_HeartHudSingle_new,
 	.gvt = &Art_HeartHudSingle_gvt,
 	.gcRefs = Art_HeartHudSingle_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_HeartHudSingle *Art_HeartHudSingle_new(void)

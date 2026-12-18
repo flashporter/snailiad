@@ -36,14 +36,14 @@ void XMLNode_ctor(XMLNode *self, uint32_t type, const char *value)
 XMLNode *XMLNode_get_firstChild(XMLNode *self)
 {
 	AS3_SELF(self);
-	return AS3_ANY_TO(XMLNode *, (((int64_t)(AS3_NN(As3List *, self->childNodes)->length) > (int64_t)0) ? List_get(self->childNodes, 0) : any_obj(NULL)), &XMLNode_class);
+	return AS3_ANY_TO(XMLNode *, (((int64_t)(List_length(AS3_NN(As3List *, self->childNodes))) > (int64_t)0) ? List_get(self->childNodes, 0) : any_obj(NULL)), &XMLNode_class);
 	return NULL;
 }
 
 XMLNode *XMLNode_get_lastChild(XMLNode *self)
 {
 	AS3_SELF(self);
-	return AS3_ANY_TO(XMLNode *, (((int64_t)(AS3_NN(As3List *, self->childNodes)->length) > (int64_t)0) ? List_get(self->childNodes, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->childNodes)->length) - 1))) : any_obj(NULL)), &XMLNode_class);
+	return AS3_ANY_TO(XMLNode *, (((int64_t)(List_length(AS3_NN(As3List *, self->childNodes))) > (int64_t)0) ? List_getN(self->childNodes, (Number)(((int64_t)(List_length(AS3_NN(As3List *, self->childNodes))) - 1))) : any_obj(NULL)), &XMLNode_class);
 	return NULL;
 }
 
@@ -57,7 +57,7 @@ void XMLNode_appendChild(XMLNode *self, XMLNode *node)
 bool XMLNode_hasChildNodes(XMLNode *self)
 {
 	AS3_SELF(self);
-	return ((int64_t)(AS3_NN(As3List *, self->childNodes)->length) > (int64_t)0);
+	return ((int64_t)(List_length(AS3_NN(As3List *, self->childNodes))) > (int64_t)0);
 	return false;
 }
 
@@ -78,11 +78,11 @@ const char *XMLNode_toString(XMLNode *self)
 		k = any_coerce_str(List_get(_l1, _i1));
 		out = AS3_CAT(out, AS3_CAT(" ", k, "=\"", List_join(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, XMLNode_escapeText(any_String(dyn_index_in(&XMLNode_class, self->attributes, any_str(k))))), "\"", 0x7fffffff)), "&quot;"), "\""));
 	}
-	if ((int64_t)(AS3_NN(As3List *, self->childNodes)->length) == (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->childNodes))) == (int64_t)0) {
 		return AS3_CAT(out, " />");
 	}
 	out = AS3_CAT(out, ">");
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->childNodes)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->childNodes))); i++) {
 		out = AS3_CAT(out, XMLNode_toString((XMLNode *)(AS3_AS(any_to_inst(List_get(self->childNodes, i)), XMLNode))));
 	}
 	return AS3_CAT(out, "</", self->nodeName, ">");

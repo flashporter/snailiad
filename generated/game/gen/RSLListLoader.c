@@ -57,7 +57,7 @@ void RSLListLoader_loadNext(RSLListLoader *self)
 	AS3_SELF(self);
 	if (!(RSLListLoader_isDone((RSLListLoader *)self))) {
 		++self->currentIndex;
-		if ((int64_t)self->currentIndex < (int64_t)(AS3_NN(As3List *, self->rslList)->length)) {
+		if ((int64_t)self->currentIndex < (int64_t)(List_length(AS3_NN(As3List *, self->rslList)))) {
 			dyn_callv_site(&_dx1, &RSLListLoader_class, List_get(self->rslList, self->currentIndex), "load", 5, (Any[]){self->chainedProgressHandler, any_fn(self, (void *)RSLListLoader_listCompleteHandler), any_fn(self, (void *)RSLListLoader_listIOErrorHandler), any_fn(self, (void *)RSLListLoader_listSecurityErrorHandler), self->chainedRSLErrorHandler});
 		}
 	}
@@ -66,7 +66,7 @@ void RSLListLoader_loadNext(RSLListLoader *self)
 RSLItem *RSLListLoader_getItem(RSLListLoader *self, int32_t param1)
 {
 	AS3_SELF(self);
-	if ((param1 < 0) || ((int64_t)param1 >= (int64_t)(AS3_NN(As3List *, self->rslList)->length))) {
+	if ((param1 < 0) || ((int64_t)param1 >= (int64_t)(List_length(AS3_NN(As3List *, self->rslList))))) {
 		return NULL;
 	}
 	return AS3_ITEM_TO(RSLItem *, List_get(self->rslList, param1), List_getObj(self->rslList, param1), &RSLItem_class);
@@ -83,14 +83,14 @@ int32_t RSLListLoader_getIndex(RSLListLoader *self)
 int32_t RSLListLoader_getItemCount(RSLListLoader *self)
 {
 	AS3_SELF(self);
-	return (int32_t)(AS3_NN(As3List *, self->rslList)->length);
+	return (int32_t)(List_length(AS3_NN(As3List *, self->rslList)));
 	return 0;
 }
 
 bool RSLListLoader_isDone(RSLListLoader *self)
 {
 	AS3_SELF(self);
-	return ((int64_t)self->currentIndex >= (int64_t)(AS3_NN(As3List *, self->rslList)->length));
+	return ((int64_t)self->currentIndex >= (int64_t)(List_length(AS3_NN(As3List *, self->rslList))));
 	return false;
 }
 

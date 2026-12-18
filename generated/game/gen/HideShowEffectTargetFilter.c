@@ -43,7 +43,7 @@ bool HideShowEffectTargetFilter_defaultFilterFunction(HideShowEffectTargetFilter
 	int32_t _loc4_ = 0;
 	AS3_SELF(self);
 	_loc5_ = NULL;
-	_loc3_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
 		_loc5_ = AS3_ITEM_TO(PropertyChanges *, List_get(param1, _loc4_), List_getObj(param1, _loc4_), &PropertyChanges_class);

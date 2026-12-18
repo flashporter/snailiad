@@ -72,7 +72,7 @@ Any BindabilityInfo_getChangeEvents(BindabilityInfo *self, const char *param1)
 			if (_t8 != NULL && as3_streq(Xml_attr(_t8, "name"), childName))
 				List_push(_t9, any_obj(_t8));
 		}
-		childDesc = (As3List *)(intptr_t)((as3_str_num(XmlList_toString(_t5)) + as3_str_num(XmlList_toString(_t9))));
+		childDesc = ((As3List *)any_to_obj(as3_xml_add(any_obj(_t5), any_obj(_t9))));
 		numChildren = (int32_t)AS3_NN(As3List *, childDesc)->length;
 		if (numChildren == 0) {
 			if (!(as3_str_truthy(Xml_attr(self->typeDescription, "dynamic")))) {

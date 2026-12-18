@@ -474,10 +474,10 @@ void ShadowNumber_ctor(ShadowNumber *self, Number param1)
 		ShadowNumber__globalHashIndex = AS3_INT((107 + ((Number)(as3_getTimer()) * 79)));
 	}
 	ShadowNumber__globalHashIndex += 53;
-	ShadowNumber__globalHashIndex = AS3_INT(as3_mod(ShadowNumber__globalHashIndex, AS3_NN(As3List *, ShadowNumber_NOISE)->length));
+	ShadowNumber__globalHashIndex = AS3_INT(as3_mod(ShadowNumber__globalHashIndex, List_length(AS3_NN(As3List *, ShadowNumber_NOISE))));
 	self->_localHashIndex = ShadowNumber__globalHashIndex;
 	ShadowNumber__globalCipherIndex += 59;
-	ShadowNumber__globalCipherIndex = AS3_INT(as3_mod(ShadowNumber__globalCipherIndex, AS3_NN(As3List *, ShadowNumber_NOISE)->length));
+	ShadowNumber__globalCipherIndex = AS3_INT(as3_mod(ShadowNumber__globalCipherIndex, List_length(AS3_NN(As3List *, ShadowNumber_NOISE))));
 	self->_localCipherIndex = ShadowNumber__globalCipherIndex;
 	ShadowNumber_set_value(self, param1);
 }
@@ -487,10 +487,10 @@ void ShadowNumber_set_value(ShadowNumber *self, Number param1)
 	ShadowNumber *_t1;
 	AS3_SELF(self);
 	self->_localCipherIndex += 67;
-	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, AS3_NN(As3List *, ShadowNumber_NOISE)->length));
+	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, List_length(AS3_NN(As3List *, ShadowNumber_NOISE))));
 	self->_value = param1;
 	self->_localHashIndex += 113;
-	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, AS3_NN(As3List *, ShadowNumber_NOISE)->length));
+	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, List_length(AS3_NN(As3List *, ShadowNumber_NOISE))));
 	_t1 = self, AS3_NN(ShadowNumber *, _t1)->_hash = (AS3_INT(self->_value) ^ AS3_INT(any_to_num(List_get(ShadowNumber_NOISE, self->_localHashIndex))));
 }
 

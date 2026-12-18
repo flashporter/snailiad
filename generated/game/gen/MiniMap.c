@@ -586,7 +586,7 @@ void MiniMap_setKnown(MiniMap *self, int32_t param1, int32_t param2, bool param3
 		++self->_totalKnown;
 		_t1 = self->totalKnownText, FlxText_set_text(_t1, (_t2 = AS3_CAT(as3_num_toString(self->_totalKnown, 10), NativeText_lang("MiniMap.setKnown#1", " ROOMS"))));
 		MapRate_setRate((MapRate *)self->mapRate, ((Number)self->_totalKnown / MiniMap_MAX_KNOWN));
-		if ((((int64_t)(AS3_NN(As3List *, self->knownList)->length) == (int64_t)0) || !any_eq(dyn_get_site(&_dx15, &MiniMap_class, List_get(self->knownList, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->knownList)->length) - 1))), "x"), any_num(param1))) || !any_eq(dyn_get_site(&_dx16, &MiniMap_class, List_get(self->knownList, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->knownList)->length) - 1))), "y"), any_num(param2))) {
+		if ((((int64_t)(List_length(AS3_NN(As3List *, self->knownList))) == (int64_t)0) || !any_eq(dyn_get_site(&_dx15, &MiniMap_class, List_getN(self->knownList, (Number)(((int64_t)(List_length(AS3_NN(As3List *, self->knownList))) - 1))), "x"), any_num(param1))) || !any_eq(dyn_get_site(&_dx16, &MiniMap_class, List_getN(self->knownList, (Number)(((int64_t)(List_length(AS3_NN(As3List *, self->knownList))) - 1))), "y"), any_num(param2))) {
 			List_push(AS3_NN(As3List *, self->knownList), any_obj(FlxPoint_new(param1, param2)));
 		}
 		dyn_index_set_in(&MiniMap_class, List_get(self->_known, _loc5_), any_num(_loc4_), any_bool(true));
@@ -610,7 +610,7 @@ void MiniMap_saveAll(MiniMap *self)
 	_loc7_ = NULL;
 	_loc1_ = Xml_parse("<mapData/>");
 	_loc2_ = 0;
-	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->knownList)->length)) {
+	while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, self->knownList)))) {
 		_loc3_ = AS3_INT(any_to_num(dyn_get_site(&_dx17, &MiniMap_class, List_get(self->knownList, _loc2_), "x")));
 		_loc4_ = AS3_INT(any_to_num(dyn_get_site(&_dx18, &MiniMap_class, List_get(self->knownList, _loc2_), "y")));
 		_loc5_ = AS3_INT(((Number)((Number)_loc3_ / 16) / MiniMap_ROOM_WIDTH));

@@ -154,6 +154,7 @@ static const As3GcRef Art_IntroPicture3_gcRefs[] = {
 	{(uint16_t)offsetof(Art_IntroPicture3, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_IntroPicture3, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_IntroPicture3, _clipBd), 0},
+	{(uint16_t)offsetof(Art_IntroPicture3, _filterBd), 0},
 	{(uint16_t)offsetof(Art_IntroPicture3, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_IntroPicture3, _ct), 0},
 	{(uint16_t)offsetof(Art_IntroPicture3, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_IntroPicture3_class = {
 	"Art_IntroPicture3", &BitmapAsset_class, (void *(*)(void))Art_IntroPicture3_new,
 	.gvt = &Art_IntroPicture3_gvt,
 	.gcRefs = Art_IntroPicture3_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_IntroPicture3 *Art_IntroPicture3_new(void)

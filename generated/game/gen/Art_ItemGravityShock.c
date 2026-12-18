@@ -154,6 +154,7 @@ static const As3GcRef Art_ItemGravityShock_gcRefs[] = {
 	{(uint16_t)offsetof(Art_ItemGravityShock, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_ItemGravityShock, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_ItemGravityShock, _clipBd), 0},
+	{(uint16_t)offsetof(Art_ItemGravityShock, _filterBd), 0},
 	{(uint16_t)offsetof(Art_ItemGravityShock, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_ItemGravityShock, _ct), 0},
 	{(uint16_t)offsetof(Art_ItemGravityShock, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_ItemGravityShock_class = {
 	"Art_ItemGravityShock", &BitmapAsset_class, (void *(*)(void))Art_ItemGravityShock_new,
 	.gvt = &Art_ItemGravityShock_gvt,
 	.gcRefs = Art_ItemGravityShock_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_ItemGravityShock *Art_ItemGravityShock_new(void)

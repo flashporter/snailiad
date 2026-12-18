@@ -154,6 +154,7 @@ static const As3GcRef Art_DoorVert_gcRefs[] = {
 	{(uint16_t)offsetof(Art_DoorVert, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_DoorVert, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_DoorVert, _clipBd), 0},
+	{(uint16_t)offsetof(Art_DoorVert, _filterBd), 0},
 	{(uint16_t)offsetof(Art_DoorVert, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_DoorVert, _ct), 0},
 	{(uint16_t)offsetof(Art_DoorVert, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_DoorVert_class = {
 	"Art_DoorVert", &BitmapAsset_class, (void *(*)(void))Art_DoorVert_new,
 	.gvt = &Art_DoorVert_gvt,
 	.gcRefs = Art_DoorVert_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_DoorVert *Art_DoorVert_new(void)

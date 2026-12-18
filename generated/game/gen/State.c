@@ -66,7 +66,7 @@ void State_initialize(State *self)
 	if (!self->initialized) {
 		self->initialized = true;
 		_loc1_ = 0;
-		while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->overrides)->length)) {
+		while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->overrides)))) {
 			V_IOverride_initialize((_t1 = ((void *)List_getObj(self->overrides, _loc1_)), _t1 == NULL || as3_is_IOverride(_t1) ? (IOverride *)_t1 : (IOverride *)as3_cast_fail(any_obj(_t1), "IOverride")));
 			_loc1_++;
 		}

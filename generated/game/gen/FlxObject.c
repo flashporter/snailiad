@@ -137,7 +137,7 @@ void FlxObject_destroy(FlxObject *self)
 	AS3_STORE_FIELD(FlxRect *, self, self->colHullX, NULL);
 	AS3_STORE_FIELD(FlxRect *, self, self->colHullY, NULL);
 	AS3_STORE_FIELD(FlxPoint *, self, self->colVector, NULL);
-	_loc1_ = (int32_t)(AS3_NN(As3List *, self->colOffsets)->length);
+	_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, self->colOffsets)));
 	_loc2_ = 0;
 	while (_loc2_ < _loc1_) {
 		List_set(self->colOffsets, _loc2_, any_obj(NULL));

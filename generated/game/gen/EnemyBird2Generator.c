@@ -110,7 +110,7 @@ void EnemyBird2Generator_ctor(EnemyBird2Generator *self, int32_t param1, int32_t
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, 9999, 0, 0, false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->visible = false;
-	_t1 = self, (_t2 = as3_mod(Math_abs(AS3_INT((((Number)param1 * 23) - ((Number)param2 * 17)))), AS3_NN(As3List *, self->TIMEOUTS)->length), AS3_NN(EnemyBird2Generator *, _t1)->listPos = AS3_INT(_t2), _t2);
+	_t1 = self, (_t2 = as3_mod(Math_abs(AS3_INT((((Number)param1 * 23) - ((Number)param2 * 17)))), List_length(AS3_NN(As3List *, self->TIMEOUTS))), AS3_NN(EnemyBird2Generator *, _t1)->listPos = AS3_INT(_t2), _t2);
 	self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 	self->active = true;
 }
@@ -144,7 +144,7 @@ void EnemyBird2Generator_update(EnemyBird2Generator *self)
 	self->timeout -= FlxG_elapsed;
 	if (self->timeout < 0) {
 		++self->listPos;
-		self->listPos = AS3_INT(as3_mod(self->listPos, AS3_NN(As3List *, self->TIMEOUTS)->length));
+		self->listPos = AS3_INT(as3_mod(self->listPos, List_length(AS3_NN(As3List *, self->TIMEOUTS))));
 		self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 		_loc1_ = ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.5) ? (((-FlxG_scroll->x) + FlxG_width) - 8) : ((-FlxG_scroll->x) - 8));
 		if (Math_abs((AS3_NN(Player *, PlayState_player)->x - _loc1_)) < 75) {

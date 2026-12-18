@@ -124,7 +124,7 @@ void BubbleGenerator_ctor(BubbleGenerator *self, int32_t param1, int32_t param2)
 	self->widthX = (self->maxX - self->minX);
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->visible = false;
-	self->listPos = AS3_INT(as3_mod(((((Number)param1 * 4) + ((Number)param2 * 20))), AS3_NN(As3List *, self->TIMEOUTS)->length));
+	self->listPos = AS3_INT(as3_mod(((((Number)param1 * 4) + ((Number)param2 * 20))), List_length(AS3_NN(As3List *, self->TIMEOUTS))));
 	self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 	self->timeout = as3_mod(self->timeout, as3_mod(param1, 20));
 	_t1 = self, AS3_STORE_FIELD(FlxGroup *, AS3_NN(BubbleGenerator *, _t1), AS3_NN(BubbleGenerator *, _t1)->group, FlxGroup_new());
@@ -198,7 +198,7 @@ void BubbleGenerator_update(BubbleGenerator *self)
 	self->timeout -= FlxG_elapsed;
 	if ((self->timeout < 0) && (FlxGroup_countLiving((FlxGroup *)self->group) < self->MAX_BUBBLES)) {
 		++self->listPos;
-		self->listPos = AS3_INT(as3_mod(self->listPos, AS3_NN(As3List *, self->TIMEOUTS)->length));
+		self->listPos = AS3_INT(as3_mod(self->listPos, List_length(AS3_NN(As3List *, self->TIMEOUTS))));
 		self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
 		_loc5_ = (_t6 = self->minX, (_t6 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * self->widthX)));
 		_loc6_ = ((-FlxG_scroll->y) + FlxG_height);

@@ -265,14 +265,14 @@ void Subscreen_destroy(Subscreen *self)
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->texts)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->texts)))) {
 		List_set(self->texts, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
 	AS3_STORE_FIELD(As3List *, self, self->texts, NULL);
 	AS3_STORE_FIELD(As3List *, self, self->textY, NULL);
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->weaponText)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->weaponText)))) {
 		List_set(self->weaponText, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
@@ -439,7 +439,7 @@ void Subscreen_updatePosition(Subscreen *self)
 	_t1 = self->panel, AS3_NN(FlxSprite *, _t1)->y = Utility_integrate(AS3_NN(FlxSprite *, self->panel)->y, self->targetY, Subscreen_SCROLL_RATE, FlxG_elapsed, 1.1);
 	_t2 = self->bg, FlxSprite_set_alpha(_t2, (_t3 = Utility_integrate(FlxSprite_get_alpha(self->bg), self->targetBgAlpha, Subscreen_ALPHA_RATE, FlxG_elapsed, 0.1)));
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->texts)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->texts)))) {
 		dyn_set_site(&_dx14, &Subscreen_class, List_get(self->texts, _loc1_), "y", any_add(any_num(AS3_NN(FlxSprite *, self->panel)->y), List_get(self->textY, _loc1_)));
 		_loc1_++;
 	}
@@ -462,7 +462,7 @@ void Subscreen_updateWeapons(Subscreen *self)
 	}
 	_loc1_ = Player_getCurrentWeapon((Player *)PlayState_player);
 	_loc2_ = 0;
-	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->weaponText)->length)) {
+	while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, self->weaponText)))) {
 		_t1 = List_get(self->weaponText, _loc2_), dyn_set_site(&_dx15, &Subscreen_class, _t1, "visible", any_bool(Player_hasWeapon((Player *)PlayState_player, _loc2_)));
 		dyn_set_site(&_dx16, &Subscreen_class, List_get(self->weaponText, _loc2_), "alpha", any_num(((_loc1_ == _loc2_) ? 1 : 0.6)));
 		dyn_set_site(&_dx17, &Subscreen_class, List_get(self->weaponText, _loc2_), "y", any_num((self->WEAPON_Y + AS3_NN(FlxSprite *, self->panel)->y)));

@@ -154,6 +154,7 @@ static const As3GcRef FlxTilemap_ImgAuto_gcRefs[] = {
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _clipBd), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _filterBd), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _ct), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class FlxTilemap_ImgAuto_class = {
 	"FlxTilemap_ImgAuto", &BitmapAsset_class, (void *(*)(void))FlxTilemap_ImgAuto_new,
 	.gvt = &FlxTilemap_ImgAuto_gvt,
 	.gcRefs = FlxTilemap_ImgAuto_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 FlxTilemap_ImgAuto *FlxTilemap_ImgAuto_new(void)

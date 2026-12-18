@@ -69,7 +69,7 @@ Any ComponentDescriptor_get_properties(ComponentDescriptor *self)
 	if (any_to_bool(self->_properties)) {
 		_loc1_ = ((As3List *)any_to_obj(dyn_get_site(&_dx2, &ComponentDescriptor_class, self->_properties, "childDescriptors")));
 		if (_loc1_ != NULL) {
-			_loc2_ = (int32_t)(AS3_NN(As3List *, _loc1_)->length);
+			_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, _loc1_)));
 			_loc3_ = 0;
 			while (_loc3_ < _loc2_) {
 				dyn_set_site(&_dx3, &ComponentDescriptor_class, List_get(_loc1_, _loc3_), "document", self->document);

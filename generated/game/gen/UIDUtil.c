@@ -71,30 +71,30 @@ const char *UIDUtil_createUID(void)
 	_loc2_ = 0;
 	_loc3_ = 0;
 	while (_loc3_ < 8) {
-		_t1 = _loc1_, _t2 = _loc7_ = _loc2_++, _t5 = (_t3 = UIDUtil_ALPHA_CHAR_CODES, _t4 = as3_floor((Math_random() * 16)), List_get(_t3, AS3_INT(_t4))), List_set(_t1, AS3_INT(_t2), _t5);
+		_t1 = _loc1_, _t2 = _loc7_ = _loc2_++, _t5 = (_t3 = UIDUtil_ALPHA_CHAR_CODES, _t4 = as3_floor((Math_random() * 16)), List_getN(_t3, _t4)), List_setN(_t1, _t2, _t5);
 		_loc3_++;
 	}
 	_loc3_ = 0;
 	while (_loc3_ < 3) {
-		_t6 = _loc1_, _t7 = _loc7_ = _loc2_++, List_set(_t6, AS3_INT(_t7), any_num(45));
+		_t6 = _loc1_, _t7 = _loc7_ = _loc2_++, List_setN(_t6, _t7, any_num(45));
 		_loc4_ = 0;
 		while (_loc4_ < 4) {
-			_t8 = _loc1_, _t9 = _loc8_ = _loc2_++, _t12 = (_t10 = UIDUtil_ALPHA_CHAR_CODES, _t11 = as3_floor((Math_random() * 16)), List_get(_t10, AS3_INT(_t11))), List_set(_t8, AS3_INT(_t9), _t12);
+			_t8 = _loc1_, _t9 = _loc8_ = _loc2_++, _t12 = (_t10 = UIDUtil_ALPHA_CHAR_CODES, _t11 = as3_floor((Math_random() * 16)), List_getN(_t10, _t11)), List_setN(_t8, _t9, _t12);
 			_loc4_++;
 		}
 		_loc3_++;
 	}
-	_t13 = _loc1_, _t14 = _loc7_ = _loc2_++, List_set(_t13, AS3_INT(_t14), any_num(45));
+	_t13 = _loc1_, _t14 = _loc7_ = _loc2_++, List_setN(_t13, _t14, any_num(45));
 	_loc5_ = Date_getTime((Date *)(Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0)));
 	_loc6_ = as3_str_substr(AS3_NN(const char *, (AS3_CAT("0000000", as3_str_toUpperCase(AS3_NN(const char *, as3_num_toString(_loc5_, 16)))))), (-8), 0x7fffffff);
 	_loc3_ = 0;
 	while (_loc3_ < 8) {
-		_t15 = _loc1_, _t16 = _loc8_ = _loc2_++, _t17 = as3_str_charCodeAt(AS3_NN(const char *, _loc6_), _loc3_), List_set(_t15, AS3_INT(_t16), any_num(_t17));
+		_t15 = _loc1_, _t16 = _loc8_ = _loc2_++, _t17 = as3_str_charCodeAt(AS3_NN(const char *, _loc6_), _loc3_), List_setN(_t15, _t16, any_num(_t17));
 		_loc3_++;
 	}
 	_loc3_ = 0;
 	while (_loc3_ < 4) {
-		_t18 = _loc1_, _t19 = _loc8_ = _loc2_++, _t22 = (_t20 = UIDUtil_ALPHA_CHAR_CODES, _t21 = as3_floor((Math_random() * 16)), List_get(_t20, AS3_INT(_t21))), List_set(_t18, AS3_INT(_t19), _t22);
+		_t18 = _loc1_, _t19 = _loc8_ = _loc2_++, _t22 = (_t20 = UIDUtil_ALPHA_CHAR_CODES, _t21 = as3_floor((Math_random() * 16)), List_getN(_t20, _t21)), List_setN(_t18, _t19, _t22);
 		_loc3_++;
 	}
 	return any_coerce_str(dyn_callv_site(&_dx1, &UIDUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc1_)}));
@@ -127,11 +127,11 @@ const char *UIDUtil_fromByteArray(As3Bytes *param1)
 		_loc4_ = 0;
 		while ((int64_t)_loc4_ < (int64_t)16) {
 			if (((((int64_t)_loc4_ == (int64_t)4) || ((int64_t)_loc4_ == (int64_t)6)) || ((int64_t)_loc4_ == (int64_t)8)) || ((int64_t)_loc4_ == (int64_t)10)) {
-				_t1 = _loc2_, _t2 = _loc6_ = _loc3_++, List_set(_t1, (int32_t)(_t2), any_num(45));
+				_t1 = _loc2_, _t2 = _loc6_ = _loc3_++, List_setU(_t1, _t2, any_num(45));
 			}
 			_loc5_ = As3Bytes_readByte(param1);
-			_t3 = _loc2_, _t4 = _loc6_ = _loc3_++, _t5 = List_get(UIDUtil_ALPHA_CHAR_CODES, (int32_t)(AS3_SHR(((_loc5_ & 0xF0)), 4))), List_set(_t3, (int32_t)(_t4), _t5);
-			_t6 = _loc2_, _t7 = _loc7_ = _loc3_++, _t8 = List_get(UIDUtil_ALPHA_CHAR_CODES, (_loc5_ & 0x0F)), List_set(_t6, (int32_t)(_t7), _t8);
+			_t3 = _loc2_, _t4 = _loc6_ = _loc3_++, _t5 = List_getU(UIDUtil_ALPHA_CHAR_CODES, AS3_SHR(((_loc5_ & 0xF0)), 4)), List_setU(_t3, _t4, _t5);
+			_t6 = _loc2_, _t7 = _loc7_ = _loc3_++, _t8 = List_get(UIDUtil_ALPHA_CHAR_CODES, (_loc5_ & 0x0F)), List_setU(_t6, _t7, _t8);
 			_loc4_++;
 		}
 		return any_coerce_str(dyn_callv_site(&_dx2, &UIDUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc2_)}));
@@ -245,7 +245,7 @@ const char *UIDUtil_getUID(Any volatile param1)
 				}
 				if (as3_is(any_to_inst(item), &As3Xml_class)) {
 					xitem = any_to_xml(item);
-					nodeKind = any_coerce_str(any_callv(any_obj(Xml_child(xitem, "nodeKind")), 0, NULL));
+					nodeKind = Xml_nodeKind(xitem);
 					if (as3_streq(nodeKind, "text") || as3_streq(nodeKind, "attribute")) {
 						{ const char *_ret = Xml_toString(xitem);
 						as3_try_leave();

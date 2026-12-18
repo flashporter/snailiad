@@ -391,6 +391,7 @@ static const As3GcRef ToolTip_gcRefs[] = {
 	{(uint16_t)offsetof(ToolTip, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ToolTip, scale9Grid), 0},
 	{(uint16_t)offsetof(ToolTip, _clipBd), 0},
+	{(uint16_t)offsetof(ToolTip, _filterBd), 0},
 	{(uint16_t)offsetof(ToolTip, _cacheBd), 0},
 	{(uint16_t)offsetof(ToolTip, _ct), 0},
 	{(uint16_t)offsetof(ToolTip, focusRect), 1},
@@ -458,7 +459,7 @@ const As3Class ToolTip_class = {
 	"ToolTip", &UIComponent_class, (void *(*)(void))ToolTip_new,
 	.gvt = &ToolTip_gvt,
 	.gcRefs = ToolTip_gcRefs,
-	.gcRefCount = 76,
+	.gcRefCount = 77,
 };
 
 ToolTip *ToolTip_new(void)

@@ -338,7 +338,7 @@ void Boss2Rush_moveChildren(Boss2Rush *self)
 			self->lmode = Boss2Rush_FOOTMODE_MOVE;
 			AS3_NN(Boss2RushEye *, self->leye)->shouldAttack = true;
 			self->lfootRaiseTimeout = 1000000;
-			_t1 = self, AS3_NN(Boss2Rush *, _t1)->lfootStompTimeout = (Number)(((int64_t)(AS3_INT((any_to_num((_t2 = self->TIMEOUTS, _t3 = as3_mod(++self->lfootStompTimeoutIndex, AS3_NN(As3List *, self->TIMEOUTS)->length), List_get(_t2, AS3_INT(_t3)))) * 360))) + 60));
+			_t1 = self, AS3_NN(Boss2Rush *, _t1)->lfootStompTimeout = (Number)(((int64_t)(AS3_INT((any_to_num((_t2 = self->TIMEOUTS, _t3 = as3_mod(++self->lfootStompTimeoutIndex, List_length(AS3_NN(As3List *, self->TIMEOUTS))), List_getN(_t2, _t3))) * 360))) + 60));
 			if (self->mode == Boss2Rush_MODE_SYNC) {
 				self->lfootStompTimeout = 10;
 			}
@@ -374,7 +374,7 @@ void Boss2Rush_moveChildren(Boss2Rush *self)
 			self->rmode = Boss2Rush_FOOTMODE_MOVE;
 			AS3_NN(Boss2RushEye *, self->reye)->shouldAttack = true;
 			self->rfootRaiseTimeout = 1000000;
-			_t4 = self, AS3_NN(Boss2Rush *, _t4)->rfootStompTimeout = (Number)(((int64_t)(AS3_INT((any_to_num((_t5 = self->TIMEOUTS, _t6 = as3_mod(++self->lfootStompTimeoutIndex, AS3_NN(As3List *, self->TIMEOUTS)->length), List_get(_t5, AS3_INT(_t6)))) * 360))) + 60));
+			_t4 = self, AS3_NN(Boss2Rush *, _t4)->rfootStompTimeout = (Number)(((int64_t)(AS3_INT((any_to_num((_t5 = self->TIMEOUTS, _t6 = as3_mod(++self->lfootStompTimeoutIndex, List_length(AS3_NN(As3List *, self->TIMEOUTS))), List_getN(_t5, _t6))) * 360))) + 60));
 			if (self->mode == Boss2Rush_MODE_SYNC) {
 				self->rfootStompTimeout = 10;
 			}

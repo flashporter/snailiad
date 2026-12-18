@@ -190,7 +190,7 @@ void Boss4SecondForm_ctor(Boss4SecondForm *self, int32_t param1, int32_t param2)
 	self->_originY = param2;
 	param1 -= 20;
 	SUPER(Boss_ctor((Boss *)self, param1, param2, Boss4SecondForm_MAX_HP, Boss4SecondForm_DEFENSE, Boss4SecondForm_OFFENSE, true));
-	_t1 = self, (_t2 = as3_mod(AS3_INT(AS3_NN(Player *, PlayState_player)->x), AS3_NN(As3List *, Boss4SecondForm_DECISION_TABLE)->length), AS3_NN(Boss4SecondForm *, _t1)->_decisionTableIndex = AS3_INT(_t2), _t2);
+	_t1 = self, (_t2 = as3_mod(AS3_INT(AS3_NN(Player *, PlayState_player)->x), List_length(AS3_NN(As3List *, Boss4SecondForm_DECISION_TABLE))), AS3_NN(Boss4SecondForm *, _t1)->_decisionTableIndex = AS3_INT(_t2), _t2);
 	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss4SecondForm *, _t3), AS3_NN(Boss4SecondForm *, _t3)->_zzz, List_new());
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4SecondForm_)), true, true, AS3_UINT(Boss4SecondForm_IMG_WIDTH), AS3_UINT(Boss4SecondForm_IMG_HEIGHT), false);
 	self->width = Boss4SecondForm_IMG_WIDTH;
@@ -239,7 +239,7 @@ Number Boss4SecondForm_getDecision(Boss4SecondForm *self)
 {
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
-	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss4SecondForm_DECISION_TABLE)->length));
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, List_length(AS3_NN(As3List *, Boss4SecondForm_DECISION_TABLE))));
 	return any_to_num(List_get(Boss4SecondForm_DECISION_TABLE, self->_decisionTableIndex));
 	return NAN;
 }

@@ -131,9 +131,9 @@ void EnemySnake3_ctor(EnemySnake3 *self, int32_t param1, int32_t param2)
 	param1 -= EnemySnake3_IMG_OFS_X;
 	param2 -= EnemySnake3_IMG_OFS_Y;
 	_t1 = self, AS3_NN(EnemySnake3 *, _t1)->thetaOffsetIndex = AS3_INT((((Number)self->x / 16) + ((Number)self->y / 4)));
-	self->thetaOffsetIndex = AS3_INT(as3_mod(self->thetaOffsetIndex, AS3_NN(As3List *, EnemySnake3_THETA_OFFSET)->length));
+	self->thetaOffsetIndex = AS3_INT(as3_mod(self->thetaOffsetIndex, List_length(AS3_NN(As3List *, EnemySnake3_THETA_OFFSET))));
 	_t2 = self, AS3_NN(EnemySnake3 *, _t2)->moveTimeoutIndex = AS3_INT((((Number)self->x / 16) + ((Number)self->y / 4)));
-	self->moveTimeoutIndex = AS3_INT(as3_mod(self->moveTimeoutIndex, AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT)->length));
+	self->moveTimeoutIndex = AS3_INT(as3_mod(self->moveTimeoutIndex, List_length(AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT))));
 	self->moveTimeout = ((Number)(any_to_num(List_get(EnemySnake3_MOVE_TIMEOUT, self->moveTimeoutIndex))) / 4);
 	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
@@ -182,11 +182,11 @@ void EnemySnake3_update(EnemySnake3 *self)
 			_loc1_ = Math_atan2((AS3_NN(Player *, PlayState_player)->y - self->y), (AS3_NN(Player *, PlayState_player)->x - self->x));
 			_loc1_ = any_to_num(any_add(any_num(_loc1_), List_get(EnemySnake3_THETA_OFFSET, self->thetaOffsetIndex)));
 			++self->thetaOffsetIndex;
-			self->thetaOffsetIndex = AS3_INT(as3_mod(self->thetaOffsetIndex, AS3_NN(As3List *, EnemySnake3_THETA_OFFSET)->length));
+			self->thetaOffsetIndex = AS3_INT(as3_mod(self->thetaOffsetIndex, List_length(AS3_NN(As3List *, EnemySnake3_THETA_OFFSET))));
 			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (cos(_loc1_) * self->X_SPEED);
 			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(_loc1_) * self->Y_SPEED);
 			++self->moveTimeout;
-			self->moveTimeout = as3_mod(self->moveTimeout, AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT)->length);
+			self->moveTimeout = as3_mod(self->moveTimeout, List_length(AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT)));
 			self->moveTimeout = any_to_num(List_get(EnemySnake3_MOVE_TIMEOUT, self->moveTimeoutIndex));
 			self->shotTimeout -= FlxG_elapsed;
 			if (self->shotTimeout <= 0) {

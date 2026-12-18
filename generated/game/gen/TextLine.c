@@ -101,6 +101,7 @@ static const As3GcRef TextLine_gcRefs[] = {
 	{(uint16_t)offsetof(TextLine, accessibilityProperties), 1},
 	{(uint16_t)offsetof(TextLine, scale9Grid), 0},
 	{(uint16_t)offsetof(TextLine, _clipBd), 0},
+	{(uint16_t)offsetof(TextLine, _filterBd), 0},
 	{(uint16_t)offsetof(TextLine, _cacheBd), 0},
 	{(uint16_t)offsetof(TextLine, _ct), 0},
 	{(uint16_t)offsetof(TextLine, focusRect), 1},
@@ -111,7 +112,7 @@ const As3Class TextLine_class = {
 	"TextLine", &DisplayObjectContainer_class, NULL,
 	.gvt = &TextLine_gvt,
 	.gcRefs = TextLine_gcRefs,
-	.gcRefCount = 19,
+	.gcRefCount = 20,
 };
 
 TextLine *TextLine_new(const char *text, ElementFormat *format, Number width)

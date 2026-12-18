@@ -209,7 +209,7 @@ int32_t Boss3Rush_countSpawn(Boss3Rush *self)
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
-	while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_spawn)->length)) {
+	while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, self->_spawn)))) {
 		if (any_to_bool(List_get(self->_spawn, _loc2_)) && !(dyn_bool_site(&_dx1, &Boss3Rush_class, List_get(self->_spawn, _loc2_), "dead"))) {
 			_loc1_++;
 		}
@@ -224,13 +224,13 @@ void Boss3Rush_destroy(Boss3Rush *self)
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_shields)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->_shields)))) {
 		List_set(self->_shields, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
 	AS3_STORE_FIELD(As3List *, self, self->_shields, NULL);
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_spawn)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->_spawn)))) {
 		List_set(self->_spawn, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}
@@ -242,7 +242,7 @@ Number Boss3Rush_getDecision(Boss3Rush *self)
 {
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
-	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, AS3_NN(As3List *, Boss3Rush_DECISION_TABLE)->length));
+	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, List_length(AS3_NN(As3List *, Boss3Rush_DECISION_TABLE))));
 	return any_to_num(List_get(Boss3Rush_DECISION_TABLE, self->_decisionTableIndex));
 	return NAN;
 }
@@ -572,7 +572,7 @@ void Boss3Rush_kill(Boss3Rush *self)
 		_loc1_++;
 	}
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_spawn)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->_spawn)))) {
 		dyn_callv_site(&_dx13, &Boss3Rush_class, List_get(self->_spawn, _loc1_), "kill", 0, NULL);
 		_loc1_++;
 	}
@@ -591,7 +591,7 @@ void Boss3Rush_hurt(Boss3Rush *self, Number param1)
 		self->_bossSpeed += 0.5;
 		self->_attackMode = 1;
 		_loc2_ = 0;
-		while ((int64_t)_loc2_ < (int64_t)(AS3_NN(As3List *, self->_spawn)->length)) {
+		while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, self->_spawn)))) {
 			if (!(dyn_bool_site(&_dx14, &Boss3Rush_class, List_get(self->_spawn, _loc2_), "dead"))) {
 				dyn_callv_site(&_dx15, &Boss3Rush_class, List_get(self->_spawn, _loc2_), "makeBlue", 0, NULL);
 			}

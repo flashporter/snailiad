@@ -101,10 +101,10 @@ void ToolTipManagerImpl_ctor(ToolTipManagerImpl *self)
 		as3_throw(any_obj(Error_new("Instance already exists.", 0)));
 	}
 	if (ToolTipManagerImpl_mixins != NULL) {
-		_loc1_ = (int32_t)(AS3_NN(As3List *, ToolTipManagerImpl_mixins)->length);
+		_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, ToolTipManagerImpl_mixins)));
 		_loc2_ = 0;
 		while (_loc2_ < _loc1_) {
-			as3_newv(any_to_classref(List_get(ToolTipManagerImpl_mixins, _loc2_)), 1, (Any[]){any_obj(self)});
+			as3_new_value(List_get(ToolTipManagerImpl_mixins, _loc2_), 1, (Any[]){any_obj(self)});
 			_loc2_++;
 		}
 	}

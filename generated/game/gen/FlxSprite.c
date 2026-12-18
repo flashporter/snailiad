@@ -520,7 +520,7 @@ void FlxSprite_updateAnimation(FlxSprite *self)
 		self->_frameTimer += FlxG_elapsed;
 		while (self->_frameTimer > AS3_NN(FlxAnim *, self->_curAnim)->delay) {
 			self->_frameTimer -= AS3_NN(FlxAnim *, self->_curAnim)->delay;
-			if ((int64_t)self->_curFrame == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1)) {
+			if ((int64_t)self->_curFrame == (int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1)) {
 				if (AS3_NN(FlxAnim *, self->_curAnim)->looped) {
 					self->_curFrame = 0;
 				}
@@ -528,7 +528,7 @@ void FlxSprite_updateAnimation(FlxSprite *self)
 			} else {
 				++self->_curFrame;
 			}
-			self->_caf = AS3_UINT(any_to_num(List_get(AS3_NN(FlxAnim *, self->_curAnim)->frames, (int32_t)(self->_curFrame))));
+			self->_caf = AS3_UINT(any_to_num(List_getU(AS3_NN(FlxAnim *, self->_curAnim)->frames, self->_curFrame)));
 			V_FlxSprite_calcFrame(self);
 		}
 	}
@@ -579,7 +579,7 @@ bool FlxSprite_overlapsPoint(FlxSprite *self, Number param1, Number param2, bool
 	param2 += ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor(FlxG_scroll->y));
 	V_FlxObject_getScreenXY(self, self->_point);
 	if (param3) {
-		return (_t1 = (*Point_alloc(0, 0)), BitmapData_hitTest((BitmapData *)self->_framePixels, _t1, 255, (*Point_alloc((param1 - AS3_NN(FlxPoint *, self->_point)->x), (param2 - AS3_NN(FlxPoint *, self->_point)->y)))));
+		return (_t1 = Point_new(0, 0), BitmapData_hitTest((BitmapData *)self->_framePixels, _t1, 255, Point_new((param1 - AS3_NN(FlxPoint *, self->_point)->x), (param2 - AS3_NN(FlxPoint *, self->_point)->y))));
 	}
 	if ((((param1 <= AS3_NN(FlxPoint *, self->_point)->x) || (param1 >= (AS3_NN(FlxPoint *, self->_point)->x + self->frameWidth))) || (param2 <= AS3_NN(FlxPoint *, self->_point)->y)) || (param2 >= (AS3_NN(FlxPoint *, self->_point)->y + self->frameHeight))) {
 		return false;
@@ -617,16 +617,16 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 	self->_caf = 0;
 	self->_frameTimer = 0;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, self->_animations)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, self->_animations));
 	while (_loc3_ < _loc4_) {
-		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_get(self->_animations, (int32_t)(_loc3_)), "name")), param1)) {
-			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, AS3_ITEM_TO(FlxAnim *, List_get(self->_animations, (int32_t)(_loc3_)), List_getObj(self->_animations, (int32_t)(_loc3_)), &FlxAnim_class));
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_getU(self->_animations, _loc3_), "name")), param1)) {
+			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, AS3_ANY_TO(FlxAnim *, List_getU(self->_animations, _loc3_), &FlxAnim_class));
 			if (AS3_NN(FlxAnim *, self->_curAnim)->delay <= 0) {
 				self->finished = true;
 			} else {
 				self->finished = false;
 			}
-			self->_caf = AS3_UINT(any_to_num(List_get(AS3_NN(FlxAnim *, self->_curAnim)->frames, (int32_t)(self->_curFrame))));
+			self->_caf = AS3_UINT(any_to_num(List_getU(AS3_NN(FlxAnim *, self->_curAnim)->frames, self->_curFrame)));
 			V_FlxSprite_calcFrame(self);
 			return;
 		}
@@ -770,7 +770,7 @@ void FlxSprite_destroy(FlxSprite *self)
 	AS3_STORE_FIELD(ColorTransform *, self, self->_ct, NULL);
 	AS3_STORE_FIELD(Matrix *, self, self->_mtx, NULL);
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->_animations)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->_animations)))) {
 		List_set(self->_animations, _loc1_, any_obj(NULL));
 		_loc1_++;
 	}

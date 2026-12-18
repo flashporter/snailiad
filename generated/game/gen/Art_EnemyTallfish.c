@@ -154,6 +154,7 @@ static const As3GcRef Art_EnemyTallfish_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyTallfish, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyTallfish, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyTallfish, _clipBd), 0},
+	{(uint16_t)offsetof(Art_EnemyTallfish, _filterBd), 0},
 	{(uint16_t)offsetof(Art_EnemyTallfish, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyTallfish, _ct), 0},
 	{(uint16_t)offsetof(Art_EnemyTallfish, bitmapData), 0},
@@ -166,7 +167,7 @@ const As3Class Art_EnemyTallfish_class = {
 	"Art_EnemyTallfish", &BitmapAsset_class, (void *(*)(void))Art_EnemyTallfish_new,
 	.gvt = &Art_EnemyTallfish_gvt,
 	.gcRefs = Art_EnemyTallfish_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Art_EnemyTallfish *Art_EnemyTallfish_new(void)

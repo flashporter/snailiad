@@ -100,7 +100,7 @@ void Tween_ctor(Tween *self, Any param1, Any param2, Any param3, Number param4, 
 void Tween_addTween(Tween *param1)
 {
 	Tween *_t1;
-	AS3_NN(Tween *, param1)->id = (int32_t)(AS3_NN(As3List *, Tween_activeTweens)->length);
+	AS3_NN(Tween *, param1)->id = (int32_t)(List_length(AS3_NN(As3List *, Tween_activeTweens)));
 	List_push(AS3_NN(As3List *, Tween_activeTweens), any_obj(param1));
 	if (!(Tween_timer != NULL)) {
 		Tween_timer = Timer_new(Tween_interval, 0);
@@ -121,11 +121,11 @@ void Tween_removeTweenAt(int32_t param1)
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	_loc4_ = NULL;
-	if (((int64_t)param1 >= (int64_t)(AS3_NN(As3List *, Tween_activeTweens)->length)) || (param1 < 0)) {
+	if (((int64_t)param1 >= (int64_t)(List_length(AS3_NN(As3List *, Tween_activeTweens)))) || (param1 < 0)) {
 		return;
 	}
 	List_spliceDrop(AS3_NN(As3List *, Tween_activeTweens), param1, 1, NULL);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, Tween_activeTweens)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, Tween_activeTweens)));
 	_loc3_ = param1;
 	while (_loc3_ < _loc2_) {
 		_loc4_ = ((Tween *)any_cast(List_get(Tween_activeTweens, _loc3_), &Tween_class));
@@ -154,9 +154,9 @@ void Tween_timerHandler(TimerEvent *param1)
 	_loc2_ = false;
 	_loc3_ = Tween_intervalTime;
 	Tween_intervalTime = as3_getTimer();
-	_loc5_ = (_loc4_ = (int32_t)(AS3_NN(As3List *, Tween_activeTweens)->length));
+	_loc5_ = (_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, Tween_activeTweens))));
 	while (_loc5_ >= 0) {
-		_loc6_ = ((Tween *)any_cast(List_get(Tween_activeTweens, AS3_INT(_loc5_)), &Tween_class));
+		_loc6_ = ((Tween *)any_cast(List_getN(Tween_activeTweens, _loc5_), &Tween_class));
 		if (_loc6_ != NULL) {
 			AS3_NN(Tween *, _loc6_)->needToLayout = false;
 			Tween_doInterval((Tween *)_loc6_);

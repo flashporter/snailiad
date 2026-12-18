@@ -88,12 +88,12 @@ void Base64Decoder_decode(Base64Decoder *self, const char *param1)
 	for (; (int64_t)_loc2_ < (int64_t)(as3_strlen(AS3_NN(const char *, param1))); _loc2_++) {
 		_loc3_ = as3_str_charCodeAt(AS3_NN(const char *, param1), (Number)(_loc2_));
 		if (_loc3_ == Base64Decoder_ESCAPE_CHAR_CODE) {
-			_t1 = self->work, _t2 = _loc4_ = self->count++, _t3 = (-1), List_set(_t1, AS3_INT(_t2), any_num(_t3));
+			_t1 = self->work, _t2 = _loc4_ = self->count++, _t3 = (-1), List_setN(_t1, _t2, any_num(_t3));
 		} else {
-			if (any_eq(List_get(Base64Decoder_inverse, AS3_INT(_loc3_)), any_num(64))) {
+			if (any_eq(List_getN(Base64Decoder_inverse, _loc3_), any_num(64))) {
 				continue;
 			}
-			_t4 = self->work, _t5 = _loc4_ = self->count++, _t6 = List_get(Base64Decoder_inverse, AS3_INT(_loc3_)), List_set(_t4, AS3_INT(_t5), _t6);
+			_t4 = self->work, _t5 = _loc4_ = self->count++, _t6 = List_getN(Base64Decoder_inverse, _loc3_), List_setN(_t4, _t5, _t6);
 		}
 		if (self->count == 4) {
 			self->count = 0;
