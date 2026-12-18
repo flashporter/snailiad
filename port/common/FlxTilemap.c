@@ -23,7 +23,7 @@ void FlxTilemap_render(FlxTilemap *self)
 	Stereo_leave(was);
 }
 
-/* as2c-base: 4039aae99887 */
+/* as2c-base: fe3ce9906c6e */
 FlxTilemap *FlxTilemap_loadMap(FlxTilemap *self, const char *param1, const void *param2, uint32_t param3, uint32_t param4, const char *param5)
 {
 	As3List *_loc7_ = NULL;
@@ -126,7 +126,7 @@ void FlxTilemap_generateBoundingTiles(FlxTilemap *self)
 	}
 }
 
-/* as2c-base: ba39cc4a6c14 */
+/* as2c-base: 6f43b041b0a7 */
 void FlxTilemap_updateTile(FlxTilemap *self, uint32_t param1)
 {
 	/* ADAPTATION: the rectangle is worked out when the map is drawn (renderTilemap below) */
@@ -134,7 +134,7 @@ void FlxTilemap_updateTile(FlxTilemap *self, uint32_t param1)
 	(void)param1;
 }
 
-/* as2c-base: 091d6d899464 */
+/* as2c-base: 3bc88fc4ad0d */
 void FlxTilemap_renderTilemap(FlxTilemap *self)
 {
 	BitmapData *_loc1_ = NULL;
