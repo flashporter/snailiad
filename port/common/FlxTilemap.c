@@ -134,7 +134,7 @@ void FlxTilemap_updateTile(FlxTilemap *self, uint32_t param1)
 	(void)param1;
 }
 
-/* as2c-base: 3bc88fc4ad0d */
+/* as2c-base: 8cf4f0d0b392 */
 void FlxTilemap_renderTilemap(FlxTilemap *self)
 {
 	BitmapData *_loc1_ = NULL;

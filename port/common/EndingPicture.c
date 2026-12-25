@@ -3,7 +3,7 @@
 
 const BitmapData *SN_endings[5];
 
-/* as2c-base: a6ccb01d2aed */
+/* as2c-base: 64ff2b1b9709 */
 void EndingPicture_ctor(EndingPicture *self, int32_t param1)
 {
 	EndingPicture_ctor__base(self, param1);
