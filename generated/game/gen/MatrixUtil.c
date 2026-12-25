@@ -14,6 +14,7 @@ const As3Class MatrixUtil_class = {
 	"MatrixUtil", NULL, (void *(*)(void))MatrixUtil_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::MatrixUtil",
 };
 
 MatrixUtil *MatrixUtil_new(void)
@@ -93,24 +94,24 @@ void MatrixUtil_decomposeMatrix(As3List *param1, Matrix *param2, Number param3, 
 	_loc10_ = NULL;
 	_loc5_ = param2->a;
 	_loc6_ = param2->b;
-	_t1 = param1, _t2 = Math_sqrt(((_loc5_ * _loc5_) + (_loc6_ * _loc6_))), List_set(_t1, 3, any_num(_t2));
+	_t1 = param1, _t2 = Math_sqrt(((_loc5_ * _loc5_) + (_loc6_ * _loc6_))), List_setNum(_t1, 3, _t2);
 	_loc7_ = param2->c;
 	_loc8_ = param2->d;
-	_t3 = param1, _t4 = Math_sqrt(((_loc7_ * _loc7_) + (_loc8_ * _loc8_))), List_set(_t3, 4, any_num(_t4));
+	_t3 = param1, _t4 = Math_sqrt(((_loc7_ * _loc7_) + (_loc8_ * _loc8_))), List_setNum(_t3, 4, _t4);
 	_loc9_ = ((_loc5_ * _loc8_) - (_loc6_ * _loc7_));
 	if (_loc9_ < 0) {
-		List_set(param1, 4, any_num((-(any_to_num(List_get(param1, 4))))));
+		List_set(param1, 4, any_num((-(List_getNum(param1, 4)))));
 		_loc7_ = (-_loc7_);
 		_loc8_ = (-_loc8_);
 	}
-	_t5 = param1, _t6 = ((Number)(Math_atan2(_loc6_, _loc5_)) / MatrixUtil_RADIANS_PER_DEGREES), List_set(_t5, 2, any_num(_t6));
+	_t5 = param1, _t6 = ((Number)(Math_atan2(_loc6_, _loc5_)) / MatrixUtil_RADIANS_PER_DEGREES), List_setNum(_t5, 2, _t6);
 	if ((param3 != 0) || (param4 != 0)) {
 		_loc10_ = Matrix_transformPoint((Matrix *)param2, (const Point *)Point_alloc(param3, param4));
 		List_set(param1, 0, any_num((_loc10_->x - param3)));
 		List_set(param1, 1, any_num((_loc10_->y - param4)));
 	} else {
-		List_set(param1, 0, any_num(param2->tx));
-		List_set(param1, 1, any_num(param2->ty));
+		List_setNum(param1, 0, param2->tx);
+		List_setNum(param1, 1, param2->ty);
 	}
 }
 
@@ -719,7 +720,7 @@ bool MatrixUtil_isEqual(Matrix *param1, Matrix *param2)
 	Any _t6;
 	Any _t7;
 	Any _t8;
-	return any_to_bool(((_t8 = ((_t7 = ((_t6 = ((_t5 = ((_t4 = ((_t3 = ((_t2 = any_raw(((_t1 = param1), (_t1 != NULL) ? param2 : _t1))), any_to_bool(_t2) ? any_bool((param1->a == param2->a)) : _t2)), any_to_bool(_t3) ? any_bool((param1->b == param2->b)) : _t3)), any_to_bool(_t4) ? any_bool((param1->c == param2->c)) : _t4)), any_to_bool(_t5) ? any_bool((param1->d == param2->d)) : _t5)), any_to_bool(_t6) ? any_bool((param1->tx == param2->tx)) : _t6)), any_to_bool(_t7) ? any_bool((param1->ty == param2->ty)) : _t7)), any_to_bool(_t8) ? _t8 : any_bool((!(param1 != NULL) && !(param2 != NULL)))));
+	return any_to_bool(((_t8 = ((_t7 = ((_t6 = ((_t5 = ((_t4 = ((_t3 = ((_t2 = any_matrix(((_t1 = param1), (_t1 != NULL) ? param2 : _t1))), any_to_bool(_t2) ? any_bool((param1->a == param2->a)) : _t2)), any_to_bool(_t3) ? any_bool((param1->b == param2->b)) : _t3)), any_to_bool(_t4) ? any_bool((param1->c == param2->c)) : _t4)), any_to_bool(_t5) ? any_bool((param1->d == param2->d)) : _t5)), any_to_bool(_t6) ? any_bool((param1->tx == param2->tx)) : _t6)), any_to_bool(_t7) ? any_bool((param1->ty == param2->ty)) : _t7)), any_to_bool(_t8) ? _t8 : any_bool((!(param1 != NULL) && !(param2 != NULL)))));
 	return false;
 }
 
@@ -732,7 +733,7 @@ bool MatrixUtil_isEqual3D(Matrix3D *param1, Matrix3D *param2)
 	if (((param1 != NULL) && (param2 != NULL)) && (AS3_NN(As3List *, Matrix3D_get_rawData(param1))->length == AS3_NN(As3List *, Matrix3D_get_rawData(param2))->length)) {
 		_loc3_ = Matrix3D_get_rawData(param1);
 		_loc4_ = Matrix3D_get_rawData(param2);
-		return ((((((((((((((((any_to_num(List_get(_loc3_, 0)) == any_to_num(List_get(_loc4_, 0))) && (any_to_num(List_get(_loc3_, 1)) == any_to_num(List_get(_loc4_, 1)))) && (any_to_num(List_get(_loc3_, 2)) == any_to_num(List_get(_loc4_, 2)))) && (any_to_num(List_get(_loc3_, 3)) == any_to_num(List_get(_loc4_, 3)))) && (any_to_num(List_get(_loc3_, 4)) == any_to_num(List_get(_loc4_, 4)))) && (any_to_num(List_get(_loc3_, 5)) == any_to_num(List_get(_loc4_, 5)))) && (any_to_num(List_get(_loc3_, 6)) == any_to_num(List_get(_loc4_, 6)))) && (any_to_num(List_get(_loc3_, 7)) == any_to_num(List_get(_loc4_, 7)))) && (any_to_num(List_get(_loc3_, 8)) == any_to_num(List_get(_loc4_, 8)))) && (any_to_num(List_get(_loc3_, 9)) == any_to_num(List_get(_loc4_, 9)))) && (any_to_num(List_get(_loc3_, 10)) == any_to_num(List_get(_loc4_, 10)))) && (any_to_num(List_get(_loc3_, 11)) == any_to_num(List_get(_loc4_, 11)))) && (any_to_num(List_get(_loc3_, 12)) == any_to_num(List_get(_loc4_, 12)))) && (any_to_num(List_get(_loc3_, 13)) == any_to_num(List_get(_loc4_, 13)))) && (any_to_num(List_get(_loc3_, 14)) == any_to_num(List_get(_loc4_, 14)))) && (any_to_num(List_get(_loc3_, 15)) == any_to_num(List_get(_loc4_, 15))));
+		return ((((((((((((((((List_getNum(_loc3_, 0) == List_getNum(_loc4_, 0)) && (List_getNum(_loc3_, 1) == List_getNum(_loc4_, 1))) && (List_getNum(_loc3_, 2) == List_getNum(_loc4_, 2))) && (List_getNum(_loc3_, 3) == List_getNum(_loc4_, 3))) && (List_getNum(_loc3_, 4) == List_getNum(_loc4_, 4))) && (List_getNum(_loc3_, 5) == List_getNum(_loc4_, 5))) && (List_getNum(_loc3_, 6) == List_getNum(_loc4_, 6))) && (List_getNum(_loc3_, 7) == List_getNum(_loc4_, 7))) && (List_getNum(_loc3_, 8) == List_getNum(_loc4_, 8))) && (List_getNum(_loc3_, 9) == List_getNum(_loc4_, 9))) && (List_getNum(_loc3_, 10) == List_getNum(_loc4_, 10))) && (List_getNum(_loc3_, 11) == List_getNum(_loc4_, 11))) && (List_getNum(_loc3_, 12) == List_getNum(_loc4_, 12))) && (List_getNum(_loc3_, 13) == List_getNum(_loc4_, 13))) && (List_getNum(_loc3_, 14) == List_getNum(_loc4_, 14))) && (List_getNum(_loc3_, 15) == List_getNum(_loc4_, 15)));
 	}
 	return (!(param1 != NULL) && !(param2 != NULL));
 	return false;

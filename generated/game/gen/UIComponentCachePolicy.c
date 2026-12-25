@@ -10,6 +10,7 @@ const As3Class UIComponentCachePolicy_class = {
 	"UIComponentCachePolicy", NULL, (void *(*)(void))UIComponentCachePolicy_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::UIComponentCachePolicy",
 };
 
 UIComponentCachePolicy *UIComponentCachePolicy_new(void)

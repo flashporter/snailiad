@@ -120,8 +120,8 @@ void EnemyPincer2_ctor(EnemyPincer2 *self, int32_t param1, int32_t param2)
 	param1 -= EnemyPincer2_IMG_OFS_X;
 	param2 -= EnemyPincer2_IMG_OFS_Y;
 	_t1 = self, (_t2 = as3_mod(AS3_INT((((Number)param1 / 16) + ((Number)param2 / 8))), List_length(AS3_NN(As3List *, EnemyPincer2_MOVE_TIMEOUT))), AS3_NN(EnemyPincer2 *, _t1)->moveTimeoutIndex = AS3_INT(_t2), _t2);
-	self->moveTimeout = any_to_num(List_get(EnemyPincer2_MOVE_TIMEOUT, self->moveTimeoutIndex));
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
+	self->moveTimeout = List_getNum(EnemyPincer2_MOVE_TIMEOUT, self->moveTimeoutIndex);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 10, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	AS3_NN(FlxPoint *, self->acceleration)->y = (-1200);
 	AS3_NN(FlxPoint *, self->drag)->x = (EnemyPincer2_SPEED * 2);
@@ -166,9 +166,9 @@ void EnemyPincer2_update(EnemyPincer2 *self)
 		if ((self->moveTimeout < 0) && (Math_abs((AS3_NN(Player *, PlayState_player)->x - self->x)) < self->REACT_DISTANCE)) {
 			++self->moveTimeoutIndex;
 			self->moveTimeoutIndex = AS3_INT(as3_mod(self->moveTimeoutIndex, List_length(AS3_NN(As3List *, EnemyPincer2_MOVE_TIMEOUT))));
-			self->moveTimeout = any_to_num(List_get(EnemyPincer2_MOVE_TIMEOUT, self->moveTimeoutIndex));
+			self->moveTimeout = List_getNum(EnemyPincer2_MOVE_TIMEOUT, self->moveTimeoutIndex);
 			if ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.9) && self->landed) {
-				AS3_NN(FlxPoint *, self->velocity)->y = (130 * any_to_num(List_get(EnemyPincer2_JUMP_HEIGHT, self->moveTimeoutIndex)));
+				AS3_NN(FlxPoint *, self->velocity)->y = (130 * List_getNum(EnemyPincer2_JUMP_HEIGHT, self->moveTimeoutIndex));
 				self->landed = false;
 			}
 			if (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) > 0.77) {
@@ -215,6 +215,6 @@ void EnemyPincer2_static_init(void)
 		return;
 	EnemyPincer2_inited = true;
 	Enemy_static_init();
-	EnemyPincer2_MOVE_TIMEOUT = LIST(any_num(0.4), any_num(0.3), any_num(0.4), any_num(0.2), any_num(0.4), any_num(0.3), any_num(0.4), any_num(0.2), any_num(0.4), any_num(0.3), any_num(0.4), any_num(0.2), any_num(0.2), any_num(0.2), any_num(0.2), any_num(0.1), any_num(0.4));
-	EnemyPincer2_JUMP_HEIGHT = LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(2), any_num(1), any_num(1), any_num(1), any_num(2), any_num(1), any_num(1), any_num(1), any_num(0.5), any_num(0.5), any_num(0.5), any_num(0), any_num(2.5));
+	EnemyPincer2_MOVE_TIMEOUT = LIST_NUMS(0.4, 0.3, 0.4, 0.2, 0.4, 0.3, 0.4, 0.2, 0.4, 0.3, 0.4, 0.2, 0.2, 0.2, 0.2, 0.1, 0.4);
+	EnemyPincer2_JUMP_HEIGHT = LIST_NUMS(1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 0.5, 0.5, 0.5, 0, 2.5);
 }

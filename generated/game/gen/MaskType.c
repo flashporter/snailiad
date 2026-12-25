@@ -10,6 +10,7 @@ const As3Class MaskType_class = {
 	"MaskType", NULL, (void *(*)(void))MaskType_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "spark.core::MaskType",
 };
 
 MaskType *MaskType_new(void)

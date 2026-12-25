@@ -40,6 +40,7 @@ const As3Class ObjectProxy_class = {
 	.gvt = &ObjectProxy_gvt,
 	.gcRefs = ObjectProxy_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "mx.utils::ObjectProxy",
 };
 
 ObjectProxy *ObjectProxy_new(Any param1, const char *param2, int32_t param3)
@@ -234,7 +235,7 @@ Any ObjectProxy_getComplexProperty(ObjectProxy *self, Any param1, Any param2)
 		dyn_index_set_in(&ObjectProxy_class, self->notifiers, param1, param2);
 		return param2;
 	}
-	if (as3_streq(any_className(param2), "Object")) {
+	if (as3_streq(any_qualifiedClassName(param2), "Object")) {
 		param2 = as3_newv(self->proxyClass, 3, (Any[]){dyn_index_in(&ObjectProxy_class, self->_item, param1), any_obj(NULL), any_num(((self->_proxyLevel > 0) ? (Number)(((int64_t)self->_proxyLevel - 1)) : self->_proxyLevel))});
 		dyn_callv_site(&_dx3, &ObjectProxy_class, param2, "addEventListener", 2, (Any[]){any_str(PropertyChangeEvent_PROPERTY_CHANGE), any_fn(self, (void *)ObjectProxy_propertyChangeHandler)});
 		dyn_index_set_in(&ObjectProxy_class, self->notifiers, param1, param2);
@@ -302,12 +303,17 @@ void ObjectProxy_setupPropertyList(ObjectProxy *self)
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	ObjectProxy *_t2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
-	if (as3_streq(any_className(self->_item), "Object")) {
+	if (as3_streq(any_qualifiedClassName(self->_item), "Object")) {
 		AS3_STORE_FIELD(As3List *, self, self->propertyList, List_new());
-		for (_l1 = any_keys(self->_item), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = self->_item, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc1_ = any_coerce_str(List_get(_l1, _i1));
 			List_push(AS3_NN(As3List *, self->propertyList), any_str(_loc1_));
 		}

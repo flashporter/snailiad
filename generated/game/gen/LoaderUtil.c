@@ -11,6 +11,7 @@ const As3Class LoaderUtil_class = {
 	"LoaderUtil", NULL, (void *(*)(void))LoaderUtil_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::LoaderUtil",
 };
 
 LoaderUtil *LoaderUtil_new(void)

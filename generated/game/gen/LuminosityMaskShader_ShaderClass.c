@@ -3,6 +3,7 @@
 
 const As3Class LuminosityMaskShader_ShaderClass_class = {
 	"LuminosityMaskShader_ShaderClass", &ByteArrayAsset_class, (void *(*)(void))LuminosityMaskShader_ShaderClass_new,
+	.qualified = "mx.graphics.shaderClasses::LuminosityMaskShader_ShaderClass",
 };
 
 LuminosityMaskShader_ShaderClass *LuminosityMaskShader_ShaderClass_new(void)

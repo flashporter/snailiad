@@ -8,6 +8,7 @@ const As3Class FontLookup_class = {
 	"FontLookup", NULL, (void *(*)(void))FontLookup_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.text.engine::FontLookup",
 };
 
 FontLookup *FontLookup_new(void)

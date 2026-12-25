@@ -12,6 +12,7 @@ const As3Class PropertyChanges_class = {
 	"PropertyChanges", NULL, NULL,
 	.gcRefs = PropertyChanges_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.effects.effectClasses::PropertyChanges",
 };
 
 PropertyChanges *PropertyChanges_new(Any param1)

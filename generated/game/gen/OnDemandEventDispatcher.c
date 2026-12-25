@@ -16,6 +16,7 @@ const As3Class OnDemandEventDispatcher_class = {
 	.gvt = &OnDemandEventDispatcher_gvt,
 	.gcRefs = OnDemandEventDispatcher_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "mx.utils::OnDemandEventDispatcher",
 };
 
 OnDemandEventDispatcher *OnDemandEventDispatcher_new(void)

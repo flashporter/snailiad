@@ -3,6 +3,7 @@
 
 const As3Class SoftLightShader_ShaderClass_class = {
 	"SoftLightShader_ShaderClass", &ByteArrayAsset_class, (void *(*)(void))SoftLightShader_ShaderClass_new,
+	.qualified = "mx.graphics.shaderClasses::SoftLightShader_ShaderClass",
 };
 
 SoftLightShader_ShaderClass *SoftLightShader_ShaderClass_new(void)

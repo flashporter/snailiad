@@ -10,6 +10,7 @@ const As3Class FlxSave_class = {
 	"FlxSave", NULL, (void *(*)(void))FlxSave_new,
 	.gcRefs = FlxSave_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "org.flixel::FlxSave",
 };
 
 FlxSave *FlxSave_new(void)

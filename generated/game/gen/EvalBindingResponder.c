@@ -16,6 +16,7 @@ const As3Class EvalBindingResponder_class = {
 	.gvt = &EvalBindingResponder_gvt,
 	.gcRefs = EvalBindingResponder_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.binding::EvalBindingResponder",
 };
 
 EvalBindingResponder *EvalBindingResponder_new(Binding *param1, Any param2)

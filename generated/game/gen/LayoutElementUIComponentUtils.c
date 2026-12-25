@@ -9,6 +9,7 @@ const As3Class LayoutElementUIComponentUtils_class = {
 	"LayoutElementUIComponentUtils", NULL, (void *(*)(void))LayoutElementUIComponentUtils_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::LayoutElementUIComponentUtils",
 };
 
 LayoutElementUIComponentUtils *LayoutElementUIComponentUtils_new(void)

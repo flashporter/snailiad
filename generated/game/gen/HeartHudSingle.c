@@ -99,12 +99,12 @@ void HeartHudSingle_ctor(HeartHudSingle *self, int32_t param1, int32_t param2)
 	self->x = param1;
 	self->y = param2;
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_HeartHudSingle_)), true, true, AS3_UINT(HeartHudSingle_IMG_WIDTH), AS3_UINT(HeartHudSingle_IMG_HEIGHT), false);
-	FlxSprite_addAnimation((FlxSprite *)self, "empty", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "0", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "1", LIST(any_num(1)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "2", LIST(any_num(2)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "3", LIST(any_num(3)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "full", LIST(any_num(4)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "empty", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "0", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "1", LIST_NUMS(1), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "2", LIST_NUMS(2), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "3", LIST_NUMS(3), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "full", LIST_NUMS(4), 0, true);
 	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxSprite_play((FlxSprite *)self, "full", false);
 }

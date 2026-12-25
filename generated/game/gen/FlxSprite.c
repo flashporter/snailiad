@@ -67,6 +67,7 @@ const As3Class FlxSprite_class = {
 	.gvt = &FlxSprite_gvt,
 	.gcRefs = FlxSprite_gcRefs,
 	.gcRefCount = 27,
+	.qualified = "org.flixel::FlxSprite",
 };
 
 FlxSprite *FlxSprite_new(Number param1, Number param2, const void *param3)
@@ -579,7 +580,7 @@ bool FlxSprite_overlapsPoint(FlxSprite *self, Number param1, Number param2, bool
 	param2 += ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor(FlxG_scroll->y));
 	V_FlxObject_getScreenXY(self, self->_point);
 	if (param3) {
-		return (_t1 = Point_new(0, 0), BitmapData_hitTest((BitmapData *)self->_framePixels, _t1, 255, Point_new((param1 - AS3_NN(FlxPoint *, self->_point)->x), (param2 - AS3_NN(FlxPoint *, self->_point)->y))));
+		return (_t1 = Point_new(0, 0), BitmapData_hitTest((BitmapData *)self->_framePixels, _t1, 255, any_point(Point_alloc((param1 - AS3_NN(FlxPoint *, self->_point)->x), (param2 - AS3_NN(FlxPoint *, self->_point)->y))), (Point){0}, 0));
 	}
 	if ((((param1 <= AS3_NN(FlxPoint *, self->_point)->x) || (param1 >= (AS3_NN(FlxPoint *, self->_point)->x + self->frameWidth))) || (param2 <= AS3_NN(FlxPoint *, self->_point)->y)) || (param2 >= (AS3_NN(FlxPoint *, self->_point)->y + self->frameHeight))) {
 		return false;

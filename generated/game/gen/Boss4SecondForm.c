@@ -195,14 +195,14 @@ void Boss4SecondForm_ctor(Boss4SecondForm *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4SecondForm_)), true, true, AS3_UINT(Boss4SecondForm_IMG_WIDTH), AS3_UINT(Boss4SecondForm_IMG_HEIGHT), false);
 	self->width = Boss4SecondForm_IMG_WIDTH;
 	self->height = Boss4SecondForm_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "floor0", LIST(any_num(0), any_num(1)), 3, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "ceil0", LIST(any_num(2), any_num(3)), 3, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "shell0", LIST(any_num(11), any_num(10), any_num(9), any_num(8), any_num(7), any_num(6), any_num(5), any_num(4)), 16, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "sleep0", LIST(any_num(4)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "floor1", LIST(any_num(12), any_num(13)), 4, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "ceil1", LIST(any_num(14), any_num(15)), 4, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "shell1", LIST(any_num(23), any_num(22), any_num(21), any_num(20), any_num(19), any_num(18), any_num(17), any_num(16)), 20, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "sleep1", LIST(any_num(16)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "floor0", LIST_NUMS(0, 1), 3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "ceil0", LIST_NUMS(2, 3), 3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "shell0", LIST_NUMS(11, 10, 9, 8, 7, 6, 5, 4), 16, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "sleep0", LIST_NUMS(4), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "floor1", LIST_NUMS(12, 13), 4, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "ceil1", LIST_NUMS(14, 15), 4, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "shell1", LIST_NUMS(23, 22, 21, 20, 19, 18, 17, 16), 20, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "sleep1", LIST_NUMS(16), 0, true);
 	Boss4SecondForm_playAnim((Boss4SecondForm *)self, "shell");
 	(Music_inited ? (void)0 : Music_static_init()), Music_playNone();
 	self->_noParalyze = false;
@@ -240,7 +240,7 @@ Number Boss4SecondForm_getDecision(Boss4SecondForm *self)
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
 	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, List_length(AS3_NN(As3List *, Boss4SecondForm_DECISION_TABLE))));
-	return any_to_num(List_get(Boss4SecondForm_DECISION_TABLE, self->_decisionTableIndex));
+	return List_getNum(Boss4SecondForm_DECISION_TABLE, self->_decisionTableIndex);
 	return NAN;
 }
 

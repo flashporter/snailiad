@@ -5,6 +5,7 @@ const char *RoundedRectangle_VERSION = "4.1.0.16076";
 
 const As3Class RoundedRectangle_class = {
 	"RoundedRectangle", &Rectangle_class, NULL,
+	.qualified = "mx.geom::RoundedRectangle",
 };
 
 RoundedRectangle *RoundedRectangle_new(Number param1, Number param2, Number param3, Number param4, Number param5)

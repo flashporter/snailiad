@@ -11,6 +11,7 @@ const As3Class ScoreBoardPeriod_class = {
 	"ScoreBoardPeriod", NULL, (void *(*)(void))ScoreBoardPeriod_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.newgrounds::ScoreBoardPeriod",
 };
 
 ScoreBoardPeriod *ScoreBoardPeriod_new(void)

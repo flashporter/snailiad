@@ -5,16 +5,10 @@ static const char *FlxPanel_ImgDelicious__IFlexDisplayObject_get_name(void *self
 static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool FlxPanel_ImgDelicious__IFlexDisplayObject_get_visible(void *self);
 static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_visible(void *self, bool v);
-static Number FlxPanel_ImgDelicious__IFlexDisplayObject_get_alpha(void *self);
-static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_alpha(void *self, Number v);
-static bool FlxPanel_ImgDelicious__IFlexDisplayObject_get_cacheAsBitmap(void *self);
-static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Any FlxPanel_ImgDelicious__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *FlxPanel_ImgDelicious__IFlexDisplayObject_get_scrollRect(void *self);
 static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static As3List *FlxPanel_ImgDelicious__IFlexDisplayObject_get_filters(void *self);
-static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static const char *FlxPanel_ImgDelicious__IFlexDisplayObject_get_blendMode(void *self);
 static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Rectangle *FlxPanel_ImgDelicious__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -22,22 +16,28 @@ static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_scale9Grid(void *self,
 static AccessibilityProperties *FlxPanel_ImgDelicious__IFlexDisplayObject_get_accessibilityProperties(void *self);
 static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v);
 static bool FlxPanel_ImgDelicious__DisplayObject_get_visible(void *self);
-static Number FlxPanel_ImgDelicious__DisplayObject_get_alpha(void *self);
 static const char *FlxPanel_ImgDelicious__DisplayObject_get_blendMode(void *self);
-static As3List *FlxPanel_ImgDelicious__DisplayObject_get_filters(void *self);
 static Rectangle *FlxPanel_ImgDelicious__DisplayObject_get_scrollRect(void *self);
 
 static const GameVT FlxPanel_ImgDelicious_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -46,6 +46,7 @@ static const GameVT FlxPanel_ImgDelicious_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
@@ -53,15 +54,21 @@ static const GameVT FlxPanel_ImgDelicious_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -97,20 +104,20 @@ static const GameVT FlxPanel_ImgDelicious_gvt = {
 	.IFlexDisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
 	.IFlexDisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.IFlexDisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
-	.IFlexDisplayObject_get_alpha = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_get_alpha,
-	.IFlexDisplayObject_set_alpha = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.IFlexDisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.IFlexDisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.IFlexDisplayObject_set_height = (void *)BitmapAsset_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_get_cacheAsBitmap,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_set_opaqueBackground,
 	.IFlexDisplayObject_get_scrollRect = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_get_scrollRect,
 	.IFlexDisplayObject_set_scrollRect = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_filters = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_get_filters,
-	.IFlexDisplayObject_set_filters = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_blendMode = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_get_blendMode,
 	.IFlexDisplayObject_set_blendMode = (void *)FlxPanel_ImgDelicious__IFlexDisplayObject_set_blendMode,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
@@ -134,9 +141,7 @@ static const GameVT FlxPanel_ImgDelicious_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 	.DisplayObject_get_visible = (void *)FlxPanel_ImgDelicious__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)FlxPanel_ImgDelicious__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)FlxPanel_ImgDelicious__DisplayObject_get_blendMode,
-	.DisplayObject_get_filters = (void *)FlxPanel_ImgDelicious__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlxPanel_ImgDelicious__DisplayObject_get_scrollRect,
 };
 static const As3GcRef FlxPanel_ImgDelicious_gcRefs[] = {
@@ -148,16 +153,20 @@ static const As3GcRef FlxPanel_ImgDelicious_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _parent), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, loadedBy), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, blendMode), 0},
-	{(uint16_t)offsetof(FlxPanel_ImgDelicious, filters), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, ownFilters), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, scrollRect), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _clipBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _filterBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _ct), 0},
-	{(uint16_t)offsetof(FlxPanel_ImgDelicious, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _hitBox), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, holder), 0},
+	{(uint16_t)offsetof(FlxPanel_ImgDelicious, _bitmapData), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, pixelSnapping), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, layoutFeaturesClass), 0},
 	{(uint16_t)offsetof(FlxPanel_ImgDelicious, layoutFeatures), 0},
@@ -167,7 +176,8 @@ const As3Class FlxPanel_ImgDelicious_class = {
 	"FlxPanel_ImgDelicious", &BitmapAsset_class, (void *(*)(void))FlxPanel_ImgDelicious_new,
 	.gvt = &FlxPanel_ImgDelicious_gvt,
 	.gcRefs = FlxPanel_ImgDelicious_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 26,
+	.qualified = "org.flixel.data::FlxPanel_ImgDelicious",
 };
 
 FlxPanel_ImgDelicious *FlxPanel_ImgDelicious_new(void)
@@ -188,7 +198,7 @@ FlxPanel_ImgDelicious *FlxPanel_ImgDelicious_new(void)
 void FlxPanel_ImgDelicious_ctor(FlxPanel_ImgDelicious *self)
 {
 	SUPER(BitmapAsset_ctor((BitmapAsset *)self, NULL, "auto", false));
-	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/242_org.flixel.data.FlxPanel_ImgDelicious.png");
+	Bitmap_set_bitmapData((Bitmap *)self, Embed_bitmapData("_assets/242_org.flixel.data.FlxPanel_ImgDelicious.png"));
 }
 
 bool FlxPanel_ImgDelicious_inited;
@@ -216,22 +226,6 @@ static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_visible(void *self, bo
 {
 	((DisplayObject *)self)->visible = v;
 }
-static Number FlxPanel_ImgDelicious__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
-static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
-static bool FlxPanel_ImgDelicious__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
-static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
-}
 static Any FlxPanel_ImgDelicious__IFlexDisplayObject_get_opaqueBackground(void *self)
 {
 	return ((DisplayObject *)self)->opaqueBackground;
@@ -247,14 +241,6 @@ static Rectangle *FlxPanel_ImgDelicious__IFlexDisplayObject_get_scrollRect(void 
 static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
-}
-static As3List *FlxPanel_ImgDelicious__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
-}
-static void FlxPanel_ImgDelicious__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
 }
 static const char *FlxPanel_ImgDelicious__IFlexDisplayObject_get_blendMode(void *self)
 {
@@ -284,17 +270,9 @@ static bool FlxPanel_ImgDelicious__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number FlxPanel_ImgDelicious__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *FlxPanel_ImgDelicious__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
-}
-static As3List *FlxPanel_ImgDelicious__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *FlxPanel_ImgDelicious__DisplayObject_get_scrollRect(void *self)
 {

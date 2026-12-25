@@ -24,6 +24,7 @@ const As3Class UIComponentDescriptor_class = {
 	.gvt = &UIComponentDescriptor_gvt,
 	.gcRefs = UIComponentDescriptor_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "mx.core::UIComponentDescriptor",
 };
 
 UIComponentDescriptor *UIComponentDescriptor_new(Any param1)

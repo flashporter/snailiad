@@ -307,8 +307,8 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 	const char *_t58;
 	const char *_t59;
 	const char *_t60;
-	AS3_STORE_FIELD(As3List *, self, self->WEAPON_TIMEOUTS, LIST(any_num(0.085), any_num(0.3), any_num(0.17)));
-	AS3_STORE_FIELD(As3List *, self, self->WEAPON_SPEED, LIST(any_num(370), any_num(330), any_num(60)));
+	AS3_STORE_FIELD(As3List *, self, self->WEAPON_TIMEOUTS, LIST_NUMS(0.085, 0.3, 0.17));
+	AS3_STORE_FIELD(As3List *, self, self->WEAPON_SPEED, LIST_NUMS(370, 330, 60));
 	AS3_STORE_FIELD(As3List *, self, self->_hasWeapon, LIST(any_bool(false), any_bool(false), any_bool(false)));
 	_loc5_ = 0;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
@@ -610,15 +610,15 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 		if (self->_slugMode) {
 			_loc5_ = AS3_INT((_loc5_ + ((Number)4 * 20)));
 		}
-		_t52 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t52, LIST(any_num(((int64_t)0 + _loc5_)), any_num(((int64_t)1 + _loc5_))), 3, true);
-		_t53 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t53, LIST(any_num(((int64_t)3 + _loc5_))), 9, false);
-		_t54 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t54, LIST(any_num(((int64_t)4 + _loc5_)), any_num(((int64_t)5 + _loc5_))), 3, true);
-		_t55 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t55, LIST(any_num(((int64_t)7 + _loc5_))), 9, false);
-		_t56 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t56, LIST(any_num(((int64_t)8 + _loc5_)), any_num(((int64_t)9 + _loc5_))), 3, true);
-		_t57 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t57, LIST(any_num(((int64_t)11 + _loc5_))), 9, false);
-		_t58 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t58, LIST(any_num(((int64_t)12 + _loc5_)), any_num(((int64_t)13 + _loc5_))), 3, true);
-		_t59 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t59, LIST(any_num(((int64_t)15 + _loc5_))), 9, false);
-		_t60 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t60, LIST(any_num(((int64_t)16 + _loc5_)), any_num(((int64_t)17 + _loc5_)), any_num(((int64_t)18 + _loc5_)), any_num(((int64_t)19 + _loc5_))), 30, true);
+		_t52 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t52, LIST_NUMS((Number)(((int64_t)0 + _loc5_)), (Number)(((int64_t)1 + _loc5_))), 3, true);
+		_t53 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t53, LIST_NUMS((Number)(((int64_t)3 + _loc5_))), 9, false);
+		_t54 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t54, LIST_NUMS((Number)(((int64_t)4 + _loc5_)), (Number)(((int64_t)5 + _loc5_))), 3, true);
+		_t55 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t55, LIST_NUMS((Number)(((int64_t)7 + _loc5_))), 9, false);
+		_t56 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t56, LIST_NUMS((Number)(((int64_t)8 + _loc5_)), (Number)(((int64_t)9 + _loc5_))), 3, true);
+		_t57 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t57, LIST_NUMS((Number)(((int64_t)11 + _loc5_))), 9, false);
+		_t58 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t58, LIST_NUMS((Number)(((int64_t)12 + _loc5_)), (Number)(((int64_t)13 + _loc5_))), 3, true);
+		_t59 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t59, LIST_NUMS((Number)(((int64_t)15 + _loc5_))), 9, false);
+		_t60 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc4_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t60, LIST_NUMS((Number)(((int64_t)16 + _loc5_)), (Number)(((int64_t)17 + _loc5_)), (Number)(((int64_t)18 + _loc5_)), (Number)(((int64_t)19 + _loc5_))), 30, true);
 		_loc4_++;
 	}
 	Player_setFaceDir((Player *)self, Player_FACE_FLOOR_RIGHT, true, false);
@@ -750,15 +750,15 @@ void Player_checkInput_handleSlugCheat(Player *self)
 			if (self->_slugMode) {
 				_loc2_ = AS3_INT((_loc2_ + ((Number)4 * 20)));
 			}
-			_t5 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t5, LIST(any_num(((int64_t)0 + _loc2_)), any_num(((int64_t)1 + _loc2_))), 3, true);
-			_t6 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t6, LIST(any_num(((int64_t)3 + _loc2_))), 9, false);
-			_t7 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t7, LIST(any_num(((int64_t)4 + _loc2_)), any_num(((int64_t)5 + _loc2_))), 3, true);
-			_t8 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t8, LIST(any_num(((int64_t)7 + _loc2_))), 9, false);
-			_t9 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t9, LIST(any_num(((int64_t)8 + _loc2_)), any_num(((int64_t)9 + _loc2_))), 3, true);
-			_t10 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t10, LIST(any_num(((int64_t)11 + _loc2_))), 9, false);
-			_t11 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t11, LIST(any_num(((int64_t)12 + _loc2_)), any_num(((int64_t)13 + _loc2_))), 3, true);
-			_t12 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t12, LIST(any_num(((int64_t)15 + _loc2_))), 9, false);
-			_t13 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t13, LIST(any_num(((int64_t)16 + _loc2_)), any_num(((int64_t)17 + _loc2_)), any_num(((int64_t)18 + _loc2_)), any_num(((int64_t)19 + _loc2_))), 30, true);
+			_t5 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t5, LIST_NUMS((Number)(((int64_t)0 + _loc2_)), (Number)(((int64_t)1 + _loc2_))), 3, true);
+			_t6 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t6, LIST_NUMS((Number)(((int64_t)3 + _loc2_))), 9, false);
+			_t7 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t7, LIST_NUMS((Number)(((int64_t)4 + _loc2_)), (Number)(((int64_t)5 + _loc2_))), 3, true);
+			_t8 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t8, LIST_NUMS((Number)(((int64_t)7 + _loc2_))), 9, false);
+			_t9 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t9, LIST_NUMS((Number)(((int64_t)8 + _loc2_)), (Number)(((int64_t)9 + _loc2_))), 3, true);
+			_t10 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t10, LIST_NUMS((Number)(((int64_t)11 + _loc2_))), 9, false);
+			_t11 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t11, LIST_NUMS((Number)(((int64_t)12 + _loc2_)), (Number)(((int64_t)13 + _loc2_))), 3, true);
+			_t12 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t12, LIST_NUMS((Number)(((int64_t)15 + _loc2_))), 9, false);
+			_t13 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc1_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t13, LIST_NUMS((Number)(((int64_t)16 + _loc2_)), (Number)(((int64_t)17 + _loc2_)), (Number)(((int64_t)18 + _loc2_)), (Number)(((int64_t)19 + _loc2_))), 30, true);
 			_loc1_++;
 		}
 		Player_playAnim((Player *)self, "death");
@@ -1477,26 +1477,26 @@ void Player_shootCurrentWeapon(Player *self)
 		_loc2_ = (-1);
 		_loc4_ = false;
 		if ((self->_jumping || CheckBool_get_value(self->_hasDevastator)) || _loc4_) {
-			_loc3_ = LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1));
+			_loc3_ = LIST_NUMS(1, 1, 1, 1, 1, 1, 1, 1);
 		} else if (CipherInt_get_value(self->_currentWeapon) == Player_WEAPON_PEA_SHOOTER) {
 			_t2 = self->_gravityDir;
 			_s1 = ((int64_t)_t2 == (int64_t)Player_GRAV_LEFT) ? 0 : ((int64_t)_t2 == (int64_t)Player_GRAV_RIGHT) ? 1 : ((int64_t)_t2 == (int64_t)Player_GRAV_UP) ? 2 : ((int64_t)_t2 == (int64_t)Player_GRAV_DOWN) ? 3 : -1;
 			switch (_s1) {
 			case 0:
-				_loc3_ = LIST(any_num(1), any_num(1), any_num(1), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1));
+				_loc3_ = LIST_NUMS(1, 1, 1, 0, 0, 0, 1, 1);
 				break;
 			case 1:
-				_loc3_ = LIST(any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(0));
+				_loc3_ = LIST_NUMS(0, 0, 1, 1, 1, 1, 1, 0);
 				break;
 			case 2:
-				_loc3_ = LIST(any_num(1), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1));
+				_loc3_ = LIST_NUMS(1, 0, 0, 0, 1, 1, 1, 1);
 				break;
 			case 3:
-				_loc3_ = LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(0), any_num(0), any_num(0));
+				_loc3_ = LIST_NUMS(1, 1, 1, 1, 1, 0, 0, 0);
 				;
 			}
 		} else {
-			_loc3_ = LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1));
+			_loc3_ = LIST_NUMS(1, 1, 1, 1, 1, 1, 1, 1);
 		}
 		if ((Player_pressedUp((Player *)self) && Player_pressedLeft((Player *)self)) && any_to_bool(List_get(_loc3_, 3))) {
 			_loc2_ = 3;
@@ -1545,13 +1545,13 @@ void Player_shootCurrentWeapon(Player *self)
 				;
 			}
 		}
-		_loc5_ = LIST(any_num(0), any_num(40), any_num(90), any_num(140), any_num(180), any_num((-140)), any_num((-90)), any_num((-40)));
-		_loc6_ = AS3_INT(any_to_num(List_get(_loc5_, _loc2_)));
-		_loc7_ = AS3_INT(((Number)(any_to_num(List_get(self->WEAPON_SPEED, CipherInt_get_value(self->_currentWeapon)))) / (ShadowNumber_get_value(self->_turboMultiplier))));
+		_loc5_ = LIST_NUMS(0, 40, 90, 140, 180, (-140), (-90), (-40));
+		_loc6_ = AS3_INT(List_getNum(_loc5_, _loc2_));
+		_loc7_ = AS3_INT(((Number)(List_getNum(self->WEAPON_SPEED, CipherInt_get_value(self->_currentWeapon))) / (ShadowNumber_get_value(self->_turboMultiplier))));
 		_loc8_ = AS3_INT((cos(((Number)(_loc6_ * Math_PI) / 180)) * _loc7_));
 		_loc9_ = AS3_INT(((-(sin(((Number)(_loc6_ * Math_PI) / 180)))) * _loc7_));
 		V_PlayerBullet_shoot(_loc1_, AS3_INT((self->x + ((Number)self->width / 2))), AS3_INT((self->y + ((Number)self->height / 2))), _loc8_, _loc9_);
-		ShadowNumber_set_value(self->_weaponTimeout, (any_to_num(List_get(self->WEAPON_TIMEOUTS, CipherInt_get_value(self->_currentWeapon))) * ShadowNumber_get_value(self->_turboMultiplier)));
+		ShadowNumber_set_value(self->_weaponTimeout, (List_getNum(self->WEAPON_TIMEOUTS, CipherInt_get_value(self->_currentWeapon)) * ShadowNumber_get_value(self->_turboMultiplier)));
 	}
 }
 

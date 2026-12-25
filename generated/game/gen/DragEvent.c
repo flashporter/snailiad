@@ -11,6 +11,7 @@ const char *DragEvent_DRAG_START = "dragStart";
 
 static const GameVT DragEvent_gvt = {
 	.Event_clone = (void *)DragEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef DragEvent_gcRefs[] = {
 	{(uint16_t)offsetof(DragEvent, type), 0},
@@ -27,6 +28,7 @@ const As3Class DragEvent_class = {
 	.gvt = &DragEvent_gvt,
 	.gcRefs = DragEvent_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "mx.events::DragEvent",
 };
 
 DragEvent *DragEvent_new(const char *param1, bool param2, bool param3, void *param4, DragSource *param5, const char *param6, bool param7, bool param8, bool param9)

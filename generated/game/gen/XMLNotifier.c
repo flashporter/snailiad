@@ -20,6 +20,7 @@ const As3Class XMLNotifier_class = {
 	"XMLNotifier", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::XMLNotifier",
 };
 
 XMLNotifier *XMLNotifier_new(XMLNotifierSingleton *param1)
@@ -77,7 +78,7 @@ void XMLNotifier_watchXML(XMLNotifier *self, Any param1, void *param2, const cha
 			XMLNotifier_watchXML((XMLNotifier *)self, _loc4_, param2, param3);
 		}
 	} else {
-		_loc5_ = any_to_xml(param1);
+		_loc5_ = Xml_convert(param1);
 		_loc6_ = any_callv(any_obj(Xml_child(_loc5_, "notification")), 0, NULL);
 		if (!(as3_is(any_to_inst(_loc6_), &As3Closure_class))) {
 			_loc6_ = XMLNotifier_initializeXMLForNotification();
@@ -116,7 +117,7 @@ void XMLNotifier_unwatchXML(XMLNotifier *self, Any param1, void *param2)
 			XMLNotifier_unwatchXML((XMLNotifier *)self, _loc3_, param2);
 		}
 	} else {
-		_loc4_ = any_to_xml(param1);
+		_loc4_ = Xml_convert(param1);
 		_loc5_ = any_callv(any_obj(Xml_child(_loc4_, "notification")), 0, NULL);
 		if (!(as3_is(any_to_inst(_loc5_), &As3Closure_class))) {
 			return;
@@ -139,7 +140,10 @@ static void XMLNotifier_fn1(XMLNotifier_initializeXMLForNotification_env *_penv,
 	As3Dict *_loc7_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	void *_t2;
+	void *_callee = as3_callee;
 	int32_t _argc = as3_argc;
 	const Any *_argv = as3_argv;
 	as3_argc = -1, as3_argv = NULL;
@@ -148,10 +152,14 @@ static void XMLNotifier_fn1(XMLNotifier_initializeXMLForNotification_env *_penv,
 	for (int32_t _a = 5; _argv != NULL && _a < _argc; _a++) {
 		List_push(arguments, _argv[_a]);
 	}
+	AS3_STORE_WB(void *, arguments->callee, _callee);
 	_loc8_ = any_obj(NULL);
 	_loc7_ = ((As3Dict *)any_to_obj(dyn_get_site(&_dx2, &XMLNotifier_class, dyn_get_site(&_dx1, &XMLNotifier_class, any_obj(arguments), "callee"), "watched")));
 	if (_loc7_ != NULL) {
-		for (_l1 = any_keys(any_obj(_loc7_)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = any_obj(_loc7_), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc8_ = List_get(_l1, _i1);
 			V_IXMLNotifiable_xmlNotification((_t2 = ((void *)any_to_obj(_loc8_)), _t2 == NULL || as3_is_IXMLNotifiable(_t2) ? (IXMLNotifiable *)_t2 : (IXMLNotifiable *)as3_cast_fail(any_obj(_t2), "IXMLNotifiable")), param1, param2, param3, param4, param5);
 		}

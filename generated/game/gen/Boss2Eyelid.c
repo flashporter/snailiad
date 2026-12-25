@@ -104,15 +104,15 @@ void Boss2Eyelid_ctor(Boss2Eyelid *self, int32_t param1, int32_t param2)
 	self->width = Boss2Eyelid_IMG_WIDTH;
 	self->height = Boss2Eyelid_IMG_HEIGHT;
 	V_FlxObject_set_solid((FlxSprite *)self, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "open0", LIST(any_num(6), any_num(3), any_num(0)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "blink0", LIST(any_num(0), any_num(3), any_num(6), any_num(3), any_num(0)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "close0", LIST(any_num(0), any_num(3), any_num(6)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "open1", LIST(any_num(7), any_num(4), any_num(1)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "blink1", LIST(any_num(1), any_num(4), any_num(7), any_num(4), any_num(1)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "close1", LIST(any_num(1), any_num(4), any_num(7)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "open2", LIST(any_num(8), any_num(5), any_num(2)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "blink2", LIST(any_num(2), any_num(5), any_num(8), any_num(5), any_num(2)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "close2", LIST(any_num(2), any_num(5), any_num(8)), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "open0", LIST_NUMS(6, 3, 0), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "blink0", LIST_NUMS(0, 3, 6, 3, 0), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "close0", LIST_NUMS(0, 3, 6), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "open1", LIST_NUMS(7, 4, 1), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "blink1", LIST_NUMS(1, 4, 7, 4, 1), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "close1", LIST_NUMS(1, 4, 7), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "open2", LIST_NUMS(8, 5, 2), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "blink2", LIST_NUMS(2, 5, 8, 5, 2), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "close2", LIST_NUMS(2, 5, 8), 20, false);
 	FlxSprite_play((FlxSprite *)self, "open0", false);
 }
 

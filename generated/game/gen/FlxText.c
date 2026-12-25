@@ -59,6 +59,7 @@ const As3Class FlxText_class = {
 	.gvt = &FlxText_gvt,
 	.gcRefs = FlxText_gcRefs,
 	.gcRefCount = 28,
+	.qualified = "org.flixel::FlxText",
 };
 
 FlxText *FlxText_new(Number param1, Number param2, uint32_t param3, const char *param4, bool param5)
@@ -305,6 +306,7 @@ void FlxText_calcFrame(FlxText *self)
 	TextFormat *_loc4_ = NULL;
 	Number _t1;
 	Number _t2;
+	Number _t3;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -315,7 +317,7 @@ void FlxText_calcFrame(FlxText *self)
 		_loc2_ = AS3_UINT(TextField_get_numLines(self->_tf));
 		self->height = 0;
 		while (_loc1_ < _loc2_) {
-			self->height += AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, (int32_t)(_loc1_++)))->height;
+			self->height = (_t1 = self->height, (_t1 + AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, (int32_t)(_loc1_++)))->height));
 		}
 		self->height += 4;
 		AS3_STORE_FIELD(BitmapData *, self, self->_pixels, BitmapData_new(AS3_INT(self->width), AS3_INT(self->height), true, 0));
@@ -337,7 +339,7 @@ void FlxText_calcFrame(FlxText *self)
 		if (as3_streq(AS3_NN(TextFormat *, _loc3_)->align, "center") && (TextField_get_numLines(self->_tf) == 1)) {
 			_loc4_ = TextFormat_new(AS3_NN(TextFormat *, _loc3_)->font, AS3_NN(TextFormat *, _loc3_)->size, AS3_NN(TextFormat *, _loc3_)->color, any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "left", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 			V_TextField_setTextFormat(self->_tf, _loc4_, (-1), (-1));
-			_t2 = as3_floor(((Number)((_t1 = self->width, (_t1 - AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, 0))->width))) / 2)), Matrix_translate((Matrix *)self->_mtx, _t2, 0);
+			_t3 = as3_floor(((Number)((_t2 = self->width, (_t2 - AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_tf, 0))->width))) / 2)), Matrix_translate((Matrix *)self->_mtx, _t3, 0);
 		}
 		if (self->_outline) {
 			V_TextField_setTextFormat(self->_tf, TextFormat_new(AS3_NN(TextFormat *, _loc4_)->font, AS3_NN(TextFormat *, _loc4_)->size, any_num(self->_outlineColor), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, AS3_NN(TextFormat *, _loc4_)->align, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)), (-1), (-1));

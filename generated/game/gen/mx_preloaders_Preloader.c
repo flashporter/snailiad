@@ -14,25 +14,31 @@ static Number mx_preloaders_Preloader__DisplayObject_get_scaleX(void *self);
 static Number mx_preloaders_Preloader__DisplayObject_get_scaleY(void *self);
 static Number mx_preloaders_Preloader__DisplayObject_get_scaleZ(void *self);
 static bool mx_preloaders_Preloader__DisplayObject_get_visible(void *self);
-static Number mx_preloaders_Preloader__DisplayObject_get_alpha(void *self);
 static const char *mx_preloaders_Preloader__DisplayObject_get_blendMode(void *self);
 static bool mx_preloaders_Preloader__InteractiveObject_get_doubleClickEnabled(void *self);
-static As3List *mx_preloaders_Preloader__DisplayObject_get_filters(void *self);
 static Rectangle *mx_preloaders_Preloader__DisplayObject_get_scrollRect(void *self);
 
 const char *mx_preloaders_Preloader_VERSION = "4.1.0.16076";
 
 static const GameVT mx_preloaders_Preloader_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -41,20 +47,27 @@ static const GameVT mx_preloaders_Preloader_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
@@ -68,9 +81,10 @@ static const GameVT mx_preloaders_Preloader_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
 	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.Sprite_stopDrag = (void *)Sprite_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -86,10 +100,8 @@ static const GameVT mx_preloaders_Preloader_gvt = {
 	.DisplayObject_get_scaleY = (void *)mx_preloaders_Preloader__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)mx_preloaders_Preloader__DisplayObject_get_scaleZ,
 	.DisplayObject_get_visible = (void *)mx_preloaders_Preloader__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)mx_preloaders_Preloader__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)mx_preloaders_Preloader__DisplayObject_get_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)mx_preloaders_Preloader__InteractiveObject_get_doubleClickEnabled,
-	.DisplayObject_get_filters = (void *)mx_preloaders_Preloader__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)mx_preloaders_Preloader__DisplayObject_get_scrollRect,
 };
 static const As3GcRef mx_preloaders_Preloader_gcRefs[] = {
@@ -101,21 +113,29 @@ static const As3GcRef mx_preloaders_Preloader_gcRefs[] = {
 	{(uint16_t)offsetof(mx_preloaders_Preloader, _parent), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, loadedBy), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, blendMode), 0},
-	{(uint16_t)offsetof(mx_preloaders_Preloader, filters), 0},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, ownFilters), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, scrollRect), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, opaqueBackground), 1},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, scale9Grid), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, _clipBd), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, _filterBd), 0},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, _filterSrcBd), 0},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, _filterLocBd), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, _cacheBd), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, _ct), 0},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, _hitBox), 0},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, holder), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, focusRect), 1},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, contextMenu), 1},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, _children), 0},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, _outline), 0},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, _still), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, hitArea), 0},
-	{(uint16_t)offsetof(mx_preloaders_Preloader, soundTransform), 1},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, _soundTransform), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, _graphics), 0},
+	{(uint16_t)offsetof(mx_preloaders_Preloader, _dropTarget), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, displayClass), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, timer), 0},
 	{(uint16_t)offsetof(mx_preloaders_Preloader, rslListLoader), 0},
@@ -127,7 +147,8 @@ const As3Class mx_preloaders_Preloader_class = {
 	"Preloader", &Sprite_class, (void *(*)(void))mx_preloaders_Preloader_new,
 	.gvt = &mx_preloaders_Preloader_gvt,
 	.gcRefs = mx_preloaders_Preloader_gcRefs,
-	.gcRefCount = 29,
+	.gcRefCount = 37,
+	.qualified = "mx.preloaders::Preloader",
 };
 
 mx_preloaders_Preloader *mx_preloaders_Preloader_new(void)
@@ -473,10 +494,6 @@ static bool mx_preloaders_Preloader__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number mx_preloaders_Preloader__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *mx_preloaders_Preloader__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
@@ -484,10 +501,6 @@ static const char *mx_preloaders_Preloader__DisplayObject_get_blendMode(void *se
 static bool mx_preloaders_Preloader__InteractiveObject_get_doubleClickEnabled(void *self)
 {
 	return ((InteractiveObject *)self)->doubleClickEnabled;
-}
-static As3List *mx_preloaders_Preloader__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *mx_preloaders_Preloader__DisplayObject_get_scrollRect(void *self)
 {

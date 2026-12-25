@@ -8,6 +8,7 @@ const char *TweenEvent_TWEEN_UPDATE = "tweenUpdate";
 
 static const GameVT TweenEvent_gvt = {
 	.Event_clone = (void *)TweenEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef TweenEvent_gcRefs[] = {
 	{(uint16_t)offsetof(TweenEvent, type), 0},
@@ -20,6 +21,7 @@ const As3Class TweenEvent_class = {
 	.gvt = &TweenEvent_gvt,
 	.gcRefs = TweenEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.events::TweenEvent",
 };
 
 TweenEvent *TweenEvent_new(const char *param1, bool param2, bool param3, Any param4)

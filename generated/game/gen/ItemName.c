@@ -151,5 +151,5 @@ void ItemName_static_init(void)
 		return;
 	ItemName_inited = true;
 	FlxText_static_init();
-	ItemName__colors = LIST(any_num(16040160), any_num(16570500), any_num(11595992), any_num(12370116));
+	ItemName__colors = LIST_NUMS(16040160, 16570500, 11595992, 12370116);
 }

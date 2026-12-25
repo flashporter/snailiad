@@ -11,10 +11,8 @@ static Number PlayState__DisplayObject_get_scaleX(void *self);
 static Number PlayState__DisplayObject_get_scaleY(void *self);
 static Number PlayState__DisplayObject_get_scaleZ(void *self);
 static bool PlayState__DisplayObject_get_visible(void *self);
-static Number PlayState__DisplayObject_get_alpha(void *self);
 static const char *PlayState__DisplayObject_get_blendMode(void *self);
 static bool PlayState__InteractiveObject_get_doubleClickEnabled(void *self);
-static As3List *PlayState__DisplayObject_get_filters(void *self);
 static Rectangle *PlayState__DisplayObject_get_scrollRect(void *self);
 
 AiTriggerPool *PlayState_aiTriggerPool;
@@ -90,18 +88,26 @@ Number PlayState_GAME_COMPLETE_TIMEOUT = 9;
 
 static const GameVT PlayState_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
 	.FlxState_create = (void *)PlayState_create,
 	.FlxState_update = (void *)PlayState_update,
 	.FlxState_destroy = (void *)PlayState_destroy,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -110,20 +116,27 @@ static const GameVT PlayState_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
@@ -137,9 +150,10 @@ static const GameVT PlayState_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
 	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.Sprite_stopDrag = (void *)Sprite_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -155,10 +169,8 @@ static const GameVT PlayState_gvt = {
 	.DisplayObject_get_scaleY = (void *)PlayState__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)PlayState__DisplayObject_get_scaleZ,
 	.DisplayObject_get_visible = (void *)PlayState__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)PlayState__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)PlayState__DisplayObject_get_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)PlayState__InteractiveObject_get_doubleClickEnabled,
-	.DisplayObject_get_filters = (void *)PlayState__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)PlayState__DisplayObject_get_scrollRect,
 };
 static const As3GcRef PlayState_gcRefs[] = {
@@ -170,28 +182,36 @@ static const As3GcRef PlayState_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState, _parent), 0},
 	{(uint16_t)offsetof(PlayState, loadedBy), 0},
 	{(uint16_t)offsetof(PlayState, blendMode), 0},
-	{(uint16_t)offsetof(PlayState, filters), 0},
+	{(uint16_t)offsetof(PlayState, ownFilters), 0},
 	{(uint16_t)offsetof(PlayState, scrollRect), 0},
 	{(uint16_t)offsetof(PlayState, opaqueBackground), 1},
 	{(uint16_t)offsetof(PlayState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState, _clipBd), 0},
 	{(uint16_t)offsetof(PlayState, _filterBd), 0},
+	{(uint16_t)offsetof(PlayState, _filterSrcBd), 0},
+	{(uint16_t)offsetof(PlayState, _filterLocBd), 0},
 	{(uint16_t)offsetof(PlayState, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState, _ct), 0},
+	{(uint16_t)offsetof(PlayState, _hitBox), 0},
+	{(uint16_t)offsetof(PlayState, holder), 0},
 	{(uint16_t)offsetof(PlayState, focusRect), 1},
 	{(uint16_t)offsetof(PlayState, contextMenu), 1},
+	{(uint16_t)offsetof(PlayState, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(PlayState, _children), 0},
+	{(uint16_t)offsetof(PlayState, _outline), 0},
+	{(uint16_t)offsetof(PlayState, _still), 0},
 	{(uint16_t)offsetof(PlayState, hitArea), 0},
-	{(uint16_t)offsetof(PlayState, soundTransform), 1},
+	{(uint16_t)offsetof(PlayState, _soundTransform), 0},
 	{(uint16_t)offsetof(PlayState, _graphics), 0},
+	{(uint16_t)offsetof(PlayState, _dropTarget), 0},
 	{(uint16_t)offsetof(PlayState, defaultGroup), 0},
 };
 const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, (void *(*)(void))PlayState_new,
 	.gvt = &PlayState_gvt,
 	.gcRefs = PlayState_gcRefs,
-	.gcRefCount = 24,
+	.gcRefCount = 32,
 };
 
 PlayState *PlayState_new(void)
@@ -473,8 +493,8 @@ int32_t PlayState_totalItemsInArea(void)
 	if (_loc1_ >= 6) {
 		_loc1_ = 5;
 	}
-	_loc2_ = LIST(any_num(9), any_num(12), any_num(10), any_num(11), any_num(8), any_num(1));
-	_loc3_ = AS3_INT(any_to_num(List_get(_loc2_, _loc1_)));
+	_loc2_ = LIST_NUMS(9, 12, 10, 11, 8, 1);
+	_loc3_ = AS3_INT(List_getNum(_loc2_, _loc1_));
 	if ((_loc1_ == 1) && AS3_NN(Player *, PlayState_player)->_slugMode) {
 		_loc3_--;
 	}
@@ -691,7 +711,7 @@ void PlayState_bossRushComplete(void)
 		AreaName_setArea((AreaName *)(AS3_NN(Hud *, PlayState_hud)->areaName), AS3_CAT(NativeText_lang("PlayState.bossRushComplete#4", "BOSS RUSH COMPLETE - "), BossRushTimer_getTimeExact((BossRushTimer *)PlayState_bossRushTimer)));
 	}
 	if (any_eq(any_obj(XmlList_child(Xml_child(AS3_NN(SaveData *, _loc1_)->xml, "vars"), "bestBossRushTime")), any_num(0)) || (as3_str_num(XmlList_toString(XmlList_child(Xml_child(AS3_NN(SaveData *, _loc1_)->xml, "vars"), "bestBossRushTime"))) > ShadowNumber_get_value(AS3_NN(BossRushTimer *, PlayState_bossRushTimer)->now))) {
-		Xml_setChild(Xml_childAt(AS3_NN(SaveData *, _loc1_)->xml, "vars", 0), "bestBossRushTime", any_num(ShadowNumber_get_value(AS3_NN(BossRushTimer *, PlayState_bossRushTimer)->now)));
+		Xml_setChild(Xml_childMade(AS3_NN(SaveData *, _loc1_)->xml, "vars"), "bestBossRushTime", any_num(ShadowNumber_get_value(AS3_NN(BossRushTimer *, PlayState_bossRushTimer)->now)));
 	}
 	SaveData_saveAll((SaveData *)_loc1_);
 	PlayState_isBossRushComplete = true;
@@ -774,7 +794,7 @@ void PlayState_update(PlayState *self)
 		} else if (AS3_NN(SplashLayer *, PlayState_splashLayer)->dead) {
 			PlayState_realState = PlayState_STATE_MENU;
 			PlayState_splashLayer = NULL;
-			AS3_NN(Bitmap *, Preloader_bg)->visible = false;
+			as3_shown_bool(&AS3_NN(Bitmap *, Preloader_bg)->visible, offsetof(Bitmap, visible), false);
 		}
 		return;
 	}
@@ -1061,10 +1081,6 @@ static bool PlayState__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number PlayState__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *PlayState__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
@@ -1072,10 +1088,6 @@ static const char *PlayState__DisplayObject_get_blendMode(void *self)
 static bool PlayState__InteractiveObject_get_doubleClickEnabled(void *self)
 {
 	return ((InteractiveObject *)self)->doubleClickEnabled;
-}
-static As3List *PlayState__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *PlayState__DisplayObject_get_scrollRect(void *self)
 {

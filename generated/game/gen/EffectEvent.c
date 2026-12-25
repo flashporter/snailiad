@@ -10,6 +10,7 @@ const char *EffectEvent_EFFECT_UPDATE = "effectUpdate";
 
 static const GameVT EffectEvent_gvt = {
 	.Event_clone = (void *)EffectEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef EffectEvent_gcRefs[] = {
 	{(uint16_t)offsetof(EffectEvent, type), 0},
@@ -22,6 +23,7 @@ const As3Class EffectEvent_class = {
 	.gvt = &EffectEvent_gvt,
 	.gcRefs = EffectEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.events::EffectEvent",
 };
 
 EffectEvent *EffectEvent_new(const char *param1, bool param2, bool param3, void *param4)

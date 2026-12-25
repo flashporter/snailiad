@@ -489,13 +489,13 @@ void CheckBool_set_value(CheckBool *self, bool param1)
 	self->_value = AS3_INT(any_to_num(List_getN(CheckBool_NOISE, as3_mod((((int64_t)self->_localCipherIndex + ((param1 ? 409 : 0)))), List_length(AS3_NN(As3List *, CheckBool_NOISE))))));
 	self->_localHashIndex += 113;
 	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, List_length(AS3_NN(As3List *, CheckBool_NOISE))));
-	self->_hash = (self->_value ^ AS3_INT(any_to_num(List_get(CheckBool_NOISE, self->_localHashIndex))));
+	self->_hash = (self->_value ^ AS3_INT(List_getNum(CheckBool_NOISE, self->_localHashIndex)));
 }
 
 bool CheckBool_get_value(CheckBool *self)
 {
 	AS3_SELF(self);
-	if (((self->_value ^ AS3_INT(any_to_num(List_get(CheckBool_NOISE, self->_localHashIndex))))) != self->_hash) {
+	if (((self->_value ^ AS3_INT(List_getNum(CheckBool_NOISE, self->_localHashIndex)))) != self->_hash) {
 		FlxG_cheated = true;
 		if (CheckBool_dieOnCheating) {
 			return false;

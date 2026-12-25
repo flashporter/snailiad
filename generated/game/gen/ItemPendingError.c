@@ -13,6 +13,7 @@ const As3Class ItemPendingError_class = {
 	"ItemPendingError", &Error_class, NULL,
 	.gcRefs = ItemPendingError_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.collections.errors::ItemPendingError",
 };
 
 ItemPendingError *ItemPendingError_new(const char *param1)

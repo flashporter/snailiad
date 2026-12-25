@@ -9,6 +9,7 @@ const As3Class FactoryInfo_class = {
 	"FactoryInfo", NULL, (void *(*)(void))FactoryInfo_new,
 	.gcRefs = FactoryInfo_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.modules::FactoryInfo",
 };
 
 FactoryInfo *FactoryInfo_new(void)

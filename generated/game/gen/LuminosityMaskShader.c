@@ -17,6 +17,7 @@ const As3Class LuminosityMaskShader_class = {
 	"LuminosityMaskShader", &Shader_class, (void *(*)(void))LuminosityMaskShader_new,
 	.gcRefs = LuminosityMaskShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::LuminosityMaskShader",
 };
 
 LuminosityMaskShader *LuminosityMaskShader_new(void)
@@ -48,7 +49,7 @@ void LuminosityMaskShader_set_mode(LuminosityMaskShader *self, int32_t param1)
 	if (LuminosityMaskShader_get_mode(self) == (-1)) {
 		return;
 	}
-	dyn_set_site(&_dx4, &LuminosityMaskShader_class, dyn_get_site(&_dx3, &LuminosityMaskShader_class, any_obj(self->data), "mode"), "value", any_obj(LIST(any_num(param1))));
+	dyn_set_site(&_dx4, &LuminosityMaskShader_class, dyn_get_site(&_dx3, &LuminosityMaskShader_class, any_obj(self->data), "mode"), "value", any_obj(LIST_NUMS(param1)));
 }
 
 bool LuminosityMaskShader_inited;

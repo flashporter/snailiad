@@ -143,7 +143,7 @@ void EnemyGear_ctor(EnemyGear *self, int32_t param1, int32_t param2, int32_t par
 			;
 		}
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 30, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 30, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
 }

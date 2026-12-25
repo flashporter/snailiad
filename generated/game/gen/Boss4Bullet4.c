@@ -110,7 +110,7 @@ void Boss4Bullet4_ctor(Boss4Bullet4 *self)
 	AS3_NN(FlxPoint *, self->offset)->y = 2;
 	self->width = 20;
 	self->height = 20;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 45, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 4, 5), 45, true);
 }
 
 void Boss4Bullet4_shoot(Boss4Bullet4 *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4, Number param5)

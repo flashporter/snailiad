@@ -107,7 +107,7 @@ void Boss1Eyes_ctor(Boss1Eyes *self, int32_t param1, int32_t param2)
 	self->height = Boss1Eyes_IMG_HEIGHT;
 	param1 -= Boss1Eyes_IMG_OFS_X;
 	param2 -= Boss1Eyes_IMG_OFS_Y;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

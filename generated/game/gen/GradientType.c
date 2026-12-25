@@ -8,6 +8,7 @@ const As3Class GradientType_class = {
 	"GradientType", NULL, (void *(*)(void))GradientType_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.display::GradientType",
 };
 
 GradientType *GradientType_new(void)

@@ -22,6 +22,7 @@ const As3Class StyleProtoChain_class = {
 	"StyleProtoChain", NULL, (void *(*)(void))StyleProtoChain_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.styles::StyleProtoChain",
 };
 
 StyleProtoChain *StyleProtoChain_new(void)
@@ -60,7 +61,7 @@ As3List *StyleProtoChain_getClassStyleDeclarations(void *param1)
 	_loc14_ = NULL;
 	_loc2_ = StyleProtoChain_getStyleManager(any_obj(param1));
 	_loc3_ = V_IStyleManager2_get_qualifiedTypeSelectors(_loc2_);
-	_loc4_ = (_loc3_ ? any_className(any_obj(param1)) : V_IStyleClient_get_className(param1));
+	_loc4_ = (_loc3_ ? any_qualifiedClassName(any_obj(param1)) : V_IStyleClient_get_className(param1));
 	_loc5_ = (void *)as3_as_IAdvancedStyleClient(param1);
 	_loc6_ = StyleProtoChain_getTypeHierarchy(param1, _loc3_);
 	_loc7_ = AS3_NN(OrderedObject *, _loc6_)->propertyList;
@@ -591,7 +592,7 @@ OrderedObject *StyleProtoChain_getTypeHierarchy(void *volatile param1, bool vola
 	object = param1;
 	qualified = param2;
 	styleManager = StyleProtoChain_getStyleManager(any_obj(object));
-	className = any_className(any_obj(object));
+	className = any_qualifiedClassName(any_obj(object));
 	hierarchy = AS3_AS(any_to_inst(dyn_index_in(&StyleProtoChain_class, V_IStyleManager2_get_typeHierarchyCache(styleManager), any_str(className))), OrderedObject);
 	if (hierarchy == NULL) {
 		hierarchy = OrderedObject_new(any_obj(NULL));
@@ -603,7 +604,7 @@ OrderedObject *StyleProtoChain_getTypeHierarchy(void *volatile param1, bool vola
 			if (!(myRoot != NULL)) {
 				return hierarchy;
 			}
-			myApplicationDomain = AS3_ANY_TO(ApplicationDomain *, AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(myRoot))->applicationDomain, &ApplicationDomain_class);
+			myApplicationDomain = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(myRoot))->applicationDomain;
 		}
 		dyn_index_set_in(&StyleProtoChain_class, V_IStyleManager2_get_typeHierarchyCache(styleManager), any_str(className), any_obj(hierarchy));
 		while (!(StyleProtoChain_isStopClass(className))) {
@@ -651,7 +652,7 @@ As3List *StyleProtoChain_matchStyleDeclarations(As3List *param1, void *param2)
 	As3List *_l1;
 	_loc4_ = NULL;
 	_loc3_ = List_new();
-	for (_l1 = param1, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc4_ = AS3_ITEM_TO(CSSStyleDeclaration *, List_get(_l1, _i1), List_getObj(_l1, _i1), &CSSStyleDeclaration_class);

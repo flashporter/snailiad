@@ -46,6 +46,7 @@ const char *FlexEvent_VALUE_COMMIT = "valueCommit";
 
 static const GameVT FlexEvent_gvt = {
 	.Event_clone = (void *)FlexEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef FlexEvent_gcRefs[] = {
 	{(uint16_t)offsetof(FlexEvent, type), 0},
@@ -57,6 +58,7 @@ const As3Class FlexEvent_class = {
 	.gvt = &FlexEvent_gvt,
 	.gcRefs = FlexEvent_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.events::FlexEvent",
 };
 
 FlexEvent *FlexEvent_new(const char *param1, bool param2, bool param3)

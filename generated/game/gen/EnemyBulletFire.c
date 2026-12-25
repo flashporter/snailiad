@@ -108,7 +108,7 @@ void EnemyBulletFire_ctor(EnemyBulletFire *self)
 	_loc1_ = LIST(any_str("left"), any_str("left_up"), any_str("up"), any_str("right_up"), any_str("right"), any_str("right_down"), any_str("down"), any_str("left_down"));
 	_loc2_ = 0;
 	while (_loc2_ < 8) {
-		FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(_loc1_, _loc2_)), LIST(any_num(_loc2_)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(_loc1_, _loc2_)), LIST_NUMS(_loc2_), 0, true);
 		_loc2_++;
 	}
 }

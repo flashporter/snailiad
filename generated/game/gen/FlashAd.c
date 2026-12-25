@@ -41,10 +41,8 @@ static Number FlashAd__DisplayObject_get_scaleX(void *self);
 static Number FlashAd__DisplayObject_get_scaleY(void *self);
 static Number FlashAd__DisplayObject_get_scaleZ(void *self);
 static bool FlashAd__DisplayObject_get_visible(void *self);
-static Number FlashAd__DisplayObject_get_alpha(void *self);
 static const char *FlashAd__DisplayObject_get_blendMode(void *self);
 static bool FlashAd__InteractiveObject_get_doubleClickEnabled(void *self);
-static As3List *FlashAd__DisplayObject_get_filters(void *self);
 static Rectangle *FlashAd__DisplayObject_get_scrollRect(void *self);
 typedef struct FlashAd_loadAd_env FlashAd_loadAd_env;
 struct FlashAd_loadAd_env {
@@ -61,15 +59,23 @@ const char *FlashAd_REMOVED_FROM_STAGE = "removedFromStage";
 
 static const GameVT FlashAd_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -78,20 +84,27 @@ static const GameVT FlashAd_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
@@ -105,9 +118,10 @@ static const GameVT FlashAd_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
 	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.Sprite_stopDrag = (void *)Sprite_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -123,10 +137,8 @@ static const GameVT FlashAd_gvt = {
 	.DisplayObject_get_scaleY = (void *)FlashAd__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)FlashAd__DisplayObject_get_scaleZ,
 	.DisplayObject_get_visible = (void *)FlashAd__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)FlashAd__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)FlashAd__DisplayObject_get_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)FlashAd__InteractiveObject_get_doubleClickEnabled,
-	.DisplayObject_get_filters = (void *)FlashAd__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlashAd__DisplayObject_get_scrollRect,
 };
 static const As3GcRef FlashAd_gcRefs[] = {
@@ -138,21 +150,29 @@ static const As3GcRef FlashAd_gcRefs[] = {
 	{(uint16_t)offsetof(FlashAd, _parent), 0},
 	{(uint16_t)offsetof(FlashAd, loadedBy), 0},
 	{(uint16_t)offsetof(FlashAd, blendMode), 0},
-	{(uint16_t)offsetof(FlashAd, filters), 0},
+	{(uint16_t)offsetof(FlashAd, ownFilters), 0},
 	{(uint16_t)offsetof(FlashAd, scrollRect), 0},
 	{(uint16_t)offsetof(FlashAd, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlashAd, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlashAd, scale9Grid), 0},
 	{(uint16_t)offsetof(FlashAd, _clipBd), 0},
 	{(uint16_t)offsetof(FlashAd, _filterBd), 0},
+	{(uint16_t)offsetof(FlashAd, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlashAd, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlashAd, _cacheBd), 0},
 	{(uint16_t)offsetof(FlashAd, _ct), 0},
+	{(uint16_t)offsetof(FlashAd, _hitBox), 0},
+	{(uint16_t)offsetof(FlashAd, holder), 0},
 	{(uint16_t)offsetof(FlashAd, focusRect), 1},
 	{(uint16_t)offsetof(FlashAd, contextMenu), 1},
+	{(uint16_t)offsetof(FlashAd, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(FlashAd, _children), 0},
+	{(uint16_t)offsetof(FlashAd, _outline), 0},
+	{(uint16_t)offsetof(FlashAd, _still), 0},
 	{(uint16_t)offsetof(FlashAd, hitArea), 0},
-	{(uint16_t)offsetof(FlashAd, soundTransform), 1},
+	{(uint16_t)offsetof(FlashAd, _soundTransform), 0},
 	{(uint16_t)offsetof(FlashAd, _graphics), 0},
+	{(uint16_t)offsetof(FlashAd, _dropTarget), 0},
 	{(uint16_t)offsetof(FlashAd, background), 0},
 	{(uint16_t)offsetof(FlashAd, _adURLLoader), 0},
 	{(uint16_t)offsetof(FlashAd, _adRect), 0},
@@ -163,7 +183,8 @@ const As3Class FlashAd_class = {
 	"FlashAd", &Sprite_class, NULL,
 	.gvt = &FlashAd_gvt,
 	.gcRefs = FlashAd_gcRefs,
-	.gcRefCount = 28,
+	.gcRefCount = 36,
+	.qualified = "com.newgrounds.components::FlashAd",
 };
 
 FlashAd *FlashAd_new(bool param1)
@@ -186,7 +207,7 @@ void FlashAd_ctor(FlashAd *self, bool param1)
 	FlashAd *_t1;
 	FlashAd *_t2;
 	SUPER(Sprite_ctor((Sprite *)self));
-	if ((V_DisplayObject_get_parent(self) != NULL) && as3_streq(any_className(any_obj(V_DisplayObject_get_parent(self))), "fl.livepreview::LivePreviewParent")) {
+	if ((V_DisplayObject_get_parent(self) != NULL) && as3_streq(any_qualifiedClassName(any_obj(V_DisplayObject_get_parent(self))), "fl.livepreview::LivePreviewParent")) {
 		return;
 	}
 	Security_allowDomain(LIST(any_str("server.cpmstar.com")));
@@ -208,11 +229,11 @@ void FlashAd_ctor(FlashAd *self, bool param1)
 	Graphics_endFill((Graphics *)(Shape_get_graphics(self->FlashAd___mask)));
 	V_DisplayObjectContainer_addChild(self, (DisplayObject *)self->_adRect);
 	V_DisplayObjectContainer_addChild(self->_adRect, (DisplayObject *)self->FlashAd___mask);
-	AS3_NN(Sprite *, self->_adRect)->visible = false;
-	self->x = Math_round(self->x);
-	self->y = Math_round(self->y);
-	self->scaleX = 1;
-	self->scaleY = 1;
+	as3_shown_bool(&AS3_NN(Sprite *, self->_adRect)->visible, offsetof(Sprite, visible), false);
+	as3_shown_num(&self->x, offsetof(FlashAd, x), Math_round(self->x));
+	as3_shown_num(&self->y, offsetof(FlashAd, y), Math_round(self->y));
+	as3_shown_num(&self->scaleX, offsetof(FlashAd, scaleX), 1);
+	as3_shown_num(&self->scaleY, offsetof(FlashAd, scaleY), 1);
 	if (self->background != NULL) {
 		if (dyn_bool_site(&_dx1, &FlashAd_class, any_obj(self->background), "ngLinkButton")) {
 			dyn_callv_site(&_dx3, &FlashAd_class, dyn_get_site(&_dx2, &FlashAd_class, any_obj(self->background), "ngLinkButton"), "addEventListener", 2, (Any[]){any_str(MouseEvent_CLICK), any_fn(self, (void *)FlashAd_linkClickHandler)});
@@ -245,7 +266,7 @@ void FlashAd_set_showBackground(FlashAd *self, bool param1)
 	AS3_SELF(self);
 	self->_showBackground = param1;
 	if (self->background != NULL) {
-		AS3_NN(MovieClip *, self->background)->visible = param1;
+		as3_shown_bool(&AS3_NN(MovieClip *, self->background)->visible, offsetof(MovieClip, visible), param1);
 		V_DisplayObject_set_mask((DisplayObject *)self->_adRect, AS3_ANY_TO(DisplayObject *, (param1 ? dyn_get_site(&_dx7, &FlashAd_class, any_obj(self->background), "adMask") : any_obj(NULL)), &DisplayObject_class));
 	}
 }
@@ -277,7 +298,7 @@ void FlashAd_removeAd(FlashAd *self)
 		}
 	}
 	if (self->_adRect != NULL) {
-		AS3_NN(Sprite *, self->_adRect)->visible = false;
+		as3_shown_bool(&AS3_NN(Sprite *, self->_adRect)->visible, offsetof(Sprite, visible), false);
 	}
 	if (self->_ad != NULL) {
 		As3_traceOn ? as3_trace("[NewgroundsAPI] :: Ad removed") : (void)0;
@@ -411,7 +432,7 @@ void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
 		if (_try2_pass)
 			as3_throw(_try2.error);
 	}
-	_t3 = URLRequest_new(url), Loader_load((Loader *)self->_ad, _t3, any_obj(LoaderContext_new(false, ApplicationDomain_new(NULL), any_obj(NULL))));
+	_t3 = URLRequest_new(url), Loader_load((Loader *)self->_ad, _t3, any_obj(LoaderContext_new(false, ApplicationDomain_new(NULL), NULL)));
 	if ((self->background != NULL) && dyn_bool_site(&_dx17, &FlashAd_class, any_obj(self->background), "loadingClip")) {
 		dyn_set_site(&_dx19, &FlashAd_class, dyn_get_site(&_dx18, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
 	}
@@ -455,7 +476,7 @@ void FlashAd_onAdLoaded(FlashAd *self, Event *param1)
 	AS3_SELF(self);
 	V_DisplayObjectContainer_addChild(self->_adRect, (DisplayObject *)self->_ad);
 	V_DisplayObject_set_mask((DisplayObject *)self->_ad, (DisplayObject *)self->FlashAd___mask);
-	AS3_NN(Sprite *, self->_adRect)->visible = true;
+	as3_shown_bool(&AS3_NN(Sprite *, self->_adRect)->visible, offsetof(Sprite, visible), true);
 	if (self->background != NULL) {
 		if (self->_showBackground) {
 			V_DisplayObject_set_mask((DisplayObject *)self->_adRect, AS3_ANY_TO(DisplayObject *, dyn_get_site(&_dx26, &FlashAd_class, any_obj(self->background), "adMask"), &DisplayObject_class));
@@ -540,10 +561,6 @@ static bool FlashAd__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number FlashAd__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *FlashAd__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
@@ -551,10 +568,6 @@ static const char *FlashAd__DisplayObject_get_blendMode(void *self)
 static bool FlashAd__InteractiveObject_get_doubleClickEnabled(void *self)
 {
 	return ((InteractiveObject *)self)->doubleClickEnabled;
-}
-static As3List *FlashAd__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *FlashAd__DisplayObject_get_scrollRect(void *self)
 {

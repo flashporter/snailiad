@@ -10,6 +10,7 @@ const As3Class ModuleManager_class = {
 	"ModuleManager", NULL, (void *(*)(void))ModuleManager_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.modules::ModuleManager",
 };
 
 ModuleManager *ModuleManager_new(void)

@@ -68,6 +68,7 @@ const As3Class FlxTilemap_class = {
 	.gvt = &FlxTilemap_gvt,
 	.gcRefs = FlxTilemap_gcRefs,
 	.gcRefCount = 26,
+	.qualified = "org.flixel::FlxTilemap",
 };
 
 FlxTilemap *FlxTilemap_new(void)
@@ -463,7 +464,7 @@ void FlxTilemap_renderTilemap(FlxTilemap *self)
 		_loc6_ = 0;
 		self->_flashPoint->x = 0;
 		while (_loc6_ < self->_screenCols) {
-			_t1 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(FlxTilemap *, _t1), AS3_NN(FlxTilemap *, _t1)->_flashRect, ((Rectangle *)((void *)any_to_obj((_t2 = self->_rects, _t3 = _loc7_++, List_getU(_t2, _t3))))));
+			_t1 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(FlxTilemap *, _t1), AS3_NN(FlxTilemap *, _t1)->_flashRect, ((Rectangle *)any_as_Rectangle((_t2 = self->_rects, _t3 = _loc7_++, List_getU(_t2, _t3)))));
 			if (self->_flashRect != NULL) {
 				BitmapData_copyPixels((BitmapData *)self->_buffer, (const BitmapData *)_loc1_, (*self->_flashRect), (*self->_flashPoint), true);
 			}

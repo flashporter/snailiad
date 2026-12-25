@@ -20,6 +20,7 @@ const As3Class LocaleRegistry_class = {
 	"LocaleRegistry", NULL, (void *(*)(void))LocaleRegistry_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.resources::LocaleRegistry",
 };
 
 LocaleRegistry *LocaleRegistry_new(void)

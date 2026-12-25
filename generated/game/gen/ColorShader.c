@@ -12,6 +12,7 @@ const As3Class ColorShader_class = {
 	"ColorShader", &Shader_class, (void *(*)(void))ColorShader_new,
 	.gcRefs = ColorShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::ColorShader",
 };
 
 ColorShader *ColorShader_new(void)

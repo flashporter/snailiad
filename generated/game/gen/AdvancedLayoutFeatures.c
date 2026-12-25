@@ -2,7 +2,6 @@
 #include "../game.h"
 
 static As3DynSite _dx1; /* a dynamic access's site */
-static As3DynSite _dx2; /* a dynamic access's site */
 
 Vector3D *AdvancedLayoutFeatures_tempLocalPosition;
 uint32_t AdvancedLayoutFeatures_COMPUTED_MATRIX_VALID = 1;
@@ -70,6 +69,7 @@ const As3Class AdvancedLayoutFeatures_class = {
 	.gvt = &AdvancedLayoutFeatures_gvt,
 	.gcRefs = AdvancedLayoutFeatures_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.core::AdvancedLayoutFeatures",
 };
 
 AdvancedLayoutFeatures *AdvancedLayoutFeatures_new(void)
@@ -100,7 +100,7 @@ Vector3D *AdvancedLayoutFeatures_pre10_0_22_87_transformVector(Matrix3D *param1,
 {
 	As3List *_loc3_ = NULL;
 	_loc3_ = Matrix3D_get_rawData(param1);
-	return Vector3D_new(((((any_to_num(List_get(_loc3_, 0)) * AS3_NN(Vector3D *, param2)->x) + (any_to_num(List_get(_loc3_, 4)) * AS3_NN(Vector3D *, param2)->y)) + (any_to_num(List_get(_loc3_, 8)) * AS3_NN(Vector3D *, param2)->z)) + any_to_num(List_get(_loc3_, 12))), ((((any_to_num(List_get(_loc3_, 1)) * AS3_NN(Vector3D *, param2)->x) + (any_to_num(List_get(_loc3_, 5)) * AS3_NN(Vector3D *, param2)->y)) + (any_to_num(List_get(_loc3_, 9)) * AS3_NN(Vector3D *, param2)->z)) + any_to_num(List_get(_loc3_, 13))), ((((any_to_num(List_get(_loc3_, 2)) * AS3_NN(Vector3D *, param2)->x) + (any_to_num(List_get(_loc3_, 6)) * AS3_NN(Vector3D *, param2)->y)) + (any_to_num(List_get(_loc3_, 10)) * AS3_NN(Vector3D *, param2)->z)) + any_to_num(List_get(_loc3_, 14))), 1);
+	return Vector3D_new(((((List_getNum(_loc3_, 0) * AS3_NN(Vector3D *, param2)->x) + (List_getNum(_loc3_, 4) * AS3_NN(Vector3D *, param2)->y)) + (List_getNum(_loc3_, 8) * AS3_NN(Vector3D *, param2)->z)) + List_getNum(_loc3_, 12)), ((((List_getNum(_loc3_, 1) * AS3_NN(Vector3D *, param2)->x) + (List_getNum(_loc3_, 5) * AS3_NN(Vector3D *, param2)->y)) + (List_getNum(_loc3_, 9) * AS3_NN(Vector3D *, param2)->z)) + List_getNum(_loc3_, 13)), ((((List_getNum(_loc3_, 2) * AS3_NN(Vector3D *, param2)->x) + (List_getNum(_loc3_, 6) * AS3_NN(Vector3D *, param2)->y)) + (List_getNum(_loc3_, 10) * AS3_NN(Vector3D *, param2)->z)) + List_getNum(_loc3_, 14)), 1);
 	return NULL;
 }
 
@@ -147,7 +147,7 @@ void AdvancedLayoutFeatures_build3DMatrix(Matrix3D *param1, Number param2, Numbe
 	AS3_NN(Vector3D *, AdvancedLayoutFeatures_reVR)->x = (param8 * AdvancedLayoutFeatures_RADIANS_PER_DEGREES);
 	AS3_NN(Vector3D *, AdvancedLayoutFeatures_reVR)->y = (param9 * AdvancedLayoutFeatures_RADIANS_PER_DEGREES);
 	AS3_NN(Vector3D *, AdvancedLayoutFeatures_reVR)->z = (param10 * AdvancedLayoutFeatures_RADIANS_PER_DEGREES);
-	dyn_callv_site(&_dx2, &AdvancedLayoutFeatures_class, any_obj(param1), "recompose", 1, (Any[]){any_obj(AdvancedLayoutFeatures_reV)});
+	Matrix3D_recompose((Matrix3D *)param1, AdvancedLayoutFeatures_reV, "eulerAngles");
 	if (param5 == 0) {
 		param5 = AdvancedLayoutFeatures_ZERO_REPLACEMENT_IN_3D;
 	}

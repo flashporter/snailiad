@@ -8,6 +8,7 @@ const char *StyleEvent_PROGRESS = "progress";
 
 static const GameVT StyleEvent_gvt = {
 	.Event_clone = (void *)StyleEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef StyleEvent_gcRefs[] = {
 	{(uint16_t)offsetof(StyleEvent, type), 0},
@@ -20,6 +21,7 @@ const As3Class StyleEvent_class = {
 	.gvt = &StyleEvent_gvt,
 	.gcRefs = StyleEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.events::StyleEvent",
 };
 
 StyleEvent *StyleEvent_new(const char *param1, bool param2, bool param3, uint32_t param4, uint32_t param5, const char *param6)

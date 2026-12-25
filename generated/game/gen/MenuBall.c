@@ -101,7 +101,7 @@ void MenuBall_ctor(MenuBall *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_PlayerBullet1_)), true, true, AS3_UINT(MenuBall_WIDTH), AS3_UINT(MenuBall_HEIGHT), false);
 	self->width = MenuBall_WIDTH;
 	self->height = MenuBall_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 }
 

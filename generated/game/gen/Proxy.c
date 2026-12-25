@@ -16,6 +16,7 @@ const As3Class Proxy_class = {
 	.gvt = &Proxy_gvt,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.utils::Proxy",
 };
 
 Proxy *Proxy_new(void)
@@ -78,13 +79,15 @@ Any Proxy_getDescendants(Proxy *self, Any name)
 	return ANY_UNDEF;
 }
 
+/* (Flash's own: true for the QName that p.@name gives to getProperty) */
 bool Proxy_isAttribute(Proxy *self, Any name)
 {
 	AS3_SELF(self);
-	return any_to_bool(Proxy_notImplemented("isAttribute"));
+	return (as3_is(any_to_inst(name), &QName_class) && AS3_NN(QName *, (AS3_AS(any_to_inst(name), QName)))->attributeName);
 	return false;
 }
 
+/* (Flash's own: true for the QName that p.@name gives to getProperty) */
 int32_t Proxy_nextNameIndex(Proxy *self, int32_t index_)
 {
 	AS3_SELF(self);

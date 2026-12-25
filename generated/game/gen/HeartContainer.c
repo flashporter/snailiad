@@ -108,7 +108,7 @@ void HeartContainer_ctor(HeartContainer *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ItemHeartContainer_)), true, true, AS3_UINT(HeartContainer_IMG_WIDTH), AS3_UINT(HeartContainer_IMG_HEIGHT), false);
 	self->width = HeartContainer_IMG_WIDTH;
 	self->height = HeartContainer_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(2), any_num(2), any_num(1), any_num(1), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3), any_num(3), any_num(4), any_num(4), any_num(4), any_num(3), any_num(3)), 3.7, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(2, 2, 1, 1, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 3, 3), 3.7, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

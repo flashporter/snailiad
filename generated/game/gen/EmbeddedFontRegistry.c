@@ -28,6 +28,7 @@ const As3Class EmbeddedFontRegistry_class = {
 	.gvt = &EmbeddedFontRegistry_gvt,
 	.gcRefs = EmbeddedFontRegistry_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "mx.core::EmbeddedFontRegistry",
 };
 
 EmbeddedFontRegistry *EmbeddedFontRegistry_new(void)
@@ -118,8 +119,12 @@ void EmbeddedFontRegistry_registerFonts(Any volatile param1, void *volatile para
 	void *_t3;
 	uint32_t _i4;
 	As3List *_l4;
+	Any _o4;
+	uint32_t _d4;
 	uint32_t _i5;
 	As3List *_l5;
+	Any _o5;
+	uint32_t _d5;
 	const char *_t6;
 	EmbeddedFont *_t7;
 	fontRegistry = NULL;
@@ -149,10 +154,16 @@ void EmbeddedFontRegistry_registerFonts(Any volatile param1, void *volatile para
 		if (_try1_pass)
 			as3_throw(_try1.error);
 	}
-	for (_l4 = any_keys(fonts), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+	for (_o4 = fonts, _d4 = as3_dictDeletes, _l4 = any_keys(_o4), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+		if (any_key_gone(_o4, _l4, _i4, _d4)) {
+			continue;
+		}
 		f = List_get(_l4, _i4);
 		fontObj = dyn_index_in(&EmbeddedFontRegistry_class, fonts, f);
-		for (_l5 = any_keys(fontObj), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+		for (_o5 = fontObj, _d5 = as3_dictDeletes, _l5 = any_keys(_o5), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
+			if (any_key_gone(_o5, _l5, _i5, _d5)) {
+				continue;
+			}
 			fieldIter = any_coerce_str(List_get(_l5, _i5));
 			if (!any_eq(dyn_index_in(&EmbeddedFontRegistry_class, fontObj, any_str(fieldIter)), any_bool(false))) {
 				if (as3_streq(fieldIter, "regular")) {
@@ -223,6 +234,8 @@ void EmbeddedFontRegistry_deregisterFont(EmbeddedFontRegistry *self, EmbeddedFon
 	As3Dict *_loc4_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc5_ = 0;
 	_loc6_ = any_obj(NULL);
@@ -231,7 +244,10 @@ void EmbeddedFontRegistry_deregisterFont(EmbeddedFontRegistry *self, EmbeddedFon
 	if (_loc4_ != NULL) {
 		dyn_delete(any_obj(_loc4_), any_obj(param2));
 		_loc5_ = 0;
-		for (_l1 = any_keys(any_obj(_loc4_)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = any_obj(_loc4_), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc6_ = List_get(_l1, _i1);
 			_loc5_++;
 		}
@@ -258,10 +274,15 @@ As3List *EmbeddedFontRegistry_getFonts(EmbeddedFontRegistry *self)
 	As3List *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc1_ = List_new();
-	for (_l1 = any_keys(EmbeddedFontRegistry_fonts), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = EmbeddedFontRegistry_fonts, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		List_push(AS3_NN(As3List *, _loc1_), any_obj(EmbeddedFontRegistry_createEmbeddedFont(_loc2_)));
 	}
@@ -284,6 +305,8 @@ void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self
 	const char *_t2;
 	uint32_t _i3;
 	As3List *_l3;
+	Any _o3;
+	uint32_t _d3;
 	Any _t4;
 	Any _t5;
 	const char *_t6;
@@ -310,7 +333,10 @@ void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self
 		} else {
 			_loc15_ = 0;
 			_loc16_ = any_obj(_loc10_);
-			for (_l3 = any_keys(_loc16_), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+			for (_o3 = _loc16_, _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+				if (any_key_gone(_o3, _l3, _i3, _d3)) {
+					continue;
+				}
 				_loc12_ = List_get(_l3, _i3);
 				_loc9_ = (void *)as3_as_IFlexModuleFactory(any_to_inst(_loc12_));
 			}
@@ -328,7 +354,7 @@ void *EmbeddedFontRegistry_getAssociatedModuleFactory(EmbeddedFontRegistry *self
 		_loc13_ = (any_to_bool(param7) ? any_to_bool(V_IFlexModuleFactory_callInContext(_loc9_, any_fn(NULL, (void *)FontDescription_isFontCompatible), any_obj(NULL), LIST(any_str(param1), any_str((param2 ? "bold" : "normal")), any_str((param3 ? "italic" : "normal"))), true)) : any_to_bool((_t4 = dyn_get_site(&_dx1, &EmbeddedFontRegistry_class, any_class(&TextField_class), "isFontCompatible"), V_IFlexModuleFactory_callInContext(_loc9_, _t4, any_obj(NULL), (_t5 = any_str(param1), LIST(_t5, any_str(EmbeddedFontRegistry_getFontStyle((EmbeddedFontRegistry *)self, param2, param3)))), true))));
 		if (!_loc13_) {
 			if (!(any_to_bool(Dict_get(EmbeddedFontRegistry_flaggedObjects, param4)))) {
-				_loc14_ = any_className(param4);
+				_loc14_ = any_qualifiedClassName(param4);
 				_loc14_ = AS3_CAT(_loc14_, (((dyn_has_in(AS3_SCOPE_PUBLIC, param4, any_str("name")) && !any_is_null(dyn_get_site(&_dx2, &EmbeddedFontRegistry_class, param4, "name"))) ? AS3_CAT(" (", any_to_str(dyn_get_site(&_dx3, &EmbeddedFontRegistry_class, param4, "name")), ") ") : "")));
 				_t6 = V_IResourceManager_getString(EmbeddedFontRegistry_get_resourceManager(self), "core", "fontIncompatible", LIST(any_str(param1), any_str(_loc14_), param7), NULL), (As3_traceOn ? as3_trace(_t6) : (void)0);
 				Dict_set(EmbeddedFontRegistry_flaggedObjects, param4, any_bool(true));

@@ -97,7 +97,7 @@ void StarInward_ctor(StarInward *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Star_)), true, true, AS3_UINT(StarInward_IMG_WIDTH), AS3_UINT(StarInward_IMG_HEIGHT), false);
 	self->width = StarInward_IMG_WIDTH;
 	self->height = StarInward_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 32)))), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 32))), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	StarInward_placeRandom((StarInward *)self);

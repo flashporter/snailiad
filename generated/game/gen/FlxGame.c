@@ -17,23 +17,29 @@ static Number FlxGame__DisplayObject_get_scaleX(void *self);
 static Number FlxGame__DisplayObject_get_scaleY(void *self);
 static Number FlxGame__DisplayObject_get_scaleZ(void *self);
 static bool FlxGame__DisplayObject_get_visible(void *self);
-static Number FlxGame__DisplayObject_get_alpha(void *self);
 static const char *FlxGame__DisplayObject_get_blendMode(void *self);
 static bool FlxGame__InteractiveObject_get_doubleClickEnabled(void *self);
-static As3List *FlxGame__DisplayObject_get_filters(void *self);
 static Rectangle *FlxGame__DisplayObject_get_scrollRect(void *self);
 
 static const GameVT FlxGame_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -42,20 +48,27 @@ static const GameVT FlxGame_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
@@ -69,9 +82,10 @@ static const GameVT FlxGame_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
 	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.Sprite_stopDrag = (void *)Sprite_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -87,10 +101,8 @@ static const GameVT FlxGame_gvt = {
 	.DisplayObject_get_scaleY = (void *)FlxGame__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)FlxGame__DisplayObject_get_scaleZ,
 	.DisplayObject_get_visible = (void *)FlxGame__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)FlxGame__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)FlxGame__DisplayObject_get_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)FlxGame__InteractiveObject_get_doubleClickEnabled,
-	.DisplayObject_get_filters = (void *)FlxGame__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlxGame__DisplayObject_get_scrollRect,
 };
 static const As3GcRef FlxGame_gcRefs[] = {
@@ -102,21 +114,29 @@ static const As3GcRef FlxGame_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame, _parent), 0},
 	{(uint16_t)offsetof(FlxGame, loadedBy), 0},
 	{(uint16_t)offsetof(FlxGame, blendMode), 0},
-	{(uint16_t)offsetof(FlxGame, filters), 0},
+	{(uint16_t)offsetof(FlxGame, ownFilters), 0},
 	{(uint16_t)offsetof(FlxGame, scrollRect), 0},
 	{(uint16_t)offsetof(FlxGame, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxGame, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame, _clipBd), 0},
 	{(uint16_t)offsetof(FlxGame, _filterBd), 0},
+	{(uint16_t)offsetof(FlxGame, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlxGame, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxGame, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame, _ct), 0},
+	{(uint16_t)offsetof(FlxGame, _hitBox), 0},
+	{(uint16_t)offsetof(FlxGame, holder), 0},
 	{(uint16_t)offsetof(FlxGame, focusRect), 1},
 	{(uint16_t)offsetof(FlxGame, contextMenu), 1},
+	{(uint16_t)offsetof(FlxGame, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(FlxGame, _children), 0},
+	{(uint16_t)offsetof(FlxGame, _outline), 0},
+	{(uint16_t)offsetof(FlxGame, _still), 0},
 	{(uint16_t)offsetof(FlxGame, hitArea), 0},
-	{(uint16_t)offsetof(FlxGame, soundTransform), 1},
+	{(uint16_t)offsetof(FlxGame, _soundTransform), 0},
 	{(uint16_t)offsetof(FlxGame, _graphics), 0},
+	{(uint16_t)offsetof(FlxGame, _dropTarget), 0},
 	{(uint16_t)offsetof(FlxGame, junk), 0},
 	{(uint16_t)offsetof(FlxGame, pause), 0},
 	{(uint16_t)offsetof(FlxGame, _iState), 0},
@@ -133,7 +153,8 @@ const As3Class FlxGame_class = {
 	"FlxGame", &Sprite_class, NULL,
 	.gvt = &FlxGame_gvt,
 	.gcRefs = FlxGame_gcRefs,
-	.gcRefCount = 34,
+	.gcRefCount = 42,
+	.qualified = "org.flixel::FlxGame",
 };
 
 FlxGame *FlxGame_new(uint32_t param1, uint32_t param2, const void *param3, uint32_t param4)
@@ -194,8 +215,8 @@ void FlxGame_showSoundTray(FlxGame *self, bool param1)
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
 	self->_soundTrayTimer = 1;
-	AS3_NN(Sprite *, self->_soundTray)->y = ((Number)self->_gameYOffset * self->_zoom);
-	AS3_NN(Sprite *, self->_soundTray)->visible = true;
+	as3_shown_num(&AS3_NN(Sprite *, self->_soundTray)->y, offsetof(Sprite, y), ((Number)self->_gameYOffset * self->_zoom));
+	as3_shown_bool(&AS3_NN(Sprite *, self->_soundTray)->visible, offsetof(Sprite, visible), true);
 	_loc2_ = AS3_UINT(Math_round((FlxG_get_volume() * 10)));
 	if (FlxG_get_mute()) {
 		_loc2_ = 0;
@@ -222,8 +243,8 @@ void FlxGame_switchState(FlxGame *self, FlxState *param1)
 	FlxFlash_stop((FlxFlash *)FlxG_flash);
 	FlxFade_stop((FlxFade *)FlxG_fade);
 	FlxQuake_stop((FlxQuake *)FlxG_quake);
-	AS3_NN(Sprite *, self->_screen)->x = 0;
-	AS3_NN(Sprite *, self->_screen)->y = 0;
+	as3_shown_num(&AS3_NN(Sprite *, self->_screen)->x, offsetof(Sprite, x), 0);
+	as3_shown_num(&AS3_NN(Sprite *, self->_screen)->y, offsetof(Sprite, y), 0);
 	V_DisplayObjectContainer_addChild(self->_screen, (DisplayObject *)param1);
 	if (self->_state != NULL) {
 		V_FlxState_destroy(self->_state);
@@ -231,7 +252,7 @@ void FlxGame_switchState(FlxGame *self, FlxState *param1)
 		V_DisplayObjectContainer_removeChild(self->_screen, (DisplayObject *)self->_state);
 	}
 	AS3_STORE_FIELD(FlxState *, self, self->_state, param1);
-	_t1 = self->_state, AS3_NN(FlxState *, _t1)->scaleX = (AS3_NN(FlxState *, self->_state)->scaleY = (Number)(self->_zoom));
+	_t1 = self->_state, as3_shown_num(&AS3_NN(FlxState *, _t1)->scaleX, offsetof(FlxState, scaleX), (as3_shown_num(&AS3_NN(FlxState *, self->_state)->scaleY, offsetof(FlxState, scaleY), (Number)(self->_zoom))));
 	V_FlxState_create(self->_state);
 }
 
@@ -335,8 +356,8 @@ void FlxGame_pauseGame(FlxGame *self)
 {
 	AS3_SELF(self);
 	if ((self->x != 0) || (self->y != 0)) {
-		self->x = 0;
-		self->y = 0;
+		as3_shown_num(&self->x, offsetof(FlxGame, x), 0);
+		as3_shown_num(&self->y, offsetof(FlxGame, y), 0);
 	}
 	Mouse_show();
 	self->_paused = true;
@@ -367,9 +388,9 @@ void FlxGame_update(FlxGame *self, Event *param1)
 		if (self->_soundTrayTimer > 0) {
 			self->_soundTrayTimer -= self->_elapsed;
 		} else if (AS3_NN(Sprite *, self->_soundTray)->y > (-(V_DisplayObject_get_height(self->_soundTray)))) {
-			AS3_NN(Sprite *, self->_soundTray)->y -= ((self->_elapsed * FlxG_height) * 2);
+			as3_shown_num(&AS3_NN(Sprite *, self->_soundTray)->y, offsetof(Sprite, y), (AS3_NN(Sprite *, self->_soundTray)->y - ((self->_elapsed * FlxG_height) * 2)));
 			if (AS3_NN(Sprite *, self->_soundTray)->y <= (-(V_DisplayObject_get_height(self->_soundTray)))) {
-				AS3_NN(Sprite *, self->_soundTray)->visible = false;
+				as3_shown_bool(&AS3_NN(Sprite *, self->_soundTray)->visible, offsetof(Sprite, visible), false);
 			}
 		}
 	}
@@ -391,8 +412,8 @@ void FlxGame_update(FlxGame *self, Event *param1)
 			V_FlxObject_update(FlxG_fade);
 		}
 		FlxQuake_update((FlxQuake *)FlxG_quake);
-		AS3_NN(Sprite *, self->_screen)->x = AS3_NN(FlxQuake *, FlxG_quake)->x;
-		AS3_NN(Sprite *, self->_screen)->y = AS3_NN(FlxQuake *, FlxG_quake)->y;
+		as3_shown_num(&AS3_NN(Sprite *, self->_screen)->x, offsetof(Sprite, x), AS3_NN(FlxQuake *, FlxG_quake)->x);
+		as3_shown_num(&AS3_NN(Sprite *, self->_screen)->y, offsetof(Sprite, y), AS3_NN(FlxQuake *, FlxG_quake)->y);
 	}
 	_loc6_ = AS3_UINT(as3_getTimer());
 	FlxMonitor_add((FlxMonitor *)(AS3_NN(FlxConsole *, self->_console)->mtrUpdate), (Number)(((int64_t)_loc6_ - _loc2_)));
@@ -460,11 +481,11 @@ void FlxGame_create(FlxGame *self, Event *param1)
 	_t1 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(FlxGame *, _t1), AS3_NN(FlxGame *, _t1)->_screen, Sprite_new());
 	V_DisplayObjectContainer_addChild(self, (DisplayObject *)self->_screen);
 	_loc5_ = Bitmap_new(BitmapData_new((int32_t)(FlxG_width), (int32_t)(FlxG_height), true, FlxState_bgColor), "auto", false);
-	AS3_NN(Bitmap *, _loc5_)->x = self->_gameXOffset;
-	AS3_NN(Bitmap *, _loc5_)->y = self->_gameYOffset;
-	_t2 = _loc5_, AS3_NN(Bitmap *, _t2)->scaleX = (AS3_NN(Bitmap *, _loc5_)->scaleY = (Number)(self->_zoom));
+	as3_shown_num(&AS3_NN(Bitmap *, _loc5_)->x, offsetof(Bitmap, x), self->_gameXOffset);
+	as3_shown_num(&AS3_NN(Bitmap *, _loc5_)->y, offsetof(Bitmap, y), self->_gameYOffset);
+	_t2 = _loc5_, as3_shown_num(&AS3_NN(Bitmap *, _t2)->scaleX, offsetof(Bitmap, scaleX), (as3_shown_num(&AS3_NN(Bitmap *, _loc5_)->scaleY, offsetof(Bitmap, scaleY), (Number)(self->_zoom))));
 	V_DisplayObjectContainer_addChild(self->_screen, (DisplayObject *)_loc5_);
-	FlxG_buffer = AS3_NN(Bitmap *, _loc5_)->bitmapData;
+	FlxG_buffer = Bitmap_get_bitmapData(_loc5_);
 	_t3 = self, AS3_STORE_FIELD(FlxConsole *, AS3_NN(FlxGame *, _t3), AS3_NN(FlxGame *, _t3)->_console, FlxConsole_new(AS3_UINT(self->_gameXOffset), AS3_UINT(self->_gameYOffset), self->_zoom));
 	if (!FlxG_mobile) {
 		V_DisplayObjectContainer_addChild(self, (DisplayObject *)self->_console);
@@ -480,11 +501,11 @@ void FlxGame_create(FlxGame *self, Event *param1)
 		V_EventDispatcher_addEventListener(V_DisplayObject_get_stage(self), Event_DEACTIVATE, any_fn(self, (void *)FlxGame_onFocusLost), false, 0, false);
 		V_EventDispatcher_addEventListener(V_DisplayObject_get_stage(self), Event_ACTIVATE, any_fn(self, (void *)FlxGame_onFocus), false, 0, false);
 		_t4 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(FlxGame *, _t4), AS3_NN(FlxGame *, _t4)->_soundTray, Sprite_new());
-		AS3_NN(Sprite *, self->_soundTray)->visible = false;
-		AS3_NN(Sprite *, self->_soundTray)->scaleX = 2;
-		AS3_NN(Sprite *, self->_soundTray)->scaleY = 2;
+		as3_shown_bool(&AS3_NN(Sprite *, self->_soundTray)->visible, offsetof(Sprite, visible), false);
+		as3_shown_num(&AS3_NN(Sprite *, self->_soundTray)->scaleX, offsetof(Sprite, scaleX), 2);
+		as3_shown_num(&AS3_NN(Sprite *, self->_soundTray)->scaleY, offsetof(Sprite, scaleY), 2);
 		_loc5_ = Bitmap_new(BitmapData_new(80, 30, true, 2130706432), "auto", false);
-		AS3_NN(Sprite *, self->_soundTray)->x = ((((self->_gameXOffset + ((Number)FlxG_width / 2))) * self->_zoom) - (((Number)(V_DisplayObject_get_width(_loc5_)) / 2) * AS3_NN(Sprite *, self->_soundTray)->scaleX));
+		as3_shown_num(&AS3_NN(Sprite *, self->_soundTray)->x, offsetof(Sprite, x), ((((self->_gameXOffset + ((Number)FlxG_width / 2))) * self->_zoom) - (((Number)(V_DisplayObject_get_width(_loc5_)) / 2) * AS3_NN(Sprite *, self->_soundTray)->scaleX)));
 		V_DisplayObjectContainer_addChild(self->_soundTray, (DisplayObject *)_loc5_);
 		_loc6_ = TextField_new();
 		V_DisplayObject_set_width(_loc6_, V_DisplayObject_get_width(_loc5_));
@@ -498,15 +519,15 @@ void FlxGame_create(FlxGame *self, Event *param1)
 		_t5 = _loc6_, TextField_set_defaultTextFormat(_t5, (_t6 = TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 		V_DisplayObjectContainer_addChild(self->_soundTray, (DisplayObject *)_loc6_);
 		V_TextField_set_text(_loc6_, "VOLUME");
-		AS3_NN(TextField *, _loc6_)->y = 16;
+		as3_shown_num(&AS3_NN(TextField *, _loc6_)->y, offsetof(TextField, y), 16);
 		_loc7_ = 10;
 		_loc8_ = 14;
 		_t7 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGame *, _t7), AS3_NN(FlxGame *, _t7)->_soundTrayBars, List_new());
 		_loc2_ = 0;
 		while ((int64_t)_loc2_ < (int64_t)10) {
 			_loc5_ = Bitmap_new((_t8 = (int32_t)(++_loc2_), BitmapData_new(4, _t8, false, 16777215)), "auto", false);
-			AS3_NN(Bitmap *, _loc5_)->x = (Number)(_loc7_);
-			AS3_NN(Bitmap *, _loc5_)->y = (Number)(_loc8_);
+			as3_shown_num(&AS3_NN(Bitmap *, _loc5_)->x, offsetof(Bitmap, x), (Number)(_loc7_));
+			as3_shown_num(&AS3_NN(Bitmap *, _loc5_)->y, offsetof(Bitmap, y), (Number)(_loc8_));
 			List_push(AS3_NN(As3List *, self->_soundTrayBars), any_obj(V_DisplayObjectContainer_addChild(self->_soundTray, (DisplayObject *)_loc5_)));
 			_loc7_ = (uint32_t)(((int64_t)_loc7_ + 6));
 			_loc8_--;
@@ -518,8 +539,8 @@ void FlxGame_create(FlxGame *self, Event *param1)
 	}
 	if (self->_frame != NULL) {
 		_loc9_ = AS3_ANY_TO(Bitmap *, as3_newv(self->_frame, 0, NULL), &Bitmap_class);
-		AS3_NN(Bitmap *, _loc9_)->scaleX = (Number)(self->_zoom);
-		AS3_NN(Bitmap *, _loc9_)->scaleY = (Number)(self->_zoom);
+		as3_shown_num(&AS3_NN(Bitmap *, _loc9_)->scaleX, offsetof(Bitmap, scaleX), (Number)(self->_zoom));
+		as3_shown_num(&AS3_NN(Bitmap *, _loc9_)->scaleY, offsetof(Bitmap, scaleY), (Number)(self->_zoom));
 		V_DisplayObjectContainer_addChild(self, (DisplayObject *)_loc9_);
 	}
 	FlxGame_switchState((FlxGame *)self, AS3_ANY_TO(FlxState *, as3_newv(self->_iState, 0, NULL), &FlxState_class));
@@ -577,10 +598,6 @@ static bool FlxGame__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number FlxGame__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *FlxGame__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
@@ -588,10 +605,6 @@ static const char *FlxGame__DisplayObject_get_blendMode(void *self)
 static bool FlxGame__InteractiveObject_get_doubleClickEnabled(void *self)
 {
 	return ((InteractiveObject *)self)->doubleClickEnabled;
-}
-static As3List *FlxGame__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *FlxGame__DisplayObject_get_scrollRect(void *self)
 {

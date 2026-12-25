@@ -142,7 +142,7 @@ void EnemyDrone_ctor(EnemyDrone *self, int32_t param1, int32_t param2)
 	self->originX = param1;
 	self->originY = param2;
 	self->elapsed = self->MOVE_TIME;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 18, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 18, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
 	self->visible = true;

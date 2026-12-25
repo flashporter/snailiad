@@ -31,6 +31,7 @@ const As3Class PriorityQueue_class = {
 	"PriorityQueue", NULL, (void *(*)(void))PriorityQueue_new,
 	.gcRefs = PriorityQueue_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "mx.managers.layoutClasses::PriorityQueue",
 };
 
 PriorityQueue *PriorityQueue_new(void)
@@ -88,6 +89,8 @@ Any PriorityQueue_removeLargest(PriorityQueue *self)
 	Any _loc4_ = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	void *_t2;
 	void *_t3;
 	AS3_SELF(self);
@@ -102,7 +105,10 @@ Any PriorityQueue_removeLargest(PriorityQueue *self)
 		}
 		_loc3_ = 0;
 		_loc4_ = dyn_get_site(&_dx7, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->maxPriority), "items");
-		for (_l1 = any_keys(_loc4_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = _loc4_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc2_ = List_get(_l1, _i1);
 			_loc1_ = _loc2_;
 			_t3 = (void *)(_t2 = ((void *)any_to_obj(_loc2_)), _t2 == NULL || as3_is_ILayoutManagerClient(_t2) ? (ILayoutManagerClient *)_t2 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t2), "ILayoutManagerClient")), PriorityQueue_removeChild((PriorityQueue *)self, _t3, self->maxPriority);
@@ -126,6 +132,8 @@ Any PriorityQueue_removeLargestChild(PriorityQueue *self, void *param1)
 	void *_t1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	DisplayObject *_t3;
 	void *_t4;
 	void *_t5;
@@ -143,7 +151,10 @@ Any PriorityQueue_removeLargestChild(PriorityQueue *self, void *param1)
 					return any_obj(param1);
 				}
 			} else {
-				for (_l2 = any_keys(dyn_get_site(&_dx11, &PriorityQueue_class, List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_), "items")), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+				for (_o2 = dyn_get_site(&_dx11, &PriorityQueue_class, List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_), "items"), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+					if (any_key_gone(_o2, _l2, _i2, _d2)) {
+						continue;
+					}
 					_loc4_ = List_get(_l2, _i2);
 					if (as3_is(any_to_inst(_loc4_), &DisplayObject_class) && (_t3 = ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), PriorityQueue_contains((PriorityQueue *)self, _t3, ((DisplayObject *)any_cast(_loc4_, &DisplayObject_class))))) {
 						_t5 = (void *)(_t4 = ((void *)any_to_obj(_loc4_)), _t4 == NULL || as3_is_ILayoutManagerClient(_t4) ? (ILayoutManagerClient *)_t4 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t4), "ILayoutManagerClient")), PriorityQueue_removeChild((PriorityQueue *)self, _t5, AS3_INT(any_to_num(_loc2_)));
@@ -174,6 +185,8 @@ Any PriorityQueue_removeSmallest(PriorityQueue *self)
 	Any _loc4_ = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	void *_t2;
 	void *_t3;
 	AS3_SELF(self);
@@ -188,7 +201,10 @@ Any PriorityQueue_removeSmallest(PriorityQueue *self)
 		}
 		_loc3_ = 0;
 		_loc4_ = dyn_get_site(&_dx13, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->minPriority), "items");
-		for (_l1 = any_keys(_loc4_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = _loc4_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc2_ = List_get(_l1, _i1);
 			_loc1_ = _loc2_;
 			_t3 = (void *)(_t2 = ((void *)any_to_obj(_loc2_)), _t2 == NULL || as3_is_ILayoutManagerClient(_t2) ? (ILayoutManagerClient *)_t2 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t2), "ILayoutManagerClient")), PriorityQueue_removeChild((PriorityQueue *)self, _t3, self->minPriority);
@@ -211,6 +227,8 @@ Any PriorityQueue_removeSmallestChild(PriorityQueue *self, void *param1)
 	void *_t1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	DisplayObject *_t3;
 	void *_t4;
 	void *_t5;
@@ -225,7 +243,10 @@ Any PriorityQueue_removeSmallestChild(PriorityQueue *self, void *param1)
 					return any_obj(param1);
 				}
 			} else {
-				for (_l2 = any_keys(dyn_get_site(&_dx17, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc2_), "items")), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+				for (_o2 = dyn_get_site(&_dx17, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc2_), "items"), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+					if (any_key_gone(_o2, _l2, _i2, _d2)) {
+						continue;
+					}
 					_loc3_ = List_get(_l2, _i2);
 					if (as3_is(any_to_inst(_loc3_), &DisplayObject_class) && (_t3 = ((DisplayObject *)as3_cast((void *)param1, &DisplayObject_class)), PriorityQueue_contains((PriorityQueue *)self, _t3, ((DisplayObject *)any_cast(_loc3_, &DisplayObject_class))))) {
 						_t5 = (void *)(_t4 = ((void *)any_to_obj(_loc3_)), _t4 == NULL || as3_is_ILayoutManagerClient(_t4) ? (ILayoutManagerClient *)_t4 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t4), "ILayoutManagerClient")), PriorityQueue_removeChild((PriorityQueue *)self, _t5, _loc2_);

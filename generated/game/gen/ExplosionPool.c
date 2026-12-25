@@ -91,7 +91,7 @@ void ExplosionPool_ctor(ExplosionPool *self)
 	Explosion *_t9;
 	AS3_STORE_FIELD(As3List *, self, self->groups, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->explosionLists, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->MAX_EXPLOSIONS, LIST(any_num(120), any_num(120), any_num(20), any_num(20)));
+	AS3_STORE_FIELD(As3List *, self, self->MAX_EXPLOSIONS, LIST_NUMS(120, 120, 20, 20));
 	self->TYPE_NUM = (int32_t)(List_length(AS3_NN(As3List *, self->MAX_EXPLOSIONS)));
 	_loc2_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
@@ -100,7 +100,7 @@ void ExplosionPool_ctor(ExplosionPool *self)
 		_t1 = self->groups, _t2 = _loc1_, _t3 = FlxGroup_new(), List_set(_t1, _t2, any_obj(_t3));
 		_t4 = self->explosionLists, _t5 = _loc1_, _t6 = List_new(), List_set(_t4, _t5, any_obj(_t6));
 		_loc2_ = 0;
-		while (_loc2_ < any_to_num(List_get(self->MAX_EXPLOSIONS, _loc1_))) {
+		while (_loc2_ < List_getNum(self->MAX_EXPLOSIONS, _loc1_)) {
 			_t7 = List_get(self->explosionLists, _loc1_), _t8 = _loc2_, _t9 = ExplosionPool_makeExplosion((ExplosionPool *)self, _loc1_), dyn_index_set_in(&ExplosionPool_class, _t7, any_num(_t8), any_obj(_t9));
 			dyn_callv_site(&_dx1, &ExplosionPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&ExplosionPool_class, List_get(self->explosionLists, _loc1_), any_num(_loc2_))});
 			_loc2_++;
@@ -116,21 +116,36 @@ void ExplosionPool_destroy(ExplosionPool *self)
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	uint32_t _i3;
 	As3List *_l3;
+	Any _o3;
+	uint32_t _d3;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
-	for (_l1 = any_keys(any_obj(self->groups)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->groups), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&ExplosionPool_class, any_obj(self->groups), any_str(_loc1_), any_obj(NULL));
 	}
 	AS3_STORE_FIELD(As3List *, self, self->groups, NULL);
-	for (_l2 = any_keys(any_obj(self->explosionLists)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_o2 = any_obj(self->explosionLists), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (any_key_gone(_o2, _l2, _i2, _d2)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l2, _i2));
-		for (_l3 = any_keys(dyn_index_in(&ExplosionPool_class, any_obj(self->explosionLists), any_str(_loc1_))), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		for (_o3 = dyn_index_in(&ExplosionPool_class, any_obj(self->explosionLists), any_str(_loc1_)), _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+			if (any_key_gone(_o3, _l3, _i3, _d3)) {
+				continue;
+			}
 			_loc2_ = any_coerce_str(List_get(_l3, _i3));
 			dyn_index_set_in(&ExplosionPool_class, dyn_index_in(&ExplosionPool_class, any_obj(self->explosionLists), any_str(_loc1_)), any_str(_loc2_), any_obj(NULL));
 		}

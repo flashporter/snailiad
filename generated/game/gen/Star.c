@@ -98,7 +98,7 @@ void Star_ctor(Star *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Star_)), true, true, AS3_UINT(Star_IMG_WIDTH), AS3_UINT(Star_IMG_HEIGHT), false);
 	self->width = Star_IMG_WIDTH;
 	self->height = Star_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 32)))), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 32))), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->x = (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_width);
 	self->y = (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * FlxG_height);

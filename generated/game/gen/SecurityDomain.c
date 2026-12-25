@@ -10,6 +10,7 @@ const As3Class SecurityDomain_class = {
 	"SecurityDomain", NULL, (void *(*)(void))SecurityDomain_new,
 	.gcRefs = SecurityDomain_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "flash.system::SecurityDomain",
 };
 
 SecurityDomain *SecurityDomain_new(void)

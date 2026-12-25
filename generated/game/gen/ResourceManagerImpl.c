@@ -36,8 +36,8 @@ static const GameVT ResourceManagerImpl_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -79,6 +79,7 @@ const As3Class ResourceManagerImpl_class = {
 	.gvt = &ResourceManagerImpl_gvt,
 	.gcRefs = ResourceManagerImpl_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "mx.resources::ResourceManagerImpl",
 };
 
 ResourceManagerImpl *ResourceManagerImpl_new(void)
@@ -380,10 +381,15 @@ As3List *ResourceManagerImpl_getLocales(ResourceManagerImpl *self)
 	As3List *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc1_ = List_new();
-	for (_l1 = any_keys(self->localeMap), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = self->localeMap, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		List_push(AS3_NN(As3List *, _loc1_), any_str(_loc2_));
 	}
@@ -406,10 +412,15 @@ As3List *ResourceManagerImpl_getBundleNamesForLocale(ResourceManagerImpl *self, 
 	As3List *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc2_ = List_new();
-	for (_l1 = any_keys(dyn_index_in(&ResourceManagerImpl_class, self->localeMap, any_str(param1))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = dyn_index_in(&ResourceManagerImpl_class, self->localeMap, any_str(param1)), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		List_push(AS3_NN(As3List *, _loc2_), any_str(_loc3_));
 	}
@@ -634,6 +645,8 @@ void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param
 	const char *_t3;
 	uint32_t _i4;
 	As3List *_l4;
+	Any _o4;
+	uint32_t _d4;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NULL;
@@ -642,7 +655,10 @@ void ResourceManagerImpl_dumpResourceModule(ResourceManagerImpl *self, Any param
 			continue;
 		_loc2_ = AS3_ITEM_TO(ResourceBundle *, List_get(_l1, _i1), List_getObj(_l1, _i1), &ResourceBundle_class);
 		_t2 = ResourceBundle_get_locale(_loc2_), _t3 = ResourceBundle_get_bundleName(_loc2_), (As3_traceOn ? as3_trace(AS3_CAT(_t2, " ", _t3)) : (void)0);
-		for (_l4 = any_keys(ResourceBundle_get_content(_loc2_)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+		for (_o4 = ResourceBundle_get_content(_loc2_), _d4 = as3_dictDeletes, _l4 = any_keys(_o4), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+			if (any_key_gone(_o4, _l4, _i4, _d4)) {
+				continue;
+			}
 			_loc3_ = any_coerce_str(List_get(_l4, _i4));
 		}
 	}

@@ -114,8 +114,8 @@ void EnemyBabyfish2_ctor(EnemyBabyfish2 *self, int32_t param1, int32_t param2)
 	param2 -= EnemyBabyfish2_IMG_OFS_Y;
 	self->originY = param2;
 	self->moveTimeout = ((Number)EnemyBabyfish2_MOVE_TIMEOUT / 4);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "swim", LIST(any_num(2), any_num(3), any_num(2), any_num(3), any_num(2), any_num(3), any_num(2), any_num(2), any_num(3), any_num(3), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(3), any_num(3), any_num(3), any_num(2)), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "swim", LIST_NUMS(2, 3, 2, 3, 2, 3, 2, 2, 3, 3, 2, 2, 2, 3, 3, 3, 3, 3, 2), 12, false);
 	FlxSprite_play((FlxSprite *)self, "swim", false);
 	AS3_NN(FlxPoint *, self->drag)->x = (EnemyBabyfish2_SPEED * 0.6);
 	AS3_NN(FlxPoint *, self->drag)->y = (EnemyBabyfish2_SPEED * 0.6);

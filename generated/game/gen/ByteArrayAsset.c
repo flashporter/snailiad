@@ -5,6 +5,7 @@ const char *ByteArrayAsset_VERSION = "4.1.0.16076";
 
 const As3Class ByteArrayAsset_class = {
 	"ByteArrayAsset", &ByteArray_class, (void *(*)(void))ByteArrayAsset_new,
+	.qualified = "mx.core::ByteArrayAsset",
 };
 
 ByteArrayAsset *ByteArrayAsset_new(void)

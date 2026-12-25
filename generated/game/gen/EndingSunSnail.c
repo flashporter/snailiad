@@ -98,7 +98,7 @@ void EndingSunSnail_ctor(EndingSunSnail *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SnailNpc_)), true, true, AS3_UINT(EndingSunSnail_IMG_WIDTH), AS3_UINT(EndingSunSnail_IMG_HEIGHT), false);
 	self->width = EndingSunSnail_IMG_WIDTH;
 	self->height = EndingSunSnail_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(((Number)38 * 2)), any_num((((Number)38 * 2) + 1))), 3.3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(((Number)38 * 2), (((Number)38 * 2) + 1)), 3.3, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
 	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);

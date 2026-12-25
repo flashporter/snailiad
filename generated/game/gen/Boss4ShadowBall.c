@@ -105,7 +105,7 @@ void Boss4ShadowBall_ctor(Boss4ShadowBall *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4ShadowBall_)), true, true, AS3_UINT(Boss4ShadowBall_IMG_WIDTH), AS3_UINT(Boss4ShadowBall_IMG_HEIGHT), false);
 	self->width = Boss4ShadowBall_IMG_WIDTH;
 	self->height = Boss4ShadowBall_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3), any_num(3), any_num(3), any_num(2), any_num(2), any_num(1), any_num(1)), 20, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 2, 2, 1, 1), 20, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

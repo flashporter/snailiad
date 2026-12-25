@@ -16,6 +16,7 @@ const As3Class NavigationUnit_class = {
 	"NavigationUnit", NULL, (void *(*)(void))NavigationUnit_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "spark.core::NavigationUnit",
 };
 
 NavigationUnit *NavigationUnit_new(void)

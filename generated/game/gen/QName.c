@@ -35,6 +35,7 @@ void QName_ctor(QName *self, As3List *args)
 		/* unspecified"): a QName is copied, undefined is "", null is "null", "*" is any name in any namespace */
 		n = (((int64_t)(List_length(AS3_NN(As3List *, args))) < (int64_t)2) ? a : b);
 		q = AS3_AS(any_to_inst(n), QName);
+		self->attributeName = ((q != NULL) && AS3_NN(QName *, q)->attributeName);
 		AS3_STORE_FIELD(const char *, self, self->localName, ((q != NULL) ? AS3_NN(QName *, q)->localName : (any_strict_eq(n, ANY_UNDEF) ? "" : any_String(n))));
 		AS3_STORE_FIELD(const char *, self, self->uri, ((q != NULL) ? AS3_NN(QName *, q)->uri : (as3_streq(self->localName, "*") ? NULL : "")));
 	} else {
@@ -61,6 +62,7 @@ QName *QName_valueOf(QName *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void QName_fields(QName *self)
 {
+	self->attributeName = false;
 }
 
 void QName_static_init(void)

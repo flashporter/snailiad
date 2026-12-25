@@ -26,8 +26,8 @@ static const GameVT SaveFile_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -54,6 +54,7 @@ const As3Class SaveFile_class = {
 	.gvt = &SaveFile_gvt,
 	.gcRefs = SaveFile_gcRefs,
 	.gcRefCount = 13,
+	.qualified = "com.newgrounds::SaveFile",
 };
 
 SaveFile *SaveFile_new(SaveGroup *param1)

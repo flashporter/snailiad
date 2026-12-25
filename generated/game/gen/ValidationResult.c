@@ -12,6 +12,7 @@ const As3Class ValidationResult_class = {
 	"ValidationResult", NULL, NULL,
 	.gcRefs = ValidationResult_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.validators::ValidationResult",
 };
 
 ValidationResult *ValidationResult_new(bool param1, const char *param2, const char *param3, const char *param4)

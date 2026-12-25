@@ -23,6 +23,7 @@ const As3Class RSLItem_class = {
 	.gvt = &RSLItem_gvt,
 	.gcRefs = RSLItem_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "mx.core::RSLItem",
 };
 
 RSLItem *RSLItem_new(const char *param1, const char *param2, void *param3)
@@ -63,7 +64,7 @@ void RSLItem_load(RSLItem *self, Any param1, Any param2, Any param3, Any param4,
 	AS3_STORE_WB_ANY(self->chainedSecurityErrorHandler, param4);
 	AS3_STORE_WB_ANY(self->chainedRSLErrorHandler, param5);
 	_loc6_ = Loader_new();
-	_loc7_ = LoaderContext_new(false, NULL, any_obj(NULL));
+	_loc7_ = LoaderContext_new(false, NULL, NULL);
 	_t1 = self, AS3_STORE_FIELD(URLRequest *, AS3_NN(RSLItem *, _t1), AS3_NN(RSLItem *, _t1)->urlRequest, URLRequest_new(((LoaderUtil_inited ? (void)0 : LoaderUtil_static_init()), LoaderUtil_createAbsoluteURL(self->rootURL, self->url))));
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc6_), ProgressEvent_PROGRESS, any_fn(self, (void *)RSLItem_itemProgressHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(_loc6_), Event_COMPLETE, any_fn(self, (void *)RSLItem_itemCompleteHandler), false, 0, false);

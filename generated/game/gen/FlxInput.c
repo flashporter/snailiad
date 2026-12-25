@@ -33,6 +33,7 @@ const As3Class FlxInput_class = {
 	"FlxInput", NULL, (void *(*)(void))FlxInput_new,
 	.gcRefs = FlxInput_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "org.flixel.data::FlxInput",
 };
 
 FlxInput *FlxInput_new(void)

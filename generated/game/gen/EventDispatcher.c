@@ -7,8 +7,8 @@ static const GameVT EventDispatcher_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -24,6 +24,7 @@ const As3Class EventDispatcher_class = {
 	.gvt = &EventDispatcher_gvt,
 	.gcRefs = EventDispatcher_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "flash.events::EventDispatcher",
 };
 
 EventDispatcher *EventDispatcher_new(void *target)
@@ -107,6 +108,9 @@ void EventDispatcher_removeEventListener(EventDispatcher *self, const char *type
 	ListenerEntry *e = NULL;
 	int32_t cnt = 0;
 	AS3_SELF(self);
+	if (any_is_null(listener)) {
+		as3_throw(any_obj(TypeError_new("Error #2007: Parameter listener must be non-null.", 2007)));
+	}
 	if (any_is_null(self->_listeners)) {
 		return;
 	}

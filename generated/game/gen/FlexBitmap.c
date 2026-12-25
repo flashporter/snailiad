@@ -11,9 +11,7 @@ static Number FlexBitmap__DisplayObject_get_scaleX(void *self);
 static Number FlexBitmap__DisplayObject_get_scaleY(void *self);
 static Number FlexBitmap__DisplayObject_get_scaleZ(void *self);
 static bool FlexBitmap__DisplayObject_get_visible(void *self);
-static Number FlexBitmap__DisplayObject_get_alpha(void *self);
 static const char *FlexBitmap__DisplayObject_get_blendMode(void *self);
-static As3List *FlexBitmap__DisplayObject_get_filters(void *self);
 static Rectangle *FlexBitmap__DisplayObject_get_scrollRect(void *self);
 
 const char *FlexBitmap_VERSION = "4.1.0.16076";
@@ -21,14 +19,22 @@ const char *FlexBitmap_VERSION = "4.1.0.16076";
 static const GameVT FlexBitmap_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -37,6 +43,7 @@ static const GameVT FlexBitmap_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
@@ -44,15 +51,21 @@ static const GameVT FlexBitmap_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -68,9 +81,7 @@ static const GameVT FlexBitmap_gvt = {
 	.DisplayObject_get_scaleY = (void *)FlexBitmap__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)FlexBitmap__DisplayObject_get_scaleZ,
 	.DisplayObject_get_visible = (void *)FlexBitmap__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)FlexBitmap__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)FlexBitmap__DisplayObject_get_blendMode,
-	.DisplayObject_get_filters = (void *)FlexBitmap__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlexBitmap__DisplayObject_get_scrollRect,
 };
 static const As3GcRef FlexBitmap_gcRefs[] = {
@@ -82,23 +93,28 @@ static const As3GcRef FlexBitmap_gcRefs[] = {
 	{(uint16_t)offsetof(FlexBitmap, _parent), 0},
 	{(uint16_t)offsetof(FlexBitmap, loadedBy), 0},
 	{(uint16_t)offsetof(FlexBitmap, blendMode), 0},
-	{(uint16_t)offsetof(FlexBitmap, filters), 0},
+	{(uint16_t)offsetof(FlexBitmap, ownFilters), 0},
 	{(uint16_t)offsetof(FlexBitmap, scrollRect), 0},
 	{(uint16_t)offsetof(FlexBitmap, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlexBitmap, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlexBitmap, scale9Grid), 0},
 	{(uint16_t)offsetof(FlexBitmap, _clipBd), 0},
 	{(uint16_t)offsetof(FlexBitmap, _filterBd), 0},
+	{(uint16_t)offsetof(FlexBitmap, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlexBitmap, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlexBitmap, _cacheBd), 0},
 	{(uint16_t)offsetof(FlexBitmap, _ct), 0},
-	{(uint16_t)offsetof(FlexBitmap, bitmapData), 0},
+	{(uint16_t)offsetof(FlexBitmap, _hitBox), 0},
+	{(uint16_t)offsetof(FlexBitmap, holder), 0},
+	{(uint16_t)offsetof(FlexBitmap, _bitmapData), 0},
 	{(uint16_t)offsetof(FlexBitmap, pixelSnapping), 0},
 };
 const As3Class FlexBitmap_class = {
 	"FlexBitmap", &Bitmap_class, NULL,
 	.gvt = &FlexBitmap_gvt,
 	.gcRefs = FlexBitmap_gcRefs,
-	.gcRefCount = 19,
+	.gcRefCount = 23,
+	.qualified = "mx.core::FlexBitmap",
 };
 
 FlexBitmap *FlexBitmap_new(BitmapData *param1, const char *param2, bool param3)
@@ -198,17 +214,9 @@ static bool FlexBitmap__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number FlexBitmap__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *FlexBitmap__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
-}
-static As3List *FlexBitmap__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *FlexBitmap__DisplayObject_get_scrollRect(void *self)
 {

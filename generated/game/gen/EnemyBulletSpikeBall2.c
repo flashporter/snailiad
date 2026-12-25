@@ -103,7 +103,7 @@ void EnemyBulletSpikeBall2_ctor(EnemyBulletSpikeBall2 *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBulletSpikeBall_)), true, true, AS3_UINT(EnemyBulletSpikeBall2_WIDTH), AS3_UINT(EnemyBulletSpikeBall2_HEIGHT), false);
 	self->width = EnemyBulletSpikeBall2_WIDTH;
 	self->height = EnemyBulletSpikeBall2_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 }
 
 void EnemyBulletSpikeBall2_shoot(EnemyBulletSpikeBall2 *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4, Number param5)

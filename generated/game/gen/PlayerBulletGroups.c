@@ -93,7 +93,7 @@ void PlayerBulletGroups_ctor(PlayerBulletGroups *self)
 	PlayerBullet *_t9;
 	AS3_STORE_FIELD(As3List *, self, self->groups, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->bulletLists, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->MAX_BULLET, LIST(any_num(4), any_num(20), any_num(60), any_num(20), any_num(20), any_num(60)));
+	AS3_STORE_FIELD(As3List *, self, self->MAX_BULLET, LIST_NUMS(4, 20, 60, 20, 20, 60));
 	_loc2_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	_loc1_ = 0;
@@ -101,7 +101,7 @@ void PlayerBulletGroups_ctor(PlayerBulletGroups *self)
 		_t1 = self->groups, _t2 = _loc1_, _t3 = FlxGroup_new(), List_set(_t1, _t2, any_obj(_t3));
 		_t4 = self->bulletLists, _t5 = _loc1_, _t6 = List_new(), List_set(_t4, _t5, any_obj(_t6));
 		_loc2_ = 0;
-		while (_loc2_ < any_to_num(List_get(self->MAX_BULLET, _loc1_))) {
+		while (_loc2_ < List_getNum(self->MAX_BULLET, _loc1_)) {
 			_t7 = List_get(self->bulletLists, _loc1_), _t8 = _loc2_, _t9 = PlayerBulletGroups_makeBullet((PlayerBulletGroups *)self, _loc1_), dyn_index_set_in(&PlayerBulletGroups_class, _t7, any_num(_t8), any_obj(_t9));
 			dyn_callv_site(&_dx1, &PlayerBulletGroups_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&PlayerBulletGroups_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_))});
 			_loc2_++;
@@ -116,16 +116,26 @@ void PlayerBulletGroups_destroy(PlayerBulletGroups *self)
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
-	for (_l1 = any_keys(any_obj(self->groups)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->groups), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&PlayerBulletGroups_class, any_obj(self->groups), any_str(_loc1_), any_obj(NULL));
 	}
-	for (_l2 = any_keys(any_obj(self->bulletLists)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_o2 = any_obj(self->bulletLists), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (any_key_gone(_o2, _l2, _i2, _d2)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l2, _i2));
 		dyn_index_set_in(&PlayerBulletGroups_class, any_obj(self->bulletLists), any_str(_loc1_), any_obj(NULL));
 	}
@@ -142,7 +152,7 @@ void PlayerBulletGroups_destroyAll(PlayerBulletGroups *self)
 	_loc1_ = 0;
 	while (_loc1_ < self->MAX_WEAPON) {
 		_loc2_ = 0;
-		while (_loc2_ < any_to_num(List_get(self->MAX_BULLET, _loc1_))) {
+		while (_loc2_ < List_getNum(self->MAX_BULLET, _loc1_)) {
 			dyn_callv_site(&_dx2, &PlayerBulletGroups_class, dyn_index_in(&PlayerBulletGroups_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_)), "kill", 0, NULL);
 			_loc2_++;
 		}

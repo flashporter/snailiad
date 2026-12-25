@@ -96,7 +96,7 @@ void Zzz_ctor(Zzz *self)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Zzz_)), true, true, AS3_UINT(Zzz_IMG_WIDTH), AS3_UINT(Zzz_IMG_HEIGHT), false);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 2, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 2, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->visible = false;
 }

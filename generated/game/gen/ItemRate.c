@@ -184,5 +184,5 @@ void ItemRate_static_init(void)
 		return;
 	ItemRate_inited = true;
 	FlxText_static_init();
-	ItemRate__colors = LIST(any_num(16040160), any_num(16570500), any_num(11595992), any_num(12370116));
+	ItemRate__colors = LIST_NUMS(16040160, 16570500, 11595992, 12370116);
 }

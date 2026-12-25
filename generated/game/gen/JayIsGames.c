@@ -101,7 +101,7 @@ void JayIsGames_ctor(JayIsGames *self)
 	AS3_NN(FlxPoint *, self->scrollFactor)->y = 0;
 	self->visible = true;
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_JayIsGames_)), false, false, AS3_UINT(JayIsGames_IMG_WIDTH), AS3_UINT(JayIsGames_IMG_HEIGHT), false);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

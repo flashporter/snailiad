@@ -27,6 +27,7 @@ const As3Class ObjectUtil_class = {
 	"ObjectUtil", NULL, (void *(*)(void))ObjectUtil_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::ObjectUtil",
 };
 
 ObjectUtil *ObjectUtil_new(void)
@@ -246,7 +247,7 @@ const char *ObjectUtil_internalToString(Any volatile param1, int32_t volatile pa
 			return any_to_str(value);
 		}
 		if (value.tag == ANY_T_CLASS) {
-			return AS3_CAT("(", any_className(value), ")");
+			return AS3_CAT("(", any_qualifiedClassName(value), ")");
 		}
 		classInfo = ObjectUtil_getClassInfo(value, exclude, any_obj(Dict_of(2, "includeReadOnly", any_bool(true), "uris", any_obj(namespaceURIs))));
 		properties = ((As3List *)any_to_obj(dyn_get_site(&_dx7, &ObjectUtil_class, classInfo, "properties")));
@@ -434,7 +435,7 @@ int32_t ObjectUtil_internalCompare(Any param1, Any param2, int32_t param3, int32
 			} else if (as3_is(any_to_inst(param1), &ByteArray_class) && as3_is(any_to_inst(param2), &ByteArray_class)) {
 				_loc8_ = ObjectUtil_byteArrayCompare((As3Bytes *)as3_as(any_to_inst(param1), &As3Bytes_class), (As3Bytes *)as3_as(any_to_inst(param2), &As3Bytes_class));
 			} else {
-				if (!as3_streq(any_className(param1), any_className(param2))) {
+				if (!as3_streq(any_qualifiedClassName(param1), any_qualifiedClassName(param2))) {
 					return 1;
 				}
 				_loc12_ = ((As3List *)any_to_obj(dyn_get_site(&_dx10, &ObjectUtil_class, ObjectUtil_getClassInfo(param1, NULL, any_obj(NULL)), "properties")));
@@ -506,8 +507,12 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 	Any _t10;
 	uint32_t _i11;
 	As3List *_l11;
+	Any _o11;
+	uint32_t _d11;
 	uint32_t _i12;
 	As3List *_l12;
+	Any _o12;
+	uint32_t _d12;
 	n = 0;
 	i = 0;
 	result = any_obj(NULL);
@@ -595,12 +600,18 @@ Any ObjectUtil_getClassInfo(Any volatile param1, As3List *volatile param2, Any v
 	isArray = as3_streq(className, "Array");
 	isDict = as3_streq(className, "flash.utils::Dictionary");
 	if (isDict) {
-		for (_l11 = any_keys(obj), _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
+		for (_o11 = obj, _d11 = as3_dictDeletes, _l11 = any_keys(_o11), _i11 = 0; _l11 != NULL && _i11 < _l11->length; _i11++) {
+			if (any_key_gone(_o11, _l11, _i11, _d11)) {
+				continue;
+			}
 			key = List_get(_l11, _i11);
 			List_push(AS3_NN(As3List *, propertyNames), key);
 		}
 	} else if (dynamic) {
-		for (_l12 = any_keys(obj), _i12 = 0; _l12 != NULL && _i12 < _l12->length; _i12++) {
+		for (_o12 = obj, _d12 = as3_dictDeletes, _l12 = any_keys(_o12), _i12 = 0; _l12 != NULL && _i12 < _l12->length; _i12++) {
+			if (any_key_gone(_o12, _l12, _i12, _d12)) {
+				continue;
+			}
 			p = any_coerce_str(List_get(_l12, _i12));
 			if (!any_eq(dyn_index_in(&ObjectUtil_class, excludeObject, any_str(p)), any_num(1))) {
 				if (isArray) {
@@ -899,11 +910,13 @@ const char *ObjectUtil_getCacheKey(Any param1, As3List *param2, Any param3)
 	As3StrOwn _loc4__own = {0};
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc5_ = 0;
 	_loc6_ = NULL;
 	_loc7_ = NULL;
 	_loc8_ = NULL;
-	_loc4_ = any_className(param1);
+	_loc4_ = any_qualifiedClassName(param1);
 	if (param2 != NULL) {
 		_loc5_ = 0;
 		while (_loc5_ < List_length(AS3_NN(As3List *, param2))) {
@@ -915,7 +928,10 @@ const char *ObjectUtil_getCacheKey(Any param1, As3List *param2, Any param3)
 		}
 	}
 	if (!any_is_null(param3)) {
-		for (_l1 = any_keys(param3), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = param3, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc7_ = any_coerce_str(List_get(_l1, _i1));
 			_loc4_ = AS3_CAT_OWN(&_loc4__own, _loc4_, _loc7_);
 			_loc8_ = any_coerce_str(any_as_prim(dyn_index_in(&ObjectUtil_class, param3, any_str(_loc7_)), 's'));
@@ -934,8 +950,12 @@ int32_t ObjectUtil_arrayCompare(As3List *param1, As3List *param2, int32_t param3
 	int32_t _loc6_ = 0;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	_loc7_ = any_obj(NULL);
 	_loc6_ = 0;
 	if (List_length(AS3_NN(As3List *, param1)) != List_length(AS3_NN(As3List *, param2))) {
@@ -945,7 +965,10 @@ int32_t ObjectUtil_arrayCompare(As3List *param1, As3List *param2, int32_t param3
 			_loc6_ = 1;
 		}
 	} else {
-		for (_l1 = any_keys(any_obj(param1)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = any_obj(param1), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc7_ = List_get(_l1, _i1);
 			if (!(dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param2), _loc7_))) {
 				return (-1);
@@ -955,7 +978,10 @@ int32_t ObjectUtil_arrayCompare(As3List *param1, As3List *param2, int32_t param3
 				return _loc6_;
 			}
 		}
-		for (_l2 = any_keys(any_obj(param2)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_o2 = any_obj(param2), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (any_key_gone(_o2, _l2, _i2, _d2)) {
+				continue;
+			}
 			_loc7_ = List_get(_l2, _i2);
 			if (!(dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), _loc7_))) {
 				return 1;

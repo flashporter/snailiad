@@ -5,8 +5,8 @@ static const GameVT ModuleManagerImpl_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -23,6 +23,7 @@ const As3Class ModuleManagerImpl_class = {
 	.gvt = &ModuleManagerImpl_gvt,
 	.gcRefs = ModuleManagerImpl_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.modules::ModuleManagerImpl",
 };
 
 ModuleManagerImpl *ModuleManagerImpl_new(void)
@@ -58,7 +59,7 @@ void *ModuleManagerImpl_getAssociatedFactory(ModuleManagerImpl *self, Any volati
 	domain = NULL;
 	cls = NULL;
 	object = param1;
-	className = any_className(object);
+	className = any_qualifiedClassName(object);
 	for (_l1 = any_values(self->moduleList), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;

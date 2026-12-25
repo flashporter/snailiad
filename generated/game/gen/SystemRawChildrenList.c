@@ -24,6 +24,7 @@ const As3Class SystemRawChildrenList_class = {
 	.gvt = &SystemRawChildrenList_gvt,
 	.gcRefs = SystemRawChildrenList_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "mx.managers::SystemRawChildrenList",
 };
 
 SystemRawChildrenList *SystemRawChildrenList_new(SystemManager *param1)

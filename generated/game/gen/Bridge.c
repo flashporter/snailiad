@@ -13,6 +13,7 @@ const As3Class Bridge_class = {
 	"Bridge", NULL, NULL,
 	.gcRefs = Bridge_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.newgrounds::Bridge",
 };
 
 Bridge *Bridge_new(const char *param1)
@@ -31,7 +32,7 @@ void Bridge_ctor(Bridge *self, const char *param1)
 	AS3_STORE_FIELD(const char *, self, self->_widgetId, param1);
 	_t1 = self, AS3_STORE_FIELD(LocalConnection *, AS3_NN(Bridge *, _t1), AS3_NN(Bridge *, _t1)->_inConnection, LocalConnection_new());
 	_t2 = self, AS3_STORE_FIELD(LocalConnection *, AS3_NN(Bridge *, _t2), AS3_NN(Bridge *, _t2)->_outConnection, LocalConnection_new());
-	AS3_STORE_WB_ANY(AS3_NN(LocalConnection *, self->_inConnection)->client, any_obj(self));
+	LocalConnection_set_client(self->_inConnection, any_obj(self));
 	LocalConnection_connect((LocalConnection *)self->_inConnection, AS3_CAT("rec_", self->_widgetId));
 	V_EventDispatcher_addEventListener(self->_outConnection, StatusEvent_STATUS, any_fn(self, (void *)Bridge_onStatus), false, 0, false);
 }
@@ -66,10 +67,15 @@ Any Bridge_scrubParameters(Bridge *self, Any param1)
 	Any _loc2_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc2_ = any_obj(Dict_new());
-	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		if ((((any_is_str(dyn_index_in(&Bridge_class, param1, any_str(_loc3_))) || any_is_num(dyn_index_in(&Bridge_class, param1, any_str(_loc3_)))) || any_is_uint(dyn_index_in(&Bridge_class, param1, any_str(_loc3_)))) || any_is_int(dyn_index_in(&Bridge_class, param1, any_str(_loc3_)))) || any_is_bool(dyn_index_in(&Bridge_class, param1, any_str(_loc3_)))) {
 			dyn_index_set_in(&Bridge_class, _loc2_, any_str(_loc3_), dyn_index_in(&Bridge_class, param1, any_str(_loc3_)));

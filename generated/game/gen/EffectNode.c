@@ -9,6 +9,7 @@ const As3Class EffectNode_class = {
 	"EffectNode", NULL, NULL,
 	.gcRefs = EffectNode_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.effects::EffectNode",
 };
 
 EffectNode *EffectNode_new(Effect *param1, EffectInstance *param2)

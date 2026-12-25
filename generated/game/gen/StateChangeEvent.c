@@ -7,6 +7,7 @@ const char *StateChangeEvent_CURRENT_STATE_CHANGING = "currentStateChanging";
 
 static const GameVT StateChangeEvent_gvt = {
 	.Event_clone = (void *)StateChangeEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef StateChangeEvent_gcRefs[] = {
 	{(uint16_t)offsetof(StateChangeEvent, type), 0},
@@ -20,6 +21,7 @@ const As3Class StateChangeEvent_class = {
 	.gvt = &StateChangeEvent_gvt,
 	.gcRefs = StateChangeEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "mx.events::StateChangeEvent",
 };
 
 StateChangeEvent *StateChangeEvent_new(const char *param1, bool param2, bool param3, const char *param4, const char *param5)

@@ -5,16 +5,10 @@ static const char *BitmapAsset__IFlexDisplayObject_get_name(void *self);
 static void BitmapAsset__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool BitmapAsset__IFlexDisplayObject_get_visible(void *self);
 static void BitmapAsset__IFlexDisplayObject_set_visible(void *self, bool v);
-static Number BitmapAsset__IFlexDisplayObject_get_alpha(void *self);
-static void BitmapAsset__IFlexDisplayObject_set_alpha(void *self, Number v);
-static bool BitmapAsset__IFlexDisplayObject_get_cacheAsBitmap(void *self);
-static void BitmapAsset__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Any BitmapAsset__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void BitmapAsset__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *BitmapAsset__IFlexDisplayObject_get_scrollRect(void *self);
 static void BitmapAsset__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static As3List *BitmapAsset__IFlexDisplayObject_get_filters(void *self);
-static void BitmapAsset__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static const char *BitmapAsset__IFlexDisplayObject_get_blendMode(void *self);
 static void BitmapAsset__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Rectangle *BitmapAsset__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -22,9 +16,7 @@ static void BitmapAsset__IFlexDisplayObject_set_scale9Grid(void *self, Rectangle
 static AccessibilityProperties *BitmapAsset__IFlexDisplayObject_get_accessibilityProperties(void *self);
 static void BitmapAsset__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v);
 static bool BitmapAsset__DisplayObject_get_visible(void *self);
-static Number BitmapAsset__DisplayObject_get_alpha(void *self);
 static const char *BitmapAsset__DisplayObject_get_blendMode(void *self);
-static As3List *BitmapAsset__DisplayObject_get_filters(void *self);
 static Rectangle *BitmapAsset__DisplayObject_get_scrollRect(void *self);
 
 const void *BitmapAsset_FlexVersionClass;
@@ -34,14 +26,22 @@ const char *BitmapAsset_VERSION = "4.1.0.16076";
 static const GameVT BitmapAsset_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -50,6 +50,7 @@ static const GameVT BitmapAsset_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
@@ -57,15 +58,21 @@ static const GameVT BitmapAsset_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -101,20 +108,20 @@ static const GameVT BitmapAsset_gvt = {
 	.IFlexDisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
 	.IFlexDisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.IFlexDisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
-	.IFlexDisplayObject_get_alpha = (void *)BitmapAsset__IFlexDisplayObject_get_alpha,
-	.IFlexDisplayObject_set_alpha = (void *)BitmapAsset__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.IFlexDisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.IFlexDisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.IFlexDisplayObject_set_height = (void *)BitmapAsset_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)BitmapAsset__IFlexDisplayObject_get_cacheAsBitmap,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)BitmapAsset__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)BitmapAsset__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)BitmapAsset__IFlexDisplayObject_set_opaqueBackground,
 	.IFlexDisplayObject_get_scrollRect = (void *)BitmapAsset__IFlexDisplayObject_get_scrollRect,
 	.IFlexDisplayObject_set_scrollRect = (void *)BitmapAsset__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_filters = (void *)BitmapAsset__IFlexDisplayObject_get_filters,
-	.IFlexDisplayObject_set_filters = (void *)BitmapAsset__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_blendMode = (void *)BitmapAsset__IFlexDisplayObject_get_blendMode,
 	.IFlexDisplayObject_set_blendMode = (void *)BitmapAsset__IFlexDisplayObject_set_blendMode,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
@@ -138,9 +145,7 @@ static const GameVT BitmapAsset_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 	.DisplayObject_get_visible = (void *)BitmapAsset__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)BitmapAsset__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)BitmapAsset__DisplayObject_get_blendMode,
-	.DisplayObject_get_filters = (void *)BitmapAsset__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)BitmapAsset__DisplayObject_get_scrollRect,
 };
 static const As3GcRef BitmapAsset_gcRefs[] = {
@@ -152,16 +157,20 @@ static const As3GcRef BitmapAsset_gcRefs[] = {
 	{(uint16_t)offsetof(BitmapAsset, _parent), 0},
 	{(uint16_t)offsetof(BitmapAsset, loadedBy), 0},
 	{(uint16_t)offsetof(BitmapAsset, blendMode), 0},
-	{(uint16_t)offsetof(BitmapAsset, filters), 0},
+	{(uint16_t)offsetof(BitmapAsset, ownFilters), 0},
 	{(uint16_t)offsetof(BitmapAsset, scrollRect), 0},
 	{(uint16_t)offsetof(BitmapAsset, opaqueBackground), 1},
 	{(uint16_t)offsetof(BitmapAsset, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BitmapAsset, scale9Grid), 0},
 	{(uint16_t)offsetof(BitmapAsset, _clipBd), 0},
 	{(uint16_t)offsetof(BitmapAsset, _filterBd), 0},
+	{(uint16_t)offsetof(BitmapAsset, _filterSrcBd), 0},
+	{(uint16_t)offsetof(BitmapAsset, _filterLocBd), 0},
 	{(uint16_t)offsetof(BitmapAsset, _cacheBd), 0},
 	{(uint16_t)offsetof(BitmapAsset, _ct), 0},
-	{(uint16_t)offsetof(BitmapAsset, bitmapData), 0},
+	{(uint16_t)offsetof(BitmapAsset, _hitBox), 0},
+	{(uint16_t)offsetof(BitmapAsset, holder), 0},
+	{(uint16_t)offsetof(BitmapAsset, _bitmapData), 0},
 	{(uint16_t)offsetof(BitmapAsset, pixelSnapping), 0},
 	{(uint16_t)offsetof(BitmapAsset, layoutFeaturesClass), 0},
 	{(uint16_t)offsetof(BitmapAsset, layoutFeatures), 0},
@@ -171,7 +180,8 @@ const As3Class BitmapAsset_class = {
 	"BitmapAsset", &FlexBitmap_class, NULL,
 	.gvt = &BitmapAsset_gvt,
 	.gcRefs = BitmapAsset_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 26,
+	.qualified = "mx.core::BitmapAsset",
 };
 
 BitmapAsset *BitmapAsset_new(BitmapData *param1, const char *param2, bool param3)
@@ -277,7 +287,7 @@ Number BitmapAsset_get_width(BitmapAsset *self)
 		return DisplayObject_get_width((DisplayObject *)self);
 	}
 	if (BitmapAsset_MatrixUtilClass != NULL) {
-		_loc1_ = ((Point *)any_to_obj(dyn_call_index_in(&BitmapAsset_class, any_classref(BitmapAsset_MatrixUtilClass), any_str("transformSize"), 3, (Any[]){any_num(V_IAssetLayoutFeatures_get_layoutWidth(self->layoutFeatures)), any_num(self->_height), any_raw(V_Transform_get_matrix(V_DisplayObject_get_transform(self)))})));
+		_loc1_ = ((Point *)any_to_obj(dyn_call_index_in(&BitmapAsset_class, any_classref(BitmapAsset_MatrixUtilClass), any_str("transformSize"), 3, (Any[]){any_num(V_IAssetLayoutFeatures_get_layoutWidth(self->layoutFeatures)), any_num(self->_height), any_matrix(V_Transform_get_matrix(V_DisplayObject_get_transform(self)))})));
 	}
 	return ((_loc1_ != NULL) ? _loc1_->x : DisplayObject_get_width((DisplayObject *)self));
 	return NAN;
@@ -307,7 +317,7 @@ Number BitmapAsset_get_height(BitmapAsset *self)
 		return DisplayObject_get_height((DisplayObject *)self);
 	}
 	if (BitmapAsset_MatrixUtilClass != NULL) {
-		_loc1_ = ((Point *)any_to_obj(dyn_call_index_in(&BitmapAsset_class, any_classref(BitmapAsset_MatrixUtilClass), any_str("transformSize"), 3, (Any[]){any_num(V_IAssetLayoutFeatures_get_layoutWidth(self->layoutFeatures)), any_num(self->_height), any_raw(V_Transform_get_matrix(V_DisplayObject_get_transform(self)))})));
+		_loc1_ = ((Point *)any_to_obj(dyn_call_index_in(&BitmapAsset_class, any_classref(BitmapAsset_MatrixUtilClass), any_str("transformSize"), 3, (Any[]){any_num(V_IAssetLayoutFeatures_get_layoutWidth(self->layoutFeatures)), any_num(self->_height), any_matrix(V_Transform_get_matrix(V_DisplayObject_get_transform(self)))})));
 	}
 	return ((_loc1_ != NULL) ? _loc1_->y : DisplayObject_get_height((DisplayObject *)self));
 	return NAN;
@@ -500,8 +510,8 @@ void BitmapAsset_set_layoutDirection(BitmapAsset *self, const char *param1)
 Number BitmapAsset_get_measuredHeight(BitmapAsset *self)
 {
 	AS3_SELF(self);
-	if (self->bitmapData != NULL) {
-		return self->bitmapData->height;
+	if (Bitmap_get_bitmapData((Bitmap *)self) != NULL) {
+		return (Bitmap_get_bitmapData((Bitmap *)self))->height;
 	}
 	return 0;
 	return NAN;
@@ -510,8 +520,8 @@ Number BitmapAsset_get_measuredHeight(BitmapAsset *self)
 Number BitmapAsset_get_measuredWidth(BitmapAsset *self)
 {
 	AS3_SELF(self);
-	if (self->bitmapData != NULL) {
-		return self->bitmapData->width;
+	if (Bitmap_get_bitmapData((Bitmap *)self) != NULL) {
+		return (Bitmap_get_bitmapData((Bitmap *)self))->width;
 	}
 	return 0;
 	return NAN;
@@ -638,22 +648,6 @@ static void BitmapAsset__IFlexDisplayObject_set_visible(void *self, bool v)
 {
 	((DisplayObject *)self)->visible = v;
 }
-static Number BitmapAsset__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
-static void BitmapAsset__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
-static bool BitmapAsset__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
-static void BitmapAsset__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
-}
 static Any BitmapAsset__IFlexDisplayObject_get_opaqueBackground(void *self)
 {
 	return ((DisplayObject *)self)->opaqueBackground;
@@ -669,14 +663,6 @@ static Rectangle *BitmapAsset__IFlexDisplayObject_get_scrollRect(void *self)
 static void BitmapAsset__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
-}
-static As3List *BitmapAsset__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
-}
-static void BitmapAsset__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
 }
 static const char *BitmapAsset__IFlexDisplayObject_get_blendMode(void *self)
 {
@@ -706,17 +692,9 @@ static bool BitmapAsset__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number BitmapAsset__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *BitmapAsset__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
-}
-static As3List *BitmapAsset__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *BitmapAsset__DisplayObject_get_scrollRect(void *self)
 {

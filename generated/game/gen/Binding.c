@@ -22,6 +22,7 @@ const As3Class Binding_class = {
 	"Binding", NULL, NULL,
 	.gcRefs = Binding_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "mx.binding::Binding",
 };
 
 Binding *Binding_new(Any param1, Any param2, Any param3, const char *param4, const char *param5)
@@ -172,10 +173,15 @@ void Binding_processDisabledRequests(Binding *self)
 	Any _loc1_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc1_ = any_obj(NULL);
 	if (self->disabledRequests != NULL) {
-		for (_l1 = any_keys(any_obj(self->disabledRequests)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = any_obj(self->disabledRequests), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc1_ = List_get(_l1, _i1);
 			Binding_execute((Binding *)self, _loc1_);
 		}

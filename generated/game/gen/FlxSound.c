@@ -55,6 +55,7 @@ const As3Class FlxSound_class = {
 	.gvt = &FlxSound_gvt,
 	.gcRefs = FlxSound_gcRefs,
 	.gcRefCount = 20,
+	.qualified = "org.flixel::FlxSound",
 };
 
 FlxSound *FlxSound_new(void)

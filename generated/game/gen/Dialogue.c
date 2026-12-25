@@ -100,8 +100,8 @@ void Dialogue_ctor(Dialogue *self)
 	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Dialogue *, _t3), AS3_NN(Dialogue *, _t3)->_bg, FlxSprite_new(16, 20, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self->_bg, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Dialogue_)), true, true, AS3_UINT(Dialogue_IMG_WIDTH), AS3_UINT(Dialogue_IMG_HEIGHT), false);
 	AS3_NN(FlxSprite *, self->_bg)->visible = false;
-	FlxSprite_addAnimation((FlxSprite *)self->_bg, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 60, false);
-	FlxSprite_addAnimation((FlxSprite *)self->_bg, "alt", LIST(any_num(4), any_num(5), any_num(6), any_num(7)), 60, false);
+	FlxSprite_addAnimation((FlxSprite *)self->_bg, "normal", LIST_NUMS(0, 1, 2, 3), 60, false);
+	FlxSprite_addAnimation((FlxSprite *)self->_bg, "alt", LIST_NUMS(4, 5, 6, 7), 60, false);
 	AS3_NN(FlxSprite *, self->_bg)->exists = true;
 	V_FlxObject_set_solid(self->_bg, false);
 	_t4 = AS3_NN(FlxSprite *, self->_bg)->scrollFactor, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bg)->scrollFactor)->y = 0);

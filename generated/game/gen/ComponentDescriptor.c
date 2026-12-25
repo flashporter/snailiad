@@ -23,6 +23,7 @@ const As3Class ComponentDescriptor_class = {
 	.gvt = &ComponentDescriptor_gvt,
 	.gcRefs = ComponentDescriptor_gcRefs,
 	.gcRefCount = 6,
+	.qualified = "mx.core::ComponentDescriptor",
 };
 
 ComponentDescriptor *ComponentDescriptor_new(Any param1)
@@ -42,9 +43,14 @@ void ComponentDescriptor_ctor(ComponentDescriptor *self, Any param1)
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc2_ = NULL;
 	/* super() */ (void)0;
-	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&ComponentDescriptor_class, any_obj(self), any_str(_loc2_), dyn_index_in(&ComponentDescriptor_class, param1, any_str(_loc2_)));
 	}

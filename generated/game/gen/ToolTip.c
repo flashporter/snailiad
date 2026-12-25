@@ -3,7 +3,6 @@
 
 static const char *ToolTip__IFlexDisplayObject_get_name(void *self);
 static void ToolTip__IFlexDisplayObject_set_name(void *self, const char *v);
-static bool ToolTip__IFlexDisplayObject_get_cacheAsBitmap(void *self);
 static Any ToolTip__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void ToolTip__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *ToolTip__IFlexDisplayObject_get_scrollRect(void *self);
@@ -19,15 +18,23 @@ Number ToolTip_maxWidth = 300;
 
 static const GameVT ToolTip_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_get_alpha = (void *)UIComponent_get_alpha,
+	.DisplayObject_set_alpha = (void *)UIComponent_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)UIComponent_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)UIComponent_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)UIComponent_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)UIComponent_get_filters,
+	.DisplayObject_set_filters = (void *)UIComponent_set_filters,
 	.DisplayObject_get_parent = (void *)UIComponent_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -36,20 +43,27 @@ static const GameVT ToolTip_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)UIComponent_get_width,
 	.DisplayObject_set_width = (void *)UIComponent_set_width,
 	.DisplayObject_get_height = (void *)UIComponent_get_height,
 	.DisplayObject_set_height = (void *)UIComponent_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)UIComponent_get_transform,
 	.DisplayObject_set_transform = (void *)UIComponent_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)UIComponent_addChild,
@@ -63,9 +77,10 @@ static const GameVT ToolTip_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
 	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
 	.Sprite_stopDrag = (void *)UIComponent_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
@@ -154,7 +169,7 @@ static const GameVT ToolTip_gvt = {
 	.IFlexDisplayObject_set_width = (void *)UIComponent_set_width,
 	.IFlexDisplayObject_get_height = (void *)UIComponent_get_height,
 	.IFlexDisplayObject_set_height = (void *)UIComponent_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)ToolTip__IFlexDisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
 	.IFlexDisplayObject_set_cacheAsBitmap = (void *)UIComponent_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)ToolTip__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)ToolTip__IFlexDisplayObject_set_opaqueBackground,
@@ -174,7 +189,7 @@ static const GameVT ToolTip_gvt = {
 	.IFlexDisplayObject_getRect = (void *)DisplayObject_getRect,
 	.IFlexDisplayObject_get_loaderInfo = (void *)DisplayObject_get_loaderInfo,
 	.IFlexDisplayObject_hitTestObject = (void *)DisplayObject_hitTestObject,
-	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.IFlexDisplayObject_get_accessibilityProperties = (void *)ToolTip__IFlexDisplayObject_get_accessibilityProperties,
 	.IFlexDisplayObject_set_accessibilityProperties = (void *)ToolTip__IFlexDisplayObject_set_accessibilityProperties,
 	.IFlexDisplayObject_get_measuredHeight = (void *)UIComponent_get_measuredHeight,
@@ -314,13 +329,10 @@ static const GameVT ToolTip_gvt = {
 	.IVisualElement_set_postLayoutTransformOffsets = (void *)UIComponent_set_postLayoutTransformOffsets,
 	.IVisualElement_get_is3D = (void *)UIComponent_get_is3D,
 	.DisplayObject_get_visible = (void *)UIComponent_get_visible,
-	.DisplayObject_get_alpha = (void *)UIComponent_get_alpha,
-	.UIComponent_set_alpha = (void *)UIComponent_set_alpha,
 	.DisplayObject_get_blendMode = (void *)UIComponent_get_blendMode,
 	.UIComponent_set_blendMode = (void *)UIComponent_set_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)UIComponent_get_doubleClickEnabled,
 	.UIComponent_set_enabled = (void *)UIComponent_set_enabled,
-	.DisplayObject_get_filters = (void *)UIComponent_get_filters,
 	.UIComponent_get_focusPane = (void *)UIComponent_get_focusPane,
 	.UIComponent_set_focusPane = (void *)UIComponent_set_focusPane,
 	.UIComponent_get_baselinePosition = (void *)UIComponent_get_baselinePosition,
@@ -385,21 +397,29 @@ static const As3GcRef ToolTip_gcRefs[] = {
 	{(uint16_t)offsetof(ToolTip, _parent), 0},
 	{(uint16_t)offsetof(ToolTip, loadedBy), 0},
 	{(uint16_t)offsetof(ToolTip, blendMode), 0},
-	{(uint16_t)offsetof(ToolTip, filters), 0},
+	{(uint16_t)offsetof(ToolTip, ownFilters), 0},
 	{(uint16_t)offsetof(ToolTip, scrollRect), 0},
 	{(uint16_t)offsetof(ToolTip, opaqueBackground), 1},
 	{(uint16_t)offsetof(ToolTip, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ToolTip, scale9Grid), 0},
 	{(uint16_t)offsetof(ToolTip, _clipBd), 0},
 	{(uint16_t)offsetof(ToolTip, _filterBd), 0},
+	{(uint16_t)offsetof(ToolTip, _filterSrcBd), 0},
+	{(uint16_t)offsetof(ToolTip, _filterLocBd), 0},
 	{(uint16_t)offsetof(ToolTip, _cacheBd), 0},
 	{(uint16_t)offsetof(ToolTip, _ct), 0},
+	{(uint16_t)offsetof(ToolTip, _hitBox), 0},
+	{(uint16_t)offsetof(ToolTip, holder), 0},
 	{(uint16_t)offsetof(ToolTip, focusRect), 1},
 	{(uint16_t)offsetof(ToolTip, contextMenu), 1},
+	{(uint16_t)offsetof(ToolTip, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(ToolTip, _children), 0},
+	{(uint16_t)offsetof(ToolTip, _outline), 0},
+	{(uint16_t)offsetof(ToolTip, _still), 0},
 	{(uint16_t)offsetof(ToolTip, hitArea), 0},
-	{(uint16_t)offsetof(ToolTip, soundTransform), 1},
+	{(uint16_t)offsetof(ToolTip, _soundTransform), 0},
 	{(uint16_t)offsetof(ToolTip, _graphics), 0},
+	{(uint16_t)offsetof(ToolTip, _dropTarget), 0},
 	{(uint16_t)offsetof(ToolTip, deferredSetStyles), 1},
 	{(uint16_t)offsetof(ToolTip, methodQueue), 0},
 	{(uint16_t)offsetof(ToolTip, transitionFromState), 0},
@@ -411,6 +431,7 @@ static const As3GcRef ToolTip_gcRefs[] = {
 	{(uint16_t)offsetof(ToolTip, effectOverlay), 0},
 	{(uint16_t)offsetof(ToolTip, automaticRadioButtonGroups), 1},
 	{(uint16_t)offsetof(ToolTip, _owner), 0},
+	{(uint16_t)offsetof(ToolTip, UIComponent___parent), 0},
 	{(uint16_t)offsetof(ToolTip, _blendMode), 0},
 	{(uint16_t)offsetof(ToolTip, _filters), 0},
 	{(uint16_t)offsetof(ToolTip, _designLayer), 0},
@@ -459,7 +480,8 @@ const As3Class ToolTip_class = {
 	"ToolTip", &UIComponent_class, (void *(*)(void))ToolTip_new,
 	.gvt = &ToolTip_gvt,
 	.gcRefs = ToolTip_gcRefs,
-	.gcRefCount = 77,
+	.gcRefCount = 86,
+	.qualified = "mx.controls::ToolTip",
 };
 
 ToolTip *ToolTip_new(void)
@@ -506,7 +528,7 @@ ToolTip *ToolTip_new(void)
 	self->_scaleX = 1;
 	self->_scaleY = 1;
 	self->_visible = true;
-	self->_alpha = 1;
+	self->UIComponent___alpha = 1;
 	AS3_STORE_FIELD(const char *, self, self->_blendMode, "normal");
 	self->_enabled = false;
 	self->_systemManagerDirty = false;
@@ -761,10 +783,6 @@ static const char *ToolTip__IFlexDisplayObject_get_name(void *self)
 static void ToolTip__IFlexDisplayObject_set_name(void *self, const char *v)
 {
 	AS3_STORE_WB(const char *, ((DisplayObject *)self)->name, v);
-}
-static bool ToolTip__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
 }
 static Any ToolTip__IFlexDisplayObject_get_opaqueBackground(void *self)
 {

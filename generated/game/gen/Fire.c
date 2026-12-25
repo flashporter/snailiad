@@ -108,10 +108,10 @@ void Fire_ctor(Fire *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Fire_)), true, true, AS3_UINT(Fire_IMG_WIDTH), AS3_UINT(Fire_IMG_HEIGHT), false);
 	self->width = Fire_IMG_WIDTH;
 	self->height = Fire_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "anim1", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 9, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "anim2", LIST(any_num(3), any_num(2), any_num(0), any_num(1)), 10, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "anim3", LIST(any_num(1), any_num(0), any_num(3), any_num(2)), 11, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "anim4", LIST(any_num(2), any_num(3), any_num(1), any_num(0)), 13, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "anim1", LIST_NUMS(0, 1, 2, 3), 9, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "anim2", LIST_NUMS(3, 2, 0, 1), 10, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "anim3", LIST_NUMS(1, 0, 3, 2), 11, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "anim4", LIST_NUMS(2, 3, 1, 0), 13, true);
 	_t2 = as3_mod(AS3_INT(((Number)param1 / 16)), 4);
 	_s1 = (_t2 == 0) ? 0 : (_t2 == 1) ? 1 : (_t2 == 2) ? 2 : (_t2 == 3) ? 3 : -1;
 	switch (_s1) {

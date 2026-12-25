@@ -22,8 +22,8 @@ static const GameVT CursorManagerImpl_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -61,6 +61,7 @@ const As3Class CursorManagerImpl_class = {
 	.gvt = &CursorManagerImpl_gvt,
 	.gcRefs = CursorManagerImpl_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "mx.managers::CursorManagerImpl",
 };
 
 CursorManagerImpl *CursorManagerImpl_new(void *param1)
@@ -176,7 +177,7 @@ void CursorManagerImpl_showCursor(CursorManagerImpl *self)
 {
 	AS3_SELF(self);
 	if (self->cursorHolder != NULL) {
-		AS3_NN(Sprite *, self->cursorHolder)->visible = true;
+		as3_shown_bool(&AS3_NN(Sprite *, self->cursorHolder)->visible, offsetof(Sprite, visible), true);
 	}
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "showCursor")) {
 		V_EventDispatcher_dispatchEvent(self, Event_new("showCursor", false, false));
@@ -187,7 +188,7 @@ void CursorManagerImpl_hideCursor(CursorManagerImpl *self)
 {
 	AS3_SELF(self);
 	if (self->cursorHolder != NULL) {
-		AS3_NN(Sprite *, self->cursorHolder)->visible = false;
+		as3_shown_bool(&AS3_NN(Sprite *, self->cursorHolder)->visible, offsetof(Sprite, visible), false);
 	}
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "hideCursor")) {
 		V_EventDispatcher_dispatchEvent(self, Event_new("hideCursor", false, false));
@@ -246,6 +247,8 @@ void CursorManagerImpl_removeCursor(CursorManagerImpl *self, int32_t param1)
 	CursorQueueItem *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc2_ = any_obj(NULL);
 	_loc3_ = NULL;
@@ -254,7 +257,10 @@ void CursorManagerImpl_removeCursor(CursorManagerImpl *self, int32_t param1)
 			return;
 		}
 	}
-	for (_l1 = any_keys(any_obj(self->cursorList)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->cursorList), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = List_get(_l1, _i1);
 		_loc3_ = AS3_ANY_TO(CursorQueueItem *, List_index_in(&CursorManagerImpl_class, self->cursorList, _loc2_), &CursorQueueItem_class);
 		if (AS3_NN(CursorQueueItem *, _loc3_)->cursorID == param1) {
@@ -364,17 +370,17 @@ void CursorManagerImpl_showCurrentCursor(CursorManagerImpl *self)
 					_loc3_ = (_t3 = (V_DisplayObject_get_mouseX(((SystemManager *)as3_cast((void *)self->systemManager, &SystemManager_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x), Point_alloc(_t3, (V_DisplayObject_get_mouseY(((SystemManager *)as3_cast((void *)self->systemManager, &SystemManager_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y)));
 					_loc3_ = V_DisplayObject_localToGlobal(((SystemManager *)as3_cast((void *)self->systemManager, &SystemManager_class)), _loc3_);
 					_loc3_ = V_DisplayObject_globalToLocal(V_DisplayObject_get_parent(self->cursorHolder), _loc3_);
-					AS3_NN(Sprite *, self->cursorHolder)->x = _loc3_->x;
-					AS3_NN(Sprite *, self->cursorHolder)->y = _loc3_->y;
+					as3_shown_num(&AS3_NN(Sprite *, self->cursorHolder)->x, offsetof(Sprite, x), _loc3_->x);
+					as3_shown_num(&AS3_NN(Sprite *, self->cursorHolder)->y, offsetof(Sprite, y), _loc3_->y);
 				} else if (as3_is(self->systemManager, &DisplayObject_class)) {
 					_loc3_ = (_t4 = (V_DisplayObject_get_mouseX(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x), Point_alloc(_t4, (V_DisplayObject_get_mouseY(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y)));
 					_loc3_ = V_DisplayObject_localToGlobal(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class)), _loc3_);
 					_loc3_ = V_DisplayObject_globalToLocal(V_DisplayObject_get_parent(self->cursorHolder), _loc3_);
-					_t5 = self->cursorHolder, AS3_NN(Sprite *, _t5)->x = (V_DisplayObject_get_mouseX(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x);
-					_t6 = self->cursorHolder, AS3_NN(Sprite *, _t6)->y = (V_DisplayObject_get_mouseY(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y);
+					_t5 = self->cursorHolder, as3_shown_num(&AS3_NN(Sprite *, _t5)->x, offsetof(Sprite, x), (V_DisplayObject_get_mouseX(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->x));
+					_t6 = self->cursorHolder, as3_shown_num(&AS3_NN(Sprite *, _t6)->y, offsetof(Sprite, y), (V_DisplayObject_get_mouseY(((DisplayObject *)as3_cast((void *)self->systemManager, &DisplayObject_class))) + AS3_NN(CursorQueueItem *, _loc1_)->y));
 				} else {
-					AS3_NN(Sprite *, self->cursorHolder)->x = AS3_NN(CursorQueueItem *, _loc1_)->x;
-					AS3_NN(Sprite *, self->cursorHolder)->y = AS3_NN(CursorQueueItem *, _loc1_)->y;
+					as3_shown_num(&AS3_NN(Sprite *, self->cursorHolder)->x, offsetof(Sprite, x), AS3_NN(CursorQueueItem *, _loc1_)->x);
+					as3_shown_num(&AS3_NN(Sprite *, self->cursorHolder)->y, offsetof(Sprite, y), AS3_NN(CursorQueueItem *, _loc1_)->y);
 				}
 				if (EventDispatcher_hasEventListener((EventDispatcher *)self, "addMouseMoveListener")) {
 					_loc4_ = Event_new("addMouseMoveListener", false, true);
@@ -541,8 +547,8 @@ void CursorManagerImpl_mouseMoveHandler(CursorManagerImpl *self, MouseEvent *par
 	_loc2_ = V_DisplayObject_globalToLocal(V_DisplayObject_get_parent(self->cursorHolder), _loc2_);
 	_loc2_->x += CursorManagerImpl_get_currentCursorXOffset(self);
 	_loc2_->y += CursorManagerImpl_get_currentCursorYOffset(self);
-	AS3_NN(Sprite *, self->cursorHolder)->x = _loc2_->x;
-	AS3_NN(Sprite *, self->cursorHolder)->y = _loc2_->y;
+	as3_shown_num(&AS3_NN(Sprite *, self->cursorHolder)->x, offsetof(Sprite, x), _loc2_->x);
+	as3_shown_num(&AS3_NN(Sprite *, self->cursorHolder)->y, offsetof(Sprite, y), _loc2_->y);
 	_loc3_ = AS3_NN(MouseEvent *, param1)->target;
 	_loc4_ = ((as3_is(any_to_inst(_loc3_), &TextField_class) && as3_streq(any_to_str(dyn_get_site(&_dx12, &CursorManagerImpl_class, _loc3_, "type")), TextFieldType_INPUT)) || (as3_is_ISystemCursorClient(any_to_inst(_loc3_)) && V_ISystemCursorClient_get_showSystemCursor((_t1 = ((void *)any_to_obj(_loc3_)), _t1 == NULL || as3_is_ISystemCursorClient(_t1) ? (ISystemCursorClient *)_t1 : (ISystemCursorClient *)as3_cast_fail(any_obj(_t1), "ISystemCursorClient")))));
 	if (!self->overTextField && _loc4_) {
@@ -556,12 +562,12 @@ void CursorManagerImpl_mouseMoveHandler(CursorManagerImpl *self, MouseEvent *par
 	}
 	if (self->showSystemCursor) {
 		self->showSystemCursor = false;
-		AS3_NN(Sprite *, self->cursorHolder)->visible = false;
+		as3_shown_bool(&AS3_NN(Sprite *, self->cursorHolder)->visible, offsetof(Sprite, visible), false);
 		Mouse_show();
 	}
 	if (self->showCustomCursor) {
 		self->showCustomCursor = false;
-		AS3_NN(Sprite *, self->cursorHolder)->visible = true;
+		as3_shown_bool(&AS3_NN(Sprite *, self->cursorHolder)->visible, offsetof(Sprite, visible), true);
 		Mouse_hide();
 		if (EventDispatcher_hasEventListener((EventDispatcher *)self, "showCustomCursor")) {
 			V_EventDispatcher_dispatchEvent(self, Event_new("showCustomCursor", false, false));

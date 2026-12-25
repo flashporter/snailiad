@@ -6,6 +6,7 @@ const char *Request_GET_PARENT_FLEX_MODULE_FACTORY_REQUEST = "getParentFlexModul
 
 static const GameVT Request_gvt = {
 	.Event_clone = (void *)Request_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef Request_gcRefs[] = {
 	{(uint16_t)offsetof(Request, type), 0},
@@ -18,6 +19,7 @@ const As3Class Request_class = {
 	.gvt = &Request_gvt,
 	.gcRefs = Request_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.events::Request",
 };
 
 Request *Request_new(const char *param1, bool param2, bool param3, Any param4)

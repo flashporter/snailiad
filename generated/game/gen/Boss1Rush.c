@@ -154,12 +154,12 @@ void Boss1Rush_ctor(Boss1Rush *self, int32_t param1, int32_t param2)
 	self->_radiusMultTarget = 1;
 	self->_radiusMultCur = 1;
 	self->_attackMode = 0;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal0", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "shoot0", LIST(any_num(1)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal1", LIST(any_num(2)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "shoot1", LIST(any_num(3)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal2", LIST(any_num(4)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "shoot2", LIST(any_num(5)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal0", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "shoot0", LIST_NUMS(1), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal1", LIST_NUMS(2), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "shoot1", LIST_NUMS(3), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal2", LIST_NUMS(4), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "shoot2", LIST_NUMS(5), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal0", false);
 	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss1Rush *, _t1), AS3_NN(Boss1Rush *, _t1)->_hand, List_new());
 	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss1Rush *, _t2), AS3_NN(Boss1Rush *, _t2)->_handThetaCur, List_new());
@@ -181,9 +181,14 @@ void Boss1Rush_destroy(Boss1Rush *self)
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
-	for (_l1 = any_keys(any_obj(self->_hand)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->_hand), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&Boss1Rush_class, any_obj(self->_hand), any_str(_loc1_), any_obj(NULL));
 	}
@@ -263,9 +268,9 @@ void Boss1Rush_update(Boss1Rush *self)
 	self->_radiusMultCur = ((self->_radiusMultCur * 0.9) + (self->_radiusMultTarget * 0.1));
 	_loc5_ = 0;
 	while (_loc5_ < self->HAND_NUM) {
-		_t11 = self->_handThetaCur, _t12 = _loc5_, _t14 = any_add(List_get(self->_handThetaCur, _loc5_), any_num(((_t13 = (any_to_num(List_get(self->_handThetaSpeed, _loc5_)) * FlxG_elapsed), (_t13 * ((1 + sin(((Number)(_loc1_ * 5) / 4)))))) * 1.2))), List_set(_t11, _t12, _t14);
-		_t15 = List_get(self->_hand, _loc5_), dyn_set_site(&_dx1, &Boss1Rush_class, _t15, "x", any_num((_t16 = ((self->x - 12) + 24), (_t16 - (sin(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
-		_t17 = List_get(self->_hand, _loc5_), dyn_set_site(&_dx2, &Boss1Rush_class, _t17, "y", any_num((_t18 = ((self->y - 12) + 24), (_t18 + (cos(any_to_num(List_get(self->_handThetaCur, _loc5_))) * self->_handRadius)))));
+		_t11 = self->_handThetaCur, _t12 = _loc5_, _t14 = any_add(List_get(self->_handThetaCur, _loc5_), any_num(((_t13 = (List_getNum(self->_handThetaSpeed, _loc5_) * FlxG_elapsed), (_t13 * ((1 + sin(((Number)(_loc1_ * 5) / 4)))))) * 1.2))), List_set(_t11, _t12, _t14);
+		_t15 = List_get(self->_hand, _loc5_), dyn_set_site(&_dx1, &Boss1Rush_class, _t15, "x", any_num((_t16 = ((self->x - 12) + 24), (_t16 - (sin(List_getNum(self->_handThetaCur, _loc5_)) * self->_handRadius)))));
+		_t17 = List_get(self->_hand, _loc5_), dyn_set_site(&_dx2, &Boss1Rush_class, _t17, "y", any_num((_t18 = ((self->y - 12) + 24), (_t18 + (cos(List_getNum(self->_handThetaCur, _loc5_)) * self->_handRadius)))));
 		if (self->_radiusMultTarget == 0) {
 			dyn_set_site(&_dx3, &Boss1Rush_class, List_get(self->_hand, _loc5_), "solid", any_bool(false));
 		} else {

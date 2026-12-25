@@ -49,8 +49,8 @@ static const GameVT EffectManager_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -66,6 +66,7 @@ const As3Class EffectManager_class = {
 	.gvt = &EffectManager_gvt,
 	.gcRefs = EffectManager_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.effects::EffectManager",
 };
 
 EffectManager *EffectManager_new(void)
@@ -97,10 +98,15 @@ Effect *EffectManager_get_lastEffectCreated(void)
 	Any _loc3_ = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc1_ = ANY_UNDEF;
 	_loc2_ = 0;
 	_loc3_ = any_obj(EffectManager_weakKeys);
-	for (_l1 = any_keys(_loc3_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = _loc3_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = List_get(_l1, _i1);
 		return AS3_ANY_TO(Effect *, _loc1_, &Effect_class);
 	}
@@ -193,7 +199,7 @@ Effect *EffectManager_createEffectForType(Any volatile param1, const char *volat
 				if (!(any_to_bool(doc))) {
 					doc = FlexGlobals_topLevelApplication;
 				}
-				effectObj = AS3_ANY_TO(Effect *, dyn_index_in(&EffectManager_class, doc, value), &Effect_class);
+				effectObj = ((Effect *)any_cast(dyn_index_in(&EffectManager_class, doc, value), &Effect_class));
 			} else if (as3_is(any_to_inst(value), &Effect_class)) {
 				effectObj = ((Effect *)any_cast(value, &Effect_class));
 			}
@@ -650,10 +656,15 @@ bool EffectManager_effectsInEffect(void)
 	Any _loc3_ = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc1_ = ANY_UNDEF;
 	_loc2_ = 0;
 	_loc3_ = any_obj(EffectManager_effects);
-	for (_l1 = any_keys(_loc3_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = _loc3_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = List_get(_l1, _i1);
 		return true;
 	}

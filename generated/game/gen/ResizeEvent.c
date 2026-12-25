@@ -6,6 +6,7 @@ const char *ResizeEvent_RESIZE = "resize";
 
 static const GameVT ResizeEvent_gvt = {
 	.Event_clone = (void *)ResizeEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef ResizeEvent_gcRefs[] = {
 	{(uint16_t)offsetof(ResizeEvent, type), 0},
@@ -17,6 +18,7 @@ const As3Class ResizeEvent_class = {
 	.gvt = &ResizeEvent_gvt,
 	.gcRefs = ResizeEvent_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.events::ResizeEvent",
 };
 
 ResizeEvent *ResizeEvent_new(const char *param1, bool param2, bool param3, Number param4, Number param5)

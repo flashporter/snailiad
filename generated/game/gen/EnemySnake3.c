@@ -134,8 +134,8 @@ void EnemySnake3_ctor(EnemySnake3 *self, int32_t param1, int32_t param2)
 	self->thetaOffsetIndex = AS3_INT(as3_mod(self->thetaOffsetIndex, List_length(AS3_NN(As3List *, EnemySnake3_THETA_OFFSET))));
 	_t2 = self, AS3_NN(EnemySnake3 *, _t2)->moveTimeoutIndex = AS3_INT((((Number)self->x / 16) + ((Number)self->y / 4)));
 	self->moveTimeoutIndex = AS3_INT(as3_mod(self->moveTimeoutIndex, List_length(AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT))));
-	self->moveTimeout = ((Number)(any_to_num(List_get(EnemySnake3_MOVE_TIMEOUT, self->moveTimeoutIndex))) / 4);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
+	self->moveTimeout = ((Number)(List_getNum(EnemySnake3_MOVE_TIMEOUT, self->moveTimeoutIndex)) / 4);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 10, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	AS3_NN(FlxPoint *, self->drag)->x = (self->X_SPEED * 0.7);
 	AS3_NN(FlxPoint *, self->drag)->y = (self->Y_SPEED * 0.6);
@@ -187,7 +187,7 @@ void EnemySnake3_update(EnemySnake3 *self)
 			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(_loc1_) * self->Y_SPEED);
 			++self->moveTimeout;
 			self->moveTimeout = as3_mod(self->moveTimeout, List_length(AS3_NN(As3List *, EnemySnake3_MOVE_TIMEOUT)));
-			self->moveTimeout = any_to_num(List_get(EnemySnake3_MOVE_TIMEOUT, self->moveTimeoutIndex));
+			self->moveTimeout = List_getNum(EnemySnake3_MOVE_TIMEOUT, self->moveTimeoutIndex);
 			self->shotTimeout -= FlxG_elapsed;
 			if (self->shotTimeout <= 0) {
 				self->shotTimeout = EnemySnake3_SHOT_TIMEOUT;
@@ -230,7 +230,7 @@ void EnemySnake3_static_init(void)
 		return;
 	EnemySnake3_inited = true;
 	Enemy_static_init();
-	EnemySnake3_THETA_OFFSET = LIST(any_num(0), any_num(Math_PI), any_num(0), any_num(((Number)Math_PI / 2)), any_num(0), any_num(0), any_num(((Number)(-Math_PI) / 2)), any_num(0), any_num(0), any_num(((Number)(-Math_PI) / 4)), any_num(((Number)Math_PI / 4)), any_num(0));
+	EnemySnake3_THETA_OFFSET = LIST_NUMS(0, Math_PI, 0, ((Number)Math_PI / 2), 0, 0, ((Number)(-Math_PI) / 2), 0, 0, ((Number)(-Math_PI) / 4), ((Number)Math_PI / 4), 0);
 	EnemySnake3_MOVE_TIMEOUT = List_ofNums(_table18, 36);
 }
 

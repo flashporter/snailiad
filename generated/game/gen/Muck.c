@@ -106,7 +106,7 @@ void Muck_ctor(Muck *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Muck_)), true, true, AS3_UINT(Muck_IMG_WIDTH), AS3_UINT(Muck_IMG_HEIGHT), false);
 	self->width = Muck_IMG_WIDTH;
 	self->height = Muck_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "anim", LIST(any_num(as3_mod(((0 + ((Number)param1 / 16))), 16)), any_num(as3_mod(((2 + ((Number)param1 / 16))), 16)), any_num(as3_mod(((4 + ((Number)param1 / 16))), 16)), any_num(as3_mod(((6 + ((Number)param1 / 16))), 16)), any_num(as3_mod(((8 + ((Number)param1 / 16))), 16)), any_num(as3_mod(((10 + ((Number)param1 / 16))), 16)), any_num(as3_mod(((12 + ((Number)param1 / 16))), 16)), any_num(as3_mod(((14 + ((Number)param1 / 16))), 16))), 4, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "anim", LIST_NUMS(as3_mod(((0 + ((Number)param1 / 16))), 16), as3_mod(((2 + ((Number)param1 / 16))), 16), as3_mod(((4 + ((Number)param1 / 16))), 16), as3_mod(((6 + ((Number)param1 / 16))), 16), as3_mod(((8 + ((Number)param1 / 16))), 16), as3_mod(((10 + ((Number)param1 / 16))), 16), as3_mod(((12 + ((Number)param1 / 16))), 16), as3_mod(((14 + ((Number)param1 / 16))), 16)), 4, true);
 	FlxSprite_play((FlxSprite *)self, "anim", false);
 	self->_collidedThisFrame = false;
 	self->active = true;

@@ -6,6 +6,7 @@ const char *PropertyChangeEvent_PROPERTY_CHANGE = "propertyChange";
 
 static const GameVT PropertyChangeEvent_gvt = {
 	.Event_clone = (void *)PropertyChangeEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef PropertyChangeEvent_gcRefs[] = {
 	{(uint16_t)offsetof(PropertyChangeEvent, type), 0},
@@ -22,6 +23,7 @@ const As3Class PropertyChangeEvent_class = {
 	.gvt = &PropertyChangeEvent_gvt,
 	.gcRefs = PropertyChangeEvent_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "mx.events::PropertyChangeEvent",
 };
 
 PropertyChangeEvent *PropertyChangeEvent_new(const char *param1, bool param2, bool param3, const char *param4, Any param5, Any param6, Any param7, Any param8)

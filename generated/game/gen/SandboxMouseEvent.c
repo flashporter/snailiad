@@ -19,6 +19,7 @@ const char *SandboxMouseEvent_MOUSE_WHEEL_SOMEWHERE = "mouseWheelSomewhere";
 
 static const GameVT SandboxMouseEvent_gvt = {
 	.Event_clone = (void *)SandboxMouseEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef SandboxMouseEvent_gcRefs[] = {
 	{(uint16_t)offsetof(SandboxMouseEvent, type), 0},
@@ -30,6 +31,7 @@ const As3Class SandboxMouseEvent_class = {
 	.gvt = &SandboxMouseEvent_gvt,
 	.gcRefs = SandboxMouseEvent_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.events::SandboxMouseEvent",
 };
 
 SandboxMouseEvent *SandboxMouseEvent_new(const char *param1, bool param2, bool param3, bool param4, bool param5, bool param6, bool param7)

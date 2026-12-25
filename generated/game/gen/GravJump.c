@@ -128,7 +128,7 @@ void GravJump_ctor(GravJump *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ItemGravJump_)), true, true, AS3_UINT(GravJump_IMG_WIDTH), AS3_UINT(GravJump_IMG_HEIGHT), false);
 	self->width = GravJump_IMG_WIDTH;
 	self->height = GravJump_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 22, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 22, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

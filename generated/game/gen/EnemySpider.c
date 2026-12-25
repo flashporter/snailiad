@@ -128,8 +128,8 @@ void EnemySpider_ctor(EnemySpider *self, int32_t param1, int32_t param2)
 		EnemySpider_globalMoveIndex = 0;
 	}
 	self->moveIndex = AS3_INT(EnemySpider_globalMoveIndex);
-	self->moveTimeout = (any_to_num(List_get(EnemySpider_WAIT_TABLE, self->moveIndex)) * EnemySpider_MOVE_TIMEOUT);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 6, true);
+	self->moveTimeout = (List_getNum(EnemySpider_WAIT_TABLE, self->moveIndex) * EnemySpider_MOVE_TIMEOUT);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 6, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 
@@ -154,7 +154,7 @@ void EnemySpider_update(EnemySpider *self)
 		if (self->moveTimeout < 0) {
 			++self->moveIndex;
 			self->moveIndex = AS3_INT(as3_mod(self->moveIndex, List_length(AS3_NN(As3List *, EnemySpider_WAIT_TABLE))));
-			self->moveTimeout = (any_to_num(List_get(EnemySpider_WAIT_TABLE, self->moveIndex)) * EnemySpider_MOVE_TIMEOUT);
+			self->moveTimeout = (List_getNum(EnemySpider_WAIT_TABLE, self->moveIndex) * EnemySpider_MOVE_TIMEOUT);
 			_loc1_ = Math_atan2((AS3_NN(Player *, PlayState_player)->y - self->y), (AS3_NN(Player *, PlayState_player)->x - self->x));
 			_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (cos(_loc1_) * EnemySpider_SPEED);
 			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->y = (sin(_loc1_) * EnemySpider_SPEED);

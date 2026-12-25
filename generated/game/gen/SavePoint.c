@@ -108,8 +108,8 @@ void SavePoint_ctor(SavePoint *self, int32_t param1, int32_t param2)
 	self->width = SavePoint_IMG_WIDTH;
 	self->height = SavePoint_IMG_HEIGHT;
 	self->_haveSavedYet = false;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 3, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "saved", LIST(any_num(4), any_num(5), any_num(6), any_num(7)), 3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "saved", LIST_NUMS(4, 5, 6, 7), 3, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
 }

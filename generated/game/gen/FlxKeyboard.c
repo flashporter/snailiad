@@ -10,6 +10,7 @@ const As3Class FlxKeyboard_class = {
 	"FlxKeyboard", &FlxInput_class, (void *(*)(void))FlxKeyboard_new,
 	.gcRefs = FlxKeyboard_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "org.flixel.data::FlxKeyboard",
 };
 
 FlxKeyboard *FlxKeyboard_new(void)

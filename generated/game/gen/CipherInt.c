@@ -486,23 +486,23 @@ void CipherInt_set_value(CipherInt *self, int32_t param1)
 	AS3_SELF(self);
 	self->_localCipherIndex += 67;
 	self->_localCipherIndex = AS3_INT(as3_mod(self->_localCipherIndex, List_length(AS3_NN(As3List *, CipherInt_NOISE))));
-	self->_value = (param1 ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localCipherIndex))));
+	self->_value = (param1 ^ AS3_INT(List_getNum(CipherInt_NOISE, self->_localCipherIndex)));
 	self->_localHashIndex += 113;
 	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, List_length(AS3_NN(As3List *, CipherInt_NOISE))));
-	self->_hash = (self->_value ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localHashIndex))));
+	self->_hash = (self->_value ^ AS3_INT(List_getNum(CipherInt_NOISE, self->_localHashIndex)));
 }
 
 int32_t CipherInt_get_value(CipherInt *self)
 {
 	AS3_SELF(self);
-	if (((self->_value ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localHashIndex))))) != self->_hash) {
-		FlxG_log(any_str(AS3_CAT("value was ", as3_num_str(CipherInt_get_value(self)), ", hashed value was ", as3_num_str(((self->_hash ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localHashIndex)))))))));
+	if (((self->_value ^ AS3_INT(List_getNum(CipherInt_NOISE, self->_localHashIndex)))) != self->_hash) {
+		FlxG_log(any_str(AS3_CAT("value was ", as3_num_str(CipherInt_get_value(self)), ", hashed value was ", as3_num_str(((self->_hash ^ AS3_INT(List_getNum(CipherInt_NOISE, self->_localHashIndex))))))));
 		FlxG_cheated = true;
 		if (CipherInt_dieOnCheating) {
 			return 0;
 		}
 	}
-	return (self->_value ^ AS3_INT(any_to_num(List_get(CipherInt_NOISE, self->_localCipherIndex))));
+	return (self->_value ^ AS3_INT(List_getNum(CipherInt_NOISE, self->_localCipherIndex)));
 	return 0;
 }
 

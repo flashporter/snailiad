@@ -11,6 +11,7 @@ const As3Class EmbeddedFont_class = {
 	"EmbeddedFont", NULL, NULL,
 	.gcRefs = EmbeddedFont_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.core::EmbeddedFont",
 };
 
 EmbeddedFont *EmbeddedFont_new(const char *param1, bool param2, bool param3)

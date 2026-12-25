@@ -125,9 +125,9 @@ void Boss3Spawn_ctor(Boss3Spawn *self, int32_t param1, int32_t param2, int32_t p
 	} else {
 		self->_lastMode = Boss3Spawn_MODE_LEFT;
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "start0", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "start1", LIST(any_num(4), any_num(5), any_num(6), any_num(7)), 20, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "stay1", LIST(any_num(7)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "start0", LIST_NUMS(0, 1, 2, 3), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "start1", LIST_NUMS(4, 5, 6, 7), 20, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "stay1", LIST_NUMS(7), 0, true);
 	FlxSprite_play((FlxSprite *)self, AS3_CAT("start", as3_num_toString(self->_attackMode, 10)), false);
 }
 

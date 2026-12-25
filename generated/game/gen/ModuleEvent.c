@@ -10,6 +10,7 @@ const char *ModuleEvent_UNLOAD = "unload";
 
 static const GameVT ModuleEvent_gvt = {
 	.Event_clone = (void *)ModuleEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef ModuleEvent_gcRefs[] = {
 	{(uint16_t)offsetof(ModuleEvent, type), 0},
@@ -23,6 +24,7 @@ const As3Class ModuleEvent_class = {
 	.gvt = &ModuleEvent_gvt,
 	.gcRefs = ModuleEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "mx.events::ModuleEvent",
 };
 
 ModuleEvent *ModuleEvent_new(const char *param1, bool param2, bool param3, uint32_t param4, uint32_t param5, const char *param6, void *param7)

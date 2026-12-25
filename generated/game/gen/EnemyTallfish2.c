@@ -119,8 +119,8 @@ void EnemyTallfish2_ctor(EnemyTallfish2 *self, int32_t param1, int32_t param2)
 	param2 -= EnemyTallfish2_IMG_OFS_Y;
 	self->originY = param2;
 	self->moveTimeout = ((Number)EnemyTallfish2_MOVE_TIMEOUT / 8);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "swim", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(3), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(3), any_num(3), any_num(0)), 10, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "swim", LIST_NUMS(0, 1, 2, 3, 3, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0), 10, false);
 	FlxSprite_play((FlxSprite *)self, "swim", false);
 	AS3_NN(FlxPoint *, self->drag)->x = (EnemyTallfish2_SPEED * 0.6);
 }

@@ -48,6 +48,7 @@ const As3Class FlxPause_class = {
 	.gvt = &FlxPause_gvt,
 	.gcRefs = FlxPause_gcRefs,
 	.gcRefCount = 20,
+	.qualified = "org.flixel.data::FlxPause",
 };
 
 FlxPause *FlxPause_new(void)

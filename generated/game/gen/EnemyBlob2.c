@@ -113,12 +113,12 @@ void EnemyBlob2_ctor(EnemyBlob2 *self, int32_t param1, int32_t param2)
 	param2 -= EnemyBlob2_IMG_OFS_Y;
 	self->hopNum = AS3_INT(as3_mod(param1, List_length(AS3_NN(As3List *, EnemyBlob2_HOP_TIMEOUTS))));
 	if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_hardMode) {
-		self->hopTimeout = ((Number)(any_to_num(List_get(EnemyBlob2_HOP_TIMEOUTS, self->hopNum))) / 2);
+		self->hopTimeout = ((Number)(List_getNum(EnemyBlob2_HOP_TIMEOUTS, self->hopNum)) / 2);
 	} else {
-		self->hopTimeout = any_to_num(List_get(EnemyBlob2_HOP_TIMEOUTS, self->hopNum));
+		self->hopTimeout = List_getNum(EnemyBlob2_HOP_TIMEOUTS, self->hopNum);
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(4)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "quiver", LIST(any_num(5), any_num(6), any_num(7), any_num(4), any_num(5), any_num(6), any_num(7), any_num(4), any_num(5), any_num(5), any_num(6), any_num(6), any_num(7), any_num(7), any_num(4), any_num(4), any_num(5), any_num(5), any_num(6), any_num(6), any_num(7), any_num(7), any_num(4)), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(4), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "quiver", LIST_NUMS(5, 6, 7, 4, 5, 6, 7, 4, 5, 5, 6, 6, 7, 7, 4, 4, 5, 5, 6, 6, 7, 7, 4), 12, false);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	AS3_NN(FlxPoint *, self->acceleration)->y = 1200;
 }
@@ -140,17 +140,17 @@ void EnemyBlob2_update(EnemyBlob2 *self)
 		if (self->hopTimeout < 0) {
 			if (self->x > AS3_NN(Player *, PlayState_player)->x) {
 				AS3_NN(FlxPoint *, self->velocity)->x = (-100);
-				AS3_NN(FlxPoint *, self->velocity)->y = ((-240) * any_to_num(List_get(EnemyBlob2_HOP_HEIGHT, self->hopNum)));
+				AS3_NN(FlxPoint *, self->velocity)->y = ((-240) * List_getNum(EnemyBlob2_HOP_HEIGHT, self->hopNum));
 			} else {
 				AS3_NN(FlxPoint *, self->velocity)->x = 100;
-				AS3_NN(FlxPoint *, self->velocity)->y = ((-240) * any_to_num(List_get(EnemyBlob2_HOP_HEIGHT, self->hopNum)));
+				AS3_NN(FlxPoint *, self->velocity)->y = ((-240) * List_getNum(EnemyBlob2_HOP_HEIGHT, self->hopNum));
 			}
 			++self->hopNum;
 			self->hopNum = AS3_INT(as3_mod(self->hopNum, List_length(AS3_NN(As3List *, EnemyBlob2_HOP_TIMEOUTS))));
 			if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_hardMode) {
-				self->hopTimeout = ((Number)(any_to_num(List_get(EnemyBlob2_HOP_TIMEOUTS, self->hopNum))) / 2);
+				self->hopTimeout = ((Number)(List_getNum(EnemyBlob2_HOP_TIMEOUTS, self->hopNum)) / 2);
 			} else {
-				self->hopTimeout = any_to_num(List_get(EnemyBlob2_HOP_TIMEOUTS, self->hopNum));
+				self->hopTimeout = List_getNum(EnemyBlob2_HOP_TIMEOUTS, self->hopNum);
 			}
 		}
 	}
@@ -197,6 +197,6 @@ void EnemyBlob2_static_init(void)
 		return;
 	EnemyBlob2_inited = true;
 	Enemy_static_init();
-	EnemyBlob2_HOP_TIMEOUTS = LIST(any_num(2.4), any_num(3.5), any_num(2.2), any_num(1.6), any_num(3.9), any_num(3.5), any_num(2.9), any_num(3.1), any_num(1.8));
-	EnemyBlob2_HOP_HEIGHT = LIST(any_num(1), any_num(1), any_num(1), any_num(1.2), any_num(2), any_num(1), any_num(1.2), any_num(1), any_num(2));
+	EnemyBlob2_HOP_TIMEOUTS = LIST_NUMS(2.4, 3.5, 2.2, 1.6, 3.9, 3.5, 2.9, 3.1, 1.8);
+	EnemyBlob2_HOP_HEIGHT = LIST_NUMS(1, 1, 1, 1.2, 2, 1, 1.2, 1, 2);
 }

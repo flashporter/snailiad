@@ -101,7 +101,7 @@ void ExplosionHuge_ctor(ExplosionHuge *self)
 	self->height = ExplosionHuge_IMG_HEIGHT;
 	self->x -= ((Number)ExplosionHuge_IMG_WIDTH / 2);
 	self->y -= ((Number)ExplosionHuge_IMG_HEIGHT / 2);
-	FlxSprite_addAnimation((FlxSprite *)self, "boom", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 30, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "boom", LIST_NUMS(0, 1, 2, 3, 4), 30, false);
 }
 
 void ExplosionHuge_boom(ExplosionHuge *self, int32_t param1, int32_t param2)

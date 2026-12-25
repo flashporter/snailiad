@@ -16,6 +16,7 @@ const As3Class UIDUtil_class = {
 	"UIDUtil", NULL, (void *(*)(void))UIDUtil_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::UIDUtil",
 };
 
 UIDUtil *UIDUtil_new(void)
@@ -85,7 +86,7 @@ const char *UIDUtil_createUID(void)
 		_loc3_++;
 	}
 	_t13 = _loc1_, _t14 = _loc7_ = _loc2_++, List_setN(_t13, _t14, any_num(45));
-	_loc5_ = Date_getTime((Date *)(Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0)));
+	_loc5_ = Date_getTime((Date *)(Date_new(ANY_UNDEF, ANY_UNDEF, 1, 0, 0, 0, 0)));
 	_loc6_ = as3_str_substr(AS3_NN(const char *, (AS3_CAT("0000000", as3_str_toUpperCase(AS3_NN(const char *, as3_num_toString(_loc5_, 16)))))), (-8), 0x7fffffff);
 	_loc3_ = 0;
 	while (_loc3_ < 8) {
@@ -244,7 +245,7 @@ const char *UIDUtil_getUID(Any volatile param1)
 					item = dyn_index_in(&UIDUtil_class, item, any_num(0));
 				}
 				if (as3_is(any_to_inst(item), &As3Xml_class)) {
-					xitem = any_to_xml(item);
+					xitem = Xml_convert(item);
 					nodeKind = Xml_nodeKind(xitem);
 					if (as3_streq(nodeKind, "text") || as3_streq(nodeKind, "attribute")) {
 						{ const char *_ret = Xml_toString(xitem);
@@ -283,7 +284,7 @@ const char *UIDUtil_getUID(Any volatile param1)
 								as3_try_leave();
 							}
 							else if (as3_is(any_to_inst(_try8.error), &Error_class)) {
-								Error *e = AS3_ANY_TO(Error *, _try8.error, &Error_class);
+								Error *e = ((Error *)any_cast(_try8.error, &Error_class));
 								(void)e;
 								Dict_set(UIDUtil_uidDictionary, item, any_str(result));
 							}
@@ -349,6 +350,6 @@ void UIDUtil_static_init(void)
 	if (UIDUtil_inited)
 		return;
 	UIDUtil_inited = true;
-	UIDUtil_ALPHA_CHAR_CODES = LIST(any_num(48), any_num(49), any_num(50), any_num(51), any_num(52), any_num(53), any_num(54), any_num(55), any_num(56), any_num(57), any_num(65), any_num(66), any_num(67), any_num(68), any_num(69), any_num(70));
+	UIDUtil_ALPHA_CHAR_CODES = LIST_NUMS(48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70);
 	UIDUtil_uidDictionary = Dict_newWeak(true);
 }

@@ -26,6 +26,7 @@ const As3Class SystemChildrenList_class = {
 	.gvt = &SystemChildrenList_gvt,
 	.gcRefs = SystemChildrenList_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.managers::SystemChildrenList",
 };
 
 SystemChildrenList *SystemChildrenList_new(SystemManager *param1, QName *param2, QName *param3)

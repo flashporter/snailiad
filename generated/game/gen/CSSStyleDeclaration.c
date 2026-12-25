@@ -30,8 +30,8 @@ static const GameVT CSSStyleDeclaration_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -63,6 +63,7 @@ const As3Class CSSStyleDeclaration_class = {
 	.gvt = &CSSStyleDeclaration_gvt,
 	.gcRefs = CSSStyleDeclaration_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "mx.styles::CSSStyleDeclaration",
 };
 
 CSSStyleDeclaration *CSSStyleDeclaration_new(Any param1, void *param2, bool param3)
@@ -225,7 +226,7 @@ bool CSSStyleDeclaration_isAdvanced(CSSStyleDeclaration *self)
 			if (!as3_streq(CSSStyleDeclaration_get_subject(self), "*") && !as3_streq(CSSStyleDeclaration_get_subject(self), "global")) {
 				return true;
 			}
-			for (_l1 = CSSSelector_get_conditions(CSSStyleDeclaration_get_selector(self)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			for (_l1 = list_values(CSSSelector_get_conditions(CSSStyleDeclaration_get_selector(self))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				if (!list_has_item(_l1, _i1))
 					continue;
 				_loc1_ = AS3_ITEM_TO(CSSCondition *, List_get(_l1, _i1), List_getObj(_l1, _i1), &CSSCondition_class);
@@ -458,8 +459,12 @@ Any CSSStyleDeclaration_addStyleToProtoChain(CSSStyleDeclaration *self, Any para
 	Any originalChain = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	AS3_SELF(self);
 	CSSStyleDeclaration_addStyleToProtoChain_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
@@ -503,7 +508,10 @@ Any CSSStyleDeclaration_addStyleToProtoChain(CSSStyleDeclaration *self, Any para
 			chain = as3_new_value(emptyObjectFactory, 0, NULL);
 			nodeAddedToChain = true;
 		}
-		for (_l1 = any_keys(V_CSSStyleDeclaration_get_overrides(self)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = V_CSSStyleDeclaration_get_overrides(self), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			p = any_coerce_str(List_get(_l1, _i1));
 			if (any_strict_eq(dyn_index_in(&CSSStyleDeclaration_class, V_CSSStyleDeclaration_get_overrides(self), any_str(p)), ANY_UNDEF)) {
 				dyn_delete(chain, any_str(p));
@@ -518,7 +526,10 @@ Any CSSStyleDeclaration_addStyleToProtoChain(CSSStyleDeclaration *self, Any para
 			filterObjectFactory = any_fn4(_env, (void *)CSSStyleDeclaration_fn2, CSSStyleDeclaration_fn2_thunk, 0);
 			dyn_set_site(&_dx10, &CSSStyleDeclaration_class, filterObjectFactory, "prototype", originalChain);
 			filteredChain = as3_new_value(filterObjectFactory, 0, NULL);
-			for (_l2 = any_keys(chain), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			for (_o2 = chain, _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+				if (any_key_gone(_o2, _l2, _i2, _d2)) {
+					continue;
+				}
 				i = any_coerce_str(List_get(_l2, _i2));
 				if (!any_is_null(dyn_index_in(&CSSStyleDeclaration_class, filterMap, any_str(i)))) {
 					dyn_index_set_in(&CSSStyleDeclaration_class, filteredChain, dyn_index_in(&CSSStyleDeclaration_class, filterMap, any_str(i)), dyn_index_in(&CSSStyleDeclaration_class, chain, any_str(i)));
@@ -550,13 +561,18 @@ void CSSStyleDeclaration_clearStyleAttr(CSSStyleDeclaration *self, const char *p
 	Any _loc2_ = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc2_ = ANY_UNDEF;
 	if (!(any_to_bool(V_CSSStyleDeclaration_get_overrides(self)))) {
 		V_CSSStyleDeclaration_set_overrides(self, any_obj(Dict_new()));
 	}
 	dyn_index_set_in(&CSSStyleDeclaration_class, V_CSSStyleDeclaration_get_overrides(self), any_str(param1), ANY_UNDEF);
-	for (_l1 = any_keys(any_obj(self->clones)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->clones), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = List_get(_l1, _i1);
 		dyn_delete(_loc2_, any_str(param1));
 	}
@@ -568,10 +584,15 @@ void CSSStyleDeclaration_updateClones(CSSStyleDeclaration *self, const char *par
 	Any _loc4_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = ANY_UNDEF;
 	_loc4_ = any_obj(NULL);
-	for (_l1 = any_keys(any_obj(self->clones)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->clones), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = List_get(_l1, _i1);
 		_loc4_ = dyn_index_in(&CSSStyleDeclaration_class, _loc3_, any_str(CSSStyleDeclaration_FILTERMAP_PROP));
 		if (any_to_bool(_loc4_)) {

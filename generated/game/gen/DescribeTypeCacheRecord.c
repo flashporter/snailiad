@@ -22,6 +22,7 @@ const As3Class DescribeTypeCacheRecord_class = {
 	.gvt = &DescribeTypeCacheRecord_gvt,
 	.gcRefs = DescribeTypeCacheRecord_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.utils::DescribeTypeCacheRecord",
 };
 
 DescribeTypeCacheRecord *DescribeTypeCacheRecord_new(void)

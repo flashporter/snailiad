@@ -95,7 +95,6 @@ static As3DynSite _dx91; /* a dynamic access's site */
 
 static const char *UIComponent__IFlexDisplayObject_get_name(void *self);
 static void UIComponent__IFlexDisplayObject_set_name(void *self, const char *v);
-static bool UIComponent__IFlexDisplayObject_get_cacheAsBitmap(void *self);
 static Any UIComponent__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void UIComponent__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *UIComponent__IFlexDisplayObject_get_scrollRect(void *self);
@@ -125,15 +124,23 @@ QName *UIComponent_fakeMouseY;
 
 static const GameVT UIComponent_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_get_alpha = (void *)UIComponent_get_alpha,
+	.DisplayObject_set_alpha = (void *)UIComponent_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)UIComponent_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)UIComponent_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)UIComponent_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)UIComponent_get_filters,
+	.DisplayObject_set_filters = (void *)UIComponent_set_filters,
 	.DisplayObject_get_parent = (void *)UIComponent_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -142,20 +149,27 @@ static const GameVT UIComponent_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)UIComponent_get_width,
 	.DisplayObject_set_width = (void *)UIComponent_set_width,
 	.DisplayObject_get_height = (void *)UIComponent_get_height,
 	.DisplayObject_set_height = (void *)UIComponent_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)UIComponent_get_transform,
 	.DisplayObject_set_transform = (void *)UIComponent_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)UIComponent_addChild,
@@ -169,9 +183,10 @@ static const GameVT UIComponent_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
 	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
 	.Sprite_stopDrag = (void *)UIComponent_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
@@ -260,7 +275,7 @@ static const GameVT UIComponent_gvt = {
 	.IFlexDisplayObject_set_width = (void *)UIComponent_set_width,
 	.IFlexDisplayObject_get_height = (void *)UIComponent_get_height,
 	.IFlexDisplayObject_set_height = (void *)UIComponent_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)UIComponent__IFlexDisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
 	.IFlexDisplayObject_set_cacheAsBitmap = (void *)UIComponent_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)UIComponent__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)UIComponent__IFlexDisplayObject_set_opaqueBackground,
@@ -280,7 +295,7 @@ static const GameVT UIComponent_gvt = {
 	.IFlexDisplayObject_getRect = (void *)DisplayObject_getRect,
 	.IFlexDisplayObject_get_loaderInfo = (void *)DisplayObject_get_loaderInfo,
 	.IFlexDisplayObject_hitTestObject = (void *)DisplayObject_hitTestObject,
-	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.IFlexDisplayObject_get_accessibilityProperties = (void *)UIComponent__IFlexDisplayObject_get_accessibilityProperties,
 	.IFlexDisplayObject_set_accessibilityProperties = (void *)UIComponent__IFlexDisplayObject_set_accessibilityProperties,
 	.IFlexDisplayObject_get_measuredHeight = (void *)UIComponent_get_measuredHeight,
@@ -415,13 +430,10 @@ static const GameVT UIComponent_gvt = {
 	.IVisualElement_set_postLayoutTransformOffsets = (void *)UIComponent_set_postLayoutTransformOffsets,
 	.IVisualElement_get_is3D = (void *)UIComponent_get_is3D,
 	.DisplayObject_get_visible = (void *)UIComponent_get_visible,
-	.DisplayObject_get_alpha = (void *)UIComponent_get_alpha,
-	.UIComponent_set_alpha = (void *)UIComponent_set_alpha,
 	.DisplayObject_get_blendMode = (void *)UIComponent_get_blendMode,
 	.UIComponent_set_blendMode = (void *)UIComponent_set_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)UIComponent_get_doubleClickEnabled,
 	.UIComponent_set_enabled = (void *)UIComponent_set_enabled,
-	.DisplayObject_get_filters = (void *)UIComponent_get_filters,
 	.UIComponent_get_focusPane = (void *)UIComponent_get_focusPane,
 	.UIComponent_set_focusPane = (void *)UIComponent_set_focusPane,
 	.UIComponent_get_baselinePosition = (void *)UIComponent_get_baselinePosition,
@@ -486,21 +498,29 @@ static const As3GcRef UIComponent_gcRefs[] = {
 	{(uint16_t)offsetof(UIComponent, _parent), 0},
 	{(uint16_t)offsetof(UIComponent, loadedBy), 0},
 	{(uint16_t)offsetof(UIComponent, blendMode), 0},
-	{(uint16_t)offsetof(UIComponent, filters), 0},
+	{(uint16_t)offsetof(UIComponent, ownFilters), 0},
 	{(uint16_t)offsetof(UIComponent, scrollRect), 0},
 	{(uint16_t)offsetof(UIComponent, opaqueBackground), 1},
 	{(uint16_t)offsetof(UIComponent, accessibilityProperties), 1},
 	{(uint16_t)offsetof(UIComponent, scale9Grid), 0},
 	{(uint16_t)offsetof(UIComponent, _clipBd), 0},
 	{(uint16_t)offsetof(UIComponent, _filterBd), 0},
+	{(uint16_t)offsetof(UIComponent, _filterSrcBd), 0},
+	{(uint16_t)offsetof(UIComponent, _filterLocBd), 0},
 	{(uint16_t)offsetof(UIComponent, _cacheBd), 0},
 	{(uint16_t)offsetof(UIComponent, _ct), 0},
+	{(uint16_t)offsetof(UIComponent, _hitBox), 0},
+	{(uint16_t)offsetof(UIComponent, holder), 0},
 	{(uint16_t)offsetof(UIComponent, focusRect), 1},
 	{(uint16_t)offsetof(UIComponent, contextMenu), 1},
+	{(uint16_t)offsetof(UIComponent, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(UIComponent, _children), 0},
+	{(uint16_t)offsetof(UIComponent, _outline), 0},
+	{(uint16_t)offsetof(UIComponent, _still), 0},
 	{(uint16_t)offsetof(UIComponent, hitArea), 0},
-	{(uint16_t)offsetof(UIComponent, soundTransform), 1},
+	{(uint16_t)offsetof(UIComponent, _soundTransform), 0},
 	{(uint16_t)offsetof(UIComponent, _graphics), 0},
+	{(uint16_t)offsetof(UIComponent, _dropTarget), 0},
 	{(uint16_t)offsetof(UIComponent, deferredSetStyles), 1},
 	{(uint16_t)offsetof(UIComponent, methodQueue), 0},
 	{(uint16_t)offsetof(UIComponent, transitionFromState), 0},
@@ -512,6 +532,7 @@ static const As3GcRef UIComponent_gcRefs[] = {
 	{(uint16_t)offsetof(UIComponent, effectOverlay), 0},
 	{(uint16_t)offsetof(UIComponent, automaticRadioButtonGroups), 1},
 	{(uint16_t)offsetof(UIComponent, _owner), 0},
+	{(uint16_t)offsetof(UIComponent, UIComponent___parent), 0},
 	{(uint16_t)offsetof(UIComponent, _blendMode), 0},
 	{(uint16_t)offsetof(UIComponent, _filters), 0},
 	{(uint16_t)offsetof(UIComponent, _designLayer), 0},
@@ -557,7 +578,8 @@ const As3Class UIComponent_class = {
 	"UIComponent", &FlexSprite_class, (void *(*)(void))UIComponent_new,
 	.gvt = &UIComponent_gvt,
 	.gcRefs = UIComponent_gcRefs,
-	.gcRefCount = 74,
+	.gcRefCount = 83,
+	.qualified = "mx.core::UIComponent",
 };
 
 UIComponent *UIComponent_new(void)
@@ -604,7 +626,7 @@ UIComponent *UIComponent_new(void)
 	self->_scaleX = 1;
 	self->_scaleY = 1;
 	self->_visible = true;
-	self->_alpha = 1;
+	self->UIComponent___alpha = 1;
 	AS3_STORE_FIELD(const char *, self, self->_blendMode, "normal");
 	self->_enabled = false;
 	self->_systemManagerDirty = false;
@@ -659,7 +681,7 @@ void UIComponent_ctor(UIComponent *self)
 	AS3_STORE_FIELD(As3List *, self, self->_endingEffectInstances, List_new());
 	SUPER(FlexSprite_ctor((FlexSprite *)self));
 	AS3_STORE_WB_ANY(self->focusRect, any_bool(false));
-	self->tabEnabled = as3_is_IFocusManagerComponent((void *)self);
+	InteractiveObject_set_tabEnabled((InteractiveObject *)self, as3_is_IFocusManagerComponent((void *)self));
 	UIComponent_set_tabFocusEnabled(self, as3_is_IFocusManagerComponent((void *)self));
 	V_UIComponent_set_enabled(self, true);
 	UIComponent_set_$visible(self, false);
@@ -898,7 +920,7 @@ DisplayObjectContainer *UIComponent_get_parent(UIComponent *self)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			{ DisplayObjectContainer *_ret = ((self->_parent != NULL) ? self->_parent : DisplayObject_get_parent((DisplayObject *)self));
+			{ DisplayObjectContainer *_ret = ((self->UIComponent___parent != NULL) ? self->UIComponent___parent : DisplayObject_get_parent((DisplayObject *)self));
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();
@@ -1389,15 +1411,15 @@ void UIComponent_setVisible(UIComponent *self, bool param1, bool param2)
 Number UIComponent_get_alpha(UIComponent *self)
 {
 	AS3_SELF(self);
-	return ((Number)(AS3_INT((self->_alpha * 256))) / 256);
+	return ((Number)(AS3_INT((self->UIComponent___alpha * 256))) / 256);
 	return NAN;
 }
 
 void UIComponent_set_alpha(UIComponent *self, Number param1)
 {
 	AS3_SELF(self);
-	if (self->_alpha != param1) {
-		self->_alpha = param1;
+	if (self->UIComponent___alpha != param1) {
+		self->UIComponent___alpha = param1;
 		if (UIComponent_get_designLayer(self) != NULL) {
 			param1 *= DesignLayer_get_effectiveAlpha(UIComponent_get_designLayer(self));
 		}
@@ -1478,14 +1500,14 @@ void UIComponent_set_enabled(UIComponent *self, bool param1)
 void UIComponent_set_cacheAsBitmap(UIComponent *self, bool param1)
 {
 	AS3_SELF(self);
-	self->cacheAsBitmap = param1;
+	DisplayObject_set_cacheAsBitmap((DisplayObject *)self, param1);
 	self->cacheAsBitmapCount = (param1 ? 1 : 0);
 }
 
 As3List *UIComponent_get_filters(UIComponent *self)
 {
 	AS3_SELF(self);
-	return ((self->_filters != NULL) ? self->_filters : self->filters);
+	return ((self->_filters != NULL) ? self->_filters : DisplayObject_get_filters((DisplayObject *)self));
 	return NULL;
 }
 
@@ -1529,7 +1551,7 @@ void UIComponent_set_filters(UIComponent *self, As3List *param1)
 			_loc3_++;
 		}
 	}
-	AS3_STORE_WB(As3List *, self->filters, _loc5_);
+	DisplayObject_set_filters((DisplayObject *)self, _loc5_);
 }
 
 DesignLayer *UIComponent_get_designLayer(UIComponent *self)
@@ -1549,21 +1571,21 @@ void UIComponent_set_designLayer(UIComponent *self, DesignLayer *param1)
 	if (self->_designLayer != NULL) {
 		V_EventDispatcher_addEventListener(self->_designLayer, "layerPropertyChange", any_fn(self, (void *)UIComponent_layer_PropertyChange), false, 0, true);
 	}
-	UIComponent_set_$alpha(self, ((self->_designLayer != NULL) ? (self->_alpha * DesignLayer_get_effectiveAlpha(self->_designLayer)) : self->_alpha));
+	UIComponent_set_$alpha(self, ((self->_designLayer != NULL) ? (self->UIComponent___alpha * DesignLayer_get_effectiveAlpha(self->_designLayer)) : self->UIComponent___alpha));
 	UIComponent_set_$visible(self, ((UIComponent_get_designLayer(self) != NULL) ? (self->_visible && DesignLayer_get_effectiveVisibility(self->_designLayer)) : self->_visible));
 }
 
 Number UIComponent_get_$alpha(UIComponent *self)
 {
 	AS3_SELF(self);
-	return self->alpha;
+	return DisplayObject_get_alpha((DisplayObject *)self);
 	return NAN;
 }
 
 void UIComponent_set_$alpha(UIComponent *self, Number param1)
 {
 	AS3_SELF(self);
-	self->alpha = param1;
+	DisplayObject_set_alpha((DisplayObject *)self, param1);
 }
 
 const char *UIComponent_get_$blendMode(UIComponent *self)
@@ -2064,11 +2086,11 @@ void UIComponent_set_cachePolicy(UIComponent *self, const char *param1)
 	if (!as3_streq(self->_cachePolicy, param1)) {
 		AS3_STORE_FIELD(const char *, self, self->_cachePolicy, param1);
 		if (as3_streq(param1, UIComponentCachePolicy_OFF)) {
-			self->cacheAsBitmap = false;
+			V_DisplayObject_set_cacheAsBitmap(self, false);
 		} else if (as3_streq(param1, UIComponentCachePolicy_ON)) {
-			self->cacheAsBitmap = true;
+			V_DisplayObject_set_cacheAsBitmap(self, true);
 		} else {
-			self->cacheAsBitmap = (self->cacheAsBitmapCount > 0);
+			V_DisplayObject_set_cacheAsBitmap(self, (self->cacheAsBitmapCount > 0));
 		}
 	}
 }
@@ -2082,7 +2104,7 @@ void UIComponent_set_cacheHeuristic(UIComponent *self, bool param1)
 		} else if (self->cacheAsBitmapCount != 0) {
 			--self->cacheAsBitmapCount;
 		}
-		self->cacheAsBitmap = (self->cacheAsBitmapCount != 0);
+		DisplayObject_set_cacheAsBitmap((DisplayObject *)self, (self->cacheAsBitmapCount != 0));
 	}
 }
 
@@ -2098,8 +2120,8 @@ void UIComponent_set_focusPane(UIComponent *self, Sprite *param1)
 	AS3_SELF(self);
 	if (param1 != NULL) {
 		V_DisplayObjectContainer_addChild(self, (DisplayObject *)param1);
-		AS3_NN(Sprite *, param1)->x = 0;
-		AS3_NN(Sprite *, param1)->y = 0;
+		as3_shown_num(&AS3_NN(Sprite *, param1)->x, offsetof(Sprite, x), 0);
+		as3_shown_num(&AS3_NN(Sprite *, param1)->y, offsetof(Sprite, y), 0);
 		AS3_STORE_FIELD(Rectangle *, AS3_NN(Sprite *, param1), AS3_NN(Sprite *, param1)->scrollRect, NULL);
 		AS3_STORE_FIELD(Sprite *, self, self->_focusPane, param1);
 	} else {
@@ -3002,14 +3024,14 @@ void UIComponent_parentChanged(UIComponent *self, DisplayObjectContainer *param1
 {
 	AS3_SELF(self);
 	if (!(param1 != NULL)) {
-		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, NULL);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->UIComponent___parent, NULL);
 		self->_nestLevel = 0;
 	} else if (as3_is_IStyleClient((void *)param1)) {
-		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, param1);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->UIComponent___parent, param1);
 	} else if (as3_is_ISystemManager((void *)param1)) {
-		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, param1);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->UIComponent___parent, param1);
 	} else {
-		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, V_DisplayObject_get_parent(param1));
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->UIComponent___parent, V_DisplayObject_get_parent(param1));
 	}
 	self->parentChangedFlag = true;
 }
@@ -3299,7 +3321,7 @@ bool UIComponent_isOnDisplayList(UIComponent *self)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			p = ((self->_parent != NULL) ? self->_parent : DisplayObject_get_parent((DisplayObject *)self));
+			p = ((self->UIComponent___parent != NULL) ? self->UIComponent___parent : DisplayObject_get_parent((DisplayObject *)self));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
@@ -4022,12 +4044,12 @@ void UIComponent_drawRoundRect(UIComponent *self, Number param1, Number param2, 
 				_loc14_ = LIST(param7, param7);
 			}
 			if (!(param10 != NULL)) {
-				param10 = LIST(any_num(0), any_num(255));
+				param10 = LIST_NUMS(0, 255);
 			}
 			_loc15_ = NULL;
 			if (any_to_bool(param8)) {
-				if (((void *)any_to_obj(param8)) != NULL) {
-					_loc15_ = ((Matrix *)((void *)any_to_obj(param8)));
+				if (((Matrix *)any_as_Matrix(param8)) != NULL) {
+					_loc15_ = ((Matrix *)any_to_obj(param8));
 				} else {
 					_loc15_ = as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix));
 					if (any_is_num(param8)) {
@@ -4171,7 +4193,7 @@ InteractiveObject *UIComponent_getFocus(UIComponent *self)
 		return UIComponentGlobals_nextFocusObject;
 	}
 	if (V_ISystemManager_get_stage(_loc1_) != NULL) {
-		return AS3_NN(Stage *, V_ISystemManager_get_stage(_loc1_))->focus;
+		return Stage_get_focus(V_ISystemManager_get_stage(_loc1_));
 	}
 	return NULL;
 	return NULL;
@@ -4184,7 +4206,7 @@ void UIComponent_setFocus(UIComponent *self)
 	_loc1_ = UIComponent_get_systemManager(self);
 	if ((_loc1_ != NULL) && (((V_ISystemManager_get_stage(_loc1_) != NULL) || UIComponent_get_usingBridge(self)))) {
 		if (UIComponentGlobals_callLaterDispatcherCount == 0) {
-			AS3_STORE_WB(InteractiveObject *, AS3_NN(Stage *, V_ISystemManager_get_stage(_loc1_))->focus, (InteractiveObject *)self);
+			Stage_set_focus(V_ISystemManager_get_stage(_loc1_), (InteractiveObject *)self);
 			UIComponentGlobals_nextFocusObject = NULL;
 		} else {
 			UIComponentGlobals_nextFocusObject = (InteractiveObject *)self;
@@ -4269,13 +4291,13 @@ void UIComponent_drawFocus(UIComponent *self, bool param1)
 		V_EventDispatcher_addEventListener(self, ResizeEvent_RESIZE, any_fn(self, (void *)UIComponent_focusObj_resizeHandler), true, 0, false);
 		V_EventDispatcher_addEventListener(self, ResizeEvent_RESIZE, any_fn(self, (void *)UIComponent_focusObj_resizeHandler), false, 0, false);
 		V_EventDispatcher_addEventListener(self, Event_REMOVED, any_fn(self, (void *)UIComponent_focusObj_removedHandler), true, 0, false);
-		AS3_NN(DisplayObject *, _loc2_)->visible = true;
+		as3_shown_bool(&AS3_NN(DisplayObject *, _loc2_)->visible, offsetof(DisplayObject, visible), true);
 		self->hasFocusRect = true;
 		UIComponent_adjustFocusRect((UIComponent *)self, NULL);
 	} else if (self->hasFocusRect) {
 		self->hasFocusRect = false;
 		if (_loc2_ != NULL) {
-			AS3_NN(DisplayObject *, _loc2_)->visible = false;
+			as3_shown_bool(&AS3_NN(DisplayObject *, _loc2_)->visible, offsetof(DisplayObject, visible), false);
 			if (as3_is_ISimpleStyleClient((void *)_loc2_)) {
 				V_ISimpleStyleClient_set_styleName((void *)(_t7 = (void *)_loc2_, _t7 == NULL || as3_is_ISimpleStyleClient(_t7) ? (ISimpleStyleClient *)_t7 : (ISimpleStyleClient *)as3_cast_fail(any_obj(_t7), "ISimpleStyleClient")), any_obj(NULL));
 			}
@@ -4894,12 +4916,17 @@ void UIComponent_setDeferredStyles(UIComponent *self)
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if (!(any_to_bool(self->deferredSetStyles))) {
 		return;
 	}
-	for (_l1 = any_keys(self->deferredSetStyles), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = self->deferredSetStyles, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		(StyleProtoChain_inited ? (void)0 : StyleProtoChain_static_init()), StyleProtoChain_setStyle((void *)self, _loc1_, dyn_index_in(&UIComponent_class, self->deferredSetStyles, any_str(_loc1_)));
 	}
@@ -5616,7 +5643,7 @@ void UIComponent_setFocusLater(UIComponent *self, Event *param1)
 	if ((_loc2_ != NULL) && (V_ISystemManager_get_stage(_loc2_) != NULL)) {
 		V_EventDispatcher_removeEventListener(V_ISystemManager_get_stage(_loc2_), Event_ENTER_FRAME, any_fn(self, (void *)UIComponent_setFocusLater), false);
 		if (UIComponentGlobals_nextFocusObject != NULL) {
-			AS3_STORE_WB(InteractiveObject *, AS3_NN(Stage *, V_ISystemManager_get_stage(_loc2_))->focus, UIComponentGlobals_nextFocusObject);
+			Stage_set_focus(V_ISystemManager_get_stage(_loc2_), UIComponentGlobals_nextFocusObject);
 		}
 		UIComponentGlobals_nextFocusObject = NULL;
 	}
@@ -5651,7 +5678,7 @@ void UIComponent_focusObj_removedHandler(UIComponent *self, Event *param1)
 	}
 	_loc2_ = UIComponent_getFocusObject((UIComponent *)self);
 	if (_loc2_ != NULL) {
-		AS3_NN(DisplayObject *, _loc2_)->visible = false;
+		as3_shown_bool(&AS3_NN(DisplayObject *, _loc2_)->visible, offsetof(DisplayObject, visible), false);
 	}
 }
 
@@ -5674,7 +5701,7 @@ void UIComponent_layer_PropertyChange(UIComponent *self, PropertyChangeEvent *pa
 		}
 		break;
 	case 1:
-		_loc3_ = (any_to_num(AS3_NN(PropertyChangeEvent *, param1)->newValue) * self->_alpha);
+		_loc3_ = (any_to_num(AS3_NN(PropertyChangeEvent *, param1)->newValue) * self->UIComponent___alpha);
 		if (_loc3_ != UIComponent_get_$alpha(self)) {
 			UIComponent_set_$alpha(self, _loc3_);
 		}
@@ -5761,7 +5788,7 @@ void UIComponent_resourceManager_changeHandler(UIComponent *self, Event *param1)
 void UIComponent_filterChangeHandler(UIComponent *self, Event *param1)
 {
 	AS3_SELF(self);
-	UIComponent_set_filters(self, self->_filters);
+	V_DisplayObject_set_filters(self, self->_filters);
 }
 
 bool UIComponent_owns(UIComponent *self, DisplayObject *volatile param1)
@@ -5836,7 +5863,7 @@ Any UIComponent_createInFontContext(UIComponent *self, const void *param1)
 	_loc4_ = any_coerce_str(UIComponent_getStyle((UIComponent *)self, "fontStyle"));
 	_loc5_ = as3_streq(_loc3_, "bold");
 	_loc6_ = as3_streq(_loc4_, "italic");
-	_loc7_ = any_className(any_classref(param1));
+	_loc7_ = any_qualifiedClassName(any_classref(param1));
 	if (as3_streq(_loc7_, "mx.core::UITextField")) {
 		_loc7_ = UIComponent_getTextFieldClassName((UIComponent *)self);
 		if (as3_streq(_loc7_, "mx.core::UIFTETextField")) {
@@ -5864,7 +5891,7 @@ const char *UIComponent_getTextFieldClassName(UIComponent *self)
 	if (!(_loc1_ != NULL) || (((FlexVersion_inited ? (void)0 : FlexVersion_static_init()), FlexVersion_get_compatibilityVersion()) < FlexVersion_VERSION_4_0)) {
 		return "mx.core::UITextField";
 	}
-	return any_className(any_classref(_loc1_));
+	return any_qualifiedClassName(any_classref(_loc1_));
 	return NULL;
 }
 
@@ -5876,7 +5903,7 @@ const char *UIComponent_getTextInputClassName(UIComponent *self)
 	if (!(_loc1_ != NULL) || (((FlexVersion_inited ? (void)0 : FlexVersion_static_init()), FlexVersion_get_compatibilityVersion()) < FlexVersion_VERSION_4_0)) {
 		return "mx.core::TextInput";
 	}
-	return any_className(any_classref(_loc1_));
+	return any_qualifiedClassName(any_classref(_loc1_));
 	return NULL;
 }
 
@@ -6653,10 +6680,6 @@ static const char *UIComponent__IFlexDisplayObject_get_name(void *self)
 static void UIComponent__IFlexDisplayObject_set_name(void *self, const char *v)
 {
 	AS3_STORE_WB(const char *, ((DisplayObject *)self)->name, v);
-}
-static bool UIComponent__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
 }
 static Any UIComponent__IFlexDisplayObject_get_opaqueBackground(void *self)
 {

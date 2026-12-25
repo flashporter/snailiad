@@ -11,6 +11,7 @@ const As3Class CSSCondition_class = {
 	"CSSCondition", NULL, NULL,
 	.gcRefs = CSSCondition_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.styles::CSSCondition",
 };
 
 CSSCondition *CSSCondition_new(const char *param1, const char *param2)

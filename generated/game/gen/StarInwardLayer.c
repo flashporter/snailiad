@@ -85,10 +85,15 @@ void StarInwardLayer_destroy(StarInwardLayer *self)
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	SUPER(FlxGroup_destroy((FlxGroup *)self));
-	for (_l1 = any_keys(any_obj(self->stars)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->stars), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&StarInwardLayer_class, any_obj(self->stars), any_str(_loc1_), any_obj(NULL));
 	}

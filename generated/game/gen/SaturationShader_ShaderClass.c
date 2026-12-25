@@ -3,6 +3,7 @@
 
 const As3Class SaturationShader_ShaderClass_class = {
 	"SaturationShader_ShaderClass", &ByteArrayAsset_class, (void *(*)(void))SaturationShader_ShaderClass_new,
+	.qualified = "mx.graphics.shaderClasses::SaturationShader_ShaderClass",
 };
 
 SaturationShader_ShaderClass *SaturationShader_ShaderClass_new(void)

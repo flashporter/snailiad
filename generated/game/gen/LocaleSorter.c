@@ -17,6 +17,7 @@ const As3Class LocaleSorter_class = {
 	"LocaleSorter", NULL, (void *(*)(void))LocaleSorter_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.resources::LocaleSorter",
 };
 
 LocaleSorter *LocaleSorter_new(void)
@@ -39,7 +40,7 @@ As3List *LocaleSorter_sortLocalesByPreference(As3List *param1, As3List *param2, 
 	int32_t k = 0;
 	int32_t l = 0;
 	const char *locale = NULL;
-	LocaleID *plocale = NULL;
+	mx_resources_LocaleID *plocale = NULL;
 	As3List *systemPreferences = NULL;
 	const char *ultimateFallbackLocale = NULL;
 	bool addAll = false;
@@ -77,17 +78,17 @@ As3List *LocaleSorter_sortLocalesByPreference(As3List *param1, As3List *param2, 
 	i = 0;
 	l = (int32_t)(List_length(AS3_NN(As3List *, preferenceLocales)));
 	while (i < l) {
-		plocale = LocaleID_fromString(any_coerce_str(List_get(preferenceLocales, i)));
+		plocale = mx_resources_LocaleID_fromString(any_coerce_str(List_get(preferenceLocales, i)));
 		any_callv(promote, 1, (Any[]){List_get(preferenceLocales, i)});
-		any_callv(promote, 1, (Any[]){any_str(LocaleID_toString((LocaleID *)plocale))});
-		while (LocaleID_transformToParent((LocaleID *)plocale)) {
-			any_callv(promote, 1, (Any[]){any_str(LocaleID_toString((LocaleID *)plocale))});
+		any_callv(promote, 1, (Any[]){any_str(mx_resources_LocaleID_toString((mx_resources_LocaleID *)plocale))});
+		while (mx_resources_LocaleID_transformToParent((mx_resources_LocaleID *)plocale)) {
+			any_callv(promote, 1, (Any[]){any_str(mx_resources_LocaleID_toString((mx_resources_LocaleID *)plocale))});
 		}
-		plocale = LocaleID_fromString(any_coerce_str(List_get(preferenceLocales, i)));
+		plocale = mx_resources_LocaleID_fromString(any_coerce_str(List_get(preferenceLocales, i)));
 		j = 0;
 		while (j < l) {
 			locale = any_coerce_str(List_get(preferenceLocales, j));
-			if (LocaleID_isSiblingOf((LocaleID *)plocale, LocaleID_fromString(locale))) {
+			if (mx_resources_LocaleID_isSiblingOf((mx_resources_LocaleID *)plocale, mx_resources_LocaleID_fromString(locale))) {
 				any_callv(promote, 1, (Any[]){any_str(locale)});
 			}
 			j++;
@@ -96,7 +97,7 @@ As3List *LocaleSorter_sortLocalesByPreference(As3List *param1, As3List *param2, 
 		k = (int32_t)(List_length(AS3_NN(As3List *, locales)));
 		while (j < k) {
 			locale = any_coerce_str(List_get(locales, j));
-			if (LocaleID_isSiblingOf((LocaleID *)plocale, LocaleID_fromString(locale))) {
+			if (mx_resources_LocaleID_isSiblingOf((mx_resources_LocaleID *)plocale, mx_resources_LocaleID_fromString(locale))) {
 				any_callv(promote, 1, (Any[]){any_str(locale)});
 			}
 			j++;
@@ -132,7 +133,7 @@ As3List *LocaleSorter_trimAndNormalize(As3List *param1)
 const char *LocaleSorter_normalizeLocale(const char *param1)
 {
 	const char *_t1;
-	return (_t1 = as3_str_toLowerCase(AS3_NN(const char *, param1)), RegExp_stringReplace(_t1, RegExp_new(any_str("-"), any_str("g")), any_str("_")));
+	return (_t1 = as3_str_toLowerCase(AS3_NN(const char *, param1)), ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(_t1, RegExp_new(any_str("-"), any_str("g")), any_str("_"))));
 	return NULL;
 }
 

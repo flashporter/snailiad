@@ -7,6 +7,7 @@ const As3Class ContainerGlobals_class = {
 	"ContainerGlobals", NULL, (void *(*)(void))ContainerGlobals_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::ContainerGlobals",
 };
 
 ContainerGlobals *ContainerGlobals_new(void)

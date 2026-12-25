@@ -11,6 +11,7 @@ const As3Class ResourceModuleInfo_class = {
 	"ResourceModuleInfo", NULL, NULL,
 	.gcRefs = ResourceModuleInfo_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.resources::ResourceModuleInfo",
 };
 
 ResourceModuleInfo *ResourceModuleInfo_new(void *param1, Any param2, Any param3)

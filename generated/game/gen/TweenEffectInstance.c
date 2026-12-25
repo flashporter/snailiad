@@ -7,8 +7,8 @@ static const GameVT TweenEffectInstance_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -81,6 +81,7 @@ const As3Class TweenEffectInstance_class = {
 	.gvt = &TweenEffectInstance_gvt,
 	.gcRefs = TweenEffectInstance_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "mx.effects.effectClasses::TweenEffectInstance",
 };
 
 TweenEffectInstance *TweenEffectInstance_new(Any param1)

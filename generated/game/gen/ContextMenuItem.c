@@ -5,8 +5,8 @@ static const GameVT ContextMenuItem_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -23,6 +23,7 @@ const As3Class ContextMenuItem_class = {
 	.gvt = &ContextMenuItem_gvt,
 	.gcRefs = ContextMenuItem_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.ui::ContextMenuItem",
 };
 
 ContextMenuItem *ContextMenuItem_new(const char *caption, bool separatorBefore, bool enabled, bool visible)
@@ -44,6 +45,13 @@ void ContextMenuItem_ctor(ContextMenuItem *self, const char *caption, bool separ
 	self->separatorBefore = separatorBefore;
 	self->enabled = enabled;
 	self->visible = visible;
+}
+
+ContextMenuItem *ContextMenuItem_clone(ContextMenuItem *self)
+{
+	AS3_SELF(self);
+	return ContextMenuItem_new(self->caption, self->separatorBefore, self->enabled, self->visible);
+	return NULL;
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

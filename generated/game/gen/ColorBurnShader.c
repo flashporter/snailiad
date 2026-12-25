@@ -12,6 +12,7 @@ const As3Class ColorBurnShader_class = {
 	"ColorBurnShader", &Shader_class, (void *(*)(void))ColorBurnShader_new,
 	.gcRefs = ColorBurnShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::ColorBurnShader",
 };
 
 ColorBurnShader *ColorBurnShader_new(void)

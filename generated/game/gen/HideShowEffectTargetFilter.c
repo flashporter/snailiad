@@ -17,6 +17,7 @@ const As3Class HideShowEffectTargetFilter_class = {
 	.gvt = &HideShowEffectTargetFilter_gvt,
 	.gcRefs = HideShowEffectTargetFilter_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.effects.effectClasses::HideShowEffectTargetFilter",
 };
 
 HideShowEffectTargetFilter *HideShowEffectTargetFilter_new(void)

@@ -8,6 +8,7 @@ const char *FlexChangeEvent_STYLE_MANAGER_CHANGE = "styleManagerChange";
 
 static const GameVT FlexChangeEvent_gvt = {
 	.Event_clone = (void *)FlexChangeEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef FlexChangeEvent_gcRefs[] = {
 	{(uint16_t)offsetof(FlexChangeEvent, type), 0},
@@ -20,6 +21,7 @@ const As3Class FlexChangeEvent_class = {
 	.gvt = &FlexChangeEvent_gvt,
 	.gcRefs = FlexChangeEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.events::FlexChangeEvent",
 };
 
 FlexChangeEvent *FlexChangeEvent_new(const char *param1, bool param2, bool param3, Any param4)

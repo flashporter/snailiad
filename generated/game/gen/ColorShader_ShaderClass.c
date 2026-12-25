@@ -3,6 +3,7 @@
 
 const As3Class ColorShader_ShaderClass_class = {
 	"ColorShader_ShaderClass", &ByteArrayAsset_class, (void *(*)(void))ColorShader_ShaderClass_new,
+	.qualified = "mx.graphics.shaderClasses::ColorShader_ShaderClass",
 };
 
 ColorShader_ShaderClass *ColorShader_ShaderClass_new(void)

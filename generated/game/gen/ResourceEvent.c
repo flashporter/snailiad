@@ -8,6 +8,7 @@ const char *ResourceEvent_PROGRESS = "progress";
 
 static const GameVT ResourceEvent_gvt = {
 	.Event_clone = (void *)ResourceEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef ResourceEvent_gcRefs[] = {
 	{(uint16_t)offsetof(ResourceEvent, type), 0},
@@ -20,6 +21,7 @@ const As3Class ResourceEvent_class = {
 	.gvt = &ResourceEvent_gvt,
 	.gcRefs = ResourceEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.events::ResourceEvent",
 };
 
 ResourceEvent *ResourceEvent_new(const char *param1, bool param2, bool param3, uint32_t param4, uint32_t param5, const char *param6)

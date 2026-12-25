@@ -125,7 +125,7 @@ void EnemyGravTurtle_ctor(EnemyGravTurtle *self, int32_t param1, int32_t param2,
 	self->elapsed = 0;
 	self->jumpTimeoutIndex = AS3_INT(((Number)self->y / 16));
 	self->jumpTimeoutIndex = AS3_INT(as3_mod(self->jumpTimeoutIndex, List_length(AS3_NN(As3List *, EnemyGravTurtle_JUMP_TIMEOUT))));
-	self->jumpTimeout = any_to_num(List_get(EnemyGravTurtle_JUMP_TIMEOUT, self->jumpTimeoutIndex));
+	self->jumpTimeout = List_getNum(EnemyGravTurtle_JUMP_TIMEOUT, self->jumpTimeoutIndex);
 	self->flipTimeout = 99999999;
 	if (param3) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
@@ -134,8 +134,8 @@ void EnemyGravTurtle_ctor(EnemyGravTurtle *self, int32_t param1, int32_t param2,
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_RIGHT);
 		AS3_NN(FlxPoint *, self->acceleration)->x = EnemyGravTurtle_GRAVITY;
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "up", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 3, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "down", LIST(any_num(4), any_num(5), any_num(6), any_num(7)), 3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "up", LIST_NUMS(0, 1, 2, 3), 3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "down", LIST_NUMS(4, 5, 6, 7), 3, true);
 	self->active = true;
 	self->visible = true;
 	if (AS3_NN(Player *, PlayState_player)->y < self->y) {
@@ -169,7 +169,7 @@ void EnemyGravTurtle_update(EnemyGravTurtle *self)
 		if (self->jumpTimeout < 0) {
 			++self->jumpTimeoutIndex;
 			self->jumpTimeoutIndex = AS3_INT(as3_mod(self->jumpTimeoutIndex, List_length(AS3_NN(As3List *, EnemyGravTurtle_JUMP_TIMEOUT))));
-			self->jumpTimeout = any_to_num(List_get(EnemyGravTurtle_JUMP_TIMEOUT, self->jumpTimeoutIndex));
+			self->jumpTimeout = List_getNum(EnemyGravTurtle_JUMP_TIMEOUT, self->jumpTimeoutIndex);
 			self->flipTimeout = EnemyGravTurtle_FLIP_TIMEOUT;
 			if (FlxSprite_get_facing((FlxSprite *)self) == FlxSprite_RIGHT) {
 				AS3_NN(FlxPoint *, self->velocity)->x = (-EnemyGravTurtle_JUMP_POWER);
@@ -231,5 +231,5 @@ void EnemyGravTurtle_static_init(void)
 		return;
 	EnemyGravTurtle_inited = true;
 	Enemy_static_init();
-	EnemyGravTurtle_JUMP_TIMEOUT = LIST(any_num(2.5), any_num(2.3), any_num(3), any_num(2.1), any_num(2.7), any_num(2.6), any_num(2.9), any_num(2.1), any_num(2.3), any_num(3.1), any_num(3.3), any_num(2.9), any_num(2.6), any_num(2.4), any_num(1.9), any_num(3.1), any_num(2.7), any_num(3.9), any_num(4.2), any_num(1.8), any_num(2.8), any_num(3.1), any_num(3.8), any_num(2.8));
+	EnemyGravTurtle_JUMP_TIMEOUT = LIST_NUMS(2.5, 2.3, 3, 2.1, 2.7, 2.6, 2.9, 2.1, 2.3, 3.1, 3.3, 2.9, 2.6, 2.4, 1.9, 3.1, 2.7, 3.9, 4.2, 1.8, 2.8, 3.1, 3.8, 2.8);
 }

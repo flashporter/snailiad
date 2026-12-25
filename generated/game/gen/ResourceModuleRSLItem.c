@@ -25,6 +25,7 @@ const As3Class ResourceModuleRSLItem_class = {
 	.gvt = &ResourceModuleRSLItem_gvt,
 	.gcRefs = ResourceModuleRSLItem_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "mx.core::ResourceModuleRSLItem",
 };
 
 ResourceModuleRSLItem *ResourceModuleRSLItem_new(const char *param1, ApplicationDomain *param2)

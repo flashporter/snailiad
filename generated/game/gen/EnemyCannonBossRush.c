@@ -119,7 +119,7 @@ void EnemyCannonBossRush_ctor(EnemyCannonBossRush *self, int32_t param1, int32_t
 	_loc3_ = LIST(any_str("left"), any_str("left_up"), any_str("up"), any_str("right_up"), any_str("right"), any_str("right_down"), any_str("down"), any_str("left_down"));
 	_loc4_ = 0;
 	while (_loc4_ < 8) {
-		FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(_loc3_, _loc4_)), LIST(any_num(_loc4_)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(_loc3_, _loc4_)), LIST_NUMS(_loc4_), 0, true);
 		_loc4_++;
 	}
 	FlxSprite_play((FlxSprite *)self, any_coerce_str(List_get(_loc3_, 0)), false);

@@ -9,6 +9,7 @@ const As3Class DropLocation_class = {
 	"DropLocation", NULL, (void *(*)(void))DropLocation_new,
 	.gcRefs = DropLocation_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "spark.layouts.supportClasses::DropLocation",
 };
 
 DropLocation *DropLocation_new(void)

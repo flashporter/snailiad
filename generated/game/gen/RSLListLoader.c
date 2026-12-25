@@ -17,6 +17,7 @@ const As3Class RSLListLoader_class = {
 	"RSLListLoader", NULL, NULL,
 	.gcRefs = RSLListLoader_gcRefs,
 	.gcRefCount = 6,
+	.qualified = "mx.core::RSLListLoader",
 };
 
 RSLListLoader *RSLListLoader_new(As3List *param1)

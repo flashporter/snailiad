@@ -18,6 +18,7 @@ const As3Class BindabilityInfo_class = {
 	"BindabilityInfo", NULL, NULL,
 	.gcRefs = BindabilityInfo_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.binding::BindabilityInfo",
 };
 
 BindabilityInfo *BindabilityInfo_new(As3Xml *param1)
@@ -190,9 +191,14 @@ Any BindabilityInfo_copyProps(BindabilityInfo *self, Any param1, Any param2)
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
-	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&BindabilityInfo_class, param2, any_str(_loc3_), dyn_index_in(&BindabilityInfo_class, param1, any_str(_loc3_)));
 	}

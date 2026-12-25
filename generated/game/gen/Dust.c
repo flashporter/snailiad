@@ -94,7 +94,7 @@ void Dust_ctor(Dust *self)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Dust_)), true, true, AS3_UINT(Dust_IMG_WIDTH), AS3_UINT(Dust_IMG_HEIGHT), false);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 30, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7), 30, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

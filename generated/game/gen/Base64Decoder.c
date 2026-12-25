@@ -32,6 +32,7 @@ const As3Class Base64Decoder_class = {
 	"Base64Decoder", NULL, (void *(*)(void))Base64Decoder_new,
 	.gcRefs = Base64Decoder_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.utils::Base64Decoder",
 };
 
 Base64Decoder *Base64Decoder_new(void)
@@ -49,7 +50,7 @@ Base64Decoder *Base64Decoder_new(void)
 void Base64Decoder_ctor(Base64Decoder *self)
 {
 	Base64Decoder *_t1;
-	AS3_STORE_FIELD(As3List *, self, self->work, LIST(any_num(0), any_num(0), any_num(0), any_num(0)));
+	AS3_STORE_FIELD(As3List *, self, self->work, LIST_NUMS(0, 0, 0, 0));
 	AS3_STORE_FIELD(void *, self, self->resourceManager, ResourceManager_getInstance());
 	/* super() */ (void)0;
 	_t1 = self, AS3_STORE_FIELD(As3Bytes *, AS3_NN(Base64Decoder *, _t1), AS3_NN(Base64Decoder *, _t1)->data, As3Bytes_new());
@@ -97,17 +98,17 @@ void Base64Decoder_decode(Base64Decoder *self, const char *param1)
 		}
 		if (self->count == 4) {
 			self->count = 0;
-			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(any_to_num(List_get(self->work, 0)))) << (2 & 31))) | AS3_SAR(((AS3_INT(any_to_num(List_get(self->work, 1))) & 0xFF)), 4)));
+			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 0))) << (2 & 31))) | AS3_SAR(((AS3_INT(List_getNum(self->work, 1)) & 0xFF)), 4)));
 			++self->filled;
 			if (any_eq(List_get(self->work, 2), any_num((-1)))) {
 				break;
 			}
-			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(any_to_num(List_get(self->work, 1)))) << (4 & 31))) | AS3_SAR(((AS3_INT(any_to_num(List_get(self->work, 2))) & 0xFF)), 2)));
+			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 1))) << (4 & 31))) | AS3_SAR(((AS3_INT(List_getNum(self->work, 2)) & 0xFF)), 2)));
 			++self->filled;
 			if (any_eq(List_get(self->work, 3), any_num((-1)))) {
 				break;
 			}
-			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(any_to_num(List_get(self->work, 2)))) << (6 & 31))) | AS3_INT(any_to_num(List_get(self->work, 3)))));
+			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 2))) << (6 & 31))) | AS3_INT(List_getNum(self->work, 3))));
 			++self->filled;
 		}
 	}
@@ -130,7 +131,7 @@ As3Bytes *Base64Decoder_flush(Base64Decoder *self)
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if (self->count > 0) {
-		_loc1_ = V_IResourceManager_getString(self->resourceManager, "utils", "partialBlockDropped", LIST(any_num(self->count)), NULL);
+		_loc1_ = V_IResourceManager_getString(self->resourceManager, "utils", "partialBlockDropped", LIST_NUMS(self->count), NULL);
 		as3_throw(any_obj(Error_new(_loc1_, 0)));
 	}
 	return Base64Decoder_drain((Base64Decoder *)self);

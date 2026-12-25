@@ -12,6 +12,7 @@ const As3Class ExclusionShader_class = {
 	"ExclusionShader", &Shader_class, (void *(*)(void))ExclusionShader_new,
 	.gcRefs = ExclusionShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::ExclusionShader",
 };
 
 ExclusionShader *ExclusionShader_new(void)

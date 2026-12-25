@@ -211,9 +211,9 @@ void Door_ctor(Door *self, int32_t param1, int32_t param2, int32_t param3, int32
 	}
 	self->x = param1;
 	self->y = param2;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num((((Number)0 * _loc7_) + _loc6_))), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "open", LIST(any_num((((Number)1 * _loc7_) + _loc6_)), any_num((((Number)2 * _loc7_) + _loc6_)), any_num((((Number)3 * _loc7_) + _loc6_)), any_num((((Number)4 * _loc7_) + _loc6_)), any_num((((Number)5 * _loc7_) + _loc6_))), 30, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "close", LIST(any_num((((Number)5 * _loc7_) + _loc6_)), any_num((((Number)4 * _loc7_) + _loc6_)), any_num((((Number)3 * _loc7_) + _loc6_)), any_num((((Number)2 * _loc7_) + _loc6_)), any_num((((Number)1 * _loc7_) + _loc6_)), any_num((((Number)0 * _loc7_) + _loc6_))), 30, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS((((Number)0 * _loc7_) + _loc6_)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "open", LIST_NUMS((((Number)1 * _loc7_) + _loc6_), (((Number)2 * _loc7_) + _loc6_), (((Number)3 * _loc7_) + _loc6_), (((Number)4 * _loc7_) + _loc6_), (((Number)5 * _loc7_) + _loc6_)), 30, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "close", LIST_NUMS((((Number)5 * _loc7_) + _loc6_), (((Number)4 * _loc7_) + _loc6_), (((Number)3 * _loc7_) + _loc6_), (((Number)2 * _loc7_) + _loc6_), (((Number)1 * _loc7_) + _loc6_), (((Number)0 * _loc7_) + _loc6_)), 30, false);
 	V_FlxObject_set_fixed((FlxSprite *)self, true);
 	V_FlxObject_set_solid((FlxSprite *)self, true);
 	self->_waiting = false;

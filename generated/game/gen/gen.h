@@ -6,6 +6,7 @@ typedef struct API API;
 typedef struct APIError APIError;
 typedef struct APIEvent APIEvent;
 typedef struct Accessibility Accessibility;
+typedef struct AccessibilityImplementation AccessibilityImplementation;
 typedef struct AccessibilityProperties AccessibilityProperties;
 typedef struct AddRemoveEffectTargetFilter AddRemoveEffectTargetFilter;
 typedef struct AdvancedLayoutFeatures AdvancedLayoutFeatures;
@@ -168,11 +169,13 @@ typedef struct Art_TileSheet Art_TileSheet;
 typedef struct Art_TitleLetter Art_TitleLetter;
 typedef struct Art_TurtleNpc Art_TurtleNpc;
 typedef struct Art_Zzz Art_Zzz;
+typedef struct AsyncErrorEvent AsyncErrorEvent;
 typedef struct Base64Decoder Base64Decoder;
 typedef struct Base64Encoder Base64Encoder;
 typedef struct BaseFilter BaseFilter;
 typedef struct BaseN BaseN;
 typedef struct BasicLayout BasicLayout;
+typedef struct BevelFilter BevelFilter;
 typedef struct BindabilityInfo BindabilityInfo;
 typedef struct Binding Binding;
 typedef struct BindingManager BindingManager;
@@ -180,6 +183,7 @@ typedef struct Bitmap Bitmap;
 typedef struct BitmapAsset BitmapAsset;
 typedef struct BitmapFilter BitmapFilter;
 typedef struct BlendMode BlendMode;
+typedef struct BlurFilter BlurFilter;
 typedef struct Boss Boss;
 typedef struct Boss1 Boss1;
 typedef struct Boss1Boomerang Boss1Boomerang;
@@ -220,12 +224,15 @@ typedef struct Boss4ShadowBall Boss4ShadowBall;
 typedef struct BossBarHud BossBarHud;
 typedef struct BossRushTimer BossRushTimer;
 typedef struct BossZzz BossZzz;
+typedef struct BreakOpportunity BreakOpportunity;
 typedef struct Breakable Breakable;
 typedef struct Bridge Bridge;
+typedef struct BroadcastEntry BroadcastEntry;
 typedef struct BrokenBlock BrokenBlock;
 typedef struct Bubble Bubble;
 typedef struct BubbleGenerator BubbleGenerator;
 typedef struct ByteArrayAsset ByteArrayAsset;
+typedef struct CFFHinting CFFHinting;
 typedef struct CSSCondition CSSCondition;
 typedef struct CSSConditionKind CSSConditionKind;
 typedef struct CSSMergedStyleDeclaration CSSMergedStyleDeclaration;
@@ -240,6 +247,7 @@ typedef struct ColorBurnShader ColorBurnShader;
 typedef struct ColorBurnShader_ShaderClass ColorBurnShader_ShaderClass;
 typedef struct ColorDodgeShader ColorDodgeShader;
 typedef struct ColorDodgeShader_ShaderClass ColorDodgeShader_ShaderClass;
+typedef struct ColorMatrixFilter ColorMatrixFilter;
 typedef struct ColorShader ColorShader;
 typedef struct ColorShader_ShaderClass ColorShader_ShaderClass;
 typedef struct ColorUtil ColorUtil;
@@ -248,16 +256,27 @@ typedef struct CompoundTransform CompoundTransform;
 typedef struct Configurable Configurable;
 typedef struct Configurable_configXmlFile Configurable_configXmlFile;
 typedef struct ContainerGlobals ContainerGlobals;
+typedef struct ContentElement ContentElement;
 typedef struct Context3D Context3D;
 typedef struct Context3DBlendFactor Context3DBlendFactor;
+typedef struct Context3DCompareMode Context3DCompareMode;
+typedef struct Context3DMipFilter Context3DMipFilter;
+typedef struct Context3DProfile Context3DProfile;
 typedef struct Context3DProgramType Context3DProgramType;
+typedef struct Context3DStencilAction Context3DStencilAction;
+typedef struct Context3DTextureFilter Context3DTextureFilter;
+typedef struct Context3DTextureFormat Context3DTextureFormat;
 typedef struct Context3DTriangleFace Context3DTriangleFace;
 typedef struct Context3DVertexBufferFormat Context3DVertexBufferFormat;
+typedef struct Context3DWrapMode Context3DWrapMode;
 typedef struct ContextMenu ContextMenu;
 typedef struct ContextMenuBuiltInItems ContextMenuBuiltInItems;
+typedef struct ContextMenuClipboardItems ContextMenuClipboardItems;
 typedef struct ContextMenuEvent ContextMenuEvent;
 typedef struct ContextMenuItem ContextMenuItem;
 typedef struct ControlHelp ControlHelp;
+typedef struct ConvolutionFilter ConvolutionFilter;
+typedef struct CubeTexture CubeTexture;
 typedef struct CursorManager CursorManager;
 typedef struct CursorManagerImpl CursorManagerImpl;
 typedef struct CursorManagerPriority CursorManagerPriority;
@@ -270,6 +289,8 @@ typedef struct DescribeTypeCacheRecord DescribeTypeCacheRecord;
 typedef struct DesignLayer DesignLayer;
 typedef struct Devastator Devastator;
 typedef struct Dialogue Dialogue;
+typedef struct DigitCase DigitCase;
+typedef struct DigitWidth DigitWidth;
 typedef struct DisplayLayer DisplayLayer;
 typedef struct DisplayLayerObjectExistenceEvent DisplayLayerObjectExistenceEvent;
 typedef struct DisplayObject DisplayObject;
@@ -279,10 +300,12 @@ typedef struct Door Door;
 typedef struct DragEvent DragEvent;
 typedef struct DragSource DragSource;
 typedef struct DropLocation DropLocation;
+typedef struct DropShadowFilter DropShadowFilter;
 typedef struct Dust Dust;
 typedef struct DustRing DustRing;
 typedef struct DynamicEvent DynamicEvent;
 typedef struct EOFError EOFError;
+typedef struct EastAsianJustifier EastAsianJustifier;
 typedef struct EdgeMetrics EdgeMetrics;
 typedef struct Effect Effect;
 typedef struct EffectEvent EffectEvent;
@@ -388,6 +411,7 @@ typedef struct ExplosionTiny ExplosionTiny;
 typedef struct FTETextUtil FTETextUtil;
 typedef struct FactoryInfo FactoryInfo;
 typedef struct File File;
+typedef struct FileListEvent FileListEvent;
 typedef struct FileReference FileReference;
 typedef struct Fire Fire;
 typedef struct FixBlocks FixBlocks;
@@ -452,18 +476,27 @@ typedef struct Font Font;
 typedef struct FontAsset FontAsset;
 typedef struct FontDescription FontDescription;
 typedef struct FontLookup FontLookup;
+typedef struct FontMetrics FontMetrics;
+typedef struct FontPosture FontPosture;
 typedef struct FontStyle FontStyle;
+typedef struct FontWeight FontWeight;
 typedef struct Fonts Fonts;
 typedef struct Fonts_normalFont Fonts_normalFont;
+typedef struct FrameLabel FrameLabel;
 typedef struct GameTimeDisplay GameTimeDisplay;
 typedef struct GiantBlock1 GiantBlock1;
+typedef struct GlowFilter GlowFilter;
+typedef struct GradientBevelFilter GradientBevelFilter;
+typedef struct GradientGlowFilter GradientGlowFilter;
 typedef struct GradientType GradientType;
 typedef struct GraphicElement GraphicElement;
 typedef struct Graphics Graphics;
 typedef struct GraphicsBitmapFill GraphicsBitmapFill;
 typedef struct GraphicsEndFill GraphicsEndFill;
+typedef struct GraphicsGradientFill GraphicsGradientFill;
 typedef struct GraphicsPath GraphicsPath;
 typedef struct GraphicsPathCommand GraphicsPathCommand;
+typedef struct GraphicsPathWinding GraphicsPathWinding;
 typedef struct GraphicsSolidFill GraphicsSolidFill;
 typedef struct GraphicsStroke GraphicsStroke;
 typedef struct GraphicsTrianglePath GraphicsTrianglePath;
@@ -474,6 +507,7 @@ typedef struct GravityShock GravityShock;
 typedef struct GridFitType GridFitType;
 typedef struct Group Group;
 typedef struct GroupBase GroupBase;
+typedef struct GroupElement GroupElement;
 typedef struct Gun1 Gun1;
 typedef struct Gun2 Gun2;
 typedef struct Gun3 Gun3;
@@ -485,6 +519,8 @@ typedef struct HelixFragment HelixFragment;
 typedef struct HelixHud HelixHud;
 typedef struct HiJump HiJump;
 typedef struct HideShowEffectTargetFilter HideShowEffectTargetFilter;
+typedef struct HitBox HitBox;
+typedef struct HtmlRead HtmlRead;
 typedef struct Hud Hud;
 typedef struct HueShader HueShader;
 typedef struct HueShader_ShaderClass HueShader_ShaderClass;
@@ -518,6 +554,8 @@ typedef struct IFontContextComponent IFontContextComponent;
 typedef struct IGraphicElement IGraphicElement;
 typedef struct IGraphicsData IGraphicsData;
 typedef struct IGraphicsFill IGraphicsFill;
+typedef struct IGraphicsPath IGraphicsPath;
+typedef struct IGraphicsStroke IGraphicsStroke;
 typedef struct IIMESupport IIMESupport;
 typedef struct IInvalidating IInvalidating;
 typedef struct ILayoutDirectionElement ILayoutDirectionElement;
@@ -525,6 +563,8 @@ typedef struct ILayoutElement ILayoutElement;
 typedef struct ILayoutManager ILayoutManager;
 typedef struct ILayoutManagerClient ILayoutManagerClient;
 typedef struct IList IList;
+typedef struct IME IME;
+typedef struct IMEConversionMode IMEConversionMode;
 typedef struct IMXMLObject IMXMLObject;
 typedef struct IModule IModule;
 typedef struct IModuleInfo IModuleInfo;
@@ -571,9 +611,11 @@ typedef struct IceSpike IceSpike;
 typedef struct IceSpikeLeft IceSpikeLeft;
 typedef struct IceSpikeTop IceSpikeTop;
 typedef struct IllegalOperationError IllegalOperationError;
+typedef struct ImageDecodingPolicy ImageDecodingPolicy;
 typedef struct IndexBuffer3D IndexBuffer3D;
 typedef struct IntUtil IntUtil;
 typedef struct InteractiveObject InteractiveObject;
+typedef struct InterpolationMethod InterpolationMethod;
 typedef struct Intro Intro;
 typedef struct IntroBg IntroBg;
 typedef struct IntroDialogue IntroDialogue;
@@ -594,15 +636,19 @@ typedef struct JSONToken JSONToken;
 typedef struct JSONTokenType JSONTokenType;
 typedef struct JSONTokenizer JSONTokenizer;
 typedef struct JayIsGames JayIsGames;
+typedef struct Kerning Kerning;
 typedef struct Keyboard Keyboard;
 typedef struct KeyboardEvent KeyboardEvent;
 typedef struct KongregateOffline KongregateOffline;
 typedef struct KongregateOfflinePart KongregateOfflinePart;
+typedef struct LastOperationStatus LastOperationStatus;
 typedef struct LayoutBase LayoutBase;
 typedef struct LayoutDirection LayoutDirection;
 typedef struct LayoutElementHelper LayoutElementHelper;
 typedef struct LayoutElementUIComponentUtils LayoutElementUIComponentUtils;
 typedef struct LayoutManager LayoutManager;
+typedef struct LigatureLevel LigatureLevel;
+typedef struct LineJustification LineJustification;
 typedef struct ListenerEntry ListenerEntry;
 typedef struct Loader Loader;
 typedef struct LoaderContext LoaderContext;
@@ -635,6 +681,7 @@ typedef struct ModuleInfoProxy ModuleInfoProxy;
 typedef struct ModuleManager ModuleManager;
 typedef struct ModuleManagerGlobals ModuleManagerGlobals;
 typedef struct ModuleManagerImpl ModuleManagerImpl;
+typedef struct MorphShape MorphShape;
 typedef struct Mouse Mouse;
 typedef struct MouseEvent MouseEvent;
 typedef struct MoveEvent MoveEvent;
@@ -652,6 +699,8 @@ typedef struct Music_IsisSong Music_IsisSong;
 typedef struct Music_TitleSong Music_TitleSong;
 typedef struct Music_TownSong Music_TownSong;
 typedef struct NameUtil NameUtil;
+typedef struct NativeError NativeError;
+typedef struct NativeWindow NativeWindow;
 typedef struct NavigationUnit NavigationUnit;
 typedef struct NgMedal NgMedal;
 typedef struct Nom Nom;
@@ -660,6 +709,7 @@ typedef struct ObjectProxy ObjectProxy;
 typedef struct ObjectUtil ObjectUtil;
 typedef struct OnDemandEventDispatcher OnDemandEventDispatcher;
 typedef struct OrderedObject OrderedObject;
+typedef struct Orientation3D Orientation3D;
 typedef struct OverlayDepth OverlayDepth;
 typedef struct PNGEncoder PNGEncoder;
 typedef struct PauseLayer PauseLayer;
@@ -698,9 +748,11 @@ typedef struct RSLItem RSLItem;
 typedef struct RSLListLoader RSLListLoader;
 typedef struct Radar Radar;
 typedef struct RangeError RangeError;
+typedef struct RectangleTexture RectangleTexture;
 typedef struct ReferenceError ReferenceError;
 typedef struct RegExp RegExp;
 typedef struct RegExpParser RegExpParser;
+typedef struct RenderingMode RenderingMode;
 typedef struct Request Request;
 typedef struct ResizeEvent ResizeEvent;
 typedef struct ResizeMode ResizeMode;
@@ -724,6 +776,7 @@ typedef struct SaveKey SaveKey;
 typedef struct SavePoint SavePoint;
 typedef struct SaveRating SaveRating;
 typedef struct SavingText SavingText;
+typedef struct Scene Scene;
 typedef struct Score Score;
 typedef struct ScoreBoard ScoreBoard;
 typedef struct ScoreBoardPeriod ScoreBoardPeriod;
@@ -785,11 +838,14 @@ typedef struct Sfx_Stomp1 Sfx_Stomp1;
 typedef struct Shader Shader;
 typedef struct ShaderData ShaderData;
 typedef struct ShaderFilter ShaderFilter;
+typedef struct ShaderInput ShaderInput;
+typedef struct ShaderParameter ShaderParameter;
 typedef struct ShadowNumber ShadowNumber;
 typedef struct Shape Shape;
 typedef struct SharedObject SharedObject;
 typedef struct SharedObjectFlushStatus SharedObjectFlushStatus;
 typedef struct ShellShield ShellShield;
+typedef struct SimpleButton SimpleButton;
 typedef struct Singleton Singleton;
 typedef struct SkillText SkillText;
 typedef struct SmartURLLoader SmartURLLoader;
@@ -806,14 +862,19 @@ typedef struct SoundChannel SoundChannel;
 typedef struct SoundLoaderContext SoundLoaderContext;
 typedef struct SoundMixer SoundMixer;
 typedef struct SoundTransform SoundTransform;
+typedef struct SpaceJustifier SpaceJustifier;
 typedef struct SplashLayer SplashLayer;
 typedef struct SponsorMoreGames SponsorMoreGames;
 typedef struct SponsorSplash SponsorSplash;
+typedef struct SpreadMethod SpreadMethod;
 typedef struct Sprite Sprite;
 typedef struct Stage Stage;
 typedef struct Stage3D Stage3D;
 typedef struct StageAlign StageAlign;
 typedef struct StageScaleMode StageScaleMode;
+typedef struct StageVideo StageVideo;
+typedef struct StageVideoAvailability StageVideoAvailability;
+typedef struct StageVideoAvailabilityEvent StageVideoAvailabilityEvent;
 typedef struct Star Star;
 typedef struct StarInward StarInward;
 typedef struct StarInwardLayer StarInwardLayer;
@@ -822,6 +883,7 @@ typedef struct StarOutward StarOutward;
 typedef struct StarOutwardLayer StarOutwardLayer;
 typedef struct State State;
 typedef struct StateChangeEvent StateChangeEvent;
+typedef struct StaticText StaticText;
 typedef struct StatusEvent StatusEvent;
 typedef struct Step Step;
 typedef struct StringUtil StringUtil;
@@ -832,15 +894,30 @@ typedef struct StyleManagerImpl StyleManagerImpl;
 typedef struct StyleModuleInfo StyleModuleInfo;
 typedef struct StyleProtoChain StyleProtoChain;
 typedef struct StyleProxy StyleProxy;
+typedef struct StyleSheet StyleSheet;
 typedef struct Subscreen Subscreen;
 typedef struct SuperUniqueItem SuperUniqueItem;
+typedef struct SwfCharacter SwfCharacter;
+typedef struct SwfChunk SwfChunk;
+typedef struct SwfClip SwfClip;
+typedef struct SwfFilter SwfFilter;
+typedef struct SwfFrames SwfFrames;
 typedef struct SwfHeader SwfHeader;
+typedef struct SwfLive SwfLive;
+typedef struct SwfPlace SwfPlace;
+typedef struct SwfShape SwfShape;
 typedef struct SwfSound SwfSound;
+typedef struct SwfStream SwfStream;
+typedef struct SwfTimeline SwfTimeline;
+typedef struct SwfVideo SwfVideo;
 typedef struct SyntaxError SyntaxError;
 typedef struct SystemChildrenList SystemChildrenList;
 typedef struct SystemManager SystemManager;
 typedef struct SystemManagerGlobals SystemManagerGlobals;
 typedef struct SystemRawChildrenList SystemRawChildrenList;
+typedef struct TabAlignment TabAlignment;
+typedef struct TabStop TabStop;
+typedef struct TextBaseline TextBaseline;
 typedef struct TextBlock TextBlock;
 typedef struct TextElement TextElement;
 typedef struct TextEvent TextEvent;
@@ -851,10 +928,18 @@ typedef struct TextFieldType TextFieldType;
 typedef struct TextFormat TextFormat;
 typedef struct TextFormatAlign TextFormatAlign;
 typedef struct TextHtml TextHtml;
+typedef struct TextJustifier TextJustifier;
 typedef struct TextLine TextLine;
+typedef struct TextLineCreationResult TextLineCreationResult;
+typedef struct TextLineLetters TextLineLetters;
 typedef struct TextLineMetrics TextLineMetrics;
+typedef struct TextLineMirrorRegion TextLineMirrorRegion;
+typedef struct TextLineValidity TextLineValidity;
 typedef struct TextRestrict TextRestrict;
+typedef struct TextRotation TextRotation;
+typedef struct TextSnapshot TextSnapshot;
 typedef struct Texture Texture;
+typedef struct TextureBase TextureBase;
 typedef struct Timer Timer;
 typedef struct TimerEvent TimerEvent;
 typedef struct TimerQueue TimerQueue;
@@ -874,6 +959,7 @@ typedef struct TweenEffect TweenEffect;
 typedef struct TweenEffectInstance TweenEffectInstance;
 typedef struct TweenEvent TweenEvent;
 typedef struct TypeError TypeError;
+typedef struct TypographicCase TypographicCase;
 typedef struct UIComponent UIComponent;
 typedef struct UIComponentCachePolicy UIComponentCachePolicy;
 typedef struct UIComponentDescriptor UIComponentDescriptor;
@@ -888,6 +974,8 @@ typedef struct URLLoaderDataFormat URLLoaderDataFormat;
 typedef struct URLRequest URLRequest;
 typedef struct URLRequestMethod URLRequestMethod;
 typedef struct URLVariables URLVariables;
+typedef struct UncaughtErrorEvent UncaughtErrorEvent;
+typedef struct UncaughtErrorEvents UncaughtErrorEvents;
 typedef struct UnicodeFold UnicodeFold;
 typedef struct UniqueBlocks UniqueBlocks;
 typedef struct UniqueItem UniqueItem;
@@ -897,12 +985,15 @@ typedef struct ValidationResult ValidationResult;
 typedef struct ValidationResultEvent ValidationResultEvent;
 typedef struct Vector3D Vector3D;
 typedef struct VertexBuffer3D VertexBuffer3D;
+typedef struct Video Video;
+typedef struct VideoTexture VideoTexture;
 typedef struct WorldMap WorldMap;
 typedef struct WorldMap_WorldMapBgTxt WorldMap_WorldMapBgTxt;
 typedef struct WorldMap_WorldMapFgTxt WorldMap_WorldMapFgTxt;
 typedef struct WorldMap_WorldMapSkyTxt WorldMap_WorldMapSkyTxt;
 typedef struct WorldMap_WorldMapSpTxt WorldMap_WorldMapSpTxt;
 typedef struct XMLNode XMLNode;
+typedef struct XMLNodeType XMLNodeType;
 typedef struct XMLNotifier XMLNotifier;
 typedef struct XMLNotifierSingleton XMLNotifierSingleton;
 typedef struct Zoom Zoom;
@@ -914,39 +1005,26 @@ typedef struct com_newgrounds_File com_newgrounds_File;
 typedef struct main_ main_;
 typedef struct mx_geom_Transform mx_geom_Transform;
 typedef struct mx_preloaders_Preloader mx_preloaders_Preloader;
-typedef struct pkgfn_casi32 pkgfn_casi32;
+typedef struct mx_resources_LocaleID mx_resources_LocaleID;
 typedef struct pkgfn_clearInterval pkgfn_clearInterval;
 typedef struct pkgfn_decodeURI pkgfn_decodeURI;
 typedef struct pkgfn_decodeURIComponent pkgfn_decodeURIComponent;
-typedef struct pkgfn_domain pkgfn_domain;
 typedef struct pkgfn_encodeURI pkgfn_encodeURI;
 typedef struct pkgfn_encodeURIComponent pkgfn_encodeURIComponent;
 typedef struct pkgfn_escape pkgfn_escape;
-typedef struct pkgfn_lf32 pkgfn_lf32;
-typedef struct pkgfn_lf64 pkgfn_lf64;
-typedef struct pkgfn_li16 pkgfn_li16;
-typedef struct pkgfn_li32 pkgfn_li32;
-typedef struct pkgfn_li8 pkgfn_li8;
-typedef struct pkgfn_mfence pkgfn_mfence;
 typedef struct pkgfn_navigateToURL pkgfn_navigateToURL;
-typedef struct pkgfn_scratch pkgfn_scratch;
 typedef struct pkgfn_setInterval pkgfn_setInterval;
-typedef struct pkgfn_sf32 pkgfn_sf32;
-typedef struct pkgfn_sf64 pkgfn_sf64;
-typedef struct pkgfn_si16 pkgfn_si16;
-typedef struct pkgfn_si32 pkgfn_si32;
-typedef struct pkgfn_si8 pkgfn_si8;
-typedef struct pkgfn_sxi1 pkgfn_sxi1;
-typedef struct pkgfn_sxi16 pkgfn_sxi16;
-typedef struct pkgfn_sxi8 pkgfn_sxi8;
+typedef struct pkgfn_setTimeout pkgfn_setTimeout;
 typedef struct pkgfn_unescape pkgfn_unescape;
-typedef struct pkgvar__scratch pkgvar__scratch;
+typedef struct spark_primitives_supportClasses_GraphicElement spark_primitives_supportClasses_GraphicElement;
 
 /* ---- virtual methods of the translated classes ---- */
 typedef struct GameVT {
 	void *DisplayObject_contentRect;
 	void *DisplayObject_contentBox;
+	void *DisplayObject_solidRect;
 	void *DisplayObject_renderContent;
+	void *DisplayObject_sigOf;
 	void *FlxObject_update;
 	void *FlxObject_render;
 	void *FlxObject_destroy;
@@ -971,13 +1049,19 @@ typedef struct GameVT {
 	void *FlxState_create;
 	void *FlxState_update;
 	void *FlxState_destroy;
+	void *DisplayObject_get_alpha;
+	void *DisplayObject_set_alpha;
+	void *DisplayObject_set_cacheAsBitmap;
 	void *DisplayObject_get_mask;
 	void *DisplayObject_set_mask;
-	void *DisplayObject_sigOf;
+	void *DisplayObject_dropPictures;
 	void *EventDispatcher_addEventListener;
 	void *EventDispatcher_removeEventListener;
 	void *DisplayObject_get_mouseX;
 	void *DisplayObject_get_mouseY;
+	void *DisplayObject_renderLayered;
+	void *DisplayObject_get_filters;
+	void *DisplayObject_set_filters;
 	void *DisplayObject_get_parent;
 	void *EventDispatcher_eventParent;
 	void *DisplayObject_get_stage;
@@ -986,6 +1070,7 @@ typedef struct GameVT {
 	void *DisplayObject_localToGlobal;
 	void *DisplayObject_globalToLocal;
 	void *DisplayObject_addBounds;
+	void *DisplayObject_addPoints;
 	void *DisplayObject_get_width;
 	void *DisplayObject_set_width;
 	void *DisplayObject_get_height;
@@ -993,13 +1078,19 @@ typedef struct GameVT {
 	void *DisplayObject_contentHitTest;
 	void *DisplayObject_hitTestLocal;
 	void *DisplayObject_hitTestPoint;
+	void *DisplayObject_underChildren;
+	void *DisplayObject_mouseHitTest;
+	void *DisplayObject_staticText;
 	void *DisplayObject_renderTree;
 	void *DisplayObject_contentCacheKey;
 	void *DisplayObject_pixelContent;
 	void *DisplayObject_contentRecordable;
+	void *DisplayObject_contentDrawn;
+	void *DisplayObject_contentPolygons;
 	void *DisplayObject_drawContent;
 	void *DisplayObject_get_transform;
 	void *DisplayObject_set_transform;
+	void *DisplayObject_filterReach;
 	void *DisplayObjectContainer_get_numChildren;
 	void *DisplayObjectContainer_getObjectsUnderPoint;
 	void *DisplayObjectContainer_addChild;
@@ -1013,17 +1104,33 @@ typedef struct GameVT {
 	void *DisplayObjectContainer_swapChildrenAt;
 	void *DisplayObjectContainer_swapChildren;
 	void *DisplayObjectContainer_contains;
+	void *InteractiveObject_tabByItself;
+	void *EventDispatcher_dispatchEvent;
 	void *Sprite_stopDrag;
 	void *EventDispatcher_holdsMethodsWeakly;
+	void *Video_get_videoWidth;
+	void *Video_get_videoHeight;
+	void *TextureBase_dispose;
+	void *Texture_uploadFromBitmapData;
+	void *Texture_uploadFromByteArray;
 	void *Event_clone;
-	void *EventDispatcher_dispatchEvent;
+	void *Event_toString;
 	void *IEventDispatcher_addEventListener;
 	void *IEventDispatcher_removeEventListener;
 	void *IEventDispatcher_dispatchEvent;
 	void *IEventDispatcher_hasEventListener;
 	void *IEventDispatcher_willTrigger;
+	void *FileReference_get_size;
+	void *BitmapFilter_shadowAlone;
+	void *BitmapFilter_aloneAt;
 	void *BitmapFilter_clone;
+	void *BitmapFilter_isNoOp;
 	void *BitmapFilter_applyTo;
+	void *BitmapFilter_padX;
+	void *BitmapFilter_padY;
+	void *BitmapFilter_filterKey;
+	void *BitmapFilter_sigKey;
+	void *BitmapFilter_gpuScratch;
 	void *Transform_get_matrix3D;
 	void *Transform_set_matrix3D;
 	void *Transform_get_perspectiveProjection;
@@ -1036,6 +1143,11 @@ typedef struct GameVT {
 	void *Transform_get_concatenatedMatrix;
 	void *Transform_get_concatenatedColorTransform;
 	void *Transform_get_pixelBounds;
+	void *ContentElement_get_rawText;
+	void *ContentElement_get_text;
+	void *ContentElement_leaves;
+	void *TextJustifier_get_everywhere;
+	void *TextJustifier_clone;
 	void *TextField_setTextFormat;
 	void *TextField_set_text;
 	void *TextField_insertXMLText;
@@ -1579,13 +1691,10 @@ typedef struct GameVT {
 	void *IVisualElementContainer_swapElementsAt;
 	void *RSLItem_load;
 	void *DisplayObject_get_visible;
-	void *DisplayObject_get_alpha;
-	void *UIComponent_set_alpha;
 	void *DisplayObject_get_blendMode;
 	void *UIComponent_set_blendMode;
 	void *InteractiveObject_get_doubleClickEnabled;
 	void *UIComponent_set_enabled;
-	void *DisplayObject_get_filters;
 	void *UIComponent_get_focusPane;
 	void *UIComponent_set_focusPane;
 	void *UIComponent_get_baselinePosition;
@@ -2442,42 +2551,6 @@ typedef struct GameVT {
 	AS3_OBJECT_FIELDS
 #define ARGUMENTERROR_FIELDS \
 	ERROR_FIELDS
-#define PKGVAR__SCRATCH_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SCRATCH_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_DOMAIN_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_LI8_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_LI16_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_LI32_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_LF32_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_LF64_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SI8_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SI16_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SI32_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SF32_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SF64_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SXI1_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SXI8_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_SXI16_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_CASI32_FIELDS \
-	AS3_OBJECT_FIELDS
-#define PKGFN_MFENCE_FIELDS \
-	AS3_OBJECT_FIELDS
 #define DATE_FIELDS \
 	AS3_OBJECT_FIELDS \
 	struct As3Dict *_dyn; \
@@ -2500,6 +2573,10 @@ typedef struct GameVT {
 	AS3_OBJECT_FIELDS
 #define ACCESSIBILITY_FIELDS \
 	AS3_OBJECT_FIELDS
+#define ACCESSIBILITYIMPLEMENTATION_FIELDS \
+	AS3_OBJECT_FIELDS \
+	bool stub; \
+	uint32_t errno_;
 #define ACCESSIBILITYPROPERTIES_FIELDS \
 	AS3_OBJECT_FIELDS \
 	const char *name; \
@@ -2510,11 +2587,17 @@ typedef struct GameVT {
 	bool noAutoLabeling;
 #define BITMAP_FIELDS \
 	DISPLAYOBJECT_FIELDS \
-	BitmapData *bitmapData; \
+	BitmapData *_bitmapData; \
 	const char *pixelSnapping; \
 	bool smoothing;
 #define BLENDMODE_FIELDS \
 	AS3_OBJECT_FIELDS
+#define BROADCASTENTRY_FIELDS \
+	AS3_OBJECT_FIELDS \
+	int32_t behind; \
+	DisplayObject *_held; \
+	Any _cell; \
+	bool _strong;
 #define DISPLAYOBJECT_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	const char *name; \
@@ -2522,12 +2605,14 @@ typedef struct GameVT {
 	Number y; \
 	Number scaleX; \
 	Number scaleY; \
-	Number alpha; \
+	Number _alpha; \
 	bool visible; \
-	bool cacheAsBitmap; \
+	bool _cacheAsBitmap; \
+	Number stereoDepth; \
 	DisplayObject *_mask; \
 	DisplayObject *_maskOwner; \
 	bool _maskLayer; \
+	bool _wasShown; \
 	DisplayObjectContainer *_parent; \
 	Number _rotation; \
 	Number _rotCos; \
@@ -2537,9 +2622,11 @@ typedef struct GameVT {
 	Number _mb; \
 	Number _mc; \
 	Number _md; \
+	bool _keeps; \
+	int32_t _keptFrame; \
 	LoaderInfo *loadedBy; \
 	const char *blendMode; \
-	As3List *filters; \
+	As3List *ownFilters; \
 	Rectangle *scrollRect; \
 	Any opaqueBackground; \
 	Any accessibilityProperties; \
@@ -2555,6 +2642,20 @@ typedef struct GameVT {
 	int32_t _clipStill; \
 	int32_t _clipFrame; \
 	BitmapData *_filterBd; \
+	Number _filterNowKey; \
+	int32_t _filterNowSince; \
+	BitmapData *_filterSrcBd; \
+	Number _filterSrcKey; \
+	BitmapData *_filterLocBd; \
+	Number _filterLocKey; \
+	Number _filterLocSeen; \
+	Number _filterLocScale; \
+	int32_t _filterLocBl; \
+	int32_t _filterLocBt; \
+	int32_t _filterLocPx; \
+	int32_t _filterLocPy; \
+	int32_t _filterLocW; \
+	int32_t _filterLocH; \
 	Number _filterKey; \
 	int32_t _filterW; \
 	int32_t _filterH; \
@@ -2571,13 +2672,26 @@ typedef struct GameVT {
 	Number _cacheMty; \
 	bool _cacheHasM; \
 	int32_t _cacheFrame; \
-	As3List *_ct;
+	As3List *_ct; \
+	HitBox *_hitBox; \
+	uint32_t _movedAt; \
+	uint32_t _insideAt; \
+	DisplayObject *holder; \
+	bool lively;
 #define DISPLAYOBJECTCONTAINER_FIELDS \
 	INTERACTIVEOBJECT_FIELDS \
 	bool mouseChildren; \
 	bool tabChildren; \
 	As3List *_children; \
-	bool passedUp;
+	bool passedUp; \
+	As3List *_outline; \
+	uint32_t _outlineAt; \
+	As3List *_still; \
+	int32_t _stillTurns;
+#define FRAMELABEL_FIELDS \
+	EVENTDISPATCHER_FIELDS \
+	const char *_name; \
+	int32_t _frame;
 #define GRADIENTTYPE_FIELDS \
 	AS3_OBJECT_FIELDS
 #define GRAPHICS_FIELDS \
@@ -2586,13 +2700,23 @@ typedef struct GameVT {
 	As3List *_fill; \
 	As3List *_line; \
 	As3List *_points; \
+	As3List *_runs; \
+	int32_t _runFrom; \
 	As3List *_freePaths; \
 	As3List *_freePoints; \
 	Number _x; \
 	Number _y; \
+	bool _nonZero; \
 	int32_t _version; \
+	DisplayObject *holder; \
+	As3List *_maskPaths; \
+	int32_t _maskVersion; \
+	Graphics *_sliced; \
+	As3List *_slicedKey; \
 	int32_t _boundsVersion; \
-	As3List *_boundsKept;
+	As3List *_boundsKept; \
+	int32_t _askedVersion; \
+	As3List *_askedKept;
 #define GRAPHICSBITMAPFILL_FIELDS \
 	AS3_OBJECT_FIELDS \
 	BitmapData *bitmapData; \
@@ -2601,12 +2725,24 @@ typedef struct GameVT {
 	bool smooth;
 #define GRAPHICSENDFILL_FIELDS \
 	AS3_OBJECT_FIELDS
+#define GRAPHICSGRADIENTFILL_FIELDS \
+	AS3_OBJECT_FIELDS \
+	As3List *colors; \
+	As3List *alphas; \
+	As3List *ratios; \
+	Matrix *matrix; \
+	Number focalPointRatio; \
+	const char *_type; \
+	const char *_spreadMethod; \
+	const char *_interpolationMethod;
 #define GRAPHICSPATH_FIELDS \
 	AS3_OBJECT_FIELDS \
 	As3List *commands; \
 	As3List *data; \
 	const char *winding;
 #define GRAPHICSPATHCOMMAND_FIELDS \
+	AS3_OBJECT_FIELDS
+#define GRAPHICSPATHWINDING_FIELDS \
 	AS3_OBJECT_FIELDS
 #define GRAPHICSSOLIDFILL_FIELDS \
 	AS3_OBJECT_FIELDS \
@@ -2627,15 +2763,26 @@ typedef struct GameVT {
 	As3List *vertices; \
 	As3List *uvtData; \
 	const char *culling;
+#define HITBOX_FIELDS \
+	AS3_OBJECT_FIELDS \
+	uint32_t stamp; \
+	bool any; \
+	Number left; \
+	Number top; \
+	Number right; \
+	Number bottom;
 #define INTERACTIVEOBJECT_FIELDS \
 	DISPLAYOBJECT_FIELDS \
 	bool mouseEnabled; \
 	bool doubleClickEnabled; \
-	bool tabEnabled; \
-	int32_t tabIndex; \
 	Any focusRect; \
 	Any contextMenu; \
-	bool needsSoftKeyboard;
+	bool needsSoftKeyboard; \
+	AccessibilityImplementation *accessibilityImplementation; \
+	int32_t _tabEnabled; \
+	int32_t _tabIndex;
+#define INTERPOLATIONMETHOD_FIELDS \
+	AS3_OBJECT_FIELDS
 #define KONGREGATEOFFLINE_FIELDS \
 	MOVIECLIP_FIELDS \
 	KongregateOfflinePart *services; \
@@ -2654,7 +2801,7 @@ typedef struct GameVT {
 	DisplayObject *_content; \
 	uint32_t _pending; \
 	uint32_t _gen; \
-	Any uncaughtErrorEvents;
+	UncaughtErrorEvents *uncaughtErrorEvents;
 #define LOADERINFO_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	const char *url; \
@@ -2671,12 +2818,15 @@ typedef struct GameVT {
 	DisplayObject *content; \
 	Any loader; \
 	EventDispatcher *sharedEvents; \
-	Any applicationDomain; \
+	ApplicationDomain *applicationDomain; \
 	bool isURLInaccessible; \
 	bool childAllowsParent; \
 	bool parentAllowsChild; \
 	bool sameDomain; \
-	Any bytes;
+	Any bytes; \
+	UncaughtErrorEvents *uncaughtErrorEvents;
+#define MORPHSHAPE_FIELDS \
+	SWFSHAPE_FIELDS
 #define MOVIECLIP_FIELDS \
 	SPRITE_FIELDS \
 	struct As3Dict *_dyn; \
@@ -2684,8 +2834,12 @@ typedef struct GameVT {
 	bool _playing; \
 	int32_t _frame; \
 	int32_t _frames; \
+	bool _onFrame; \
 	bool _listed; \
 	bool _isOffStage; \
+	int32_t _behind; \
+	bool _letGo; \
+	int32_t _deadAt; \
 	Any _swfShow; \
 	Any _swfDraw; \
 	bool _swfQuiet; \
@@ -2693,12 +2847,35 @@ typedef struct GameVT {
 	int32_t _swfCount; \
 	As3List *_labelNames; \
 	As3List *_labelFrames; \
+	int32_t _labelAt; \
+	const char *_labelNow; \
 	Any _scripts; \
-	Any currentScene; \
-	As3List *scenes; \
+	int32_t _sentTo; \
+	bool _sentPlays; \
+	int32_t _dueRound; \
+	As3List *_sceneNames; \
+	Any _swfDrop; \
+	SwfStream *_swfStream; \
+	As3List *_scenes; \
+	As3List *_sceneFrom; \
 	bool trackAsMenu;
+#define NATIVEWINDOW_FIELDS \
+	EVENTDISPATCHER_FIELDS \
+	Stage *_stage; \
+	Rectangle *_bounds; \
+	const char *title; \
+	bool visible; \
+	bool alwaysInFront; \
+	Point *minSize; \
+	Point *maxSize; \
+	Any menu;
 #define PNGDECODER_FIELDS \
 	AS3_OBJECT_FIELDS
+#define SCENE_FIELDS \
+	AS3_OBJECT_FIELDS \
+	const char *_name; \
+	As3List *_labels; \
+	int32_t _numFrames;
 #define SHADER_FIELDS \
 	AS3_OBJECT_FIELDS \
 	ShaderData *data; \
@@ -2707,16 +2884,48 @@ typedef struct GameVT {
 #define SHADERDATA_FIELDS \
 	AS3_OBJECT_FIELDS \
 	struct As3Dict *_dyn;
+#define SHADERINPUT_FIELDS \
+	AS3_OBJECT_FIELDS \
+	struct As3Dict *_dyn; \
+	Any input; \
+	int32_t width; \
+	int32_t height; \
+	int32_t channels; \
+	int32_t index_;
+#define SHADERPARAMETER_FIELDS \
+	AS3_OBJECT_FIELDS \
+	struct As3Dict *_dyn; \
+	As3List *value; \
+	const char *type; \
+	int32_t index_;
 #define SHAPE_FIELDS \
 	DISPLAYOBJECT_FIELDS \
 	Graphics *_graphics;
+#define SIMPLEBUTTON_FIELDS \
+	INTERACTIVEOBJECT_FIELDS \
+	DisplayObject *upState; \
+	DisplayObject *overState; \
+	DisplayObject *downState; \
+	DisplayObject *hitTestState; \
+	bool useHandCursor; \
+	bool trackAsMenu; \
+	SoundTransform *_soundTransform; \
+	bool _enabled; \
+	bool over; \
+	bool pressed; \
+	bool held; \
+	As3List *_sounds; \
+	Any _startSound;
+#define SPREADMETHOD_FIELDS \
+	AS3_OBJECT_FIELDS
 #define SPRITE_FIELDS \
 	DISPLAYOBJECTCONTAINER_FIELDS \
 	bool buttonMode; \
 	bool useHandCursor; \
 	Sprite *hitArea; \
-	Any soundTransform; \
-	Graphics *_graphics;
+	SoundTransform *_soundTransform; \
+	Graphics *_graphics; \
+	DisplayObject *_dropTarget;
 #define STAGE_FIELDS \
 	DISPLAYOBJECTCONTAINER_FIELDS \
 	int32_t stageWidth; \
@@ -2727,12 +2936,12 @@ typedef struct GameVT {
 	const char *align; \
 	const char *quality; \
 	const char *displayState; \
-	InteractiveObject *focus; \
 	bool stageFocusRect; \
 	int32_t fullScreenWidth; \
 	int32_t fullScreenHeight; \
 	Any fullScreenSourceRect; \
 	bool mouseChildrenEnabled; \
+	bool mouseLock; \
 	bool showDefaultContextMenu; \
 	bool allowsFullScreen; \
 	bool allowsFullScreenInteractive; \
@@ -2745,61 +2954,271 @@ typedef struct GameVT {
 	const char *colorCorrection; \
 	const char *colorCorrectionSupport; \
 	As3List *stage3Ds; \
-	bool invalidated;
+	InteractiveObject *_focus; \
+	NativeWindow *window; \
+	bool invalidated; \
+	bool loadTold;
 #define STAGE3D_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	Context3D *context3D; \
 	Number x; \
 	Number y; \
-	bool visible;
+	bool visible; \
+	int32_t index_;
 #define STAGEALIGN_FIELDS \
 	AS3_OBJECT_FIELDS
 #define STAGESCALEMODE_FIELDS \
 	AS3_OBJECT_FIELDS
+#define SWFCHARACTER_FIELDS \
+	AS3_OBJECT_FIELDS \
+	Number areaScale; \
+	int32_t areaWidth; \
+	int32_t areaHeight; \
+	As3Bytes *areaBits; \
+	int32_t id; \
+	uint32_t end; \
+	uint32_t offset; \
+	As3List *regions; \
+	int32_t kind; \
+	int32_t base; \
+	int32_t frameCount; \
+	Number x; \
+	Number y; \
+	Number scale; \
+	int32_t form; \
+	Number width; \
+	Number height; \
+	SwfFrames *_frames; \
+	int32_t _asked; \
+	uint32_t at; \
+	uint32_t size0; \
+	bool linked; \
+	int32_t _comesBack; \
+	bool clips; \
+	As3List *sounds; \
+	int32_t stream; \
+	As3List *labelNames; \
+	As3List *labelFrames; \
+	As3List *sceneNames; \
+	As3List *sceneFrames; \
+	As3List *states; \
+	DisplayObject *sample; \
+	const char *font; \
+	Number size; \
+	uint32_t color; \
+	int32_t align; \
+	int32_t flags; \
+	Number leading; \
+	const char *text; \
+	As3List *slots; \
+	As3List *resting; \
+	uint32_t _told; \
+	uint32_t _likely; \
+	uint32_t _looked; \
+	As3List *maskSlots; \
+	BitmapData *_picture; \
+	As3List *_solid; \
+	bool _solidKnown; \
+	int32_t _shown; \
+	int32_t _drawn; \
+	bool _rests;
+#define SWFCHUNK_FIELDS \
+	AS3_OBJECT_FIELDS \
+	int32_t served; \
+	int32_t brief; \
+	Number key; \
+	bool seen; \
+	int32_t still; \
+	int32_t skip; \
+	BitmapData *picture; \
+	bool ready; \
+	Number ox; \
+	Number oy;
+#define SWFCLIP_FIELDS \
+	AS3_OBJECT_FIELDS \
+	Sprite *_target; \
+	SwfCharacter *_c; \
+	As3List *_shown; \
+	As3List *_at; \
+	As3List *_spare; \
+	int32_t _spares; \
+	SwfStream *_stream; \
+	bool _changed; \
+	int32_t _frame; \
+	As3List *_chunks; \
+	Number _seenSx; \
+	Number _seenSy; \
+	bool _baking; \
+	bool _looked;
+#define SWFFRAMES_FIELDS \
+	AS3_OBJECT_FIELDS \
+	int32_t length; \
+	bool clips; \
+	bool named; \
+	bool filtered; \
+	int32_t _base; \
+	As3Bytes *_bytes; \
+	As3List *_at; \
+	As3List *_gone; \
+	As3List *_named; \
+	As3List *_which; \
+	As3List *_names; \
+	As3List *_filtered; \
+	As3List *_after; \
+	As3List *_filters;
 #define SWFHEADER_FIELDS \
 	AS3_OBJECT_FIELDS
+#define SWFLIVE_FIELDS \
+	AS3_OBJECT_FIELDS \
+	DisplayObject *object; \
+	SwfPlace *place; \
+	SwfLive *spare;
+#define SWFPLACE_FIELDS \
+	AS3_OBJECT_FIELDS \
+	int32_t at; \
+	int32_t depth; \
+	int32_t id; \
+	int32_t key; \
+	Number a; \
+	Number b; \
+	Number c; \
+	Number d; \
+	Number tx; \
+	Number ty; \
+	As3List *color; \
+	As3List *own; \
+	const char *name; \
+	const char *field; \
+	int32_t clipDepth; \
+	int32_t blend; \
+	bool hidden; \
+	As3List *filters;
+#define SWFSHAPE_FIELDS \
+	SHAPE_FIELDS \
+	SwfCharacter *_c;
+#define SWFSTREAM_FIELDS \
+	AS3_OBJECT_FIELDS \
+	MovieClip *_clip; \
+	int32_t _id; \
+	int32_t _from; \
+	bool _on; \
+	SoundChannel *_channel;
+#define SWFTIMELINE_FIELDS \
+	AS3_OBJECT_FIELDS
+#define SWFVIDEO_FIELDS \
+	VIDEO_FIELDS \
+	SwfCharacter *_c; \
+	int32_t _frame;
 #define CONTEXT3D_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	bool enableErrorChecking; \
 	Stage3D *stage3D; \
+	bool useHardware; \
 	BitmapData *backBuffer; \
+	BitmapData *backDepth; \
+	BitmapData *backStencil; \
 	BitmapData *renderTarget; \
+	BitmapData *renderDepth; \
+	BitmapData *renderStencil; \
 	Program3D *currentProgram; \
 	As3List *vertexConstants; \
 	As3List *fragmentConstants; \
-	As3List *attributeBuffers; \
-	As3List *attributeOffsets; \
-	As3List *attributeFormats; \
 	As3List *textures; \
+	As3List *samplerStates; \
+	As3List *samplerFixed; \
+	As3List *drawBuffers; \
+	As3List *drawOffsets; \
+	As3List *drawFormats; \
+	As3List *drawStrides; \
+	As3List *drawTextures; \
+	As3List *drawCubeFaces; \
+	int32_t cubeMask; \
+	As3List *matrixScratch; \
 	int32_t blendSource; \
 	int32_t blendDestination; \
 	int32_t cullFace; \
-	Rectangle *scissor;
+	bool depthMask; \
+	int32_t depthCompare; \
+	As3List *stencilCompare; \
+	As3List *stencilPass; \
+	As3List *stencilDepthFail; \
+	As3List *stencilStencilFail; \
+	int32_t stencilRef; \
+	int32_t stencilReadMask; \
+	int32_t stencilWriteMask; \
+	bool backStencilEnabled; \
+	bool renderStencilEnabled; \
+	bool colorMaskR; \
+	bool colorMaskG; \
+	bool colorMaskB; \
+	bool colorMaskA; \
+	bool disposed; \
+	Rectangle *scissor; \
+	bool shown; \
+	bool waits; \
+	Number waitRed; \
+	Number waitGreen; \
+	Number waitBlue; \
+	Number waitAlpha; \
+	Number waitDepth; \
+	uint32_t waitStencil; \
+	uint32_t waitMask; \
+	int32_t maxBackBufferWidth; \
+	int32_t maxBackBufferHeight;
 #define CONTEXT3DBLENDFACTOR_FIELDS \
 	AS3_OBJECT_FIELDS
+#define CONTEXT3DCOMPAREMODE_FIELDS \
+	AS3_OBJECT_FIELDS
+#define CONTEXT3DMIPFILTER_FIELDS \
+	AS3_OBJECT_FIELDS
+#define CONTEXT3DPROFILE_FIELDS \
+	AS3_OBJECT_FIELDS
 #define CONTEXT3DPROGRAMTYPE_FIELDS \
+	AS3_OBJECT_FIELDS
+#define CONTEXT3DSTENCILACTION_FIELDS \
+	AS3_OBJECT_FIELDS
+#define CONTEXT3DTEXTUREFILTER_FIELDS \
+	AS3_OBJECT_FIELDS
+#define CONTEXT3DTEXTUREFORMAT_FIELDS \
 	AS3_OBJECT_FIELDS
 #define CONTEXT3DTRIANGLEFACE_FIELDS \
 	AS3_OBJECT_FIELDS
 #define CONTEXT3DVERTEXBUFFERFORMAT_FIELDS \
 	AS3_OBJECT_FIELDS
+#define CONTEXT3DWRAPMODE_FIELDS \
+	AS3_OBJECT_FIELDS
 #define INDEXBUFFER3D_FIELDS \
 	AS3_OBJECT_FIELDS \
-	As3List *data; \
+	As3Bytes *data; \
 	int32_t numIndices;
 #define PROGRAM3D_FIELDS \
 	AS3_OBJECT_FIELDS \
 	As3Bytes *vertexCode; \
-	As3Bytes *fragmentCode;
+	As3Bytes *fragmentCode; \
+	Any _sampled;
+#define CUBETEXTURE_FIELDS \
+	TEXTUREBASE_FIELDS \
+	As3List *faces; \
+	int32_t size;
+#define RECTANGLETEXTURE_FIELDS \
+	TEXTURE_FIELDS
 #define TEXTURE_FIELDS \
-	AS3_OBJECT_FIELDS \
+	TEXTUREBASE_FIELDS
+#define TEXTUREBASE_FIELDS \
+	EVENTDISPATCHER_FIELDS \
 	BitmapData *bitmapData; \
+	BitmapData *depthBuffer; \
+	BitmapData *stencilBuffer; \
 	int32_t width; \
 	int32_t height; \
 	const char *format;
+#define VIDEOTEXTURE_FIELDS \
+	TEXTUREBASE_FIELDS \
+	int32_t videoWidth; \
+	int32_t videoHeight;
 #define VERTEXBUFFER3D_FIELDS \
 	AS3_OBJECT_FIELDS \
-	As3List *data; \
+	As3Bytes *data; \
 	int32_t numVertices; \
 	int32_t data32PerVertex;
 #define EOFERROR_FIELDS \
@@ -2808,6 +3227,9 @@ typedef struct GameVT {
 	ERROR_FIELDS
 #define IOERROR_FIELDS \
 	ERROR_FIELDS
+#define ASYNCERROREVENT_FIELDS \
+	ERROREVENT_FIELDS \
+	Error *error;
 #define CONTEXTMENUEVENT_FIELDS \
 	EVENT_FIELDS \
 	InteractiveObject *mouseTarget; \
@@ -2833,6 +3255,9 @@ typedef struct GameVT {
 	Any _dispatchTarget;
 #define EVENTPHASE_FIELDS \
 	AS3_OBJECT_FIELDS
+#define FILELISTEVENT_FIELDS \
+	EVENT_FIELDS \
+	As3List *files;
 #define FOCUSEVENT_FIELDS \
 	EVENT_FIELDS \
 	Any relatedObject; \
@@ -2882,6 +3307,9 @@ typedef struct GameVT {
 	As3Bytes *data;
 #define SECURITYERROREVENT_FIELDS \
 	ERROREVENT_FIELDS
+#define STAGEVIDEOAVAILABILITYEVENT_FIELDS \
+	EVENT_FIELDS \
+	const char *_availability;
 #define STATUSEVENT_FIELDS \
 	EVENT_FIELDS \
 	const char *code; \
@@ -2891,17 +3319,103 @@ typedef struct GameVT {
 	const char *text;
 #define TIMEREVENT_FIELDS \
 	EVENT_FIELDS
+#define UNCAUGHTERROREVENT_FIELDS \
+	ERROREVENT_FIELDS \
+	Any _error;
+#define UNCAUGHTERROREVENTS_FIELDS \
+	EVENTDISPATCHER_FIELDS
 #define FILE_FIELDS \
 	FILEREFERENCE_FIELDS \
 	const char *nativePath; \
-	bool isDirectory; \
 	bool isHidden; \
 	bool isPackage; \
 	bool isSymbolicLink; \
 	bool downloaded; \
 	bool preventBackup;
+#define BEVELFILTER_FIELDS \
+	BITMAPFILTER_FIELDS \
+	Number distance; \
+	Number angle; \
+	uint32_t highlightColor; \
+	Number highlightAlpha; \
+	uint32_t shadowColor; \
+	Number shadowAlpha; \
+	Number blurX; \
+	Number blurY; \
+	Number strength; \
+	int32_t quality; \
+	const char *type; \
+	bool knockout;
 #define BITMAPFILTER_FIELDS \
 	AS3_OBJECT_FIELDS
+#define BLURFILTER_FIELDS \
+	BITMAPFILTER_FIELDS \
+	Number blurX; \
+	Number blurY; \
+	int32_t quality;
+#define COLORMATRIXFILTER_FIELDS \
+	BITMAPFILTER_FIELDS \
+	As3List *_matrix;
+#define CONVOLUTIONFILTER_FIELDS \
+	BITMAPFILTER_FIELDS \
+	int32_t _matrixX; \
+	int32_t _matrixY; \
+	As3List *_matrix; \
+	Number divisor; \
+	Number bias; \
+	bool preserveAlpha; \
+	bool clamp; \
+	uint32_t _color; \
+	Number _alpha;
+#define DROPSHADOWFILTER_FIELDS \
+	BITMAPFILTER_FIELDS \
+	Number distance; \
+	Number _angle; \
+	uint32_t _color; \
+	Number _alpha; \
+	Number _blurX; \
+	Number _blurY; \
+	Number _strength; \
+	int32_t _quality; \
+	bool inner; \
+	bool knockout; \
+	bool hideObject;
+#define GLOWFILTER_FIELDS \
+	BITMAPFILTER_FIELDS \
+	uint32_t _color; \
+	Number _alpha; \
+	Number _blurX; \
+	Number _blurY; \
+	Number _strength; \
+	int32_t _quality; \
+	bool inner; \
+	bool knockout;
+#define GRADIENTBEVELFILTER_FIELDS \
+	BITMAPFILTER_FIELDS \
+	Number distance; \
+	Number angle; \
+	As3List *colors; \
+	As3List *alphas; \
+	As3List *ratios; \
+	Number blurX; \
+	Number blurY; \
+	Number strength; \
+	int32_t quality; \
+	const char *type; \
+	bool knockout;
+#define GRADIENTGLOWFILTER_FIELDS \
+	BITMAPFILTER_FIELDS \
+	Number distance; \
+	Number angle; \
+	As3List *colors; \
+	As3List *alphas; \
+	As3List *ratios; \
+	Number blurX; \
+	Number blurY; \
+	Number strength; \
+	int32_t quality; \
+	const char *type; \
+	bool knockout;
 #define SHADERFILTER_FIELDS \
 	BITMAPFILTER_FIELDS \
 	Shader *shader; \
@@ -2909,12 +3423,16 @@ typedef struct GameVT {
 	int32_t topExtension; \
 	int32_t rightExtension; \
 	int32_t bottomExtension;
+#define SWFFILTER_FIELDS \
+	AS3_OBJECT_FIELDS
 #define MATRIX3D_FIELDS \
 	AS3_OBJECT_FIELDS \
 	As3List *m;
+#define ORIENTATION3D_FIELDS \
+	AS3_OBJECT_FIELDS
 #define PERSPECTIVEPROJECTION_FIELDS \
 	AS3_OBJECT_FIELDS \
-	Number fieldOfView; \
+	Number _fieldOfView; \
 	Point *projectionCenter;
 #define TRANSFORM_FIELDS \
 	AS3_OBJECT_FIELDS \
@@ -2929,6 +3447,17 @@ typedef struct GameVT {
 	Number y; \
 	Number z; \
 	Number w;
+#define LASTOPERATIONSTATUS_FIELDS \
+	AS3_OBJECT_FIELDS
+#define LOCALEID_FIELDS \
+	AS3_OBJECT_FIELDS \
+	const char *_name; \
+	const char *_language; \
+	const char *_script; \
+	const char *_region; \
+	const char *_variant; \
+	Any _keys; \
+	const char *_status;
 #define SOUND_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	int32_t _id; \
@@ -2961,10 +3490,26 @@ typedef struct GameVT {
 	Number leftToRight; \
 	Number rightToLeft; \
 	Number rightToRight;
+#define STAGEVIDEO_FIELDS \
+	EVENTDISPATCHER_FIELDS \
+	int32_t depth; \
+	Point *pan; \
+	Rectangle *viewPort; \
+	Point *zoom;
+#define STAGEVIDEOAVAILABILITY_FIELDS \
+	AS3_OBJECT_FIELDS
 #define SWFSOUND_FIELDS \
 	AS3_OBJECT_FIELDS \
 	int32_t _id; \
 	int32_t _loops;
+#define VIDEO_FIELDS \
+	DISPLAYOBJECT_FIELDS \
+	int32_t deblocking; \
+	bool smoothing; \
+	int32_t _width; \
+	int32_t _height; \
+	Any _camera; \
+	BitmapData *_shown;
 #define FILEREFERENCE_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	const char *name; \
@@ -2977,7 +3522,8 @@ typedef struct GameVT {
 	const char *extension;
 #define LOCALCONNECTION_FIELDS \
 	EVENTDISPATCHER_FIELDS \
-	Any client; \
+	Any _client; \
+	const char *_name; \
 	bool isPerUser;
 #define PKGFN_NAVIGATETOURL_FIELDS \
 	AS3_OBJECT_FIELDS
@@ -2987,7 +3533,9 @@ typedef struct GameVT {
 	uint32_t objectEncoding; \
 	Any client; \
 	Number fps; \
-	const char *_name;
+	const char *_name; \
+	bool _own; \
+	uint32_t _written;
 #define SHAREDOBJECTFLUSHSTATUS_FIELDS \
 	AS3_OBJECT_FIELDS
 #define URLLOADER_FIELDS \
@@ -3022,16 +3570,21 @@ typedef struct GameVT {
 #define APPLICATIONDOMAIN_FIELDS \
 	AS3_OBJECT_FIELDS \
 	ApplicationDomain *parentDomain; \
-	Any domainMemory;
+	As3Bytes *_domainMemory;
 #define CAPABILITIES_FIELDS \
+	AS3_OBJECT_FIELDS
+#define IMAGEDECODINGPOLICY_FIELDS \
+	AS3_OBJECT_FIELDS
+#define IME_FIELDS \
+	AS3_OBJECT_FIELDS
+#define IMECONVERSIONMODE_FIELDS \
 	AS3_OBJECT_FIELDS
 #define LOADERCONTEXT_FIELDS \
 	AS3_OBJECT_FIELDS \
 	bool checkPolicyFile; \
 	ApplicationDomain *applicationDomain; \
-	Any securityDomain; \
+	SecurityDomain *securityDomain; \
 	bool allowCodeImport; \
-	bool allowLoadBytesCodeExecution; \
 	Any parameters; \
 	Any requestedContentParent; \
 	const char *imageDecodingPolicy;
@@ -3042,42 +3595,170 @@ typedef struct GameVT {
 	const char *domainID;
 #define ANTIALIASTYPE_FIELDS \
 	AS3_OBJECT_FIELDS
+#define BREAKOPPORTUNITY_FIELDS \
+	AS3_OBJECT_FIELDS
+#define CFFHINTING_FIELDS \
+	AS3_OBJECT_FIELDS
+#define CONTENTELEMENT_FIELDS \
+	AS3_OBJECT_FIELDS \
+	ElementFormat *_format; \
+	EventDispatcher *_mirror; \
+	GroupElement *_group; \
+	TextBlock *_block; \
+	const char *textRotation; \
+	Any userData;
+#define DIGITCASE_FIELDS \
+	AS3_OBJECT_FIELDS
+#define DIGITWIDTH_FIELDS \
+	AS3_OBJECT_FIELDS
+#define EASTASIANJUSTIFIER_FIELDS \
+	TEXTJUSTIFIER_FIELDS \
+	const char *justificationStyle; \
+	bool composeTrailingIdeographicSpaces;
 #define ELEMENTFORMAT_FIELDS \
 	AS3_OBJECT_FIELDS \
-	FontDescription *fontDescription; \
-	Number fontSize; \
-	uint32_t color; \
-	Number alpha; \
-	Number trackingRight; \
-	const char *locale;
+	bool _locked; \
+	FontDescription *_fontDescription; \
+	Number _fontSize; \
+	uint32_t _color; \
+	Number _alpha; \
+	const char *_textRotation; \
+	const char *_dominantBaseline; \
+	const char *_alignmentBaseline; \
+	Number _baselineShift; \
+	const char *_kerning; \
+	Number _trackingRight; \
+	Number _trackingLeft; \
+	const char *_locale; \
+	const char *_breakOpportunity; \
+	const char *_digitCase; \
+	const char *_digitWidth; \
+	const char *_ligatureLevel; \
+	const char *_typographicCase;
 #define FONTDESCRIPTION_FIELDS \
 	AS3_OBJECT_FIELDS \
-	const char *fontName; \
-	const char *fontWeight; \
-	const char *fontPosture; \
-	const char *fontLookup; \
-	const char *renderingMode; \
-	const char *cffHinting;
+	bool _locked; \
+	const char *_fontName; \
+	const char *_fontWeight; \
+	const char *_fontPosture; \
+	const char *_fontLookup; \
+	const char *_renderingMode; \
+	const char *_cffHinting;
 #define FONTLOOKUP_FIELDS \
+	AS3_OBJECT_FIELDS
+#define FONTMETRICS_FIELDS \
+	AS3_OBJECT_FIELDS \
+	Rectangle *emBox; \
+	Number strikethroughOffset; \
+	Number strikethroughThickness; \
+	Number underlineOffset; \
+	Number underlineThickness; \
+	Number subscriptOffset; \
+	Number subscriptScale; \
+	Number superscriptOffset; \
+	Number superscriptScale;
+#define FONTPOSTURE_FIELDS \
+	AS3_OBJECT_FIELDS
+#define FONTWEIGHT_FIELDS \
+	AS3_OBJECT_FIELDS
+#define GRAPHICELEMENT_FIELDS \
+	CONTENTELEMENT_FIELDS \
+	DisplayObject *_graphic; \
+	Number _width; \
+	Number _height;
+#define GROUPELEMENT_FIELDS \
+	CONTENTELEMENT_FIELDS \
+	As3List *_elements;
+#define KERNING_FIELDS \
+	AS3_OBJECT_FIELDS
+#define LIGATURELEVEL_FIELDS \
+	AS3_OBJECT_FIELDS
+#define LINEJUSTIFICATION_FIELDS \
+	AS3_OBJECT_FIELDS
+#define RENDERINGMODE_FIELDS \
+	AS3_OBJECT_FIELDS
+#define SPACEJUSTIFIER_FIELDS \
+	TEXTJUSTIFIER_FIELDS \
+	bool letterSpacing; \
+	Number minimumSpacing; \
+	Number optimumSpacing; \
+	Number maximumSpacing;
+#define TABALIGNMENT_FIELDS \
+	AS3_OBJECT_FIELDS
+#define TABSTOP_FIELDS \
+	AS3_OBJECT_FIELDS \
+	const char *alignment; \
+	Number position; \
+	const char *decimalAlignmentToken;
+#define TEXTBASELINE_FIELDS \
 	AS3_OBJECT_FIELDS
 #define TEXTBLOCK_FIELDS \
 	AS3_OBJECT_FIELDS \
-	TextElement *content; \
-	TextLine *firstLine; \
-	TextLine *lastLine; \
-	int32_t at;
+	bool applyNonLinearFontScaling; \
+	FontDescription *baselineFontDescription; \
+	Number baselineFontSize; \
+	const char *baselineZero; \
+	int32_t bidiLevel; \
+	const char *lineRotation; \
+	Any userData; \
+	ContentElement *_content; \
+	As3List *_tabStops; \
+	TextJustifier *_justifier; \
+	TextLine *_first; \
+	TextLine *_last; \
+	const char *_result; \
+	const char *_text; \
+	As3List *_leaves;
 #define TEXTELEMENT_FIELDS \
+	CONTENTELEMENT_FIELDS \
+	const char *_text;
+#define TEXTJUSTIFIER_FIELDS \
 	AS3_OBJECT_FIELDS \
-	const char *text; \
-	ElementFormat *elementFormat;
+	const char *_locale; \
+	const char *lineJustification;
 #define TEXTLINE_FIELDS \
 	DISPLAYOBJECTCONTAINER_FIELDS \
-	int32_t rawTextLength; \
-	Number textWidth; \
-	Number textHeight; \
-	Number ascent; \
-	Number descent; \
-	Number unjustifiedTextWidth;
+	const char *_chars; \
+	As3List *_elements; \
+	As3List *_x; \
+	As3List *_w; \
+	int32_t _shown; \
+	int32_t _begin; \
+	Number _ascent; \
+	Number _descent; \
+	Number _width; \
+	Number _natural; \
+	Number _specified; \
+	As3List *_regions; \
+	TextLineMirrorRegion *_under; \
+	TextBlock *_block; \
+	TextLine *_next; \
+	TextLine *_previous; \
+	const char *_validity; \
+	Any userData;
+#define TEXTLINECREATIONRESULT_FIELDS \
+	AS3_OBJECT_FIELDS
+#define TEXTLINELETTERS_FIELDS \
+	DISPLAYOBJECT_FIELDS \
+	int32_t id; \
+	As3List *parts; \
+	Number left; \
+	Number top; \
+	Number right; \
+	Number bottom;
+#define TEXTLINEMIRRORREGION_FIELDS \
+	AS3_OBJECT_FIELDS \
+	TextLine *_line; \
+	ContentElement *_element; \
+	Rectangle *_bounds; \
+	TextLineMirrorRegion *_next; \
+	TextLineMirrorRegion *_previous;
+#define TEXTLINEVALIDITY_FIELDS \
+	AS3_OBJECT_FIELDS
+#define TEXTROTATION_FIELDS \
+	AS3_OBJECT_FIELDS
+#define TYPOGRAPHICCASE_FIELDS \
+	AS3_OBJECT_FIELDS
 #define FONT_FIELDS \
 	AS3_OBJECT_FIELDS \
 	const char *fontName; \
@@ -3087,6 +3768,25 @@ typedef struct GameVT {
 	AS3_OBJECT_FIELDS
 #define GRIDFITTYPE_FIELDS \
 	AS3_OBJECT_FIELDS
+#define HTMLREAD_FIELDS \
+	AS3_OBJECT_FIELDS \
+	const char *value; \
+	TextFormat *base; \
+	const char *out; \
+	As3List *parts; \
+	TextFormat *tags; \
+	const char *told; \
+	const char *toldLine; \
+	As3List *lines; \
+	Number width; \
+	bool wrapped;
+#define STATICTEXT_FIELDS \
+	SWFSHAPE_FIELDS \
+	const char *_text;
+#define STYLESHEET_FIELDS \
+	EVENTDISPATCHER_FIELDS \
+	struct As3Dict *_dyn; \
+	Any _styles;
 #define TEXTFIELD_FIELDS \
 	INTERACTIVEOBJECT_FIELDS \
 	const char *antiAliasType; \
@@ -3107,9 +3807,10 @@ typedef struct GameVT {
 	bool mouseWheelEnabled; \
 	bool alwaysShowSelection; \
 	bool useRichTextClipboard; \
-	Any styleSheet; \
-	int32_t scrollH; \
 	const char *_text; \
+	StyleSheet *_sheet; \
+	const char *_html; \
+	HtmlRead *_read; \
 	TextFormat *_format; \
 	TextFormat *_default; \
 	bool _formatIsDefault; \
@@ -3119,6 +3820,7 @@ typedef struct GameVT {
 	Number _width; \
 	Number _height; \
 	int32_t _scrollV; \
+	int32_t _scrollH; \
 	As3List *_lines; \
 	As3List *_runs; \
 	int32_t _selBegin; \
@@ -3170,11 +3872,20 @@ typedef struct GameVT {
 	Number leading;
 #define TEXTRESTRICT_FIELDS \
 	AS3_OBJECT_FIELDS
+#define TEXTSNAPSHOT_FIELDS \
+	AS3_OBJECT_FIELDS \
+	const char *_text; \
+	As3List *_lineAfter; \
+	As3List *_selected; \
+	As3List *_from;
 #define CONTEXTMENU_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	As3List *customItems; \
 	ContextMenuBuiltInItems *builtInItems; \
-	As3List *items;
+	As3List *items; \
+	ContextMenuClipboardItems *clipboardItems; \
+	bool clipboardMenu; \
+	URLRequest *link;
 #define CONTEXTMENUBUILTINITEMS_FIELDS \
 	AS3_OBJECT_FIELDS \
 	bool forwardAndBack; \
@@ -3185,6 +3896,13 @@ typedef struct GameVT {
 	bool rewind; \
 	bool save; \
 	bool zoom;
+#define CONTEXTMENUCLIPBOARDITEMS_FIELDS \
+	AS3_OBJECT_FIELDS \
+	bool copy; \
+	bool cut; \
+	bool paste; \
+	bool clear; \
+	bool selectAll;
 #define CONTEXTMENUITEM_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	const char *caption; \
@@ -3203,6 +3921,8 @@ typedef struct GameVT {
 	AS3_OBJECT_FIELDS
 #define PKGFN_SETINTERVAL_FIELDS \
 	AS3_OBJECT_FIELDS
+#define PKGFN_SETTIMEOUT_FIELDS \
+	AS3_OBJECT_FIELDS
 #define TIMER_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	Number _delay; \
@@ -3218,17 +3938,24 @@ typedef struct GameVT {
 	const char *nodeValue; \
 	Any attributes; \
 	XMLNode *parentNode; \
-	As3List *childNodes;
+	As3List *childNodes; \
+	XMLNode *nextSibling; \
+	XMLNode *previousSibling;
+#define XMLNODETYPE_FIELDS \
+	AS3_OBJECT_FIELDS
 #define JSON_FIELDS \
 	AS3_OBJECT_FIELDS
 #define JSONPARSER_FIELDS \
 	AS3_OBJECT_FIELDS \
 	const char *text; \
 	int32_t at;
+#define NATIVEERROR_FIELDS \
+	AS3_OBJECT_FIELDS
 #define QNAME_FIELDS \
 	AS3_OBJECT_FIELDS \
 	const char *uri; \
-	const char *localName;
+	const char *localName; \
+	bool attributeName;
 #define RANGEERROR_FIELDS \
 	ERROR_FIELDS
 #define REFERENCEERROR_FIELDS \
@@ -3245,12 +3972,25 @@ typedef struct GameVT {
 	int32_t lastIndex; \
 	As3List *_tree; \
 	int32_t _groups; \
+	const char *_firstLit; \
+	bool _bolOnly; \
+	As3List *_names; \
+	bool _valid; \
+	As3List *_code; \
+	As3List *_classes; \
+	int32_t _loops; \
 	const char *_s; \
-	As3List *_caps;
+	int32_t _len; \
+	As3List *_stack; \
+	int32_t _sp; \
+	As3List *_reg; \
+	bool _gaveUp;
 #define REGEXPPARSER_FIELDS \
 	AS3_OBJECT_FIELDS \
 	As3List *tree; \
 	int32_t groups; \
+	As3List *names; \
+	bool broken; \
 	int32_t _p; \
 	const char *_pattern;
 #define SECURITYERROR_FIELDS \
@@ -5457,12 +6197,13 @@ typedef struct GameVT {
 	Any automaticRadioButtonGroups; \
 	int32_t _usingBridge; \
 	DisplayObjectContainer *_owner; \
+	DisplayObjectContainer *UIComponent___parent; \
 	Number _width; \
 	Number _height; \
 	Number _scaleX; \
 	Number _scaleY; \
 	bool _visible; \
-	Number _alpha; \
+	Number UIComponent___alpha; \
 	const char *_blendMode; \
 	bool blendShaderChanged; \
 	bool blendModeChanged; \
@@ -5563,6 +6304,7 @@ typedef struct GameVT {
 	const char *untruncatedText; \
 	bool mirror; \
 	Number _x; \
+	DisplayObjectContainer *UITextField___parent; \
 	void *_automationDelegate; \
 	const char *_automationName; \
 	Any _document; \
@@ -6054,7 +6796,7 @@ typedef struct GameVT {
 	ApplicationDomain *applicationDomain;
 #define LOCALESORTER_FIELDS \
 	AS3_OBJECT_FIELDS
-#define LOCALEID_FIELDS \
+#define MX_RESOURCES_LOCALEID_FIELDS \
 	AS3_OBJECT_FIELDS \
 	const char *lang; \
 	const char *script; \
@@ -6631,7 +7373,7 @@ typedef struct GameVT {
 	bool dragScrollHidesIndicator;
 #define LAYOUTELEMENTHELPER_FIELDS \
 	AS3_OBJECT_FIELDS
-#define GRAPHICELEMENT_FIELDS \
+#define SPARK_PRIMITIVES_SUPPORTCLASSES_GRAPHICELEMENT_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	bool displayObjectChanged; \
 	ColorTransform *_colorTransform; \
@@ -7664,186 +8406,6 @@ void ArgumentError_ctor(ArgumentError *self, const char *message, int32_t id);
 void ArgumentError_static_init(void);
 void ArgumentError_fields(ArgumentError *self);
 
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgvar__scratch {
-	PKGVAR__SCRATCH_FIELDS
-};
-extern const As3Class pkgvar__scratch_class;
-extern As3Bytes *pkgvar__scratch_value;
-pkgvar__scratch *pkgvar__scratch_new(void);
-void pkgvar__scratch_ctor(pkgvar__scratch *self);
-void pkgvar__scratch_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_scratch {
-	PKGFN_SCRATCH_FIELDS
-};
-extern const As3Class pkgfn_scratch_class;
-pkgfn_scratch *pkgfn_scratch_new(void);
-void pkgfn_scratch_ctor(pkgfn_scratch *self);
-As3Bytes *pkgfn_scratch_call(void);
-void pkgfn_scratch_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_domain {
-	PKGFN_DOMAIN_FIELDS
-};
-extern const As3Class pkgfn_domain_class;
-pkgfn_domain *pkgfn_domain_new(void);
-void pkgfn_domain_ctor(pkgfn_domain *self);
-As3Bytes *pkgfn_domain_call(void);
-void pkgfn_domain_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_li8 {
-	PKGFN_LI8_FIELDS
-};
-extern const As3Class pkgfn_li8_class;
-pkgfn_li8 *pkgfn_li8_new(void);
-void pkgfn_li8_ctor(pkgfn_li8 *self);
-int32_t pkgfn_li8_call(int32_t addr);
-void pkgfn_li8_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_li16 {
-	PKGFN_LI16_FIELDS
-};
-extern const As3Class pkgfn_li16_class;
-pkgfn_li16 *pkgfn_li16_new(void);
-void pkgfn_li16_ctor(pkgfn_li16 *self);
-int32_t pkgfn_li16_call(int32_t addr);
-void pkgfn_li16_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_li32 {
-	PKGFN_LI32_FIELDS
-};
-extern const As3Class pkgfn_li32_class;
-pkgfn_li32 *pkgfn_li32_new(void);
-void pkgfn_li32_ctor(pkgfn_li32 *self);
-int32_t pkgfn_li32_call(int32_t addr);
-void pkgfn_li32_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_lf32 {
-	PKGFN_LF32_FIELDS
-};
-extern const As3Class pkgfn_lf32_class;
-pkgfn_lf32 *pkgfn_lf32_new(void);
-void pkgfn_lf32_ctor(pkgfn_lf32 *self);
-Number pkgfn_lf32_call(int32_t addr);
-void pkgfn_lf32_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_lf64 {
-	PKGFN_LF64_FIELDS
-};
-extern const As3Class pkgfn_lf64_class;
-pkgfn_lf64 *pkgfn_lf64_new(void);
-void pkgfn_lf64_ctor(pkgfn_lf64 *self);
-Number pkgfn_lf64_call(int32_t addr);
-void pkgfn_lf64_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_si8 {
-	PKGFN_SI8_FIELDS
-};
-extern const As3Class pkgfn_si8_class;
-pkgfn_si8 *pkgfn_si8_new(void);
-void pkgfn_si8_ctor(pkgfn_si8 *self);
-void pkgfn_si8_call(int32_t value, int32_t addr);
-void pkgfn_si8_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_si16 {
-	PKGFN_SI16_FIELDS
-};
-extern const As3Class pkgfn_si16_class;
-pkgfn_si16 *pkgfn_si16_new(void);
-void pkgfn_si16_ctor(pkgfn_si16 *self);
-void pkgfn_si16_call(int32_t value, int32_t addr);
-void pkgfn_si16_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_si32 {
-	PKGFN_SI32_FIELDS
-};
-extern const As3Class pkgfn_si32_class;
-pkgfn_si32 *pkgfn_si32_new(void);
-void pkgfn_si32_ctor(pkgfn_si32 *self);
-void pkgfn_si32_call(int32_t value, int32_t addr);
-void pkgfn_si32_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_sf32 {
-	PKGFN_SF32_FIELDS
-};
-extern const As3Class pkgfn_sf32_class;
-pkgfn_sf32 *pkgfn_sf32_new(void);
-void pkgfn_sf32_ctor(pkgfn_sf32 *self);
-void pkgfn_sf32_call(Number value, int32_t addr);
-void pkgfn_sf32_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_sf64 {
-	PKGFN_SF64_FIELDS
-};
-extern const As3Class pkgfn_sf64_class;
-pkgfn_sf64 *pkgfn_sf64_new(void);
-void pkgfn_sf64_ctor(pkgfn_sf64 *self);
-void pkgfn_sf64_call(Number value, int32_t addr);
-void pkgfn_sf64_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_sxi1 {
-	PKGFN_SXI1_FIELDS
-};
-extern const As3Class pkgfn_sxi1_class;
-pkgfn_sxi1 *pkgfn_sxi1_new(void);
-void pkgfn_sxi1_ctor(pkgfn_sxi1 *self);
-int32_t pkgfn_sxi1_call(int32_t value);
-void pkgfn_sxi1_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_sxi8 {
-	PKGFN_SXI8_FIELDS
-};
-extern const As3Class pkgfn_sxi8_class;
-pkgfn_sxi8 *pkgfn_sxi8_new(void);
-void pkgfn_sxi8_ctor(pkgfn_sxi8 *self);
-int32_t pkgfn_sxi8_call(int32_t value);
-void pkgfn_sxi8_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_sxi16 {
-	PKGFN_SXI16_FIELDS
-};
-extern const As3Class pkgfn_sxi16_class;
-pkgfn_sxi16 *pkgfn_sxi16_new(void);
-void pkgfn_sxi16_ctor(pkgfn_sxi16 *self);
-int32_t pkgfn_sxi16_call(int32_t value);
-void pkgfn_sxi16_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_casi32 {
-	PKGFN_CASI32_FIELDS
-};
-extern const As3Class pkgfn_casi32_class;
-pkgfn_casi32 *pkgfn_casi32_new(void);
-void pkgfn_casi32_ctor(pkgfn_casi32 *self);
-int32_t pkgfn_casi32_call(int32_t addr, int32_t expectedVal, int32_t newVal);
-void pkgfn_casi32_static_init(void);
-
-/* ---- avm2/intrinsics/memory.as ---- */
-struct pkgfn_mfence {
-	PKGFN_MFENCE_FIELDS
-};
-extern const As3Class pkgfn_mfence_class;
-pkgfn_mfence *pkgfn_mfence_new(void);
-void pkgfn_mfence_ctor(pkgfn_mfence *self);
-void pkgfn_mfence_call(void);
-void pkgfn_mfence_static_init(void);
-
 /* ---- Date.as ---- */
 struct Date {
 	DATE_FIELDS
@@ -7852,8 +8414,8 @@ extern const As3Class Date_class;
 extern Number Date_MS_PER_DAY;
 extern As3List *Date_DAYS;
 extern As3List *Date_MONTHS;
-Date *Date_new(Any yearOrTimevalue, Number month, Number date, Number hour, Number minute, Number second, Number millisecond);
-void Date_ctor(Date *self, Any yearOrTimevalue, Number month, Number date, Number hour, Number minute, Number second, Number millisecond);
+Date *Date_new(Any yearOrTimevalue, Any month, Number date, Number hour, Number minute, Number second, Number millisecond);
+void Date_ctor(Date *self, Any yearOrTimevalue, Any month, Number date, Number hour, Number minute, Number second, Number millisecond);
 Number Date_floorDiv(Number a, Number b);
 Number Date_dayNumber(Number t);
 Number Date_timeWithinDay(Number t);
@@ -8034,6 +8596,30 @@ void Accessibility_sendEvent(Any source, uint32_t childID, uint32_t eventType, b
 void Accessibility_static_init(void);
 void Accessibility_fields(Accessibility *self);
 
+/* ---- flash/accessibility/AccessibilityImplementation.as ---- */
+struct AccessibilityImplementation {
+	ACCESSIBILITYIMPLEMENTATION_FIELDS
+};
+extern const As3Class AccessibilityImplementation_class;
+AccessibilityImplementation *AccessibilityImplementation_new(void);
+void AccessibilityImplementation_ctor(AccessibilityImplementation *self);
+uint32_t AccessibilityImplementation_get_accRole(AccessibilityImplementation *self, uint32_t childID);
+const char *AccessibilityImplementation_get_accName(AccessibilityImplementation *self, uint32_t childID);
+const char *AccessibilityImplementation_get_accValue(AccessibilityImplementation *self, uint32_t childID);
+uint32_t AccessibilityImplementation_get_accState(AccessibilityImplementation *self, uint32_t childID);
+const char *AccessibilityImplementation_get_accDefaultAction(AccessibilityImplementation *self, uint32_t childID);
+void AccessibilityImplementation_accDoDefaultAction(AccessibilityImplementation *self, uint32_t childID);
+bool AccessibilityImplementation_isLabeledBy(AccessibilityImplementation *self, Rectangle *labelBounds);
+As3List *AccessibilityImplementation_getChildIDArray(AccessibilityImplementation *self);
+Any AccessibilityImplementation_accLocation(AccessibilityImplementation *self, uint32_t childID);
+As3List *AccessibilityImplementation_get_accSelection(AccessibilityImplementation *self);
+uint32_t AccessibilityImplementation_get_accFocus(AccessibilityImplementation *self);
+void AccessibilityImplementation_accSelect(AccessibilityImplementation *self, uint32_t operation, uint32_t childID);
+Any AccessibilityImplementation_get_selectionAnchorIndex(AccessibilityImplementation *self);
+Any AccessibilityImplementation_get_selectionActiveIndex(AccessibilityImplementation *self);
+void AccessibilityImplementation_static_init(void);
+void AccessibilityImplementation_fields(AccessibilityImplementation *self);
+
 /* ---- flash/accessibility/AccessibilityProperties.as ---- */
 struct AccessibilityProperties {
 	ACCESSIBILITYPROPERTIES_FIELDS
@@ -8051,9 +8637,13 @@ struct Bitmap {
 extern const As3Class Bitmap_class;
 Bitmap *Bitmap_new(BitmapData *bitmapData, const char *pixelSnapping, bool smoothing);
 void Bitmap_ctor(Bitmap *self, BitmapData *bitmapData, const char *pixelSnapping, bool smoothing);
+BitmapData *Bitmap_get_bitmapData(Bitmap *self);
+void Bitmap_set_bitmapData(Bitmap *self, BitmapData *value);
 As3List *Bitmap_contentRect(Bitmap *self);
 bool Bitmap_contentBox(Bitmap *self);
+As3List *Bitmap_solidRect(Bitmap *self);
 void Bitmap_renderContent(Bitmap *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+Number Bitmap_sigOf(Bitmap *self, Number h);
 void Bitmap_static_init(void);
 void Bitmap_fields(Bitmap *self);
 extern bool Bitmap_inited;
@@ -8083,6 +8673,21 @@ void BlendMode_ctor(BlendMode *self);
 void BlendMode_static_init(void);
 void BlendMode_fields(BlendMode *self);
 
+/* ---- flash/display/BroadcastEntry.as ---- */
+struct BroadcastEntry {
+	BROADCASTENTRY_FIELDS
+};
+extern const As3Class BroadcastEntry_class;
+BroadcastEntry *BroadcastEntry_new(void);
+void BroadcastEntry_ctor(BroadcastEntry *self);
+bool BroadcastEntry_isFor(BroadcastEntry *self, DisplayObject *o);
+DisplayObject *BroadcastEntry_object(BroadcastEntry *self);
+void BroadcastEntry_hold(BroadcastEntry *self, DisplayObject *o, bool strong);
+void BroadcastEntry_keep(BroadcastEntry *self, DisplayObject *o, bool really);
+bool BroadcastEntry_onStage(BroadcastEntry *self, DisplayObject *o);
+void BroadcastEntry_static_init(void);
+void BroadcastEntry_fields(BroadcastEntry *self);
+
 /* ---- flash/display/DisplayObject.as ---- */
 struct DisplayObject {
 	DISPLAYOBJECT_FIELDS
@@ -8090,14 +8695,21 @@ struct DisplayObject {
 extern const As3Class DisplayObject_class;
 extern int32_t DisplayObject__instances;
 extern bool DisplayObject_sigBad;
+extern As3Dict *DisplayObject__keepers;
+extern bool DisplayObject__keepersChange;
 extern DisplayObjectContainer *DisplayObject_adoptingStage;
 extern const void *DisplayObject_adoptingClass;
+extern DisplayObjectContainer *DisplayObject_adoptingParent;
+extern const void *DisplayObject_adoptingParentClass;
+extern LoaderInfo *DisplayObject_adoptingInfo;
+extern const void *DisplayObject_adoptingInfoClass;
 extern LoaderInfo *DisplayObject__swfInfo;
 extern Any DisplayObject__broadcast;
-extern Any DisplayObject__broadcastWeak;
+extern int32_t DisplayObject_CATCH_UP;
 extern Number DisplayObject_pointerX;
 extern Number DisplayObject_pointerY;
 extern const char *DisplayObject_blendFromAbove;
+extern DisplayObject *DisplayObject_blendDone;
 extern As3List *DisplayObject__rMPool;
 extern As3List *DisplayObject__rCTPool;
 extern int32_t DisplayObject__rDepth;
@@ -8140,11 +8752,30 @@ extern Number DisplayObject_measR;
 extern Number DisplayObject_measB;
 extern Number DisplayObject_hitLocalX;
 extern Number DisplayObject_hitLocalY;
+extern bool DisplayObject_textAsBox;
+extern Number DisplayObject_NEAR;
+extern bool DisplayObject_asMask;
+extern int32_t DisplayObject_CLIP_PIECE_W;
+extern int32_t DisplayObject_CLIP_PIECE_H;
 extern int32_t DisplayObject_clipsDrawn;
 extern int32_t DisplayObject_CLIP_STILL;
 extern int32_t DisplayObject_CLIP_GPU_MIN;
 extern int32_t DisplayObject_FILTER_MAX_PIXELS;
+extern int32_t DisplayObject_FILTER_WHOLE_MAX_PIXELS;
+extern int32_t DisplayObject_FILTER_CACHE_MAX_PIXELS;
+extern int32_t DisplayObject_FILTER_LOCAL_MIN_PIXELS;
 extern DisplayObject *DisplayObject__ignoreSelfFilter;
+extern bool DisplayObject__flatSelf;
+extern int32_t DisplayObject_FILTER_STILL;
+extern int32_t DisplayObject_SHADOW_MAX_PIXELS;
+extern Number DisplayObject__rootScale;
+extern int32_t DisplayObject__filterMade;
+extern int32_t DisplayObject_PIECE_W;
+extern int32_t DisplayObject_PIECE_H;
+extern int32_t DisplayObject_PIECE_SMALL;
+extern int32_t DisplayObject_SMALL_FRAMES;
+extern int32_t DisplayObject__smallPieces;
+extern int32_t DisplayObject__smallUntil;
 extern BitmapData *DisplayObject_layerTarget;
 extern As3List *DisplayObject_layerPool;
 extern int32_t DisplayObject_layerUsed;
@@ -8154,18 +8785,36 @@ extern int32_t DisplayObject_bakeBudget;
 extern bool DisplayObject_layerSmooth;
 extern int32_t DisplayObject_layerFrame;
 extern int32_t DisplayObject_CACHE_MAX_PIXELS;
+extern int32_t DisplayObject_POLYGONS_LARGE;
+extern int32_t DisplayObject_POLYGONS_SMALL;
 extern As3List *DisplayObject__cutPool;
 extern int32_t DisplayObject__cuts;
 extern As3List *DisplayObject_IDENTITY_CT;
+extern int32_t DisplayObject__reachX;
+extern int32_t DisplayObject__reachY;
+extern int32_t DisplayObject_STRIP_PIXELS;
+extern bool DisplayObject__inStrips;
+extern uint32_t DisplayObject__shownSeen;
+extern uint32_t DisplayObject__shownAll;
 DisplayObject *DisplayObject_new(void);
+Number DisplayObject_get_alpha(DisplayObject *self);
+void DisplayObject_set_alpha(DisplayObject *self, Number value);
+bool DisplayObject_get_cacheAsBitmap(DisplayObject *self);
+void DisplayObject_set_cacheAsBitmap(DisplayObject *self, bool value);
 DisplayObject *DisplayObject_get_mask(DisplayObject *self);
 void DisplayObject_set_mask(DisplayObject *self, DisplayObject *value);
 void DisplayObject_setMaskLayer(DisplayObject *self);
 bool DisplayObject_isMaskObject(DisplayObject *self);
+bool DisplayObject_maskHitFromParent(DisplayObject *self, Number px, Number py);
 Number DisplayObject_sigOf(DisplayObject *self, Number h);
 Number DisplayObject_sigBase(DisplayObject *self, Number h);
 void DisplayObject_asNew(DisplayObject *self);
+void DisplayObject_dropLayers(DisplayObject *self);
+void DisplayObject_dropPictures(DisplayObject *self);
+void DisplayObject_keepsLayers(DisplayObject *self);
+bool DisplayObject_urgent(void);
 void DisplayObject_ctor(DisplayObject *self);
+UncaughtErrorEvents *DisplayObject_programErrorEvents(void);
 LoaderInfo *DisplayObject_get_loaderInfo(DisplayObject *self);
 bool DisplayObject_isBroadcast(const char *type);
 void DisplayObject_addEventListener(DisplayObject *self, const char *type, Any listener, bool useCapture, int32_t priority, bool useWeakReference);
@@ -8175,10 +8824,20 @@ void DisplayObject_broadcast(const char *type);
 Number DisplayObject_get_mouseX(DisplayObject *self);
 Number DisplayObject_get_mouseY(DisplayObject *self);
 const char *DisplayObject_drawBlend(DisplayObject *self);
+bool DisplayObject_renderBlended(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool DisplayObject_renderLayered(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void DisplayObject_renderGroup(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, Number l, Number t, Number r, Number b);
+void DisplayObject_groupStrip(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t x0, int32_t y0_, int32_t x1, int32_t y1_);
+void DisplayObject_groupPieces(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t x0, int32_t y0_, int32_t x1, int32_t y1_, const char *mode, bool over, bool alone);
 void DisplayObject_set_blendShader(DisplayObject *self, Shader *value);
+As3List *DisplayObject_get_filters(DisplayObject *self);
+void DisplayObject_set_filters(DisplayObject *self, As3List *value);
+As3List *DisplayObject_copyFilters(As3List *from);
+Graphics *DisplayObject_sliced(DisplayObject *self, Graphics *g);
 DisplayObjectContainer *DisplayObject_get_parent(DisplayObject *self);
 EventDispatcher *DisplayObject_eventParent(DisplayObject *self);
 Stage *DisplayObject_get_stage(DisplayObject *self);
+Stage *DisplayObject_nativeStage(DisplayObject *self);
 DisplayObject *DisplayObject_get_root(DisplayObject *self);
 Number DisplayObject_get_rotation(DisplayObject *self);
 void DisplayObject_set_rotation(DisplayObject *self, Number value);
@@ -8205,12 +8864,16 @@ bool DisplayObject_contentBox(DisplayObject *self);
 void DisplayObject_accPoint(Number px, Number py);
 void DisplayObject_addContentBounds(DisplayObject *self, Number a, Number b, Number c, Number d, Number tx, Number ty);
 void DisplayObject_addBounds(DisplayObject *self, Number a, Number b, Number c, Number d, Number tx, Number ty);
+void DisplayObject_addPoints(DisplayObject *self, As3List *to, Number a, Number b, Number c, Number d, Number tx, Number ty);
+void DisplayObject_addPointsAsChild(DisplayObject *self, As3List *to, Number a, Number b, Number c, Number d, Number tx, Number ty);
+void DisplayObject_accOutline(As3List *points, Number a, Number b, Number c, Number d, Number tx, Number ty);
 void DisplayObject_addBoundsAsChild(DisplayObject *self, Number a, Number b, Number c, Number d, Number tx, Number ty);
 void DisplayObject_addBoundsLocal(DisplayObject *self);
 bool DisplayObject_boundsMeasure(DisplayObject *self, int32_t how, Number a, Number b, Number c, Number d, Number tx, Number ty);
 As3List *DisplayObject_boundsThrough(DisplayObject *self, As3List *m);
 As3List *DisplayObject_contentBoundsThrough(DisplayObject *self, As3List *m);
 As3List *DisplayObject_unionBounds(As3List *a, As3List *b);
+bool DisplayObject_askedMeasure(DisplayObject *self, int32_t how, Number a, Number b, Number c, Number d, Number tx, Number ty);
 Rectangle *DisplayObject_getBounds(DisplayObject *self, DisplayObject *targetCoordinateSpace);
 Rectangle *DisplayObject_getRect(DisplayObject *self, DisplayObject *targetCoordinateSpace);
 Number DisplayObject_get_width(DisplayObject *self);
@@ -8223,13 +8886,40 @@ bool DisplayObject_hitTestLocal(DisplayObject *self, Number lx, Number ly);
 bool DisplayObject_hitTestFromParent(DisplayObject *self, Number px, Number py);
 bool DisplayObject_hitTestBoundsFromParent(DisplayObject *self, Number px, Number py);
 bool DisplayObject_hitTestPoint(DisplayObject *self, Number x, Number y, bool shapeFlag);
+bool DisplayObject_hitShapeAt(DisplayObject *self, Number x, Number y);
+bool DisplayObject_hitShape(DisplayObject *self, Number x, Number y);
+Number DisplayObject_wholePixel(Number v);
+void DisplayObject_underHere(DisplayObject *self, As3List *out, Number x, Number y);
+void DisplayObject_underChildren(DisplayObject *self, As3List *out, Number x, Number y, Number a, Number b, Number c, Number d, Number tx, Number ty);
+void DisplayObject_underInto(DisplayObject *self, As3List *out, Number x, Number y, Number a, Number b, Number c, Number d, Number tx, Number ty);
 bool DisplayObject_mouseHitTest(DisplayObject *self, Number x, Number y);
+const char *DisplayObject_staticText(DisplayObject *self);
 void DisplayObject_renderContent(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 void DisplayObject_renderTree(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void DisplayObject_maskOnto(DisplayObject *self, BitmapData *layer, Matrix *m);
 void DisplayObject_renderClipped(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void DisplayObject_throughRect(Number x0, Number y0_, Number x1, Number y1_, Number a, Number b, Number c, Number d, Number tx, Number ty);
+bool DisplayObject_straight(As3List *m);
+As3List *DisplayObject_solidThrough(DisplayObject *o, As3List *m);
+As3List *DisplayObject_solidRect(DisplayObject *self);
+As3List *DisplayObject_solidInParent(DisplayObject *self);
+bool DisplayObject_clipAsShown(DisplayObject *self, BitmapData *target, As3List *cm, As3List *maskM, ColorTransform *ct, int32_t x0, int32_t y0_, int32_t w, int32_t h);
+bool DisplayObject_clipOnGpu(DisplayObject *self, BitmapData *target, As3List *cm, As3List *maskM, ColorTransform *ct, int32_t x0, int32_t y0_, int32_t w, int32_t h);
+void DisplayObject_clipPieceOnCpu(DisplayObject *self, BitmapData *target, As3List *cm, As3List *maskM, ColorTransform *ct, int32_t x1, int32_t y1_, int32_t sw, int32_t sh);
 void DisplayObject_showClip(BitmapData *target, BitmapData *picture, int32_t x0, int32_t y0_, int32_t w, int32_t h);
+int32_t DisplayObject_gpuFilterNeed(BitmapData *target, As3List *fl, int32_t n);
+void DisplayObject_renderAlone(DisplayObject *self, BitmapData *to, Matrix *m);
 void DisplayObject_renderFiltered(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
-void DisplayObject_drawFilteredPic(BitmapData *target, BitmapData *pic, Number x0, Number y0_, int32_t w, int32_t h, ColorTransform *ct);
+bool DisplayObject_renderFilteredGpu(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, As3List *fl, int32_t n, int32_t ux0, int32_t uy0, int32_t w, int32_t h, int32_t px, int32_t py, int32_t need);
+bool DisplayObject_renderInPieces(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, As3List *fl, int32_t n, int32_t ux0, int32_t uy0, int32_t w, int32_t h, int32_t px, int32_t py, int32_t need, int32_t wide);
+bool DisplayObject_filteredPiece(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, As3List *fl, int32_t n, int32_t x0, int32_t y0_, int32_t pw, int32_t ph, int32_t sx, int32_t sy, int32_t sw, int32_t sh, int32_t need);
+bool DisplayObject_plainCt(ColorTransform *ct);
+bool DisplayObject_isPlain(const char *mode);
+void DisplayObject_drawFilteredPic(DisplayObject *self, BitmapData *target, BitmapData *pic, Number x0, Number y0_, int32_t w, int32_t h, ColorTransform *ct);
+bool DisplayObject_bigBlur(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, As3List *fl, int32_t n, int32_t ux0, int32_t uy0, int32_t ux1, int32_t uy1, int32_t px, int32_t py, Number fKey);
+void DisplayObject_renderWithShadow(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, As3List *fl, int32_t n, int32_t live, Number fKey);
+void DisplayObject_bigShadow(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, BitmapFilter *f, int32_t live, Number fKey, int32_t at);
+void DisplayObject_drawFilteredLocal(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 Number DisplayObject_clipKey(DisplayObject *self, As3List *cm, As3List *maskM, ColorTransform *ct, int32_t x0, int32_t y0_, int32_t w, int32_t h);
 Number DisplayObject_mixMatrix(Number h, As3List *m, int32_t x0, int32_t y0_);
 As3List *DisplayObject_rectThrough(Number x, Number y, Number w, Number h, As3List *m);
@@ -8237,8 +8927,11 @@ void DisplayObject_layersBegin(void);
 int32_t DisplayObject_contentCacheKey(DisplayObject *self);
 bool DisplayObject_pixelContent(DisplayObject *self);
 bool DisplayObject_contentRecordable(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool DisplayObject_contentDrawn(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool DisplayObject_contentPolygons(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t most);
 void DisplayObject_drawContent(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 BitmapData *DisplayObject_layerOf(int32_t w, int32_t h);
+int32_t DisplayObject_largestCut(void);
 BitmapData *DisplayObject_cutLayer(int32_t w, int32_t h);
 As3List *DisplayObject_withAlpha(As3List *ct, Number alpha);
 As3List *DisplayObject_ownColorTransform(DisplayObject *self);
@@ -8249,7 +8942,22 @@ ColorTransform *DisplayObject_childCTTo(DisplayObject *self, ColorTransform *ct,
 Transform *DisplayObject_get_transform(DisplayObject *self);
 void DisplayObject_set_transform(DisplayObject *self, Transform *t);
 void DisplayObject_drawOnto(DisplayObject *self, BitmapData *target, bool hasMatrix, Matrix *matrix, bool hasColorTransform, ColorTransform *colorTransform, const char *blendMode, Rectangle *clipRect, bool smoothing);
+bool DisplayObject_drawnClipped(DisplayObject *self);
+void DisplayObject_renderDrawn(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool DisplayObject_drawOntoPart(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void DisplayObject_filterReach(DisplayObject *self, int32_t x, int32_t y);
+int32_t DisplayObject_reachOwn(DisplayObject *self, bool across);
+bool DisplayObject_drawOntoStrips(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct, Number l, Number t, Number r, Number b);
+void DisplayObject_drawSource(BitmapData *target, Any source, bool hasMatrix, Matrix *matrix, bool hasColorTransform, ColorTransform *colorTransform, const char *blendMode, Rectangle *clipRect, bool smoothing);
 bool DisplayObject_hitTestObject(DisplayObject *self, DisplayObject *obj);
+HitBox *DisplayObject_hitBox(DisplayObject *self);
+DisplayObject *DisplayObject_over(DisplayObject *self);
+bool DisplayObject_insideHolds(DisplayObject *self, uint32_t stamp);
+bool DisplayObject_allSeen(uint32_t stamp);
+bool DisplayObject_changedSince(DisplayObject *self, uint32_t stamp);
+uint32_t DisplayObject_shownNow(void);
+uint32_t DisplayObject_shownLook(void);
+bool DisplayObject_boxHolds(DisplayObject *self, uint32_t stamp);
 void DisplayObject_static_init(void);
 void DisplayObject_fields(DisplayObject *self);
 extern bool DisplayObject_inited;
@@ -8259,14 +8967,23 @@ struct DisplayObjectContainer {
 	DISPLAYOBJECTCONTAINER_FIELDS
 };
 extern const As3Class DisplayObjectContainer_class;
+extern Any DisplayObjectContainer_takesMouse;
+extern int32_t DisplayObjectContainer_STILL_LEAST;
+extern int32_t DisplayObjectContainer_STILL_TURNS;
 DisplayObjectContainer *DisplayObjectContainer_new(void);
 void DisplayObjectContainer_ctor(DisplayObjectContainer *self);
+TextSnapshot *DisplayObjectContainer_get_textSnapshot(DisplayObjectContainer *self);
 int32_t DisplayObjectContainer_get_numChildren(DisplayObjectContainer *self);
 bool DisplayObjectContainer_hitTestLocal(DisplayObjectContainer *self, Number lx, Number ly);
-bool DisplayObjectContainer_hitTestPoint(DisplayObjectContainer *self, Number x, Number y, bool shapeFlag);
 InteractiveObject *DisplayObjectContainer_mouseTargetAt(DisplayObjectContainer *self, Number x, Number y);
+InteractiveObject *DisplayObjectContainer_pickChild(DisplayObjectContainer *self, DisplayObject *c, Number x, Number y);
 As3List *DisplayObjectContainer_getObjectsUnderPoint(DisplayObjectContainer *self, Point *point);
+void DisplayObjectContainer_underChildren(DisplayObjectContainer *self, As3List *out, Number x, Number y, Number a, Number b, Number c, Number d, Number tx, Number ty);
+bool DisplayObjectContainer_areInaccessibleObjectsUnderPoint(DisplayObjectContainer *self, Point *point);
+void DisplayObjectContainer_stopAllMovieClips(DisplayObjectContainer *self);
 void DisplayObjectContainer_adoptDocument(DisplayObjectContainer *self, DisplayObject *child);
+void DisplayObjectContainer_adoptTimeline(DisplayObjectContainer *self, DisplayObject *child);
+void DisplayObjectContainer_detachTimeline(DisplayObjectContainer *self, DisplayObject *child);
 void DisplayObjectContainer_documentReady(DisplayObjectContainer *self, DisplayObject *doc);
 DisplayObject *DisplayObjectContainer_addChild(DisplayObjectContainer *self, DisplayObject *child);
 DisplayObject *DisplayObjectContainer_addChildAt(DisplayObjectContainer *self, DisplayObject *child, int32_t index_);
@@ -8281,16 +8998,38 @@ void DisplayObjectContainer_setChildIndex(DisplayObjectContainer *self, DisplayO
 void DisplayObjectContainer_swapChildrenAt(DisplayObjectContainer *self, int32_t index1, int32_t index2);
 void DisplayObjectContainer_swapChildren(DisplayObjectContainer *self, DisplayObject *child1, DisplayObject *child2);
 bool DisplayObjectContainer_contains(DisplayObjectContainer *self, DisplayObject *child);
+As3List *DisplayObjectContainer_solidRect(DisplayObjectContainer *self);
 Number DisplayObjectContainer_sigOf(DisplayObjectContainer *self, Number h);
 Number DisplayObjectContainer_sigChildren(DisplayObjectContainer *self, Number h);
 Number DisplayObjectContainer_sigRange(DisplayObjectContainer *self, Number h, int32_t from, int32_t to);
 As3List *DisplayObjectContainer_rangeBounds(DisplayObjectContainer *self, int32_t from, int32_t to);
 void DisplayObjectContainer_renderTree(DisplayObjectContainer *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool DisplayObjectContainer_renderLayered(DisplayObjectContainer *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t from, int32_t to);
 void DisplayObjectContainer_addBounds(DisplayObjectContainer *self, Number a, Number b, Number c, Number d, Number tx, Number ty);
+void DisplayObjectContainer_filterReach(DisplayObjectContainer *self, int32_t x, int32_t y);
+void DisplayObjectContainer_addPoints(DisplayObjectContainer *self, As3List *to, Number a, Number b, Number c, Number d, Number tx, Number ty);
+void DisplayObjectContainer_childListChanged(DisplayObjectContainer *self);
+As3List *DisplayObjectContainer_outline(DisplayObjectContainer *self);
+void DisplayObjectContainer_findStill(DisplayObjectContainer *self);
 void DisplayObjectContainer_static_init(void);
 void DisplayObjectContainer_fields(DisplayObjectContainer *self);
 extern bool DisplayObjectContainer_inited;
+
+/* ---- flash/display/FrameLabel.as ---- */
+struct FrameLabel {
+	FRAMELABEL_FIELDS
+};
+extern const As3Class FrameLabel_class;
+extern bool FrameLabel_listened;
+FrameLabel *FrameLabel_new(const char *name, int32_t frame);
+void FrameLabel_ctor(FrameLabel *self, const char *name, int32_t frame);
+void FrameLabel_addEventListener(FrameLabel *self, const char *type, Any listener, bool useCapture, int32_t priority, bool useWeakReference);
+const char *FrameLabel_get_name(FrameLabel *self);
+int32_t FrameLabel_get_frame(FrameLabel *self);
+void FrameLabel_static_init(void);
+void FrameLabel_fields(FrameLabel *self);
+extern bool FrameLabel_inited;
 
 /* ---- flash/display/GradientType.as ---- */
 struct GradientType {
@@ -8310,29 +9049,46 @@ struct Graphics {
 };
 extern const As3Class Graphics_class;
 extern As3List *Graphics__scratchPts;
+extern As3List *Graphics_IDENTITY;
+extern As3List *Graphics_SOLID;
+extern As3List *Graphics__clearFill;
+extern As3List *Graphics__clearLine;
 extern Rectangle *Graphics__scratchRect;
+extern Number Graphics_BEND;
+extern Number Graphics_CORNER_ANCHOR;
+extern Number Graphics_CORNER_CONTROL;
+extern bool Graphics_asked;
+extern int32_t Graphics_PICTURES;
 extern int32_t Graphics_STROKE_RUNS;
 Graphics *Graphics_new(void);
 void Graphics_ctor(Graphics *self);
 int32_t Graphics_contentKey(Graphics *self);
+As3List *Graphics_paintOf(As3List *line);
 bool Graphics_hasPaths(Graphics *self);
 void Graphics_clear(Graphics *self);
 As3List *Graphics_takePath(Graphics *self);
 As3List *Graphics_takePoints(Graphics *self);
+void Graphics_lineChanges(Graphics *self);
 void Graphics_flush(Graphics *self);
 void Graphics_start(Graphics *self);
 void Graphics_beginFill(Graphics *self, uint32_t color, Number alpha);
 void Graphics_beginGradientFill(Graphics *self, const char *type, As3List *colors, As3List *alphas, As3List *ratios, Matrix *matrix, const char *spreadMethod, const char *interpolationMethod, Number focalPointRatio);
+As3List *Graphics_gradient(const char *type, As3List *colors, As3List *alphas, As3List *ratios, Matrix *matrix, const char *spreadMethod, const char *interpolationMethod, Number focalPointRatio);
 void Graphics_beginBitmapFill(Graphics *self, BitmapData *bitmap, Matrix *matrix, bool repeat, bool smooth);
 void Graphics_endFill(Graphics *self);
 void Graphics_lineStyle(Graphics *self, Number thickness, uint32_t color, Number alpha, bool pixelHinting, const char *scaleMode, const char *caps, const char *joints, Number miterLimit);
 void Graphics_lineGradientStyle(Graphics *self, const char *type, As3List *colors, As3List *alphas, As3List *ratios, Matrix *matrix, const char *spreadMethod, const char *interpolationMethod, Number focalPointRatio);
+void Graphics_lineBitmapStyle(Graphics *self, BitmapData *bitmap, Matrix *matrix, bool repeat, bool smooth);
 void Graphics_moveTo(Graphics *self, Number x, Number y);
 void Graphics_lineTo(Graphics *self, Number x, Number y);
+int32_t Graphics_pieces(Number bx, Number by, Number part);
 void Graphics_curveTo(Graphics *self, Number controlX, Number controlY, Number anchorX, Number anchorY);
+void Graphics_curve(Graphics *self, Number controlX, Number controlY, Number anchorX, Number anchorY);
 void Graphics_cubicCurveTo(Graphics *self, Number c1x, Number c1y, Number c2x, Number c2y, Number ax, Number ay);
 void Graphics_drawRect(Graphics *self, Number x, Number y, Number width, Number height);
 void Graphics_drawRoundRect(Graphics *self, Number x, Number y, Number width, Number height, Number ellipseWidth, Number ellipseHeight);
+void Graphics_drawRoundRectComplex(Graphics *self, Number x, Number y, Number width, Number height, Number topLeftRadius, Number topRightRadius, Number bottomLeftRadius, Number bottomRightRadius);
+void Graphics_roundCorners(Graphics *self, Number l, Number t, Number r, Number b, Number tlx, Number tly, Number trx, Number try_, Number blx, Number bly, Number brx, Number bry);
 void Graphics_drawCircle(Graphics *self, Number x, Number y, Number radius);
 void Graphics_drawEllipse(Graphics *self, Number x, Number y, Number width, Number height);
 void Graphics_drawPath(Graphics *self, As3List *commands, As3List *data, const char *winding);
@@ -8340,16 +9096,25 @@ void Graphics_drawTriangles(Graphics *self, As3List *vertices, As3List *indices,
 As3List *Graphics_uvFill(As3List *fill, As3List *uvt, int32_t stride, int32_t i0, int32_t i1, int32_t i2, Number x0, Number y0_, Number x1, Number y1_, Number x2, Number y2);
 void Graphics_drawGraphicsData(Graphics *self, As3List *graphicsData);
 void Graphics_copyFrom(Graphics *self, Graphics *source);
+Graphics *Graphics_slicedFor(Graphics *self, Rectangle *grid, Number sx, Number sy);
+Number Graphics_slicedPosition(Number pos, Number start, Number middle, Number size, Number scale);
+As3List *Graphics_solidRect(Graphics *self);
 As3List *Graphics_bounds(Graphics *self);
+Number Graphics_strokeEdge(Number thickness);
 As3List *Graphics_boundsShared(Graphics *self);
-As3List *Graphics_boundsNow(Graphics *self);
+As3List *Graphics_boundsNow(Graphics *self, As3List *kept);
 bool Graphics_hitTestLocal(Graphics *self, Number lx, Number ly);
+As3List *Graphics_drawnPaths(Graphics *self);
+void Graphics_boxOnto(BitmapData *target, Number w, Number h, Matrix *m);
+bool Graphics_trianglesOn(Graphics *self, BitmapData *target, As3List *m, As3List *ct);
+bool Graphics_polygonsOn(Graphics *self, BitmapData *target, As3List *m, As3List *ct, int32_t most);
 bool Graphics_recordableOn(Graphics *self, BitmapData *target, As3List *m, As3List *ct);
 void Graphics_render(Graphics *self, BitmapData *target, As3List *m, As3List *ct);
 uint32_t Graphics_argb(uint32_t rgb, Number alpha, As3List *ct);
 void Graphics_plot(BitmapData *target, int32_t x, int32_t y, uint32_t c);
 void Graphics_fillPolygon(BitmapData *target, As3List *pts, As3List *fill, As3List *m, As3List *ct);
 void Graphics_strokeRuns(BitmapData *target, int32_t x0, int32_t y0_, int32_t x1, int32_t y1_, int32_t w, uint32_t c);
+void Graphics_paintStroke(BitmapData *target, As3List *pts, As3List *line, Number scale, As3List *m, As3List *ct);
 void Graphics_strokePolygon(BitmapData *target, As3List *pts, As3List *line, Number scale, As3List *ct);
 void Graphics_static_init(void);
 void Graphics_fields(Graphics *self);
@@ -8375,6 +9140,23 @@ void GraphicsEndFill_ctor(GraphicsEndFill *self);
 void GraphicsEndFill_static_init(void);
 void GraphicsEndFill_fields(GraphicsEndFill *self);
 
+/* ---- flash/display/GraphicsGradientFill.as ---- */
+struct GraphicsGradientFill {
+	GRAPHICSGRADIENTFILL_FIELDS
+};
+extern const As3Class GraphicsGradientFill_class;
+GraphicsGradientFill *GraphicsGradientFill_new(const char *type, As3List *colors, As3List *alphas, As3List *ratios, Any matrix, Any spreadMethod, const char *interpolationMethod, Number focalPointRatio);
+void GraphicsGradientFill_ctor(GraphicsGradientFill *self, const char *type, As3List *colors, As3List *alphas, As3List *ratios, Any matrix, Any spreadMethod, const char *interpolationMethod, Number focalPointRatio);
+void GraphicsGradientFill_wrong(const char *name);
+const char *GraphicsGradientFill_get_type(GraphicsGradientFill *self);
+void GraphicsGradientFill_set_type(GraphicsGradientFill *self, const char *value);
+const char *GraphicsGradientFill_get_spreadMethod(GraphicsGradientFill *self);
+void GraphicsGradientFill_set_spreadMethod(GraphicsGradientFill *self, const char *value);
+const char *GraphicsGradientFill_get_interpolationMethod(GraphicsGradientFill *self);
+void GraphicsGradientFill_set_interpolationMethod(GraphicsGradientFill *self, const char *value);
+void GraphicsGradientFill_static_init(void);
+void GraphicsGradientFill_fields(GraphicsGradientFill *self);
+
 /* ---- flash/display/GraphicsPath.as ---- */
 struct GraphicsPath {
 	GRAPHICSPATH_FIELDS
@@ -8382,6 +9164,13 @@ struct GraphicsPath {
 extern const As3Class GraphicsPath_class;
 GraphicsPath *GraphicsPath_new(As3List *commands, As3List *data, const char *winding);
 void GraphicsPath_ctor(GraphicsPath *self, As3List *commands, As3List *data, const char *winding);
+void GraphicsPath_add(GraphicsPath *self, int32_t command, As3List *numbers);
+void GraphicsPath_moveTo(GraphicsPath *self, Number x, Number y);
+void GraphicsPath_lineTo(GraphicsPath *self, Number x, Number y);
+void GraphicsPath_wideMoveTo(GraphicsPath *self, Number x, Number y);
+void GraphicsPath_wideLineTo(GraphicsPath *self, Number x, Number y);
+void GraphicsPath_curveTo(GraphicsPath *self, Number controlX, Number controlY, Number anchorX, Number anchorY);
+void GraphicsPath_cubicCurveTo(GraphicsPath *self, Number controlX1, Number controlY1, Number controlX2, Number controlY2, Number anchorX, Number anchorY);
 void GraphicsPath_static_init(void);
 void GraphicsPath_fields(GraphicsPath *self);
 
@@ -8396,10 +9185,23 @@ extern int32_t GraphicsPathCommand_LINE_TO;
 extern int32_t GraphicsPathCommand_CURVE_TO;
 extern int32_t GraphicsPathCommand_WIDE_MOVE_TO;
 extern int32_t GraphicsPathCommand_WIDE_LINE_TO;
+extern int32_t GraphicsPathCommand_CUBIC_CURVE_TO;
 GraphicsPathCommand *GraphicsPathCommand_new(void);
 void GraphicsPathCommand_ctor(GraphicsPathCommand *self);
 void GraphicsPathCommand_static_init(void);
 void GraphicsPathCommand_fields(GraphicsPathCommand *self);
+
+/* ---- flash/display/GraphicsPathWinding.as ---- */
+struct GraphicsPathWinding {
+	GRAPHICSPATHWINDING_FIELDS
+};
+extern const As3Class GraphicsPathWinding_class;
+extern const char *GraphicsPathWinding_EVEN_ODD;
+extern const char *GraphicsPathWinding_NON_ZERO;
+GraphicsPathWinding *GraphicsPathWinding_new(void);
+void GraphicsPathWinding_ctor(GraphicsPathWinding *self);
+void GraphicsPathWinding_static_init(void);
+void GraphicsPathWinding_fields(GraphicsPathWinding *self);
 
 /* ---- flash/display/GraphicsSolidFill.as ---- */
 struct GraphicsSolidFill {
@@ -8431,9 +9233,23 @@ void GraphicsTrianglePath_ctor(GraphicsTrianglePath *self, As3List *indices, As3
 void GraphicsTrianglePath_static_init(void);
 void GraphicsTrianglePath_fields(GraphicsTrianglePath *self);
 
+/* ---- flash/display/HitBox.as ---- */
+struct HitBox {
+	HITBOX_FIELDS
+};
+extern const As3Class HitBox_class;
+HitBox *HitBox_new(void);
+void HitBox_ctor(HitBox *self);
+void HitBox_static_init(void);
+void HitBox_fields(HitBox *self);
+
 /* ---- flash/display/IGraphicsData.as ---- */
 
 /* ---- flash/display/IGraphicsFill.as ---- */
+
+/* ---- flash/display/IGraphicsPath.as ---- */
+
+/* ---- flash/display/IGraphicsStroke.as ---- */
 
 /* ---- flash/display/InteractiveObject.as ---- */
 struct InteractiveObject {
@@ -8442,9 +9258,26 @@ struct InteractiveObject {
 extern const As3Class InteractiveObject_class;
 InteractiveObject *InteractiveObject_new(void);
 void InteractiveObject_ctor(InteractiveObject *self);
+bool InteractiveObject_tabByItself(InteractiveObject *self);
+bool InteractiveObject_get_tabEnabled(InteractiveObject *self);
+void InteractiveObject_set_tabEnabled(InteractiveObject *self, bool value);
+int32_t InteractiveObject_get_tabIndex(InteractiveObject *self);
+void InteractiveObject_set_tabIndex(InteractiveObject *self, int32_t value);
 void InteractiveObject_static_init(void);
 void InteractiveObject_fields(InteractiveObject *self);
 extern bool InteractiveObject_inited;
+
+/* ---- flash/display/InterpolationMethod.as ---- */
+struct InterpolationMethod {
+	INTERPOLATIONMETHOD_FIELDS
+};
+extern const As3Class InterpolationMethod_class;
+extern const char *InterpolationMethod_LINEAR_RGB;
+extern const char *InterpolationMethod_RGB;
+InterpolationMethod *InterpolationMethod_new(void);
+void InterpolationMethod_ctor(InterpolationMethod *self);
+void InterpolationMethod_static_init(void);
+void InterpolationMethod_fields(InterpolationMethod *self);
 
 /* ---- flash/display/KongregateOffline.as ---- */
 struct KongregateOffline {
@@ -8486,8 +9319,11 @@ struct Loader {
 	LOADER_FIELDS
 };
 extern const As3Class Loader_class;
+extern Any Loader_swfTimeline;
+extern Any Loader_swfCreate;
 Loader *Loader_new(void);
 void Loader_cancel(Loader *self);
+void Loader_begin(Loader *self, Any context);
 void Loader_ctor(Loader *self);
 DisplayObject *Loader_get_content(Loader *self);
 LoaderInfo *Loader_get_contentLoaderInfo(Loader *self);
@@ -8500,7 +9336,7 @@ const void *Loader_translatedMovie(const char *url);
 void Loader_loadBytes(Loader *self, Any bytes, Any context);
 BitmapData *Loader_decodePng(As3Bytes *b);
 int32_t Loader_swfFrames(As3Bytes *b);
-void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds, const void *movie);
+void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds, const void *movie, int32_t document, As3List *size);
 void Loader_unload(Loader *self);
 void Loader_unloadAndStop(Loader *self, bool gc);
 void Loader_close(Loader *self);
@@ -8513,11 +9349,26 @@ struct LoaderInfo {
 	LOADERINFO_FIELDS
 };
 extern const As3Class LoaderInfo_class;
+extern const char *LoaderInfo_gameUrl;
 LoaderInfo *LoaderInfo_new(void);
+const char *LoaderInfo_gameHost(void);
+void LoaderInfo_tellLoaded(LoaderInfo *self);
 void LoaderInfo_ctor(LoaderInfo *self);
 void LoaderInfo_static_init(void);
 void LoaderInfo_fields(LoaderInfo *self);
 extern bool LoaderInfo_inited;
+
+/* ---- flash/display/MorphShape.as ---- */
+struct MorphShape {
+	MORPHSHAPE_FIELDS
+};
+extern const As3Class MorphShape_class;
+MorphShape *MorphShape_new(SwfCharacter *c);
+void MorphShape_ctor(MorphShape *self, SwfCharacter *c);
+As3List *MorphShape_solidRect(MorphShape *self);
+void MorphShape_static_init(void);
+void MorphShape_fields(MorphShape *self);
+extern bool MorphShape_inited;
 
 /* ---- flash/display/MovieClip.as ---- */
 struct MovieClip {
@@ -8525,8 +9376,23 @@ struct MovieClip {
 };
 extern const As3Class MovieClip_class;
 extern As3List *MovieClip__moving;
-extern As3Dict *MovieClip__offStage;
+extern As3List *MovieClip__offStage;
+extern int32_t MovieClip_CATCH_UP;
+extern int32_t MovieClip_LET_GO_WAIT;
+extern int32_t MovieClip_LET_GO_ASK;
+extern int32_t MovieClip_ASK_AGAIN;
+extern int32_t MovieClip__askIn;
 extern As3List *MovieClip__due;
+extern As3List *MovieClip__dueOf;
+extern MovieClip *MovieClip__running;
+extern As3List *MovieClip__enteredLabels;
+extern int32_t MovieClip__round;
+extern As3List *MovieClip_ONE_SCENE;
+extern int32_t MovieClip_LOOK_EVERY;
+extern int32_t MovieClip__lookIn;
+extern int32_t MovieClip__lookGap;
+extern Any MovieClip__looked;
+extern Any MovieClip__restless;
 MovieClip *MovieClip_new(void);
 void MovieClip_ctor(MovieClip *self);
 int32_t MovieClip_get_currentFrame(MovieClip *self);
@@ -8534,30 +9400,92 @@ int32_t MovieClip_get_totalFrames(MovieClip *self);
 int32_t MovieClip_get_framesLoaded(MovieClip *self);
 bool MovieClip_get_isPlaying(MovieClip *self);
 void MovieClip_setTimeline(MovieClip *self, int32_t frames);
-void MovieClip_setSwfTimeline(MovieClip *self, int32_t frames, As3List *labelNames, As3List *labelFrames, Any show);
+void MovieClip_setSwfTimeline(MovieClip *self, int32_t frames, As3List *labelNames, As3List *labelFrames, Any show, As3List *sceneNames, As3List *sceneFrom);
+As3List *MovieClip_scenesNow(MovieClip *self);
 void MovieClip_setSwfQuiet(MovieClip *self, bool quiet);
 Number MovieClip_sigOf(MovieClip *self, Number h);
 void MovieClip_setSwfLook(MovieClip *self, Number look, int32_t count);
-void MovieClip_setSwfDraw(MovieClip *self, Any draw);
+void MovieClip_dropPictures(MovieClip *self);
+void MovieClip_setSwfDraw(MovieClip *self, Any draw, Any drop);
 void MovieClip_renderTree(MovieClip *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 void MovieClip_entered(MovieClip *self, int32_t from);
 void MovieClip_runFrameScripts(void);
 void MovieClip_moving(MovieClip *self);
-int32_t MovieClip_frameOf(MovieClip *self, Any frame);
+int32_t MovieClip_sceneAt(MovieClip *self);
+int32_t MovieClip_frameOf(MovieClip *self, Any frame, const char *scene);
+int32_t MovieClip_labelIn(MovieClip *self, int32_t s, const char *name);
+void MovieClip_nextScene(MovieClip *self);
+void MovieClip_prevScene(MovieClip *self);
+void MovieClip_toScene(MovieClip *self, int32_t by);
 void MovieClip_play(MovieClip *self);
 void MovieClip_stop(MovieClip *self);
+void MovieClip_setSwfStream(MovieClip *self, SwfStream *stream);
 void MovieClip_nextFrame(MovieClip *self);
 void MovieClip_prevFrame(MovieClip *self);
 void MovieClip_gotoAndStop(MovieClip *self, Any frame, const char *scene);
 void MovieClip_gotoAndPlay(MovieClip *self, Any frame, const char *scene);
+void MovieClip_goTo(MovieClip *self, int32_t frame, bool plays);
 void MovieClip_advanceAll(void);
+void MovieClip_timelineLetsGo(DisplayObject *o);
+void MovieClip_lookAtGlobals(void);
+void MovieClip_leaves(MovieClip *self);
+bool MovieClip_waitsForCollector(MovieClip *self);
+void MovieClip_catchUp(MovieClip *self);
 bool MovieClip_advance(MovieClip *self);
 void MovieClip_addFrameScript(MovieClip *self, As3List *args);
 const char *MovieClip_get_currentLabel(MovieClip *self);
+As3List *MovieClip_get_currentLabels(MovieClip *self);
 const char *MovieClip_get_currentFrameLabel(MovieClip *self);
+Scene *MovieClip_get_currentScene(MovieClip *self);
+As3List *MovieClip_get_scenes(MovieClip *self);
 void MovieClip_static_init(void);
 void MovieClip_fields(MovieClip *self);
 extern bool MovieClip_inited;
+
+/* ---- flash/display/NativeWindow.as ---- */
+struct NativeWindow {
+	NATIVEWINDOW_FIELDS
+};
+extern const As3Class NativeWindow_class;
+NativeWindow *NativeWindow_new(Stage *owner);
+void NativeWindow_ctor(NativeWindow *self, Stage *owner);
+bool NativeWindow_get_isSupported(void);
+bool NativeWindow_get_supportsMenu(void);
+bool NativeWindow_get_supportsNotification(void);
+bool NativeWindow_get_supportsTransparency(void);
+Stage *NativeWindow_get_stage(NativeWindow *self);
+bool NativeWindow_get_active(NativeWindow *self);
+bool NativeWindow_get_closed(NativeWindow *self);
+const char *NativeWindow_get_displayState(NativeWindow *self);
+bool NativeWindow_get_maximizable(NativeWindow *self);
+bool NativeWindow_get_minimizable(NativeWindow *self);
+bool NativeWindow_get_resizable(NativeWindow *self);
+bool NativeWindow_get_transparent(NativeWindow *self);
+const char *NativeWindow_get_systemChrome(NativeWindow *self);
+const char *NativeWindow_get_type(NativeWindow *self);
+Rectangle *NativeWindow_get_bounds(NativeWindow *self);
+void NativeWindow_set_bounds(NativeWindow *self, Rectangle *value);
+Number NativeWindow_get_x(NativeWindow *self);
+void NativeWindow_set_x(NativeWindow *self, Number value);
+Number NativeWindow_get_y(NativeWindow *self);
+void NativeWindow_set_y(NativeWindow *self, Number value);
+Number NativeWindow_get_width(NativeWindow *self);
+void NativeWindow_set_width(NativeWindow *self, Number value);
+Number NativeWindow_get_height(NativeWindow *self);
+void NativeWindow_set_height(NativeWindow *self, Number value);
+void NativeWindow_activate(NativeWindow *self);
+void NativeWindow_close(NativeWindow *self);
+void NativeWindow_maximize(NativeWindow *self);
+void NativeWindow_minimize(NativeWindow *self);
+void NativeWindow_restore(NativeWindow *self);
+bool NativeWindow_orderToFront(NativeWindow *self);
+bool NativeWindow_orderToBack(NativeWindow *self);
+bool NativeWindow_startMove(NativeWindow *self);
+bool NativeWindow_startResize(NativeWindow *self, const char *edgeOrCorner);
+void NativeWindow_notifyUser(NativeWindow *self, const char *type);
+void NativeWindow_static_init(void);
+void NativeWindow_fields(NativeWindow *self);
+extern bool NativeWindow_inited;
 
 /* ---- flash/display/PngDecoder.as ---- */
 struct PngDecoder {
@@ -8567,11 +9495,21 @@ extern const As3Class PngDecoder_class;
 PngDecoder *PngDecoder_new(void);
 void PngDecoder_ctor(PngDecoder *self);
 BitmapData *PngDecoder_decode(As3Bytes *b);
-int32_t PngDecoder_pngSample(As3List *row, int32_t n, int32_t depth);
-int32_t PngDecoder_ctypeScale(int32_t v, int32_t depth);
-uint32_t PngDecoder_pngPixel(As3List *row, int32_t x, int32_t ctype, int32_t depth, As3List *palette, As3List *alphas, int32_t trnsGrey);
 void PngDecoder_static_init(void);
 void PngDecoder_fields(PngDecoder *self);
+
+/* ---- flash/display/Scene.as ---- */
+struct Scene {
+	SCENE_FIELDS
+};
+extern const As3Class Scene_class;
+Scene *Scene_new(const char *name, As3List *labels, int32_t numFrames);
+void Scene_ctor(Scene *self, const char *name, As3List *labels, int32_t numFrames);
+const char *Scene_get_name(Scene *self);
+As3List *Scene_get_labels(Scene *self);
+int32_t Scene_get_numFrames(Scene *self);
+void Scene_static_init(void);
+void Scene_fields(Scene *self);
 
 /* ---- flash/display/Shader.as ---- */
 struct Shader {
@@ -8591,8 +9529,31 @@ struct ShaderData {
 extern const As3Class ShaderData_class;
 ShaderData *ShaderData_new(As3Bytes *byteCode);
 void ShaderData_ctor(ShaderData *self, As3Bytes *byteCode);
+const char *ShaderData_readCStr(As3Bytes *b);
+const char *ShaderData_paramTypeName(uint32_t t);
+Any ShaderData_readValue(As3Bytes *b, uint32_t t);
 void ShaderData_static_init(void);
 void ShaderData_fields(ShaderData *self);
+
+/* ---- flash/display/ShaderInput.as ---- */
+struct ShaderInput {
+	SHADERINPUT_FIELDS
+};
+extern const As3Class ShaderInput_class;
+ShaderInput *ShaderInput_new(void);
+void ShaderInput_ctor(ShaderInput *self);
+void ShaderInput_static_init(void);
+void ShaderInput_fields(ShaderInput *self);
+
+/* ---- flash/display/ShaderParameter.as ---- */
+struct ShaderParameter {
+	SHADERPARAMETER_FIELDS
+};
+extern const As3Class ShaderParameter_class;
+ShaderParameter *ShaderParameter_new(void);
+void ShaderParameter_ctor(ShaderParameter *self);
+void ShaderParameter_static_init(void);
+void ShaderParameter_fields(ShaderParameter *self);
 
 /* ---- flash/display/Shape.as ---- */
 struct Shape {
@@ -8603,14 +9564,63 @@ Shape *Shape_new(void);
 void Shape_ctor(Shape *self);
 Graphics *Shape_get_graphics(Shape *self);
 As3List *Shape_contentRect(Shape *self);
+bool Shape_contentBox(Shape *self);
+As3List *Shape_solidRect(Shape *self);
 void Shape_renderContent(Shape *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 bool Shape_contentHitTest(Shape *self, Number lx, Number ly);
 bool Shape_pixelContent(Shape *self);
+bool Shape_contentDrawn(Shape *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool Shape_contentPolygons(Shape *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t most);
 bool Shape_contentRecordable(Shape *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 int32_t Shape_contentCacheKey(Shape *self);
+Number Shape_sigOf(Shape *self, Number h);
 void Shape_static_init(void);
 void Shape_fields(Shape *self);
 extern bool Shape_inited;
+
+/* ---- flash/display/SimpleButton.as ---- */
+struct SimpleButton {
+	SIMPLEBUTTON_FIELDS
+};
+extern const As3Class SimpleButton_class;
+SimpleButton *SimpleButton_new(DisplayObject *upState, DisplayObject *overState, DisplayObject *downState, DisplayObject *hitTestState);
+bool SimpleButton_tabByItself(SimpleButton *self);
+void SimpleButton_ctor(SimpleButton *self, DisplayObject *upState, DisplayObject *overState, DisplayObject *downState, DisplayObject *hitTestState);
+SoundTransform *SimpleButton_get_soundTransform(SimpleButton *self);
+void SimpleButton_set_soundTransform(SimpleButton *self, SoundTransform *value);
+bool SimpleButton_get_enabled(SimpleButton *self);
+void SimpleButton_set_enabled(SimpleButton *self, bool value);
+void SimpleButton_setSwfSounds(SimpleButton *self, As3List *sounds, Any start);
+DisplayObject *SimpleButton_currentState(SimpleButton *self);
+As3List *SimpleButton_stateThrough(SimpleButton *self, DisplayObject *s, As3List *m);
+bool SimpleButton_hitTestLocal(SimpleButton *self, Number lx, Number ly);
+bool SimpleButton_hitTestPoint(SimpleButton *self, Number x, Number y, bool shapeFlag);
+bool SimpleButton_mouseHitTest(SimpleButton *self, Number x, Number y);
+void SimpleButton_addBounds(SimpleButton *self, Number a, Number b, Number c, Number d, Number tx, Number ty);
+void SimpleButton_addPoints(SimpleButton *self, As3List *to, Number a, Number b, Number c, Number d, Number tx, Number ty);
+void SimpleButton_renderContent(SimpleButton *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool SimpleButton_dispatchEvent(SimpleButton *self, Event *event);
+int32_t SimpleButton_pointerState(SimpleButton *self);
+void SimpleButton_sound(SimpleButton *self, int32_t was, int32_t now);
+void SimpleButton_pointer(SimpleButton *self, const char *type, bool pressedNow);
+void SimpleButton_letGo(SimpleButton *self);
+void SimpleButton_releasedOutside(SimpleButton *self, MouseEvent *e);
+void SimpleButton_static_init(void);
+void SimpleButton_fields(SimpleButton *self);
+extern bool SimpleButton_inited;
+
+/* ---- flash/display/SpreadMethod.as ---- */
+struct SpreadMethod {
+	SPREADMETHOD_FIELDS
+};
+extern const As3Class SpreadMethod_class;
+extern const char *SpreadMethod_PAD;
+extern const char *SpreadMethod_REFLECT;
+extern const char *SpreadMethod_REPEAT;
+SpreadMethod *SpreadMethod_new(void);
+void SpreadMethod_ctor(SpreadMethod *self);
+void SpreadMethod_static_init(void);
+void SpreadMethod_fields(SpreadMethod *self);
 
 /* ---- flash/display/Sprite.as ---- */
 struct Sprite {
@@ -8625,17 +9635,26 @@ extern Rectangle *Sprite__dragBounds;
 extern Number Sprite__dragX;
 extern Number Sprite__dragY;
 Sprite *Sprite_new(void);
+bool Sprite_tabByItself(Sprite *self);
+SoundTransform *Sprite_get_soundTransform(Sprite *self);
+void Sprite_set_soundTransform(Sprite *self, SoundTransform *value);
 Graphics *Sprite_get_graphics(Sprite *self);
 Number Sprite_sigOf(Sprite *self, Number h);
+As3List *Sprite_solidRect(Sprite *self);
 As3List *Sprite_contentRect(Sprite *self);
+bool Sprite_contentBox(Sprite *self);
 void Sprite_drawContent(Sprite *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 void Sprite_renderContent(Sprite *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 bool Sprite_contentHitTest(Sprite *self, Number lx, Number ly);
 bool Sprite_pixelContent(Sprite *self);
+bool Sprite_contentDrawn(Sprite *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool Sprite_contentPolygons(Sprite *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t most);
 bool Sprite_contentRecordable(Sprite *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 int32_t Sprite_contentCacheKey(Sprite *self);
 void Sprite_startDrag(Sprite *self, bool lockCenter, Any bounds);
 void Sprite_stopDrag(Sprite *self);
+DisplayObject *Sprite_get_dropTarget(Sprite *self);
+DisplayObject *Sprite_underDrag(Sprite *self);
 Point *Sprite__dragPointer(Sprite *self);
 void Sprite_followDrag(void);
 void Sprite_ctor(Sprite *self);
@@ -8649,7 +9668,12 @@ struct Stage {
 };
 extern const As3Class Stage_class;
 Stage *Stage_new(int32_t width, int32_t height);
+As3List *Stage_get_stageVideos(Stage *self);
+void Stage_addEventListener(Stage *self, const char *type, Any listener, bool useCapture, int32_t priority, bool useWeakReference);
 void Stage_ctor(Stage *self, int32_t width, int32_t height);
+InteractiveObject *Stage_get_focus(Stage *self);
+void Stage_set_focus(Stage *self, InteractiveObject *value);
+NativeWindow *Stage_get_nativeWindow(Stage *self);
 bool Stage_holdsMethodsWeakly(Stage *self);
 void Stage_enterFrame(Stage *self);
 void Stage_setActive(Stage *self, bool on);
@@ -8663,9 +9687,12 @@ struct Stage3D {
 	STAGE3D_FIELDS
 };
 extern const As3Class Stage3D_class;
-Stage3D *Stage3D_new(void);
-void Stage3D_ctor(Stage3D *self);
+extern As3List *Stage3D_asked;
+Stage3D *Stage3D_new(int32_t slot);
+void Stage3D_ctor(Stage3D *self, int32_t slot);
 void Stage3D_requestContext3D(Stage3D *self, const char *renderMode, const char *profile);
+void Stage3D_makeAsked(void);
+bool Stage3D_get_waiting(void);
 void Stage3D_requestContext3DMatchingProfiles(Stage3D *self, As3List *profiles);
 void Stage3D_static_init(void);
 void Stage3D_fields(Stage3D *self);
@@ -8703,6 +9730,139 @@ void StageScaleMode_ctor(StageScaleMode *self);
 void StageScaleMode_static_init(void);
 void StageScaleMode_fields(StageScaleMode *self);
 
+/* ---- flash/display/SwfCharacter.as ---- */
+struct SwfCharacter {
+	SWFCHARACTER_FIELDS
+};
+extern const As3Class SwfCharacter_class;
+extern int32_t SwfCharacter_PICTURE;
+extern int32_t SwfCharacter_TIMELINE;
+extern int32_t SwfCharacter_BUTTON;
+extern int32_t SwfCharacter_EDITTEXT;
+extern int32_t SwfCharacter_TILED;
+extern int32_t SwfCharacter_VIDEO;
+extern int32_t SwfCharacter_FORM_SHAPE;
+extern int32_t SwfCharacter_FORM_TEXT;
+extern int32_t SwfCharacter_FORM_MORPH;
+extern int32_t SwfCharacter_FORM_HIT;
+extern int32_t SwfCharacter_FORM_AREA;
+extern As3List *SwfCharacter__open;
+extern As3List *SwfCharacter_pages;
+extern As3List *SwfCharacter_owners;
+extern As3List *SwfCharacter_indices;
+extern As3List *SwfCharacter_ages;
+extern As3List *SwfCharacter_drawn;
+extern uint32_t SwfCharacter_clock;
+extern int32_t SwfCharacter_pixels;
+extern As3List *SwfCharacter_free;
+extern uint32_t SwfCharacter_evictions;
+extern SwfPlace *SwfCharacter__head;
+extern As3List *SwfCharacter_masks;
+extern As3List *SwfCharacter_maskOwners;
+extern As3List *SwfCharacter_maskIndices;
+extern int32_t SwfCharacter_nextMask;
+extern int32_t SwfCharacter_STALE;
+extern As3List *SwfCharacter__kept;
+extern int32_t SwfCharacter__now;
+extern bool SwfCharacter__changing;
+SwfCharacter *SwfCharacter_new(void);
+void SwfCharacter_ctor(SwfCharacter *self);
+int32_t SwfCharacter_get_openTimelines(void);
+SwfFrames *SwfCharacter_get_frames(SwfCharacter *self);
+void SwfCharacter_opened(SwfCharacter *self, SwfFrames *frames);
+bool SwfCharacter_rest(int32_t keep);
+bool SwfCharacter_evict(int32_t keep);
+BitmapData *SwfCharacter_tile(SwfCharacter *self, int32_t index_);
+void SwfCharacter_soon(SwfCharacter *self, bool likely);
+bool SwfCharacter_away(SwfCharacter *self, int32_t i);
+void SwfCharacter_now(SwfCharacter *self);
+void SwfCharacter_placed(As3List *places, bool likely);
+void SwfCharacter_placedOn(SwfCharacter *self, int32_t frame, bool likely);
+void SwfCharacter_look(SwfCharacter *self, int32_t from, int32_t to);
+bool SwfCharacter_tileHit(SwfCharacter *self, int32_t index_, int32_t px, int32_t py, int32_t stride, int32_t rows);
+bool SwfCharacter_comesBack(SwfCharacter *self);
+bool SwfCharacter_plain(SwfCharacter *self);
+void SwfCharacter_isRect(SwfCharacter *self, As3List *r);
+As3List *SwfCharacter_solidRect(SwfCharacter *self);
+const char *SwfCharacter_files(SwfCharacter *self);
+BitmapData *SwfCharacter_picture(SwfCharacter *self);
+bool SwfCharacter_urgent(void);
+void SwfCharacter_sweep(bool low);
+void SwfCharacter_static_init(void);
+void SwfCharacter_fields(SwfCharacter *self);
+extern bool SwfCharacter_inited;
+
+/* ---- flash/display/SwfChunk.as ---- */
+struct SwfChunk {
+	SWFCHUNK_FIELDS
+};
+extern const As3Class SwfChunk_class;
+SwfChunk *SwfChunk_new(void);
+void SwfChunk_ctor(SwfChunk *self);
+void SwfChunk_static_init(void);
+void SwfChunk_fields(SwfChunk *self);
+
+/* ---- flash/display/SwfClip.as ---- */
+struct SwfClip {
+	SWFCLIP_FIELDS
+};
+extern const As3Class SwfClip_class;
+extern int32_t SwfClip_STILL;
+extern int32_t SwfClip_BAKE_MIN;
+extern int32_t SwfClip_CHUNK;
+extern int32_t SwfClip_BAKE_MAX;
+extern int32_t SwfClip_EMPTY;
+extern int32_t SwfClip_EMPTY_SMALL;
+extern int32_t SwfClip_PAYS;
+extern int32_t SwfClip_BACK_OFF;
+extern int32_t SwfClip_bakes;
+extern int32_t SwfClip_SPARES;
+extern int32_t SwfClip_cameBack;
+extern SwfPlace *SwfClip__read;
+extern As3List *SwfClip__states;
+extern int32_t SwfClip_AHEAD;
+SwfClip *SwfClip_new(Sprite *target, SwfCharacter *c);
+void SwfClip_ctor(SwfClip *self, Sprite *target, SwfCharacter *c);
+bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void SwfClip_dropPictures(SwfClip *self);
+bool SwfClip_picture(SwfClip *self, SwfChunk *chunk, int32_t from, int32_t to, Number sx, Number sy);
+bool SwfClip_bake(SwfClip *self, SwfChunk *chunk, int32_t from, int32_t to, Number sx, Number sy);
+Number SwfClip_drawnArea(SwfClip *self, int32_t from, int32_t to);
+void SwfClip_show(SwfClip *self, int32_t frame);
+bool SwfClip_onlyPictures(SwfClip *self);
+bool SwfClip_comesBack(int32_t id);
+SwfPlace *SwfClip_place(SwfClip *self, SwfPlace *e);
+void SwfClip_take(SwfClip *self, int32_t depth);
+SwfLive *SwfClip_again(SwfClip *self, SwfPlace *e);
+bool SwfClip_becomes(int32_t id, int32_t other);
+int32_t SwfClip_madeAs(SwfCharacter *c);
+void SwfClip_mask(SwfClip *self);
+void SwfClip_insert(SwfClip *self, SwfLive *live);
+void SwfClip_remove(SwfClip *self, SwfLive *live);
+void SwfClip_static_init(void);
+void SwfClip_fields(SwfClip *self);
+extern bool SwfClip_inited;
+
+/* ---- flash/display/SwfFrames.as ---- */
+struct SwfFrames {
+	SWFFRAMES_FIELDS
+};
+extern const As3Class SwfFrames_class;
+extern int32_t SwfFrames_HEAD;
+SwfFrames *SwfFrames_new(As3Bytes *data, int32_t n, int32_t base);
+void SwfFrames_ctor(SwfFrames *self, As3Bytes *data, int32_t n, int32_t base);
+void SwfFrames_name(SwfFrames *self, int32_t at, const char *name, const char *field);
+int32_t SwfFrames_count(SwfFrames *self, int32_t i);
+int32_t SwfFrames_first(SwfFrames *self, int32_t i);
+int32_t SwfFrames_gone(SwfFrames *self, int32_t i);
+int32_t SwfFrames_goneDepth(SwfFrames *self, int32_t i, int32_t k);
+int32_t SwfFrames_read(SwfFrames *self, SwfPlace *e, int32_t at);
+int32_t SwfFrames_head(SwfFrames *self, SwfPlace *e, int32_t at);
+void SwfFrames_skipText(As3Bytes *b);
+int32_t SwfFrames_find(As3List *places, int32_t at);
+void SwfFrames_static_init(void);
+void SwfFrames_fields(SwfFrames *self);
+
 /* ---- flash/display/SwfHeader.as ---- */
 struct SwfHeader {
 	SWFHEADER_FIELDS
@@ -8710,9 +9870,141 @@ struct SwfHeader {
 extern const As3Class SwfHeader_class;
 SwfHeader *SwfHeader_new(void);
 void SwfHeader_ctor(SwfHeader *self);
+int32_t SwfHeader_character(As3Bytes *b);
+As3List *SwfHeader_size(As3Bytes *b);
 int32_t SwfHeader_frames(As3Bytes *b);
+As3Bytes *SwfHeader_unpacked(As3Bytes *b);
 void SwfHeader_static_init(void);
 void SwfHeader_fields(SwfHeader *self);
+
+/* ---- flash/display/SwfLive.as ---- */
+struct SwfLive {
+	SWFLIVE_FIELDS
+};
+extern const As3Class SwfLive_class;
+SwfLive *SwfLive_new(void);
+void SwfLive_ctor(SwfLive *self);
+void SwfLive_static_init(void);
+void SwfLive_fields(SwfLive *self);
+
+/* ---- flash/display/SwfPlace.as ---- */
+struct SwfPlace {
+	SWFPLACE_FIELDS
+};
+extern const As3Class SwfPlace_class;
+extern int32_t SwfPlace_made;
+SwfPlace *SwfPlace_new(void);
+void SwfPlace_ctor(SwfPlace *self);
+void SwfPlace_static_init(void);
+void SwfPlace_fields(SwfPlace *self);
+
+/* ---- flash/display/SwfShape.as ---- */
+struct SwfShape {
+	SWFSHAPE_FIELDS
+};
+extern const As3Class SwfShape_class;
+SwfShape *SwfShape_new(SwfCharacter *c);
+void SwfShape_ctor(SwfShape *self, SwfCharacter *c);
+void SwfShape_become(SwfShape *self, SwfCharacter *c);
+Number SwfShape_sigOf(SwfShape *self, Number h);
+As3List *SwfShape_contentRect(SwfShape *self);
+bool SwfShape_contentBox(SwfShape *self);
+As3List *SwfShape_solidRect(SwfShape *self);
+void SwfShape_renderContent(SwfShape *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+bool SwfShape_pixelContent(SwfShape *self);
+bool SwfShape_contentRecordable(SwfShape *self, BitmapData *target, As3List *m, As3List *ct);
+int32_t SwfShape_contentCacheKey(SwfShape *self);
+bool SwfShape_hitTestLocal(SwfShape *self, Number lx, Number ly);
+bool SwfShape_painted(SwfShape *self, Number x, Number y);
+bool SwfShape_mouseHitTest(SwfShape *self, Number x, Number y);
+void SwfShape_static_init(void);
+void SwfShape_fields(SwfShape *self);
+extern bool SwfShape_inited;
+
+/* ---- flash/display/SwfStream.as ---- */
+struct SwfStream {
+	SWFSTREAM_FIELDS
+};
+extern const As3Class SwfStream_class;
+SwfStream *SwfStream_new(MovieClip *clip, int32_t id, int32_t from);
+void SwfStream_ctor(SwfStream *self, MovieClip *clip, int32_t id, int32_t from);
+void SwfStream_entered(SwfStream *self, int32_t frame, bool next);
+void SwfStream_halt(SwfStream *self);
+void SwfStream_removed(SwfStream *self, Event *e);
+void SwfStream_static_init(void);
+void SwfStream_fields(SwfStream *self);
+
+/* ---- flash/display/SwfTimeline.as ---- */
+struct SwfTimeline {
+	SWFTIMELINE_FIELDS
+};
+extern const As3Class SwfTimeline_class;
+extern Any SwfTimeline_symbolId;
+extern Any SwfTimeline_symbolCreate;
+extern Any SwfTimeline_symbolClass;
+extern int32_t SwfTimeline_MOVIE;
+extern As3List *SwfTimeline__folders;
+extern As3List *SwfTimeline__sets;
+extern As3List *SwfTimeline__sources;
+extern As3List *SwfTimeline__videoSets;
+extern As3List *SwfTimeline__movieIds;
+extern As3List *SwfTimeline__movieCreates;
+extern Any SwfTimeline__voices;
+extern int32_t SwfTimeline_soundsStarted;
+extern int32_t SwfTimeline_streamsStarted;
+extern Number SwfTimeline_streamedFrom;
+extern As3Bytes *SwfTimeline__source;
+extern As3List *SwfTimeline__videos;
+extern As3List *SwfTimeline__characters;
+extern As3List *SwfTimeline_BLEND_MODES;
+extern Any SwfTimeline__filterSets;
+SwfTimeline *SwfTimeline_new(void);
+void SwfTimeline_ctor(SwfTimeline *self);
+void SwfTimeline_addMovie(int32_t movie, const char *folder, Any idOf, Any create);
+const char *SwfTimeline_folderOf(int32_t id);
+int32_t SwfTimeline_idOf(Any o);
+void SwfTimeline_startSound(int32_t id, int32_t flags, int32_t loops, SoundTransform *transform);
+SoundChannel *SwfTimeline_startStream(int32_t id, Number from);
+void SwfTimeline_attach(DisplayObject *target);
+bool SwfTimeline_urgent(void);
+SwfCharacter *SwfTimeline_character(int32_t id);
+void SwfTimeline_readAgain(SwfCharacter *c);
+void SwfTimeline_open(SwfCharacter *c, As3Bytes *source);
+void SwfTimeline_soon(int32_t id, bool likely);
+DisplayObject *SwfTimeline_create(int32_t id, DisplayObjectContainer *parent);
+DisplayObject *SwfTimeline_state(As3List *places);
+TextField *SwfTimeline_textField(SwfCharacter *c);
+TextField *SwfTimeline_firstTextField(SwfCharacter *c);
+void SwfTimeline_placeOn(DisplayObject *o, SwfPlace *e);
+void SwfTimeline_moveOn(DisplayObject *o, SwfPlace *before, SwfPlace *e);
+As3List *SwfTimeline_ownFilters(As3List *filters);
+As3List *SwfTimeline_readFilters(As3Bytes *data);
+bool SwfTimeline_sameColor(As3List *a, As3List *b);
+void SwfTimeline_transformOn(DisplayObject *o, SwfPlace *e);
+As3List *SwfTimeline_load(int32_t movie);
+As3List *SwfTimeline_videosOf(int32_t id);
+void SwfTimeline_read(As3Bytes *data, SwfCharacter *c);
+As3List *SwfTimeline_places(As3Bytes *data, int32_t base);
+void SwfTimeline_static_init(void);
+void SwfTimeline_fields(SwfTimeline *self);
+extern bool SwfTimeline_inited;
+
+/* ---- flash/display/SwfVideo.as ---- */
+struct SwfVideo {
+	SWFVIDEO_FIELDS
+};
+extern const As3Class SwfVideo_class;
+SwfVideo *SwfVideo_new(SwfCharacter *c, int32_t frame);
+void SwfVideo_ctor(SwfVideo *self, SwfCharacter *c, int32_t frame);
+int32_t SwfVideo_get_videoWidth(SwfVideo *self);
+int32_t SwfVideo_get_videoHeight(SwfVideo *self);
+Number SwfVideo_sigOf(SwfVideo *self, Number h);
+As3List *SwfVideo_contentRect(SwfVideo *self);
+bool SwfVideo_contentBox(SwfVideo *self);
+void SwfVideo_renderContent(SwfVideo *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void SwfVideo_static_init(void);
+void SwfVideo_fields(SwfVideo *self);
+extern bool SwfVideo_inited;
 
 /* ---- flash/display3D/Context3D.as ---- */
 struct Context3D {
@@ -8721,27 +10013,48 @@ struct Context3D {
 extern const As3Class Context3D_class;
 Context3D *Context3D_new(Stage3D *owner);
 void Context3D_ctor(Context3D *self, Stage3D *owner);
+bool Context3D_get_supportsVideoTexture(void);
+int32_t Context3D_get_backBufferWidth(Context3D *self);
+int32_t Context3D_get_backBufferHeight(Context3D *self);
+const char *Context3D_get_profile(Context3D *self);
+Number Context3D_get_totalGPUMemory(Context3D *self);
 void Context3D_configureBackBuffer(Context3D *self, int32_t width, int32_t height, int32_t antiAlias, bool enableDepthAndStencil, bool preserveDrawingBuffer);
 void Context3D_clear(Context3D *self, Number red, Number green, Number blue, Number alpha, Number depth, uint32_t stencil, uint32_t mask);
+void Context3D_clearWaiting(Context3D *self);
+BitmapData *Context3D_get_shownPicture(Context3D *self);
+void Context3D_clearNow(Context3D *self, Number red, Number green, Number blue, Number alpha, Number depth, uint32_t stencil, uint32_t mask);
+bool Context3D_targetHasStencil(Context3D *self);
 void Context3D_present(Context3D *self);
 Program3D *Context3D_createProgram(Context3D *self);
 VertexBuffer3D *Context3D_createVertexBuffer(Context3D *self, int32_t numVertices, int32_t data32PerVertex, const char *bufferUsage);
 IndexBuffer3D *Context3D_createIndexBuffer(Context3D *self, int32_t numIndices, const char *bufferUsage);
 Texture *Context3D_createTexture(Context3D *self, int32_t width, int32_t height, const char *format, bool optimizeForRenderToTexture, int32_t streamingLevels);
+CubeTexture *Context3D_createCubeTexture(Context3D *self, int32_t size, const char *format, bool optimizeForRenderToTexture, int32_t streamingLevels);
+RectangleTexture *Context3D_createRectangleTexture(Context3D *self, int32_t width, int32_t height, const char *format, bool optimizeForRenderToTexture);
+VideoTexture *Context3D_createVideoTexture(Context3D *self);
+void Context3D_setSamplerStateAt(Context3D *self, int32_t sampler, const char *wrap, const char *filter, const char *mipfilter);
+void Context3D_setProgramConstantsFromByteArray(Context3D *self, const char *programType, int32_t firstRegister, int32_t numRegisters, As3Bytes *data, uint32_t byteArrayOffset);
 void Context3D_setProgram(Context3D *self, Program3D *program);
 void Context3D_setProgramConstantsFromVector(Context3D *self, const char *programType, int32_t firstRegister, As3List *data, int32_t numRegisters);
 void Context3D_setProgramConstantsFromMatrix(Context3D *self, const char *programType, int32_t firstRegister, Matrix3D *matrix, bool transposedMatrix);
 void Context3D_setVertexBufferAt(Context3D *self, int32_t index_, VertexBuffer3D *buffer, int32_t bufferOffset, const char *format);
-void Context3D_setTextureAt(Context3D *self, int32_t sampler, Texture *texture);
+void Context3D_setTextureAt(Context3D *self, int32_t sampler, TextureBase *texture);
 void Context3D_setBlendFactors(Context3D *self, const char *sourceFactor, const char *destinationFactor);
 int32_t Context3D_blendNumber(const char *factor);
 void Context3D_setDepthTest(Context3D *self, bool depthMask, const char *passCompareMode);
+int32_t Context3D_compareNumber(const char *mode);
 void Context3D_setCulling(Context3D *self, const char *triangleFaceToCull);
+void Context3D_setColorMask(Context3D *self, bool red, bool green, bool blue, bool alpha);
 void Context3D_setScissorRectangle(Context3D *self, Rectangle *rectangle);
+void Context3D_setStencilActions(Context3D *self, const char *triangleFace, const char *compareMode, const char *actionOnBothPass, const char *actionOnDepthFail, const char *actionOnDepthPassStencilFail);
+int32_t Context3D_stencilActionNumber(const char *action);
+void Context3D_setStencilReferenceValue(Context3D *self, uint32_t referenceValue, uint32_t readMask, uint32_t writeMask);
 void Context3D_drawTriangles(Context3D *self, IndexBuffer3D *indexBuffer, int32_t firstIndex, int32_t numTriangles);
-void Context3D_setRenderToTexture(Context3D *self, Texture *texture, bool enableDepthAndStencil, int32_t antiAlias, int32_t surfaceSelector);
+void Context3D_setRenderToTexture(Context3D *self, TextureBase *texture, bool enableDepthAndStencil, int32_t antiAlias, int32_t surfaceSelector);
 void Context3D_setRenderToBackBuffer(Context3D *self);
 BitmapData *Context3D_target(Context3D *self);
+BitmapData *Context3D_depthTarget(Context3D *self);
+BitmapData *Context3D_stencilTarget(Context3D *self);
 void Context3D_drawToBitmapData(Context3D *self, BitmapData *destination);
 const char *Context3D_get_driverInfo(Context3D *self);
 void Context3D_dispose(Context3D *self);
@@ -8769,6 +10082,54 @@ void Context3DBlendFactor_ctor(Context3DBlendFactor *self);
 void Context3DBlendFactor_static_init(void);
 void Context3DBlendFactor_fields(Context3DBlendFactor *self);
 
+/* ---- flash/display3D/Context3DCompareMode.as ---- */
+struct Context3DCompareMode {
+	CONTEXT3DCOMPAREMODE_FIELDS
+};
+extern const As3Class Context3DCompareMode_class;
+extern const char *Context3DCompareMode_NEVER;
+extern const char *Context3DCompareMode_LESS;
+extern const char *Context3DCompareMode_EQUAL;
+extern const char *Context3DCompareMode_LESS_EQUAL;
+extern const char *Context3DCompareMode_GREATER;
+extern const char *Context3DCompareMode_GREATER_EQUAL;
+extern const char *Context3DCompareMode_NOT_EQUAL;
+extern const char *Context3DCompareMode_ALWAYS;
+Context3DCompareMode *Context3DCompareMode_new(void);
+void Context3DCompareMode_ctor(Context3DCompareMode *self);
+void Context3DCompareMode_static_init(void);
+void Context3DCompareMode_fields(Context3DCompareMode *self);
+
+/* ---- flash/display3D/Context3DMipFilter.as ---- */
+struct Context3DMipFilter {
+	CONTEXT3DMIPFILTER_FIELDS
+};
+extern const As3Class Context3DMipFilter_class;
+extern const char *Context3DMipFilter_MIPLINEAR;
+extern const char *Context3DMipFilter_MIPNEAREST;
+extern const char *Context3DMipFilter_MIPNONE;
+Context3DMipFilter *Context3DMipFilter_new(void);
+void Context3DMipFilter_ctor(Context3DMipFilter *self);
+void Context3DMipFilter_static_init(void);
+void Context3DMipFilter_fields(Context3DMipFilter *self);
+
+/* ---- flash/display3D/Context3DProfile.as ---- */
+struct Context3DProfile {
+	CONTEXT3DPROFILE_FIELDS
+};
+extern const As3Class Context3DProfile_class;
+extern const char *Context3DProfile_BASELINE;
+extern const char *Context3DProfile_BASELINE_CONSTRAINED;
+extern const char *Context3DProfile_BASELINE_EXTENDED;
+extern const char *Context3DProfile_ENHANCED;
+extern const char *Context3DProfile_STANDARD;
+extern const char *Context3DProfile_STANDARD_CONSTRAINED;
+extern const char *Context3DProfile_STANDARD_EXTENDED;
+Context3DProfile *Context3DProfile_new(void);
+void Context3DProfile_ctor(Context3DProfile *self);
+void Context3DProfile_static_init(void);
+void Context3DProfile_fields(Context3DProfile *self);
+
 /* ---- flash/display3D/Context3DProgramType.as ---- */
 struct Context3DProgramType {
 	CONTEXT3DPROGRAMTYPE_FIELDS
@@ -8780,6 +10141,56 @@ Context3DProgramType *Context3DProgramType_new(void);
 void Context3DProgramType_ctor(Context3DProgramType *self);
 void Context3DProgramType_static_init(void);
 void Context3DProgramType_fields(Context3DProgramType *self);
+
+/* ---- flash/display3D/Context3DStencilAction.as ---- */
+struct Context3DStencilAction {
+	CONTEXT3DSTENCILACTION_FIELDS
+};
+extern const As3Class Context3DStencilAction_class;
+extern const char *Context3DStencilAction_KEEP;
+extern const char *Context3DStencilAction_ZERO;
+extern const char *Context3DStencilAction_SET;
+extern const char *Context3DStencilAction_INVERT;
+extern const char *Context3DStencilAction_INCREMENT_SATURATE;
+extern const char *Context3DStencilAction_DECREMENT_SATURATE;
+extern const char *Context3DStencilAction_INCREMENT_WRAP;
+extern const char *Context3DStencilAction_DECREMENT_WRAP;
+Context3DStencilAction *Context3DStencilAction_new(void);
+void Context3DStencilAction_ctor(Context3DStencilAction *self);
+void Context3DStencilAction_static_init(void);
+void Context3DStencilAction_fields(Context3DStencilAction *self);
+
+/* ---- flash/display3D/Context3DTextureFilter.as ---- */
+struct Context3DTextureFilter {
+	CONTEXT3DTEXTUREFILTER_FIELDS
+};
+extern const As3Class Context3DTextureFilter_class;
+extern const char *Context3DTextureFilter_ANISOTROPIC2X;
+extern const char *Context3DTextureFilter_ANISOTROPIC4X;
+extern const char *Context3DTextureFilter_ANISOTROPIC8X;
+extern const char *Context3DTextureFilter_ANISOTROPIC16X;
+extern const char *Context3DTextureFilter_LINEAR;
+extern const char *Context3DTextureFilter_NEAREST;
+Context3DTextureFilter *Context3DTextureFilter_new(void);
+void Context3DTextureFilter_ctor(Context3DTextureFilter *self);
+void Context3DTextureFilter_static_init(void);
+void Context3DTextureFilter_fields(Context3DTextureFilter *self);
+
+/* ---- flash/display3D/Context3DTextureFormat.as ---- */
+struct Context3DTextureFormat {
+	CONTEXT3DTEXTUREFORMAT_FIELDS
+};
+extern const As3Class Context3DTextureFormat_class;
+extern const char *Context3DTextureFormat_BGRA;
+extern const char *Context3DTextureFormat_BGR_PACKED;
+extern const char *Context3DTextureFormat_BGRA_PACKED;
+extern const char *Context3DTextureFormat_COMPRESSED;
+extern const char *Context3DTextureFormat_COMPRESSED_ALPHA;
+extern const char *Context3DTextureFormat_RGBA_HALF_FLOAT;
+Context3DTextureFormat *Context3DTextureFormat_new(void);
+void Context3DTextureFormat_ctor(Context3DTextureFormat *self);
+void Context3DTextureFormat_static_init(void);
+void Context3DTextureFormat_fields(Context3DTextureFormat *self);
 
 /* ---- flash/display3D/Context3DTriangleFace.as ---- */
 struct Context3DTriangleFace {
@@ -8810,6 +10221,20 @@ void Context3DVertexBufferFormat_ctor(Context3DVertexBufferFormat *self);
 void Context3DVertexBufferFormat_static_init(void);
 void Context3DVertexBufferFormat_fields(Context3DVertexBufferFormat *self);
 
+/* ---- flash/display3D/Context3DWrapMode.as ---- */
+struct Context3DWrapMode {
+	CONTEXT3DWRAPMODE_FIELDS
+};
+extern const As3Class Context3DWrapMode_class;
+extern const char *Context3DWrapMode_CLAMP;
+extern const char *Context3DWrapMode_CLAMP_U_REPEAT_V;
+extern const char *Context3DWrapMode_REPEAT;
+extern const char *Context3DWrapMode_REPEAT_U_CLAMP_V;
+Context3DWrapMode *Context3DWrapMode_new(void);
+void Context3DWrapMode_ctor(Context3DWrapMode *self);
+void Context3DWrapMode_static_init(void);
+void Context3DWrapMode_fields(Context3DWrapMode *self);
+
 /* ---- flash/display3D/IndexBuffer3D.as ---- */
 struct IndexBuffer3D {
 	INDEXBUFFER3D_FIELDS
@@ -8831,9 +10256,38 @@ extern const As3Class Program3D_class;
 Program3D *Program3D_new(void);
 void Program3D_ctor(Program3D *self);
 void Program3D_upload(Program3D *self, As3Bytes *vertexProgram, As3Bytes *fragmentProgram);
+As3Bytes *Program3D_sampledCode(Program3D *self, As3List *states, As3List *fixed);
 void Program3D_dispose(Program3D *self);
 void Program3D_static_init(void);
 void Program3D_fields(Program3D *self);
+
+/* ---- flash/display3D/textures/CubeTexture.as ---- */
+struct CubeTexture {
+	CUBETEXTURE_FIELDS
+};
+extern const As3Class CubeTexture_class;
+CubeTexture *CubeTexture_new(int32_t size, const char *format);
+void CubeTexture_ctor(CubeTexture *self, int32_t size, const char *format);
+void CubeTexture_uploadFromBitmapData(CubeTexture *self, BitmapData *source, uint32_t side, uint32_t miplevel);
+void CubeTexture_uploadFromByteArray(CubeTexture *self, As3Bytes *data, uint32_t byteArrayOffset, uint32_t side, uint32_t miplevel);
+void CubeTexture_uploadCompressedTextureFromByteArray(CubeTexture *self, As3Bytes *data, uint32_t byteArrayOffset, bool async);
+void CubeTexture_dispose(CubeTexture *self);
+void CubeTexture_static_init(void);
+void CubeTexture_fields(CubeTexture *self);
+extern bool CubeTexture_inited;
+
+/* ---- flash/display3D/textures/RectangleTexture.as ---- */
+struct RectangleTexture {
+	RECTANGLETEXTURE_FIELDS
+};
+extern const As3Class RectangleTexture_class;
+RectangleTexture *RectangleTexture_new(int32_t width, int32_t height, const char *format);
+void RectangleTexture_ctor(RectangleTexture *self, int32_t width, int32_t height, const char *format);
+void RectangleTexture_uploadFromBitmapData(RectangleTexture *self, BitmapData *source, uint32_t miplevel);
+void RectangleTexture_uploadFromByteArray(RectangleTexture *self, As3Bytes *data, uint32_t byteArrayOffset, uint32_t miplevel);
+void RectangleTexture_static_init(void);
+void RectangleTexture_fields(RectangleTexture *self);
+extern bool RectangleTexture_inited;
 
 /* ---- flash/display3D/textures/Texture.as ---- */
 struct Texture {
@@ -8845,9 +10299,39 @@ void Texture_ctor(Texture *self, int32_t width, int32_t height, const char *form
 void Texture_uploadFromBitmapData(Texture *self, BitmapData *source, uint32_t miplevel);
 void Texture_uploadFromByteArray(Texture *self, As3Bytes *data, uint32_t byteArrayOffset, uint32_t miplevel);
 void Texture_uploadCompressedTextureFromByteArray(Texture *self, As3Bytes *data, uint32_t byteArrayOffset, bool async);
+void Texture_uploadAtf(Texture *self, As3Bytes *data, uint32_t byteArrayOffset);
 void Texture_dispose(Texture *self);
 void Texture_static_init(void);
 void Texture_fields(Texture *self);
+extern bool Texture_inited;
+
+/* ---- flash/display3D/textures/TextureBase.as ---- */
+struct TextureBase {
+	TEXTUREBASE_FIELDS
+};
+extern const As3Class TextureBase_class;
+TextureBase *TextureBase_new(int32_t width, int32_t height, const char *format);
+void TextureBase_ctor(TextureBase *self, int32_t width, int32_t height, const char *format);
+int32_t TextureBase_textureFormatCode(const char *format);
+int32_t TextureBase_textureGpuFormat(const char *format);
+void TextureBase_readySoon(TextureBase *self);
+void TextureBase_dispose(TextureBase *self);
+void TextureBase_static_init(void);
+void TextureBase_fields(TextureBase *self);
+extern bool TextureBase_inited;
+
+/* ---- flash/display3D/textures/VideoTexture.as ---- */
+struct VideoTexture {
+	VIDEOTEXTURE_FIELDS
+};
+extern const As3Class VideoTexture_class;
+VideoTexture *VideoTexture_new(void);
+void VideoTexture_ctor(VideoTexture *self);
+void VideoTexture_attachNetStream(VideoTexture *self, Any netStream);
+void VideoTexture_attachCamera(VideoTexture *self, Any theCamera);
+void VideoTexture_static_init(void);
+void VideoTexture_fields(VideoTexture *self);
+extern bool VideoTexture_inited;
 
 /* ---- flash/display3D/VertexBuffer3D.as ---- */
 struct VertexBuffer3D {
@@ -8891,6 +10375,18 @@ IOError *IOError_new(const char *message, int32_t id);
 void IOError_ctor(IOError *self, const char *message, int32_t id);
 void IOError_static_init(void);
 void IOError_fields(IOError *self);
+
+/* ---- flash/events/AsyncErrorEvent.as ---- */
+struct AsyncErrorEvent {
+	ASYNCERROREVENT_FIELDS
+};
+extern const As3Class AsyncErrorEvent_class;
+extern const char *AsyncErrorEvent_ASYNC_ERROR;
+AsyncErrorEvent *AsyncErrorEvent_new(const char *type, bool bubbles, bool cancelable, const char *text, Error *error);
+void AsyncErrorEvent_ctor(AsyncErrorEvent *self, const char *type, bool bubbles, bool cancelable, const char *text, Error *error);
+Event *AsyncErrorEvent_clone(AsyncErrorEvent *self);
+void AsyncErrorEvent_static_init(void);
+void AsyncErrorEvent_fields(AsyncErrorEvent *self);
 
 /* ---- flash/events/ContextMenuEvent.as ---- */
 struct ContextMenuEvent {
@@ -8940,23 +10436,33 @@ extern const char *Event_STANDARD_ERROR_CLOSE;
 extern const char *Event_STANDARD_INPUT_CLOSE;
 extern const char *Event_COMPLETE;
 extern const char *Event_CONNECT;
+extern const char *Event_CONTEXT3D_CREATE;
+extern const char *Event_COPY;
+extern const char *Event_CUT;
 extern const char *Event_DEACTIVATE;
 extern const char *Event_ENTER_FRAME;
 extern const char *Event_EXIT_FRAME;
 extern const char *Event_FRAME_CONSTRUCTED;
+extern const char *Event_FRAME_LABEL;
 extern const char *Event_FULLSCREEN;
 extern const char *Event_ID3;
 extern const char *Event_INIT;
 extern const char *Event_MOUSE_LEAVE;
 extern const char *Event_OPEN;
+extern const char *Event_PASTE;
 extern const char *Event_REMOVED;
 extern const char *Event_REMOVED_FROM_STAGE;
 extern const char *Event_RENDER;
 extern const char *Event_RESIZE;
 extern const char *Event_SCROLL;
 extern const char *Event_SELECT;
+extern const char *Event_SELECT_ALL;
 extern const char *Event_SOUND_COMPLETE;
+extern const char *Event_TAB_CHILDREN_CHANGE;
+extern const char *Event_TAB_ENABLED_CHANGE;
+extern const char *Event_TAB_INDEX_CHANGE;
 extern const char *Event_UNLOAD;
+extern const char *Event_VIDEO_FRAME;
 Event *Event_new(const char *type, bool bubbles, bool cancelable);
 void Event_ctor(Event *self, const char *type, bool bubbles, bool cancelable);
 Event *Event_clone(Event *self);
@@ -8964,6 +10470,7 @@ void Event_preventDefault(Event *self);
 bool Event_isDefaultPrevented(Event *self);
 void Event_stopPropagation(Event *self);
 void Event_stopImmediatePropagation(Event *self);
+const char *Event_formatToString(Event *self, const char *className, As3List *args);
 const char *Event_toString(Event *self);
 void Event_static_init(void);
 void Event_fields(Event *self);
@@ -9004,6 +10511,19 @@ EventPhase *EventPhase_new(void);
 void EventPhase_ctor(EventPhase *self);
 void EventPhase_static_init(void);
 void EventPhase_fields(EventPhase *self);
+
+/* ---- flash/events/FileListEvent.as ---- */
+struct FileListEvent {
+	FILELISTEVENT_FIELDS
+};
+extern const As3Class FileListEvent_class;
+extern const char *FileListEvent_DIRECTORY_LISTING;
+extern const char *FileListEvent_SELECT_MULTIPLE;
+FileListEvent *FileListEvent_new(const char *type, bool bubbles, bool cancelable, As3List *files);
+void FileListEvent_ctor(FileListEvent *self, const char *type, bool bubbles, bool cancelable, As3List *files);
+Event *FileListEvent_clone(FileListEvent *self);
+void FileListEvent_static_init(void);
+void FileListEvent_fields(FileListEvent *self);
 
 /* ---- flash/events/FocusEvent.as ---- */
 struct FocusEvent {
@@ -9138,6 +10658,19 @@ Event *SecurityErrorEvent_clone(SecurityErrorEvent *self);
 void SecurityErrorEvent_static_init(void);
 void SecurityErrorEvent_fields(SecurityErrorEvent *self);
 
+/* ---- flash/events/StageVideoAvailabilityEvent.as ---- */
+struct StageVideoAvailabilityEvent {
+	STAGEVIDEOAVAILABILITYEVENT_FIELDS
+};
+extern const As3Class StageVideoAvailabilityEvent_class;
+extern const char *StageVideoAvailabilityEvent_STAGE_VIDEO_AVAILABILITY;
+StageVideoAvailabilityEvent *StageVideoAvailabilityEvent_new(const char *type, bool bubbles, bool cancelable, const char *availability);
+void StageVideoAvailabilityEvent_ctor(StageVideoAvailabilityEvent *self, const char *type, bool bubbles, bool cancelable, const char *availability);
+const char *StageVideoAvailabilityEvent_get_availability(StageVideoAvailabilityEvent *self);
+Event *StageVideoAvailabilityEvent_clone(StageVideoAvailabilityEvent *self);
+void StageVideoAvailabilityEvent_static_init(void);
+void StageVideoAvailabilityEvent_fields(StageVideoAvailabilityEvent *self);
+
 /* ---- flash/events/StatusEvent.as ---- */
 struct StatusEvent {
 	STATUSEVENT_FIELDS
@@ -9177,6 +10710,33 @@ Event *TimerEvent_clone(TimerEvent *self);
 void TimerEvent_static_init(void);
 void TimerEvent_fields(TimerEvent *self);
 
+/* ---- flash/events/UncaughtErrorEvent.as ---- */
+struct UncaughtErrorEvent {
+	UNCAUGHTERROREVENT_FIELDS
+};
+extern const As3Class UncaughtErrorEvent_class;
+extern const char *UncaughtErrorEvent_UNCAUGHT_ERROR;
+UncaughtErrorEvent *UncaughtErrorEvent_new(const char *type, bool bubbles, bool cancelable, Any error_in);
+void UncaughtErrorEvent_ctor(UncaughtErrorEvent *self, const char *type, bool bubbles, bool cancelable, Any error_in);
+Any UncaughtErrorEvent_get_error(UncaughtErrorEvent *self);
+Event *UncaughtErrorEvent_clone(UncaughtErrorEvent *self);
+const char *UncaughtErrorEvent_toString(UncaughtErrorEvent *self);
+void UncaughtErrorEvent_static_init(void);
+void UncaughtErrorEvent_fields(UncaughtErrorEvent *self);
+
+/* ---- flash/events/UncaughtErrorEvents.as ---- */
+struct UncaughtErrorEvents {
+	UNCAUGHTERROREVENTS_FIELDS
+};
+extern const As3Class UncaughtErrorEvents_class;
+extern bool UncaughtErrorEvents__telling;
+UncaughtErrorEvents *UncaughtErrorEvents_new(void);
+void UncaughtErrorEvents_ctor(UncaughtErrorEvents *self);
+bool UncaughtErrorEvents_tell(Any error);
+void UncaughtErrorEvents_static_init(void);
+void UncaughtErrorEvents_fields(UncaughtErrorEvents *self);
+extern bool UncaughtErrorEvents_inited;
+
 /* ---- flash/filesystem/File.as ---- */
 struct File {
 	FILE_FIELDS
@@ -9189,12 +10749,18 @@ extern const char *File_permissionStatus;
 extern Any File_made;
 File *File_new(const char *path);
 void File_ctor(File *self, const char *path);
+bool File_get_isDirectory(File *self);
+As3List *File_inside(File *self);
+As3Bytes *File_read(const char *path);
+void File_noFile(void);
 File *File_get_applicationDirectory(void);
 File *File_get_applicationStorageDirectory(void);
 File *File_get_userDirectory(void);
 File *File_get_documentsDirectory(void);
 File *File_get_desktopDirectory(void);
 File *File_get_cacheDirectory(void);
+const char *File_applicationPath(const char *path);
+Number File_get_size(File *self);
 File *File_dir(const char *path);
 const char *File_get_url(File *self);
 bool File_get_exists(File *self);
@@ -9202,45 +10768,244 @@ File *File_get_parent(File *self);
 File *File_resolvePath(File *self, const char *path);
 void File_createDirectory(File *self);
 void File_copyTo(File *self, FileReference *newLocation, bool overwrite);
+void File_write(const char *path, As3Bytes *bytes);
 void File_moveTo(File *self, FileReference *newLocation, bool overwrite);
+void File_remove(File *self);
 void File_deleteFile(File *self);
 void File_deleteDirectory(File *self, bool deleteDirectoryContents);
 As3List *File_getDirectoryListing(File *self);
+void File_later(File *self, Any what, Any told);
+void File_copyToAsync(File *self, FileReference *newLocation, bool overwrite);
+void File_moveToAsync(File *self, FileReference *newLocation, bool overwrite);
+void File_deleteFileAsync(File *self);
+void File_deleteDirectoryAsync(File *self, bool deleteDirectoryContents);
+void File_getDirectoryListingAsync(File *self);
+File *File_temporary(const char *ending);
+File *File_createTempFile(void);
+File *File_createTempDirectory(void);
+const char *File_getRelativePath(File *self, FileReference *ref, bool useDotDot);
 File *File_clone(File *self);
 void File_canonicalize(File *self);
 void File_static_init(void);
 void File_fields(File *self);
 extern bool File_inited;
 
+/* ---- flash/filters/BevelFilter.as ---- */
+struct BevelFilter {
+	BEVELFILTER_FIELDS
+};
+extern const As3Class BevelFilter_class;
+BevelFilter *BevelFilter_new(Number distance, Number angle, uint32_t highlightColor, Number highlightAlpha, uint32_t shadowColor, Number shadowAlpha, Number blurX, Number blurY, Number strength, int32_t quality, const char *type, bool knockout);
+void BevelFilter_ctor(BevelFilter *self, Number distance, Number angle, uint32_t highlightColor, Number highlightAlpha, uint32_t shadowColor, Number shadowAlpha, Number blurX, Number blurY, Number strength, int32_t quality, const char *type, bool knockout);
+BitmapFilter *BevelFilter_shadowAlone(BevelFilter *self, Number r);
+int32_t BevelFilter_aloneAt(BevelFilter *self);
+BitmapFilter *BevelFilter_clone(BevelFilter *self);
+bool BevelFilter_noOp(BevelFilter *self);
+bool BevelFilter_isNoOp(BevelFilter *self);
+void BevelFilter_applyTo(BevelFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+int32_t BevelFilter_padX(BevelFilter *self);
+int32_t BevelFilter_padY(BevelFilter *self);
+Number BevelFilter_filterKey(BevelFilter *self, Number h);
+Number BevelFilter_sigKey(BevelFilter *self, Number h);
+int32_t BevelFilter_gpuScratch(BevelFilter *self);
+void BevelFilter_static_init(void);
+void BevelFilter_fields(BevelFilter *self);
+
 /* ---- flash/filters/BitmapFilter.as ---- */
 struct BitmapFilter {
 	BITMAPFILTER_FIELDS
 };
 extern const As3Class BitmapFilter_class;
+extern int32_t BitmapFilter_REACH_MOST;
+extern int32_t BitmapFilter_BELOW;
+extern int32_t BitmapFilter_ABOVE;
+extern int32_t BitmapFilter_INSTEAD;
 BitmapFilter *BitmapFilter_new(void);
 void BitmapFilter_ctor(BitmapFilter *self);
+Number BitmapFilter_within(Number value, Number least, Number most);
 BitmapFilter *BitmapFilter_clone(BitmapFilter *self);
+void BitmapFilter_needAlpha(BitmapData *target);
 void BitmapFilter_applyTo(BitmapFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+void BitmapFilter_copyUnfiltered(BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+Number BitmapFilter_blurKey(Number blur);
+bool BitmapFilter_isNoOp(BitmapFilter *self);
 int32_t BitmapFilter_padX(BitmapFilter *self);
 int32_t BitmapFilter_padY(BitmapFilter *self);
+int32_t BitmapFilter_reachOf(Number blur, Number distance, int32_t quality);
 Number BitmapFilter_filterKey(BitmapFilter *self, Number h);
-void BitmapFilter_boxBlur(As3List *px, int32_t w, int32_t h, int32_t rx, int32_t ry, int32_t passes);
-void BitmapFilter_blurLine(As3List *px, As3List *tmp, int32_t w, int32_t h, int32_t r, bool horizontal);
-int32_t BitmapFilter_index(int32_t line, int32_t i, int32_t w, bool horizontal);
+Number BitmapFilter_sigKey(BitmapFilter *self, Number h);
+int32_t BitmapFilter_gpuScratch(BitmapFilter *self);
+BitmapFilter *BitmapFilter_shadowAlone(BitmapFilter *self, Number r);
+int32_t BitmapFilter_aloneAt(BitmapFilter *self);
+Number BitmapFilter_gradientKey(Number h, As3List *of, As3List *colors, As3List *alphas, As3List *ratios, const char *type, bool knockout);
+int32_t BitmapFilter_typeAt(const char *type, bool knockout);
 As3List *BitmapFilter_read(BitmapData *source, Rectangle *r);
 void BitmapFilter_write(BitmapData *target, As3List *px, int32_t w, int32_t h, Point *p);
-uint32_t BitmapFilter_over(uint32_t src, uint32_t dst);
-As3List *BitmapFilter_alphaPlane(As3List *src, int32_t w, int32_t h, bool invert, Number blurX, Number blurY, int32_t quality);
-uint32_t BitmapFilter_planeAt(As3List *plane, int32_t w, int32_t h, int32_t x, int32_t y, uint32_t outside);
-uint32_t BitmapFilter_gradientAt(As3List *colors, As3List *alphas, As3List *ratios, Number v);
-Number BitmapFilter_ratio(As3List *ratios, int32_t i, int32_t n);
-uint32_t BitmapFilter_stop(As3List *colors, As3List *alphas, int32_t i);
-uint32_t BitmapFilter_mix(uint32_t a, uint32_t b, Number t);
-uint32_t BitmapFilter_fade(uint32_t c, Number k);
-uint32_t BitmapFilter_gradientPut(uint32_t s, uint32_t g, const char *type, bool knockout);
 void BitmapFilter_shadow(BitmapData *target, BitmapData *source, Rectangle *r, Point *p, uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, Number dx, Number dy, bool inner, bool knockout, bool hideObject);
 void BitmapFilter_static_init(void);
 void BitmapFilter_fields(BitmapFilter *self);
+
+/* ---- flash/filters/BlurFilter.as ---- */
+struct BlurFilter {
+	BLURFILTER_FIELDS
+};
+extern const As3Class BlurFilter_class;
+BlurFilter *BlurFilter_new(Number blurX, Number blurY, int32_t quality);
+void BlurFilter_ctor(BlurFilter *self, Number blurX, Number blurY, int32_t quality);
+BitmapFilter *BlurFilter_clone(BlurFilter *self);
+void BlurFilter_applyTo(BlurFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+int32_t BlurFilter_padX(BlurFilter *self);
+int32_t BlurFilter_padY(BlurFilter *self);
+bool BlurFilter_isNoOp(BlurFilter *self);
+Number BlurFilter_filterKey(BlurFilter *self, Number h);
+Number BlurFilter_sigKey(BlurFilter *self, Number h);
+int32_t BlurFilter_gpuScratch(BlurFilter *self);
+void BlurFilter_static_init(void);
+void BlurFilter_fields(BlurFilter *self);
+
+/* ---- flash/filters/ColorMatrixFilter.as ---- */
+struct ColorMatrixFilter {
+	COLORMATRIXFILTER_FIELDS
+};
+extern const As3Class ColorMatrixFilter_class;
+ColorMatrixFilter *ColorMatrixFilter_new(As3List *matrix);
+void ColorMatrixFilter_ctor(ColorMatrixFilter *self, As3List *matrix);
+As3List *ColorMatrixFilter_get_matrix(ColorMatrixFilter *self);
+void ColorMatrixFilter_set_matrix(ColorMatrixFilter *self, As3List *value);
+BitmapFilter *ColorMatrixFilter_clone(ColorMatrixFilter *self);
+void ColorMatrixFilter_applyTo(ColorMatrixFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+Number ColorMatrixFilter_filterKey(ColorMatrixFilter *self, Number h);
+Number ColorMatrixFilter_sigKey(ColorMatrixFilter *self, Number h);
+int32_t ColorMatrixFilter_gpuScratch(ColorMatrixFilter *self);
+void ColorMatrixFilter_static_init(void);
+void ColorMatrixFilter_fields(ColorMatrixFilter *self);
+
+/* ---- flash/filters/ConvolutionFilter.as ---- */
+struct ConvolutionFilter {
+	CONVOLUTIONFILTER_FIELDS
+};
+extern const As3Class ConvolutionFilter_class;
+ConvolutionFilter *ConvolutionFilter_new(Number matrixX, Number matrixY, As3List *matrix, Number divisor, Number bias, bool preserveAlpha, bool clamp, uint32_t color, Number alpha);
+void ConvolutionFilter_ctor(ConvolutionFilter *self, Number matrixX, Number matrixY, As3List *matrix, Number divisor, Number bias, bool preserveAlpha, bool clamp, uint32_t color, Number alpha);
+void ConvolutionFilter_fit(ConvolutionFilter *self);
+Number ConvolutionFilter_get_matrixX(ConvolutionFilter *self);
+void ConvolutionFilter_set_matrixX(ConvolutionFilter *self, Number value);
+Number ConvolutionFilter_get_matrixY(ConvolutionFilter *self);
+void ConvolutionFilter_set_matrixY(ConvolutionFilter *self, Number value);
+As3List *ConvolutionFilter_get_matrix(ConvolutionFilter *self);
+void ConvolutionFilter_set_matrix(ConvolutionFilter *self, As3List *value);
+uint32_t ConvolutionFilter_get_color(ConvolutionFilter *self);
+void ConvolutionFilter_set_color(ConvolutionFilter *self, uint32_t value);
+Number ConvolutionFilter_get_alpha(ConvolutionFilter *self);
+void ConvolutionFilter_set_alpha(ConvolutionFilter *self, Number value);
+BitmapFilter *ConvolutionFilter_clone(ConvolutionFilter *self);
+void ConvolutionFilter_applyTo(ConvolutionFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+void ConvolutionFilter_static_init(void);
+void ConvolutionFilter_fields(ConvolutionFilter *self);
+
+/* ---- flash/filters/DropShadowFilter.as ---- */
+struct DropShadowFilter {
+	DROPSHADOWFILTER_FIELDS
+};
+extern const As3Class DropShadowFilter_class;
+DropShadowFilter *DropShadowFilter_new(Number distance, Number angle, uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, bool inner, bool knockout, bool hideObject);
+Number DropShadowFilter_get_alpha(DropShadowFilter *self);
+void DropShadowFilter_set_alpha(DropShadowFilter *self, Number value);
+uint32_t DropShadowFilter_get_color(DropShadowFilter *self);
+void DropShadowFilter_set_color(DropShadowFilter *self, uint32_t value);
+Number DropShadowFilter_get_blurX(DropShadowFilter *self);
+void DropShadowFilter_set_blurX(DropShadowFilter *self, Number value);
+Number DropShadowFilter_get_blurY(DropShadowFilter *self);
+void DropShadowFilter_set_blurY(DropShadowFilter *self, Number value);
+Number DropShadowFilter_get_strength(DropShadowFilter *self);
+void DropShadowFilter_set_strength(DropShadowFilter *self, Number value);
+int32_t DropShadowFilter_get_quality(DropShadowFilter *self);
+void DropShadowFilter_set_quality(DropShadowFilter *self, int32_t value);
+Number DropShadowFilter_get_angle(DropShadowFilter *self);
+void DropShadowFilter_set_angle(DropShadowFilter *self, Number value);
+void DropShadowFilter_ctor(DropShadowFilter *self, Number distance, Number angle, uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, bool inner, bool knockout, bool hideObject);
+BitmapFilter *DropShadowFilter_clone(DropShadowFilter *self);
+bool DropShadowFilter_noOp(DropShadowFilter *self);
+bool DropShadowFilter_isNoOp(DropShadowFilter *self);
+void DropShadowFilter_applyTo(DropShadowFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+int32_t DropShadowFilter_padX(DropShadowFilter *self);
+int32_t DropShadowFilter_padY(DropShadowFilter *self);
+Number DropShadowFilter_filterKey(DropShadowFilter *self, Number h);
+Number DropShadowFilter_sigKey(DropShadowFilter *self, Number h);
+BitmapFilter *DropShadowFilter_shadowAlone(DropShadowFilter *self, Number r);
+int32_t DropShadowFilter_aloneAt(DropShadowFilter *self);
+int32_t DropShadowFilter_gpuScratch(DropShadowFilter *self);
+void DropShadowFilter_static_init(void);
+void DropShadowFilter_fields(DropShadowFilter *self);
+
+/* ---- flash/filters/GlowFilter.as ---- */
+struct GlowFilter {
+	GLOWFILTER_FIELDS
+};
+extern const As3Class GlowFilter_class;
+GlowFilter *GlowFilter_new(uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, bool inner, bool knockout);
+Number GlowFilter_get_alpha(GlowFilter *self);
+void GlowFilter_set_alpha(GlowFilter *self, Number value);
+uint32_t GlowFilter_get_color(GlowFilter *self);
+void GlowFilter_set_color(GlowFilter *self, uint32_t value);
+Number GlowFilter_get_blurX(GlowFilter *self);
+void GlowFilter_set_blurX(GlowFilter *self, Number value);
+Number GlowFilter_get_blurY(GlowFilter *self);
+void GlowFilter_set_blurY(GlowFilter *self, Number value);
+Number GlowFilter_get_strength(GlowFilter *self);
+void GlowFilter_set_strength(GlowFilter *self, Number value);
+int32_t GlowFilter_get_quality(GlowFilter *self);
+void GlowFilter_set_quality(GlowFilter *self, int32_t value);
+void GlowFilter_ctor(GlowFilter *self, uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, bool inner, bool knockout);
+BitmapFilter *GlowFilter_clone(GlowFilter *self);
+bool GlowFilter_noOp(GlowFilter *self);
+bool GlowFilter_isNoOp(GlowFilter *self);
+void GlowFilter_applyTo(GlowFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+int32_t GlowFilter_padX(GlowFilter *self);
+int32_t GlowFilter_padY(GlowFilter *self);
+Number GlowFilter_filterKey(GlowFilter *self, Number h);
+Number GlowFilter_sigKey(GlowFilter *self, Number h);
+BitmapFilter *GlowFilter_shadowAlone(GlowFilter *self, Number r);
+int32_t GlowFilter_aloneAt(GlowFilter *self);
+int32_t GlowFilter_gpuScratch(GlowFilter *self);
+void GlowFilter_static_init(void);
+void GlowFilter_fields(GlowFilter *self);
+
+/* ---- flash/filters/GradientBevelFilter.as ---- */
+struct GradientBevelFilter {
+	GRADIENTBEVELFILTER_FIELDS
+};
+extern const As3Class GradientBevelFilter_class;
+GradientBevelFilter *GradientBevelFilter_new(Number distance, Number angle, As3List *colors, As3List *alphas, As3List *ratios, Number blurX, Number blurY, Number strength, int32_t quality, const char *type, bool knockout);
+void GradientBevelFilter_ctor(GradientBevelFilter *self, Number distance, Number angle, As3List *colors, As3List *alphas, As3List *ratios, Number blurX, Number blurY, Number strength, int32_t quality, const char *type, bool knockout);
+Number GradientBevelFilter_filterKey(GradientBevelFilter *self, Number h);
+Number GradientBevelFilter_sigKey(GradientBevelFilter *self, Number h);
+BitmapFilter *GradientBevelFilter_shadowAlone(GradientBevelFilter *self, Number r);
+int32_t GradientBevelFilter_aloneAt(GradientBevelFilter *self);
+BitmapFilter *GradientBevelFilter_clone(GradientBevelFilter *self);
+int32_t GradientBevelFilter_padX(GradientBevelFilter *self);
+int32_t GradientBevelFilter_padY(GradientBevelFilter *self);
+void GradientBevelFilter_applyTo(GradientBevelFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+void GradientBevelFilter_static_init(void);
+void GradientBevelFilter_fields(GradientBevelFilter *self);
+
+/* ---- flash/filters/GradientGlowFilter.as ---- */
+struct GradientGlowFilter {
+	GRADIENTGLOWFILTER_FIELDS
+};
+extern const As3Class GradientGlowFilter_class;
+GradientGlowFilter *GradientGlowFilter_new(Number distance, Number angle, As3List *colors, As3List *alphas, As3List *ratios, Number blurX, Number blurY, Number strength, int32_t quality, const char *type, bool knockout);
+void GradientGlowFilter_ctor(GradientGlowFilter *self, Number distance, Number angle, As3List *colors, As3List *alphas, As3List *ratios, Number blurX, Number blurY, Number strength, int32_t quality, const char *type, bool knockout);
+Number GradientGlowFilter_filterKey(GradientGlowFilter *self, Number h);
+Number GradientGlowFilter_sigKey(GradientGlowFilter *self, Number h);
+BitmapFilter *GradientGlowFilter_shadowAlone(GradientGlowFilter *self, Number r);
+int32_t GradientGlowFilter_aloneAt(GradientGlowFilter *self);
+BitmapFilter *GradientGlowFilter_clone(GradientGlowFilter *self);
+int32_t GradientGlowFilter_padX(GradientGlowFilter *self);
+int32_t GradientGlowFilter_padY(GradientGlowFilter *self);
+void GradientGlowFilter_applyTo(GradientGlowFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+void GradientGlowFilter_static_init(void);
+void GradientGlowFilter_fields(GradientGlowFilter *self);
 
 /* ---- flash/filters/ShaderFilter.as ---- */
 struct ShaderFilter {
@@ -9254,6 +11019,17 @@ void ShaderFilter_applyTo(ShaderFilter *self, BitmapData *target, BitmapData *so
 void ShaderFilter_static_init(void);
 void ShaderFilter_fields(ShaderFilter *self);
 
+/* ---- flash/filters/SwfFilter.as ---- */
+struct SwfFilter {
+	SWFFILTER_FIELDS
+};
+extern const As3Class SwfFilter_class;
+SwfFilter *SwfFilter_new(void);
+void SwfFilter_ctor(SwfFilter *self);
+BitmapFilter *SwfFilter_make(int32_t kind, int32_t quality, int32_t flags, As3List *color, As3List *alpha, As3List *ratio, As3List *v);
+void SwfFilter_static_init(void);
+void SwfFilter_fields(SwfFilter *self);
+
 /* ---- flash/geom/Matrix3D.as ---- */
 struct Matrix3D {
 	MATRIX3D_FIELDS
@@ -9266,11 +11042,21 @@ void Matrix3D_set_rawData(Matrix3D *self, As3List *v);
 Vector3D *Matrix3D_get_position(Matrix3D *self);
 void Matrix3D_set_position(Matrix3D *self, Vector3D *p);
 Number Matrix3D_get_determinant(Matrix3D *self);
+void Matrix3D_copyToMatrix3D(Matrix3D *self, Matrix3D *dest);
+Matrix3D *Matrix3D_interpolate(Matrix3D *thisMat, Matrix3D *toMat, Number percent);
+void Matrix3D_interpolateTo(Matrix3D *self, Matrix3D *toMat, Number percent);
+Vector3D *Matrix3D_turn(Vector3D *a, Vector3D *b, Number percent);
 void Matrix3D_identity(Matrix3D *self);
 Matrix3D *Matrix3D_clone(Matrix3D *self);
 void Matrix3D_copyFrom(Matrix3D *self, Matrix3D *a);
 void Matrix3D_copyRawDataFrom(Matrix3D *self, As3List *v, uint32_t index_, bool transpose);
 void Matrix3D_copyRawDataTo(Matrix3D *self, As3List *v, uint32_t index_, bool transpose);
+void Matrix3D_copyColumnFrom(Matrix3D *self, uint32_t column, Vector3D *vector3D);
+void Matrix3D_copyColumnTo(Matrix3D *self, uint32_t column, Vector3D *vector3D);
+void Matrix3D_copyRowFrom(Matrix3D *self, uint32_t row, Vector3D *vector3D);
+void Matrix3D_copyRowTo(Matrix3D *self, uint32_t row, Vector3D *vector3D);
+As3List *Matrix3D_decompose(Matrix3D *self, const char *orientationStyle);
+bool Matrix3D_recompose(Matrix3D *self, As3List *components, const char *orientationStyle);
 As3List *Matrix3D_mul(As3List *a, As3List *b);
 void Matrix3D_append(Matrix3D *self, Matrix3D *lhs);
 void Matrix3D_prepend(Matrix3D *self, Matrix3D *rhs);
@@ -9292,6 +11078,19 @@ bool Matrix3D_invert(Matrix3D *self);
 void Matrix3D_static_init(void);
 void Matrix3D_fields(Matrix3D *self);
 
+/* ---- flash/geom/Orientation3D.as ---- */
+struct Orientation3D {
+	ORIENTATION3D_FIELDS
+};
+extern const As3Class Orientation3D_class;
+extern const char *Orientation3D_EULER_ANGLES;
+extern const char *Orientation3D_AXIS_ANGLE;
+extern const char *Orientation3D_QUATERNION;
+Orientation3D *Orientation3D_new(void);
+void Orientation3D_ctor(Orientation3D *self);
+void Orientation3D_static_init(void);
+void Orientation3D_fields(Orientation3D *self);
+
 /* ---- flash/geom/PerspectiveProjection.as ---- */
 struct PerspectiveProjection {
 	PERSPECTIVEPROJECTION_FIELDS
@@ -9299,6 +11098,8 @@ struct PerspectiveProjection {
 extern const As3Class PerspectiveProjection_class;
 PerspectiveProjection *PerspectiveProjection_new(void);
 void PerspectiveProjection_ctor(PerspectiveProjection *self);
+Number PerspectiveProjection_get_fieldOfView(PerspectiveProjection *self);
+void PerspectiveProjection_set_fieldOfView(PerspectiveProjection *self, Number value);
 Number PerspectiveProjection_get_focalLength(PerspectiveProjection *self);
 void PerspectiveProjection_set_focalLength(PerspectiveProjection *self, Number value);
 Matrix3D *PerspectiveProjection_toMatrix3D(PerspectiveProjection *self);
@@ -9337,6 +11138,7 @@ void Utils3D_ctor(Utils3D *self);
 Vector3D *Utils3D_projectVector(Matrix3D *m, Vector3D *v);
 void Utils3D_projectVectors(Matrix3D *m, As3List *verts, As3List *projectedVerts, As3List *uvts);
 Matrix3D *Utils3D_pointTowards(Number percent, Matrix3D *mat, Vector3D *pos, Vector3D *at, Vector3D *up);
+Matrix3D *Utils3D_frame(Vector3D *front, Vector3D *top);
 void Utils3D_static_init(void);
 void Utils3D_fields(Utils3D *self);
 
@@ -9374,6 +11176,53 @@ void Vector3D_static_init(void);
 void Vector3D_fields(Vector3D *self);
 extern bool Vector3D_inited;
 
+/* ---- flash/globalization/LastOperationStatus.as ---- */
+struct LastOperationStatus {
+	LASTOPERATIONSTATUS_FIELDS
+};
+extern const As3Class LastOperationStatus_class;
+extern const char *LastOperationStatus_BUFFER_OVERFLOW_ERROR;
+extern const char *LastOperationStatus_ERROR_CODE_UNKNOWN;
+extern const char *LastOperationStatus_ILLEGAL_ARGUMENT_ERROR;
+extern const char *LastOperationStatus_INDEX_OUT_OF_BOUNDS_ERROR;
+extern const char *LastOperationStatus_INVALID_ATTR_VALUE;
+extern const char *LastOperationStatus_INVALID_CHAR_FOUND;
+extern const char *LastOperationStatus_MEMORY_ALLOCATION_ERROR;
+extern const char *LastOperationStatus_NO_ERROR;
+extern const char *LastOperationStatus_NUMBER_OVERFLOW_ERROR;
+extern const char *LastOperationStatus_PARSE_ERROR;
+extern const char *LastOperationStatus_PATTERN_SYNTAX_ERROR;
+extern const char *LastOperationStatus_PLATFORM_API_FAILED;
+extern const char *LastOperationStatus_TRUNCATED_CHAR_FOUND;
+extern const char *LastOperationStatus_UNEXPECTED_TOKEN;
+extern const char *LastOperationStatus_UNSUPPORTED_ERROR;
+extern const char *LastOperationStatus_USING_DEFAULT_WARNING;
+extern const char *LastOperationStatus_USING_FALLBACK_WARNING;
+LastOperationStatus *LastOperationStatus_new(void);
+void LastOperationStatus_ctor(LastOperationStatus *self);
+void LastOperationStatus_static_init(void);
+void LastOperationStatus_fields(LastOperationStatus *self);
+
+/* ---- flash/globalization/LocaleID.as ---- */
+struct LocaleID {
+	LOCALEID_FIELDS
+};
+extern const As3Class LocaleID_class;
+extern const char *LocaleID_DEFAULT;
+LocaleID *LocaleID_new(const char *name);
+void LocaleID_ctor(LocaleID *self, const char *name);
+const char *LocaleID_get_name(LocaleID *self);
+const char *LocaleID_get_lastOperationStatus(LocaleID *self);
+const char *LocaleID_getLanguage(LocaleID *self);
+const char *LocaleID_getScript(LocaleID *self);
+const char *LocaleID_getRegion(LocaleID *self);
+const char *LocaleID_getVariant(LocaleID *self);
+Any LocaleID_getKeysAndValues(LocaleID *self);
+bool LocaleID_isRightToLeft(LocaleID *self);
+As3List *LocaleID_determinePreferredLocales(As3List *want, As3List *have, const char *keyword);
+void LocaleID_static_init(void);
+void LocaleID_fields(LocaleID *self);
+
 /* ---- flash/media/Sound.as ---- */
 struct Sound {
 	SOUND_FIELDS
@@ -9387,6 +11236,7 @@ void Sound_ctor(Sound *self, URLRequest *stream, SoundLoaderContext *context);
 void Sound_loadEmbedded(Sound *self, const char *embedName);
 void Sound_load(Sound *self, URLRequest *stream, SoundLoaderContext *context);
 void Sound_loadPCMFromByteArray(Sound *self, As3Bytes *bytes, uint32_t samples, const char *format, bool stereo, Number sampleRate);
+void Sound_loadCompressedDataFromByteArray(Sound *self, As3Bytes *bytes, uint32_t bytesLength);
 void Sound_toPcm(As3Bytes *from, uint32_t values, bool short16, As3Bytes *to);
 Number Sound_get_length(Sound *self);
 uint32_t Sound_get_bytesLoaded(Sound *self);
@@ -9458,8 +11308,38 @@ struct SoundTransform {
 extern const As3Class SoundTransform_class;
 SoundTransform *SoundTransform_new(Number vol, Number panning);
 void SoundTransform_ctor(SoundTransform *self, Number vol, Number panning);
+SoundTransform *SoundTransform_copyOf(SoundTransform *t);
+SoundTransform *SoundTransform_kept(SoundTransform *t);
 void SoundTransform_static_init(void);
 void SoundTransform_fields(SoundTransform *self);
+
+/* ---- flash/media/StageVideo.as ---- */
+struct StageVideo {
+	STAGEVIDEO_FIELDS
+};
+extern const As3Class StageVideo_class;
+StageVideo *StageVideo_new(void);
+void StageVideo_ctor(StageVideo *self);
+As3List *StageVideo_get_colorSpaces(StageVideo *self);
+int32_t StageVideo_get_videoWidth(StageVideo *self);
+int32_t StageVideo_get_videoHeight(StageVideo *self);
+void StageVideo_attachNetStream(StageVideo *self, Any netStream);
+void StageVideo_attachCamera(StageVideo *self, Any theCamera);
+void StageVideo_static_init(void);
+void StageVideo_fields(StageVideo *self);
+extern bool StageVideo_inited;
+
+/* ---- flash/media/StageVideoAvailability.as ---- */
+struct StageVideoAvailability {
+	STAGEVIDEOAVAILABILITY_FIELDS
+};
+extern const As3Class StageVideoAvailability_class;
+extern const char *StageVideoAvailability_AVAILABLE;
+extern const char *StageVideoAvailability_UNAVAILABLE;
+StageVideoAvailability *StageVideoAvailability_new(void);
+void StageVideoAvailability_ctor(StageVideoAvailability *self);
+void StageVideoAvailability_static_init(void);
+void StageVideoAvailability_fields(StageVideoAvailability *self);
 
 /* ---- flash/media/SwfSound.as ---- */
 struct SwfSound {
@@ -9478,6 +11358,27 @@ As3List *SwfSound_tags(As3Bytes *b, uint32_t at, As3List *found);
 int32_t SwfSound_make(As3Bytes *b, uint32_t at, uint32_t size);
 void SwfSound_static_init(void);
 void SwfSound_fields(SwfSound *self);
+
+/* ---- flash/media/Video.as ---- */
+struct Video {
+	VIDEO_FIELDS
+};
+extern const As3Class Video_class;
+Video *Video_new(int32_t width, int32_t height);
+void Video_ctor(Video *self, int32_t width, int32_t height);
+int32_t Video_get_videoWidth(Video *self);
+int32_t Video_get_videoHeight(Video *self);
+void Video_attachNetStream(Video *self, Any netStream);
+void Video_attachCamera(Video *self, Any camera);
+void Video_clear(Video *self);
+void Video_look(Video *self);
+As3List *Video_contentRect(Video *self);
+bool Video_contentBox(Video *self);
+void Video_renderContent(Video *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+Number Video_sigOf(Video *self, Number h);
+void Video_static_init(void);
+void Video_fields(Video *self);
+extern bool Video_inited;
 
 /* ---- flash/net/FileReference.as ---- */
 struct FileReference {
@@ -9502,15 +11403,21 @@ struct LocalConnection {
 	LOCALCONNECTION_FIELDS
 };
 extern const As3Class LocalConnection_class;
+extern Any LocalConnection__connected;
 extern bool LocalConnection_isSupported;
 LocalConnection *LocalConnection_new(void);
 void LocalConnection_ctor(LocalConnection *self);
+Any LocalConnection_get_client(LocalConnection *self);
+void LocalConnection_set_client(LocalConnection *self, Any value);
 const char *LocalConnection_get_domain(LocalConnection *self);
 void LocalConnection_allowDomain(LocalConnection *self, As3List *domains);
 void LocalConnection_allowInsecureDomain(LocalConnection *self, As3List *domains);
+void LocalConnection_check(const char *name, const char *value);
+const char *LocalConnection_full(LocalConnection *self, const char *name);
 void LocalConnection_connect(LocalConnection *self, const char *connectionName);
 void LocalConnection_close(LocalConnection *self);
 void LocalConnection_send(LocalConnection *self, const char *connectionName, const char *methodName, As3List *args);
+void LocalConnection_take(LocalConnection *self, const char *methodName, As3List *args);
 void LocalConnection_static_init(void);
 void LocalConnection_fields(LocalConnection *self);
 extern bool LocalConnection_inited;
@@ -9543,6 +11450,7 @@ const char *SharedObject_escape(const char *s, bool capitals);
 const char *SharedObject_hash(const char *s, uint32_t h);
 SharedObject *SharedObject_getLocal(const char *name, const char *localPath, bool secure);
 SharedObject *SharedObject_getRemote(const char *name, const char *remotePath, Any persistence, bool secure);
+void SharedObject_keep(void);
 const char *SharedObject_flush(SharedObject *self, int32_t minDiskSpace);
 void SharedObject_clear(SharedObject *self);
 void SharedObject_close(SharedObject *self);
@@ -9633,6 +11541,8 @@ extern const As3Class URLVariables_class;
 URLVariables *URLVariables_new(const char *source);
 void URLVariables_ctor(URLVariables *self, const char *source);
 void URLVariables_decode(URLVariables *self, const char *source);
+const char *URLVariables_text(const char *value);
+bool URLVariables_isHex(const char *value, int32_t at);
 const char *URLVariables_toString(URLVariables *self);
 void URLVariables_static_init(void);
 void URLVariables_fields(URLVariables *self);
@@ -9650,6 +11560,8 @@ ApplicationDomain *ApplicationDomain_get_currentDomain(void);
 Any ApplicationDomain_getDefinition(ApplicationDomain *self, const char *name);
 bool ApplicationDomain_hasDefinition(ApplicationDomain *self, const char *name);
 As3List *ApplicationDomain_getQualifiedDefinitionNames(ApplicationDomain *self);
+As3Bytes *ApplicationDomain_get_domainMemory(ApplicationDomain *self);
+void ApplicationDomain_set_domainMemory(ApplicationDomain *self, As3Bytes *value);
 void ApplicationDomain_static_init(void);
 void ApplicationDomain_fields(ApplicationDomain *self);
 
@@ -9659,16 +11571,27 @@ struct Capabilities {
 };
 extern const As3Class Capabilities_class;
 extern bool Capabilities_avHardwareDisable;
+extern Number Capabilities_cpuAddressSize;
 extern const char *Capabilities_cpuArchitecture;
 extern bool Capabilities_hasAccessibility;
 extern bool Capabilities_hasAudio;
+extern bool Capabilities_hasAudioEncoder;
+extern bool Capabilities_hasEmbeddedVideo;
 extern bool Capabilities_hasMP3;
+extern bool Capabilities_hasPrinting;
+extern bool Capabilities_hasScreenBroadcast;
+extern bool Capabilities_hasScreenPlayback;
 extern bool Capabilities_hasStreamingAudio;
+extern bool Capabilities_hasStreamingVideo;
+extern bool Capabilities_hasTLS;
+extern bool Capabilities_hasVideoEncoder;
 extern bool Capabilities_hasIME;
 extern bool Capabilities_isDebugger;
 extern bool Capabilities_isEmbeddedInAcrobat;
 extern const char *Capabilities_language;
 extern bool Capabilities_localFileReadDisable;
+extern As3List *Capabilities_languages;
+extern const char *Capabilities_maxLevelIDC;
 extern const char *Capabilities_manufacturer;
 extern const char *Capabilities_os;
 extern Number Capabilities_pixelAspectRatio;
@@ -9683,17 +11606,69 @@ extern const char *Capabilities_touchscreenType;
 extern const char *Capabilities_version;
 Capabilities *Capabilities_new(void);
 void Capabilities_ctor(Capabilities *self);
+const char *Capabilities_pair(const char *name, Any value);
+const char *Capabilities_get_serverString(void);
 bool Capabilities_hasMultiChannelAudio(const char *type);
 void Capabilities_static_init(void);
 void Capabilities_fields(Capabilities *self);
+extern bool Capabilities_inited;
+
+/* ---- flash/system/ImageDecodingPolicy.as ---- */
+struct ImageDecodingPolicy {
+	IMAGEDECODINGPOLICY_FIELDS
+};
+extern const As3Class ImageDecodingPolicy_class;
+extern const char *ImageDecodingPolicy_ON_DEMAND;
+extern const char *ImageDecodingPolicy_ON_LOAD;
+ImageDecodingPolicy *ImageDecodingPolicy_new(void);
+void ImageDecodingPolicy_ctor(ImageDecodingPolicy *self);
+void ImageDecodingPolicy_static_init(void);
+void ImageDecodingPolicy_fields(ImageDecodingPolicy *self);
+
+/* ---- flash/system/IME.as ---- */
+struct IME {
+	IME_FIELDS
+};
+extern const As3Class IME_class;
+extern bool IME_enabled;
+extern const char *IME_conversionMode;
+extern const char *IME_compositionString;
+extern int32_t IME_compositionSelection;
+IME *IME_new(void);
+void IME_ctor(IME *self);
+void IME_doConversion(void);
+void IME_setCompositionString(const char *composition, int32_t selection);
+void IME_static_init(void);
+void IME_fields(IME *self);
+extern bool IME_inited;
+
+/* ---- flash/system/IMEConversionMode.as ---- */
+struct IMEConversionMode {
+	IMECONVERSIONMODE_FIELDS
+};
+extern const As3Class IMEConversionMode_class;
+extern const char *IMEConversionMode_ALPHANUMERIC_FULL;
+extern const char *IMEConversionMode_ALPHANUMERIC_HALF;
+extern const char *IMEConversionMode_CHINESE;
+extern const char *IMEConversionMode_JAPANESE_HIRAGANA;
+extern const char *IMEConversionMode_JAPANESE_KATAKANA_FULL;
+extern const char *IMEConversionMode_JAPANESE_KATAKANA_HALF;
+extern const char *IMEConversionMode_KOREAN;
+extern const char *IMEConversionMode_UNKNOWN;
+IMEConversionMode *IMEConversionMode_new(void);
+void IMEConversionMode_ctor(IMEConversionMode *self);
+void IMEConversionMode_static_init(void);
+void IMEConversionMode_fields(IMEConversionMode *self);
 
 /* ---- flash/system/LoaderContext.as ---- */
 struct LoaderContext {
 	LOADERCONTEXT_FIELDS
 };
 extern const As3Class LoaderContext_class;
-LoaderContext *LoaderContext_new(bool checkPolicyFile, ApplicationDomain *applicationDomain, Any securityDomain);
-void LoaderContext_ctor(LoaderContext *self, bool checkPolicyFile, ApplicationDomain *applicationDomain, Any securityDomain);
+LoaderContext *LoaderContext_new(bool checkPolicyFile, ApplicationDomain *applicationDomain, SecurityDomain *securityDomain);
+void LoaderContext_ctor(LoaderContext *self, bool checkPolicyFile, ApplicationDomain *applicationDomain, SecurityDomain *securityDomain);
+bool LoaderContext_get_allowLoadBytesCodeExecution(LoaderContext *self);
+void LoaderContext_set_allowLoadBytesCodeExecution(LoaderContext *self, bool value);
 void LoaderContext_static_init(void);
 void LoaderContext_fields(LoaderContext *self);
 
@@ -9708,9 +11683,11 @@ extern const char *Security_LOCAL_WITH_FILE;
 extern const char *Security_LOCAL_WITH_NETWORK;
 extern const char *Security_REMOTE;
 extern bool Security_exactSettings;
-extern const char *Security_sandboxType;
+extern bool Security_disableAVM1Loading;
 Security *Security_new(void);
 void Security_ctor(Security *self);
+const char *Security_get_sandboxType(void);
+const char *Security_get_pageDomain(void);
 void Security_allowDomain(As3List *domains);
 void Security_allowInsecureDomain(As3List *domains);
 void Security_loadPolicyFile(const char *url);
@@ -9742,13 +11719,140 @@ void AntiAliasType_ctor(AntiAliasType *self);
 void AntiAliasType_static_init(void);
 void AntiAliasType_fields(AntiAliasType *self);
 
+/* ---- flash/text/engine/BreakOpportunity.as ---- */
+struct BreakOpportunity {
+	BREAKOPPORTUNITY_FIELDS
+};
+extern const As3Class BreakOpportunity_class;
+extern const char *BreakOpportunity_ALL;
+extern const char *BreakOpportunity_ANY;
+extern const char *BreakOpportunity_AUTO;
+extern const char *BreakOpportunity_NONE;
+BreakOpportunity *BreakOpportunity_new(void);
+void BreakOpportunity_ctor(BreakOpportunity *self);
+void BreakOpportunity_static_init(void);
+void BreakOpportunity_fields(BreakOpportunity *self);
+
+/* ---- flash/text/engine/CFFHinting.as ---- */
+struct CFFHinting {
+	CFFHINTING_FIELDS
+};
+extern const As3Class CFFHinting_class;
+extern const char *CFFHinting_HORIZONTAL_STEM;
+extern const char *CFFHinting_NONE;
+CFFHinting *CFFHinting_new(void);
+void CFFHinting_ctor(CFFHinting *self);
+void CFFHinting_static_init(void);
+void CFFHinting_fields(CFFHinting *self);
+
+/* ---- flash/text/engine/ContentElement.as ---- */
+struct ContentElement {
+	CONTENTELEMENT_FIELDS
+};
+extern const As3Class ContentElement_class;
+extern uint32_t ContentElement_GRAPHIC_ELEMENT;
+ContentElement *ContentElement_new(ElementFormat *elementFormat, EventDispatcher *eventMirror, const char *textRotation);
+void ContentElement_ctor(ContentElement *self, ElementFormat *elementFormat, EventDispatcher *eventMirror, const char *textRotation);
+ElementFormat *ContentElement_get_elementFormat(ContentElement *self);
+void ContentElement_set_elementFormat(ContentElement *self, ElementFormat *value);
+EventDispatcher *ContentElement_get_eventMirror(ContentElement *self);
+void ContentElement_set_eventMirror(ContentElement *self, EventDispatcher *value);
+GroupElement *ContentElement_get_groupElement(ContentElement *self);
+TextBlock *ContentElement_get_textBlock(ContentElement *self);
+const char *ContentElement_get_rawText(ContentElement *self);
+const char *ContentElement_get_text(ContentElement *self);
+int32_t ContentElement_get_textBlockBeginIndex(ContentElement *self);
+void ContentElement_changed(ContentElement *self, int32_t at);
+void ContentElement_leaves(ContentElement *self, As3List *into);
+void ContentElement_static_init(void);
+void ContentElement_fields(ContentElement *self);
+extern bool ContentElement_inited;
+
+/* ---- flash/text/engine/DigitCase.as ---- */
+struct DigitCase {
+	DIGITCASE_FIELDS
+};
+extern const As3Class DigitCase_class;
+extern const char *DigitCase_DEFAULT;
+extern const char *DigitCase_LINING;
+extern const char *DigitCase_OLD_STYLE;
+DigitCase *DigitCase_new(void);
+void DigitCase_ctor(DigitCase *self);
+void DigitCase_static_init(void);
+void DigitCase_fields(DigitCase *self);
+
+/* ---- flash/text/engine/DigitWidth.as ---- */
+struct DigitWidth {
+	DIGITWIDTH_FIELDS
+};
+extern const As3Class DigitWidth_class;
+extern const char *DigitWidth_DEFAULT;
+extern const char *DigitWidth_PROPORTIONAL;
+extern const char *DigitWidth_TABULAR;
+DigitWidth *DigitWidth_new(void);
+void DigitWidth_ctor(DigitWidth *self);
+void DigitWidth_static_init(void);
+void DigitWidth_fields(DigitWidth *self);
+
+/* ---- flash/text/engine/EastAsianJustifier.as ---- */
+struct EastAsianJustifier {
+	EASTASIANJUSTIFIER_FIELDS
+};
+extern const As3Class EastAsianJustifier_class;
+EastAsianJustifier *EastAsianJustifier_new(const char *locale, const char *lineJustification, const char *justificationStyle);
+void EastAsianJustifier_ctor(EastAsianJustifier *self, const char *locale, const char *lineJustification, const char *justificationStyle);
+bool EastAsianJustifier_get_everywhere(EastAsianJustifier *self);
+TextJustifier *EastAsianJustifier_clone(EastAsianJustifier *self);
+void EastAsianJustifier_static_init(void);
+void EastAsianJustifier_fields(EastAsianJustifier *self);
+
 /* ---- flash/text/engine/ElementFormat.as ---- */
 struct ElementFormat {
 	ELEMENTFORMAT_FIELDS
 };
 extern const As3Class ElementFormat_class;
-ElementFormat *ElementFormat_new(FontDescription *fontDescription, Number fontSize, uint32_t color);
-void ElementFormat_ctor(ElementFormat *self, FontDescription *fontDescription, Number fontSize, uint32_t color);
+ElementFormat *ElementFormat_new(FontDescription *fontDescription, Number fontSize, uint32_t color, Number alpha, const char *textRotation, const char *dominantBaseline, const char *alignmentBaseline, Number baselineShift, const char *kerning, Number trackingRight, Number trackingLeft, const char *locale, const char *breakOpportunity, const char *digitCase, const char *digitWidth, const char *ligatureLevel, const char *typographicCase);
+bool ElementFormat_get_locked(ElementFormat *self);
+void ElementFormat_set_locked(ElementFormat *self, bool value);
+void ElementFormat_own(ElementFormat *self);
+FontDescription *ElementFormat_get_fontDescription(ElementFormat *self);
+void ElementFormat_set_fontDescription(ElementFormat *self, FontDescription *value);
+Number ElementFormat_get_fontSize(ElementFormat *self);
+void ElementFormat_set_fontSize(ElementFormat *self, Number value);
+uint32_t ElementFormat_get_color(ElementFormat *self);
+void ElementFormat_set_color(ElementFormat *self, uint32_t value);
+Number ElementFormat_get_alpha(ElementFormat *self);
+void ElementFormat_set_alpha(ElementFormat *self, Number value);
+const char *ElementFormat_get_textRotation(ElementFormat *self);
+void ElementFormat_set_textRotation(ElementFormat *self, const char *value);
+const char *ElementFormat_get_dominantBaseline(ElementFormat *self);
+void ElementFormat_set_dominantBaseline(ElementFormat *self, const char *value);
+const char *ElementFormat_get_alignmentBaseline(ElementFormat *self);
+void ElementFormat_set_alignmentBaseline(ElementFormat *self, const char *value);
+Number ElementFormat_get_baselineShift(ElementFormat *self);
+void ElementFormat_set_baselineShift(ElementFormat *self, Number value);
+const char *ElementFormat_get_kerning(ElementFormat *self);
+void ElementFormat_set_kerning(ElementFormat *self, const char *value);
+Number ElementFormat_get_trackingRight(ElementFormat *self);
+void ElementFormat_set_trackingRight(ElementFormat *self, Number value);
+Number ElementFormat_get_trackingLeft(ElementFormat *self);
+void ElementFormat_set_trackingLeft(ElementFormat *self, Number value);
+const char *ElementFormat_get_locale(ElementFormat *self);
+void ElementFormat_set_locale(ElementFormat *self, const char *value);
+const char *ElementFormat_get_breakOpportunity(ElementFormat *self);
+void ElementFormat_set_breakOpportunity(ElementFormat *self, const char *value);
+const char *ElementFormat_get_digitCase(ElementFormat *self);
+void ElementFormat_set_digitCase(ElementFormat *self, const char *value);
+const char *ElementFormat_get_digitWidth(ElementFormat *self);
+void ElementFormat_set_digitWidth(ElementFormat *self, const char *value);
+const char *ElementFormat_get_ligatureLevel(ElementFormat *self);
+void ElementFormat_set_ligatureLevel(ElementFormat *self, const char *value);
+const char *ElementFormat_get_typographicCase(ElementFormat *self);
+void ElementFormat_set_typographicCase(ElementFormat *self, const char *value);
+void ElementFormat_ctor(ElementFormat *self, FontDescription *fontDescription, Number fontSize, uint32_t color, Number alpha, const char *textRotation, const char *dominantBaseline, const char *alignmentBaseline, Number baselineShift, const char *kerning, Number trackingRight, Number trackingLeft, const char *locale, const char *breakOpportunity, const char *digitCase, const char *digitWidth, const char *ligatureLevel, const char *typographicCase);
+ElementFormat *ElementFormat_clone(ElementFormat *self);
+FontMetrics *ElementFormat_getFontMetrics(ElementFormat *self);
+const char *ElementFormat_cased(ElementFormat *self, const char *text);
 void ElementFormat_static_init(void);
 void ElementFormat_fields(ElementFormat *self);
 
@@ -9758,7 +11862,23 @@ struct FontDescription {
 };
 extern const As3Class FontDescription_class;
 FontDescription *FontDescription_new(const char *fontName, const char *fontWeight, const char *fontPosture, const char *fontLookup, const char *renderingMode, const char *cffHinting);
+bool FontDescription_get_locked(FontDescription *self);
+void FontDescription_set_locked(FontDescription *self, bool value);
+void FontDescription_own(FontDescription *self);
+const char *FontDescription_get_fontName(FontDescription *self);
+void FontDescription_set_fontName(FontDescription *self, const char *value);
+const char *FontDescription_get_fontWeight(FontDescription *self);
+void FontDescription_set_fontWeight(FontDescription *self, const char *value);
+const char *FontDescription_get_fontPosture(FontDescription *self);
+void FontDescription_set_fontPosture(FontDescription *self, const char *value);
+const char *FontDescription_get_fontLookup(FontDescription *self);
+void FontDescription_set_fontLookup(FontDescription *self, const char *value);
+const char *FontDescription_get_renderingMode(FontDescription *self);
+void FontDescription_set_renderingMode(FontDescription *self, const char *value);
+const char *FontDescription_get_cffHinting(FontDescription *self);
+void FontDescription_set_cffHinting(FontDescription *self, const char *value);
 void FontDescription_ctor(FontDescription *self, const char *fontName, const char *fontWeight, const char *fontPosture, const char *fontLookup, const char *renderingMode, const char *cffHinting);
+FontDescription *FontDescription_clone(FontDescription *self);
 bool FontDescription_isFontCompatible(const char *fontName, const char *fontWeight, const char *fontPosture);
 bool FontDescription_isDeviceFontCompatible(const char *fontName, const char *fontWeight, const char *fontPosture);
 void FontDescription_static_init(void);
@@ -9776,15 +11896,231 @@ void FontLookup_ctor(FontLookup *self);
 void FontLookup_static_init(void);
 void FontLookup_fields(FontLookup *self);
 
+/* ---- flash/text/engine/FontMetrics.as ---- */
+struct FontMetrics {
+	FONTMETRICS_FIELDS
+};
+extern const As3Class FontMetrics_class;
+FontMetrics *FontMetrics_new(Rectangle *emBox, Number strikethroughOffset, Number strikethroughThickness, Number underlineOffset, Number underlineThickness, Number subscriptOffset, Number subscriptScale, Number superscriptOffset, Number superscriptScale);
+void FontMetrics_ctor(FontMetrics *self, Rectangle *emBox, Number strikethroughOffset, Number strikethroughThickness, Number underlineOffset, Number underlineThickness, Number subscriptOffset, Number subscriptScale, Number superscriptOffset, Number superscriptScale);
+void FontMetrics_static_init(void);
+void FontMetrics_fields(FontMetrics *self);
+
+/* ---- flash/text/engine/FontPosture.as ---- */
+struct FontPosture {
+	FONTPOSTURE_FIELDS
+};
+extern const As3Class FontPosture_class;
+extern const char *FontPosture_ITALIC;
+extern const char *FontPosture_NORMAL;
+FontPosture *FontPosture_new(void);
+void FontPosture_ctor(FontPosture *self);
+void FontPosture_static_init(void);
+void FontPosture_fields(FontPosture *self);
+
+/* ---- flash/text/engine/FontWeight.as ---- */
+struct FontWeight {
+	FONTWEIGHT_FIELDS
+};
+extern const As3Class FontWeight_class;
+extern const char *FontWeight_BOLD;
+extern const char *FontWeight_NORMAL;
+FontWeight *FontWeight_new(void);
+void FontWeight_ctor(FontWeight *self);
+void FontWeight_static_init(void);
+void FontWeight_fields(FontWeight *self);
+
+/* ---- flash/text/engine/GraphicElement.as ---- */
+struct GraphicElement {
+	GRAPHICELEMENT_FIELDS
+};
+extern const As3Class GraphicElement_class;
+GraphicElement *GraphicElement_new(DisplayObject *graphic, Number elementWidth, Number elementHeight, ElementFormat *elementFormat, EventDispatcher *eventMirror, const char *textRotation);
+void GraphicElement_ctor(GraphicElement *self, DisplayObject *graphic, Number elementWidth, Number elementHeight, ElementFormat *elementFormat, EventDispatcher *eventMirror, const char *textRotation);
+const char *GraphicElement_get_rawText(GraphicElement *self);
+const char *GraphicElement_get_text(GraphicElement *self);
+DisplayObject *GraphicElement_get_graphic(GraphicElement *self);
+void GraphicElement_set_graphic(GraphicElement *self, DisplayObject *value);
+Number GraphicElement_get_elementWidth(GraphicElement *self);
+void GraphicElement_set_elementWidth(GraphicElement *self, Number value);
+Number GraphicElement_get_elementHeight(GraphicElement *self);
+void GraphicElement_set_elementHeight(GraphicElement *self, Number value);
+void GraphicElement_static_init(void);
+void GraphicElement_fields(GraphicElement *self);
+extern bool GraphicElement_inited;
+
+/* ---- flash/text/engine/GroupElement.as ---- */
+struct GroupElement {
+	GROUPELEMENT_FIELDS
+};
+extern const As3Class GroupElement_class;
+GroupElement *GroupElement_new(As3List *elements, ElementFormat *elementFormat, EventDispatcher *eventMirror, const char *textRotation);
+void GroupElement_ctor(GroupElement *self, As3List *elements, ElementFormat *elementFormat, EventDispatcher *eventMirror, const char *textRotation);
+const char *GroupElement_get_rawText(GroupElement *self);
+int32_t GroupElement_get_elementCount(GroupElement *self);
+void GroupElement_outside(bool is_);
+ContentElement *GroupElement_getElementAt(GroupElement *self, int32_t index_);
+int32_t GroupElement_getElementIndex(GroupElement *self, ContentElement *element);
+int32_t GroupElement_lengthOf(ContentElement *e);
+ContentElement *GroupElement_getElementAtCharIndex(GroupElement *self, int32_t charIndex);
+int32_t GroupElement_placeOf(GroupElement *self, ContentElement *element);
+void GroupElement_leaves(GroupElement *self, As3List *into);
+void GroupElement_take(GroupElement *self, ContentElement *element);
+void GroupElement_setElements(GroupElement *self, As3List *value);
+As3List *GroupElement_replaceElements(GroupElement *self, int32_t beginIndex, int32_t endIndex, As3List *newElements);
+GroupElement *GroupElement_groupElements(GroupElement *self, int32_t beginIndex, int32_t endIndex);
+void GroupElement_ungroupElements(GroupElement *self, int32_t groupIndex);
+TextElement *GroupElement_mergeTextElements(GroupElement *self, int32_t beginIndex, int32_t endIndex);
+TextElement *GroupElement_splitTextElement(GroupElement *self, int32_t elementIndex, int32_t splitIndex);
+void GroupElement_static_init(void);
+void GroupElement_fields(GroupElement *self);
+extern bool GroupElement_inited;
+
+/* ---- flash/text/engine/Kerning.as ---- */
+struct Kerning {
+	KERNING_FIELDS
+};
+extern const As3Class Kerning_class;
+extern const char *Kerning_AUTO;
+extern const char *Kerning_OFF;
+extern const char *Kerning_ON;
+Kerning *Kerning_new(void);
+void Kerning_ctor(Kerning *self);
+void Kerning_static_init(void);
+void Kerning_fields(Kerning *self);
+
+/* ---- flash/text/engine/LigatureLevel.as ---- */
+struct LigatureLevel {
+	LIGATURELEVEL_FIELDS
+};
+extern const As3Class LigatureLevel_class;
+extern const char *LigatureLevel_COMMON;
+extern const char *LigatureLevel_EXOTIC;
+extern const char *LigatureLevel_MINIMUM;
+extern const char *LigatureLevel_NONE;
+extern const char *LigatureLevel_UNCOMMON;
+LigatureLevel *LigatureLevel_new(void);
+void LigatureLevel_ctor(LigatureLevel *self);
+void LigatureLevel_static_init(void);
+void LigatureLevel_fields(LigatureLevel *self);
+
+/* ---- flash/text/engine/LineJustification.as ---- */
+struct LineJustification {
+	LINEJUSTIFICATION_FIELDS
+};
+extern const As3Class LineJustification_class;
+extern const char *LineJustification_ALL_BUT_LAST;
+extern const char *LineJustification_ALL_BUT_MANDATORY_BREAK;
+extern const char *LineJustification_ALL_INCLUDING_LAST;
+extern const char *LineJustification_UNJUSTIFIED;
+LineJustification *LineJustification_new(void);
+void LineJustification_ctor(LineJustification *self);
+void LineJustification_static_init(void);
+void LineJustification_fields(LineJustification *self);
+
+/* ---- flash/text/engine/RenderingMode.as ---- */
+struct RenderingMode {
+	RENDERINGMODE_FIELDS
+};
+extern const As3Class RenderingMode_class;
+extern const char *RenderingMode_CFF;
+extern const char *RenderingMode_NORMAL;
+RenderingMode *RenderingMode_new(void);
+void RenderingMode_ctor(RenderingMode *self);
+void RenderingMode_static_init(void);
+void RenderingMode_fields(RenderingMode *self);
+
+/* ---- flash/text/engine/SpaceJustifier.as ---- */
+struct SpaceJustifier {
+	SPACEJUSTIFIER_FIELDS
+};
+extern const As3Class SpaceJustifier_class;
+SpaceJustifier *SpaceJustifier_new(const char *locale, const char *lineJustification, bool letterSpacing);
+void SpaceJustifier_ctor(SpaceJustifier *self, const char *locale, const char *lineJustification, bool letterSpacing);
+bool SpaceJustifier_get_everywhere(SpaceJustifier *self);
+TextJustifier *SpaceJustifier_clone(SpaceJustifier *self);
+void SpaceJustifier_static_init(void);
+void SpaceJustifier_fields(SpaceJustifier *self);
+
+/* ---- flash/text/engine/TabAlignment.as ---- */
+struct TabAlignment {
+	TABALIGNMENT_FIELDS
+};
+extern const As3Class TabAlignment_class;
+extern const char *TabAlignment_CENTER;
+extern const char *TabAlignment_DECIMAL;
+extern const char *TabAlignment_END;
+extern const char *TabAlignment_START;
+TabAlignment *TabAlignment_new(void);
+void TabAlignment_ctor(TabAlignment *self);
+void TabAlignment_static_init(void);
+void TabAlignment_fields(TabAlignment *self);
+
+/* ---- flash/text/engine/TabStop.as ---- */
+struct TabStop {
+	TABSTOP_FIELDS
+};
+extern const As3Class TabStop_class;
+TabStop *TabStop_new(const char *alignment, Number position, const char *decimalAlignmentToken);
+void TabStop_ctor(TabStop *self, const char *alignment, Number position, const char *decimalAlignmentToken);
+void TabStop_static_init(void);
+void TabStop_fields(TabStop *self);
+
+/* ---- flash/text/engine/TextBaseline.as ---- */
+struct TextBaseline {
+	TEXTBASELINE_FIELDS
+};
+extern const As3Class TextBaseline_class;
+extern const char *TextBaseline_ASCENT;
+extern const char *TextBaseline_DESCENT;
+extern const char *TextBaseline_IDEOGRAPHIC_BOTTOM;
+extern const char *TextBaseline_IDEOGRAPHIC_CENTER;
+extern const char *TextBaseline_IDEOGRAPHIC_TOP;
+extern const char *TextBaseline_ROMAN;
+extern const char *TextBaseline_USE_DOMINANT_BASELINE;
+TextBaseline *TextBaseline_new(void);
+void TextBaseline_ctor(TextBaseline *self);
+void TextBaseline_static_init(void);
+void TextBaseline_fields(TextBaseline *self);
+
 /* ---- flash/text/engine/TextBlock.as ---- */
 struct TextBlock {
 	TEXTBLOCK_FIELDS
 };
 extern const As3Class TextBlock_class;
-TextBlock *TextBlock_new(TextElement *content);
-void TextBlock_ctor(TextBlock *self, TextElement *content);
+TextBlock *TextBlock_new(ContentElement *content, As3List *tabStops, TextJustifier *textJustifier, const char *lineRotation, const char *baselineZero, int32_t bidiLevel, bool applyNonLinearFontScaling, FontDescription *baselineFontDescription, Number baselineFontSize);
+void TextBlock_ctor(TextBlock *self, ContentElement *content, As3List *tabStops, TextJustifier *textJustifier, const char *lineRotation, const char *baselineZero, int32_t bidiLevel, bool applyNonLinearFontScaling, FontDescription *baselineFontDescription, Number baselineFontSize);
+ContentElement *TextBlock_get_content(TextBlock *self);
+void TextBlock_set_content(TextBlock *self, ContentElement *value);
+TextJustifier *TextBlock_get_textJustifier(TextBlock *self);
+void TextBlock_set_textJustifier(TextBlock *self, TextJustifier *value);
+As3List *TextBlock_get_tabStops(TextBlock *self);
+void TextBlock_set_tabStops(TextBlock *self, As3List *value);
+TextLine *TextBlock_get_firstLine(TextBlock *self);
+TextLine *TextBlock_get_lastLine(TextBlock *self);
+const char *TextBlock_get_textLineCreationResult(TextBlock *self);
+TextLine *TextBlock_get_firstInvalidLine(TextBlock *self);
+void TextBlock_contentChanged(TextBlock *self, int32_t at);
+void TextBlock_read(TextBlock *self);
+bool TextBlock_isBreak(int32_t code);
+bool TextBlock_isSpace(int32_t code);
+bool TextBlock_mayBreak(ContentElement *e, int32_t code);
 TextLine *TextBlock_createTextLine(TextBlock *self, TextLine *previousLine, Number width, Number lineOffset, bool fitSomething);
-void TextBlock_releaseLines(TextBlock *self, TextLine *first, TextLine *last);
+TextLine *TextBlock_recreateTextLine(TextBlock *self, TextLine *textLine, TextLine *previousLine, Number width, Number lineOffset, bool fitSomething);
+TextLine *TextBlock_make(TextBlock *self, TextLine *line, TextLine *previousLine, Number width, Number lineOffset, bool fitSomething);
+Number TextBlock_tab(TextBlock *self, Number at, int32_t index_);
+void TextBlock_fill(TextBlock *self, int32_t from, As3List *x, As3List *w, int32_t shown, Number room);
+void TextBlock_releaseLines(TextBlock *self, TextLine *firstLine, TextLine *lastLine);
+void TextBlock_releaseLineCreationData(TextBlock *self);
+TextLine *TextBlock_getTextLineAtCharIndex(TextBlock *self, int32_t charIndex);
+bool TextBlock_isLetter(int32_t code);
+bool TextBlock_wordBegins(const char *text, int32_t at);
+void TextBlock_inside(TextBlock *self, int32_t index_);
+int32_t TextBlock_findNextAtomBoundary(TextBlock *self, int32_t afterCharIndex);
+int32_t TextBlock_findPreviousAtomBoundary(TextBlock *self, int32_t beforeCharIndex);
+int32_t TextBlock_findNextWordBoundary(TextBlock *self, int32_t afterCharIndex);
+int32_t TextBlock_findPreviousWordBoundary(TextBlock *self, int32_t beforeCharIndex);
+const char *TextBlock_dump(TextBlock *self);
 void TextBlock_static_init(void);
 void TextBlock_fields(TextBlock *self);
 
@@ -9793,21 +12129,176 @@ struct TextElement {
 	TEXTELEMENT_FIELDS
 };
 extern const As3Class TextElement_class;
-TextElement *TextElement_new(const char *text, ElementFormat *elementFormat);
-void TextElement_ctor(TextElement *self, const char *text, ElementFormat *elementFormat);
+TextElement *TextElement_new(const char *text, ElementFormat *elementFormat, EventDispatcher *eventMirror, const char *textRotation);
+void TextElement_ctor(TextElement *self, const char *text, ElementFormat *elementFormat, EventDispatcher *eventMirror, const char *textRotation);
+const char *TextElement_get_rawText(TextElement *self);
+const char *TextElement_get_text(TextElement *self);
+void TextElement_set_text(TextElement *self, const char *value);
+void TextElement_replaceText(TextElement *self, int32_t beginIndex, int32_t endIndex, const char *newText);
 void TextElement_static_init(void);
 void TextElement_fields(TextElement *self);
+extern bool TextElement_inited;
+
+/* ---- flash/text/engine/TextJustifier.as ---- */
+struct TextJustifier {
+	TEXTJUSTIFIER_FIELDS
+};
+extern const As3Class TextJustifier_class;
+TextJustifier *TextJustifier_new(const char *locale, const char *lineJustification);
+void TextJustifier_ctor(TextJustifier *self, const char *locale, const char *lineJustification);
+const char *TextJustifier_get_locale(TextJustifier *self);
+TextJustifier *TextJustifier_clone(TextJustifier *self);
+bool TextJustifier_get_everywhere(TextJustifier *self);
+TextJustifier *TextJustifier_getJustifierForLocale(const char *locale);
+void TextJustifier_static_init(void);
+void TextJustifier_fields(TextJustifier *self);
 
 /* ---- flash/text/engine/TextLine.as ---- */
 struct TextLine {
 	TEXTLINE_FIELDS
 };
 extern const As3Class TextLine_class;
-TextLine *TextLine_new(const char *text, ElementFormat *format, Number width);
-void TextLine_ctor(TextLine *self, const char *text, ElementFormat *format, Number width);
+extern int32_t TextLine_MAX_LINE_WIDTH;
+TextLine *TextLine_new(void);
+void TextLine_ctor(TextLine *self);
+Number TextLine_widthOf(ContentElement *element, const char *char_);
+void TextLine_build(TextLine *self, TextBlock *block, int32_t begin, const char *chars, As3List *elements, As3List *x, As3List *w, int32_t shown, Number natural, Number specified);
+Number TextLine_up(TextLine *self, int32_t i);
+Number TextLine_down(TextLine *self, int32_t i);
+Number TextLine_shift(TextLine *self, int32_t i);
+Number TextLine_place(TextLine *self, const char *baseline);
+Number TextLine_getBaselinePosition(TextLine *self, const char *baseline);
+TextBlock *TextLine_get_textBlock(TextLine *self);
+TextLine *TextLine_get_nextLine(TextLine *self);
+TextLine *TextLine_get_previousLine(TextLine *self);
+const char *TextLine_get_validity(TextLine *self);
+void TextLine_set_validity(TextLine *self, const char *value);
+int32_t TextLine_get_textBlockBeginIndex(TextLine *self);
+int32_t TextLine_get_rawTextLength(TextLine *self);
+int32_t TextLine_get_atomCount(TextLine *self);
+Number TextLine_get_specifiedWidth(TextLine *self);
+Number TextLine_get_textWidth(TextLine *self);
+Number TextLine_get_unjustifiedTextWidth(TextLine *self);
+Number TextLine_get_ascent(TextLine *self);
+Number TextLine_get_descent(TextLine *self);
+Number TextLine_get_textHeight(TextLine *self);
+Number TextLine_get_totalAscent(TextLine *self);
+Number TextLine_get_totalDescent(TextLine *self);
+Number TextLine_get_totalHeight(TextLine *self);
+bool TextLine_get_hasTabs(TextLine *self);
+bool TextLine_get_hasGraphicElement(TextLine *self);
+int32_t TextLine_atom(TextLine *self, int32_t index_);
+Rectangle *TextLine_getAtomBounds(TextLine *self, int32_t atomIndex);
+Number TextLine_getAtomCenter(TextLine *self, int32_t atomIndex);
+int32_t TextLine_getAtomBidiLevel(TextLine *self, int32_t atomIndex);
+const char *TextLine_getAtomTextRotation(TextLine *self, int32_t atomIndex);
+int32_t TextLine_getAtomTextBlockBeginIndex(TextLine *self, int32_t atomIndex);
+int32_t TextLine_getAtomTextBlockEndIndex(TextLine *self, int32_t atomIndex);
+int32_t TextLine_getAtomIndexAtCharIndex(TextLine *self, int32_t charIndex);
+DisplayObject *TextLine_getAtomGraphic(TextLine *self, int32_t atomIndex);
+bool TextLine_getAtomWordBoundaryOnLeft(TextLine *self, int32_t atomIndex);
+int32_t TextLine_getAtomIndexAtPoint(TextLine *self, Number stageX, Number stageY);
+void TextLine_flushAtomData(TextLine *self);
+const char *TextLine_dump(TextLine *self);
+As3List *TextLine_get_mirrorRegions(TextLine *self);
+TextLineMirrorRegion *TextLine_getMirrorRegion(TextLine *self, Any mirror);
+void TextLine_mirror(TextLine *self);
+void TextLine_pointer(TextLine *self, MouseEvent *e);
+void TextLine_tell(TextLineMirrorRegion *region, const char *type, MouseEvent *e);
 void TextLine_static_init(void);
 void TextLine_fields(TextLine *self);
 extern bool TextLine_inited;
+
+/* ---- flash/text/engine/TextLineCreationResult.as ---- */
+struct TextLineCreationResult {
+	TEXTLINECREATIONRESULT_FIELDS
+};
+extern const As3Class TextLineCreationResult_class;
+extern const char *TextLineCreationResult_COMPLETE;
+extern const char *TextLineCreationResult_EMERGENCY;
+extern const char *TextLineCreationResult_INSUFFICIENT_WIDTH;
+extern const char *TextLineCreationResult_SUCCESS;
+TextLineCreationResult *TextLineCreationResult_new(void);
+void TextLineCreationResult_ctor(TextLineCreationResult *self);
+void TextLineCreationResult_static_init(void);
+void TextLineCreationResult_fields(TextLineCreationResult *self);
+
+/* ---- flash/text/engine/TextLineLetters.as ---- */
+struct TextLineLetters {
+	TEXTLINELETTERS_FIELDS
+};
+extern const As3Class TextLineLetters_class;
+extern int32_t TextLineLetters_made;
+TextLineLetters *TextLineLetters_new(void);
+void TextLineLetters_ctor(TextLineLetters *self);
+As3List *TextLineLetters_contentRect(TextLineLetters *self);
+Number TextLineLetters_sigOf(TextLineLetters *self, Number h);
+void TextLineLetters_renderContent(TextLineLetters *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void TextLineLetters_static_init(void);
+void TextLineLetters_fields(TextLineLetters *self);
+extern bool TextLineLetters_inited;
+
+/* ---- flash/text/engine/TextLineMirrorRegion.as ---- */
+struct TextLineMirrorRegion {
+	TEXTLINEMIRRORREGION_FIELDS
+};
+extern const As3Class TextLineMirrorRegion_class;
+TextLineMirrorRegion *TextLineMirrorRegion_new(TextLine *line, ContentElement *element, Rectangle *bounds);
+void TextLineMirrorRegion_ctor(TextLineMirrorRegion *self, TextLine *line, ContentElement *element, Rectangle *bounds);
+TextLine *TextLineMirrorRegion_get_textLine(TextLineMirrorRegion *self);
+ContentElement *TextLineMirrorRegion_get_element(TextLineMirrorRegion *self);
+EventDispatcher *TextLineMirrorRegion_get_mirror(TextLineMirrorRegion *self);
+Rectangle *TextLineMirrorRegion_get_bounds(TextLineMirrorRegion *self);
+TextLineMirrorRegion *TextLineMirrorRegion_get_nextRegion(TextLineMirrorRegion *self);
+TextLineMirrorRegion *TextLineMirrorRegion_get_previousRegion(TextLineMirrorRegion *self);
+void TextLineMirrorRegion_static_init(void);
+void TextLineMirrorRegion_fields(TextLineMirrorRegion *self);
+
+/* ---- flash/text/engine/TextLineValidity.as ---- */
+struct TextLineValidity {
+	TEXTLINEVALIDITY_FIELDS
+};
+extern const As3Class TextLineValidity_class;
+extern const char *TextLineValidity_INVALID;
+extern const char *TextLineValidity_POSSIBLY_INVALID;
+extern const char *TextLineValidity_STATIC;
+extern const char *TextLineValidity_VALID;
+TextLineValidity *TextLineValidity_new(void);
+void TextLineValidity_ctor(TextLineValidity *self);
+void TextLineValidity_static_init(void);
+void TextLineValidity_fields(TextLineValidity *self);
+
+/* ---- flash/text/engine/TextRotation.as ---- */
+struct TextRotation {
+	TEXTROTATION_FIELDS
+};
+extern const As3Class TextRotation_class;
+extern const char *TextRotation_AUTO;
+extern const char *TextRotation_ROTATE_0;
+extern const char *TextRotation_ROTATE_180;
+extern const char *TextRotation_ROTATE_270;
+extern const char *TextRotation_ROTATE_90;
+TextRotation *TextRotation_new(void);
+void TextRotation_ctor(TextRotation *self);
+void TextRotation_static_init(void);
+void TextRotation_fields(TextRotation *self);
+
+/* ---- flash/text/engine/TypographicCase.as ---- */
+struct TypographicCase {
+	TYPOGRAPHICCASE_FIELDS
+};
+extern const As3Class TypographicCase_class;
+extern const char *TypographicCase_CAPS;
+extern const char *TypographicCase_CAPS_AND_SMALL_CAPS;
+extern const char *TypographicCase_DEFAULT;
+extern const char *TypographicCase_LOWERCASE;
+extern const char *TypographicCase_SMALL_CAPS;
+extern const char *TypographicCase_TITLE;
+extern const char *TypographicCase_UPPERCASE;
+TypographicCase *TypographicCase_new(void);
+void TypographicCase_ctor(TypographicCase *self);
+void TypographicCase_static_init(void);
+void TypographicCase_fields(TypographicCase *self);
 
 /* ---- flash/text/Font.as ---- */
 struct Font {
@@ -9851,6 +12342,63 @@ void GridFitType_ctor(GridFitType *self);
 void GridFitType_static_init(void);
 void GridFitType_fields(GridFitType *self);
 
+/* ---- flash/text/HtmlRead.as ---- */
+struct HtmlRead {
+	HTMLREAD_FIELDS
+};
+extern const As3Class HtmlRead_class;
+extern int32_t HtmlRead_KEPT;
+extern int32_t HtmlRead_LONGEST;
+extern int32_t HtmlRead_made;
+extern As3List *HtmlRead_kept;
+extern int32_t HtmlRead_next;
+HtmlRead *HtmlRead_new(void);
+void HtmlRead_ctor(HtmlRead *self);
+HtmlRead *HtmlRead_find(const char *value, TextFormat *base);
+void HtmlRead_keep(HtmlRead *self);
+void HtmlRead_static_init(void);
+void HtmlRead_fields(HtmlRead *self);
+extern bool HtmlRead_inited;
+
+/* ---- flash/text/StaticText.as ---- */
+struct StaticText {
+	STATICTEXT_FIELDS
+};
+extern const As3Class StaticText_class;
+StaticText *StaticText_new(SwfCharacter *c);
+void StaticText_ctor(StaticText *self, SwfCharacter *c);
+const char *StaticText_staticText(StaticText *self);
+const char *StaticText_get_text(StaticText *self);
+bool StaticText_hitTestLocal(StaticText *self, Number lx, Number ly);
+bool StaticText_mouseHitTest(StaticText *self, Number x, Number y);
+void StaticText_static_init(void);
+void StaticText_fields(StaticText *self);
+extern bool StaticText_inited;
+
+/* ---- flash/text/StyleSheet.as ---- */
+struct StyleSheet {
+	STYLESHEET_FIELDS
+};
+extern const As3Class StyleSheet_class;
+StyleSheet *StyleSheet_new(void);
+void StyleSheet_ctor(StyleSheet *self);
+As3List *StyleSheet_get_styleNames(StyleSheet *self);
+void StyleSheet_clear(StyleSheet *self);
+Any StyleSheet_copyOf(Any o);
+void StyleSheet_setStyle(StyleSheet *self, const char *styleName, Any styleObject);
+Any StyleSheet_getStyle(StyleSheet *self, const char *styleName);
+const char *StyleSheet_strip(const char *s);
+const char *StyleSheet_propertyName(const char *css);
+const char *StyleSheet_withoutComments(const char *css);
+void StyleSheet_parseCSS(StyleSheet *self, const char *CSSText);
+uint32_t StyleSheet_parseColor(Any v);
+Number StyleSheet_parseNumber(Any v);
+const char *StyleSheet_fontOf(const char *list);
+TextFormat *StyleSheet_transform(StyleSheet *self, Any formatObject);
+void StyleSheet_static_init(void);
+void StyleSheet_fields(StyleSheet *self);
+extern bool StyleSheet_inited;
+
 /* ---- flash/text/TextField.as ---- */
 struct TextField {
 	TEXTFIELD_FIELDS
@@ -9858,9 +12406,11 @@ struct TextField {
 extern const As3Class TextField_class;
 TextField *TextField_new(void);
 void TextField_ctor(TextField *self);
+void TextField_startAs(TextField *self, TextField *t);
 TextFormat *TextField_get_defaultTextFormat(TextField *self);
 void TextField_set_defaultTextFormat(TextField *self, TextFormat *f);
 void TextField_setTextFormat(TextField *self, TextFormat *format, int32_t beginIndex, int32_t endIndex);
+void TextField_format(TextField *self, TextFormat *format, int32_t beginIndex, int32_t endIndex);
 TextFormat *TextField_getTextFormat(TextField *self, int32_t beginIndex, int32_t endIndex);
 void TextField_shared(TextFormat *f, TextFormat *g);
 int32_t TextField_runAt(TextField *self, int32_t index_);
@@ -9882,7 +12432,15 @@ const char *TextField_toCR(const char *s);
 void TextField_insertXMLText(TextField *self, int32_t beginIndex, int32_t endIndex, const char *richText, bool pasting);
 void TextField_replaceText(TextField *self, int32_t beginIndex, int32_t endIndex, const char *newText);
 const char *TextField_get_htmlText(TextField *self);
+const char *TextField_toldHtml(TextField *self);
 void TextField_set_htmlText(TextField *self, const char *value);
+StyleSheet *TextField_get_styleSheet(TextField *self);
+void TextField_set_styleSheet(TextField *self, StyleSheet *value);
+void TextField_noSheet(TextField *self);
+bool TextField_displayIn(As3List *open, const char *how);
+void TextField_readHtml(TextField *self, const char *value);
+HtmlRead *TextField_parsed(TextField *self, const char *value);
+void TextField_htmlWhole(TextField *self, const char *out, TextFormat *tags);
 const char *TextField_htmlChar(const char *out, const char *c, TextFormat *cur, As3List *parts);
 void TextField_htmlParts(TextField *self, const char *out, As3List *parts);
 bool TextField_sameRuns(TextField *self, As3List *runs);
@@ -9890,7 +12448,9 @@ const char *TextField_htmlRuns(TextField *self);
 const char *TextField_htmlPart(const char *s, TextFormat *f);
 bool TextField_sameFormat(TextFormat *a, TextFormat *b);
 TextFormat *TextField_htmlTag(TextField *self, const char *raw, const char *tag, TextFormat *cur, As3List *open);
+void TextField_styled(TextField *self, TextFormat *f, const char *name, As3List *open);
 const char *TextField_htmlAttr(const char *raw, const char *tag, const char *name);
+bool TextField_tabByItself(TextField *self);
 int32_t TextField_get_length(TextField *self);
 uint32_t TextField_get_textColor(TextField *self);
 void TextField_set_textColor(TextField *self, uint32_t value);
@@ -9911,11 +12471,11 @@ int32_t TextField_widthOf(TextField *self, const char *s);
 int32_t TextField_widthIn(const char *s, TextFormat *f);
 int32_t TextField_widthRange(TextField *self, int32_t from, int32_t to);
 void TextField_lineBox(TextField *self, As3List *line);
-int32_t TextField_rowHeight(TextField *self, As3List *lines, int32_t row);
+Number TextField_rowHeight(TextField *self, As3List *lines, int32_t row);
 Number TextField_rowTop(TextField *self, As3List *lines, int32_t row);
 int32_t TextField_visibleFrom(TextField *self, int32_t row);
 As3List *TextField_layout(TextField *self);
-int32_t TextField_lineHeight(TextField *self);
+Number TextField_lineHeight(TextField *self);
 int32_t TextField_get_numLines(TextField *self);
 Number TextField_get_textWidth(TextField *self);
 Number TextField_get_textHeight(TextField *self);
@@ -9924,30 +12484,43 @@ const char *TextField_getLineText(TextField *self, int32_t lineIndex);
 int32_t TextField_getLineLength(TextField *self, int32_t lineIndex);
 int32_t TextField_getLineOffset(TextField *self, int32_t lineIndex);
 int32_t TextField_getLineIndexOfChar(TextField *self, int32_t charIndex);
+Rectangle *TextField_getCharBoundaries(TextField *self, int32_t charIndex);
+int32_t TextField_getCharIndexAtPoint(TextField *self, Number x, Number y);
+int32_t TextField_getLineIndexAtPoint(TextField *self, Number x, Number y);
+int32_t TextField_getFirstCharInParagraph(TextField *self, int32_t charIndex);
+int32_t TextField_getParagraphLength(TextField *self, int32_t charIndex);
+int32_t TextField_charWidth(TextField *self, int32_t index_, TextFormat *f);
 int32_t TextField_get_scrollV(TextField *self);
 void TextField_set_scrollV(TextField *self, int32_t value);
 int32_t TextField_get_maxScrollV(TextField *self);
 int32_t TextField_get_bottomScrollV(TextField *self);
+int32_t TextField_get_scrollH(TextField *self);
+void TextField_set_scrollH(TextField *self, int32_t value);
 int32_t TextField_get_maxScrollH(TextField *self);
 void TextField_setSelection(TextField *self, int32_t beginIndex, int32_t endIndex);
 int32_t TextField_get_selectionBeginIndex(TextField *self);
 int32_t TextField_get_selectionEndIndex(TextField *self);
 int32_t TextField_get_caretIndex(TextField *self);
+const char *TextField_get_selectedText(TextField *self);
+void TextField_replaceSelectedText(TextField *self, const char *value);
 void TextField_keyDown(TextField *self, KeyboardEvent *e);
 As3List *TextField_lineOf(TextField *self, int32_t index_);
 void TextField_ensureCaretVisible(TextField *self);
 Point *TextField_caretPoint(TextField *self);
+int32_t TextField_indexUnder(TextField *self, Number x, Number y);
 int32_t TextField_indexAt(TextField *self, Number x, Number y);
 void TextField_mouseDown(TextField *self, MouseEvent *e);
 void TextField_mouseMove(TextField *self, MouseEvent *e);
 void TextField_mouseUp(TextField *self, MouseEvent *e);
 void TextField_requestKeyboard(TextField *self);
+void TextField_take(TextField *self, const char *got);
 void TextField_edited(TextField *self, bool back);
 void TextField_moveCaret(TextField *self, int32_t by);
 void TextField_insert(TextField *self, const char *ch);
 bool TextField_allowed(TextField *self, const char *s);
 Number TextField_lineX(TextField *self, Number lineWidth, int32_t start);
 bool TextField_pixelContent(TextField *self);
+Number TextField_sigOf(TextField *self, Number h);
 int32_t TextField_contentCacheKey(TextField *self);
 void TextField_renderContent(TextField *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 void TextField_renderRuns(TextField *self, BitmapData *target, Matrix *m, As3List *lines, Number rm, Number gm, Number bm, Number am, Number ro, Number go, Number bo, Number ao);
@@ -10000,6 +12573,7 @@ struct TextFormat {
 extern const As3Class TextFormat_class;
 TextFormat *TextFormat_new(const char *font, Any size, Any color, Any bold, Any italic, Any underline, const char *url, const char *target, const char *align, Any leftMargin, Any rightMargin, Any indent, Any leading);
 void TextFormat_ctor(TextFormat *self, const char *font, Any size, Any color, Any bold, Any italic, Any underline, const char *url, const char *target, const char *align, Any leftMargin, Any rightMargin, Any indent, Any leading);
+int32_t TextFormat_whole(Any v);
 void TextFormat_mergeFrom(TextFormat *self, TextFormat *f);
 TextFormat *TextFormat_copy(TextFormat *self);
 void TextFormat_static_init(void);
@@ -10029,6 +12603,8 @@ extern const As3Class TextHtml_class;
 TextHtml *TextHtml_new(void);
 void TextHtml_ctor(TextHtml *self);
 const char *TextHtml_toHtml(const char *text, Any formatAlign);
+const char *TextHtml_escape(const char *s);
+const char *TextHtml_entity(const char *name);
 const char *TextHtml_toText(const char *value);
 void TextHtml_static_init(void);
 void TextHtml_fields(TextHtml *self);
@@ -10055,6 +12631,30 @@ bool TextRestrict_allowedOne(const char *ch, const char *pat);
 void TextRestrict_static_init(void);
 void TextRestrict_fields(TextRestrict *self);
 
+/* ---- flash/text/TextSnapshot.as ---- */
+struct TextSnapshot {
+	TEXTSNAPSHOT_FIELDS
+};
+extern const As3Class TextSnapshot_class;
+TextSnapshot *TextSnapshot_new(void);
+void TextSnapshot_ctor(TextSnapshot *self);
+TextSnapshot *TextSnapshot_of(DisplayObjectContainer *clip);
+void TextSnapshot_add(TextSnapshot *self, const char *text, Matrix *at);
+int32_t TextSnapshot_get_charCount(TextSnapshot *self);
+int32_t TextSnapshot_first(TextSnapshot *self, int32_t beginIndex);
+int32_t TextSnapshot_end(TextSnapshot *self, int32_t beginIndex, int32_t endIndex);
+int32_t TextSnapshot_findText(TextSnapshot *self, int32_t beginIndex, const char *textToFind, bool caseSensitive);
+const char *TextSnapshot_join(TextSnapshot *self, int32_t from, int32_t to, bool lines, bool selectedOnly);
+const char *TextSnapshot_getText(TextSnapshot *self, int32_t beginIndex, int32_t endIndex, bool includeLineEndings);
+const char *TextSnapshot_getSelectedText(TextSnapshot *self, bool includeLineEndings);
+void TextSnapshot_setSelected(TextSnapshot *self, int32_t beginIndex, int32_t endIndex, bool select);
+bool TextSnapshot_getSelected(TextSnapshot *self, int32_t beginIndex, int32_t endIndex);
+void TextSnapshot_setSelectColor(TextSnapshot *self, uint32_t hexColor);
+Number TextSnapshot_hitTestTextNearPos(TextSnapshot *self, Number x, Number y, Number maxDistance);
+As3List *TextSnapshot_getTextRunInfo(TextSnapshot *self, int32_t beginIndex, int32_t endIndex);
+void TextSnapshot_static_init(void);
+void TextSnapshot_fields(TextSnapshot *self);
+
 /* ---- flash/ui/ContextMenu.as ---- */
 struct ContextMenu {
 	CONTEXTMENU_FIELDS
@@ -10076,8 +12676,20 @@ struct ContextMenuBuiltInItems {
 extern const As3Class ContextMenuBuiltInItems_class;
 ContextMenuBuiltInItems *ContextMenuBuiltInItems_new(void);
 void ContextMenuBuiltInItems_ctor(ContextMenuBuiltInItems *self);
+ContextMenuBuiltInItems *ContextMenuBuiltInItems_clone(ContextMenuBuiltInItems *self);
 void ContextMenuBuiltInItems_static_init(void);
 void ContextMenuBuiltInItems_fields(ContextMenuBuiltInItems *self);
+
+/* ---- flash/ui/ContextMenuClipboardItems.as ---- */
+struct ContextMenuClipboardItems {
+	CONTEXTMENUCLIPBOARDITEMS_FIELDS
+};
+extern const As3Class ContextMenuClipboardItems_class;
+ContextMenuClipboardItems *ContextMenuClipboardItems_new(void);
+void ContextMenuClipboardItems_ctor(ContextMenuClipboardItems *self);
+ContextMenuClipboardItems *ContextMenuClipboardItems_clone(ContextMenuClipboardItems *self);
+void ContextMenuClipboardItems_static_init(void);
+void ContextMenuClipboardItems_fields(ContextMenuClipboardItems *self);
 
 /* ---- flash/ui/ContextMenuItem.as ---- */
 struct ContextMenuItem {
@@ -10086,6 +12698,7 @@ struct ContextMenuItem {
 extern const As3Class ContextMenuItem_class;
 ContextMenuItem *ContextMenuItem_new(const char *caption, bool separatorBefore, bool enabled, bool visible);
 void ContextMenuItem_ctor(ContextMenuItem *self, const char *caption, bool separatorBefore, bool enabled, bool visible);
+ContextMenuItem *ContextMenuItem_clone(ContextMenuItem *self);
 void ContextMenuItem_static_init(void);
 void ContextMenuItem_fields(ContextMenuItem *self);
 extern bool ContextMenuItem_inited;
@@ -10279,6 +12892,16 @@ void pkgfn_setInterval_ctor(pkgfn_setInterval *self);
 uint32_t pkgfn_setInterval_call(Any closure, Number delay, As3List *args);
 void pkgfn_setInterval_static_init(void);
 
+/* ---- flash/utils/setTimeout.as ---- */
+struct pkgfn_setTimeout {
+	PKGFN_SETTIMEOUT_FIELDS
+};
+extern const As3Class pkgfn_setTimeout_class;
+pkgfn_setTimeout *pkgfn_setTimeout_new(void);
+void pkgfn_setTimeout_ctor(pkgfn_setTimeout *self);
+uint32_t pkgfn_setTimeout_call(Any closure, Number delay, As3List *args);
+void pkgfn_setTimeout_static_init(void);
+
 /* ---- flash/utils/Timer.as ---- */
 struct Timer {
 	TIMER_FIELDS
@@ -10326,11 +12949,36 @@ void XMLNode_ctor(XMLNode *self, uint32_t type, const char *value);
 XMLNode *XMLNode_get_firstChild(XMLNode *self);
 XMLNode *XMLNode_get_lastChild(XMLNode *self);
 void XMLNode_appendChild(XMLNode *self, XMLNode *node);
+void XMLNode_insertBefore(XMLNode *self, XMLNode *node, XMLNode *before);
+void XMLNode_removeNode(XMLNode *self);
+XMLNode *XMLNode_cloneNode(XMLNode *self, bool deep);
+const char *XMLNode_get_prefix(XMLNode *self);
+const char *XMLNode_get_localName(XMLNode *self);
+const char *XMLNode_get_namespaceURI(XMLNode *self);
+const char *XMLNode_getNamespaceForPrefix(XMLNode *self, const char *prefix);
+const char *XMLNode_getPrefixForNamespace(XMLNode *self, const char *ns);
 bool XMLNode_hasChildNodes(XMLNode *self);
 const char *XMLNode_toString(XMLNode *self);
 const char *XMLNode_escapeText(const char *s);
 void XMLNode_static_init(void);
 void XMLNode_fields(XMLNode *self);
+
+/* ---- flash/xml/XMLNodeType.as ---- */
+struct XMLNodeType {
+	XMLNODETYPE_FIELDS
+};
+extern const As3Class XMLNodeType_class;
+extern uint32_t XMLNodeType_ELEMENT_NODE;
+extern uint32_t XMLNodeType_TEXT_NODE;
+extern uint32_t XMLNodeType_CDATA_NODE;
+extern uint32_t XMLNodeType_PROCESSING_INSTRUCTION_NODE;
+extern uint32_t XMLNodeType_COMMENT_NODE;
+extern uint32_t XMLNodeType_DOCUMENT_TYPE_NODE;
+extern uint32_t XMLNodeType_XML_DECLARATION;
+XMLNodeType *XMLNodeType_new(void);
+void XMLNodeType_ctor(XMLNodeType *self);
+void XMLNodeType_static_init(void);
+void XMLNodeType_fields(XMLNodeType *self);
 
 /* ---- JSON.as ---- */
 struct JSON {
@@ -10365,6 +13013,17 @@ int32_t JSONParser_digits(JSONParser *self);
 Number JSONParser_number(JSONParser *self);
 void JSONParser_static_init(void);
 void JSONParser_fields(JSONParser *self);
+
+/* ---- NativeError.as ---- */
+struct NativeError {
+	NATIVEERROR_FIELDS
+};
+extern const As3Class NativeError_class;
+NativeError *NativeError_new(void);
+void NativeError_ctor(NativeError *self);
+void NativeError_uncaught(Any error);
+void NativeError_static_init(void);
+void NativeError_fields(NativeError *self);
 
 /* ---- QName.as ---- */
 struct QName {
@@ -10403,20 +13062,28 @@ struct RegExp {
 	REGEXP_FIELDS
 };
 extern const As3Class RegExp_class;
+extern int32_t RegExp_RETRY;
 RegExp *RegExp_new(Any re, Any flags);
 void RegExp_ctor(RegExp *self, Any re, Any flags);
 const char *RegExp_flagText(RegExp *self);
 void RegExp_init(RegExp *self, const char *pattern, const char *flags);
 const char *RegExp_toString(RegExp *self);
+void RegExp_add(RegExp *self, int32_t a, int32_t b);
+void RegExp_compileAlts(RegExp *self, As3List *alts);
+void RegExp_compileNode(RegExp *self, As3List *node);
+void RegExp_compileRepeat(RegExp *self, As3List *node);
+int32_t RegExp_nodeWidth(RegExp *self, As3List *node, bool most);
+int32_t RegExp_groupWidth(RegExp *self, As3List *node, bool most);
+As3List *RegExp_captureIndices(RegExp *self, As3List *node, As3List *out);
 bool RegExp_inClass(RegExp *self, As3List *node, int32_t c);
 bool RegExp_isWord(RegExp *self, int32_t i);
 bool RegExp_isLineEnd(RegExp *self, int32_t c);
-int32_t RegExp_single(RegExp *self, As3List *node, int32_t pos);
-int32_t RegExp_matchSeq(RegExp *self, As3List *seq, int32_t i, int32_t pos, Any next);
-int32_t RegExp_matchGroup(RegExp *self, As3List *node, int32_t pos, Any next);
-int32_t RegExp_matchRepeat(RegExp *self, As3List *node, int32_t count, int32_t pos, int32_t lastPos, Any next);
-As3List *RegExp_captureIndices(RegExp *self, As3List *node, As3List *out);
-As3List *RegExp_copyCaps(RegExp *self);
+bool RegExp_one(RegExp *self, int32_t pc, int32_t pos);
+void RegExp_push(RegExp *self, int32_t a, int32_t b);
+void RegExp_setReg(RegExp *self, int32_t r, int32_t v);
+void RegExp_cut(RegExp *self, int32_t base);
+void RegExp_undo(RegExp *self, int32_t base);
+int32_t RegExp_go(RegExp *self, int32_t pc, int32_t pos, int32_t target);
 As3List *RegExp_run(RegExp *self, const char *s, int32_t from);
 As3List *RegExp_result(RegExp *self, const char *s, As3List *m);
 Any RegExp_exec(RegExp *self, const char *str);
@@ -10428,6 +13095,7 @@ const char *RegExp_expand(const char *t, As3List *r, const char *s, int32_t star
 As3List *RegExp_stringSplit(const char *s, RegExp *re, uint32_t limit);
 void RegExp_static_init(void);
 void RegExp_fields(RegExp *self);
+extern bool RegExp_inited;
 
 /* ---- RegExpParser.as ---- */
 struct RegExpParser {
@@ -10444,6 +13112,8 @@ As3List *RegExpParser_parseSequence(RegExpParser *self);
 As3List *RegExpParser_parseQuantifier(RegExpParser *self, As3List *atom);
 bool RegExpParser_isCount(const char *b);
 As3List *RegExpParser_parseAtom(RegExpParser *self);
+bool RegExpParser_isName(const char *s);
+As3List *RegExpParser_posixClass(const char *name);
 As3List *RegExpParser_classEscape(RegExpParser *self, const char *e);
 int32_t RegExpParser_escapeCode(RegExpParser *self, const char *e);
 As3List *RegExpParser_parseEscape(RegExpParser *self, bool inClass);
@@ -20233,27 +22903,27 @@ void LocaleSorter_addUltimateFallbackLocale(As3List *param1, const char *param2)
 void LocaleSorter_static_init(void);
 
 /* ---- mx/resources/LocaleSorter.as ---- */
-struct LocaleID {
-	LOCALEID_FIELDS
+struct mx_resources_LocaleID {
+	MX_RESOURCES_LOCALEID_FIELDS
 };
-extern const As3Class LocaleID_class;
-extern int32_t LocaleID_STATE_PRIMARY_LANGUAGE;
-extern int32_t LocaleID_STATE_EXTENDED_LANGUAGES;
-extern int32_t LocaleID_STATE_SCRIPT;
-extern int32_t LocaleID_STATE_REGION;
-extern int32_t LocaleID_STATE_VARIANTS;
-extern int32_t LocaleID_STATE_EXTENSIONS;
-extern int32_t LocaleID_STATE_PRIVATES;
-LocaleID *LocaleID_new(void);
-void LocaleID_ctor(LocaleID *self);
-void LocaleID_appendElements(As3List *param1, As3List *param2);
-LocaleID *LocaleID_fromString(const char *param1);
-void LocaleID_canonicalize(LocaleID *self);
-const char *LocaleID_toString(LocaleID *self);
-bool LocaleID_equals(LocaleID *self, LocaleID *param1);
-bool LocaleID_isSiblingOf(LocaleID *self, LocaleID *param1);
-bool LocaleID_transformToParent(LocaleID *self);
-void LocaleID_static_init(void);
+extern const As3Class mx_resources_LocaleID_class;
+extern int32_t mx_resources_LocaleID_STATE_PRIMARY_LANGUAGE;
+extern int32_t mx_resources_LocaleID_STATE_EXTENDED_LANGUAGES;
+extern int32_t mx_resources_LocaleID_STATE_SCRIPT;
+extern int32_t mx_resources_LocaleID_STATE_REGION;
+extern int32_t mx_resources_LocaleID_STATE_VARIANTS;
+extern int32_t mx_resources_LocaleID_STATE_EXTENSIONS;
+extern int32_t mx_resources_LocaleID_STATE_PRIVATES;
+mx_resources_LocaleID *mx_resources_LocaleID_new(void);
+void mx_resources_LocaleID_ctor(mx_resources_LocaleID *self);
+void mx_resources_LocaleID_appendElements(As3List *param1, As3List *param2);
+mx_resources_LocaleID *mx_resources_LocaleID_fromString(const char *param1);
+void mx_resources_LocaleID_canonicalize(mx_resources_LocaleID *self);
+const char *mx_resources_LocaleID_toString(mx_resources_LocaleID *self);
+bool mx_resources_LocaleID_equals(mx_resources_LocaleID *self, mx_resources_LocaleID *param1);
+bool mx_resources_LocaleID_isSiblingOf(mx_resources_LocaleID *self, mx_resources_LocaleID *param1);
+bool mx_resources_LocaleID_transformToParent(mx_resources_LocaleID *self);
+void mx_resources_LocaleID_static_init(void);
 
 /* ---- mx/resources/LocaleSorter.as ---- */
 struct LocaleRegistry {
@@ -22862,206 +25532,206 @@ As3List *LayoutElementHelper_parseConstraintExp(const char *param1);
 void LayoutElementHelper_static_init(void);
 
 /* ---- spark/primitives/supportClasses/GraphicElement.as ---- */
-struct GraphicElement {
-	GRAPHICELEMENT_FIELDS
+struct spark_primitives_supportClasses_GraphicElement {
+	SPARK_PRIMITIVES_SUPPORTCLASSES_GRAPHICELEMENT_FIELDS
 };
-extern const As3Class GraphicElement_class;
-extern const char *GraphicElement_VERSION;
-extern Number GraphicElement_DEFAULT_MAX_WIDTH;
-extern Number GraphicElement_DEFAULT_MAX_HEIGHT;
-extern Number GraphicElement_DEFAULT_MIN_WIDTH;
-extern Number GraphicElement_DEFAULT_MIN_HEIGHT;
-extern Rectangle *GraphicElement__strokeExtents;
-GraphicElement *GraphicElement_new(void);
-void GraphicElement_ctor(GraphicElement *self);
-TransformOffsets *GraphicElement_get_postLayoutTransformOffsets(GraphicElement *self);
-void GraphicElement_set_postLayoutTransformOffsets(GraphicElement *self, TransformOffsets *param1);
-void GraphicElement_allocateLayoutFeatures(GraphicElement *self);
-void GraphicElement_invalidateTransform(GraphicElement *self, bool param1, bool param2);
-void GraphicElement_transformOffsetsChangedHandler(GraphicElement *self, Event *param1);
-Number GraphicElement_get_alpha(GraphicElement *self);
-void GraphicElement_set_alpha(GraphicElement *self, Number param1);
-Any GraphicElement_get_baseline(GraphicElement *self);
-void GraphicElement_set_baseline(GraphicElement *self, Any param1);
-Number GraphicElement_get_baselinePosition(GraphicElement *self);
-const char *GraphicElement_get_blendMode(GraphicElement *self);
-void GraphicElement_set_blendMode(GraphicElement *self, const char *param1);
-Any GraphicElement_get_bottom(GraphicElement *self);
-void GraphicElement_set_bottom(GraphicElement *self, Any param1);
-DisplayObjectContainer *GraphicElement_get_owner(GraphicElement *self);
-void GraphicElement_set_owner(GraphicElement *self, DisplayObjectContainer *param1);
-DesignLayer *GraphicElement_get_designLayer(GraphicElement *self);
-void GraphicElement_set_designLayer(GraphicElement *self, DesignLayer *param1);
-DisplayObjectContainer *GraphicElement_get_parent(GraphicElement *self);
-void GraphicElement_parentChanged(GraphicElement *self, Group *param1);
-Number GraphicElement_get_explicitHeight(GraphicElement *self);
-void GraphicElement_set_explicitHeight(GraphicElement *self, Number param1);
-Number GraphicElement_get_explicitMaxHeight(GraphicElement *self);
-void GraphicElement_set_explicitMaxHeight(GraphicElement *self, Number param1);
-Number GraphicElement_get_explicitMaxWidth(GraphicElement *self);
-void GraphicElement_set_explicitMaxWidth(GraphicElement *self, Number param1);
-Number GraphicElement_get_explicitMinHeight(GraphicElement *self);
-void GraphicElement_set_explicitMinHeight(GraphicElement *self, Number param1);
-Number GraphicElement_get_explicitMinWidth(GraphicElement *self);
-void GraphicElement_set_explicitMinWidth(GraphicElement *self, Number param1);
-Number GraphicElement_get_explicitWidth(GraphicElement *self);
-void GraphicElement_set_explicitWidth(GraphicElement *self, Number param1);
-As3List *GraphicElement_get_filters(GraphicElement *self);
-void GraphicElement_set_filters(GraphicElement *self, As3List *param1);
-Number GraphicElement_get_height(GraphicElement *self);
-void GraphicElement_set_height(GraphicElement *self, Number param1);
-Any GraphicElement_get_horizontalCenter(GraphicElement *self);
-void GraphicElement_set_horizontalCenter(GraphicElement *self, Any param1);
-const char *GraphicElement_get_id(GraphicElement *self);
-void GraphicElement_set_id(GraphicElement *self, const char *param1);
-Any GraphicElement_get_left(GraphicElement *self);
-void GraphicElement_set_left(GraphicElement *self, Any param1);
-DisplayObject *GraphicElement_get_mask(GraphicElement *self);
-void GraphicElement_set_mask(GraphicElement *self, DisplayObject *param1);
-const char *GraphicElement_get_maskType(GraphicElement *self);
-void GraphicElement_set_maskType(GraphicElement *self, const char *param1);
-bool GraphicElement_get_luminosityInvert(GraphicElement *self);
-void GraphicElement_set_luminosityInvert(GraphicElement *self, bool param1);
-bool GraphicElement_get_luminosityClip(GraphicElement *self);
-void GraphicElement_set_luminosityClip(GraphicElement *self, bool param1);
-Number GraphicElement_get_maxHeight(GraphicElement *self);
-void GraphicElement_set_maxHeight(GraphicElement *self, Number param1);
-Number GraphicElement_get_maxWidth(GraphicElement *self);
-void GraphicElement_set_maxWidth(GraphicElement *self, Number param1);
-Number GraphicElement_get_measuredHeight(GraphicElement *self);
-void GraphicElement_set_measuredHeight(GraphicElement *self, Number param1);
-Number GraphicElement_get_measuredWidth(GraphicElement *self);
-void GraphicElement_set_measuredWidth(GraphicElement *self, Number param1);
-Number GraphicElement_get_measuredX(GraphicElement *self);
-void GraphicElement_set_measuredX(GraphicElement *self, Number param1);
-Number GraphicElement_get_measuredY(GraphicElement *self);
-void GraphicElement_set_measuredY(GraphicElement *self, Number param1);
-Number GraphicElement_get_minHeight(GraphicElement *self);
-void GraphicElement_set_minHeight(GraphicElement *self, Number param1);
-Number GraphicElement_get_minWidth(GraphicElement *self);
-void GraphicElement_set_minWidth(GraphicElement *self, Number param1);
-Number GraphicElement_get_percentHeight(GraphicElement *self);
-void GraphicElement_set_percentHeight(GraphicElement *self, Number param1);
-Number GraphicElement_get_percentWidth(GraphicElement *self);
-void GraphicElement_set_percentWidth(GraphicElement *self, Number param1);
-Any GraphicElement_get_right(GraphicElement *self);
-void GraphicElement_set_right(GraphicElement *self, Any param1);
-Number GraphicElement_get_rotationX(GraphicElement *self);
-void GraphicElement_set_rotationX(GraphicElement *self, Number param1);
-Number GraphicElement_get_rotationY(GraphicElement *self);
-void GraphicElement_set_rotationY(GraphicElement *self, Number param1);
-Number GraphicElement_get_rotationZ(GraphicElement *self);
-void GraphicElement_set_rotationZ(GraphicElement *self, Number param1);
-Number GraphicElement_get_rotation(GraphicElement *self);
-void GraphicElement_set_rotation(GraphicElement *self, Number param1);
-Number GraphicElement_get_scaleX(GraphicElement *self);
-void GraphicElement_set_scaleX(GraphicElement *self, Number param1);
-Number GraphicElement_get_scaleY(GraphicElement *self);
-void GraphicElement_set_scaleY(GraphicElement *self, Number param1);
-Number GraphicElement_get_scaleZ(GraphicElement *self);
-void GraphicElement_set_scaleZ(GraphicElement *self, Number param1);
-Any GraphicElement_get_top(GraphicElement *self);
-void GraphicElement_set_top(GraphicElement *self, Any param1);
-Transform *GraphicElement_get_transform(GraphicElement *self);
-void GraphicElement_set_transform(GraphicElement *self, Transform *param1);
-void GraphicElement_setTransform(GraphicElement *self, Transform *param1);
-void GraphicElement_setColorTransform(GraphicElement *self, ColorTransform *param1);
-void GraphicElement_applyColorTransform(GraphicElement *self, ColorTransform *param1, bool param2);
-bool GraphicElement_isAIMBlendMode(GraphicElement *self, const char *param1);
-void GraphicElement_transformAround(GraphicElement *self, Vector3D *param1, Vector3D *param2, Vector3D *param3, Vector3D *param4, Vector3D *param5, Vector3D *param6, Vector3D *param7, bool param8);
-void GraphicElement_transformPointToParent(GraphicElement *self, Vector3D *param1, Vector3D *param2, Vector3D *param3);
-Number GraphicElement_get_transformX(GraphicElement *self);
-void GraphicElement_set_transformX(GraphicElement *self, Number param1);
-Number GraphicElement_get_transformY(GraphicElement *self);
-void GraphicElement_set_transformY(GraphicElement *self, Number param1);
-Number GraphicElement_get_transformZ(GraphicElement *self);
-void GraphicElement_set_transformZ(GraphicElement *self, Number param1);
-Any GraphicElement_get_verticalCenter(GraphicElement *self);
-void GraphicElement_set_verticalCenter(GraphicElement *self, Any param1);
-Number GraphicElement_get_width(GraphicElement *self);
-void GraphicElement_set_width(GraphicElement *self, Number param1);
-Number GraphicElement_get_depth(GraphicElement *self);
-void GraphicElement_set_depth(GraphicElement *self, Number param1);
-Number GraphicElement_get_x(GraphicElement *self);
-void GraphicElement_set_x(GraphicElement *self, Number param1);
-Number GraphicElement_get_y(GraphicElement *self);
-void GraphicElement_set_y(GraphicElement *self, Number param1);
-Number GraphicElement_get_z(GraphicElement *self);
-void GraphicElement_set_z(GraphicElement *self, Number param1);
-bool GraphicElement_get_visible(GraphicElement *self);
-void GraphicElement_set_visible(GraphicElement *self, bool param1);
-DisplayObject *GraphicElement_get_displayObject(GraphicElement *self);
-void GraphicElement_setDisplayObject(GraphicElement *self, DisplayObject *param1);
-Number GraphicElement_get_drawX(GraphicElement *self);
-Number GraphicElement_get_drawY(GraphicElement *self);
-bool GraphicElement_get_hasComplexLayoutMatrix(GraphicElement *self);
-bool GraphicElement_get_includeInLayout(GraphicElement *self);
-void GraphicElement_set_includeInLayout(GraphicElement *self, bool param1);
-void GraphicElement_set_displayObjectSharingMode(GraphicElement *self, const char *param1);
-const char *GraphicElement_get_displayObjectSharingMode(GraphicElement *self);
-const char *GraphicElement_get_layoutDirection(GraphicElement *self);
-void GraphicElement_set_layoutDirection(GraphicElement *self, const char *param1);
-void GraphicElement_invalidateLayoutDirection(GraphicElement *self);
-void GraphicElement_initialized(GraphicElement *self, Any param1, const char *param2);
-Point *GraphicElement_localToGlobal(GraphicElement *self, Point *param1);
-DisplayObject *GraphicElement_createDisplayObject(GraphicElement *self);
-void GraphicElement_set_alwaysCreateDisplayObject(GraphicElement *self, bool param1);
-bool GraphicElement_get_alwaysCreateDisplayObject(GraphicElement *self);
-bool GraphicElement_get_needsDisplayObject(GraphicElement *self);
-bool GraphicElement_setSharedDisplayObject(GraphicElement *self, DisplayObject *param1);
-bool GraphicElement_canShareWithPrevious(GraphicElement *self, void *param1);
-bool GraphicElement_canShareWithNext(GraphicElement *self, void *param1);
-DisplayObject *GraphicElement_get_drawnDisplayObject(GraphicElement *self);
-BitmapData *GraphicElement_captureBitmapData(GraphicElement *self, bool param1, uint32_t param2, bool param3, Rectangle *param4);
-BitmapData *GraphicElement_get3DSnapshot(GraphicElement *self, bool param1, uint32_t param2, bool param3);
-void GraphicElement_layer_PropertyChange(GraphicElement *self, PropertyChangeEvent *param1);
-void GraphicElement_dispatchPropertyChangeEvent(GraphicElement *self, const char *param1, Any param2, Any param3);
-void GraphicElement_invalidateDisplayObjectSharing(GraphicElement *self);
-void GraphicElement_invalidateProperties(GraphicElement *self);
-void GraphicElement_invalidateSize(GraphicElement *self);
-void GraphicElement_invalidateParentSizeAndDisplayList(GraphicElement *self);
-void GraphicElement_invalidateDisplayList(GraphicElement *self);
-void GraphicElement_validateNow(GraphicElement *self);
-void GraphicElement_validateProperties(GraphicElement *self);
-void GraphicElement_commitProperties(GraphicElement *self);
-void GraphicElement_validateSize(GraphicElement *self);
-bool GraphicElement_canSkipMeasurement(GraphicElement *self);
-bool GraphicElement_measureSizes(GraphicElement *self);
-void GraphicElement_measure(GraphicElement *self);
-void GraphicElement_validateDisplayList(GraphicElement *self);
-void GraphicElement_doUpdateDisplayList(GraphicElement *self);
-void GraphicElement_updateDisplayList(GraphicElement *self, Number param1, Number param2);
-void GraphicElement_dispatchUpdateComplete(GraphicElement *self);
-Number GraphicElement_getMaxBoundsWidth(GraphicElement *self, bool param1);
-Number GraphicElement_getMaxBoundsHeight(GraphicElement *self, bool param1);
-Number GraphicElement_getMinBoundsWidth(GraphicElement *self, bool param1);
-Number GraphicElement_getMinBoundsHeight(GraphicElement *self, bool param1);
-Number GraphicElement_getPreferredBoundsWidth(GraphicElement *self, bool param1);
-Number GraphicElement_getPreferredBoundsHeight(GraphicElement *self, bool param1);
-Number GraphicElement_getBoundsXAtSize(GraphicElement *self, Number param1, Number param2, bool param3);
-Number GraphicElement_getBoundsYAtSize(GraphicElement *self, Number param1, Number param2, bool param3);
-Number GraphicElement_getLayoutBoundsX(GraphicElement *self, bool param1);
-Number GraphicElement_getLayoutBoundsY(GraphicElement *self, bool param1);
-Number GraphicElement_getLayoutBoundsWidth(GraphicElement *self, bool param1);
-Number GraphicElement_getLayoutBoundsHeight(GraphicElement *self, bool param1);
-Number GraphicElement_transformWidthForLayout(GraphicElement *self, Number param1, Number param2, bool param3);
-Number GraphicElement_transformHeightForLayout(GraphicElement *self, Number param1, Number param2, bool param3);
-Number GraphicElement_preferredWidthPreTransform(GraphicElement *self);
-Number GraphicElement_preferredHeightPreTransform(GraphicElement *self);
-void GraphicElement_setLayoutBoundsPosition(GraphicElement *self, Number param1, Number param2, bool param3);
-void GraphicElement_setLayoutBoundsSize(GraphicElement *self, Number param1, Number param2, bool param3);
-Matrix *GraphicElement_getLayoutMatrix(GraphicElement *self);
-void GraphicElement_setLayoutMatrix(GraphicElement *self, Matrix *param1, bool param2);
-bool GraphicElement_get_hasLayoutMatrix3D(GraphicElement *self);
-bool GraphicElement_get_is3D(GraphicElement *self);
-Matrix3D *GraphicElement_getLayoutMatrix3D(GraphicElement *self);
-void GraphicElement_setLayoutMatrix3D(GraphicElement *self, Matrix3D *param1, bool param2);
-void GraphicElement_applyComputedTransform(GraphicElement *self);
-Matrix *GraphicElement_getComplexMatrix(GraphicElement *self, bool param1);
-Rectangle *GraphicElement_getStrokeExtents(GraphicElement *self, bool param1);
-void GraphicElement_filterChangedHandler(GraphicElement *self, Event *param1);
-void GraphicElement_static_init(void);
-extern bool GraphicElement_inited;
+extern const As3Class spark_primitives_supportClasses_GraphicElement_class;
+extern const char *spark_primitives_supportClasses_GraphicElement_VERSION;
+extern Number spark_primitives_supportClasses_GraphicElement_DEFAULT_MAX_WIDTH;
+extern Number spark_primitives_supportClasses_GraphicElement_DEFAULT_MAX_HEIGHT;
+extern Number spark_primitives_supportClasses_GraphicElement_DEFAULT_MIN_WIDTH;
+extern Number spark_primitives_supportClasses_GraphicElement_DEFAULT_MIN_HEIGHT;
+extern Rectangle *spark_primitives_supportClasses_GraphicElement__strokeExtents;
+spark_primitives_supportClasses_GraphicElement *spark_primitives_supportClasses_GraphicElement_new(void);
+void spark_primitives_supportClasses_GraphicElement_ctor(spark_primitives_supportClasses_GraphicElement *self);
+TransformOffsets *spark_primitives_supportClasses_GraphicElement_get_postLayoutTransformOffsets(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_postLayoutTransformOffsets(spark_primitives_supportClasses_GraphicElement *self, TransformOffsets *param1);
+void spark_primitives_supportClasses_GraphicElement_allocateLayoutFeatures(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_invalidateTransform(spark_primitives_supportClasses_GraphicElement *self, bool param1, bool param2);
+void spark_primitives_supportClasses_GraphicElement_transformOffsetsChangedHandler(spark_primitives_supportClasses_GraphicElement *self, Event *param1);
+Number spark_primitives_supportClasses_GraphicElement_get_alpha(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_alpha(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Any spark_primitives_supportClasses_GraphicElement_get_baseline(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_baseline(spark_primitives_supportClasses_GraphicElement *self, Any param1);
+Number spark_primitives_supportClasses_GraphicElement_get_baselinePosition(spark_primitives_supportClasses_GraphicElement *self);
+const char *spark_primitives_supportClasses_GraphicElement_get_blendMode(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_blendMode(spark_primitives_supportClasses_GraphicElement *self, const char *param1);
+Any spark_primitives_supportClasses_GraphicElement_get_bottom(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_bottom(spark_primitives_supportClasses_GraphicElement *self, Any param1);
+DisplayObjectContainer *spark_primitives_supportClasses_GraphicElement_get_owner(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_owner(spark_primitives_supportClasses_GraphicElement *self, DisplayObjectContainer *param1);
+DesignLayer *spark_primitives_supportClasses_GraphicElement_get_designLayer(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_designLayer(spark_primitives_supportClasses_GraphicElement *self, DesignLayer *param1);
+DisplayObjectContainer *spark_primitives_supportClasses_GraphicElement_get_parent(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_parentChanged(spark_primitives_supportClasses_GraphicElement *self, Group *param1);
+Number spark_primitives_supportClasses_GraphicElement_get_explicitHeight(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_explicitHeight(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_explicitMaxHeight(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_explicitMaxHeight(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_explicitMaxWidth(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_explicitMaxWidth(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_explicitMinHeight(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_explicitMinHeight(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_explicitMinWidth(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_explicitMinWidth(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_explicitWidth(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_explicitWidth(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+As3List *spark_primitives_supportClasses_GraphicElement_get_filters(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_filters(spark_primitives_supportClasses_GraphicElement *self, As3List *param1);
+Number spark_primitives_supportClasses_GraphicElement_get_height(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_height(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Any spark_primitives_supportClasses_GraphicElement_get_horizontalCenter(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_horizontalCenter(spark_primitives_supportClasses_GraphicElement *self, Any param1);
+const char *spark_primitives_supportClasses_GraphicElement_get_id(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_id(spark_primitives_supportClasses_GraphicElement *self, const char *param1);
+Any spark_primitives_supportClasses_GraphicElement_get_left(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_left(spark_primitives_supportClasses_GraphicElement *self, Any param1);
+DisplayObject *spark_primitives_supportClasses_GraphicElement_get_mask(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_mask(spark_primitives_supportClasses_GraphicElement *self, DisplayObject *param1);
+const char *spark_primitives_supportClasses_GraphicElement_get_maskType(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_maskType(spark_primitives_supportClasses_GraphicElement *self, const char *param1);
+bool spark_primitives_supportClasses_GraphicElement_get_luminosityInvert(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_luminosityInvert(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+bool spark_primitives_supportClasses_GraphicElement_get_luminosityClip(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_luminosityClip(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_get_maxHeight(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_maxHeight(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_maxWidth(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_maxWidth(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_measuredHeight(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_measuredHeight(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_measuredWidth(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_measuredWidth(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_measuredX(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_measuredX(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_measuredY(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_measuredY(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_minHeight(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_minHeight(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_minWidth(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_minWidth(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_percentHeight(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_percentHeight(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_percentWidth(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_percentWidth(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Any spark_primitives_supportClasses_GraphicElement_get_right(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_right(spark_primitives_supportClasses_GraphicElement *self, Any param1);
+Number spark_primitives_supportClasses_GraphicElement_get_rotationX(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_rotationX(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_rotationY(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_rotationY(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_rotationZ(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_rotationZ(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_rotation(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_rotation(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_scaleX(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_scaleX(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_scaleY(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_scaleY(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_scaleZ(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_scaleZ(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Any spark_primitives_supportClasses_GraphicElement_get_top(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_top(spark_primitives_supportClasses_GraphicElement *self, Any param1);
+Transform *spark_primitives_supportClasses_GraphicElement_get_transform(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_transform(spark_primitives_supportClasses_GraphicElement *self, Transform *param1);
+void spark_primitives_supportClasses_GraphicElement_setTransform(spark_primitives_supportClasses_GraphicElement *self, Transform *param1);
+void spark_primitives_supportClasses_GraphicElement_setColorTransform(spark_primitives_supportClasses_GraphicElement *self, ColorTransform *param1);
+void spark_primitives_supportClasses_GraphicElement_applyColorTransform(spark_primitives_supportClasses_GraphicElement *self, ColorTransform *param1, bool param2);
+bool spark_primitives_supportClasses_GraphicElement_isAIMBlendMode(spark_primitives_supportClasses_GraphicElement *self, const char *param1);
+void spark_primitives_supportClasses_GraphicElement_transformAround(spark_primitives_supportClasses_GraphicElement *self, Vector3D *param1, Vector3D *param2, Vector3D *param3, Vector3D *param4, Vector3D *param5, Vector3D *param6, Vector3D *param7, bool param8);
+void spark_primitives_supportClasses_GraphicElement_transformPointToParent(spark_primitives_supportClasses_GraphicElement *self, Vector3D *param1, Vector3D *param2, Vector3D *param3);
+Number spark_primitives_supportClasses_GraphicElement_get_transformX(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_transformX(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_transformY(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_transformY(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_transformZ(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_transformZ(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Any spark_primitives_supportClasses_GraphicElement_get_verticalCenter(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_verticalCenter(spark_primitives_supportClasses_GraphicElement *self, Any param1);
+Number spark_primitives_supportClasses_GraphicElement_get_width(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_width(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_depth(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_depth(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_x(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_x(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_y(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_y(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+Number spark_primitives_supportClasses_GraphicElement_get_z(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_z(spark_primitives_supportClasses_GraphicElement *self, Number param1);
+bool spark_primitives_supportClasses_GraphicElement_get_visible(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_visible(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+DisplayObject *spark_primitives_supportClasses_GraphicElement_get_displayObject(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_setDisplayObject(spark_primitives_supportClasses_GraphicElement *self, DisplayObject *param1);
+Number spark_primitives_supportClasses_GraphicElement_get_drawX(spark_primitives_supportClasses_GraphicElement *self);
+Number spark_primitives_supportClasses_GraphicElement_get_drawY(spark_primitives_supportClasses_GraphicElement *self);
+bool spark_primitives_supportClasses_GraphicElement_get_hasComplexLayoutMatrix(spark_primitives_supportClasses_GraphicElement *self);
+bool spark_primitives_supportClasses_GraphicElement_get_includeInLayout(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_includeInLayout(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+void spark_primitives_supportClasses_GraphicElement_set_displayObjectSharingMode(spark_primitives_supportClasses_GraphicElement *self, const char *param1);
+const char *spark_primitives_supportClasses_GraphicElement_get_displayObjectSharingMode(spark_primitives_supportClasses_GraphicElement *self);
+const char *spark_primitives_supportClasses_GraphicElement_get_layoutDirection(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_layoutDirection(spark_primitives_supportClasses_GraphicElement *self, const char *param1);
+void spark_primitives_supportClasses_GraphicElement_invalidateLayoutDirection(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_initialized(spark_primitives_supportClasses_GraphicElement *self, Any param1, const char *param2);
+Point *spark_primitives_supportClasses_GraphicElement_localToGlobal(spark_primitives_supportClasses_GraphicElement *self, Point *param1);
+DisplayObject *spark_primitives_supportClasses_GraphicElement_createDisplayObject(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_set_alwaysCreateDisplayObject(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+bool spark_primitives_supportClasses_GraphicElement_get_alwaysCreateDisplayObject(spark_primitives_supportClasses_GraphicElement *self);
+bool spark_primitives_supportClasses_GraphicElement_get_needsDisplayObject(spark_primitives_supportClasses_GraphicElement *self);
+bool spark_primitives_supportClasses_GraphicElement_setSharedDisplayObject(spark_primitives_supportClasses_GraphicElement *self, DisplayObject *param1);
+bool spark_primitives_supportClasses_GraphicElement_canShareWithPrevious(spark_primitives_supportClasses_GraphicElement *self, void *param1);
+bool spark_primitives_supportClasses_GraphicElement_canShareWithNext(spark_primitives_supportClasses_GraphicElement *self, void *param1);
+DisplayObject *spark_primitives_supportClasses_GraphicElement_get_drawnDisplayObject(spark_primitives_supportClasses_GraphicElement *self);
+BitmapData *spark_primitives_supportClasses_GraphicElement_captureBitmapData(spark_primitives_supportClasses_GraphicElement *self, bool param1, uint32_t param2, bool param3, Rectangle *param4);
+BitmapData *spark_primitives_supportClasses_GraphicElement_get3DSnapshot(spark_primitives_supportClasses_GraphicElement *self, bool param1, uint32_t param2, bool param3);
+void spark_primitives_supportClasses_GraphicElement_layer_PropertyChange(spark_primitives_supportClasses_GraphicElement *self, PropertyChangeEvent *param1);
+void spark_primitives_supportClasses_GraphicElement_dispatchPropertyChangeEvent(spark_primitives_supportClasses_GraphicElement *self, const char *param1, Any param2, Any param3);
+void spark_primitives_supportClasses_GraphicElement_invalidateDisplayObjectSharing(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_invalidateProperties(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_invalidateSize(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_invalidateParentSizeAndDisplayList(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_invalidateDisplayList(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_validateNow(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_validateProperties(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_commitProperties(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_validateSize(spark_primitives_supportClasses_GraphicElement *self);
+bool spark_primitives_supportClasses_GraphicElement_canSkipMeasurement(spark_primitives_supportClasses_GraphicElement *self);
+bool spark_primitives_supportClasses_GraphicElement_measureSizes(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_measure(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_validateDisplayList(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_doUpdateDisplayList(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_updateDisplayList(spark_primitives_supportClasses_GraphicElement *self, Number param1, Number param2);
+void spark_primitives_supportClasses_GraphicElement_dispatchUpdateComplete(spark_primitives_supportClasses_GraphicElement *self);
+Number spark_primitives_supportClasses_GraphicElement_getMaxBoundsWidth(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getMaxBoundsHeight(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getMinBoundsWidth(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getMinBoundsHeight(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getPreferredBoundsWidth(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getPreferredBoundsHeight(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getBoundsXAtSize(spark_primitives_supportClasses_GraphicElement *self, Number param1, Number param2, bool param3);
+Number spark_primitives_supportClasses_GraphicElement_getBoundsYAtSize(spark_primitives_supportClasses_GraphicElement *self, Number param1, Number param2, bool param3);
+Number spark_primitives_supportClasses_GraphicElement_getLayoutBoundsX(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getLayoutBoundsY(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getLayoutBoundsWidth(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_getLayoutBoundsHeight(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Number spark_primitives_supportClasses_GraphicElement_transformWidthForLayout(spark_primitives_supportClasses_GraphicElement *self, Number param1, Number param2, bool param3);
+Number spark_primitives_supportClasses_GraphicElement_transformHeightForLayout(spark_primitives_supportClasses_GraphicElement *self, Number param1, Number param2, bool param3);
+Number spark_primitives_supportClasses_GraphicElement_preferredWidthPreTransform(spark_primitives_supportClasses_GraphicElement *self);
+Number spark_primitives_supportClasses_GraphicElement_preferredHeightPreTransform(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_setLayoutBoundsPosition(spark_primitives_supportClasses_GraphicElement *self, Number param1, Number param2, bool param3);
+void spark_primitives_supportClasses_GraphicElement_setLayoutBoundsSize(spark_primitives_supportClasses_GraphicElement *self, Number param1, Number param2, bool param3);
+Matrix *spark_primitives_supportClasses_GraphicElement_getLayoutMatrix(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_setLayoutMatrix(spark_primitives_supportClasses_GraphicElement *self, Matrix *param1, bool param2);
+bool spark_primitives_supportClasses_GraphicElement_get_hasLayoutMatrix3D(spark_primitives_supportClasses_GraphicElement *self);
+bool spark_primitives_supportClasses_GraphicElement_get_is3D(spark_primitives_supportClasses_GraphicElement *self);
+Matrix3D *spark_primitives_supportClasses_GraphicElement_getLayoutMatrix3D(spark_primitives_supportClasses_GraphicElement *self);
+void spark_primitives_supportClasses_GraphicElement_setLayoutMatrix3D(spark_primitives_supportClasses_GraphicElement *self, Matrix3D *param1, bool param2);
+void spark_primitives_supportClasses_GraphicElement_applyComputedTransform(spark_primitives_supportClasses_GraphicElement *self);
+Matrix *spark_primitives_supportClasses_GraphicElement_getComplexMatrix(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+Rectangle *spark_primitives_supportClasses_GraphicElement_getStrokeExtents(spark_primitives_supportClasses_GraphicElement *self, bool param1);
+void spark_primitives_supportClasses_GraphicElement_filterChangedHandler(spark_primitives_supportClasses_GraphicElement *self, Event *param1);
+void spark_primitives_supportClasses_GraphicElement_static_init(void);
+extern bool spark_primitives_supportClasses_GraphicElement_inited;
 
 /* ---- spark/utils/FTETextUtil.as ---- */
 struct FTETextUtil {
@@ -23508,6 +26178,18 @@ static inline void *VF_DisplayObject_contentBox(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->DisplayObject_contentBox != NULL ? t->DisplayObject_contentBox : (void *)DisplayObject_contentBox;
 }
+static inline As3List * V_DisplayObject_solidRect(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_solidRect != NULL) { return ((As3List * (*)(void *))t->DisplayObject_solidRect)(self); }
+	return DisplayObject_solidRect((DisplayObject *)self);
+}
+static inline void *VF_DisplayObject_solidRect(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_solidRect != NULL ? t->DisplayObject_solidRect : (void *)DisplayObject_solidRect;
+}
 static inline void V_DisplayObject_renderContent(void *self, BitmapData *a0, Matrix *a1, ColorTransform *a2)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -23519,6 +26201,18 @@ static inline void *VF_DisplayObject_renderContent(const void *self)
 {
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->DisplayObject_renderContent != NULL ? t->DisplayObject_renderContent : (void *)DisplayObject_renderContent;
+}
+static inline Number V_DisplayObject_sigOf(void *self, Number a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_sigOf != NULL) { return ((Number (*)(void *, Number))t->DisplayObject_sigOf)(self, a0); }
+	return DisplayObject_sigOf((DisplayObject *)self, a0);
+}
+static inline void *VF_DisplayObject_sigOf(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_sigOf != NULL ? t->DisplayObject_sigOf : (void *)DisplayObject_sigOf;
 }
 static inline void V_FlxObject_update(void *self)
 {
@@ -23788,6 +26482,27 @@ static inline void *VF_FlxState_destroy(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->FlxState_destroy != NULL ? t->FlxState_destroy : (void *)FlxState_destroy;
 }
+static inline Number V_DisplayObject_get_alpha(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_get_alpha != NULL) { return ((Number (*)(void *))t->DisplayObject_get_alpha)(self); }
+	return DisplayObject_get_alpha((DisplayObject *)self);
+}
+static inline void V_DisplayObject_set_alpha(void *self, Number a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_set_alpha != NULL) { ((void (*)(void *, Number))t->DisplayObject_set_alpha)(self, a0); return; }
+	DisplayObject_set_alpha((DisplayObject *)self, a0);
+}
+static inline void V_DisplayObject_set_cacheAsBitmap(void *self, bool a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_set_cacheAsBitmap != NULL) { ((void (*)(void *, bool))t->DisplayObject_set_cacheAsBitmap)(self, a0); return; }
+	DisplayObject_set_cacheAsBitmap((DisplayObject *)self, a0);
+}
 static inline DisplayObject * V_DisplayObject_get_mask(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -23802,17 +26517,17 @@ static inline void V_DisplayObject_set_mask(void *self, DisplayObject *a0)
 	if (t != NULL && t->DisplayObject_set_mask != NULL) { ((void (*)(void *, DisplayObject *))t->DisplayObject_set_mask)(self, a0); return; }
 	DisplayObject_set_mask((DisplayObject *)self, a0);
 }
-static inline Number V_DisplayObject_sigOf(void *self, Number a0)
+static inline void V_DisplayObject_dropPictures(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
 	const GameVT *t = GVT(self);
-	if (t != NULL && t->DisplayObject_sigOf != NULL) { return ((Number (*)(void *, Number))t->DisplayObject_sigOf)(self, a0); }
-	return DisplayObject_sigOf((DisplayObject *)self, a0);
+	if (t != NULL && t->DisplayObject_dropPictures != NULL) { ((void (*)(void *))t->DisplayObject_dropPictures)(self); return; }
+	DisplayObject_dropPictures((DisplayObject *)self);
 }
-static inline void *VF_DisplayObject_sigOf(const void *self)
+static inline void *VF_DisplayObject_dropPictures(const void *self)
 {
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
-	return t != NULL && t->DisplayObject_sigOf != NULL ? t->DisplayObject_sigOf : (void *)DisplayObject_sigOf;
+	return t != NULL && t->DisplayObject_dropPictures != NULL ? t->DisplayObject_dropPictures : (void *)DisplayObject_dropPictures;
 }
 static inline void V_EventDispatcher_addEventListener(void *self, const char *a0, Any a1, bool a2, int32_t a3, bool a4)
 {
@@ -23851,6 +26566,32 @@ static inline Number V_DisplayObject_get_mouseY(void *self)
 	const GameVT *t = GVT(self);
 	if (t != NULL && t->DisplayObject_get_mouseY != NULL) { return ((Number (*)(void *))t->DisplayObject_get_mouseY)(self); }
 	return DisplayObject_get_mouseY((DisplayObject *)self);
+}
+static inline bool V_DisplayObject_renderLayered(void *self, BitmapData *a0, Matrix *a1, ColorTransform *a2)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_renderLayered != NULL) { return ((bool (*)(void *, BitmapData *, Matrix *, ColorTransform *))t->DisplayObject_renderLayered)(self, a0, a1, a2); }
+	return DisplayObject_renderLayered((DisplayObject *)self, a0, a1, a2);
+}
+static inline void *VF_DisplayObject_renderLayered(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_renderLayered != NULL ? t->DisplayObject_renderLayered : (void *)DisplayObject_renderLayered;
+}
+static inline As3List * V_DisplayObject_get_filters(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_get_filters != NULL) { return ((As3List * (*)(void *))t->DisplayObject_get_filters)(self); }
+	return DisplayObject_get_filters((DisplayObject *)self);
+}
+static inline void V_DisplayObject_set_filters(void *self, As3List *a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_set_filters != NULL) { ((void (*)(void *, As3List *))t->DisplayObject_set_filters)(self, a0); return; }
+	DisplayObject_set_filters((DisplayObject *)self, a0);
 }
 static inline DisplayObjectContainer * V_DisplayObject_get_parent(void *self)
 {
@@ -23928,6 +26669,18 @@ static inline void *VF_DisplayObject_addBounds(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->DisplayObject_addBounds != NULL ? t->DisplayObject_addBounds : (void *)DisplayObject_addBounds;
 }
+static inline void V_DisplayObject_addPoints(void *self, As3List *a0, Number a1, Number a2, Number a3, Number a4, Number a5, Number a6)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_addPoints != NULL) { ((void (*)(void *, As3List *, Number, Number, Number, Number, Number, Number))t->DisplayObject_addPoints)(self, a0, a1, a2, a3, a4, a5, a6); return; }
+	DisplayObject_addPoints((DisplayObject *)self, a0, a1, a2, a3, a4, a5, a6);
+}
+static inline void *VF_DisplayObject_addPoints(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_addPoints != NULL ? t->DisplayObject_addPoints : (void *)DisplayObject_addPoints;
+}
 static inline Number V_DisplayObject_get_width(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -23992,6 +26745,42 @@ static inline void *VF_DisplayObject_hitTestPoint(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->DisplayObject_hitTestPoint != NULL ? t->DisplayObject_hitTestPoint : (void *)DisplayObject_hitTestPoint;
 }
+static inline void V_DisplayObject_underChildren(void *self, As3List *a0, Number a1, Number a2, Number a3, Number a4, Number a5, Number a6, Number a7, Number a8)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_underChildren != NULL) { ((void (*)(void *, As3List *, Number, Number, Number, Number, Number, Number, Number, Number))t->DisplayObject_underChildren)(self, a0, a1, a2, a3, a4, a5, a6, a7, a8); return; }
+	DisplayObject_underChildren((DisplayObject *)self, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+}
+static inline void *VF_DisplayObject_underChildren(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_underChildren != NULL ? t->DisplayObject_underChildren : (void *)DisplayObject_underChildren;
+}
+static inline bool V_DisplayObject_mouseHitTest(void *self, Number a0, Number a1)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_mouseHitTest != NULL) { return ((bool (*)(void *, Number, Number))t->DisplayObject_mouseHitTest)(self, a0, a1); }
+	return DisplayObject_mouseHitTest((DisplayObject *)self, a0, a1);
+}
+static inline void *VF_DisplayObject_mouseHitTest(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_mouseHitTest != NULL ? t->DisplayObject_mouseHitTest : (void *)DisplayObject_mouseHitTest;
+}
+static inline const char * V_DisplayObject_staticText(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_staticText != NULL) { return ((const char * (*)(void *))t->DisplayObject_staticText)(self); }
+	return DisplayObject_staticText((DisplayObject *)self);
+}
+static inline void *VF_DisplayObject_staticText(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_staticText != NULL ? t->DisplayObject_staticText : (void *)DisplayObject_staticText;
+}
 static inline void V_DisplayObject_renderTree(void *self, BitmapData *a0, Matrix *a1, ColorTransform *a2)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -24040,6 +26829,30 @@ static inline void *VF_DisplayObject_contentRecordable(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->DisplayObject_contentRecordable != NULL ? t->DisplayObject_contentRecordable : (void *)DisplayObject_contentRecordable;
 }
+static inline bool V_DisplayObject_contentDrawn(void *self, BitmapData *a0, Matrix *a1, ColorTransform *a2)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_contentDrawn != NULL) { return ((bool (*)(void *, BitmapData *, Matrix *, ColorTransform *))t->DisplayObject_contentDrawn)(self, a0, a1, a2); }
+	return DisplayObject_contentDrawn((DisplayObject *)self, a0, a1, a2);
+}
+static inline void *VF_DisplayObject_contentDrawn(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_contentDrawn != NULL ? t->DisplayObject_contentDrawn : (void *)DisplayObject_contentDrawn;
+}
+static inline bool V_DisplayObject_contentPolygons(void *self, BitmapData *a0, Matrix *a1, ColorTransform *a2, int32_t a3)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_contentPolygons != NULL) { return ((bool (*)(void *, BitmapData *, Matrix *, ColorTransform *, int32_t))t->DisplayObject_contentPolygons)(self, a0, a1, a2, a3); }
+	return DisplayObject_contentPolygons((DisplayObject *)self, a0, a1, a2, a3);
+}
+static inline void *VF_DisplayObject_contentPolygons(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_contentPolygons != NULL ? t->DisplayObject_contentPolygons : (void *)DisplayObject_contentPolygons;
+}
 static inline void V_DisplayObject_drawContent(void *self, BitmapData *a0, Matrix *a1, ColorTransform *a2)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -24065,6 +26878,18 @@ static inline void V_DisplayObject_set_transform(void *self, Transform *a0)
 	const GameVT *t = GVT(self);
 	if (t != NULL && t->DisplayObject_set_transform != NULL) { ((void (*)(void *, Transform *))t->DisplayObject_set_transform)(self, a0); return; }
 	DisplayObject_set_transform((DisplayObject *)self, a0);
+}
+static inline void V_DisplayObject_filterReach(void *self, int32_t a0, int32_t a1)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_filterReach != NULL) { ((void (*)(void *, int32_t, int32_t))t->DisplayObject_filterReach)(self, a0, a1); return; }
+	DisplayObject_filterReach((DisplayObject *)self, a0, a1);
+}
+static inline void *VF_DisplayObject_filterReach(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_filterReach != NULL ? t->DisplayObject_filterReach : (void *)DisplayObject_filterReach;
 }
 static inline int32_t V_DisplayObjectContainer_get_numChildren(void *self)
 {
@@ -24217,6 +27042,30 @@ static inline void *VF_DisplayObjectContainer_contains(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->DisplayObjectContainer_contains != NULL ? t->DisplayObjectContainer_contains : (void *)DisplayObjectContainer_contains;
 }
+static inline bool V_InteractiveObject_tabByItself(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->InteractiveObject_tabByItself != NULL) { return ((bool (*)(void *))t->InteractiveObject_tabByItself)(self); }
+	return InteractiveObject_tabByItself((InteractiveObject *)self);
+}
+static inline void *VF_InteractiveObject_tabByItself(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->InteractiveObject_tabByItself != NULL ? t->InteractiveObject_tabByItself : (void *)InteractiveObject_tabByItself;
+}
+static inline bool V_EventDispatcher_dispatchEvent(void *self, Event *a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->EventDispatcher_dispatchEvent != NULL) { return ((bool (*)(void *, Event *))t->EventDispatcher_dispatchEvent)(self, a0); }
+	return EventDispatcher_dispatchEvent((EventDispatcher *)self, a0);
+}
+static inline void *VF_EventDispatcher_dispatchEvent(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->EventDispatcher_dispatchEvent != NULL ? t->EventDispatcher_dispatchEvent : (void *)EventDispatcher_dispatchEvent;
+}
 static inline void V_Sprite_stopDrag(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -24241,6 +27090,56 @@ static inline void *VF_EventDispatcher_holdsMethodsWeakly(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->EventDispatcher_holdsMethodsWeakly != NULL ? t->EventDispatcher_holdsMethodsWeakly : (void *)EventDispatcher_holdsMethodsWeakly;
 }
+static inline int32_t V_Video_get_videoWidth(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Video_get_videoWidth != NULL) { return ((int32_t (*)(void *))t->Video_get_videoWidth)(self); }
+	return Video_get_videoWidth((Video *)self);
+}
+static inline int32_t V_Video_get_videoHeight(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Video_get_videoHeight != NULL) { return ((int32_t (*)(void *))t->Video_get_videoHeight)(self); }
+	return Video_get_videoHeight((Video *)self);
+}
+static inline void V_TextureBase_dispose(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->TextureBase_dispose != NULL) { ((void (*)(void *))t->TextureBase_dispose)(self); return; }
+	TextureBase_dispose((TextureBase *)self);
+}
+static inline void *VF_TextureBase_dispose(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->TextureBase_dispose != NULL ? t->TextureBase_dispose : (void *)TextureBase_dispose;
+}
+static inline void V_Texture_uploadFromBitmapData(void *self, BitmapData *a0, uint32_t a1)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Texture_uploadFromBitmapData != NULL) { ((void (*)(void *, BitmapData *, uint32_t))t->Texture_uploadFromBitmapData)(self, a0, a1); return; }
+	Texture_uploadFromBitmapData((Texture *)self, a0, a1);
+}
+static inline void *VF_Texture_uploadFromBitmapData(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->Texture_uploadFromBitmapData != NULL ? t->Texture_uploadFromBitmapData : (void *)Texture_uploadFromBitmapData;
+}
+static inline void V_Texture_uploadFromByteArray(void *self, As3Bytes *a0, uint32_t a1, uint32_t a2)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Texture_uploadFromByteArray != NULL) { ((void (*)(void *, As3Bytes *, uint32_t, uint32_t))t->Texture_uploadFromByteArray)(self, a0, a1, a2); return; }
+	Texture_uploadFromByteArray((Texture *)self, a0, a1, a2);
+}
+static inline void *VF_Texture_uploadFromByteArray(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->Texture_uploadFromByteArray != NULL ? t->Texture_uploadFromByteArray : (void *)Texture_uploadFromByteArray;
+}
 static inline Event * V_Event_clone(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -24253,17 +27152,17 @@ static inline void *VF_Event_clone(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->Event_clone != NULL ? t->Event_clone : (void *)Event_clone;
 }
-static inline bool V_EventDispatcher_dispatchEvent(void *self, Event *a0)
+static inline const char * V_Event_toString(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
 	const GameVT *t = GVT(self);
-	if (t != NULL && t->EventDispatcher_dispatchEvent != NULL) { return ((bool (*)(void *, Event *))t->EventDispatcher_dispatchEvent)(self, a0); }
-	return EventDispatcher_dispatchEvent((EventDispatcher *)self, a0);
+	if (t != NULL && t->Event_toString != NULL) { return ((const char * (*)(void *))t->Event_toString)(self); }
+	return Event_toString((Event *)self);
 }
-static inline void *VF_EventDispatcher_dispatchEvent(const void *self)
+static inline void *VF_Event_toString(const void *self)
 {
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
-	return t != NULL && t->EventDispatcher_dispatchEvent != NULL ? t->EventDispatcher_dispatchEvent : (void *)EventDispatcher_dispatchEvent;
+	return t != NULL && t->Event_toString != NULL ? t->Event_toString : (void *)Event_toString;
 }
 static inline void V_IEventDispatcher_addEventListener(void *self, const char *a0, Any a1, bool a2, int32_t a3, bool a4)
 {
@@ -24325,6 +27224,36 @@ static inline void *VF_IEventDispatcher_willTrigger(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->IEventDispatcher_willTrigger != NULL ? t->IEventDispatcher_willTrigger : NULL;
 }
+static inline Number V_FileReference_get_size(void *self)
+{
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->FileReference_get_size != NULL) return ((Number (*)(void *))t->FileReference_get_size)(self);
+	return ((FileReference *)self)->size;
+}
+static inline BitmapFilter * V_BitmapFilter_shadowAlone(void *self, Number a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_shadowAlone != NULL) { return ((BitmapFilter * (*)(void *, Number))t->BitmapFilter_shadowAlone)(self, a0); }
+	return BitmapFilter_shadowAlone((BitmapFilter *)self, a0);
+}
+static inline void *VF_BitmapFilter_shadowAlone(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_shadowAlone != NULL ? t->BitmapFilter_shadowAlone : (void *)BitmapFilter_shadowAlone;
+}
+static inline int32_t V_BitmapFilter_aloneAt(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_aloneAt != NULL) { return ((int32_t (*)(void *))t->BitmapFilter_aloneAt)(self); }
+	return BitmapFilter_aloneAt((BitmapFilter *)self);
+}
+static inline void *VF_BitmapFilter_aloneAt(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_aloneAt != NULL ? t->BitmapFilter_aloneAt : (void *)BitmapFilter_aloneAt;
+}
 static inline BitmapFilter * V_BitmapFilter_clone(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -24337,6 +27266,18 @@ static inline void *VF_BitmapFilter_clone(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->BitmapFilter_clone != NULL ? t->BitmapFilter_clone : (void *)BitmapFilter_clone;
 }
+static inline bool V_BitmapFilter_isNoOp(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_isNoOp != NULL) { return ((bool (*)(void *))t->BitmapFilter_isNoOp)(self); }
+	return BitmapFilter_isNoOp((BitmapFilter *)self);
+}
+static inline void *VF_BitmapFilter_isNoOp(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_isNoOp != NULL ? t->BitmapFilter_isNoOp : (void *)BitmapFilter_isNoOp;
+}
 static inline void V_BitmapFilter_applyTo(void *self, BitmapData *a0, BitmapData *a1, Rectangle *a2, Point *a3)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -24348,6 +27289,66 @@ static inline void *VF_BitmapFilter_applyTo(const void *self)
 {
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->BitmapFilter_applyTo != NULL ? t->BitmapFilter_applyTo : (void *)BitmapFilter_applyTo;
+}
+static inline int32_t V_BitmapFilter_padX(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_padX != NULL) { return ((int32_t (*)(void *))t->BitmapFilter_padX)(self); }
+	return BitmapFilter_padX((BitmapFilter *)self);
+}
+static inline void *VF_BitmapFilter_padX(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_padX != NULL ? t->BitmapFilter_padX : (void *)BitmapFilter_padX;
+}
+static inline int32_t V_BitmapFilter_padY(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_padY != NULL) { return ((int32_t (*)(void *))t->BitmapFilter_padY)(self); }
+	return BitmapFilter_padY((BitmapFilter *)self);
+}
+static inline void *VF_BitmapFilter_padY(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_padY != NULL ? t->BitmapFilter_padY : (void *)BitmapFilter_padY;
+}
+static inline Number V_BitmapFilter_filterKey(void *self, Number a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_filterKey != NULL) { return ((Number (*)(void *, Number))t->BitmapFilter_filterKey)(self, a0); }
+	return BitmapFilter_filterKey((BitmapFilter *)self, a0);
+}
+static inline void *VF_BitmapFilter_filterKey(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_filterKey != NULL ? t->BitmapFilter_filterKey : (void *)BitmapFilter_filterKey;
+}
+static inline Number V_BitmapFilter_sigKey(void *self, Number a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_sigKey != NULL) { return ((Number (*)(void *, Number))t->BitmapFilter_sigKey)(self, a0); }
+	return BitmapFilter_sigKey((BitmapFilter *)self, a0);
+}
+static inline void *VF_BitmapFilter_sigKey(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_sigKey != NULL ? t->BitmapFilter_sigKey : (void *)BitmapFilter_sigKey;
+}
+static inline int32_t V_BitmapFilter_gpuScratch(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_gpuScratch != NULL) { return ((int32_t (*)(void *))t->BitmapFilter_gpuScratch)(self); }
+	return BitmapFilter_gpuScratch((BitmapFilter *)self);
+}
+static inline void *VF_BitmapFilter_gpuScratch(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_gpuScratch != NULL ? t->BitmapFilter_gpuScratch : (void *)BitmapFilter_gpuScratch;
 }
 static inline Matrix3D * V_Transform_get_matrix3D(void *self)
 {
@@ -24437,6 +27438,51 @@ static inline Rectangle * V_Transform_get_pixelBounds(void *self)
 	const GameVT *t = GVT(self);
 	if (t != NULL && t->Transform_get_pixelBounds != NULL) { return ((Rectangle * (*)(void *))t->Transform_get_pixelBounds)(self); }
 	return Transform_get_pixelBounds((Transform *)self);
+}
+static inline const char * V_ContentElement_get_rawText(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->ContentElement_get_rawText != NULL) { return ((const char * (*)(void *))t->ContentElement_get_rawText)(self); }
+	return ContentElement_get_rawText((ContentElement *)self);
+}
+static inline const char * V_ContentElement_get_text(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->ContentElement_get_text != NULL) { return ((const char * (*)(void *))t->ContentElement_get_text)(self); }
+	return ContentElement_get_text((ContentElement *)self);
+}
+static inline void V_ContentElement_leaves(void *self, As3List *a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->ContentElement_leaves != NULL) { ((void (*)(void *, As3List *))t->ContentElement_leaves)(self, a0); return; }
+	ContentElement_leaves((ContentElement *)self, a0);
+}
+static inline void *VF_ContentElement_leaves(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->ContentElement_leaves != NULL ? t->ContentElement_leaves : (void *)ContentElement_leaves;
+}
+static inline bool V_TextJustifier_get_everywhere(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->TextJustifier_get_everywhere != NULL) { return ((bool (*)(void *))t->TextJustifier_get_everywhere)(self); }
+	return TextJustifier_get_everywhere((TextJustifier *)self);
+}
+static inline TextJustifier * V_TextJustifier_clone(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->TextJustifier_clone != NULL) { return ((TextJustifier * (*)(void *))t->TextJustifier_clone)(self); }
+	return TextJustifier_clone((TextJustifier *)self);
+}
+static inline void *VF_TextJustifier_clone(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->TextJustifier_clone != NULL ? t->TextJustifier_clone : (void *)TextJustifier_clone;
 }
 static inline void V_TextField_setTextFormat(void *self, TextFormat *a0, int32_t a1, int32_t a2)
 {
@@ -25831,12 +28877,12 @@ static inline int32_t V_IContainer_get_numChildren(void *self)
 	if (t != NULL && t->IContainer_get_numChildren != NULL) { return ((int32_t (*)(void *))t->IContainer_get_numChildren)(self); }
 	return 0;
 }
-static inline Any V_IContainer_get_textSnapshot(void *self)
+static inline TextSnapshot * V_IContainer_get_textSnapshot(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
 	const GameVT *t = GVT(self);
-	if (t != NULL && t->IContainer_get_textSnapshot != NULL) { return ((Any (*)(void *))t->IContainer_get_textSnapshot)(self); }
-	return ANY_UNDEF;
+	if (t != NULL && t->IContainer_get_textSnapshot != NULL) { return ((TextSnapshot * (*)(void *))t->IContainer_get_textSnapshot)(self); }
+	return NULL;
 }
 static inline As3List * V_IContainer_getObjectsUnderPoint(void *self, Point *a0)
 {
@@ -28281,18 +31327,18 @@ static inline void V_IUITextField_set_sharpness(void *self, Number a0)
 	if (t != NULL && t->IUITextField_set_sharpness != NULL) { ((void (*)(void *, Number))t->IUITextField_set_sharpness)(self, a0); return; }
 	(void)0;
 }
-static inline Any V_IUITextField_get_styleSheet(void *self)
+static inline StyleSheet * V_IUITextField_get_styleSheet(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
 	const GameVT *t = GVT(self);
-	if (t != NULL && t->IUITextField_get_styleSheet != NULL) { return ((Any (*)(void *))t->IUITextField_get_styleSheet)(self); }
-	return ANY_UNDEF;
+	if (t != NULL && t->IUITextField_get_styleSheet != NULL) { return ((StyleSheet * (*)(void *))t->IUITextField_get_styleSheet)(self); }
+	return NULL;
 }
-static inline void V_IUITextField_set_styleSheet(void *self, Any a0)
+static inline void V_IUITextField_set_styleSheet(void *self, StyleSheet *a0)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
 	const GameVT *t = GVT(self);
-	if (t != NULL && t->IUITextField_set_styleSheet != NULL) { ((void (*)(void *, Any))t->IUITextField_set_styleSheet)(self, a0); return; }
+	if (t != NULL && t->IUITextField_set_styleSheet != NULL) { ((void (*)(void *, StyleSheet *))t->IUITextField_set_styleSheet)(self, a0); return; }
 	(void)0;
 }
 static inline const char * V_IUITextField_get_text(void *self)
@@ -29089,19 +32135,6 @@ static inline bool V_DisplayObject_get_visible(void *self)
 	if (t != NULL && t->DisplayObject_get_visible != NULL) return ((bool (*)(void *))t->DisplayObject_get_visible)(self);
 	return ((DisplayObject *)self)->visible;
 }
-static inline Number V_DisplayObject_get_alpha(void *self)
-{
-	const GameVT *t = GVT(self);
-	if (t != NULL && t->DisplayObject_get_alpha != NULL) return ((Number (*)(void *))t->DisplayObject_get_alpha)(self);
-	return ((DisplayObject *)self)->alpha;
-}
-static inline void V_UIComponent_set_alpha(void *self, Number a0)
-{
-	AS3_SELF(self); /* Flash: TypeError #1009 */
-	const GameVT *t = GVT(self);
-	if (t != NULL && t->UIComponent_set_alpha != NULL) { ((void (*)(void *, Number))t->UIComponent_set_alpha)(self, a0); return; }
-	UIComponent_set_alpha((UIComponent *)self, a0);
-}
 static inline const char * V_DisplayObject_get_blendMode(void *self)
 {
 	const GameVT *t = GVT(self);
@@ -29127,12 +32160,6 @@ static inline void V_UIComponent_set_enabled(void *self, bool a0)
 	const GameVT *t = GVT(self);
 	if (t != NULL && t->UIComponent_set_enabled != NULL) { ((void (*)(void *, bool))t->UIComponent_set_enabled)(self, a0); return; }
 	UIComponent_set_enabled((UIComponent *)self, a0);
-}
-static inline As3List * V_DisplayObject_get_filters(void *self)
-{
-	const GameVT *t = GVT(self);
-	if (t != NULL && t->DisplayObject_get_filters != NULL) return ((As3List * (*)(void *))t->DisplayObject_get_filters)(self);
-	return ((DisplayObject *)self)->filters;
 }
 static inline Sprite * V_UIComponent_get_focusPane(void *self)
 {
@@ -32951,9 +35978,9 @@ static inline IEffectTargetHost *as3_as_IEffectTargetHost(const void *o) { retur
 extern const As3Class IEmbeddedFontRegistry_class;
 static inline bool as3_is_IEmbeddedFontRegistry(const void *o) { return o != NULL && (as3_is(o, &EmbeddedFontRegistry_class)); }
 static inline IEmbeddedFontRegistry *as3_as_IEmbeddedFontRegistry(const void *o) { return as3_is_IEmbeddedFontRegistry(o) ? (IEmbeddedFontRegistry *)o : NULL; }
-/* interface IEventDispatcher: BitmapAsset, Effect, EventDispatcher, GraphicElement, GroupBase, LayoutManager, ModuleInfoProxy, ObjectProxy, OnDemandEventDispatcher, ResourceManagerImpl, SystemManager, ToolTip, UIComponent, UITextField */
+/* interface IEventDispatcher: BitmapAsset, Effect, EventDispatcher, GroupBase, LayoutManager, ModuleInfoProxy, ObjectProxy, OnDemandEventDispatcher, ResourceManagerImpl, SystemManager, ToolTip, UIComponent, UITextField, spark_primitives_supportClasses_GraphicElement */
 extern const As3Class IEventDispatcher_class;
-static inline bool as3_is_IEventDispatcher(const void *o) { return o != NULL && (as3_is(o, &BitmapAsset_class) || as3_is(o, &Effect_class) || as3_is(o, &EventDispatcher_class) || as3_is(o, &GraphicElement_class) || as3_is(o, &GroupBase_class) || as3_is(o, &LayoutManager_class) || as3_is(o, &ModuleInfoProxy_class) || as3_is(o, &ObjectProxy_class) || as3_is(o, &OnDemandEventDispatcher_class) || as3_is(o, &ResourceManagerImpl_class) || as3_is(o, &SystemManager_class) || as3_is(o, &ToolTip_class) || as3_is(o, &UIComponent_class) || as3_is(o, &UITextField_class)); }
+static inline bool as3_is_IEventDispatcher(const void *o) { return o != NULL && (as3_is(o, &BitmapAsset_class) || as3_is(o, &Effect_class) || as3_is(o, &EventDispatcher_class) || as3_is(o, &GroupBase_class) || as3_is(o, &LayoutManager_class) || as3_is(o, &ModuleInfoProxy_class) || as3_is(o, &ObjectProxy_class) || as3_is(o, &OnDemandEventDispatcher_class) || as3_is(o, &ResourceManagerImpl_class) || as3_is(o, &SystemManager_class) || as3_is(o, &ToolTip_class) || as3_is(o, &UIComponent_class) || as3_is(o, &UITextField_class) || as3_is(o, &spark_primitives_supportClasses_GraphicElement_class)); }
 static inline IEventDispatcher *as3_as_IEventDispatcher(const void *o) { return as3_is_IEventDispatcher(o) ? (IEventDispatcher *)o : NULL; }
 /* interface IFlexAsset: BitmapAsset, ByteArrayAsset, FontAsset, SoundAsset */
 extern const As3Class IFlexAsset_class;
@@ -32991,33 +36018,41 @@ static inline IFocusManagerContainer *as3_as_IFocusManagerContainer(const void *
 extern const As3Class IFontContextComponent_class;
 static inline bool as3_is_IFontContextComponent(const void *o) { return o != NULL && (as3_is(o, &ToolTip_class)); }
 static inline IFontContextComponent *as3_as_IFontContextComponent(const void *o) { return as3_is_IFontContextComponent(o) ? (IFontContextComponent *)o : NULL; }
-/* interface IGraphicElement: GraphicElement */
+/* interface IGraphicElement: spark_primitives_supportClasses_GraphicElement */
 extern const As3Class IGraphicElement_class;
-static inline bool as3_is_IGraphicElement(const void *o) { return o != NULL && (as3_is(o, &GraphicElement_class)); }
+static inline bool as3_is_IGraphicElement(const void *o) { return o != NULL && (as3_is(o, &spark_primitives_supportClasses_GraphicElement_class)); }
 static inline IGraphicElement *as3_as_IGraphicElement(const void *o) { return as3_is_IGraphicElement(o) ? (IGraphicElement *)o : NULL; }
-/* interface IGraphicsData: GraphicsBitmapFill, GraphicsEndFill, GraphicsPath, GraphicsSolidFill, GraphicsStroke, GraphicsTrianglePath */
+/* interface IGraphicsData: GraphicsBitmapFill, GraphicsEndFill, GraphicsGradientFill, GraphicsPath, GraphicsSolidFill, GraphicsStroke, GraphicsTrianglePath */
 extern const As3Class IGraphicsData_class;
-static inline bool as3_is_IGraphicsData(const void *o) { return o != NULL && (as3_is(o, &GraphicsBitmapFill_class) || as3_is(o, &GraphicsEndFill_class) || as3_is(o, &GraphicsPath_class) || as3_is(o, &GraphicsSolidFill_class) || as3_is(o, &GraphicsStroke_class) || as3_is(o, &GraphicsTrianglePath_class)); }
+static inline bool as3_is_IGraphicsData(const void *o) { return o != NULL && (as3_is(o, &GraphicsBitmapFill_class) || as3_is(o, &GraphicsEndFill_class) || as3_is(o, &GraphicsGradientFill_class) || as3_is(o, &GraphicsPath_class) || as3_is(o, &GraphicsSolidFill_class) || as3_is(o, &GraphicsStroke_class) || as3_is(o, &GraphicsTrianglePath_class)); }
 static inline IGraphicsData *as3_as_IGraphicsData(const void *o) { return as3_is_IGraphicsData(o) ? (IGraphicsData *)o : NULL; }
-/* interface IGraphicsFill: GraphicsBitmapFill, GraphicsEndFill, GraphicsSolidFill */
+/* interface IGraphicsFill: GraphicsBitmapFill, GraphicsEndFill, GraphicsGradientFill, GraphicsSolidFill */
 extern const As3Class IGraphicsFill_class;
-static inline bool as3_is_IGraphicsFill(const void *o) { return o != NULL && (as3_is(o, &GraphicsBitmapFill_class) || as3_is(o, &GraphicsEndFill_class) || as3_is(o, &GraphicsSolidFill_class)); }
+static inline bool as3_is_IGraphicsFill(const void *o) { return o != NULL && (as3_is(o, &GraphicsBitmapFill_class) || as3_is(o, &GraphicsEndFill_class) || as3_is(o, &GraphicsGradientFill_class) || as3_is(o, &GraphicsSolidFill_class)); }
 static inline IGraphicsFill *as3_as_IGraphicsFill(const void *o) { return as3_is_IGraphicsFill(o) ? (IGraphicsFill *)o : NULL; }
+/* interface IGraphicsPath: GraphicsPath, GraphicsTrianglePath */
+extern const As3Class IGraphicsPath_class;
+static inline bool as3_is_IGraphicsPath(const void *o) { return o != NULL && (as3_is(o, &GraphicsPath_class) || as3_is(o, &GraphicsTrianglePath_class)); }
+static inline IGraphicsPath *as3_as_IGraphicsPath(const void *o) { return as3_is_IGraphicsPath(o) ? (IGraphicsPath *)o : NULL; }
+/* interface IGraphicsStroke: GraphicsStroke */
+extern const As3Class IGraphicsStroke_class;
+static inline bool as3_is_IGraphicsStroke(const void *o) { return o != NULL && (as3_is(o, &GraphicsStroke_class)); }
+static inline IGraphicsStroke *as3_as_IGraphicsStroke(const void *o) { return as3_is_IGraphicsStroke(o) ? (IGraphicsStroke *)o : NULL; }
 /* interface IIMESupport: UITextField */
 extern const As3Class IIMESupport_class;
 static inline bool as3_is_IIMESupport(const void *o) { return o != NULL && (as3_is(o, &UITextField_class)); }
 static inline IIMESupport *as3_as_IIMESupport(const void *o) { return as3_is_IIMESupport(o) ? (IIMESupport *)o : NULL; }
-/* interface IInvalidating: GraphicElement, UIComponent, UITextField */
+/* interface IInvalidating: UIComponent, UITextField, spark_primitives_supportClasses_GraphicElement */
 extern const As3Class IInvalidating_class;
-static inline bool as3_is_IInvalidating(const void *o) { return o != NULL && (as3_is(o, &GraphicElement_class) || as3_is(o, &UIComponent_class) || as3_is(o, &UITextField_class)); }
+static inline bool as3_is_IInvalidating(const void *o) { return o != NULL && (as3_is(o, &UIComponent_class) || as3_is(o, &UITextField_class) || as3_is(o, &spark_primitives_supportClasses_GraphicElement_class)); }
 static inline IInvalidating *as3_as_IInvalidating(const void *o) { return as3_is_IInvalidating(o) ? (IInvalidating *)o : NULL; }
-/* interface ILayoutDirectionElement: BitmapAsset, GraphicElement, GroupBase, UIComponent */
+/* interface ILayoutDirectionElement: BitmapAsset, GroupBase, UIComponent, spark_primitives_supportClasses_GraphicElement */
 extern const As3Class ILayoutDirectionElement_class;
-static inline bool as3_is_ILayoutDirectionElement(const void *o) { return o != NULL && (as3_is(o, &BitmapAsset_class) || as3_is(o, &GraphicElement_class) || as3_is(o, &GroupBase_class) || as3_is(o, &UIComponent_class)); }
+static inline bool as3_is_ILayoutDirectionElement(const void *o) { return o != NULL && (as3_is(o, &BitmapAsset_class) || as3_is(o, &GroupBase_class) || as3_is(o, &UIComponent_class) || as3_is(o, &spark_primitives_supportClasses_GraphicElement_class)); }
 static inline ILayoutDirectionElement *as3_as_ILayoutDirectionElement(const void *o) { return as3_is_ILayoutDirectionElement(o) ? (ILayoutDirectionElement *)o : NULL; }
-/* interface ILayoutElement: GraphicElement, GroupBase, UIComponent */
+/* interface ILayoutElement: GroupBase, UIComponent, spark_primitives_supportClasses_GraphicElement */
 extern const As3Class ILayoutElement_class;
-static inline bool as3_is_ILayoutElement(const void *o) { return o != NULL && (as3_is(o, &GraphicElement_class) || as3_is(o, &GroupBase_class) || as3_is(o, &UIComponent_class)); }
+static inline bool as3_is_ILayoutElement(const void *o) { return o != NULL && (as3_is(o, &GroupBase_class) || as3_is(o, &UIComponent_class) || as3_is(o, &spark_primitives_supportClasses_GraphicElement_class)); }
 static inline ILayoutElement *as3_as_ILayoutElement(const void *o) { return as3_is_ILayoutElement(o) ? (ILayoutElement *)o : NULL; }
 /* interface ILayoutManager: LayoutManager */
 extern const As3Class ILayoutManager_class;
@@ -33031,9 +36066,9 @@ static inline ILayoutManagerClient *as3_as_ILayoutManagerClient(const void *o) {
 extern const As3Class IList_class;
 static inline bool as3_is_IList(const void *o) { return o != NULL && (false); }
 static inline IList *as3_as_IList(const void *o) { return as3_is_IList(o) ? (IList *)o : NULL; }
-/* interface IMXMLObject: DesignLayer, GraphicElement */
+/* interface IMXMLObject: DesignLayer, spark_primitives_supportClasses_GraphicElement */
 extern const As3Class IMXMLObject_class;
-static inline bool as3_is_IMXMLObject(const void *o) { return o != NULL && (as3_is(o, &DesignLayer_class) || as3_is(o, &GraphicElement_class)); }
+static inline bool as3_is_IMXMLObject(const void *o) { return o != NULL && (as3_is(o, &DesignLayer_class) || as3_is(o, &spark_primitives_supportClasses_GraphicElement_class)); }
 static inline IMXMLObject *as3_as_IMXMLObject(const void *o) { return as3_is_IMXMLObject(o) ? (IMXMLObject *)o : NULL; }
 /* interface IModule: no class implements it */
 extern const As3Class IModule_class;
@@ -33175,9 +36210,9 @@ static inline IValidatorListener *as3_as_IValidatorListener(const void *o) { ret
 extern const As3Class IViewport_class;
 static inline bool as3_is_IViewport(const void *o) { return o != NULL && (as3_is(o, &GroupBase_class)); }
 static inline IViewport *as3_as_IViewport(const void *o) { return as3_is_IViewport(o) ? (IViewport *)o : NULL; }
-/* interface IVisualElement: GraphicElement, GroupBase, UIComponent */
+/* interface IVisualElement: GroupBase, UIComponent, spark_primitives_supportClasses_GraphicElement */
 extern const As3Class IVisualElement_class;
-static inline bool as3_is_IVisualElement(const void *o) { return o != NULL && (as3_is(o, &GraphicElement_class) || as3_is(o, &GroupBase_class) || as3_is(o, &UIComponent_class)); }
+static inline bool as3_is_IVisualElement(const void *o) { return o != NULL && (as3_is(o, &GroupBase_class) || as3_is(o, &UIComponent_class) || as3_is(o, &spark_primitives_supportClasses_GraphicElement_class)); }
 static inline IVisualElement *as3_as_IVisualElement(const void *o) { return as3_is_IVisualElement(o) ? (IVisualElement *)o : NULL; }
 /* interface IVisualElementContainer: Group */
 extern const As3Class IVisualElementContainer_class;

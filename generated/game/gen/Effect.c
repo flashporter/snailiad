@@ -58,8 +58,8 @@ static const GameVT Effect_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -128,6 +128,7 @@ const As3Class Effect_class = {
 	.gvt = &Effect_gvt,
 	.gcRefs = Effect_gcRefs,
 	.gcRefCount = 14,
+	.qualified = "mx.effects::Effect",
 };
 
 Effect *Effect_new(Any param1)
@@ -202,11 +203,16 @@ As3List *Effect_stripUnchangedValues(As3List *param1)
 	int32_t _loc2_ = 0;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc3_ = any_obj(NULL);
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, param1)))) {
 		if (!any_eq(dyn_get_site(&_dx1, &Effect_class, List_get(param1, _loc2_), "stripUnchangedValues"), any_bool(false))) {
-			for (_l1 = any_keys(dyn_get_site(&_dx2, &Effect_class, List_get(param1, _loc2_), "start")), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			for (_o1 = dyn_get_site(&_dx2, &Effect_class, List_get(param1, _loc2_), "start"), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+				if (any_key_gone(_o1, _l1, _i1, _d1)) {
+					continue;
+				}
 				_loc3_ = List_get(_l1, _i1);
 				if (any_eq(dyn_index_in(&Effect_class, dyn_get_site(&_dx3, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_), dyn_index_in(&Effect_class, dyn_get_site(&_dx4, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)) || (((as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_dx5, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_)), "number") && as3_streq(any_typeof(dyn_index_in(&Effect_class, dyn_get_site(&_dx6, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)), "number")) && isnan((Number)(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_dx7, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_))))) && isnan((Number)(any_to_num(dyn_index_in(&Effect_class, dyn_get_site(&_dx8, &Effect_class, List_get(param1, _loc2_), "end"), _loc3_)))))) {
 					dyn_delete(dyn_get_site(&_dx9, &Effect_class, List_get(param1, _loc2_), "start"), _loc3_);

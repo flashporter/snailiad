@@ -99,7 +99,7 @@ void EndingMoonSnail_ctor(EndingMoonSnail *self, int32_t param1, int32_t param2,
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SleepyMoonSnail_)), true, true, AS3_UINT(EndingMoonSnail_IMG_WIDTH), AS3_UINT(EndingMoonSnail_IMG_HEIGHT), false);
 	self->width = EndingMoonSnail_IMG_WIDTH;
 	self->height = EndingMoonSnail_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(((Number)param3 * 2)), any_num((((Number)param3 * 2) + 1))), 2.5, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(((Number)param3 * 2), (((Number)param3 * 2) + 1)), 2.5, true);
 	FlxSprite_set_alpha((FlxSprite *)self, 0);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;

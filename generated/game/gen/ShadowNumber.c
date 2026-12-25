@@ -491,13 +491,13 @@ void ShadowNumber_set_value(ShadowNumber *self, Number param1)
 	self->_value = param1;
 	self->_localHashIndex += 113;
 	self->_localHashIndex = AS3_INT(as3_mod(self->_localHashIndex, List_length(AS3_NN(As3List *, ShadowNumber_NOISE))));
-	_t1 = self, AS3_NN(ShadowNumber *, _t1)->_hash = (AS3_INT(self->_value) ^ AS3_INT(any_to_num(List_get(ShadowNumber_NOISE, self->_localHashIndex))));
+	_t1 = self, AS3_NN(ShadowNumber *, _t1)->_hash = (AS3_INT(self->_value) ^ AS3_INT(List_getNum(ShadowNumber_NOISE, self->_localHashIndex)));
 }
 
 Number ShadowNumber_get_value(ShadowNumber *self)
 {
 	AS3_SELF(self);
-	if (((AS3_INT(self->_value) ^ AS3_INT(any_to_num(List_get(ShadowNumber_NOISE, self->_localHashIndex))))) != self->_hash) {
+	if (((AS3_INT(self->_value) ^ AS3_INT(List_getNum(ShadowNumber_NOISE, self->_localHashIndex)))) != self->_hash) {
 		FlxG_cheated = true;
 		if (ShadowNumber_dieOnCheating) {
 			return 0;

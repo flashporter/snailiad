@@ -104,7 +104,7 @@ void Boss2Pupil_ctor(Boss2Pupil *self, int32_t param1, int32_t param2)
 	self->width = Boss2Pupil_IMG_WIDTH;
 	self->height = Boss2Pupil_IMG_HEIGHT;
 	V_FlxObject_set_solid((FlxSprite *)self, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

@@ -9,6 +9,7 @@ const As3Class DescribeTypeCache_class = {
 	"DescribeTypeCache", NULL, (void *(*)(void))DescribeTypeCache_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::DescribeTypeCache",
 };
 
 DescribeTypeCache *DescribeTypeCache_new(void)
@@ -39,7 +40,7 @@ DescribeTypeCacheRecord *DescribeTypeCache_describeType(Any param1)
 	if (any_is_str(param1)) {
 		_loc3_ = (_loc2_ = any_coerce_str(param1));
 	} else {
-		_loc3_ = (_loc2_ = any_className(param1));
+		_loc3_ = (_loc2_ = any_qualifiedClassName(param1));
 	}
 	if (param1.tag == ANY_T_CLASS) {
 		_loc3_ = AS3_CAT(_loc3_, "$");
@@ -50,7 +51,7 @@ DescribeTypeCacheRecord *DescribeTypeCache_describeType(Any param1)
 	if (any_is_str(param1)) {
 		param1 = any_classref(as3_getDefinitionByName(any_to_str(param1)));
 	}
-	_loc4_ = (As3Xml *)DescribeTypeCache_describeType(param1);
+	_loc4_ = as3_describeType(param1);
 	_loc5_ = DescribeTypeCacheRecord_new();
 	AS3_STORE_FIELD(As3Xml *, AS3_NN(DescribeTypeCacheRecord *, _loc5_), AS3_NN(DescribeTypeCacheRecord *, _loc5_)->typeDescription, _loc4_);
 	AS3_STORE_FIELD(const char *, AS3_NN(DescribeTypeCacheRecord *, _loc5_), AS3_NN(DescribeTypeCacheRecord *, _loc5_)->typeName, _loc2_);

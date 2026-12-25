@@ -117,7 +117,7 @@ void EnemyCannonBottom_ctor(EnemyCannonBottom *self, int32_t param1, int32_t par
 	self->originY = param2;
 	_t1 = self, AS3_STORE_FIELD(FlxObject *, AS3_NN(EnemyCannonBottom *, _t1), AS3_NN(EnemyCannonBottom *, _t1)->actualCannon, FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannon_new((int32_t)(uint32_t)(((int64_t)param1 - 16)), (int32_t)(uint32_t)(((int64_t)param2 - 16))), false));
 	V_FlxObject_set_solid((FlxSprite *)self, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

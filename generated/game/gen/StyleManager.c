@@ -10,6 +10,7 @@ const As3Class StyleManager_class = {
 	"StyleManager", NULL, (void *(*)(void))StyleManager_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.styles::StyleManager",
 };
 
 StyleManager *StyleManager_new(void)

@@ -99,7 +99,7 @@ void ExplosionTiny_ctor(ExplosionTiny *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ExplosionTiny_)), true, true, AS3_UINT(ExplosionTiny_IMG_WIDTH), AS3_UINT(ExplosionTiny_IMG_HEIGHT), false);
 	self->width = ExplosionTiny_IMG_WIDTH;
 	self->height = ExplosionTiny_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "boom", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 30, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "boom", LIST_NUMS(0, 1, 2, 3, 4), 30, false);
 }
 
 void ExplosionTiny_boom(ExplosionTiny *self, int32_t param1, int32_t param2)

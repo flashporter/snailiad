@@ -125,7 +125,7 @@ void BubbleGenerator_ctor(BubbleGenerator *self, int32_t param1, int32_t param2)
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->visible = false;
 	self->listPos = AS3_INT(as3_mod(((((Number)param1 * 4) + ((Number)param2 * 20))), List_length(AS3_NN(As3List *, self->TIMEOUTS))));
-	self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
+	self->timeout = (List_getNum(self->TIMEOUTS, self->listPos) * self->BASE_TIMEOUT);
 	self->timeout = as3_mod(self->timeout, as3_mod(param1, 20));
 	_t1 = self, AS3_STORE_FIELD(FlxGroup *, AS3_NN(BubbleGenerator *, _t1), AS3_NN(BubbleGenerator *, _t1)->group, FlxGroup_new());
 	FlxGroup_add((FlxGroup *)PlayState_bubbles, (FlxObject *)self->group, false);
@@ -183,7 +183,7 @@ void BubbleGenerator_update(BubbleGenerator *self)
 		_loc1_ = 0;
 		while (_loc1_ < 8) {
 			_loc2_ = (_t1 = self->minX, (_t1 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * self->widthX)));
-			_t2 = self, AS3_NN(BubbleGenerator *, _t2)->waterY = any_to_num((_t3 = AS3_NN(WorldMap *, PlayState_worldMap)->waterLevelY, _t4 = AS3_INT(((Number)_loc2_ / 16)), List_get(_t3, _t4)));
+			_t2 = self, AS3_NN(BubbleGenerator *, _t2)->waterY = (_t3 = AS3_NN(WorldMap *, PlayState_worldMap)->waterLevelY, _t4 = AS3_INT(((Number)_loc2_ / 16)), List_getNum(_t3, _t4));
 			if (!(as3_truthy(self->waterY)) || (self->waterY < self->minY)) {
 				self->waterY = self->minY;
 			}
@@ -199,10 +199,10 @@ void BubbleGenerator_update(BubbleGenerator *self)
 	if ((self->timeout < 0) && (FlxGroup_countLiving((FlxGroup *)self->group) < self->MAX_BUBBLES)) {
 		++self->listPos;
 		self->listPos = AS3_INT(as3_mod(self->listPos, List_length(AS3_NN(As3List *, self->TIMEOUTS))));
-		self->timeout = (any_to_num(List_get(self->TIMEOUTS, self->listPos)) * self->BASE_TIMEOUT);
+		self->timeout = (List_getNum(self->TIMEOUTS, self->listPos) * self->BASE_TIMEOUT);
 		_loc5_ = (_t6 = self->minX, (_t6 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * self->widthX)));
 		_loc6_ = ((-FlxG_scroll->y) + FlxG_height);
-		_t7 = self, AS3_NN(BubbleGenerator *, _t7)->waterY = any_to_num((_t8 = AS3_NN(WorldMap *, PlayState_worldMap)->waterLevelY, _t9 = AS3_INT(((Number)_loc5_ / 16)), List_get(_t8, _t9)));
+		_t7 = self, AS3_NN(BubbleGenerator *, _t7)->waterY = (_t8 = AS3_NN(WorldMap *, PlayState_worldMap)->waterLevelY, _t9 = AS3_INT(((Number)_loc5_ / 16)), List_getNum(_t8, _t9));
 		if (self->waterY < self->minY) {
 			self->waterY = self->minY;
 		}

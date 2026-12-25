@@ -12,6 +12,7 @@ const As3Class ColorDodgeShader_class = {
 	"ColorDodgeShader", &Shader_class, (void *(*)(void))ColorDodgeShader_new,
 	.gcRefs = ColorDodgeShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::ColorDodgeShader",
 };
 
 ColorDodgeShader *ColorDodgeShader_new(void)

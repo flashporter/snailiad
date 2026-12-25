@@ -112,7 +112,7 @@ void PowerGrass_ctor(PowerGrass *self, int32_t param1, int32_t param2)
 	self->height = PowerGrass_IMG_HEIGHT;
 	self->hp = PowerGrass_MAX_HP;
 	self->nextNom = 0;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->_collidedThisFrame = false;
 	self->active = true;

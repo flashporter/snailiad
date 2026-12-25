@@ -18,6 +18,7 @@ const As3Class FlexVersion_class = {
 	"FlexVersion", NULL, (void *(*)(void))FlexVersion_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::FlexVersion",
 };
 
 FlexVersion *FlexVersion_new(void)

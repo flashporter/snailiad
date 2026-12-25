@@ -103,7 +103,7 @@ void PlayerBullet4_ctor(PlayerBullet4 *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_PlayerBullet4_)), true, true, AS3_UINT(PlayerBullet4_WIDTH), AS3_UINT(PlayerBullet4_HEIGHT), false);
 	self->width = PlayerBullet4_WIDTH;
 	self->height = PlayerBullet4_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 45, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 4, 5), 45, true);
 }
 
 void PlayerBullet4_shoot(PlayerBullet4 *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4)

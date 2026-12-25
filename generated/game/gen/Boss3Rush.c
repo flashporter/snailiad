@@ -181,16 +181,16 @@ void Boss3Rush_ctor(Boss3Rush *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss3Rush_)), true, true, AS3_UINT(Boss3Rush_IMG_WIDTH), AS3_UINT(Boss3Rush_IMG_HEIGHT), false);
 	self->width = Boss3Rush_IMG_WIDTH;
 	self->height = Boss3Rush_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "up0", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "left0", LIST(any_num(1)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "right0", LIST(any_num(2)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "down0", LIST(any_num(3)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "mid0", LIST(any_num(4)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "up1", LIST(any_num(5)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "left1", LIST(any_num(6)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "right1", LIST(any_num(7)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "down1", LIST(any_num(8)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "mid1", LIST(any_num(9)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "up0", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "left0", LIST_NUMS(1), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "right0", LIST_NUMS(2), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "down0", LIST_NUMS(3), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "mid0", LIST_NUMS(4), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "up1", LIST_NUMS(5), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "left1", LIST_NUMS(6), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "right1", LIST_NUMS(7), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "down1", LIST_NUMS(8), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "mid1", LIST_NUMS(9), 0, true);
 	Boss3Rush_playAnim((Boss3Rush *)self, "mid");
 	AS3_NN(Player *, PlayState_player)->x += 20;
 	Player_setFaceDir((Player *)PlayState_player, Player_FACE_FLOOR_RIGHT, false, false);
@@ -243,7 +243,7 @@ Number Boss3Rush_getDecision(Boss3Rush *self)
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
 	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, List_length(AS3_NN(As3List *, Boss3Rush_DECISION_TABLE))));
-	return any_to_num(List_get(Boss3Rush_DECISION_TABLE, self->_decisionTableIndex));
+	return List_getNum(Boss3Rush_DECISION_TABLE, self->_decisionTableIndex);
 	return NAN;
 }
 

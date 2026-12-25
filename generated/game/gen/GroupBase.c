@@ -19,7 +19,6 @@ static As3DynSite _dx15; /* a dynamic access's site */
 
 static const char *GroupBase__IFlexDisplayObject_get_name(void *self);
 static void GroupBase__IFlexDisplayObject_set_name(void *self, const char *v);
-static bool GroupBase__IFlexDisplayObject_get_cacheAsBitmap(void *self);
 static Any GroupBase__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void GroupBase__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *GroupBase__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -29,15 +28,23 @@ static void GroupBase__IFlexDisplayObject_set_accessibilityProperties(void *self
 
 static const GameVT GroupBase_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_get_alpha = (void *)UIComponent_get_alpha,
+	.DisplayObject_set_alpha = (void *)GroupBase_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)UIComponent_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)GroupBase_get_mask,
 	.DisplayObject_set_mask = (void *)GroupBase_set_mask,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)GroupBase_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)GroupBase_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)UIComponent_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)UIComponent_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)UIComponent_get_filters,
+	.DisplayObject_set_filters = (void *)UIComponent_set_filters,
 	.DisplayObject_get_parent = (void *)UIComponent_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -46,20 +53,27 @@ static const GameVT GroupBase_gvt = {
 	.DisplayObject_localToGlobal = (void *)GroupBase_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)GroupBase_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)UIComponent_get_width,
 	.DisplayObject_set_width = (void *)UIComponent_set_width,
 	.DisplayObject_get_height = (void *)UIComponent_get_height,
 	.DisplayObject_set_height = (void *)UIComponent_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)UIComponent_get_transform,
 	.DisplayObject_set_transform = (void *)UIComponent_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)UIComponent_addChild,
@@ -73,9 +87,10 @@ static const GameVT GroupBase_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
 	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
 	.Sprite_stopDrag = (void *)UIComponent_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)GroupBase_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)GroupBase_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
@@ -164,7 +179,7 @@ static const GameVT GroupBase_gvt = {
 	.IFlexDisplayObject_set_width = (void *)UIComponent_set_width,
 	.IFlexDisplayObject_get_height = (void *)UIComponent_get_height,
 	.IFlexDisplayObject_set_height = (void *)UIComponent_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)GroupBase__IFlexDisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
 	.IFlexDisplayObject_set_cacheAsBitmap = (void *)UIComponent_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)GroupBase__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)GroupBase__IFlexDisplayObject_set_opaqueBackground,
@@ -184,7 +199,7 @@ static const GameVT GroupBase_gvt = {
 	.IFlexDisplayObject_getRect = (void *)DisplayObject_getRect,
 	.IFlexDisplayObject_get_loaderInfo = (void *)DisplayObject_get_loaderInfo,
 	.IFlexDisplayObject_hitTestObject = (void *)DisplayObject_hitTestObject,
-	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.IFlexDisplayObject_get_accessibilityProperties = (void *)GroupBase__IFlexDisplayObject_get_accessibilityProperties,
 	.IFlexDisplayObject_set_accessibilityProperties = (void *)GroupBase__IFlexDisplayObject_set_accessibilityProperties,
 	.IFlexDisplayObject_get_measuredHeight = (void *)UIComponent_get_measuredHeight,
@@ -319,13 +334,10 @@ static const GameVT GroupBase_gvt = {
 	.IVisualElement_set_postLayoutTransformOffsets = (void *)UIComponent_set_postLayoutTransformOffsets,
 	.IVisualElement_get_is3D = (void *)UIComponent_get_is3D,
 	.DisplayObject_get_visible = (void *)UIComponent_get_visible,
-	.DisplayObject_get_alpha = (void *)UIComponent_get_alpha,
-	.UIComponent_set_alpha = (void *)GroupBase_set_alpha,
 	.DisplayObject_get_blendMode = (void *)UIComponent_get_blendMode,
 	.UIComponent_set_blendMode = (void *)UIComponent_set_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)UIComponent_get_doubleClickEnabled,
 	.UIComponent_set_enabled = (void *)GroupBase_set_enabled,
-	.DisplayObject_get_filters = (void *)UIComponent_get_filters,
 	.UIComponent_get_focusPane = (void *)GroupBase_get_focusPane,
 	.UIComponent_set_focusPane = (void *)GroupBase_set_focusPane,
 	.UIComponent_get_baselinePosition = (void *)GroupBase_get_baselinePosition,
@@ -407,21 +419,29 @@ static const As3GcRef GroupBase_gcRefs[] = {
 	{(uint16_t)offsetof(GroupBase, _parent), 0},
 	{(uint16_t)offsetof(GroupBase, loadedBy), 0},
 	{(uint16_t)offsetof(GroupBase, blendMode), 0},
-	{(uint16_t)offsetof(GroupBase, filters), 0},
+	{(uint16_t)offsetof(GroupBase, ownFilters), 0},
 	{(uint16_t)offsetof(GroupBase, scrollRect), 0},
 	{(uint16_t)offsetof(GroupBase, opaqueBackground), 1},
 	{(uint16_t)offsetof(GroupBase, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GroupBase, scale9Grid), 0},
 	{(uint16_t)offsetof(GroupBase, _clipBd), 0},
 	{(uint16_t)offsetof(GroupBase, _filterBd), 0},
+	{(uint16_t)offsetof(GroupBase, _filterSrcBd), 0},
+	{(uint16_t)offsetof(GroupBase, _filterLocBd), 0},
 	{(uint16_t)offsetof(GroupBase, _cacheBd), 0},
 	{(uint16_t)offsetof(GroupBase, _ct), 0},
+	{(uint16_t)offsetof(GroupBase, _hitBox), 0},
+	{(uint16_t)offsetof(GroupBase, holder), 0},
 	{(uint16_t)offsetof(GroupBase, focusRect), 1},
 	{(uint16_t)offsetof(GroupBase, contextMenu), 1},
+	{(uint16_t)offsetof(GroupBase, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(GroupBase, _children), 0},
+	{(uint16_t)offsetof(GroupBase, _outline), 0},
+	{(uint16_t)offsetof(GroupBase, _still), 0},
 	{(uint16_t)offsetof(GroupBase, hitArea), 0},
-	{(uint16_t)offsetof(GroupBase, soundTransform), 1},
+	{(uint16_t)offsetof(GroupBase, _soundTransform), 0},
 	{(uint16_t)offsetof(GroupBase, _graphics), 0},
+	{(uint16_t)offsetof(GroupBase, _dropTarget), 0},
 	{(uint16_t)offsetof(GroupBase, deferredSetStyles), 1},
 	{(uint16_t)offsetof(GroupBase, methodQueue), 0},
 	{(uint16_t)offsetof(GroupBase, transitionFromState), 0},
@@ -433,6 +453,7 @@ static const As3GcRef GroupBase_gcRefs[] = {
 	{(uint16_t)offsetof(GroupBase, effectOverlay), 0},
 	{(uint16_t)offsetof(GroupBase, automaticRadioButtonGroups), 1},
 	{(uint16_t)offsetof(GroupBase, _owner), 0},
+	{(uint16_t)offsetof(GroupBase, UIComponent___parent), 0},
 	{(uint16_t)offsetof(GroupBase, _blendMode), 0},
 	{(uint16_t)offsetof(GroupBase, _filters), 0},
 	{(uint16_t)offsetof(GroupBase, _designLayer), 0},
@@ -486,7 +507,8 @@ const As3Class GroupBase_class = {
 	"GroupBase", &UIComponent_class, (void *(*)(void))GroupBase_new,
 	.gvt = &GroupBase_gvt,
 	.gcRefs = GroupBase_gcRefs,
-	.gcRefCount = 82,
+	.gcRefCount = 91,
+	.qualified = "spark.components.supportClasses::GroupBase",
 };
 
 GroupBase *GroupBase_new(void)
@@ -533,7 +555,7 @@ GroupBase *GroupBase_new(void)
 	self->_scaleX = 1;
 	self->_scaleY = 1;
 	self->_visible = true;
-	self->_alpha = 1;
+	self->UIComponent___alpha = 1;
 	AS3_STORE_FIELD(const char *, self, self->_blendMode, "normal");
 	self->_enabled = false;
 	self->_systemManagerDirty = false;
@@ -1137,20 +1159,20 @@ void GroupBase_updateDisplayList(GroupBase *self, Number param1, Number param2)
 	}
 	if (self->luminositySettingsChanged) {
 		self->luminositySettingsChanged = false;
-		if (((self->GroupBase___mask != NULL) && as3_streq(self->_maskType, MaskType_LUMINOSITY)) && ((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters))) > (int64_t)0)) {
-			_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters)));
+		if (((self->GroupBase___mask != NULL) && as3_streq(self->_maskType, MaskType_LUMINOSITY)) && ((int64_t)(List_length(AS3_NN(As3List *, V_DisplayObject_get_filters(self->GroupBase___mask)))) > (int64_t)0)) {
+			_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, V_DisplayObject_get_filters(self->GroupBase___mask))));
 			_loc4_ = 0;
 			while (_loc4_ < _loc5_) {
-				if (as3_is(any_to_inst(List_get(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_)), &ShaderFilter_class) && as3_is((void *)AS3_NN(ShaderFilter *, ((ShaderFilter *)any_cast(List_get(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_), &ShaderFilter_class)))->shader, &LuminosityMaskShader_class)) {
-					_loc3_ = AS3_ITEM_TO(ShaderFilter *, List_get(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_), List_getObj(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_), &ShaderFilter_class);
+				if (as3_is(any_to_inst(List_get(V_DisplayObject_get_filters(self->GroupBase___mask), _loc4_)), &ShaderFilter_class) && as3_is((void *)AS3_NN(ShaderFilter *, ((ShaderFilter *)any_cast(List_get(V_DisplayObject_get_filters(self->GroupBase___mask), _loc4_), &ShaderFilter_class)))->shader, &LuminosityMaskShader_class)) {
+					_loc3_ = AS3_ITEM_TO(ShaderFilter *, List_get(V_DisplayObject_get_filters(self->GroupBase___mask), _loc4_), List_getObj(V_DisplayObject_get_filters(self->GroupBase___mask), _loc4_), &ShaderFilter_class);
 					break;
 				}
 				_loc4_++;
 			}
 			if ((_loc3_ != NULL) && as3_is((void *)AS3_NN(ShaderFilter *, _loc3_)->shader, &LuminosityMaskShader_class)) {
 				_t1 = ((LuminosityMaskShader *)as3_cast((void *)(AS3_NN(ShaderFilter *, _loc3_)->shader), &LuminosityMaskShader_class)), LuminosityMaskShader_set_mode(_t1, (_t2 = GroupBase_calculateLuminositySettings((GroupBase *)self)));
-				List_set(AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, _loc4_, any_obj(_loc3_));
-				AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters);
+				List_set(V_DisplayObject_get_filters(self->GroupBase___mask), _loc4_, any_obj(_loc3_));
+				V_DisplayObject_set_filters(self->GroupBase___mask, V_DisplayObject_get_filters(self->GroupBase___mask));
 			}
 		}
 	}
@@ -1158,19 +1180,19 @@ void GroupBase_updateDisplayList(GroupBase *self, Number param1, Number param2)
 		self->maskTypeChanged = false;
 		if (self->GroupBase___mask != NULL) {
 			if (as3_streq(self->_maskType, MaskType_CLIP)) {
-				AS3_NN(DisplayObject *, self->GroupBase___mask)->cacheAsBitmap = false;
-				AS3_STORE_FIELD(As3List *, self, self->originalMaskFilters, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters);
-				AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, List_new());
+				V_DisplayObject_set_cacheAsBitmap(self->GroupBase___mask, false);
+				AS3_STORE_FIELD(As3List *, self, self->originalMaskFilters, V_DisplayObject_get_filters(self->GroupBase___mask));
+				V_DisplayObject_set_filters(self->GroupBase___mask, List_new());
 			} else if (as3_streq(self->_maskType, MaskType_ALPHA)) {
-				AS3_NN(DisplayObject *, self->GroupBase___mask)->cacheAsBitmap = true;
-				self->cacheAsBitmap = true;
+				V_DisplayObject_set_cacheAsBitmap(self->GroupBase___mask, true);
+				V_DisplayObject_set_cacheAsBitmap((UIComponent *)self, true);
 			} else if (as3_streq(self->_maskType, MaskType_LUMINOSITY)) {
-				AS3_NN(DisplayObject *, self->GroupBase___mask)->cacheAsBitmap = true;
-				self->cacheAsBitmap = true;
+				V_DisplayObject_set_cacheAsBitmap(self->GroupBase___mask, true);
+				V_DisplayObject_set_cacheAsBitmap((UIComponent *)self, true);
 				_loc6_ = LuminosityMaskShader_new();
 				_t3 = _loc6_, LuminosityMaskShader_set_mode(_t3, (_t4 = GroupBase_calculateLuminositySettings((GroupBase *)self)));
 				_loc3_ = ShaderFilter_new((Shader *)_loc6_);
-				AS3_STORE_WB(As3List *, AS3_NN(DisplayObject *, self->GroupBase___mask)->filters, LIST(any_obj(_loc3_)));
+				V_DisplayObject_set_filters(self->GroupBase___mask, LIST(any_obj(_loc3_)));
 			}
 		}
 	}
@@ -1374,8 +1396,8 @@ void GroupBase_set_focusPane(GroupBase *self, Sprite *param1)
 	AS3_SELF(self);
 	if (param1 != NULL) {
 		DisplayLayer_addDisplayObject((DisplayLayer *)(GroupBase_get_overlay(self)), (DisplayObject *)param1, OverlayDepth_FOCUS_PANE);
-		AS3_NN(Sprite *, param1)->x = 0;
-		AS3_NN(Sprite *, param1)->y = 0;
+		as3_shown_num(&AS3_NN(Sprite *, param1)->x, offsetof(Sprite, x), 0);
+		as3_shown_num(&AS3_NN(Sprite *, param1)->y, offsetof(Sprite, y), 0);
 		AS3_STORE_FIELD(Rectangle *, AS3_NN(Sprite *, param1), AS3_NN(Sprite *, param1)->scrollRect, NULL);
 		AS3_STORE_FIELD(Sprite *, self, self->GroupBase___focusPane, param1);
 	} else {
@@ -1528,10 +1550,6 @@ static const char *GroupBase__IFlexDisplayObject_get_name(void *self)
 static void GroupBase__IFlexDisplayObject_set_name(void *self, const char *v)
 {
 	AS3_STORE_WB(const char *, ((DisplayObject *)self)->name, v);
-}
-static bool GroupBase__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
 }
 static Any GroupBase__IFlexDisplayObject_get_opaqueBackground(void *self)
 {

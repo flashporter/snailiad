@@ -39,16 +39,10 @@ static Number SystemManager__IFlexDisplayObject_get_scaleX(void *self);
 static void SystemManager__IFlexDisplayObject_set_scaleX(void *self, Number v);
 static Number SystemManager__IFlexDisplayObject_get_scaleY(void *self);
 static void SystemManager__IFlexDisplayObject_set_scaleY(void *self, Number v);
-static Number SystemManager__IFlexDisplayObject_get_alpha(void *self);
-static void SystemManager__IFlexDisplayObject_set_alpha(void *self, Number v);
-static bool SystemManager__IFlexDisplayObject_get_cacheAsBitmap(void *self);
-static void SystemManager__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Any SystemManager__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void SystemManager__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *SystemManager__IFlexDisplayObject_get_scrollRect(void *self);
 static void SystemManager__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static As3List *SystemManager__IFlexDisplayObject_get_filters(void *self);
-static void SystemManager__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static const char *SystemManager__IFlexDisplayObject_get_blendMode(void *self);
 static void SystemManager__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Rectangle *SystemManager__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -56,10 +50,8 @@ static void SystemManager__IFlexDisplayObject_set_scale9Grid(void *self, Rectang
 static AccessibilityProperties *SystemManager__IFlexDisplayObject_get_accessibilityProperties(void *self);
 static void SystemManager__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v);
 static bool SystemManager__DisplayObject_get_visible(void *self);
-static Number SystemManager__DisplayObject_get_alpha(void *self);
 static const char *SystemManager__DisplayObject_get_blendMode(void *self);
 static bool SystemManager__InteractiveObject_get_doubleClickEnabled(void *self);
-static As3List *SystemManager__DisplayObject_get_filters(void *self);
 static Rectangle *SystemManager__DisplayObject_get_scrollRect(void *self);
 
 const char *SystemManager_VERSION = "4.1.0.16076";
@@ -69,15 +61,23 @@ As3Dict *SystemManager_allSystemManagers;
 
 static const GameVT SystemManager_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)SystemManager_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)SystemManager_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)SystemManager_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)SystemManager_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)SystemManager_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)SystemManager_get_stage,
@@ -86,20 +86,27 @@ static const GameVT SystemManager_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)SystemManager_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)SystemManager_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)SystemManager_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)SystemManager_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)SystemManager_addChild,
@@ -113,9 +120,10 @@ static const GameVT SystemManager_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)DisplayObjectContainer_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)DisplayObjectContainer_swapChildren,
 	.DisplayObjectContainer_contains = (void *)SystemManager_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.Sprite_stopDrag = (void *)Sprite_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)SystemManager_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)SystemManager_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -162,20 +170,20 @@ static const GameVT SystemManager_gvt = {
 	.IFlexDisplayObject_get_mouseY = (void *)SystemManager_get_mouseY,
 	.IFlexDisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
-	.IFlexDisplayObject_get_alpha = (void *)SystemManager__IFlexDisplayObject_get_alpha,
-	.IFlexDisplayObject_set_alpha = (void *)SystemManager__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_get_width = (void *)SystemManager_get_width,
 	.IFlexDisplayObject_set_width = (void *)DisplayObject_set_width,
 	.IFlexDisplayObject_get_height = (void *)SystemManager_get_height,
 	.IFlexDisplayObject_set_height = (void *)DisplayObject_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)SystemManager__IFlexDisplayObject_get_cacheAsBitmap,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)SystemManager__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)SystemManager__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)SystemManager__IFlexDisplayObject_set_opaqueBackground,
 	.IFlexDisplayObject_get_scrollRect = (void *)SystemManager__IFlexDisplayObject_get_scrollRect,
 	.IFlexDisplayObject_set_scrollRect = (void *)SystemManager__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_filters = (void *)SystemManager__IFlexDisplayObject_get_filters,
-	.IFlexDisplayObject_set_filters = (void *)SystemManager__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_blendMode = (void *)SystemManager__IFlexDisplayObject_get_blendMode,
 	.IFlexDisplayObject_set_blendMode = (void *)SystemManager__IFlexDisplayObject_set_blendMode,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
@@ -188,7 +196,7 @@ static const GameVT SystemManager_gvt = {
 	.IFlexDisplayObject_getRect = (void *)DisplayObject_getRect,
 	.IFlexDisplayObject_get_loaderInfo = (void *)DisplayObject_get_loaderInfo,
 	.IFlexDisplayObject_hitTestObject = (void *)DisplayObject_hitTestObject,
-	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.IFlexDisplayObject_get_accessibilityProperties = (void *)SystemManager__IFlexDisplayObject_get_accessibilityProperties,
 	.IFlexDisplayObject_set_accessibilityProperties = (void *)SystemManager__IFlexDisplayObject_set_accessibilityProperties,
 	.IFlexDisplayObject_get_measuredHeight = (void *)SystemManager_get_measuredHeight,
@@ -204,10 +212,8 @@ static const GameVT SystemManager_gvt = {
 	.IFlexModuleFactory_info = (void *)SystemManager_info,
 	.IFlexModuleFactory_registerImplementation = (void *)SystemManager_registerImplementation,
 	.DisplayObject_get_visible = (void *)SystemManager__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)SystemManager__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)SystemManager__DisplayObject_get_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)SystemManager__InteractiveObject_get_doubleClickEnabled,
-	.DisplayObject_get_filters = (void *)SystemManager__DisplayObject_get_filters,
 	.ISystemManager_get_cursorChildren = (void *)SystemManager_get_cursorChildren,
 	.ISystemManager_get_document = (void *)SystemManager_get_document,
 	.ISystemManager_set_document = (void *)SystemManager_set_document,
@@ -245,28 +251,40 @@ static const As3GcRef SystemManager_gcRefs[] = {
 	{(uint16_t)offsetof(SystemManager, _parent), 0},
 	{(uint16_t)offsetof(SystemManager, loadedBy), 0},
 	{(uint16_t)offsetof(SystemManager, blendMode), 0},
-	{(uint16_t)offsetof(SystemManager, filters), 0},
+	{(uint16_t)offsetof(SystemManager, ownFilters), 0},
 	{(uint16_t)offsetof(SystemManager, scrollRect), 0},
 	{(uint16_t)offsetof(SystemManager, opaqueBackground), 1},
 	{(uint16_t)offsetof(SystemManager, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SystemManager, scale9Grid), 0},
 	{(uint16_t)offsetof(SystemManager, _clipBd), 0},
 	{(uint16_t)offsetof(SystemManager, _filterBd), 0},
+	{(uint16_t)offsetof(SystemManager, _filterSrcBd), 0},
+	{(uint16_t)offsetof(SystemManager, _filterLocBd), 0},
 	{(uint16_t)offsetof(SystemManager, _cacheBd), 0},
 	{(uint16_t)offsetof(SystemManager, _ct), 0},
+	{(uint16_t)offsetof(SystemManager, _hitBox), 0},
+	{(uint16_t)offsetof(SystemManager, holder), 0},
 	{(uint16_t)offsetof(SystemManager, focusRect), 1},
 	{(uint16_t)offsetof(SystemManager, contextMenu), 1},
+	{(uint16_t)offsetof(SystemManager, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(SystemManager, _children), 0},
+	{(uint16_t)offsetof(SystemManager, _outline), 0},
+	{(uint16_t)offsetof(SystemManager, _still), 0},
 	{(uint16_t)offsetof(SystemManager, hitArea), 0},
-	{(uint16_t)offsetof(SystemManager, soundTransform), 1},
+	{(uint16_t)offsetof(SystemManager, _soundTransform), 0},
 	{(uint16_t)offsetof(SystemManager, _graphics), 0},
+	{(uint16_t)offsetof(SystemManager, _dropTarget), 0},
 	{(uint16_t)offsetof(SystemManager, _swfShow), 1},
 	{(uint16_t)offsetof(SystemManager, _swfDraw), 1},
 	{(uint16_t)offsetof(SystemManager, _labelNames), 0},
 	{(uint16_t)offsetof(SystemManager, _labelFrames), 0},
+	{(uint16_t)offsetof(SystemManager, _labelNow), 0},
 	{(uint16_t)offsetof(SystemManager, _scripts), 1},
-	{(uint16_t)offsetof(SystemManager, currentScene), 1},
-	{(uint16_t)offsetof(SystemManager, scenes), 0},
+	{(uint16_t)offsetof(SystemManager, _sceneNames), 0},
+	{(uint16_t)offsetof(SystemManager, _swfDrop), 1},
+	{(uint16_t)offsetof(SystemManager, _swfStream), 0},
+	{(uint16_t)offsetof(SystemManager, _scenes), 0},
+	{(uint16_t)offsetof(SystemManager, _sceneFrom), 0},
 	{(uint16_t)offsetof(SystemManager, _topLevelSystemManager), 0},
 	{(uint16_t)offsetof(SystemManager, childManager), 0},
 	{(uint16_t)offsetof(SystemManager, _stage), 0},
@@ -291,7 +309,8 @@ const As3Class SystemManager_class = {
 	"SystemManager", &MovieClip_class, (void *(*)(void))SystemManager_new,
 	.gvt = &SystemManager_gvt,
 	.gcRefs = SystemManager_gcRefs,
-	.gcRefCount = 50,
+	.gcRefCount = 62,
+	.qualified = "mx.managers::SystemManager",
 };
 
 SystemManager *SystemManager_new(void)
@@ -361,16 +380,21 @@ DisplayObject *SystemManager_getSWFRoot(Any volatile param1)
 	const char *volatile className = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	p = ANY_UNDEF;
 	sm = NULL;
 	domain = NULL;
 	cls = NULL;
 	object = param1;
-	className = any_className(object);
-	for (_l1 = any_keys(any_obj(SystemManager_allSystemManagers)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	className = any_qualifiedClassName(object);
+	for (_o1 = any_obj(SystemManager_allSystemManagers), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		p = List_get(_l1, _i1);
 		sm = (void *)as3_as_ISystemManager(any_to_inst(p));
-		domain = AS3_ANY_TO(ApplicationDomain *, AS3_NN(LoaderInfo *, V_ISystemManager_get_loaderInfo(sm))->applicationDomain, &ApplicationDomain_class);
+		domain = AS3_NN(LoaderInfo *, V_ISystemManager_get_loaderInfo(sm))->applicationDomain;
 		{
 			As3Try _try2;
 			bool _try2_pass = false;
@@ -565,8 +589,12 @@ Any SystemManager_get_embeddedFontList(SystemManager *self)
 	Any _loc3_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	AS3_SELF(self);
 	_loc1_ = any_obj(NULL);
 	_loc2_ = NULL;
@@ -574,13 +602,19 @@ Any SystemManager_get_embeddedFontList(SystemManager *self)
 	if (any_is_null(self->_fontList)) {
 		AS3_STORE_WB_ANY(self->_fontList, any_obj(Dict_new()));
 		_loc1_ = dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("fonts"));
-		for (_l1 = any_keys(_loc1_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = _loc1_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc2_ = any_coerce_str(List_get(_l1, _i1));
 			dyn_index_set_in(&SystemManager_class, self->_fontList, any_str(_loc2_), dyn_index_in(&SystemManager_class, _loc1_, any_str(_loc2_)));
 		}
 		if (!self->topLevel && (self->_topLevelSystemManager != NULL)) {
 			_loc3_ = V_ISystemManager_get_embeddedFontList(self->_topLevelSystemManager);
-			for (_l2 = any_keys(_loc3_), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			for (_o2 = _loc3_, _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+				if (any_key_gone(_o2, _l2, _i2, _d2)) {
+					continue;
+				}
 				_loc2_ = any_coerce_str(List_get(_l2, _i2));
 				dyn_index_set_in(&SystemManager_class, self->_fontList, any_str(_loc2_), dyn_index_in(&SystemManager_class, _loc3_, any_str(_loc2_)));
 			}
@@ -628,8 +662,8 @@ void SystemManager_set_focusPane(SystemManager *self, Sprite *param1)
 	AS3_SELF(self);
 	if (param1 != NULL) {
 		V_DisplayObjectContainer_addChild(self, (DisplayObject *)param1);
-		AS3_NN(Sprite *, param1)->x = 0;
-		AS3_NN(Sprite *, param1)->y = 0;
+		as3_shown_num(&AS3_NN(Sprite *, param1)->x, offsetof(Sprite, x), 0);
+		as3_shown_num(&AS3_NN(Sprite *, param1)->y, offsetof(Sprite, y), 0);
 		AS3_STORE_FIELD(Rectangle *, AS3_NN(Sprite *, param1), AS3_NN(Sprite *, param1)->scrollRect, NULL);
 		AS3_STORE_FIELD(Sprite *, self, self->_focusPane, param1);
 	} else {
@@ -1382,7 +1416,7 @@ void SystemManager_initialize(SystemManager *self)
 	}
 	_loc8_ = any_coerce_str(dyn_index_in(&SystemManager_class, AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->parameters, any_str("resourceModuleURLs")));
 	_loc9_ = (as3_str_truthy(_loc8_) ? as3_str_split(AS3_NN(const char *, _loc8_), ",", 0x7fffffff) : NULL);
-	_loc10_ = AS3_ANY_TO(ApplicationDomain *, ((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : any_obj(AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain))), &ApplicationDomain_class);
+	_loc10_ = ((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain));
 	mx_preloaders_Preloader_initialize((mx_preloaders_Preloader *)self->preloader, _loc3_, _loc4_, SystemManager_get_preloaderBackgroundColor(self), SystemManager_get_preloaderBackgroundAlpha(self), SystemManager_get_preloaderBackgroundImage(self), SystemManager_get_preloaderBackgroundSize(self), (self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageWidth : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width), (self->isStageRoot ? AS3_NN(Stage *, V_DisplayObject_get_stage(self))->stageHeight : AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->height), NULL, NULL, _loc5_, _loc9_, _loc10_);
 }
 
@@ -1525,7 +1559,7 @@ Any SystemManager_getDefinitionByName(SystemManager *self, const char *param1)
 	ApplicationDomain *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc3_ = any_obj(NULL);
-	_loc2_ = AS3_ANY_TO(ApplicationDomain *, ((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : any_obj(AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain))), &ApplicationDomain_class);
+	_loc2_ = ((!self->topLevel && as3_is((void *)V_DisplayObject_get_parent(self), &Loader_class)) ? AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)(V_DisplayObject_get_parent(self)), &Loader_class))))->applicationDomain : AS3_AS(any_to_inst(dyn_index_in(&SystemManager_class, SystemManager_info((SystemManager *)self), any_str("currentDomain"))), ApplicationDomain));
 	if (ApplicationDomain_hasDefinition((ApplicationDomain *)_loc2_, param1)) {
 		_loc3_ = ApplicationDomain_getDefinition((ApplicationDomain *)_loc2_, param1);
 	}
@@ -1733,7 +1767,7 @@ void SystemManager_preloader_preloaderDoneHandler(SystemManager *self, Event *pa
 	SUPER(DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, (DisplayObject *)self->mouseCatcher, 0));
 	SystemManager_resizeMouseCatcher((SystemManager *)self);
 	if (!self->topLevel) {
-		AS3_NN(Sprite *, self->mouseCatcher)->visible = false;
+		as3_shown_bool(&AS3_NN(Sprite *, self->mouseCatcher)->visible, offsetof(Sprite, visible), false);
 		V_DisplayObject_set_mask((DisplayObject *)self, (DisplayObject *)self->mouseCatcher);
 	}
 	SystemManager_set_noTopMostIndex(self, (int32_t)(uint32_t)(((int64_t)(+(SystemManager_get_noTopMostIndex(self))) + 1)));
@@ -2330,7 +2364,7 @@ Rectangle *SystemManager_getVisibleApplicationRect(SystemManager *self, Rectangl
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, "getVisibleApplicationRect")) {
 		_loc2_ = Request_new("getVisibleApplicationRect", false, true, any_obj(NULL));
 		if (!(V_EventDispatcher_dispatchEvent(self, (Event *)_loc2_))) {
-			return ((Rectangle *)((void *)any_to_obj(AS3_NN(Request *, _loc2_)->value)));
+			return ((Rectangle *)any_to_Rectangle(AS3_NN(Request *, _loc2_)->value));
 		}
 	}
 	if (!(param1 != NULL)) {
@@ -2467,22 +2501,6 @@ static void SystemManager__IFlexDisplayObject_set_scaleY(void *self, Number v)
 {
 	((DisplayObject *)self)->scaleY = v;
 }
-static Number SystemManager__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
-static void SystemManager__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
-static bool SystemManager__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
-static void SystemManager__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
-}
 static Any SystemManager__IFlexDisplayObject_get_opaqueBackground(void *self)
 {
 	return ((DisplayObject *)self)->opaqueBackground;
@@ -2498,14 +2516,6 @@ static Rectangle *SystemManager__IFlexDisplayObject_get_scrollRect(void *self)
 static void SystemManager__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
-}
-static As3List *SystemManager__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
-}
-static void SystemManager__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
 }
 static const char *SystemManager__IFlexDisplayObject_get_blendMode(void *self)
 {
@@ -2535,10 +2545,6 @@ static bool SystemManager__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number SystemManager__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *SystemManager__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
@@ -2546,10 +2552,6 @@ static const char *SystemManager__DisplayObject_get_blendMode(void *self)
 static bool SystemManager__InteractiveObject_get_doubleClickEnabled(void *self)
 {
 	return ((InteractiveObject *)self)->doubleClickEnabled;
-}
-static As3List *SystemManager__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *SystemManager__DisplayObject_get_scrollRect(void *self)
 {

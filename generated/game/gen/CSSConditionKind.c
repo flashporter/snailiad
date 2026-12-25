@@ -9,6 +9,7 @@ const As3Class CSSConditionKind_class = {
 	"CSSConditionKind", NULL, (void *(*)(void))CSSConditionKind_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.styles::CSSConditionKind",
 };
 
 CSSConditionKind *CSSConditionKind_new(void)

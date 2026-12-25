@@ -111,7 +111,7 @@ void Platform5_ctor(Platform5 *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Platform5_)), true, true, AS3_UINT(Platform5_IMG_WIDTH), AS3_UINT(Platform5_IMG_HEIGHT), false);
 	self->width = Platform5_IMG_WIDTH;
 	self->height = Platform5_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->_posy = self->y;
 	self->_accy = 0;

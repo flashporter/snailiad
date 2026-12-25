@@ -111,7 +111,7 @@ void EnemyBulletRotaryPea_ctor(EnemyBulletRotaryPea *self)
 	self->height = EnemyBulletRotaryPea_HEIGHT;
 	self->_originX = self->x;
 	self->_originY = self->y;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 30, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 30, true);
 }
 
 void EnemyBulletRotaryPea_shootRotary(EnemyBulletRotaryPea *self, int32_t param1, int32_t param2, Number param3, Number param4, Number param5)

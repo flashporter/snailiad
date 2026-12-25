@@ -117,7 +117,7 @@ void Bubble_ctor(Bubble *self, int32_t param1, int32_t param2)
 	self->originY = param2;
 	_t1 = self, AS3_NN(Bubble *, _t1)->speed = (4 + (((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 16));
 	Bubble_updatePosition((Bubble *)self);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 8)))), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(AS3_INT((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(NAN)) * 8))), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
 }

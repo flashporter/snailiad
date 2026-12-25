@@ -129,7 +129,7 @@ void Boss2Eye_ctor(Boss2Eye *self, int32_t param1, int32_t param2, bool param3)
 	self->height = Boss2Eye_IMG_HEIGHT;
 	self->_isLeft = param3;
 	self->_addedChildren = false;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->isOpen = true;
 	self->_clusterTimeout = Boss2Eye_CLUSTER_TIMEOUT;

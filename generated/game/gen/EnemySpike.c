@@ -107,7 +107,7 @@ void EnemySpike_ctor(EnemySpike *self, int32_t param1, int32_t param2)
 	self->height = EnemySpike_IMG_HEIGHT;
 	param1 -= EnemySpike_IMG_OFS_X;
 	param2 -= EnemySpike_IMG_OFS_Y;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(0), any_num(2)), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 0, 2), 6, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

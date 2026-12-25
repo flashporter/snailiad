@@ -3,6 +3,7 @@
 
 const As3Class ExclusionShader_ShaderClass_class = {
 	"ExclusionShader_ShaderClass", &ByteArrayAsset_class, (void *(*)(void))ExclusionShader_ShaderClass_new,
+	.qualified = "mx.graphics.shaderClasses::ExclusionShader_ShaderClass",
 };
 
 ExclusionShader_ShaderClass *ExclusionShader_ShaderClass_new(void)

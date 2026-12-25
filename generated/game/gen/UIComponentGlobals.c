@@ -13,6 +13,7 @@ const As3Class UIComponentGlobals_class = {
 	"UIComponentGlobals", NULL, (void *(*)(void))UIComponentGlobals_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::UIComponentGlobals",
 };
 
 UIComponentGlobals *UIComponentGlobals_new(void)

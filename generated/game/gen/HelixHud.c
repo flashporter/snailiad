@@ -100,7 +100,7 @@ void HelixHud_ctor(HelixHud *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ItemHelixFragment_)), true, true, AS3_UINT(HelixHud_IMG_WIDTH), AS3_UINT(HelixHud_IMG_HEIGHT), false);
 	self->width = HelixHud_IMG_WIDTH;
 	self->height = HelixHud_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 24, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7), 24, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

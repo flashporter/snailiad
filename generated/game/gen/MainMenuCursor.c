@@ -103,7 +103,7 @@ void MainMenuCursor_ctor(MainMenuCursor *self)
 	self->height = MainMenuCursor_IMG_HEIGHT;
 	AS3_NN(FlxPoint *, self->offset)->x = MainMenuCursor_IMG_OFS_X;
 	AS3_NN(FlxPoint *, self->offset)->y = MainMenuCursor_IMG_OFS_Y;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 3, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 }

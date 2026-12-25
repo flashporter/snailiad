@@ -12,6 +12,7 @@ const As3Class HueShader_class = {
 	"HueShader", &Shader_class, (void *(*)(void))HueShader_new,
 	.gcRefs = HueShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::HueShader",
 };
 
 HueShader *HueShader_new(void)

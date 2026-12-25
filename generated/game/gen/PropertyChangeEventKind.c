@@ -9,6 +9,7 @@ const As3Class PropertyChangeEventKind_class = {
 	"PropertyChangeEventKind", NULL, (void *(*)(void))PropertyChangeEventKind_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.events::PropertyChangeEventKind",
 };
 
 PropertyChangeEventKind *PropertyChangeEventKind_new(void)

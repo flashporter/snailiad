@@ -103,7 +103,7 @@ void EnemyBulletLaser_ctor(EnemyBulletLaser *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBulletLaser_)), true, true, AS3_UINT(EnemyBulletLaser_WIDTH), AS3_UINT(EnemyBulletLaser_HEIGHT), false);
 	self->width = EnemyBulletLaser_WIDTH;
 	self->height = EnemyBulletLaser_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 30, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 30, true);
 }
 
 void EnemyBulletLaser_shoot(EnemyBulletLaser *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4, Number param5)

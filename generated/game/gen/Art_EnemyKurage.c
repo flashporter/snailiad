@@ -5,16 +5,10 @@ static const char *Art_EnemyKurage__IFlexDisplayObject_get_name(void *self);
 static void Art_EnemyKurage__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool Art_EnemyKurage__IFlexDisplayObject_get_visible(void *self);
 static void Art_EnemyKurage__IFlexDisplayObject_set_visible(void *self, bool v);
-static Number Art_EnemyKurage__IFlexDisplayObject_get_alpha(void *self);
-static void Art_EnemyKurage__IFlexDisplayObject_set_alpha(void *self, Number v);
-static bool Art_EnemyKurage__IFlexDisplayObject_get_cacheAsBitmap(void *self);
-static void Art_EnemyKurage__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Any Art_EnemyKurage__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void Art_EnemyKurage__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *Art_EnemyKurage__IFlexDisplayObject_get_scrollRect(void *self);
 static void Art_EnemyKurage__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static As3List *Art_EnemyKurage__IFlexDisplayObject_get_filters(void *self);
-static void Art_EnemyKurage__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static const char *Art_EnemyKurage__IFlexDisplayObject_get_blendMode(void *self);
 static void Art_EnemyKurage__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Rectangle *Art_EnemyKurage__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -22,22 +16,28 @@ static void Art_EnemyKurage__IFlexDisplayObject_set_scale9Grid(void *self, Recta
 static AccessibilityProperties *Art_EnemyKurage__IFlexDisplayObject_get_accessibilityProperties(void *self);
 static void Art_EnemyKurage__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v);
 static bool Art_EnemyKurage__DisplayObject_get_visible(void *self);
-static Number Art_EnemyKurage__DisplayObject_get_alpha(void *self);
 static const char *Art_EnemyKurage__DisplayObject_get_blendMode(void *self);
-static As3List *Art_EnemyKurage__DisplayObject_get_filters(void *self);
 static Rectangle *Art_EnemyKurage__DisplayObject_get_scrollRect(void *self);
 
 static const GameVT Art_EnemyKurage_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -46,6 +46,7 @@ static const GameVT Art_EnemyKurage_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
@@ -53,15 +54,21 @@ static const GameVT Art_EnemyKurage_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -97,20 +104,20 @@ static const GameVT Art_EnemyKurage_gvt = {
 	.IFlexDisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
 	.IFlexDisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.IFlexDisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
-	.IFlexDisplayObject_get_alpha = (void *)Art_EnemyKurage__IFlexDisplayObject_get_alpha,
-	.IFlexDisplayObject_set_alpha = (void *)Art_EnemyKurage__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.IFlexDisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.IFlexDisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.IFlexDisplayObject_set_height = (void *)BitmapAsset_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)Art_EnemyKurage__IFlexDisplayObject_get_cacheAsBitmap,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)Art_EnemyKurage__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)Art_EnemyKurage__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)Art_EnemyKurage__IFlexDisplayObject_set_opaqueBackground,
 	.IFlexDisplayObject_get_scrollRect = (void *)Art_EnemyKurage__IFlexDisplayObject_get_scrollRect,
 	.IFlexDisplayObject_set_scrollRect = (void *)Art_EnemyKurage__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_filters = (void *)Art_EnemyKurage__IFlexDisplayObject_get_filters,
-	.IFlexDisplayObject_set_filters = (void *)Art_EnemyKurage__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_blendMode = (void *)Art_EnemyKurage__IFlexDisplayObject_get_blendMode,
 	.IFlexDisplayObject_set_blendMode = (void *)Art_EnemyKurage__IFlexDisplayObject_set_blendMode,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
@@ -134,9 +141,7 @@ static const GameVT Art_EnemyKurage_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 	.DisplayObject_get_visible = (void *)Art_EnemyKurage__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)Art_EnemyKurage__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)Art_EnemyKurage__DisplayObject_get_blendMode,
-	.DisplayObject_get_filters = (void *)Art_EnemyKurage__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)Art_EnemyKurage__DisplayObject_get_scrollRect,
 };
 static const As3GcRef Art_EnemyKurage_gcRefs[] = {
@@ -148,16 +153,20 @@ static const As3GcRef Art_EnemyKurage_gcRefs[] = {
 	{(uint16_t)offsetof(Art_EnemyKurage, _parent), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, loadedBy), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, blendMode), 0},
-	{(uint16_t)offsetof(Art_EnemyKurage, filters), 0},
+	{(uint16_t)offsetof(Art_EnemyKurage, ownFilters), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, scrollRect), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, opaqueBackground), 1},
 	{(uint16_t)offsetof(Art_EnemyKurage, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Art_EnemyKurage, scale9Grid), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, _clipBd), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, _filterBd), 0},
+	{(uint16_t)offsetof(Art_EnemyKurage, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Art_EnemyKurage, _filterLocBd), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, _cacheBd), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, _ct), 0},
-	{(uint16_t)offsetof(Art_EnemyKurage, bitmapData), 0},
+	{(uint16_t)offsetof(Art_EnemyKurage, _hitBox), 0},
+	{(uint16_t)offsetof(Art_EnemyKurage, holder), 0},
+	{(uint16_t)offsetof(Art_EnemyKurage, _bitmapData), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, pixelSnapping), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, layoutFeaturesClass), 0},
 	{(uint16_t)offsetof(Art_EnemyKurage, layoutFeatures), 0},
@@ -167,7 +176,7 @@ const As3Class Art_EnemyKurage_class = {
 	"Art_EnemyKurage", &BitmapAsset_class, (void *(*)(void))Art_EnemyKurage_new,
 	.gvt = &Art_EnemyKurage_gvt,
 	.gcRefs = Art_EnemyKurage_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 26,
 };
 
 Art_EnemyKurage *Art_EnemyKurage_new(void)
@@ -188,7 +197,7 @@ Art_EnemyKurage *Art_EnemyKurage_new(void)
 void Art_EnemyKurage_ctor(Art_EnemyKurage *self)
 {
 	SUPER(BitmapAsset_ctor((BitmapAsset *)self, NULL, "auto", false));
-	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/193_Art_EnemyKurage.png");
+	Bitmap_set_bitmapData((Bitmap *)self, Embed_bitmapData("_assets/193_Art_EnemyKurage.png"));
 }
 
 bool Art_EnemyKurage_inited;
@@ -216,22 +225,6 @@ static void Art_EnemyKurage__IFlexDisplayObject_set_visible(void *self, bool v)
 {
 	((DisplayObject *)self)->visible = v;
 }
-static Number Art_EnemyKurage__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
-static void Art_EnemyKurage__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
-static bool Art_EnemyKurage__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
-static void Art_EnemyKurage__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
-}
 static Any Art_EnemyKurage__IFlexDisplayObject_get_opaqueBackground(void *self)
 {
 	return ((DisplayObject *)self)->opaqueBackground;
@@ -247,14 +240,6 @@ static Rectangle *Art_EnemyKurage__IFlexDisplayObject_get_scrollRect(void *self)
 static void Art_EnemyKurage__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
-}
-static As3List *Art_EnemyKurage__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
-}
-static void Art_EnemyKurage__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
 }
 static const char *Art_EnemyKurage__IFlexDisplayObject_get_blendMode(void *self)
 {
@@ -284,17 +269,9 @@ static bool Art_EnemyKurage__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number Art_EnemyKurage__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *Art_EnemyKurage__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
-}
-static As3List *Art_EnemyKurage__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *Art_EnemyKurage__DisplayObject_get_scrollRect(void *self)
 {

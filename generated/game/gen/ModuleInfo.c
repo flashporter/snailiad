@@ -5,8 +5,8 @@ static const GameVT ModuleInfo_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -27,6 +27,7 @@ const As3Class ModuleInfo_class = {
 	.gvt = &ModuleInfo_gvt,
 	.gcRefs = ModuleInfo_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "mx.modules::ModuleInfo",
 };
 
 ModuleInfo *ModuleInfo_new(const char *param1)
@@ -128,11 +129,11 @@ void ModuleInfo_load(ModuleInfo *self, ApplicationDomain *param1, SecurityDomain
 		return;
 	}
 	_loc5_ = URLRequest_new(self->_url);
-	_loc6_ = LoaderContext_new(false, NULL, any_obj(NULL));
+	_loc6_ = LoaderContext_new(false, NULL, NULL);
 	_t1 = _loc6_, AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _t1), AS3_NN(LoaderContext *, _t1)->applicationDomain, ((param1 != NULL) ? param1 : ApplicationDomain_new(ApplicationDomain_get_currentDomain())));
-	AS3_STORE_WB_ANY(AS3_NN(LoaderContext *, _loc6_)->securityDomain, any_obj(param2));
-	if ((param2 == NULL) && as3_streq(Security_sandboxType, Security_REMOTE)) {
-		AS3_STORE_WB_ANY(AS3_NN(LoaderContext *, _loc6_)->securityDomain, any_obj(SecurityDomain_get_currentDomain()));
+	AS3_STORE_FIELD(SecurityDomain *, AS3_NN(LoaderContext *, _loc6_), AS3_NN(LoaderContext *, _loc6_)->securityDomain, param2);
+	if ((param2 == NULL) && as3_streq(Security_get_sandboxType(), Security_REMOTE)) {
+		AS3_STORE_FIELD(SecurityDomain *, AS3_NN(LoaderContext *, _loc6_), AS3_NN(LoaderContext *, _loc6_)->securityDomain, SecurityDomain_get_currentDomain());
 	}
 	_t2 = self, AS3_STORE_FIELD(Loader *, AS3_NN(ModuleInfo *, _t2), AS3_NN(ModuleInfo *, _t2)->loader, Loader_new());
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->loader), Event_INIT, any_fn(self, (void *)ModuleInfo_initHandler), false, 0, false);
@@ -149,7 +150,7 @@ void ModuleInfo_loadBytes(ModuleInfo *self, ApplicationDomain *param1, As3Bytes 
 	LoaderContext *_t1;
 	ModuleInfo *_t2;
 	AS3_SELF(self);
-	_loc3_ = LoaderContext_new(false, NULL, any_obj(NULL));
+	_loc3_ = LoaderContext_new(false, NULL, NULL);
 	_t1 = _loc3_, AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _t1), AS3_NN(LoaderContext *, _t1)->applicationDomain, ((param1 != NULL) ? param1 : ApplicationDomain_new(ApplicationDomain_get_currentDomain())));
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(_loc3_), any_str("allowLoadBytesCodeExecution"))) {
 		dyn_index_set_in(&ModuleInfo_class, any_obj(_loc3_), any_str("allowLoadBytesCodeExecution"), any_bool(true));
@@ -169,6 +170,8 @@ void ModuleInfo_resurrect(ModuleInfo *self)
 	Any _loc3_ = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc1_ = any_obj(NULL);
 	if (!self->_ready) {
@@ -177,7 +180,10 @@ void ModuleInfo_resurrect(ModuleInfo *self)
 	if (!(self->factoryInfo != NULL) && (self->limbo != NULL)) {
 		_loc2_ = 0;
 		_loc3_ = any_obj(self->limbo);
-		for (_l1 = any_keys(_loc3_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = _loc3_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc1_ = List_get(_l1, _i1);
 			AS3_STORE_FIELD(FactoryInfo *, self, self->factoryInfo, AS3_AS(any_to_inst(_loc1_), FactoryInfo));
 		}
@@ -374,7 +380,7 @@ void ModuleInfo_initHandler(ModuleInfo *self, Event *volatile param1)
 		bool _try3_pass = false;
 		as3_try_enter(&_try3);
 		if (setjmp(_try3.jb) == 0) {
-			AS3_STORE_WB(ApplicationDomain *, AS3_NN(FactoryInfo *, self->factoryInfo)->applicationDomain, AS3_ANY_TO(ApplicationDomain *, AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(self->loader))->applicationDomain, &ApplicationDomain_class));
+			AS3_STORE_WB(ApplicationDomain *, AS3_NN(FactoryInfo *, self->factoryInfo)->applicationDomain, AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(self->loader))->applicationDomain);
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try3.error), &Error_class)) {

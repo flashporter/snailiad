@@ -17,6 +17,7 @@ const As3Class FlxU_class = {
 	"FlxU", NULL, (void *(*)(void))FlxU_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel::FlxU",
 };
 
 FlxU *FlxU_new(void)
@@ -283,7 +284,7 @@ As3List *FlxU_getRGBA(uint32_t param1, As3List *param2)
 	List_set(param2, 0, any_num((AS3_SAR((int32_t)(param1), 16) & 0xFF)));
 	List_set(param2, 1, any_num((AS3_SAR((int32_t)(param1), 8) & 0xFF)));
 	List_set(param2, 2, any_num(((int32_t)(param1) & 0xFF)));
-	_t1 = param2, _t2 = ((Number)(AS3_SAR((int32_t)(param1), 24) & 0xFF) / 255), List_set(_t1, 3, any_num(_t2));
+	_t1 = param2, _t2 = ((Number)(AS3_SAR((int32_t)(param1), 24) & 0xFF) / 255), List_setNum(_t1, 3, _t2);
 	return param2;
 	return NULL;
 }
@@ -310,7 +311,7 @@ As3List *FlxU_getHSB(uint32_t param1, As3List *param2)
 	_loc6_ = ((_loc3_ > _loc4_) ? _loc4_ : _loc3_);
 	_loc8_ = ((_loc6_ > _loc5_) ? _loc5_ : _loc6_);
 	_loc9_ = (_loc7_ - _loc8_);
-	List_set(param2, 2, any_num(_loc7_));
+	List_setNum(param2, 2, _loc7_);
 	List_set(param2, 1, any_num(0));
 	List_set(param2, 0, any_num(0));
 	if (_loc7_ != 0) {
@@ -324,12 +325,12 @@ As3List *FlxU_getHSB(uint32_t param1, As3List *param2)
 		} else if (_loc5_ == _loc7_) {
 			List_set(param2, 0, any_num((4 + ((Number)((_loc3_ - _loc4_)) / _loc9_))));
 		}
-		List_set(param2, 0, any_num((any_to_num(List_get(param2, 0)) * 60)));
-		if (any_to_num(List_get(param2, 0)) < 0) {
+		List_set(param2, 0, any_num((List_getNum(param2, 0) * 60)));
+		if (List_getNum(param2, 0) < 0) {
 			List_set(param2, 0, any_add(List_get(param2, 0), any_num(360)));
 		}
 	}
-	_t1 = param2, _t2 = ((Number)(AS3_SAR((int32_t)(param1), 24) & 0xFF) / 255), List_set(_t1, 3, any_num(_t2));
+	_t1 = param2, _t2 = ((Number)(AS3_SAR((int32_t)(param1), 24) & 0xFF) / 255), List_setNum(_t1, 3, _t2);
 	return param2;
 	return NULL;
 }
@@ -337,7 +338,7 @@ As3List *FlxU_getHSB(uint32_t param1, As3List *param2)
 const char *FlxU_getClassName(Any param1, bool param2)
 {
 	const char *_loc3_ = NULL;
-	_loc3_ = any_className(param1);
+	_loc3_ = any_qualifiedClassName(param1);
 	_loc3_ = as3_str_replace(AS3_NN(const char *, _loc3_), any_str("::"), any_str("."));
 	if (param2) {
 		_loc3_ = as3_str_substr(AS3_NN(const char *, _loc3_), (Number)(((int64_t)(as3_str_lastIndexOf(AS3_NN(const char *, _loc3_), ".", 0x7fffffff)) + 1)), 0x7fffffff);

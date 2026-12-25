@@ -5,6 +5,7 @@ const As3Class XMLNotifierSingleton_class = {
 	"XMLNotifierSingleton", NULL, (void *(*)(void))XMLNotifierSingleton_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::XMLNotifierSingleton",
 };
 
 XMLNotifierSingleton *XMLNotifierSingleton_new(void)

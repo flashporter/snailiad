@@ -6,6 +6,7 @@ const char *MoveEvent_MOVE = "move";
 
 static const GameVT MoveEvent_gvt = {
 	.Event_clone = (void *)MoveEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef MoveEvent_gcRefs[] = {
 	{(uint16_t)offsetof(MoveEvent, type), 0},
@@ -17,6 +18,7 @@ const As3Class MoveEvent_class = {
 	.gvt = &MoveEvent_gvt,
 	.gcRefs = MoveEvent_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.events::MoveEvent",
 };
 
 MoveEvent *MoveEvent_new(const char *param1, bool param2, bool param3, Number param4, Number param5)

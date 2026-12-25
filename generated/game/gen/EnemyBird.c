@@ -111,6 +111,12 @@ EnemyBird *EnemyBird_new(int32_t param1, int32_t param2)
 
 void EnemyBird_ctor(EnemyBird *self, int32_t param1, int32_t param2)
 {
+	EnemyBird *_t1;
+	Number _t2;
+	EnemyBird *_t3;
+	Number _t4;
+	EnemyBird *_t5;
+	Number _t6;
 	SUPER(Enemy_ctor((Enemy *)self, param1, param2, EnemyBird_MAX_HP, EnemyBird_DEFENSE, EnemyBird_OFFENSE, false));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBird_)), true, true, AS3_UINT(EnemyBird_IMG_WIDTH), AS3_UINT(EnemyBird_IMG_HEIGHT), false);
 	self->width = EnemyBird_IMG_WIDTH;
@@ -118,14 +124,14 @@ void EnemyBird_ctor(EnemyBird *self, int32_t param1, int32_t param2)
 	param1 -= EnemyBird_IMG_OFS_X;
 	param2 -= EnemyBird_IMG_OFS_Y;
 	self->originY = param2;
-	FlxSprite_addAnimation((FlxSprite *)self, "down", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "up", LIST(any_num(0), any_num(1)), 20, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "down", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "up", LIST_NUMS(0, 1), 20, true);
 	FlxSprite_play((FlxSprite *)self, "up", false);
 	self->theta = (param1 + (param2 * 13.7));
 	AS3_NN(FlxPoint *, self->velocity)->x = 0;
-	self->thetaMult += sin(((param1 * 1.732) - (param2 * 3.2)));
-	self->flySpeed += (sin(((param1 * 2.332) - (param2 * 1.9))) * 10);
-	self->flyAmplitude += (sin(((param1 * 7.3) + param2)) * 5);
+	_t1 = self, AS3_NN(EnemyBird *, _t1)->thetaMult = (_t2 = self->thetaMult, (_t2 + sin(((param1 * 1.732) - (param2 * 3.2)))));
+	_t3 = self, AS3_NN(EnemyBird *, _t3)->flySpeed = (_t4 = self->flySpeed, (_t4 + (sin(((param1 * 2.332) - (param2 * 1.9))) * 10)));
+	_t5 = self, AS3_NN(EnemyBird *, _t5)->flyAmplitude = (_t6 = self->flyAmplitude, (_t6 + (sin(((param1 * 7.3) + param2)) * 5)));
 }
 
 bool EnemyBird_collideTerrain(EnemyBird *self)

@@ -266,15 +266,15 @@ void Boss4Rush_ctor(Boss4Rush *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4Rush_)), true, true, AS3_UINT(Boss4Rush_IMG_WIDTH), AS3_UINT(Boss4Rush_IMG_HEIGHT), false);
 	_loc3_ = 0;
 	while (_loc3_ < 2) {
-		_t4 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t4, LIST(any_num((0 + ((Number)_loc3_ * 20))), any_num((1 + ((Number)_loc3_ * 20)))), 3, true);
-		_t5 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t5, LIST(any_num((3 + ((Number)_loc3_ * 20)))), 9, false);
-		_t6 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t6, LIST(any_num((4 + ((Number)_loc3_ * 20))), any_num((5 + ((Number)_loc3_ * 20)))), 3, true);
-		_t7 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t7, LIST(any_num((7 + ((Number)_loc3_ * 20)))), 9, false);
-		_t8 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t8, LIST(any_num((8 + ((Number)_loc3_ * 20))), any_num((9 + ((Number)_loc3_ * 20)))), 3, true);
-		_t9 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t9, LIST(any_num((11 + ((Number)_loc3_ * 20)))), 9, false);
-		_t10 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t10, LIST(any_num((12 + ((Number)_loc3_ * 20))), any_num((13 + ((Number)_loc3_ * 20)))), 3, true);
-		_t11 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t11, LIST(any_num((15 + ((Number)_loc3_ * 20)))), 9, false);
-		_t12 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t12, LIST(any_num((16 + ((Number)_loc3_ * 20))), any_num((17 + ((Number)_loc3_ * 20))), any_num((18 + ((Number)_loc3_ * 20))), any_num((19 + ((Number)_loc3_ * 20)))), 30, true);
+		_t4 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_floor_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t4, LIST_NUMS((0 + ((Number)_loc3_ * 20)), (1 + ((Number)_loc3_ * 20))), 3, true);
+		_t5 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_floor_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t5, LIST_NUMS((3 + ((Number)_loc3_ * 20))), 9, false);
+		_t6 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_up_move"), FlxSprite_addAnimation((FlxSprite *)self, _t6, LIST_NUMS((4 + ((Number)_loc3_ * 20)), (5 + ((Number)_loc3_ * 20))), 3, true);
+		_t7 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_up_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t7, LIST_NUMS((7 + ((Number)_loc3_ * 20))), 9, false);
+		_t8 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_down_move"), FlxSprite_addAnimation((FlxSprite *)self, _t8, LIST_NUMS((8 + ((Number)_loc3_ * 20)), (9 + ((Number)_loc3_ * 20))), 3, true);
+		_t9 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_rwall_down_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t9, LIST_NUMS((11 + ((Number)_loc3_ * 20))), 9, false);
+		_t10 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_ceil_right_move"), FlxSprite_addAnimation((FlxSprite *)self, _t10, LIST_NUMS((12 + ((Number)_loc3_ * 20)), (13 + ((Number)_loc3_ * 20))), 3, true);
+		_t11 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_ceil_right_hide"), FlxSprite_addAnimation((FlxSprite *)self, _t11, LIST_NUMS((15 + ((Number)_loc3_ * 20))), 9, false);
+		_t12 = AS3_CAT("snail", as3_num_toString((((int64_t)_loc3_ + 1)), 10), "_death"), FlxSprite_addAnimation((FlxSprite *)self, _t12, LIST_NUMS((16 + ((Number)_loc3_ * 20)), (17 + ((Number)_loc3_ * 20)), (18 + ((Number)_loc3_ * 20)), (19 + ((Number)_loc3_ * 20))), 30, true);
 		_loc3_++;
 	}
 	self->_runSpeed = 410;
@@ -762,7 +762,7 @@ Number Boss4Rush_getDecision(Boss4Rush *self)
 	AS3_SELF(self);
 	++self->_decisionTableIndex;
 	self->_decisionTableIndex = AS3_INT(as3_mod(self->_decisionTableIndex, List_length(AS3_NN(As3List *, Boss4Rush_DECISION_TABLE))));
-	return any_to_num(List_get(Boss4Rush_DECISION_TABLE, self->_decisionTableIndex));
+	return List_getNum(Boss4Rush_DECISION_TABLE, self->_decisionTableIndex);
 	return NAN;
 }
 
@@ -962,11 +962,16 @@ void Boss4Rush_destroy(Boss4Rush *self)
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	AS3_STORE_FIELD(Boss4BulletGroups *, self, self->_bulletGroups, NULL);
 	AS3_STORE_FIELD(As3List *, self, self->_hasWeapon, NULL);
-	for (_l1 = any_keys(any_obj(self->_shadowBall)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->_shadowBall), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&Boss4Rush_class, any_obj(self->_shadowBall), any_str(_loc1_), any_obj(NULL));
 	}
@@ -1448,26 +1453,26 @@ void Boss4Rush_attack(Boss4Rush *self)
 	if (_loc1_ != NULL) {
 		_loc2_ = (-1);
 		if (self->_jumping) {
-			_loc3_ = LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1));
+			_loc3_ = LIST_NUMS(1, 1, 1, 1, 1, 1, 1, 1);
 		} else if (self->_currentWeapon == Boss4Rush_WEAPON_PEA_SHOOTER) {
 			_t2 = self->_gravityDir;
 			_s1 = ((int64_t)_t2 == (int64_t)Boss4Rush_GRAV_LEFT) ? 0 : ((int64_t)_t2 == (int64_t)Boss4Rush_GRAV_RIGHT) ? 1 : ((int64_t)_t2 == (int64_t)Boss4Rush_GRAV_UP) ? 2 : ((int64_t)_t2 == (int64_t)Boss4Rush_GRAV_DOWN) ? 3 : -1;
 			switch (_s1) {
 			case 0:
-				_loc3_ = LIST(any_num(1), any_num(1), any_num(1), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1));
+				_loc3_ = LIST_NUMS(1, 1, 1, 0, 0, 0, 1, 1);
 				break;
 			case 1:
-				_loc3_ = LIST(any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(0));
+				_loc3_ = LIST_NUMS(0, 0, 1, 1, 1, 1, 1, 0);
 				break;
 			case 2:
-				_loc3_ = LIST(any_num(1), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1));
+				_loc3_ = LIST_NUMS(1, 0, 0, 0, 1, 1, 1, 1);
 				break;
 			case 3:
-				_loc3_ = LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(0), any_num(0), any_num(0));
+				_loc3_ = LIST_NUMS(1, 1, 1, 1, 1, 0, 0, 0);
 				;
 			}
 		} else {
-			_loc3_ = LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1));
+			_loc3_ = LIST_NUMS(1, 1, 1, 1, 1, 1, 1, 1);
 		}
 		if ((Boss4Rush_pressedUp((Boss4Rush *)self) && Boss4Rush_pressedLeft((Boss4Rush *)self)) && any_to_bool(List_get(_loc3_, 3))) {
 			_loc2_ = 3;
@@ -1516,13 +1521,13 @@ void Boss4Rush_attack(Boss4Rush *self)
 				;
 			}
 		}
-		_loc4_ = LIST(any_num(0), any_num(40), any_num(90), any_num(140), any_num(180), any_num((-140)), any_num((-90)), any_num((-40)));
-		_loc5_ = AS3_INT(any_to_num(List_get(_loc4_, _loc2_)));
-		_loc6_ = AS3_INT(((Number)(any_to_num(List_get(Boss4Rush_WEAPON_SPEED, self->_currentWeapon))) / self->_turboMultiplier));
+		_loc4_ = LIST_NUMS(0, 40, 90, 140, 180, (-140), (-90), (-40));
+		_loc5_ = AS3_INT(List_getNum(_loc4_, _loc2_));
+		_loc6_ = AS3_INT(((Number)(List_getNum(Boss4Rush_WEAPON_SPEED, self->_currentWeapon)) / self->_turboMultiplier));
 		_loc7_ = AS3_INT((cos(((Number)(_loc5_ * Math_PI) / 180)) * _loc6_));
 		_loc8_ = AS3_INT(((-(sin(((Number)(_loc5_ * Math_PI) / 180)))) * _loc6_));
 		V_EnemyBullet_shoot(_loc1_, AS3_INT((self->x + ((Number)self->width / 2))), AS3_INT((self->y + ((Number)self->height / 2))), _loc7_, _loc8_, 1.6);
-		self->_weaponTimeout = (any_to_num(List_get(Boss4Rush_WEAPON_TIMEOUTS, self->_currentWeapon)) * self->_turboMultiplier);
+		self->_weaponTimeout = (List_getNum(Boss4Rush_WEAPON_TIMEOUTS, self->_currentWeapon) * self->_turboMultiplier);
 	}
 }
 
@@ -1814,7 +1819,7 @@ void Boss4Rush_static_init(void)
 	Boss4Rush_MODE_NAME = LIST(any_str("INTRO"), any_str("ATTACK"), any_str("MOVE"), any_str("TELEPORT"), any_str("STRAFE"));
 	Boss4Rush_DECISION_TABLE = List_ofNums(_table7, 100);
 	Boss4Rush_dirName = LIST(any_str("floor left"), any_str("floor right"), any_str("ceil left"), any_str("ceil right"), any_str("rwall up"), any_str("rwall down"), any_str("lwall up"), any_str("lwall down"));
-	Boss4Rush_WEAPON_TIMEOUTS = LIST(any_num(0.1), any_num(0.3), any_num(0.205));
-	Boss4Rush_WEAPON_SPEED = LIST(any_num(280), any_num(330), any_num(100));
+	Boss4Rush_WEAPON_TIMEOUTS = LIST_NUMS(0.1, 0.3, 0.205);
+	Boss4Rush_WEAPON_SPEED = LIST_NUMS(280, 330, 100);
 }
 

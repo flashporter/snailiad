@@ -7,6 +7,7 @@ const As3Class ModuleManagerGlobals_class = {
 	"ModuleManagerGlobals", NULL, (void *(*)(void))ModuleManagerGlobals_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.modules::ModuleManagerGlobals",
 };
 
 ModuleManagerGlobals *ModuleManagerGlobals_new(void)

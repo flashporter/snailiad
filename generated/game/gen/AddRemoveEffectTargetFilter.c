@@ -17,6 +17,7 @@ const As3Class AddRemoveEffectTargetFilter_class = {
 	.gvt = &AddRemoveEffectTargetFilter_gvt,
 	.gcRefs = AddRemoveEffectTargetFilter_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.effects.effectClasses::AddRemoveEffectTargetFilter",
 };
 
 AddRemoveEffectTargetFilter *AddRemoveEffectTargetFilter_new(void)

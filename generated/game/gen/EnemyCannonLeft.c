@@ -116,7 +116,7 @@ void EnemyCannonLeft_ctor(EnemyCannonLeft *self, int32_t param1, int32_t param2,
 	param2 -= EnemyCannonLeft_IMG_OFS_Y;
 	self->originX = param1;
 	self->originY = param2;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	if (param3) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);

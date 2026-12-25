@@ -10,6 +10,7 @@ const As3Class CursorManagerPriority_class = {
 	"CursorManagerPriority", NULL, (void *(*)(void))CursorManagerPriority_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.managers::CursorManagerPriority",
 };
 
 CursorManagerPriority *CursorManagerPriority_new(void)

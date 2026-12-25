@@ -37,6 +37,7 @@ const As3Class StyleProxy_class = {
 	.gvt = &StyleProxy_gvt,
 	.gcRefs = StyleProxy_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.styles::StyleProxy",
 };
 
 StyleProxy *StyleProxy_new(void *param1, Any param2)

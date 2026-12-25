@@ -12,6 +12,7 @@ const As3Class DragSource_class = {
 	"DragSource", NULL, (void *(*)(void))DragSource_new,
 	.gcRefs = DragSource_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.core::DragSource",
 };
 
 DragSource *DragSource_new(void)

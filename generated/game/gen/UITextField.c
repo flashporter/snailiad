@@ -24,16 +24,10 @@ static Number UITextField__IFlexDisplayObject_get_scaleX(void *self);
 static void UITextField__IFlexDisplayObject_set_scaleX(void *self, Number v);
 static Number UITextField__IFlexDisplayObject_get_scaleY(void *self);
 static void UITextField__IFlexDisplayObject_set_scaleY(void *self, Number v);
-static Number UITextField__IFlexDisplayObject_get_alpha(void *self);
-static void UITextField__IFlexDisplayObject_set_alpha(void *self, Number v);
-static bool UITextField__IFlexDisplayObject_get_cacheAsBitmap(void *self);
-static void UITextField__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Any UITextField__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void UITextField__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *UITextField__IFlexDisplayObject_get_scrollRect(void *self);
 static void UITextField__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static As3List *UITextField__IFlexDisplayObject_get_filters(void *self);
-static void UITextField__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static const char *UITextField__IFlexDisplayObject_get_blendMode(void *self);
 static void UITextField__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Rectangle *UITextField__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -66,24 +60,16 @@ static bool UITextField__IUITextField_get_displayAsPassword(void *self);
 static void UITextField__IUITextField_set_displayAsPassword(void *self, bool v);
 static const char *UITextField__IUITextField_get_restrict(void *self);
 static void UITextField__IUITextField_set_restrict(void *self, const char *v);
-static int32_t UITextField__IUITextField_get_scrollH(void *self);
-static void UITextField__IUITextField_set_scrollH(void *self, int32_t v);
 static bool UITextField__IUITextField_get_selectable(void *self);
 static void UITextField__IUITextField_set_selectable(void *self, bool v);
 static Number UITextField__IUITextField_get_sharpness(void *self);
 static void UITextField__IUITextField_set_sharpness(void *self, Number v);
-static Any UITextField__IUITextField_get_styleSheet(void *self);
-static void UITextField__IUITextField_set_styleSheet(void *self, Any v);
 static Number UITextField__IUITextField_get_thickness(void *self);
 static void UITextField__IUITextField_set_thickness(void *self, Number v);
 static const char *UITextField__IUITextField_get_type(void *self);
 static void UITextField__IUITextField_set_type(void *self, const char *v);
 static void UITextField__IUITextField_set_useRichTextClipboard(void *self, bool v);
 static bool UITextField__IUITextField_get_useRichTextClipboard(void *self);
-static bool UITextField__IUITextField_get_tabEnabled(void *self);
-static void UITextField__IUITextField_set_tabEnabled(void *self, bool v);
-static int32_t UITextField__IUITextField_get_tabIndex(void *self);
-static void UITextField__IUITextField_set_tabIndex(void *self, int32_t v);
 static Any UITextField__IUITextField_get_focusRect(void *self);
 static void UITextField__IUITextField_set_focusRect(void *self, Any v);
 static bool UITextField__IUITextField_get_mouseEnabled(void *self);
@@ -91,10 +77,8 @@ static void UITextField__IUITextField_set_mouseEnabled(void *self, bool v);
 static bool UITextField__IUITextField_get_doubleClickEnabled(void *self);
 static void UITextField__IUITextField_set_doubleClickEnabled(void *self, bool v);
 static bool UITextField__DisplayObject_get_visible(void *self);
-static Number UITextField__DisplayObject_get_alpha(void *self);
 static const char *UITextField__DisplayObject_get_blendMode(void *self);
 static bool UITextField__InteractiveObject_get_doubleClickEnabled(void *self);
-static As3List *UITextField__DisplayObject_get_filters(void *self);
 static Rectangle *UITextField__DisplayObject_get_scrollRect(void *self);
 
 const char *UITextField_truncationIndicatorResource;
@@ -108,14 +92,22 @@ bool UITextField_debuggingBorders = false;
 static const GameVT UITextField_gvt = {
 	.DisplayObject_contentRect = (void *)TextField_contentRect,
 	.DisplayObject_contentBox = (void *)TextField_contentBox,
+	.DisplayObject_solidRect = (void *)DisplayObject_solidRect,
 	.DisplayObject_renderContent = (void *)TextField_renderContent,
+	.DisplayObject_sigOf = (void *)TextField_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)UITextField_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -124,6 +116,7 @@ static const GameVT UITextField_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)TextField_get_width,
 	.DisplayObject_set_width = (void *)UITextField_set_width,
 	.DisplayObject_get_height = (void *)TextField_get_height,
@@ -131,15 +124,22 @@ static const GameVT UITextField_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)TextField_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.InteractiveObject_tabByItself = (void *)TextField_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -201,20 +201,20 @@ static const GameVT UITextField_gvt = {
 	.IFlexDisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
 	.IFlexDisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
-	.IFlexDisplayObject_get_alpha = (void *)UITextField__IFlexDisplayObject_get_alpha,
-	.IFlexDisplayObject_set_alpha = (void *)UITextField__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_get_width = (void *)TextField_get_width,
 	.IFlexDisplayObject_set_width = (void *)UITextField_set_width,
 	.IFlexDisplayObject_get_height = (void *)TextField_get_height,
 	.IFlexDisplayObject_set_height = (void *)TextField_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)UITextField__IFlexDisplayObject_get_cacheAsBitmap,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)UITextField__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)UITextField__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)UITextField__IFlexDisplayObject_set_opaqueBackground,
 	.IFlexDisplayObject_get_scrollRect = (void *)UITextField__IFlexDisplayObject_get_scrollRect,
 	.IFlexDisplayObject_set_scrollRect = (void *)UITextField__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_filters = (void *)UITextField__IFlexDisplayObject_get_filters,
-	.IFlexDisplayObject_set_filters = (void *)UITextField__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_blendMode = (void *)UITextField__IFlexDisplayObject_get_blendMode,
 	.IFlexDisplayObject_set_blendMode = (void *)UITextField__IFlexDisplayObject_set_blendMode,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
@@ -326,8 +326,8 @@ static const GameVT UITextField_gvt = {
 	.IUITextField_set_displayAsPassword = (void *)UITextField__IUITextField_set_displayAsPassword,
 	.IUITextField_get_restrict = (void *)UITextField__IUITextField_get_restrict,
 	.IUITextField_set_restrict = (void *)UITextField__IUITextField_set_restrict,
-	.IUITextField_get_scrollH = (void *)UITextField__IUITextField_get_scrollH,
-	.IUITextField_set_scrollH = (void *)UITextField__IUITextField_set_scrollH,
+	.IUITextField_get_scrollH = (void *)TextField_get_scrollH,
+	.IUITextField_set_scrollH = (void *)TextField_set_scrollH,
 	.IUITextField_get_scrollV = (void *)TextField_get_scrollV,
 	.IUITextField_set_scrollV = (void *)TextField_set_scrollV,
 	.IUITextField_get_selectable = (void *)UITextField__IUITextField_get_selectable,
@@ -336,8 +336,8 @@ static const GameVT UITextField_gvt = {
 	.IUITextField_get_selectionEndIndex = (void *)TextField_get_selectionEndIndex,
 	.IUITextField_get_sharpness = (void *)UITextField__IUITextField_get_sharpness,
 	.IUITextField_set_sharpness = (void *)UITextField__IUITextField_set_sharpness,
-	.IUITextField_get_styleSheet = (void *)UITextField__IUITextField_get_styleSheet,
-	.IUITextField_set_styleSheet = (void *)UITextField__IUITextField_set_styleSheet,
+	.IUITextField_get_styleSheet = (void *)TextField_get_styleSheet,
+	.IUITextField_set_styleSheet = (void *)TextField_set_styleSheet,
 	.IUITextField_get_text = (void *)TextField_get_text,
 	.IUITextField_set_text = (void *)UITextField_set_text,
 	.IUITextField_get_textColor = (void *)TextField_get_textColor,
@@ -351,21 +351,27 @@ static const GameVT UITextField_gvt = {
 	.IUITextField_get_wordWrap = (void *)TextField_get_wordWrap,
 	.IUITextField_set_wordWrap = (void *)TextField_set_wordWrap,
 	.IUITextField_appendText = (void *)TextField_appendText,
+	.IUITextField_getCharBoundaries = (void *)TextField_getCharBoundaries,
+	.IUITextField_getCharIndexAtPoint = (void *)TextField_getCharIndexAtPoint,
+	.IUITextField_getFirstCharInParagraph = (void *)TextField_getFirstCharInParagraph,
+	.IUITextField_getLineIndexAtPoint = (void *)TextField_getLineIndexAtPoint,
 	.IUITextField_getLineIndexOfChar = (void *)TextField_getLineIndexOfChar,
 	.IUITextField_getLineLength = (void *)TextField_getLineLength,
 	.IUITextField_getLineMetrics = (void *)TextField_getLineMetrics,
 	.IUITextField_getLineOffset = (void *)TextField_getLineOffset,
 	.IUITextField_getLineText = (void *)TextField_getLineText,
+	.IUITextField_getParagraphLength = (void *)TextField_getParagraphLength,
 	.IUITextField_getTextFormat = (void *)TextField_getTextFormat,
+	.IUITextField_replaceSelectedText = (void *)TextField_replaceSelectedText,
 	.IUITextField_replaceText = (void *)UITextField_replaceText,
 	.IUITextField_setSelection = (void *)TextField_setSelection,
 	.IUITextField_setTextFormat = (void *)UITextField_setTextFormat,
 	.IUITextField_set_useRichTextClipboard = (void *)UITextField__IUITextField_set_useRichTextClipboard,
 	.IUITextField_get_useRichTextClipboard = (void *)UITextField__IUITextField_get_useRichTextClipboard,
-	.IUITextField_get_tabEnabled = (void *)UITextField__IUITextField_get_tabEnabled,
-	.IUITextField_set_tabEnabled = (void *)UITextField__IUITextField_set_tabEnabled,
-	.IUITextField_get_tabIndex = (void *)UITextField__IUITextField_get_tabIndex,
-	.IUITextField_set_tabIndex = (void *)UITextField__IUITextField_set_tabIndex,
+	.IUITextField_get_tabEnabled = (void *)InteractiveObject_get_tabEnabled,
+	.IUITextField_set_tabEnabled = (void *)InteractiveObject_set_tabEnabled,
+	.IUITextField_get_tabIndex = (void *)InteractiveObject_get_tabIndex,
+	.IUITextField_set_tabIndex = (void *)InteractiveObject_set_tabIndex,
 	.IUITextField_get_focusRect = (void *)UITextField__IUITextField_get_focusRect,
 	.IUITextField_set_focusRect = (void *)UITextField__IUITextField_set_focusRect,
 	.IUITextField_get_mouseEnabled = (void *)UITextField__IUITextField_get_mouseEnabled,
@@ -387,10 +393,8 @@ static const GameVT UITextField_gvt = {
 	.IUITextField_setFocus = (void *)UITextField_setFocus,
 	.IUITextField_truncateToFit = (void *)UITextField_truncateToFit,
 	.DisplayObject_get_visible = (void *)UITextField__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)UITextField__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)UITextField__DisplayObject_get_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)UITextField__InteractiveObject_get_doubleClickEnabled,
-	.DisplayObject_get_filters = (void *)UITextField__DisplayObject_get_filters,
 	.IToolTipManagerClient_get_toolTip = (void *)UITextField_get_toolTip,
 	.IToolTipManagerClient_set_toolTip = (void *)UITextField_set_toolTip,
 	.ISimpleStyleClient_get_styleName = (void *)UITextField_get_styleName,
@@ -407,23 +411,30 @@ static const As3GcRef UITextField_gcRefs[] = {
 	{(uint16_t)offsetof(UITextField, _parent), 0},
 	{(uint16_t)offsetof(UITextField, loadedBy), 0},
 	{(uint16_t)offsetof(UITextField, blendMode), 0},
-	{(uint16_t)offsetof(UITextField, filters), 0},
+	{(uint16_t)offsetof(UITextField, ownFilters), 0},
 	{(uint16_t)offsetof(UITextField, scrollRect), 0},
 	{(uint16_t)offsetof(UITextField, opaqueBackground), 1},
 	{(uint16_t)offsetof(UITextField, accessibilityProperties), 1},
 	{(uint16_t)offsetof(UITextField, scale9Grid), 0},
 	{(uint16_t)offsetof(UITextField, _clipBd), 0},
 	{(uint16_t)offsetof(UITextField, _filterBd), 0},
+	{(uint16_t)offsetof(UITextField, _filterSrcBd), 0},
+	{(uint16_t)offsetof(UITextField, _filterLocBd), 0},
 	{(uint16_t)offsetof(UITextField, _cacheBd), 0},
 	{(uint16_t)offsetof(UITextField, _ct), 0},
+	{(uint16_t)offsetof(UITextField, _hitBox), 0},
+	{(uint16_t)offsetof(UITextField, holder), 0},
 	{(uint16_t)offsetof(UITextField, focusRect), 1},
 	{(uint16_t)offsetof(UITextField, contextMenu), 1},
+	{(uint16_t)offsetof(UITextField, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(UITextField, antiAliasType), 0},
 	{(uint16_t)offsetof(UITextField, gridFitType), 0},
 	{(uint16_t)offsetof(UITextField, type), 0},
 	{(uint16_t)offsetof(UITextField, restrict_), 0},
-	{(uint16_t)offsetof(UITextField, styleSheet), 1},
 	{(uint16_t)offsetof(UITextField, _text), 0},
+	{(uint16_t)offsetof(UITextField, _sheet), 0},
+	{(uint16_t)offsetof(UITextField, _html), 0},
+	{(uint16_t)offsetof(UITextField, _read), 0},
 	{(uint16_t)offsetof(UITextField, _format), 0},
 	{(uint16_t)offsetof(UITextField, _default), 0},
 	{(uint16_t)offsetof(UITextField, _autoSize), 0},
@@ -436,6 +447,7 @@ static const As3GcRef UITextField_gcRefs[] = {
 	{(uint16_t)offsetof(UITextField, explicitHTMLText), 0},
 	{(uint16_t)offsetof(UITextField, resourceManager), 0},
 	{(uint16_t)offsetof(UITextField, untruncatedText), 0},
+	{(uint16_t)offsetof(UITextField, UITextField___parent), 0},
 	{(uint16_t)offsetof(UITextField, _automationDelegate), 0},
 	{(uint16_t)offsetof(UITextField, _automationName), 0},
 	{(uint16_t)offsetof(UITextField, _document), 1},
@@ -451,7 +463,8 @@ const As3Class UITextField_class = {
 	"UITextField", &FlexTextField_class, (void *(*)(void))UITextField_new,
 	.gvt = &UITextField_gvt,
 	.gcRefs = UITextField_gcRefs,
-	.gcRefCount = 47,
+	.gcRefCount = 55,
+	.qualified = "mx.core::UITextField",
 };
 
 UITextField *UITextField_new(void)
@@ -495,7 +508,7 @@ void UITextField_ctor(UITextField *self)
 	TextField_set_text((TextField *)self, "");
 	AS3_STORE_WB_ANY(self->focusRect, any_bool(false));
 	self->selectable = false;
-	self->tabEnabled = false;
+	InteractiveObject_set_tabEnabled((InteractiveObject *)self, false);
 	if (UITextField_debuggingBorders) {
 		self->border = true;
 	}
@@ -569,7 +582,7 @@ void UITextField_set_htmlText(UITextField *self, const char *param1)
 	if (UITextField_get_isHTML(self) && as3_streq(TextField_get_htmlText((TextField *)self), param1)) {
 		return;
 	}
-	if ((self->cachedTextFormat != NULL) && any_is_null(self->styleSheet)) {
+	if ((self->cachedTextFormat != NULL) && (TextField_get_styleSheet((TextField *)self) == NULL)) {
 		TextField_set_defaultTextFormat((TextField *)self, self->cachedTextFormat);
 	}
 	TextField_set_htmlText((TextField *)self, param1);
@@ -582,7 +595,7 @@ void UITextField_set_htmlText(UITextField *self, const char *param1)
 DisplayObjectContainer *UITextField_get_parent(UITextField *self)
 {
 	AS3_SELF(self);
-	return ((self->_parent != NULL) ? self->_parent : DisplayObject_get_parent((DisplayObject *)self));
+	return ((self->UITextField___parent != NULL) ? self->UITextField___parent : DisplayObject_get_parent((DisplayObject *)self));
 	return NULL;
 }
 
@@ -1181,7 +1194,7 @@ void UITextField_set_updateCompletePendingFlag(UITextField *self, bool param1)
 void UITextField_setTextFormat(UITextField *self, TextFormat *param1, int32_t param2, int32_t param3)
 {
 	AS3_SELF(self);
-	if (any_to_bool(self->styleSheet)) {
+	if (TextField_get_styleSheet((TextField *)self) != NULL) {
 		return;
 	}
 	SUPER(TextField_setTextFormat((TextField *)self, param1, param2, param3));
@@ -1224,13 +1237,13 @@ Number UITextField_getExplicitOrMeasuredHeight(UITextField *self)
 void UITextField_setVisible(UITextField *self, bool param1, bool param2)
 {
 	AS3_SELF(self);
-	self->visible = param1;
+	as3_shown_bool(&self->visible, offsetof(UITextField, visible), param1);
 }
 
 void UITextField_setFocus(UITextField *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(InteractiveObject *, AS3_NN(Stage *, V_ISystemManager_get_stage(UITextField_get_systemManager(self)))->focus, (InteractiveObject *)self);
+	Stage_set_focus(V_ISystemManager_get_stage(UITextField_get_systemManager(self)), (InteractiveObject *)self);
 }
 
 UITextFormat *UITextField_getUITextFormat(UITextField *self)
@@ -1256,7 +1269,7 @@ void UITextField_move(UITextField *self, Number param1, Number param2)
 		UITextField_set_x(self, param1);
 	}
 	if (self->y != param2) {
-		self->y = param2;
+		as3_shown_num(&self->y, offsetof(UITextField, y), param2);
 	}
 }
 
@@ -1292,14 +1305,14 @@ void UITextField_parentChanged(UITextField *self, DisplayObjectContainer *param1
 {
 	AS3_SELF(self);
 	if (!(param1 != NULL)) {
-		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, NULL);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->UITextField___parent, NULL);
 		self->_nestLevel = 0;
 	} else if (as3_is_IStyleClient((void *)param1)) {
-		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, param1);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->UITextField___parent, param1);
 	} else if (as3_is((void *)param1, &SystemManager_class)) {
-		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, param1);
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->UITextField___parent, param1);
 	} else {
-		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->_parent, V_DisplayObject_get_parent(param1));
+		AS3_STORE_FIELD(DisplayObjectContainer *, self, self->UITextField___parent, V_DisplayObject_get_parent(param1));
 	}
 }
 
@@ -1361,7 +1374,7 @@ void UITextField_validateNow(UITextField *self)
 			self->sharpness = any_to_num(UITextField_getStyle((UITextField *)self, "fontSharpness"));
 			self->thickness = any_to_num(UITextField_getStyle((UITextField *)self, "fontThickness"));
 		}
-		if (!(any_to_bool(self->styleSheet))) {
+		if (!(TextField_get_styleSheet((TextField *)self) != NULL)) {
 			SUPER(TextField_setTextFormat((TextField *)self, _loc2_, (-1), (-1)));
 			TextField_set_defaultTextFormat((TextField *)self, _loc2_);
 		}
@@ -1711,22 +1724,6 @@ static void UITextField__IFlexDisplayObject_set_scaleY(void *self, Number v)
 {
 	((DisplayObject *)self)->scaleY = v;
 }
-static Number UITextField__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
-static void UITextField__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
-static bool UITextField__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
-static void UITextField__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
-}
 static Any UITextField__IFlexDisplayObject_get_opaqueBackground(void *self)
 {
 	return ((DisplayObject *)self)->opaqueBackground;
@@ -1742,14 +1739,6 @@ static Rectangle *UITextField__IFlexDisplayObject_get_scrollRect(void *self)
 static void UITextField__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
-}
-static As3List *UITextField__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
-}
-static void UITextField__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
 }
 static const char *UITextField__IFlexDisplayObject_get_blendMode(void *self)
 {
@@ -1879,14 +1868,6 @@ static void UITextField__IUITextField_set_restrict(void *self, const char *v)
 {
 	AS3_STORE_WB(const char *, ((TextField *)self)->restrict_, v);
 }
-static int32_t UITextField__IUITextField_get_scrollH(void *self)
-{
-	return ((TextField *)self)->scrollH;
-}
-static void UITextField__IUITextField_set_scrollH(void *self, int32_t v)
-{
-	((TextField *)self)->scrollH = v;
-}
 static bool UITextField__IUITextField_get_selectable(void *self)
 {
 	return ((TextField *)self)->selectable;
@@ -1902,14 +1883,6 @@ static Number UITextField__IUITextField_get_sharpness(void *self)
 static void UITextField__IUITextField_set_sharpness(void *self, Number v)
 {
 	((TextField *)self)->sharpness = v;
-}
-static Any UITextField__IUITextField_get_styleSheet(void *self)
-{
-	return ((TextField *)self)->styleSheet;
-}
-static void UITextField__IUITextField_set_styleSheet(void *self, Any v)
-{
-	AS3_STORE_WB_ANY(((TextField *)self)->styleSheet, v);
 }
 static Number UITextField__IUITextField_get_thickness(void *self)
 {
@@ -1934,22 +1907,6 @@ static void UITextField__IUITextField_set_useRichTextClipboard(void *self, bool 
 static bool UITextField__IUITextField_get_useRichTextClipboard(void *self)
 {
 	return ((TextField *)self)->useRichTextClipboard;
-}
-static bool UITextField__IUITextField_get_tabEnabled(void *self)
-{
-	return ((InteractiveObject *)self)->tabEnabled;
-}
-static void UITextField__IUITextField_set_tabEnabled(void *self, bool v)
-{
-	((InteractiveObject *)self)->tabEnabled = v;
-}
-static int32_t UITextField__IUITextField_get_tabIndex(void *self)
-{
-	return ((InteractiveObject *)self)->tabIndex;
-}
-static void UITextField__IUITextField_set_tabIndex(void *self, int32_t v)
-{
-	((InteractiveObject *)self)->tabIndex = v;
 }
 static Any UITextField__IUITextField_get_focusRect(void *self)
 {
@@ -1979,10 +1936,6 @@ static bool UITextField__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number UITextField__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *UITextField__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
@@ -1990,10 +1943,6 @@ static const char *UITextField__DisplayObject_get_blendMode(void *self)
 static bool UITextField__InteractiveObject_get_doubleClickEnabled(void *self)
 {
 	return ((InteractiveObject *)self)->doubleClickEnabled;
-}
-static As3List *UITextField__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *UITextField__DisplayObject_get_scrollRect(void *self)
 {

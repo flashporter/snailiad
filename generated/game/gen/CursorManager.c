@@ -10,6 +10,7 @@ const As3Class CursorManager_class = {
 	"CursorManager", NULL, (void *(*)(void))CursorManager_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.managers::CursorManager",
 };
 
 CursorManager *CursorManager_new(void)

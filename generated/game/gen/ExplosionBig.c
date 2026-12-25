@@ -99,7 +99,7 @@ void ExplosionBig_ctor(ExplosionBig *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ExplosionBig_)), true, true, AS3_UINT(ExplosionBig_IMG_WIDTH), AS3_UINT(ExplosionBig_IMG_HEIGHT), false);
 	self->width = ExplosionBig_IMG_WIDTH;
 	self->height = ExplosionBig_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "boom", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 30, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "boom", LIST_NUMS(0, 1, 2, 3, 4), 30, false);
 }
 
 void ExplosionBig_boom(ExplosionBig *self, int32_t param1, int32_t param2)

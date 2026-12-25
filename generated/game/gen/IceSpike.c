@@ -112,7 +112,7 @@ void IceSpike_ctor(IceSpike *self, int32_t param1, int32_t param2)
 	AS3_NN(FlxPoint *, self->offset)->y += 2;
 	self->width -= 4;
 	self->height -= 4;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->_collidedThisFrame = false;
 	self->active = true;

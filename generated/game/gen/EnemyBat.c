@@ -112,9 +112,9 @@ void EnemyBat_ctor(EnemyBat *self, int32_t param1, int32_t param2)
 	param1 -= EnemyBat_IMG_OFS_X;
 	param2 -= EnemyBat_IMG_OFS_Y;
 	self->moveTimeout = 0;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
-	FlxSprite_addAnimation((FlxSprite *)self, "flying", LIST(any_num(1), any_num(2)), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "flying", LIST_NUMS(1, 2), 6, true);
 }
 
 void EnemyBat_touch(EnemyBat *self, Player *param1)

@@ -21,6 +21,7 @@ const As3Class Medal_class = {
 	"Medal", NULL, NULL,
 	.gcRefs = Medal_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.newgrounds::Medal",
 };
 
 Medal *Medal_new(uint32_t param1, const char *param2, uint32_t param3, uint32_t param4, bool param5, const char *param6)
@@ -70,7 +71,7 @@ void Medal_ctor(Medal *self, uint32_t volatile param1, const char *volatile para
 			bool _try3_pass = false;
 			as3_try_enter(&_try3);
 			if (setjmp(_try3.jb) == 0) {
-				_t4 = self->_iconUrl, Loader_load((Loader *)self->_iconLoader, _t4, any_obj(LoaderContext_new(true, NULL, any_obj(NULL))));
+				_t4 = self->_iconUrl, Loader_load((Loader *)self->_iconLoader, _t4, any_obj(LoaderContext_new(true, NULL, NULL)));
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
@@ -215,7 +216,7 @@ void Medal_onIconLoaderComplete(Medal *self, Event *param1)
 	Bitmap *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = AS3_AS((void *)Loader_get_content(self->_iconLoader), Bitmap);
-	AS3_STORE_FIELD(BitmapData *, self, self->_icon, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+	AS3_STORE_FIELD(BitmapData *, self, self->_icon, Bitmap_get_bitmapData(_loc2_));
 	Loader_unload((Loader *)self->_iconLoader);
 	AS3_STORE_FIELD(Loader *, self, self->_iconLoader, NULL);
 }

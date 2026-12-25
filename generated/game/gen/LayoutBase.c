@@ -26,6 +26,7 @@ const As3Class LayoutBase_class = {
 	.gvt = &LayoutBase_gvt,
 	.gcRefs = LayoutBase_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "spark.layouts.supportClasses::LayoutBase",
 };
 
 LayoutBase *LayoutBase_new(void)
@@ -195,7 +196,7 @@ void LayoutBase_set_dropIndicator(LayoutBase *self, DisplayObject *param1)
 	}
 	AS3_STORE_FIELD(DisplayObject *, self, self->_dropIndicator, param1);
 	if (self->_dropIndicator != NULL) {
-		AS3_NN(DisplayObject *, self->_dropIndicator)->visible = false;
+		as3_shown_bool(&AS3_NN(DisplayObject *, self->_dropIndicator)->visible, offsetof(DisplayObject, visible), false);
 		DisplayLayer_addDisplayObject((DisplayLayer *)(GroupBase_get_overlay(LayoutBase_get_target(self))), self->_dropIndicator, OverlayDepth_DROP_INDICATOR);
 		if (as3_is_ILayoutManagerClient((void *)self->_dropIndicator)) {
 			_t2 = (void *)(_t1 = (void *)self->_dropIndicator, _t1 == NULL || as3_is_ILayoutManagerClient(_t1) ? (ILayoutManagerClient *)_t1 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t1), "ILayoutManagerClient")), V_ILayoutManager_validateClient(UIComponentGlobals_layoutManager, _t2, true);
@@ -616,7 +617,7 @@ void LayoutBase_showDropIndicator(LayoutBase *self, DropLocation *param1)
 	if (!(self->_dropIndicator != NULL)) {
 		return;
 	}
-	AS3_NN(DisplayObject *, self->_dropIndicator)->visible = false;
+	as3_shown_bool(&AS3_NN(DisplayObject *, self->_dropIndicator)->visible, offsetof(DisplayObject, visible), false);
 	_loc2_ = 0;
 	if (self->_dragScrollTimer != NULL) {
 		_loc2_ = AS3_INT((Timer_get_currentCount(self->_dragScrollTimer) * Timer_get_delay(self->_dragScrollTimer)));
@@ -645,10 +646,10 @@ void LayoutBase_showDropIndicator(LayoutBase *self, DropLocation *param1)
 	} else {
 		V_DisplayObject_set_width(self->_dropIndicator, _loc3_->width);
 		V_DisplayObject_set_height(self->_dropIndicator, _loc3_->height);
-		AS3_NN(DisplayObject *, self->_dropIndicator)->x = _loc3_->x;
-		AS3_NN(DisplayObject *, self->_dropIndicator)->y = _loc3_->y;
+		as3_shown_num(&AS3_NN(DisplayObject *, self->_dropIndicator)->x, offsetof(DisplayObject, x), _loc3_->x);
+		as3_shown_num(&AS3_NN(DisplayObject *, self->_dropIndicator)->y, offsetof(DisplayObject, y), _loc3_->y);
 	}
-	AS3_NN(DisplayObject *, self->_dropIndicator)->visible = true;
+	as3_shown_bool(&AS3_NN(DisplayObject *, self->_dropIndicator)->visible, offsetof(DisplayObject, visible), true);
 }
 
 void LayoutBase_hideDropIndicator(LayoutBase *self)
@@ -656,7 +657,7 @@ void LayoutBase_hideDropIndicator(LayoutBase *self)
 	AS3_SELF(self);
 	LayoutBase_stopDragScrolling((LayoutBase *)self);
 	if (self->_dropIndicator != NULL) {
-		AS3_NN(DisplayObject *, self->_dropIndicator)->visible = false;
+		as3_shown_bool(&AS3_NN(DisplayObject *, self->_dropIndicator)->visible, offsetof(DisplayObject, visible), false);
 	}
 }
 

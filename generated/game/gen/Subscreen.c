@@ -216,7 +216,7 @@ void Subscreen_ctor(Subscreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->panel)->offset)->y = Subscreen_TAB_HEIGHT;
 	AS3_NN(FlxSprite *, self->panel)->x = 0;
 	AS3_NN(FlxSprite *, self->panel)->y = self->targetY;
-	FlxSprite_addAnimation((FlxSprite *)self->panel, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self->panel, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self->panel, "normal", false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->panel, false);
 	_t8 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Subscreen *, _t8), AS3_NN(Subscreen *, _t8)->texts, List_new());
@@ -306,7 +306,7 @@ void Subscreen_makeText(Subscreen *self, int32_t param1, int32_t param2, int32_t
 	AS3_NN(FlxText *, _loc7_)->visible = false;
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc7_, false);
 	List_set(self->texts, param1, any_obj(_loc7_));
-	List_set(self->textY, param1, any_num(AS3_NN(FlxText *, _loc7_)->y));
+	List_setNum(self->textY, param1, AS3_NN(FlxText *, _loc7_)->y);
 }
 
 void Subscreen_makeWeaponText(Subscreen *self, int32_t param1)
@@ -488,5 +488,5 @@ void Subscreen_static_init(void)
 		return;
 	Subscreen_inited = true;
 	FlxGroup_static_init();
-	Subscreen_GROUP_Y = LIST(any_num(0), any_num(50), any_num(104));
+	Subscreen_GROUP_Y = LIST_NUMS(0, 50, 104);
 }

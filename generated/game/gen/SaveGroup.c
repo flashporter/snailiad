@@ -45,6 +45,7 @@ const As3Class SaveGroup_class = {
 	"SaveGroup", NULL, NULL,
 	.gcRefs = SaveGroup_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.newgrounds::SaveGroup",
 };
 
 SaveGroup *SaveGroup_new(uint32_t param1, const char *param2, uint32_t param3)

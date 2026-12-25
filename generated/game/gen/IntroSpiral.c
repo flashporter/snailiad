@@ -102,7 +102,7 @@ void IntroSpiral_ctor(IntroSpiral *self, int32_t param1, int32_t param2)
 	if (IntroSpiral_spiralNum == 4) {
 		IntroSpiral_spiralNum = 0;
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(as3_mod((((int64_t)3 + IntroSpiral_spiralNum)), 4))), 2.3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(as3_mod((((int64_t)3 + IntroSpiral_spiralNum)), 4)), 2.3, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
 	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);

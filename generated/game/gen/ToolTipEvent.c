@@ -11,6 +11,7 @@ const char *ToolTipEvent_TOOL_TIP_START = "toolTipStart";
 
 static const GameVT ToolTipEvent_gvt = {
 	.Event_clone = (void *)ToolTipEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef ToolTipEvent_gcRefs[] = {
 	{(uint16_t)offsetof(ToolTipEvent, type), 0},
@@ -23,6 +24,7 @@ const As3Class ToolTipEvent_class = {
 	.gvt = &ToolTipEvent_gvt,
 	.gcRefs = ToolTipEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.events::ToolTipEvent",
 };
 
 ToolTipEvent *ToolTipEvent_new(const char *param1, bool param2, bool param3, void *param4)

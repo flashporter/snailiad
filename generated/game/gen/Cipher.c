@@ -1304,7 +1304,7 @@ const char *Cipher_cipherString(const char *param1)
 	_loc2_ = "";
 	_loc3_ = 0;
 	while (_loc3_ < as3_strlen(AS3_NN(const char *, param1))) {
-		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, as3_fromCharCode((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc3_)) ^ AS3_INT(any_to_num(List_get(Cipher_cipherBytes, _loc3_))))));
+		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, as3_fromCharCode((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc3_)) ^ AS3_INT(List_getNum(Cipher_cipherBytes, _loc3_)))));
 		_loc3_++;
 	}
 	return _loc2_;
@@ -1486,10 +1486,10 @@ As3List *Cipher_createBlocks(const char *param1)
 	_loc4_ = 255;
 	_loc5_ = 0;
 	while (_loc5_ < _loc3_) {
-		_t1 = _loc2_, _t2 = AS3_SAR(_loc5_, 5), _t3 = (AS3_INT(any_to_num(List_get(_loc2_, AS3_SAR(_loc5_, 5)))) | ((int32_t)((uint32_t)((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((Number)_loc5_ / 8))) & _loc4_)) << (AS3_INT(as3_mod(_loc5_, 32)) & 31)))), List_set(_t1, _t2, any_num(_t3));
+		_t1 = _loc2_, _t2 = AS3_SAR(_loc5_, 5), _t3 = (AS3_INT(List_getNum(_loc2_, AS3_SAR(_loc5_, 5))) | ((int32_t)((uint32_t)((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((Number)_loc5_ / 8))) & _loc4_)) << (AS3_INT(as3_mod(_loc5_, 32)) & 31)))), List_setNum(_t1, _t2, _t3);
 		_loc5_ += 8;
 	}
-	List_set(_loc2_, AS3_SAR(_loc3_, 5), any_num((AS3_INT(any_to_num(List_get(_loc2_, AS3_SAR(_loc3_, 5)))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(_loc3_, 32)) & 31))))));
+	List_set(_loc2_, AS3_SAR(_loc3_, 5), any_num((AS3_INT(List_getNum(_loc2_, AS3_SAR(_loc3_, 5))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(_loc3_, 32)) & 31))))));
 	List_setN(_loc2_, (Number)(((int64_t)(((int32_t)((uint32_t)(int32_t)(AS3_SHR((int32_t)(uint32_t)(((int64_t)_loc3_ + 64)), 9)) << (4 & 31)))) + 14)), any_num(_loc3_));
 	return _loc2_;
 	return NULL;

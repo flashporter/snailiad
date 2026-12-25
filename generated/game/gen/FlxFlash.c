@@ -59,6 +59,7 @@ const As3Class FlxFlash_class = {
 	.gvt = &FlxFlash_gvt,
 	.gcRefs = FlxFlash_gcRefs,
 	.gcRefCount = 28,
+	.qualified = "org.flixel.data::FlxFlash",
 };
 
 FlxFlash *FlxFlash_new(void)

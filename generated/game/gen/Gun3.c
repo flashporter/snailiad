@@ -108,7 +108,7 @@ void Gun3_ctor(Gun3 *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ItemGun3_)), true, true, AS3_UINT(Gun3_IMG_WIDTH), AS3_UINT(Gun3_IMG_HEIGHT), false);
 	self->width = Gun3_IMG_WIDTH;
 	self->height = Gun3_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17), any_num(18), any_num(19), any_num(20), any_num(21), any_num(22), any_num(23)), 22, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23), 22, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
 }

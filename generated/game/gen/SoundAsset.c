@@ -7,8 +7,8 @@ static const GameVT SoundAsset_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -27,6 +27,7 @@ const As3Class SoundAsset_class = {
 	.gvt = &SoundAsset_gvt,
 	.gcRefs = SoundAsset_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "mx.core::SoundAsset",
 };
 
 SoundAsset *SoundAsset_new(void)

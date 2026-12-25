@@ -7,6 +7,7 @@ const As3Class FlexGlobals_class = {
 	"FlexGlobals", NULL, (void *(*)(void))FlexGlobals_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::FlexGlobals",
 };
 
 FlexGlobals *FlexGlobals_new(void)

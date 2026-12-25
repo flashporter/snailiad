@@ -11,10 +11,8 @@ static Number FlexTextField__DisplayObject_get_scaleX(void *self);
 static Number FlexTextField__DisplayObject_get_scaleY(void *self);
 static Number FlexTextField__DisplayObject_get_scaleZ(void *self);
 static bool FlexTextField__DisplayObject_get_visible(void *self);
-static Number FlexTextField__DisplayObject_get_alpha(void *self);
 static const char *FlexTextField__DisplayObject_get_blendMode(void *self);
 static bool FlexTextField__InteractiveObject_get_doubleClickEnabled(void *self);
-static As3List *FlexTextField__DisplayObject_get_filters(void *self);
 static Rectangle *FlexTextField__DisplayObject_get_scrollRect(void *self);
 
 const char *FlexTextField_VERSION = "4.1.0.16076";
@@ -22,14 +20,22 @@ const char *FlexTextField_VERSION = "4.1.0.16076";
 static const GameVT FlexTextField_gvt = {
 	.DisplayObject_contentRect = (void *)TextField_contentRect,
 	.DisplayObject_contentBox = (void *)TextField_contentBox,
+	.DisplayObject_solidRect = (void *)DisplayObject_solidRect,
 	.DisplayObject_renderContent = (void *)TextField_renderContent,
+	.DisplayObject_sigOf = (void *)TextField_sigOf,
+	.DisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.DisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)DisplayObject_get_mask,
 	.DisplayObject_set_mask = (void *)DisplayObject_set_mask,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
+	.DisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.DisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.DisplayObject_get_parent = (void *)DisplayObject_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -38,6 +44,7 @@ static const GameVT FlexTextField_gvt = {
 	.DisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)TextField_get_width,
 	.DisplayObject_set_width = (void *)TextField_set_width,
 	.DisplayObject_get_height = (void *)TextField_get_height,
@@ -45,15 +52,22 @@ static const GameVT FlexTextField_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)TextField_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.InteractiveObject_tabByItself = (void *)TextField_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -76,10 +90,8 @@ static const GameVT FlexTextField_gvt = {
 	.DisplayObject_get_scaleY = (void *)FlexTextField__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)FlexTextField__DisplayObject_get_scaleZ,
 	.DisplayObject_get_visible = (void *)FlexTextField__DisplayObject_get_visible,
-	.DisplayObject_get_alpha = (void *)FlexTextField__DisplayObject_get_alpha,
 	.DisplayObject_get_blendMode = (void *)FlexTextField__DisplayObject_get_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)FlexTextField__InteractiveObject_get_doubleClickEnabled,
-	.DisplayObject_get_filters = (void *)FlexTextField__DisplayObject_get_filters,
 	.DisplayObject_get_scrollRect = (void *)FlexTextField__DisplayObject_get_scrollRect,
 };
 static const As3GcRef FlexTextField_gcRefs[] = {
@@ -91,23 +103,30 @@ static const As3GcRef FlexTextField_gcRefs[] = {
 	{(uint16_t)offsetof(FlexTextField, _parent), 0},
 	{(uint16_t)offsetof(FlexTextField, loadedBy), 0},
 	{(uint16_t)offsetof(FlexTextField, blendMode), 0},
-	{(uint16_t)offsetof(FlexTextField, filters), 0},
+	{(uint16_t)offsetof(FlexTextField, ownFilters), 0},
 	{(uint16_t)offsetof(FlexTextField, scrollRect), 0},
 	{(uint16_t)offsetof(FlexTextField, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlexTextField, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlexTextField, scale9Grid), 0},
 	{(uint16_t)offsetof(FlexTextField, _clipBd), 0},
 	{(uint16_t)offsetof(FlexTextField, _filterBd), 0},
+	{(uint16_t)offsetof(FlexTextField, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlexTextField, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlexTextField, _cacheBd), 0},
 	{(uint16_t)offsetof(FlexTextField, _ct), 0},
+	{(uint16_t)offsetof(FlexTextField, _hitBox), 0},
+	{(uint16_t)offsetof(FlexTextField, holder), 0},
 	{(uint16_t)offsetof(FlexTextField, focusRect), 1},
 	{(uint16_t)offsetof(FlexTextField, contextMenu), 1},
+	{(uint16_t)offsetof(FlexTextField, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(FlexTextField, antiAliasType), 0},
 	{(uint16_t)offsetof(FlexTextField, gridFitType), 0},
 	{(uint16_t)offsetof(FlexTextField, type), 0},
 	{(uint16_t)offsetof(FlexTextField, restrict_), 0},
-	{(uint16_t)offsetof(FlexTextField, styleSheet), 1},
 	{(uint16_t)offsetof(FlexTextField, _text), 0},
+	{(uint16_t)offsetof(FlexTextField, _sheet), 0},
+	{(uint16_t)offsetof(FlexTextField, _html), 0},
+	{(uint16_t)offsetof(FlexTextField, _read), 0},
 	{(uint16_t)offsetof(FlexTextField, _format), 0},
 	{(uint16_t)offsetof(FlexTextField, _default), 0},
 	{(uint16_t)offsetof(FlexTextField, _autoSize), 0},
@@ -121,7 +140,8 @@ const As3Class FlexTextField_class = {
 	"FlexTextField", &TextField_class, (void *(*)(void))FlexTextField_new,
 	.gvt = &FlexTextField_gvt,
 	.gcRefs = FlexTextField_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 40,
+	.qualified = "mx.core::FlexTextField",
 };
 
 FlexTextField *FlexTextField_new(void)
@@ -216,10 +236,6 @@ static bool FlexTextField__DisplayObject_get_visible(void *self)
 {
 	return ((DisplayObject *)self)->visible;
 }
-static Number FlexTextField__DisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
 static const char *FlexTextField__DisplayObject_get_blendMode(void *self)
 {
 	return ((DisplayObject *)self)->blendMode;
@@ -227,10 +243,6 @@ static const char *FlexTextField__DisplayObject_get_blendMode(void *self)
 static bool FlexTextField__InteractiveObject_get_doubleClickEnabled(void *self)
 {
 	return ((InteractiveObject *)self)->doubleClickEnabled;
-}
-static As3List *FlexTextField__DisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }
 static Rectangle *FlexTextField__DisplayObject_get_scrollRect(void *self)
 {

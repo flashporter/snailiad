@@ -66,8 +66,8 @@ static const GameVT ZoomInstance_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -140,6 +140,7 @@ const As3Class ZoomInstance_class = {
 	.gvt = &ZoomInstance_gvt,
 	.gcRefs = ZoomInstance_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "mx.effects.effectClasses::ZoomInstance",
 };
 
 ZoomInstance *ZoomInstance_new(Any param1)
@@ -276,7 +277,7 @@ void ZoomInstance_play(ZoomInstance *self)
 	if (!(isnan((Number)self->origPercentHeight))) {
 		dyn_set_site(&_dx20, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height", dyn_get_site(&_dx19, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "height"));
 	}
-	AS3_STORE_FIELD(Tween *, self, self->tween, TweenEffectInstance_createTween((TweenEffectInstance *)self, any_obj(self), any_obj(LIST(any_num(self->zoomWidthFrom), any_num(self->zoomHeightFrom))), any_obj(LIST(any_num(self->zoomWidthTo), any_num(self->zoomHeightTo))), EffectInstance_get_duration((EffectInstance *)self), (-1)));
+	AS3_STORE_FIELD(Tween *, self, self->tween, TweenEffectInstance_createTween((TweenEffectInstance *)self, any_obj(self), any_obj(LIST_NUMS(self->zoomWidthFrom, self->zoomHeightFrom)), any_obj(LIST_NUMS(self->zoomWidthTo, self->zoomHeightTo)), EffectInstance_get_duration((EffectInstance *)self), (-1)));
 	if (self->captureRollEvents) {
 		dyn_callv_site(&_dx21, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "addEventListener", 3, (Any[]){any_str(MouseEvent_ROLL_OVER), any_fn(self, (void *)ZoomInstance_mouseEventHandler), any_bool(false)});
 		dyn_callv_site(&_dx22, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "addEventListener", 3, (Any[]){any_str(MouseEvent_ROLL_OUT), any_fn(self, (void *)ZoomInstance_mouseEventHandler), any_bool(false)});
@@ -291,14 +292,18 @@ void ZoomInstance_onTweenUpdate(ZoomInstance *self, Any param1)
 	Number _loc4_ = NAN;
 	Number _loc5_ = NAN;
 	ZoomInstance *_t1;
-	ZoomInstance *_t2;
+	Number _t2;
+	ZoomInstance *_t3;
+	Number _t4;
+	ZoomInstance *_t5;
+	ZoomInstance *_t6;
 	AS3_SELF(self);
 	(EffectManager_inited ? (void)0 : EffectManager_static_init()), EffectManager_suspendEventHandling();
 	if (Math_abs((self->newX - any_to_num(dyn_get_site(&_dx24, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "x")))) > 0.1) {
-		self->origX += (any_to_num(dyn_callv_site(&_dx26, &ZoomInstance_class, dyn_get_site(&_dx25, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "x"), "toFixed", 1, (Any[]){any_num(1)})) - self->newX);
+		_t1 = self, AS3_NN(ZoomInstance *, _t1)->origX = (_t2 = self->origX, (_t2 + (any_to_num(dyn_callv_site(&_dx26, &ZoomInstance_class, dyn_get_site(&_dx25, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "x"), "toFixed", 1, (Any[]){any_num(1)})) - self->newX)));
 	}
 	if (Math_abs((self->newY - any_to_num(dyn_get_site(&_dx27, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "y")))) > 0.1) {
-		self->origY += (any_to_num(dyn_callv_site(&_dx29, &ZoomInstance_class, dyn_get_site(&_dx28, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "y"), "toFixed", 1, (Any[]){any_num(1)})) - self->newY);
+		_t3 = self, AS3_NN(ZoomInstance *, _t3)->origY = (_t4 = self->origY, (_t4 + (any_to_num(dyn_callv_site(&_dx29, &ZoomInstance_class, dyn_get_site(&_dx28, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "y"), "toFixed", 1, (Any[]){any_num(1)})) - self->newY)));
 	}
 	dyn_set_site(&_dx30, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleX", dyn_index_in(&ZoomInstance_class, param1, any_num(0)));
 	dyn_set_site(&_dx31, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "scaleY", dyn_index_in(&ZoomInstance_class, param1, any_num(1)));
@@ -308,8 +313,8 @@ void ZoomInstance_onTweenUpdate(ZoomInstance *self, Any param1)
 	_loc5_ = (self->scaledOriginY * _loc3_);
 	self->newX = ((self->scaledOriginX - _loc4_) + self->origX);
 	self->newY = ((self->scaledOriginY - _loc5_) + self->origY);
-	_t1 = self, AS3_NN(ZoomInstance *, _t1)->newX = as3_str_num(as3_num_toFixed(self->newX, 1));
-	_t2 = self, AS3_NN(ZoomInstance *, _t2)->newY = as3_str_num(as3_num_toFixed(self->newY, 1));
+	_t5 = self, AS3_NN(ZoomInstance *, _t5)->newX = as3_str_num(as3_num_toFixed(self->newX, 1));
+	_t6 = self, AS3_NN(ZoomInstance *, _t6)->newY = as3_str_num(as3_num_toFixed(self->newY, 1));
 	dyn_callv_site(&_dx32, &ZoomInstance_class, EffectInstance_get_target((EffectInstance *)self), "move", 2, (Any[]){any_num(self->newX), any_num(self->newY)});
 	if (self->tween != NULL) {
 		AS3_NN(Tween *, self->tween)->needToLayout = true;

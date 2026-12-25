@@ -5,8 +5,8 @@ static const GameVT DisplayLayer_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -24,6 +24,7 @@ const As3Class DisplayLayer_class = {
 	.gvt = &DisplayLayer_gvt,
 	.gcRefs = DisplayLayer_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "spark.components.supportClasses::DisplayLayer",
 };
 
 DisplayLayer *DisplayLayer_new(void)
@@ -53,7 +54,7 @@ DisplayObject *DisplayLayer_getDisplayObjectAt(DisplayLayer *self, int32_t param
 {
 	AS3_SELF(self);
 	if ((!(self->_objects != NULL) || (param1 < 0)) || ((int64_t)param1 >= (int64_t)(AS3_NN(As3List *, self->_objects)->length))) {
-		as3_throw(any_obj(RangeError_new(V_IResourceManager_getString(ResourceManager_getInstance(), "components", "indexOutOfRange", LIST(any_num(param1)), NULL), 0)));
+		as3_throw(any_obj(RangeError_new(V_IResourceManager_getString(ResourceManager_getInstance(), "components", "indexOutOfRange", LIST_NUMS(param1), NULL), 0)));
 	}
 	return AS3_ITEM_TO(DisplayObject *, List_get(self->_objects, param1), List_getObj(self->_objects, param1), &DisplayObject_class);
 	return NULL;
@@ -67,7 +68,7 @@ Number DisplayLayer_getDisplayObjectDepth(DisplayLayer *self, DisplayObject *par
 	if (_loc2_ == (-1)) {
 		as3_throw(any_obj(RangeError_new(V_IResourceManager_getString(ResourceManager_getInstance(), "components", "objectNotFoundInDisplayLayer", LIST(any_obj(param1)), NULL), 0)));
 	}
-	return any_to_num(List_get(self->_depth, _loc2_));
+	return List_getNum(self->_depth, _loc2_);
 	return NAN;
 }
 
@@ -81,12 +82,12 @@ DisplayObject *DisplayLayer_addDisplayObject(DisplayLayer *self, DisplayObject *
 	_loc4_ = 0;
 	_loc3_ = 0;
 	if (!(self->_depth != NULL)) {
-		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(DisplayLayer *, _t1), AS3_NN(DisplayLayer *, _t1)->_depth, Vector_make(List_new(), false));
+		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(DisplayLayer *, _t1), AS3_NN(DisplayLayer *, _t1)->_depth, Vector_make(List_newNums(), false));
 		_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(DisplayLayer *, _t2), AS3_NN(DisplayLayer *, _t2)->_objects, Vector_make(List_new(), false));
 	} else {
 		_loc4_ = (int32_t)(AS3_NN(As3List *, self->_depth)->length);
 		while (_loc3_ < _loc4_) {
-			if (param2 < any_to_num(List_get(self->_depth, _loc3_))) {
+			if (param2 < List_getNum(self->_depth, _loc3_)) {
 				break;
 			}
 			_loc3_++;

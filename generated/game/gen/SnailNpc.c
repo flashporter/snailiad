@@ -120,7 +120,7 @@ void SnailNpc_ctor(SnailNpc *self, int32_t param1, int32_t param2, int32_t param
 			self->x += 16;
 		}
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(((Number)2 * param3)), any_num((((Number)2 * param3) + 1))), 3, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(((Number)2 * param3), (((Number)2 * param3) + 1)), 3, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->_snailNum = param3;
 	AS3_NN(FlxPoint *, self->acceleration)->y = 1200;

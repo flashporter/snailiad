@@ -1,8 +1,6 @@
 /* mx/geom/CompoundTransform.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static As3DynSite _dx1; /* a dynamic access's site */
-
 uint32_t CompoundTransform_MATRIX_VALID = 32;
 uint32_t CompoundTransform_MATRIX3D_VALID = 64;
 uint32_t CompoundTransform_PROPERTIES_VALID = 128;
@@ -27,6 +25,7 @@ const As3Class CompoundTransform_class = {
 	"CompoundTransform", NULL, (void *(*)(void))CompoundTransform_new,
 	.gcRefs = CompoundTransform_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.geom::CompoundTransform",
 };
 
 CompoundTransform *CompoundTransform_new(void)
@@ -392,7 +391,7 @@ void CompoundTransform_update3DFlags(CompoundTransform *self)
 			break;
 		case 2:
 			_loc2_ = Matrix3D_get_rawData(self->_matrix3D);
-			_loc1_ = (((((any_to_num(List_get(_loc2_, 2)) != 0) || (any_to_num(List_get(_loc2_, 6)) != 0)) || (any_to_num(List_get(_loc2_, 8)) != 0)) || (any_to_num(List_get(_loc2_, 10)) != 1)) || (any_to_num(List_get(_loc2_, 14)) != 0));
+			_loc1_ = (((((List_getNum(_loc2_, 2) != 0) || (List_getNum(_loc2_, 6) != 0)) || (List_getNum(_loc2_, 8) != 0)) || (List_getNum(_loc2_, 10) != 1)) || (List_getNum(_loc2_, 14) != 0));
 			;
 		}
 		if (_loc1_) {
@@ -420,9 +419,9 @@ void CompoundTransform_translateBy(CompoundTransform *self, Number param1, Numbe
 	}
 	if (((int32_t)(self->_flags) & (int32_t)(CompoundTransform_MATRIX3D_VALID)) != 0) {
 		_loc4_ = Matrix3D_get_rawData(self->_matrix3D);
-		List_set(_loc4_, 12, any_num((any_to_num(List_get(_loc4_, 12)) + param1)));
-		List_set(_loc4_, 13, any_num((any_to_num(List_get(_loc4_, 13)) + param2)));
-		List_set(_loc4_, 14, any_num((any_to_num(List_get(_loc4_, 14)) + param3)));
+		List_set(_loc4_, 12, any_num((List_getNum(_loc4_, 12) + param1)));
+		List_set(_loc4_, 13, any_num((List_getNum(_loc4_, 13) + param2)));
+		List_set(_loc4_, 14, any_num((List_getNum(_loc4_, 14) + param3)));
 		Matrix3D_set_rawData(self->_matrix3D, _loc4_);
 	}
 	CompoundTransform_invalidate((CompoundTransform *)self, CompoundTransform_INVALIDATE_FROM_NONE, (param3 != 0));
@@ -472,7 +471,7 @@ void CompoundTransform_validatePropertiesFromMatrix(CompoundTransform *self)
 	_loc1_ = NULL;
 	_loc2_ = NULL;
 	if (self->sourceOfTruth == CompoundTransform_SOURCE_MATRIX3D) {
-		_loc1_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &CompoundTransform_class, any_obj(self->_matrix3D), "decompose", 0, NULL)));
+		_loc1_ = Matrix3D_decompose((Matrix3D *)self->_matrix3D, "eulerAngles");
 		self->_rotationX = ((Number)(AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 1), List_getObj(_loc1_, 1), &Vector3D_class))->x) / CompoundTransform_RADIANS_PER_DEGREES);
 		self->_rotationY = ((Number)(AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 1), List_getObj(_loc1_, 1), &Vector3D_class))->y) / CompoundTransform_RADIANS_PER_DEGREES);
 		self->_rotationZ = ((Number)(AS3_NN(Vector3D *, AS3_ITEM_TO(Vector3D *, List_get(_loc1_, 1), List_getObj(_loc1_, 1), &Vector3D_class))->z) / CompoundTransform_RADIANS_PER_DEGREES);
@@ -491,14 +490,14 @@ void CompoundTransform_validatePropertiesFromMatrix(CompoundTransform *self)
 		}
 	} else if (self->sourceOfTruth == CompoundTransform_SOURCE_MATRIX) {
 		(MatrixUtil_inited ? (void)0 : MatrixUtil_static_init()), MatrixUtil_decomposeMatrix(CompoundTransform_decomposition, self->_matrix, self->_transformX, self->_transformY);
-		self->_x = any_to_num(List_get(CompoundTransform_decomposition, 0));
-		self->_y = any_to_num(List_get(CompoundTransform_decomposition, 1));
+		self->_x = List_getNum(CompoundTransform_decomposition, 0);
+		self->_y = List_getNum(CompoundTransform_decomposition, 1);
 		self->_z = 0;
 		self->_rotationX = 0;
 		self->_rotationY = 0;
-		self->_rotationZ = any_to_num(List_get(CompoundTransform_decomposition, 2));
-		self->_scaleX = any_to_num(List_get(CompoundTransform_decomposition, 3));
-		self->_scaleY = any_to_num(List_get(CompoundTransform_decomposition, 4));
+		self->_rotationZ = List_getNum(CompoundTransform_decomposition, 2);
+		self->_scaleX = List_getNum(CompoundTransform_decomposition, 3);
+		self->_scaleY = List_getNum(CompoundTransform_decomposition, 4);
 		self->_scaleZ = 1;
 	}
 	self->_flags = AS3_UINT(((int32_t)(self->_flags) | (int32_t)(CompoundTransform_PROPERTIES_VALID)));
@@ -556,7 +555,7 @@ void CompoundTransform_static_init(void)
 	if (CompoundTransform_inited)
 		return;
 	CompoundTransform_inited = true;
-	CompoundTransform_decomposition = Vector_make(List_new(), false);
+	CompoundTransform_decomposition = Vector_make(List_newNums(), false);
 	CompoundTransform_RADIANS_PER_DEGREES = ((Number)Math_PI / 180);
 	CompoundTransform_static_block();
 }

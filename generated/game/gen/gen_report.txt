@@ -1,106 +1,131 @@
 as2c report
-classes written: 863
+classes written: 937
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 119
-  AsyncErrorEvent
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 185
+  ActivityEvent
   AudioPlaybackMode
-  BevelFilter
+  Avm1Flash
   BitmapDataChannel
   BitmapFilterQuality
   BitmapFilterType
-  BlurFilter
   Border
   BorderSkin
   BusyCursor
+  CSMSettings
+  Camera
   CapsStyle
+  Clipboard
+  ClipboardFormats
+  Collator
+  CollatorMode
   CollectionEvent
-  ColorMatrixFilter
-  Context3DCompareMode
-  Context3DTextureFormat
-  ConvolutionFilter
+  Context3DBufferUsage
+  Context3DClearMask
+  Context3DFillMode
+  Context3DRenderMode
+  CurrencyFormatter
+  CurrencyParseResult
+  DataEvent
   DatagramSocket
+  DateTimeFormatter
+  DateTimeNameContext
+  DateTimeNameStyle
+  DateTimeStyle
   DefinitionError
+  DeleteObjectSample
   DisplacementMapFilter
-  DropShadowFilter
   ErrorSkin
   EvalError
   ExtensionContext
   ExternalInterface
   FileFilter
   FileMode
+  FileReferenceList
   FileStream
   FilledElement
   FlexLoader
   FlexMouseEvent
   FlexShape
   FocusSkin
-  FontPosture
   FontType
-  FontWeight
+  FullScreenEvent
   GameInput
-  GlowFilter
-  GradientBevelFilter
-  GradientGlowFilter
   HaloFocusRect
   HighlightBitmapCaptureSkin
   IFactory
   IFill
+  ISearchableText
+  ISimpleTextSelection
   IStroke
-  InterpolationMethod
   InvalidSWFError
+  JPEGLoaderContext
   JointStyle
+  JustificationStyle
+  KeyboardType
   LineScaleMode
+  LocaleData
   MemoryError
-  MorphShape
+  Microphone
+  MicrophoneEnhancedMode
   MouseCursor
   MouseCursorData
   Multitouch
   MultitouchInputMode
+  NationalDigitsType
   NativeApplication
   NativeProcess
   NativeProcessExitEvent
   NativeProcessStartupInfo
+  NetConnection
   NetStatusEvent
+  NetStream
+  NewObjectSample
   NewgroundsAPIAsset_FlashAd_Container_23
   NewgroundsAPIAsset_Load_Indicator_3
+  NumberFormatter
+  NumberParseResult
   ObjectEncoding
-  Orientation3D
   PixelSnapping
+  PrintJob
+  PrintJobOptions
+  PrintJobOrientation
   ProgrammaticSkin
   Rect
   RectangularBorder
   RectangularDropShadow
+  Responder
+  Sample
   ScriptTimeoutError
-  ShaderInput
+  SecureSocket
+  SecurityPanel
   ShaderJob
-  ShaderParameter
-  SimpleButton
+  ShaderPrecision
   Skin
   SkinPartEvent
   SkinnableComponent
+  Socket
   SolidColor
   SolidColorStroke
+  SoundCodec
   SparkSkin
   SparkSkinForHalo
-  SpreadMethod
   SpriteAsset
+  StackFrame
   StackOverflowError
   StageDisplayState
   StageOrientation
   StageOrientationEvent
   StageQuality
-  StaticText
+  StageVideoEvent
+  StringTools
   StrokedElement
-  SwfCharacter
-  SwfChunk
-  SwfClip
-  SwfLive
-  SwfPlace
-  SwfShape
-  SwfTimeline
+  SyncEvent
   System
   SystemIdleMode
+  TextColorType
+  TextDisplayMode
+  TextRenderer
   ToolTipBorder
   TouchEvent
   TransformGestureEvent
@@ -108,7 +133,10 @@ classes not linked (nothing the document classes reach names them; the Flash com
   URLRequestHeader
   URLStream
   VerifyError
-  Video
+  VideoEvent
+  VideoStatus
+  XMLDocument
+  XMLSocket
   _main_Styles
   _main_Styles__embed_css_Assets_swf_mx_skins_cursor_BusyCursor_2069730596
   en_US$components_properties
@@ -118,17 +146,55 @@ classes not linked (nothing the document classes reach names them; the Flash com
   en_US$skins_properties
   en_US$styles_properties
   en_US$utils_properties
+  pkgfn_casi32
+  pkgfn_clearSamples
   pkgfn_clearTimeout
+  pkgfn_enterDebugger
+  pkgfn_fscommand
+  pkgfn_getClassByAlias
+  pkgfn_getGetterInvocationCount
+  pkgfn_getInvocationCount
+  pkgfn_getLexicalScopes
+  pkgfn_getMasterString
+  pkgfn_getMemberNames
+  pkgfn_getSampleCount
+  pkgfn_getSamples
+  pkgfn_getSavedThis
+  pkgfn_getSetterInvocationCount
+  pkgfn_getSize
+  pkgfn_isGetterSetter
+  pkgfn_lf32
+  pkgfn_lf64
+  pkgfn_li16
+  pkgfn_li32
+  pkgfn_li8
+  pkgfn_mfence
+  pkgfn_nameAt
+  pkgfn_nextIndex
+  pkgfn_pauseSampling
   pkgfn_registerClassAlias
+  pkgfn_sampleInternalAllocs
   pkgfn_sendToURL
-  pkgfn_setTimeout
+  pkgfn_setSamplerCallback
+  pkgfn_sf32
+  pkgfn_sf64
+  pkgfn_si16
+  pkgfn_si32
+  pkgfn_si8
+  pkgfn_startSampling
+  pkgfn_stopSampling
+  pkgfn_sxi1
+  pkgfn_sxi16
+  pkgfn_sxi8
+  pkgfn_valueAt
+  pkgvar__lists
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 15
   FlxU.as:329: public static function getClass(param1:String) : Class
   FlxU.as:331: return getDefinitionByName(param1) as Class;
-  Loader.as:130: return getDefinitionByName(name) as Class;
-  ApplicationDomain.as:25: return getDefinitionByName(name);
-  ApplicationDomain.as:31: return getDefinitionByName(name) != null;
+  Loader.as:145: return getDefinitionByName(name) as Class;
+  ApplicationDomain.as:26: return getDefinitionByName(name);
+  ApplicationDomain.as:32: return getDefinitionByName(name) != null;
   FlxNGPreloader.as:136: var _loc1_:Class = Class(getDefinitionByName(this.className));
   Singleton.as:26: public static function getClass(param1:String) : Class
   ISystemManager.as:48: function getDefinitionByName(param1:String) : Object;
@@ -150,5 +216,44 @@ texts by id (port/lang): 371 of 371 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 614
-  A ALL_TIME ALT API B BACKSLASH BACKSPACE C CAPSLOCK COLON COMMA CONTROL D DELETE DOWN E EIGHT ENTER ESCAPE F F1 FIVE FOUR G GET H HEAD HIDE I ID J K L L1 L2 LBRACKET LEFT M MINUS MOVE N NINE NORMAL NULL NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat O OFF ON ONE OPTIONS P PERIOD PLUS POST PUT Q QUOTE R R1 R2 RBRACKET RIGHT S SELECT SEMICOLON SEVEN SHIFT SHOW SIX SLASH SPACE START T TAB THREE TODAY TWO U UP UTC V VERSION_4_0 W X Y Z ZERO _bindings _bindingsBeginWithWord _bindingsByDestination _height _mouseX _mouseY _properties _width a activate adMask ad_status ad_url add addChild addEventListener addItem adsApproved alias align allowLoadBytesCodeExecution alpha alphaChanged already_voted altKey antiAliasType api_path app application apply artist as_version attributes auto autoLayout automationName automationTabularData automationValue b backgroundAlpha backgroundColor backgroundImage backgroundSize baseline best_ranks best_scores bg bitmapData bitmapEffectsCount bl board bold boom borderColor bottom br bubbles bundleName buttonDown cache call callLater callProperty callee can_read can_write cancel cancelable ceil cffHinting charAt child childDescriptors clear clearStyle clipAndEnableScrolling close color colorTransform command_id compatibilityVersion compiledLocales compiledResourceBundleNames compositeDuration computedMatrix concatenatedColorTransform concatenatedMatrix connect contains content contentHeight contentWidth create createAutomationIDPart createAutomationIDPartWithRequiredProperties createTip ctrlKey current currentCursorID currentCursorXOffset currentCursorYOffset currentDomain currentToolTip cursorHolder cursorIndex cursorManager data deactivate dead debug decompose defaultTextFormat deleteProperty deny_host deploy deployMouseShields description destroy direction disabledColor dispatchEvent displayObject document draft durationExplicitlySet effectiveAlpha effectiveVisibility effects embedFonts end enterFrame erase error errorMessage errorStringChanged error_code error_msg event eventHandler eventType execute extra f file fileSaved file_conditions file_size file_url filename files filterFunction fixBlocks float floor focus folder font fontAntiAliasType fontContext fontFamily fontGridFitType fontLookup fontSharpness fontSize fontStyle fontThickness fontWeight fonts frame frames g gameTime getAssociatedFactory getAutomationChildAt getAutomationChildren getDefinitionByName getDescendants getEffectsForProperty getFirstAvail getInstance getItemAt getLineMetrics getMedals getModule getProperty getRelativeMatrix3D getStyle getVisibleApplicationRect get_contents global gridFitType group_by group_id group_name group_type h handleKeyDown handleKeyUp hasComplexContent hasFontContextChanged hasFullClear hasGoodEnding hasGravityShock hasHighJump hasProperty hasSeenHelp hasSeenIsis hasTurbo hasWonBossRush hasWonGame hasWonHardMode hasWonInsaneMode height hide hideCursor hideEffect hideMiniMap hideOnEffectEnd hideTab horizontalCenter horizontalScrollPosition htmlText hurt i icon id id3 image_file_path includeReadOnly includeTransient indent index info inheritingStyles init initThemeColor initialize initialized input instance invalidateParentSizeAndDisplayList invert isAttribute isError italic items kerning keyDown key_conditions key_id key_name keys kill last layout layoutDirection leading left length letterSpacing listener load loadCustomLink loadFilesByDate loadFilesByViews loadMySite loadNewgrounds loadSaveFile loadScores loaded loaderInfo loadingClip locale localeChain localeCompare logCustomEvent lookupSaveFiles lookup_keys lookup_ratings m makeBlue max maxWidth medal medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals method min mixins mode moduleFactory mouseCatcher mouseDown mouseMove mouseUp move movie_name movie_url movie_version mx_internal_uid name newSaveFile nextName nextNameIndex nextValue ngLinkButton noTopMostIndex normal notifyStyleChangeInChildren numAutomationChildren num_results num_scores number numeric_value object on onTweenEnd onTweenUpdate open overlay overwrite owner paddingLeft paddingRight page parent parentDocument percentHeight percentWidth period perspectiveProjection pixelBounds play playReversed postScore preloader priority properties property prototype publisher_id push r randomize rateSaveFile rating_conditions rating_id ratings readObject ready realWidth recompose regenerateStyleCache registerToUseBusyCursor regular remove removeAllCursors removeBusyCursor removeChild removeCursor removeEventListener render repair repairAll repeat repeatCount repeatDelay replayAutomatableEvent request_portal_url reset resolveAutomationIDPart resourceBundles resourceModule response right saveFile save_file_path save_groups save_id scale scaleX scaleY score score_boards scores screen scroll searchString secure seed sendCommand sendEvent sendSecureCommand services session_id setActualSize setBusyCursor setColorTransform setCursor setProperty setResults setStyle setTargetAlpha setVisible setup shader sharpness shiftKey shoot shortcut show showCursor showCustomCursor showEffect silent size slice sm solid songName sort sort_conditions sound source specificity splice split stackTrace start startDelay status string stripUnchangedValues styleModule styleName substr subtract success systemManager tag target targetX text textAlign textDecoration textIndent thickness thumb thumbnail timer tl toFixed toJSON toLocaleLowerCase toLowerCase toUpperCase toXMLString toolTip toolTipIndex top topMostIndex total tr transform transformSize triggerEvent type uid unRegisterToUseBusyCursor uncaughtErrorEvents underline unload unloadAndStop unlockMedal update uris url useCapture useSWFBridge useWeakReference user user_email user_id user_name username val value vectorEffectsCount verticalCenter verticalScrollPosition visible votes w watched width writeBytes writeObject x xml y z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 659
+  A ALL_TIME ALPHANUMERIC_FULL ALPHANUMERIC_HALF ALT API B BACKSLASH BACKSPACE C CAPSLOCK CHINESE COLON COMMA CONTROL D DELETE DOWN E EIGHT ENTER ESCAPE F F1 FIVE FOUR G GET H HEAD HIDE I ID J JAPANESE_HIRAGANA JAPANESE_KATAKANA_FULL JAPANESE_KATAKANA_HALF K KOREAN L L1 L2 LBRACKET LEFT M MINUS MOVE N NINE NORMAL NULL NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat O OFF ON ONE OPTIONS P PERIOD PLUS POST PUT Q QUOTE R R1 R2 RBRACKET RIGHT S SELECT SEMICOLON SEVEN SHIFT SHOW SIX SLASH SPACE START T TAB THREE TODAY TWO U UNKNOWN UP UTC V VERSION_4_0 W X Y Z ZERO _bindings _bindingsBeginWithWord _bindingsByDestination _height _mouseX _mouseY _properties _width a activate adMask ad_status ad_url add addChild addEventListener addItem adsApproved alias align allowLoadBytesCodeExecution alpha alphaChanged already_voted altKey antiAliasType any api_path app application apply artist as_version ascent attributes auto autoLayout automationName automationTabularData automationValue b backgroundAlpha backgroundColor backgroundImage backgroundSize baseline best_ranks best_scores bg bitmapData bitmapEffectsCount bl blank board bold boom borderColor bottom br bubbles bundleName buttonDown c cache call callLater callProperty callee can_read can_write cancel cancelable caps ceil cffHinting charAt child childDescriptors clamp clear clearStyle clipAndEnableScrolling close color colorTransform command_id compatibilityVersion compiledLocales compiledResourceBundleNames compositeDuration computedMatrix concatenatedColorTransform concatenatedMatrix connect constructor contains content contentHeight contentWidth copy create createAutomationIDPart createAutomationIDPartWithRequiredProperties createTip ctrlKey current currentCursorID currentCursorXOffset currentCursorYOffset currentDomain currentToolTip cursorHolder cursorIndex cursorManager cut d data deactivate dead debug defaultTextFormat deleteProperty deny_host deploy deployMouseShields descent description destroy direction disabledColor dispatchEvent display displayObject document down draft durationExplicitlySet effectiveAlpha effectiveVisibility effects embedFonts end enterFrame erase error errorMessage errorStringChanged error_code error_msg event eventHandler eventPhase eventType execute extra f face file fileSaved file_conditions file_size file_url filename files filter filterFunction fixBlocks float floor focus folder font fontAntiAliasType fontContext fontFamily fontGridFitType fontLookup fontSharpness fontSize fontStyle fontThickness fontWeight fonts frame frames full g gameTime getAssociatedFactory getAutomationChildAt getAutomationChildren getDefinitionByName getDescendants getEffectsForProperty getFirstAvail getInstance getItemAt getLineMetrics getMedals getModule getProperty getRelativeMatrix3D getStyle getVisibleApplicationRect get_contents global gridFitType group_by group_id group_name group_type h handleKeyDown handleKeyUp hasComplexContent hasFontContextChanged hasFullClear hasGoodEnding hasGravityShock hasHighJump hasProperty hasSeenHelp hasSeenIsis hasTurbo hasWonBossRush hasWonGame hasWonHardMode hasWonInsaneMode height hide hideCursor hideEffect hideMiniMap hideOnEffectEnd hideTab horizontalCenter horizontalScrollPosition htmlText hurt i icon id id3 image_file_path includeReadOnly includeTransient indent index info inheritingStyles init initThemeColor initialize initialized inner input instance interpolationMethod invalidateParentSizeAndDisplayList invert isError italic items join keep kerning key keyDown key_conditions key_id key_name keys kill languages last layout layoutDirection leading left length letterSpacing link listener load loadCustomLink loadFilesByDate loadFilesByViews loadMySite loadNewgrounds loadSaveFile loadScores loaded loaderInfo loadingClip locale localeChain localeCompare logCustomEvent lookupSaveFiles lookup_keys lookup_ratings m makeBlue marginLeft marginRight max maxWidth medal medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals method min mixins mode moduleFactory mouseCatcher mouseDown mouseMove mouseUp move movie_name movie_url movie_version mx_internal_uid name nativePath nearest newSaveFile nextName nextNameIndex nextValue ngLinkButton noTopMostIndex normal notifyStyleChangeInChildren numAutomationChildren num_results num_scores number numeric_value object on onTweenEnd onTweenUpdate one open overlay overwrite owner paddingLeft paddingRight page parent parentDocument parseError paste percentHeight percentWidth period perspectiveProjection picture pixelBounds play playReversed postScore preloader print priority properties property prototype publisher_id push r randomize rateSaveFile rating_conditions rating_id ratings readObject ready realWidth regenerateStyleCache registerToUseBusyCursor regular remove removeAllCursors removeBusyCursor removeChild removeCursor removeEventListener removed render repair repairAll repeat repeatCount repeatDelay replayAutomatableEvent request_portal_url reset resolveAutomationIDPart resourceBundles resourceModule response right saveFile save_file_path save_groups save_id scale scaleX scaleY score score_boards scores screen scroll searchString secure seed selectAll sendCommand sendEvent sendSecureCommand services session_id setActualSize setBusyCursor setColorTransform setCursor setProperty setResults setStyle setTargetAlpha setVisible setup shader sharpness shiftKey shoot shortcut show showCursor showCustomCursor showEffect silent size slice sm solid songName sort sort_conditions sound source space specificity splice split spreadMethod stackTrace start startDelay status string stripUnchangedValues styleModule styleName substr subtract success systemManager tag target targetX text textAlign textDecoration textIndent thickness thumb thumbnail timer title tl toFixed toJSON toLocaleLowerCase toLowerCase toUpperCase toXMLString toolTip toolTipIndex top topMostIndex total tr transform transformSize transparent triggerEvent type uid unRegisterToUseBusyCursor uncaughtErrorEvents underline unload unloadAndStop unlockMedal up update uris url useCapture useSWFBridge useWeakReference user user_email user_id user_name username val value vectorEffectsCount verticalCenter verticalScrollPosition visible votes w watched width writeBytes writeObject x xml y z
+
+faults on the 3DS (faults.py): 0 will be wrong or slow, 32 to look at
+  SPEED
+     * script: about 98 thousand steps of the game's own code a frame
+     * XML search: MiniMap.as:508  Attr, loops 1, ifs 3: an XML searched: every node is walked (and 5 more there)
+          ENTER_FRAME > FlxGame.update > Player.update > Player.setSaveCoords > MiniMap.saveAll
+     * XML search: UniqueBlocks.as:39  Attr, loops 1, ifs 3: an XML searched: every node is walked (and 1 more there)
+          ENTER_FRAME > FlxGame.update > Player.update > Player.setSaveCoords > UniqueBlocks.saveAll
+     * script of: MiniMap.as:360  19% of them; looked up by name 75%
+          ENTER_FRAME > FlxGroup.killMembers > Boss4SecondForm.kill > MiniMap.setMapLittle > MiniMap.resizeMiniMap
+     * script of: MiniMap.as:399  10% of them; looked up by name 56%; texts made 12%
+          ENTER_FRAME > FlxGame.update > MiniMap.update > MiniMap.updateMiniMap
+     * script of: org/flixel/FlxSprite.as:564  8% of them; looked up by name 27%
+          ENTER_FRAME > FlxGame.update > MiniMap.update > MiniMap.updateMiniMap > FlxSprite.play
+     * script of: org/flixel/FlxTilemap.as:382  6% of them
+          ENTER_FRAME > FlxGroup.render > FlxGroup.renderMembers > FlxTilemap.render > FlxTilemap.renderTilemap
+     * new picture: org/flixel/FlxText.as:214  BitmapData, loops 0, ifs 2: a new picture each time: memory, an upload (and 2 more there)
+          ENTER_FRAME > FlxGame.update > FlxState.preProcess > FlxSprite.fill > FlxText.calcFrame
+     * new picture: org/flixel/FlxSprite.as:664  BitmapData, loops 0, ifs 3: a new picture each time: memory, an upload
+          ENTER_FRAME > FlxState.preProcess > FlxSprite.fill > FlxSprite.calcFrame > FlxSprite.drawBounds
+     * drawn again: org/flixel/FlxText.as:261  draw, loops 0, ifs 2: an object with all its children drawn into a picture (TextField) (and 5 more there)
+          ENTER_FRAME > FlxGame.update > FlxState.preProcess > FlxSprite.fill > FlxText.calcFrame
+  WAITING
+     * load without a way out: org/flixel/data/FlxKong.as:27  Loader.load: listens to its end, not to its failure
+  NOT LIKE FLASH
+     * does nothing here: Utility.as:32  Error.getStackTrace
+          ENTER_FRAME > FlxGroup.kill > FlxGroup.killMembers > Player.kill > Utility.stackTrace
+     * does nothing here: org/flixel/FlxSound.as:343  Sound.close
+          ENTER_FRAME > FlxGame.create > FlxGame.switchState > FlxG.destroySounds > FlxSound.destroy
+     * class: spark/components/supportClasses/GroupBase.as:658  ShaderFilter: Pixel Bender is not run (and 1 more there)
+  INPUT
+     * keys: no button gives A (MainMenu.as:1917), D (MainMenu.as:1917), ENTER (MainMenu.as:1897), H (MainMenu.as:1917), J (MainMenu.as:1897), K (MainMenu.as:1897), M (MainMenu.as:1917), ONE (MainMenu.as:1917), P (MainMenu.as:1917), S (MainMenu.as:1917)
+     * mouse: org/flixel/FlxGame.as:377  1 listeners for the wheel: it needs a button
+          ENTER_FRAME > FlxGame.update > Boss3Rush.update > Boss3Rush.addNewShields > FlxGame.create
+  TEXT
+     * small text: org/flixel/FlxGame.as:396  size 8 is 4.0 pixels on the upper screen (2 places)
+          ENTER_FRAME > FlxGame.update > Boss3Rush.update > Boss3Rush.addNewShields > FlxGame.create
+     * small text: org/flixel/data/FlxConsole.as:68  size 10 is 5.0 pixels on the upper screen (2 places)
+          ENTER_FRAME > Boss3Rush.update > Boss3Rush.addNewShields > FlxGame.create > FlxConsole.FlxConsole

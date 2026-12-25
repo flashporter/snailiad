@@ -12,6 +12,7 @@ const As3Class LuminosityShader_class = {
 	"LuminosityShader", &Shader_class, (void *(*)(void))LuminosityShader_new,
 	.gcRefs = LuminosityShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::LuminosityShader",
 };
 
 LuminosityShader *LuminosityShader_new(void)

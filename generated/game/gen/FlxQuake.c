@@ -5,6 +5,7 @@ const As3Class FlxQuake_class = {
 	"FlxQuake", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel.data::FlxQuake",
 };
 
 FlxQuake *FlxQuake_new(uint32_t param1)

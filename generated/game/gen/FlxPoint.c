@@ -5,6 +5,7 @@ const As3Class FlxPoint_class = {
 	"FlxPoint", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel::FlxPoint",
 };
 
 FlxPoint *FlxPoint_new(Number param1, Number param2)

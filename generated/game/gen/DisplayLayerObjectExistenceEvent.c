@@ -7,6 +7,7 @@ const char *DisplayLayerObjectExistenceEvent_OBJECT_REMOVE = "objectRemove";
 
 static const GameVT DisplayLayerObjectExistenceEvent_gvt = {
 	.Event_clone = (void *)DisplayLayerObjectExistenceEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef DisplayLayerObjectExistenceEvent_gcRefs[] = {
 	{(uint16_t)offsetof(DisplayLayerObjectExistenceEvent, type), 0},
@@ -19,6 +20,7 @@ const As3Class DisplayLayerObjectExistenceEvent_class = {
 	.gvt = &DisplayLayerObjectExistenceEvent_gvt,
 	.gcRefs = DisplayLayerObjectExistenceEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "spark.events::DisplayLayerObjectExistenceEvent",
 };
 
 DisplayLayerObjectExistenceEvent *DisplayLayerObjectExistenceEvent_new(const char *param1, bool param2, bool param3, DisplayObject *param4, int32_t param5)

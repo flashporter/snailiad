@@ -12,6 +12,7 @@ const As3Class SaturationShader_class = {
 	"SaturationShader", &Shader_class, (void *(*)(void))SaturationShader_new,
 	.gcRefs = SaturationShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::SaturationShader",
 };
 
 SaturationShader *SaturationShader_new(void)

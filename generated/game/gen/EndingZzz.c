@@ -96,7 +96,7 @@ void EndingZzz_ctor(EndingZzz *self, Number param1, Number param2)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Zzz_)), true, true, AS3_UINT(EndingZzz_IMG_WIDTH), AS3_UINT(EndingZzz_IMG_HEIGHT), false);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 2, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 2, true);
 	FlxSprite_set_alpha((FlxSprite *)self, 0);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }

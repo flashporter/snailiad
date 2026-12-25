@@ -103,7 +103,7 @@ void Boss1Boomerang_ctor(Boss1Boomerang *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_PlayerBullet5_)), true, true, AS3_UINT(Boss1Boomerang_WIDTH), AS3_UINT(Boss1Boomerang_HEIGHT), false);
 	self->width = Boss1Boomerang_WIDTH;
 	self->height = Boss1Boomerang_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 45, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7), 45, true);
 }
 
 void Boss1Boomerang_shoot(Boss1Boomerang *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4, Number param5)

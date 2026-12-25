@@ -59,6 +59,7 @@ const As3Class FlxFade_class = {
 	.gvt = &FlxFade_gvt,
 	.gcRefs = FlxFade_gcRefs,
 	.gcRefCount = 28,
+	.qualified = "org.flixel.data::FlxFade",
 };
 
 FlxFade *FlxFade_new(void)

@@ -9,6 +9,7 @@ const As3Class DisplayObjectSharingMode_class = {
 	"DisplayObjectSharingMode", NULL, (void *(*)(void))DisplayObjectSharingMode_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "spark.core::DisplayObjectSharingMode",
 };
 
 DisplayObjectSharingMode *DisplayObjectSharingMode_new(void)

@@ -8,6 +8,7 @@ const As3Class ResizeMode_class = {
 	"ResizeMode", NULL, (void *(*)(void))ResizeMode_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "spark.components::ResizeMode",
 };
 
 ResizeMode *ResizeMode_new(void)

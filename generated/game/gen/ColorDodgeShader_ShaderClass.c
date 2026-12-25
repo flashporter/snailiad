@@ -3,6 +3,7 @@
 
 const As3Class ColorDodgeShader_ShaderClass_class = {
 	"ColorDodgeShader_ShaderClass", &ByteArrayAsset_class, (void *(*)(void))ColorDodgeShader_ShaderClass_new,
+	.qualified = "mx.graphics.shaderClasses::ColorDodgeShader_ShaderClass",
 };
 
 ColorDodgeShader_ShaderClass *ColorDodgeShader_ShaderClass_new(void)

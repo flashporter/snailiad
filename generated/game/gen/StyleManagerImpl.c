@@ -39,8 +39,8 @@ static const GameVT StyleManagerImpl_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -111,6 +111,7 @@ const As3Class StyleManagerImpl_class = {
 	.gvt = &StyleManagerImpl_gvt,
 	.gcRefs = StyleManagerImpl_gcRefs,
 	.gcRefCount = 19,
+	.qualified = "mx.styles::StyleManagerImpl",
 };
 
 StyleManagerImpl *StyleManagerImpl_new(void *param1)
@@ -227,6 +228,8 @@ Any StyleManagerImpl_get_inheritingStyles(StyleManagerImpl *self)
 	Any _loc1_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc2_ = any_obj(NULL);
 	_loc3_ = any_obj(NULL);
@@ -236,7 +239,10 @@ Any StyleManagerImpl_get_inheritingStyles(StyleManagerImpl *self)
 	_loc1_ = self->_inheritingStyles;
 	if (StyleManagerImpl_get_parent(self) != NULL) {
 		_loc2_ = V_IStyleManager_get_inheritingStyles(StyleManagerImpl_get_parent(self));
-		for (_l1 = any_keys(_loc2_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = _loc2_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc3_ = List_get(_l1, _i1);
 			if (any_strict_eq(dyn_index_in(&StyleManagerImpl_class, _loc1_, _loc3_), ANY_UNDEF)) {
 				dyn_index_set_in(&StyleManagerImpl_class, _loc1_, _loc3_, dyn_index_in(&StyleManagerImpl_class, _loc2_, _loc3_));
@@ -312,19 +318,29 @@ As3List *StyleManagerImpl_get_selectors(StyleManagerImpl *self)
 	As3List *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NULL;
 	_loc1_ = List_new();
-	for (_l1 = any_keys(self->_selectors), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = self->_selectors, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		List_push(AS3_NN(As3List *, _loc1_), any_str(_loc2_));
 	}
 	if (StyleManagerImpl_get_parent(self) != NULL) {
 		_loc3_ = V_IStyleManager2_get_selectors(StyleManagerImpl_get_parent(self));
-		for (_l2 = any_keys(any_obj(_loc3_)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_o2 = any_obj(_loc3_), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (any_key_gone(_o2, _l2, _i2, _d2)) {
+				continue;
+			}
 			_loc2_ = any_coerce_str(List_get(_l2, _i2));
 			List_push(AS3_NN(As3List *, _loc1_), any_str(_loc2_));
 		}
@@ -751,10 +767,10 @@ void StyleManagerImpl_getColorNames(StyleManagerImpl *self, As3List *param1)
 	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		if (!any_is_null(List_get(param1, _loc3_)) && isnan((Number)(any_to_num(List_get(param1, _loc3_))))) {
+		if (!any_is_null(List_get(param1, _loc3_)) && isnan((Number)(List_getNum(param1, _loc3_)))) {
 			_loc4_ = StyleManagerImpl_getColorName((StyleManagerImpl *)self, List_get(param1, _loc3_));
 			if (_loc4_ != StyleManager_NOT_A_COLOR) {
-				List_set(param1, _loc3_, any_num(_loc4_));
+				List_setNum(param1, _loc3_, (Number)(_loc4_));
 			}
 		}
 		_loc3_++;

@@ -120,10 +120,10 @@ void EnemyKitty2_ctor(EnemyKitty2 *self, int32_t param1, int32_t param2)
 	param1 -= EnemyKitty2_IMG_OFS_X;
 	param2 -= EnemyKitty2_IMG_OFS_Y;
 	self->hopNum = AS3_INT(as3_mod(param1, List_length(AS3_NN(As3List *, EnemyKitty2_HOP_TIMEOUTS))));
-	self->hopTimeout = any_to_num(List_get(EnemyKitty2_HOP_TIMEOUTS, self->hopNum));
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "up", LIST(any_num(1)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "down", LIST(any_num(2)), 0, true);
+	self->hopTimeout = List_getNum(EnemyKitty2_HOP_TIMEOUTS, self->hopNum);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "up", LIST_NUMS(1), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "down", LIST_NUMS(2), 0, true);
 	AS3_NN(FlxPoint *, self->acceleration)->y = 1200;
 	if (self->x > AS3_NN(Player *, PlayState_player)->x) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_RIGHT);
@@ -183,15 +183,15 @@ void EnemyKitty2_update(EnemyKitty2 *self)
 					self->attacking = false;
 					if (self->x > AS3_NN(Player *, PlayState_player)->x) {
 						AS3_NN(FlxPoint *, self->velocity)->x = (-120);
-						AS3_NN(FlxPoint *, self->velocity)->y = ((-310) * any_to_num(List_get(EnemyKitty2_HOP_HEIGHT, self->hopNum)));
+						AS3_NN(FlxPoint *, self->velocity)->y = ((-310) * List_getNum(EnemyKitty2_HOP_HEIGHT, self->hopNum));
 					} else {
 						AS3_NN(FlxPoint *, self->velocity)->x = 120;
-						AS3_NN(FlxPoint *, self->velocity)->y = ((-310) * any_to_num(List_get(EnemyKitty2_HOP_HEIGHT, self->hopNum)));
+						AS3_NN(FlxPoint *, self->velocity)->y = ((-310) * List_getNum(EnemyKitty2_HOP_HEIGHT, self->hopNum));
 					}
 				}
 				++self->hopNum;
 				self->hopNum = AS3_INT(as3_mod(self->hopNum, List_length(AS3_NN(As3List *, EnemyKitty2_HOP_TIMEOUTS))));
-				self->hopTimeout = any_to_num(List_get(EnemyKitty2_HOP_TIMEOUTS, self->hopNum));
+				self->hopTimeout = List_getNum(EnemyKitty2_HOP_TIMEOUTS, self->hopNum);
 			}
 		}
 	}
@@ -242,6 +242,6 @@ void EnemyKitty2_static_init(void)
 		return;
 	EnemyKitty2_inited = true;
 	Enemy_static_init();
-	EnemyKitty2_HOP_TIMEOUTS = LIST(any_num(0.7), any_num(0.8), any_num(0.6), any_num(0.7), any_num(0.8), any_num(0.6), any_num(0.7), any_num(0.8), any_num(0.6));
-	EnemyKitty2_HOP_HEIGHT = LIST(any_num(1), any_num(1), any_num(1), any_num(1.2), any_num(1.3), any_num(1), any_num(1.2), any_num(1), any_num(0.9));
+	EnemyKitty2_HOP_TIMEOUTS = LIST_NUMS(0.7, 0.8, 0.6, 0.7, 0.8, 0.6, 0.7, 0.8, 0.6);
+	EnemyKitty2_HOP_HEIGHT = LIST_NUMS(1, 1, 1, 1.2, 1.3, 1, 1.2, 1, 0.9);
 }

@@ -13,6 +13,7 @@ const As3Class SystemManagerGlobals_class = {
 	"SystemManagerGlobals", NULL, (void *(*)(void))SystemManagerGlobals_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.managers::SystemManagerGlobals",
 };
 
 SystemManagerGlobals *SystemManagerGlobals_new(void)

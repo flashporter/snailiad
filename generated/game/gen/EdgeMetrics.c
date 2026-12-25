@@ -8,6 +8,7 @@ const As3Class EdgeMetrics_class = {
 	"EdgeMetrics", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::EdgeMetrics",
 };
 
 EdgeMetrics *EdgeMetrics_new(Number param1, Number param2, Number param3, Number param4)

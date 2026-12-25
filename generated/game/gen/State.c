@@ -7,8 +7,8 @@ static const GameVT State_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -28,6 +28,7 @@ const As3Class State_class = {
 	.gvt = &State_gvt,
 	.gcRefs = State_gcRefs,
 	.gcRefCount = 6,
+	.qualified = "mx.states::State",
 };
 
 State *State_new(Any param1)
@@ -47,11 +48,16 @@ void State_ctor(State *self, Any param1)
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_STORE_FIELD(As3List *, self, self->overrides, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->stateGroups, List_new());
 	_loc2_ = NULL;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&State_class, any_obj(self), any_str(_loc2_), dyn_index_in(&State_class, param1, any_str(_loc2_)));
 	}

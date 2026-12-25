@@ -126,7 +126,7 @@ void EnemyFireball2_ctor(EnemyFireball2 *self, int32_t param1, int32_t param2, b
 	self->height = EnemyFireball2_IMG_HEIGHT;
 	param1 -= EnemyFireball2_IMG_OFS_X;
 	param2 -= EnemyFireball2_IMG_OFS_Y;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 6, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, param1, (int32_t)(uint32_t)(((int64_t)param2 + 16)))) {
 		self->mode = EnemyFireball2_MODE_BOTTOM;

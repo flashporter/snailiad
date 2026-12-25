@@ -107,9 +107,9 @@ void Boss2RushFoot_ctor(Boss2RushFoot *self, int32_t param1, int32_t param2, boo
 	if (self->_isLeftFoot) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
-	FlxSprite_addAnimation((FlxSprite *)self, "hurt", LIST(any_num(1)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "hurt", LIST_NUMS(1), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

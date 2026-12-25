@@ -9,6 +9,7 @@ const As3Class FlxMouse_class = {
 	"FlxMouse", NULL, (void *(*)(void))FlxMouse_new,
 	.gcRefs = FlxMouse_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "org.flixel.data::FlxMouse",
 };
 
 FlxMouse *FlxMouse_new(void)

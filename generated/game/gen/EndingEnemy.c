@@ -175,272 +175,272 @@ void EndingEnemy_ctor(EndingEnemy *self, int32_t param1, int32_t param2, int32_t
 	switch (_s2) {
 	case 0:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySpikey_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 6, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 6, true);
 		break;
 	case 1:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySpikey2_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 6, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 6, true);
 		break;
 	case 2:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBabyfish_)), true, true, 13, 10, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(0), any_num(1), any_num(1), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(0)), 10, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0), 10, true);
 		break;
 	case 3:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBabyfish_)), true, true, 13, 10, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(2), any_num(3), any_num(2), any_num(3), any_num(2), any_num(3), any_num(2), any_num(2), any_num(3), any_num(3), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(3), any_num(3), any_num(3), any_num(2)), 12, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(2, 3, 2, 3, 2, 3, 2, 2, 3, 3, 2, 2, 2, 3, 3, 3, 3, 3, 2), 12, true);
 		break;
 	case 4:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyFloatSpike_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 5:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyFloatSpike2_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 6:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBlob_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 7:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBlob_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(4)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(4), 0, true);
 		break;
 	case 8:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBlob_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(12)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(12), 0, true);
 		break;
 	case 9:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBlob_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(8)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(8), 0, true);
 		break;
 	case 10:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBird_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)), 20, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 20, true);
 		break;
 	case 11:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBird2_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)), 18, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 18, true);
 		break;
 	case 12:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBat_)), true, true, 32, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(1), any_num(2)), 6, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(1, 2), 6, true);
 		break;
 	case 13:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyFireball_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 6, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 6, true);
 		break;
 	case 14:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyFireball2_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(2), any_num(3), any_num(0), any_num(1)), 6.1, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(2, 3, 0, 1), 6.1, true);
 		break;
 	case 15:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySnelk_)), true, true, 24, 24, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 16:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyKitty2_)), true, true, 32, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 17:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyDandelion_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 18:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyCannonBottom_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		self->y += 16;
 		break;
 	case 19:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyCannon_)), true, true, 48, 48, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(1)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(1), 0, true);
 		break;
 	case 20:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyCannonBottom2_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		self->y += 16;
 		break;
 	case 21:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyCannon2_)), true, true, 48, 48, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(3)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(3), 0, true);
 		break;
 	case 22:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySnake_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 10, true);
 		break;
 	case 23:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySnake2_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 10, true);
 		break;
 	case 24:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySnake3_)), true, true, 25, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 10, true);
 		break;
 	case 25:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySpider_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 6, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 6, true);
 		break;
 	case 26:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySpider2_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 8, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 8, true);
 		break;
 	case 27:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyGravTurtle_)), true, true, 16, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 3, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 3, true);
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
 		break;
 	case 28:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyGravTurtle2_)), true, true, 16, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 3, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 3, true);
 		break;
 	case 29:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyKurage_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 4, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 4, true);
 		break;
 	case 30:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemySeahorse_)), true, true, 16, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 31:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyTallfish_)), true, true, 32, 48, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(3), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(3), any_num(3), any_num(0)), 10, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 3, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0), 10, true);
 		break;
 	case 32:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyTallfish2_)), true, true, 32, 48, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(3), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(3), any_num(3), any_num(0)), 11, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 3, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0), 11, true);
 		break;
 	case 33:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyWalleye_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 34:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyPincer_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 10, true);
 		break;
 	case 35:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyPincer2_)), true, true, 16, 16, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 10, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 10, true);
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
 		break;
 	case 36:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyGear_)), true, true, 32, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 30, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 30, true);
 		break;
 	case 37:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyDrone_)), true, true, 24, 29, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 18, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 18, true);
 		break;
 	case 38:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EnemyBalloon_)), true, true, 16, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 39:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss1_)), true, true, 48, 48, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 40:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss1Eyes_)), true, true, 48, 48, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 41:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss1Hand_)), true, true, 24, 24, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(5)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(5), 0, true);
 		self->_hand = true;
 		self->_handTheta = (((Number)(2 * Math_PI) / 6) * 1);
 		break;
 	case 42:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss1Hand_)), true, true, 24, 24, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(5)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(5), 0, true);
 		self->_hand = true;
 		self->_handTheta = (((Number)(2 * Math_PI) / 6) * 2);
 		break;
 	case 43:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss1Hand_)), true, true, 24, 24, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(5)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(5), 0, true);
 		self->_hand = true;
 		self->_handTheta = (((Number)(2 * Math_PI) / 6) * 3);
 		break;
 	case 44:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss1Hand_)), true, true, 24, 24, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(5)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(5), 0, true);
 		self->_hand = true;
 		self->_handTheta = (((Number)(2 * Math_PI) / 6) * 4);
 		break;
 	case 45:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss1Hand_)), true, true, 24, 24, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(5)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(5), 0, true);
 		self->_hand = true;
 		self->_handTheta = (((Number)(2 * Math_PI) / 6) * 5);
 		break;
 	case 46:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss1Hand_)), true, true, 24, 24, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(5)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(5), 0, true);
 		self->_hand = true;
 		self->_handTheta = (((Number)(2 * Math_PI) / 6) * 6);
 		break;
 	case 47:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss2Foot_)), true, true, 190, 156, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
 		break;
 	case 48:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss2Foot_)), true, true, 190, 156, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 49:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss2Eye_)), true, true, 100, 52, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 50:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss2Eyelid_)), true, true, 100, 52, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 51:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss2Pupil_)), true, true, 100, 52, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 52:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss3_)), true, true, 128, 128, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 1, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 1, true);
 		break;
 	case 53:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss3RushSpawn_)), true, true, 64, 64, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 54:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4_)), true, true, 32, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 2.9, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 2.9, true);
 		break;
 	case 55:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4SecondForm_)), true, true, 80, 44, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 3.1, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 3.1, true);
 		break;
 	case 56:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SnailySnail_)), true, true, 32, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1)), 3, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1), 3, true);
 		break;
 	case 57:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_SnailySnail_)), true, true, 32, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(80), any_num(81)), 3.05, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(80, 81), 3.05, true);
 		break;
 	case 58:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_PixelPeople_)), true, true, 18, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(1)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(1), 0, true);
 		break;
 	case 59:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_PixelPeople_)), true, true, 18, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		break;
 	case 60:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_PixelPeople_)), true, true, 18, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(2)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(2), 0, true);
 		break;
 	case 61:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_PixelPeople_)), true, true, 18, 32, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(3)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(3), 0, true);
 		break;
 	case 62:
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_TheEnd_)), true, true, 194, 122, false);
-		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+		FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 		;
 	}
 	FlxSprite_play((FlxSprite *)self, "normal", false);

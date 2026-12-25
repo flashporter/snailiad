@@ -12,6 +12,7 @@ const As3Class SoftLightShader_class = {
 	"SoftLightShader", &Shader_class, (void *(*)(void))SoftLightShader_new,
 	.gcRefs = SoftLightShader_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.graphics.shaderClasses::SoftLightShader",
 };
 
 SoftLightShader *SoftLightShader_new(void)

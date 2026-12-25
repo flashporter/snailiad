@@ -108,7 +108,7 @@ void TurboFire_ctor(TurboFire *self, int32_t param1, int32_t param2)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ItemRapidFire_)), true, true, AS3_UINT(TurboFire_IMG_WIDTH), AS3_UINT(TurboFire_IMG_HEIGHT), false);
 	self->width = TurboFire_IMG_WIDTH;
 	self->height = TurboFire_IMG_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 8, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), 8, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

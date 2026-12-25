@@ -104,7 +104,7 @@ void Boss4Bullet7_ctor(Boss4Bullet7 *self)
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_Boss4Bullet7_)), true, true, AS3_UINT(Boss4Bullet7_WIDTH), AS3_UINT(Boss4Bullet7_HEIGHT), false);
 	self->width = Boss4Bullet7_WIDTH;
 	self->height = Boss4Bullet7_HEIGHT;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 30, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3), 30, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

@@ -119,7 +119,7 @@ void Grass_ctor(Grass *self, int32_t param1, int32_t param2)
 	} else if ((PlayState_player != NULL) && AS3_NN(Player *, PlayState_player)->_easyMode) {
 		self->hp = AS3_INT(((Number)self->hp * 2));
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->_collidedThisFrame = false;
 	self->active = true;

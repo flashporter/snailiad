@@ -11,6 +11,7 @@ const As3Class CursorQueueItem_class = {
 	"CursorQueueItem", NULL, (void *(*)(void))CursorQueueItem_new,
 	.gcRefs = CursorQueueItem_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.managers::CursorQueueItem",
 };
 
 CursorQueueItem *CursorQueueItem_new(void)

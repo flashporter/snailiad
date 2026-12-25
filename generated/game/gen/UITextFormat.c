@@ -51,6 +51,7 @@ const As3Class UITextFormat_class = {
 	"UITextFormat", &TextFormat_class, NULL,
 	.gcRefs = UITextFormat_gcRefs,
 	.gcRefCount = 25,
+	.qualified = "mx.core::UITextFormat",
 };
 
 UITextFormat *UITextFormat_new(void *param1, const char *param2, Any param3, Any param4, Any param5, Any param6, Any param7, const char *param8, const char *param9, const char *param10, Any param11, Any param12, Any param13, Any param14)

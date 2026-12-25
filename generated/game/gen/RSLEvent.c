@@ -8,6 +8,7 @@ const char *RSLEvent_RSL_PROGRESS = "rslProgress";
 
 static const GameVT RSLEvent_gvt = {
 	.Event_clone = (void *)RSLEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef RSLEvent_gcRefs[] = {
 	{(uint16_t)offsetof(RSLEvent, type), 0},
@@ -22,6 +23,7 @@ const As3Class RSLEvent_class = {
 	.gvt = &RSLEvent_gvt,
 	.gcRefs = RSLEvent_gcRefs,
 	.gcRefCount = 6,
+	.qualified = "mx.events::RSLEvent",
 };
 
 RSLEvent *RSLEvent_new(const char *param1, bool param2, bool param3, int32_t param4, int32_t param5, int32_t param6, int32_t param7, URLRequest *param8, const char *param9, bool param10)

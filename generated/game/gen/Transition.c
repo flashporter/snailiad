@@ -12,6 +12,7 @@ const As3Class Transition_class = {
 	"Transition", NULL, (void *(*)(void))Transition_new,
 	.gcRefs = Transition_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.states::Transition",
 };
 
 Transition *Transition_new(void)

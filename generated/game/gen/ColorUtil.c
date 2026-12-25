@@ -7,6 +7,7 @@ const As3Class ColorUtil_class = {
 	"ColorUtil", NULL, (void *(*)(void))ColorUtil_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::ColorUtil",
 };
 
 ColorUtil *ColorUtil_new(void)

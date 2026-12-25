@@ -118,7 +118,7 @@ void EnemyBalloon_ctor(EnemyBalloon *self, int32_t param1, int32_t param2)
 	self->originX = param1;
 	self->originY = param2;
 	EnemyBalloon_updatePosition((EnemyBalloon *)self);
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->active = true;
 }

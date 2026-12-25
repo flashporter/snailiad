@@ -10,6 +10,7 @@ const As3Class FontStyle_class = {
 	"FontStyle", NULL, (void *(*)(void))FontStyle_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.text::FontStyle",
 };
 
 FontStyle *FontStyle_new(void)

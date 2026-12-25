@@ -8,6 +8,7 @@ const As3Class FlxMonitor_class = {
 	"FlxMonitor", NULL, NULL,
 	.gcRefs = FlxMonitor_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "org.flixel::FlxMonitor",
 };
 
 FlxMonitor *FlxMonitor_new(uint32_t param1, Number param2)

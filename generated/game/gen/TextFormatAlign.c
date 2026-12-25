@@ -12,6 +12,7 @@ const As3Class TextFormatAlign_class = {
 	"TextFormatAlign", NULL, (void *(*)(void))TextFormatAlign_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.text::TextFormatAlign",
 };
 
 TextFormatAlign *TextFormatAlign_new(void)

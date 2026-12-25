@@ -11,6 +11,7 @@ const As3Class StyleModuleInfo_class = {
 	"StyleModuleInfo", NULL, NULL,
 	.gcRefs = StyleModuleInfo_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.styles::StyleModuleInfo",
 };
 
 StyleModuleInfo *StyleModuleInfo_new(void *param1, Any param2, Any param3)

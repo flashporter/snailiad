@@ -246,7 +246,7 @@ void MiniMap_ctor(MiniMap *self)
 			dyn_index_set_in(&MiniMap_class, List_get(self->_display, _loc1_), any_num(_loc2_), any_obj(_loc3_));
 			_loc4_ = 0;
 			while (_loc4_ < 240) {
-				_t23 = as3_num_toString(_loc4_, 10), FlxSprite_addAnimation((FlxSprite *)_loc3_, _t23, LIST(any_num(_loc4_)), 0, true);
+				_t23 = as3_num_toString(_loc4_, 10), FlxSprite_addAnimation((FlxSprite *)_loc3_, _t23, LIST_NUMS(_loc4_), 0, true);
 				FlxSprite_play((FlxSprite *)_loc3_, MiniMap_BLANK_TILE, false);
 				_loc4_++;
 			}
@@ -272,7 +272,7 @@ void MiniMap_ctor(MiniMap *self)
 			dyn_index_set_in(&MiniMap_class, List_get(self->_specialDisplay, _loc1_), any_num(_loc2_), any_obj(_loc3_));
 			_loc4_ = 0;
 			while (_loc4_ < 5) {
-				_t31 = as3_num_toString(_loc4_, 10), FlxSprite_addAnimation((FlxSprite *)_loc3_, _t31, LIST(any_num(_loc4_)), 0, true);
+				_t31 = as3_num_toString(_loc4_, 10), FlxSprite_addAnimation((FlxSprite *)_loc3_, _t31, LIST_NUMS(_loc4_), 0, true);
 				FlxSprite_play((FlxSprite *)_loc3_, "0", false);
 				_loc4_++;
 			}
@@ -284,8 +284,8 @@ void MiniMap_ctor(MiniMap *self)
 	FlxSprite_loadGraphic((FlxSprite *)self->_center, (*((Art_inited ? (void)0 : Art_static_init()), &Art_MiniMapCenter_)), true, false, AS3_UINT(MiniMap_TILE_WIDTH), AS3_UINT(MiniMap_TILE_HEIGHT), false);
 	_t33 = self->_center, AS3_NN(FlxSprite *, _t33)->x = (_t34 = MiniMap_getXPos((MiniMap *)self), (_t34 + (_t35 = MiniMap_TILE_WIDTH, ((Number)_t35 * (MiniMap_getCenterCol((MiniMap *)self))))));
 	_t36 = self->_center, AS3_NN(FlxSprite *, _t36)->y = ((_t37 = MiniMap_getYPos((MiniMap *)self), (_t37 + (_t38 = MiniMap_TILE_HEIGHT, ((Number)_t38 * (MiniMap_getCenterRow((MiniMap *)self)))))) + self->subOfsY);
-	FlxSprite_addAnimation((FlxSprite *)self->_center, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(2), any_num(1), any_num(0)), 4, true);
-	FlxSprite_addAnimation((FlxSprite *)self->_center, "special", LIST(any_num(4), any_num(4), any_num(5), any_num(5)), 4, true);
+	FlxSprite_addAnimation((FlxSprite *)self->_center, "normal", LIST_NUMS(0, 1, 2, 2, 1, 0), 4, true);
+	FlxSprite_addAnimation((FlxSprite *)self->_center, "special", LIST_NUMS(4, 4, 5, 5), 4, true);
 	FlxSprite_play((FlxSprite *)self->_center, "normal", false);
 	AS3_NN(FlxSprite *, self->_center)->exists = true;
 	V_FlxObject_set_solid(self->_center, false);

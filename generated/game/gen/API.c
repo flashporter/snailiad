@@ -332,6 +332,7 @@ const As3Class API_class = {
 	"API", NULL, (void *(*)(void))API_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.newgrounds::API",
 };
 
 API *API_new(void)
@@ -502,7 +503,7 @@ void API_connect(LoaderInfo *volatile param1, const char *volatile param2, const
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
 			if (any_to_bool(AS3_NN(LoaderInfo *, loaderInfo)->loader)) {
-				loaderInfo = AS3_ANY_TO(LoaderInfo *, dyn_get_site(&_dx1, &API_class, AS3_NN(LoaderInfo *, loaderInfo)->loader, "loaderInfo"), &LoaderInfo_class);
+				loaderInfo = ((LoaderInfo *)any_cast(dyn_get_site(&_dx1, &API_class, AS3_NN(LoaderInfo *, loaderInfo)->loader, "loaderInfo"), &LoaderInfo_class));
 			}
 			as3_try_leave();
 		}
@@ -653,7 +654,7 @@ ScoreBoard *API_getScoreBoard(const char *param1)
 	uint32_t _i1;
 	As3List *_l1;
 	_loc2_ = NULL;
-	for (_l1 = API__scoreboards, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(API__scoreboards), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = AS3_ITEM_TO(ScoreBoard *, List_get(_l1, _i1), List_getObj(_l1, _i1), &ScoreBoard_class);
@@ -671,7 +672,7 @@ ScoreBoard *API_getScoreBoardById(uint32_t param1)
 	uint32_t _i1;
 	As3List *_l1;
 	_loc2_ = NULL;
-	for (_l1 = API__scoreboards, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(API__scoreboards), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = AS3_ITEM_TO(ScoreBoard *, List_get(_l1, _i1), List_getObj(_l1, _i1), &ScoreBoard_class);
@@ -797,7 +798,7 @@ Medal *API_getMedalById(uint32_t param1)
 	uint32_t _i1;
 	As3List *_l1;
 	_loc2_ = NULL;
-	for (_l1 = API__medals, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(API__medals), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = AS3_ITEM_TO(Medal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Medal_class);
@@ -815,7 +816,7 @@ Medal *API_getMedal(const char *param1)
 	uint32_t _i1;
 	As3List *_l1;
 	_loc2_ = NULL;
-	for (_l1 = API__medals, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(API__medals), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = AS3_ITEM_TO(Medal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Medal_class);
@@ -912,7 +913,7 @@ void API_saveLocal(const char *volatile param1, Any volatile param2, uint32_t vo
 			if (!(any_to_bool(Dict_get(API_sharedObjects, any_str(save_id))))) {
 				_t2 = API_sharedObjects, _t3 = save_id, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(AS3_CAT("ng_ap_secure_", as3_num_str(API__trackerId), "_", save_id), NULL, false)), Dict_set(_t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObj = AS3_ANY_TO(SharedObject *, Dict_get(API_sharedObjects, any_str(save_id)), &SharedObject_class);
+			sharedObj = ((SharedObject *)any_cast(Dict_get(API_sharedObjects, any_str(save_id)), &SharedObject_class));
 			_t5 = AS3_NN(SharedObject *, sharedObj)->data, _t6 = save_id, _t7 = API_encodeData(save_data), dyn_index_set_in(&API_class, _t5, any_str(_t6), any_str(_t7));
 			SharedObject_flush((SharedObject *)sharedObj, 0);
 			as3_try_leave();
@@ -946,7 +947,7 @@ Any API_loadLocal(const char *volatile param1)
 			if (!(any_to_bool(Dict_get(API_sharedObjects, any_str(save_id))))) {
 				_t2 = API_sharedObjects, _t3 = save_id, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(AS3_CAT("ng_ap_secure_", as3_num_str(API__trackerId), "_", save_id), NULL, false)), Dict_set(_t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObj = AS3_ANY_TO(SharedObject *, Dict_get(API_sharedObjects, any_str(save_id)), &SharedObject_class);
+			sharedObj = ((SharedObject *)any_cast(Dict_get(API_sharedObjects, any_str(save_id)), &SharedObject_class));
 			if (((sharedObj != NULL) && any_to_bool(AS3_NN(SharedObject *, sharedObj)->data)) && any_to_bool(dyn_index_in(&API_class, AS3_NN(SharedObject *, sharedObj)->data, any_str(save_id)))) {
 				{ Any _ret = API_decodeData(any_coerce_str(dyn_index_in(&API_class, AS3_NN(SharedObject *, sharedObj)->data, any_str(save_id))));
 				as3_try_leave();
@@ -1283,6 +1284,8 @@ void API_doEvent(Any param1)
 	Any _t9;
 	uint32_t _i10;
 	As3List *_l10;
+	Any _o10;
+	uint32_t _d10;
 	Any _t11;
 	_loc2_ = NULL;
 	_loc3_ = any_obj(NULL);
@@ -1369,7 +1372,10 @@ void API_doEvent(Any param1)
 				API_echo("Checking for SharedObject Medals...");
 				_loc8_ = API_loadLocal("medals_unlocked");
 				if (any_to_bool(_loc8_)) {
-					for (_l10 = any_keys(_loc8_), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+					for (_o10 = _loc8_, _d10 = as3_dictDeletes, _l10 = any_keys(_o10), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+						if (any_key_gone(_o10, _l10, _i10, _d10)) {
+							continue;
+						}
 						_loc9_ = any_coerce_str(List_get(_l10, _i10));
 						if (any_to_bool(dyn_index_in(&API_class, _loc8_, any_str(_loc9_)))) {
 							_loc10_ = API_getMedalById(AS3_UINT(as3_str_num(_loc9_)));
@@ -1617,9 +1623,14 @@ Any API_getPeriodAliases(void)
 	Any _loc1_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc2_ = NULL;
 	_loc1_ = any_obj(Dict_new());
-	for (_l1 = any_keys(API_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = API_period_aliases, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&API_class, _loc1_, dyn_get_site(&_dx256, &API_class, dyn_index_in(&API_class, API_period_aliases, any_str(_loc2_)), "alias"), any_str(_loc2_));
 	}
@@ -1632,8 +1643,13 @@ const char *API_getPeriodName(const char *param1)
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc2_ = NULL;
-	for (_l1 = any_keys(API_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = API_period_aliases, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(_loc2_, param1)) {
 			return any_coerce_str(dyn_get_site(&_dx257, &API_class, dyn_index_in(&API_class, API_period_aliases, any_str(_loc2_)), "name"));
@@ -1648,8 +1664,13 @@ const char *API_getPeriodAlias(const char *param1)
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc2_ = NULL;
-	for (_l1 = any_keys(API_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = API_period_aliases, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(_loc2_, param1)) {
 			return any_coerce_str(dyn_get_site(&_dx258, &API_class, dyn_index_in(&API_class, API_period_aliases, any_str(_loc2_)), "alias"));
@@ -1850,8 +1871,12 @@ void API_sendCommand(const char *param1, Any param2, bool param3, Any param4, An
 	SmartURLLoader *_loc6_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	SmartURLLoader *_t3;
 	_loc7_ = NULL;
 	_loc8_ = NULL;
@@ -1867,13 +1892,19 @@ void API_sendCommand(const char *param1, Any param2, bool param3, Any param4, An
 		SmartURLLoader_addVariable((SmartURLLoader *)_loc6_, "debug", any_num(1));
 	}
 	if (any_to_bool(param2)) {
-		for (_l1 = any_keys(param2), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = param2, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc8_ = any_coerce_str(List_get(_l1, _i1));
 			SmartURLLoader_addVariable((SmartURLLoader *)_loc6_, _loc8_, dyn_index_in(&API_class, param2, any_str(_loc8_)));
 		}
 	}
 	if (any_to_bool(param4)) {
-		for (_l2 = any_keys(param4), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_o2 = param4, _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (any_key_gone(_o2, _l2, _i2, _d2)) {
+				continue;
+			}
 			_loc9_ = any_coerce_str(List_get(_l2, _i2));
 			SmartURLLoader_addFile((SmartURLLoader *)_loc6_, _loc9_, ((As3Bytes *)any_to_obj(dyn_index_in(&API_class, param4, any_str(_loc9_)))), _loc9_, "application/octet-stream");
 		}

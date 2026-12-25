@@ -108,7 +108,7 @@ void EnemyFloatSpike_ctor(EnemyFloatSpike *self, int32_t param1, int32_t param2)
 	self->height = EnemyFloatSpike_IMG_HEIGHT;
 	param1 -= EnemyFloatSpike_IMG_OFS_X;
 	param2 -= EnemyFloatSpike_IMG_OFS_Y;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->theta = (((((Number)param1 * param1) * 1.1) + (param2 * 3.2)) + 0.7);
 	self->originY = param2;

@@ -233,7 +233,7 @@ void Boss2_ctor(Boss2 *self, int32_t param1, int32_t param2)
 	_t10 = self->cannons, _t11 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x - 256) - 32)), AS3_INT((self->y - 25))), false), List_set(_t10, 2, any_obj(_t11));
 	_t12 = self->cannons, _t13 = FlxGroup_add((FlxGroup *)PlayState_enemies, (FlxObject *)EnemyCannonTop_new(AS3_INT(((self->x + 256) - 32)), AS3_INT((self->y - 25))), false), List_set(_t12, 3, any_obj(_t13));
 	self->visible = false;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	AS3_NN(Player *, PlayState_player)->x -= 20;
 	Player_setFaceDir((Player *)PlayState_player, Player_FACE_FLOOR_LEFT, false, false);
@@ -247,9 +247,14 @@ void Boss2_destroy(Boss2 *self)
 	const char *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
-	for (_l1 = any_keys(any_obj(self->cannons)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->cannons), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&Boss2_class, any_obj(self->cannons), any_str(_loc1_), any_obj(NULL));
 	}

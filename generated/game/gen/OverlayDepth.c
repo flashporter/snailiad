@@ -11,6 +11,7 @@ const As3Class OverlayDepth_class = {
 	"OverlayDepth", NULL, (void *(*)(void))OverlayDepth_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "spark.components.supportClasses::OverlayDepth",
 };
 
 OverlayDepth *OverlayDepth_new(void)

@@ -106,7 +106,7 @@ void PlayerBullet3_ctor(PlayerBullet3 *self)
 	_loc1_ = LIST(any_str("up"), any_str("right_up"), any_str("right"), any_str("right_down"), any_str("down"), any_str("left_down"), any_str("left"), any_str("left_up"));
 	_loc2_ = 0;
 	while (_loc2_ < 8) {
-		FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(_loc1_, _loc2_)), LIST(any_num((0 + ((Number)_loc2_ * 6))), any_num((1 + ((Number)_loc2_ * 6))), any_num((2 + ((Number)_loc2_ * 6))), any_num((3 + ((Number)_loc2_ * 6))), any_num((4 + ((Number)_loc2_ * 6))), any_num((5 + ((Number)_loc2_ * 6)))), 14, true);
+		FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(_loc1_, _loc2_)), LIST_NUMS((0 + ((Number)_loc2_ * 6)), (1 + ((Number)_loc2_ * 6)), (2 + ((Number)_loc2_ * 6)), (3 + ((Number)_loc2_ * 6)), (4 + ((Number)_loc2_ * 6)), (5 + ((Number)_loc2_ * 6))), 14, true);
 		_loc2_++;
 	}
 }

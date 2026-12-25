@@ -43,6 +43,7 @@ const As3Class FlxObject_class = {
 	.gvt = &FlxObject_gvt,
 	.gcRefs = FlxObject_gcRefs,
 	.gcRefCount = 13,
+	.qualified = "org.flixel::FlxObject",
 };
 
 FlxObject *FlxObject_new(Number param1, Number param2, Number param3, Number param4)

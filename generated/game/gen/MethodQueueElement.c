@@ -9,6 +9,7 @@ const As3Class MethodQueueElement_class = {
 	"MethodQueueElement", NULL, NULL,
 	.gcRefs = MethodQueueElement_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.core::MethodQueueElement",
 };
 
 MethodQueueElement *MethodQueueElement_new(Any param1, As3List *param2)

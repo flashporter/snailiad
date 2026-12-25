@@ -10,6 +10,7 @@ const char *ValidationResultEvent_VALID = "valid";
 
 static const GameVT ValidationResultEvent_gvt = {
 	.Event_clone = (void *)ValidationResultEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef ValidationResultEvent_gcRefs[] = {
 	{(uint16_t)offsetof(ValidationResultEvent, type), 0},
@@ -23,6 +24,7 @@ const As3Class ValidationResultEvent_class = {
 	.gvt = &ValidationResultEvent_gvt,
 	.gcRefs = ValidationResultEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "mx.events::ValidationResultEvent",
 };
 
 ValidationResultEvent *ValidationResultEvent_new(const char *param1, bool param2, bool param3, const char *param4, As3List *param5)

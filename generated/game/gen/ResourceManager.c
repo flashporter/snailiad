@@ -9,6 +9,7 @@ const As3Class ResourceManager_class = {
 	"ResourceManager", NULL, (void *(*)(void))ResourceManager_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.resources::ResourceManager",
 };
 
 ResourceManager *ResourceManager_new(void)

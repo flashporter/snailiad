@@ -10,6 +10,7 @@ const As3Class FlxGamepad_class = {
 	"FlxGamepad", &FlxInput_class, (void *(*)(void))FlxGamepad_new,
 	.gcRefs = FlxGamepad_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "org.flixel.data::FlxGamepad",
 };
 
 FlxGamepad *FlxGamepad_new(void)

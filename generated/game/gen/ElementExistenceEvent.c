@@ -7,6 +7,7 @@ const char *ElementExistenceEvent_ELEMENT_REMOVE = "elementRemove";
 
 static const GameVT ElementExistenceEvent_gvt = {
 	.Event_clone = (void *)ElementExistenceEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef ElementExistenceEvent_gcRefs[] = {
 	{(uint16_t)offsetof(ElementExistenceEvent, type), 0},
@@ -19,6 +20,7 @@ const As3Class ElementExistenceEvent_class = {
 	.gvt = &ElementExistenceEvent_gvt,
 	.gcRefs = ElementExistenceEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "spark.events::ElementExistenceEvent",
 };
 
 ElementExistenceEvent *ElementExistenceEvent_new(const char *param1, bool param2, bool param3, void *param4, int32_t param5)

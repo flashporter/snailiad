@@ -113,7 +113,7 @@ void EnemySnelk_ctor(EnemySnelk *self, int32_t param1, int32_t param2, bool para
 	param2 -= EnemySnelk_IMG_OFS_Y;
 	self->hopNum = AS3_INT(as3_mod(param1, List_length(AS3_NN(As3List *, EnemySnelk_HOP_HEIGHT))));
 	self->_alwaysRun = param3;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	if (self->x < AS3_NN(Player *, PlayState_player)->x) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_RIGHT);
@@ -161,7 +161,7 @@ void EnemySnelk_update(EnemySnelk *self)
 			_loc1_ = (-140);
 		}
 		AS3_NN(FlxPoint *, self->velocity)->x = _loc1_;
-		AS3_NN(FlxPoint *, self->velocity)->y = ((-240) * any_to_num(List_get(EnemySnelk_HOP_HEIGHT, self->hopNum)));
+		AS3_NN(FlxPoint *, self->velocity)->y = ((-240) * List_getNum(EnemySnelk_HOP_HEIGHT, self->hopNum));
 		++self->hopNum;
 		self->hopNum = AS3_INT(as3_mod(self->hopNum, List_length(AS3_NN(As3List *, EnemySnelk_HOP_HEIGHT))));
 		self->hopTimeout = 1;
@@ -196,5 +196,5 @@ void EnemySnelk_static_init(void)
 		return;
 	EnemySnelk_inited = true;
 	Enemy_static_init();
-	EnemySnelk_HOP_HEIGHT = LIST(any_num(2), any_num(1), any_num(1.9), any_num(1.2), any_num(2), any_num(0.4), any_num(1.2), any_num(2), any_num(0.3));
+	EnemySnelk_HOP_HEIGHT = LIST_NUMS(2, 1, 1.9, 1.2, 2, 0.4, 1.2, 2, 0.3);
 }

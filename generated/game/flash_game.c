@@ -15,4 +15,4 @@ static const FlashKey keys[] = {
 	{PORT_BTN_START, 27, NULL, NULL},
 	{0, 0, NULL, NULL}};
 static const char *const languages[] = {"en", "English", "fr", "Fran\303\247ais", "tr", "T\303\274rk\303\247e", NULL};
-const FlashGame Flash_game = {"Snailiad", "Preloader", 800, 480, 0x000000, 24.0, keys, {NULL, NULL, 0}, NULL, false, false, languages};
+const FlashGame Flash_game = {"Snailiad", "Preloader", 800, 480, 0x000000, 24.0, keys, {NULL, NULL, 0}, NULL, false, false, languages, NULL, false, false, false};

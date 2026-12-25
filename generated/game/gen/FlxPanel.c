@@ -62,6 +62,7 @@ const As3Class FlxPanel_class = {
 	.gvt = &FlxPanel_gvt,
 	.gcRefs = FlxPanel_gcRefs,
 	.gcRefCount = 34,
+	.qualified = "org.flixel.data::FlxPanel",
 };
 
 FlxPanel *FlxPanel_new(void)

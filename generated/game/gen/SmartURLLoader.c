@@ -8,8 +8,8 @@ static const GameVT SmartURLLoader_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -33,6 +33,7 @@ const As3Class SmartURLLoader_class = {
 	.gvt = &SmartURLLoader_gvt,
 	.gcRefs = SmartURLLoader_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.newgrounds::SmartURLLoader",
 };
 
 SmartURLLoader *SmartURLLoader_new(void)
@@ -205,6 +206,8 @@ void SmartURLLoader_load(SmartURLLoader *self, const char *volatile param1)
 	const char *volatile url = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	URLRequest *_t2;
 	SmartURLLoader *_t3;
 	AS3_SELF(self);
@@ -226,7 +229,10 @@ void SmartURLLoader_load(SmartURLLoader *self, const char *volatile param1)
 		AS3_STORE_WB(const char *, AS3_NN(URLRequest *, self->_urlRequest)->contentType, "application/x-www-form-urlencoded");
 		if (self->_hasVariables) {
 			urlVariables = URLVariables_new(NULL);
-			for (_l1 = any_keys(any_obj(self->_variables)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			for (_o1 = any_obj(self->_variables), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+				if (any_key_gone(_o1, _l1, _i1, _d1)) {
+					continue;
+				}
 				key = any_coerce_str(List_get(_l1, _i1));
 				dyn_index_set_in(&SmartURLLoader_class, any_obj(urlVariables), any_str(key), Dict_get(self->_variables, any_str(key)));
 			}
@@ -322,6 +328,8 @@ As3Bytes *SmartURLLoader_buildMultipartData(SmartURLLoader *self, const char *pa
 	As3Bytes *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
 	AS3_SELF(self);
@@ -330,7 +338,10 @@ As3Bytes *SmartURLLoader_buildMultipartData(SmartURLLoader *self, const char *pa
 	_loc2_ = As3Bytes_new();
 	AS3_STORE_WB(const char *, AS3_NN(As3Bytes *, _loc2_)->endian, Endian_BIG_ENDIAN);
 	param1 = AS3_CAT("--", param1);
-	for (_l1 = any_keys(any_obj(self->_variables)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->_variables), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		As3Bytes_writeUTFBytes(_loc2_, AS3_CAT(param1, SmartURLLoader_CRLF));
 		As3Bytes_writeUTFBytes(_loc2_, AS3_CAT("Content-Disposition: form-data; name=\"", _loc3_, "\"", SmartURLLoader_CRLF));

@@ -26,6 +26,7 @@ const As3Class mx_geom_Transform_class = {
 	.gvt = &mx_geom_Transform_gvt,
 	.gcRefs = mx_geom_Transform_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "mx.geom::Transform",
 };
 
 mx_geom_Transform *mx_geom_Transform_new(DisplayObject *param1)
@@ -52,9 +53,9 @@ void mx_geom_Transform_set_colorTransform(mx_geom_Transform *self, ColorTransfor
 {
 	AS3_SELF(self);
 	if ((mx_geom_Transform_get_target(self) != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform"))) {
-		dyn_index_set_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform")), any_str("colorTransform"), any_raw(param1));
+		dyn_index_set_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform")), any_str("colorTransform"), any_colorTransform(param1));
 	} else if ((mx_geom_Transform_get_target(self) != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(mx_geom_Transform_get_target(self)), any_str("setColorTransform"))) {
-		dyn_call_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("setColorTransform"), 1, (Any[]){any_raw(param1)});
+		dyn_call_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("setColorTransform"), 1, (Any[]){any_colorTransform(param1)});
 	} else {
 		Transform_set_colorTransform((Transform *)self, param1);
 	}
@@ -169,10 +170,10 @@ Rectangle *mx_geom_Transform_get_pixelBounds(mx_geom_Transform *self)
 {
 	AS3_SELF(self);
 	if ((mx_geom_Transform_get_target(self) != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform"))) {
-		return ((Rectangle *)any_to_obj(dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform")), any_str("pixelBounds"))));
+		return ((Rectangle *)any_to_Rectangle(dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("$transform")), any_str("pixelBounds"))));
 	}
 	if (((mx_geom_Transform_get_target(self) != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject"))) && !any_is_null(dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")))) {
-		return ((Rectangle *)any_to_obj(dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")), any_str("transform")), any_str("pixelBounds"))));
+		return ((Rectangle *)any_to_Rectangle(dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, dyn_index_in(&mx_geom_Transform_class, any_obj(mx_geom_Transform_get_target(self)), any_str("displayObject")), any_str("transform")), any_str("pixelBounds"))));
 	}
 	return Transform_get_pixelBounds((Transform *)self);
 	return NULL;

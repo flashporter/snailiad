@@ -6,7 +6,6 @@ static As3DynSite _dx2; /* a dynamic access's site */
 
 static const char *Group__IFlexDisplayObject_get_name(void *self);
 static void Group__IFlexDisplayObject_set_name(void *self, const char *v);
-static bool Group__IFlexDisplayObject_get_cacheAsBitmap(void *self);
 static Any Group__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void Group__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *Group__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -18,15 +17,23 @@ uint32_t Group_SPARSE_LAYERING = 1;
 
 static const GameVT Group_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_get_alpha = (void *)UIComponent_get_alpha,
+	.DisplayObject_set_alpha = (void *)Group_set_alpha,
+	.DisplayObject_set_cacheAsBitmap = (void *)UIComponent_set_cacheAsBitmap,
 	.DisplayObject_get_mask = (void *)GroupBase_get_mask,
 	.DisplayObject_set_mask = (void *)GroupBase_set_mask,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)GroupBase_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)GroupBase_removeEventListener,
 	.DisplayObject_get_mouseX = (void *)UIComponent_get_mouseX,
 	.DisplayObject_get_mouseY = (void *)UIComponent_get_mouseY,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
+	.DisplayObject_get_filters = (void *)UIComponent_get_filters,
+	.DisplayObject_set_filters = (void *)UIComponent_set_filters,
 	.DisplayObject_get_parent = (void *)UIComponent_get_parent,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_stage = (void *)DisplayObject_get_stage,
@@ -35,20 +42,27 @@ static const GameVT Group_gvt = {
 	.DisplayObject_localToGlobal = (void *)GroupBase_localToGlobal,
 	.DisplayObject_globalToLocal = (void *)GroupBase_globalToLocal,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)UIComponent_get_width,
 	.DisplayObject_set_width = (void *)Group_set_width,
 	.DisplayObject_get_height = (void *)UIComponent_get_height,
 	.DisplayObject_set_height = (void *)Group_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_get_transform = (void *)UIComponent_get_transform,
 	.DisplayObject_set_transform = (void *)UIComponent_set_transform,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)Group_addChild,
@@ -62,9 +76,10 @@ static const GameVT Group_gvt = {
 	.DisplayObjectContainer_swapChildrenAt = (void *)Group_swapChildrenAt,
 	.DisplayObjectContainer_swapChildren = (void *)Group_swapChildren,
 	.DisplayObjectContainer_contains = (void *)DisplayObjectContainer_contains,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
 	.Sprite_stopDrag = (void *)UIComponent_stopDrag,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
-	.EventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
 	.IEventDispatcher_addEventListener = (void *)GroupBase_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)GroupBase_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)UIComponent_dispatchEvent,
@@ -153,7 +168,7 @@ static const GameVT Group_gvt = {
 	.IFlexDisplayObject_set_width = (void *)Group_set_width,
 	.IFlexDisplayObject_get_height = (void *)UIComponent_get_height,
 	.IFlexDisplayObject_set_height = (void *)Group_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)Group__IFlexDisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
 	.IFlexDisplayObject_set_cacheAsBitmap = (void *)UIComponent_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)Group__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)Group__IFlexDisplayObject_set_opaqueBackground,
@@ -173,7 +188,7 @@ static const GameVT Group_gvt = {
 	.IFlexDisplayObject_getRect = (void *)DisplayObject_getRect,
 	.IFlexDisplayObject_get_loaderInfo = (void *)DisplayObject_get_loaderInfo,
 	.IFlexDisplayObject_hitTestObject = (void *)DisplayObject_hitTestObject,
-	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.IFlexDisplayObject_get_accessibilityProperties = (void *)Group__IFlexDisplayObject_get_accessibilityProperties,
 	.IFlexDisplayObject_set_accessibilityProperties = (void *)Group__IFlexDisplayObject_set_accessibilityProperties,
 	.IFlexDisplayObject_get_measuredHeight = (void *)UIComponent_get_measuredHeight,
@@ -319,13 +334,10 @@ static const GameVT Group_gvt = {
 	.IVisualElementContainer_swapElements = (void *)Group_swapElements,
 	.IVisualElementContainer_swapElementsAt = (void *)Group_swapElementsAt,
 	.DisplayObject_get_visible = (void *)UIComponent_get_visible,
-	.DisplayObject_get_alpha = (void *)UIComponent_get_alpha,
-	.UIComponent_set_alpha = (void *)Group_set_alpha,
 	.DisplayObject_get_blendMode = (void *)Group_get_blendMode,
 	.UIComponent_set_blendMode = (void *)Group_set_blendMode,
 	.InteractiveObject_get_doubleClickEnabled = (void *)UIComponent_get_doubleClickEnabled,
 	.UIComponent_set_enabled = (void *)GroupBase_set_enabled,
-	.DisplayObject_get_filters = (void *)UIComponent_get_filters,
 	.UIComponent_get_focusPane = (void *)GroupBase_get_focusPane,
 	.UIComponent_set_focusPane = (void *)GroupBase_set_focusPane,
 	.UIComponent_get_baselinePosition = (void *)GroupBase_get_baselinePosition,
@@ -409,21 +421,29 @@ static const As3GcRef Group_gcRefs[] = {
 	{(uint16_t)offsetof(Group, _parent), 0},
 	{(uint16_t)offsetof(Group, loadedBy), 0},
 	{(uint16_t)offsetof(Group, blendMode), 0},
-	{(uint16_t)offsetof(Group, filters), 0},
+	{(uint16_t)offsetof(Group, ownFilters), 0},
 	{(uint16_t)offsetof(Group, scrollRect), 0},
 	{(uint16_t)offsetof(Group, opaqueBackground), 1},
 	{(uint16_t)offsetof(Group, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Group, scale9Grid), 0},
 	{(uint16_t)offsetof(Group, _clipBd), 0},
 	{(uint16_t)offsetof(Group, _filterBd), 0},
+	{(uint16_t)offsetof(Group, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Group, _filterLocBd), 0},
 	{(uint16_t)offsetof(Group, _cacheBd), 0},
 	{(uint16_t)offsetof(Group, _ct), 0},
+	{(uint16_t)offsetof(Group, _hitBox), 0},
+	{(uint16_t)offsetof(Group, holder), 0},
 	{(uint16_t)offsetof(Group, focusRect), 1},
 	{(uint16_t)offsetof(Group, contextMenu), 1},
+	{(uint16_t)offsetof(Group, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Group, _children), 0},
+	{(uint16_t)offsetof(Group, _outline), 0},
+	{(uint16_t)offsetof(Group, _still), 0},
 	{(uint16_t)offsetof(Group, hitArea), 0},
-	{(uint16_t)offsetof(Group, soundTransform), 1},
+	{(uint16_t)offsetof(Group, _soundTransform), 0},
 	{(uint16_t)offsetof(Group, _graphics), 0},
+	{(uint16_t)offsetof(Group, _dropTarget), 0},
 	{(uint16_t)offsetof(Group, deferredSetStyles), 1},
 	{(uint16_t)offsetof(Group, methodQueue), 0},
 	{(uint16_t)offsetof(Group, transitionFromState), 0},
@@ -435,6 +455,7 @@ static const As3GcRef Group_gcRefs[] = {
 	{(uint16_t)offsetof(Group, effectOverlay), 0},
 	{(uint16_t)offsetof(Group, automaticRadioButtonGroups), 1},
 	{(uint16_t)offsetof(Group, _owner), 0},
+	{(uint16_t)offsetof(Group, UIComponent___parent), 0},
 	{(uint16_t)offsetof(Group, _blendMode), 0},
 	{(uint16_t)offsetof(Group, _filters), 0},
 	{(uint16_t)offsetof(Group, _designLayer), 0},
@@ -491,7 +512,8 @@ const As3Class Group_class = {
 	"Group", &GroupBase_class, (void *(*)(void))Group_new,
 	.gvt = &Group_gvt,
 	.gcRefs = Group_gcRefs,
-	.gcRefCount = 85,
+	.gcRefCount = 94,
+	.qualified = "spark.components::Group",
 };
 
 Group *Group_new(void)
@@ -538,7 +560,7 @@ Group *Group_new(void)
 	self->_scaleX = 1;
 	self->_scaleY = 1;
 	self->_visible = true;
-	self->_alpha = 1;
+	self->UIComponent___alpha = 1;
 	AS3_STORE_FIELD(const char *, self, self->_blendMode, "normal");
 	self->_enabled = false;
 	self->_systemManagerDirty = false;
@@ -1174,7 +1196,7 @@ void Group_checkForRangeError(Group *self, int32_t param1, bool param2)
 		_loc3_++;
 	}
 	if ((param1 < 0) || (param1 > _loc3_)) {
-		as3_throw(any_obj(RangeError_new(V_IResourceManager_getString(UIComponent_get_resourceManager((UIComponent *)self), "components", "indexOutOfRange", LIST(any_num(param1)), NULL), 0)));
+		as3_throw(any_obj(RangeError_new(V_IResourceManager_getString(UIComponent_get_resourceManager((UIComponent *)self), "components", "indexOutOfRange", LIST_NUMS(param1), NULL), 0)));
 	}
 }
 
@@ -1749,10 +1771,6 @@ static const char *Group__IFlexDisplayObject_get_name(void *self)
 static void Group__IFlexDisplayObject_set_name(void *self, const char *v)
 {
 	AS3_STORE_WB(const char *, ((DisplayObject *)self)->name, v);
-}
-static bool Group__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
 }
 static Any Group__IFlexDisplayObject_get_opaqueBackground(void *self)
 {

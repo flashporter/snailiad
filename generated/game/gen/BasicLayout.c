@@ -26,6 +26,7 @@ const As3Class BasicLayout_class = {
 	.gvt = &BasicLayout_gvt,
 	.gcRefs = BasicLayout_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "spark.layouts::BasicLayout",
 };
 
 BasicLayout *BasicLayout_new(void)

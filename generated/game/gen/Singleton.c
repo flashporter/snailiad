@@ -8,6 +8,7 @@ const As3Class Singleton_class = {
 	"Singleton", NULL, (void *(*)(void))Singleton_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::Singleton",
 };
 
 Singleton *Singleton_new(void)

@@ -121,10 +121,10 @@ void EnemySpikey_ctor(EnemySpikey *self, int32_t param1, int32_t param2, bool pa
 	self->height = EnemySpikey_IMG_HEIGHT;
 	param1 -= EnemySpikey_IMG_OFS_X;
 	param2 -= EnemySpikey_IMG_OFS_Y;
-	FlxSprite_addAnimation((FlxSprite *)self, "bottom", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 6, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "right", LIST(any_num(4), any_num(5), any_num(6), any_num(7)), 6, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "top", LIST(any_num(8), any_num(9), any_num(10), any_num(11)), 6, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "left", LIST(any_num(12), any_num(13), any_num(14), any_num(15)), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "bottom", LIST_NUMS(0, 1, 2, 3), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "right", LIST_NUMS(4, 5, 6, 7), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "top", LIST_NUMS(8, 9, 10, 11), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "left", LIST_NUMS(12, 13, 14, 15), 6, true);
 	if (WorldMap_enemySolidAt((WorldMap *)PlayState_worldMap, param1, (int32_t)(uint32_t)(((int64_t)param2 + 16)))) {
 		self->mode = EnemySpikey_MODE_BOTTOM;
 		_t1 = self, AS3_NN(EnemySpikey *, _t1)->vx = (self->_clockwise ? AS3_INT((-(Number)EnemySpikey_SPEED)) : EnemySpikey_SPEED);

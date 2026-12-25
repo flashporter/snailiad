@@ -6,6 +6,7 @@ const char *ContextMenuEvent_MENU_SELECT = "menuSelect";
 
 static const GameVT ContextMenuEvent_gvt = {
 	.Event_clone = (void *)ContextMenuEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef ContextMenuEvent_gcRefs[] = {
 	{(uint16_t)offsetof(ContextMenuEvent, type), 0},
@@ -19,6 +20,7 @@ const As3Class ContextMenuEvent_class = {
 	.gvt = &ContextMenuEvent_gvt,
 	.gcRefs = ContextMenuEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "flash.events::ContextMenuEvent",
 };
 
 ContextMenuEvent *ContextMenuEvent_new(const char *type, bool bubbles, bool cancelable, InteractiveObject *mouseTarget, InteractiveObject *contextMenuOwner)

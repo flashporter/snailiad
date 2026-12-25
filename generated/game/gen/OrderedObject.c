@@ -23,6 +23,7 @@ const As3Class OrderedObject_class = {
 	.gvt = &OrderedObject_gvt,
 	.gcRefs = OrderedObject_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.utils::OrderedObject",
 };
 
 OrderedObject *OrderedObject_new(Any param1)

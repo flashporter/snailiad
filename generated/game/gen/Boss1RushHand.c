@@ -107,7 +107,7 @@ void Boss1RushHand_ctor(Boss1RushHand *self, int32_t param1, int32_t param2)
 	self->height = Boss1RushHand_IMG_HEIGHT;
 	param1 -= Boss1RushHand_IMG_OFS_X;
 	param2 -= Boss1RushHand_IMG_OFS_Y;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(5)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(5), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }
 

@@ -113,7 +113,7 @@ void EndingPicture_ctor(EndingPicture *self, int32_t param1)
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Art_inited ? (void)0 : Art_static_init()), &Art_EndingPicture5_)), false, false, AS3_UINT(EndingPicture_IMG_WIDTH), AS3_UINT(EndingPicture_IMG_HEIGHT), false);
 		;
 	}
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 }

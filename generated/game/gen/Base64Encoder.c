@@ -24,6 +24,7 @@ const As3Class Base64Encoder_class = {
 	"Base64Encoder", NULL, (void *(*)(void))Base64Encoder_new,
 	.gcRefs = Base64Encoder_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "mx.utils::Base64Encoder",
 };
 
 Base64Encoder *Base64Encoder_new(void)
@@ -39,7 +40,7 @@ Base64Encoder *Base64Encoder_new(void)
 
 void Base64Encoder_ctor(Base64Encoder *self)
 {
-	AS3_STORE_FIELD(As3List *, self, self->_work, LIST(any_num(0), any_num(0), any_num(0)));
+	AS3_STORE_FIELD(As3List *, self, self->_work, LIST_NUMS(0, 0, 0));
 	/* super() */ (void)0;
 	Base64Encoder_reset((Base64Encoder *)self);
 }
@@ -177,15 +178,15 @@ void Base64Encoder_encodeBlock(Base64Encoder *self)
 		_loc1_ = List_new();
 		List_push(AS3_NN(As3List *, self->_buffers), any_obj(_loc1_));
 	}
-	List_push(AS3_NN(As3List *, _loc1_), List_get(Base64Encoder_ALPHABET_CHAR_CODES, AS3_SAR(((AS3_INT(any_to_num(List_get(self->_work, 0))) & 0xFF)), 2)));
-	List_push(AS3_NN(As3List *, _loc1_), List_get(Base64Encoder_ALPHABET_CHAR_CODES, (((int32_t)((uint32_t)((AS3_INT(any_to_num(List_get(self->_work, 0))) & 3)) << (4 & 31))) | AS3_SAR(((AS3_INT(any_to_num(List_get(self->_work, 1))) & 0xF0)), 4))));
+	List_push(AS3_NN(As3List *, _loc1_), List_get(Base64Encoder_ALPHABET_CHAR_CODES, AS3_SAR(((AS3_INT(List_getNum(self->_work, 0)) & 0xFF)), 2)));
+	List_push(AS3_NN(As3List *, _loc1_), List_get(Base64Encoder_ALPHABET_CHAR_CODES, (((int32_t)((uint32_t)((AS3_INT(List_getNum(self->_work, 0)) & 3)) << (4 & 31))) | AS3_SAR(((AS3_INT(List_getNum(self->_work, 1)) & 0xF0)), 4))));
 	if ((int64_t)self->_count > (int64_t)1) {
-		List_push(AS3_NN(As3List *, _loc1_), List_get(Base64Encoder_ALPHABET_CHAR_CODES, (((int32_t)((uint32_t)((AS3_INT(any_to_num(List_get(self->_work, 1))) & 0x0F)) << (2 & 31))) | AS3_SAR(((AS3_INT(any_to_num(List_get(self->_work, 2))) & 0xC0)), 6))));
+		List_push(AS3_NN(As3List *, _loc1_), List_get(Base64Encoder_ALPHABET_CHAR_CODES, (((int32_t)((uint32_t)((AS3_INT(List_getNum(self->_work, 1)) & 0x0F)) << (2 & 31))) | AS3_SAR(((AS3_INT(List_getNum(self->_work, 2)) & 0xC0)), 6))));
 	} else {
 		List_push(AS3_NN(As3List *, _loc1_), any_num(Base64Encoder_ESCAPE_CHAR_CODE));
 	}
 	if ((int64_t)self->_count > (int64_t)2) {
-		List_push(AS3_NN(As3List *, _loc1_), List_get(Base64Encoder_ALPHABET_CHAR_CODES, (AS3_INT(any_to_num(List_get(self->_work, 2))) & 0x3F)));
+		List_push(AS3_NN(As3List *, _loc1_), List_get(Base64Encoder_ALPHABET_CHAR_CODES, (AS3_INT(List_getNum(self->_work, 2)) & 0x3F)));
 	} else {
 		List_push(AS3_NN(As3List *, _loc1_), any_num(Base64Encoder_ESCAPE_CHAR_CODE));
 	}

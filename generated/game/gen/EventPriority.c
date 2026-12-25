@@ -12,6 +12,7 @@ const As3Class EventPriority_class = {
 	"EventPriority", NULL, (void *(*)(void))EventPriority_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.core::EventPriority",
 };
 
 EventPriority *EventPriority_new(void)

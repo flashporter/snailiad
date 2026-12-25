@@ -106,7 +106,7 @@ void Boss3RushShield_ctor(Boss3RushShield *self)
 	self->visible = false;
 	V_FlxObject_set_solid((FlxSprite *)self, false);
 	self->active = false;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 30, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0, 1, 2, 3, 4, 5), 30, false);
 }
 
 void Boss3RushShield_create(Boss3RushShield *self)

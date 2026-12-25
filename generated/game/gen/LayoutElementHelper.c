@@ -7,6 +7,7 @@ const As3Class LayoutElementHelper_class = {
 	"LayoutElementHelper", NULL, (void *(*)(void))LayoutElementHelper_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "spark.layouts.supportClasses::LayoutElementHelper",
 };
 
 LayoutElementHelper *LayoutElementHelper_new(void)
@@ -43,7 +44,7 @@ Number LayoutElementHelper_parseConstraintValue(Any param1)
 	if (!(_loc3_ != NULL) || ((int64_t)(List_length(AS3_NN(As3List *, _loc3_))) < (int64_t)1)) {
 		return NAN;
 	}
-	return any_to_num(List_get(_loc3_, 0));
+	return List_getNum(_loc3_, 0);
 	return NAN;
 }
 
@@ -53,8 +54,8 @@ As3List *LayoutElementHelper_parseConstraintExp(const char *param1)
 	if (!(as3_str_truthy(param1))) {
 		return NULL;
 	}
-	_loc2_ = RegExp_stringReplace(param1, RegExp_new(any_str(":"), any_str("g")), any_str(" "));
-	return RegExp_stringSplit(_loc2_, RegExp_new(any_str("\\s+"), any_str("")), AS3_UINT(0x7FFFFFFF));
+	_loc2_ = ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(param1, RegExp_new(any_str(":"), any_str("g")), any_str(" ")));
+	return ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringSplit(_loc2_, RegExp_new(any_str("\\s+"), any_str("")), AS3_UINT(0x7FFFFFFF)));
 	return NULL;
 }
 

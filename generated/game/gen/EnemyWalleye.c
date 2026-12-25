@@ -110,7 +110,7 @@ void EnemyWalleye_ctor(EnemyWalleye *self, int32_t param1, int32_t param2, bool 
 	self->height = EnemyWalleye_IMG_HEIGHT;
 	param1 -= EnemyWalleye_IMG_OFS_X;
 	param2 -= EnemyWalleye_IMG_OFS_Y;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	if (param3) {
 		FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);

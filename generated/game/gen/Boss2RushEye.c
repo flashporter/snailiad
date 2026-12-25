@@ -122,7 +122,7 @@ void Boss2RushEye_ctor(Boss2RushEye *self, int32_t param1, int32_t param2, bool 
 	self->height = Boss2RushEye_IMG_HEIGHT;
 	self->_isLeft = param3;
 	self->_addedChildren = false;
-	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "normal", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "normal", false);
 	self->isOpen = true;
 	self->_clusterTimeout = Boss2RushEye_CLUSTER_TIMEOUT;

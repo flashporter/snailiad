@@ -20,6 +20,7 @@ const As3Class ResourceBundle_class = {
 	.gvt = &ResourceBundle_gvt,
 	.gcRefs = ResourceBundle_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.resources::ResourceBundle",
 };
 
 ResourceBundle *ResourceBundle_new(const char *param1, const char *param2)
