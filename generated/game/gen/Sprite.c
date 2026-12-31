@@ -72,6 +72,7 @@ static const GameVT Sprite_gvt = {
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
+	.EventDispatcher_nativeHears = (void *)DisplayObjectContainer_nativeHears,
 	.DisplayObjectContainer_mouseArea = (void *)Sprite_mouseArea,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
@@ -410,6 +411,7 @@ void Sprite_followDrag(void)
 	if (s == NULL) {
 		return;
 	}
+	DisplayObject_pointerRead = true;
 	p = Sprite__dragPointer((Sprite *)s);
 	if (p == NULL) {
 		return;

@@ -17,6 +17,7 @@ static const char *MovieClip__DisplayObject_get_blendMode(void *self);
 static bool MovieClip__InteractiveObject_get_doubleClickEnabled(void *self);
 static Rectangle *MovieClip__DisplayObject_get_scrollRect(void *self);
 
+As3List *MovieClip_MOVIE_HEARS;
 As3List *MovieClip__moving;
 As3List *MovieClip__offStage;
 int32_t MovieClip_CATCH_UP = 3;
@@ -85,6 +86,7 @@ static const GameVT MovieClip_gvt = {
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
+	.EventDispatcher_nativeHears = (void *)MovieClip_nativeHears,
 	.DisplayObjectContainer_mouseArea = (void *)Sprite_mouseArea,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
@@ -952,10 +954,18 @@ As3List *MovieClip_get_scenes(MovieClip *self)
 	return NULL;
 }
 
+const char *MovieClip_nativeHears(MovieClip *self, As3List *own)
+{
+	AS3_SELF(self);
+	return SUPER(DisplayObjectContainer_nativeHears((DisplayObjectContainer *)self, (self->nativeIsMovie ? MovieClip_MOVIE_HEARS : own)));
+	return NULL;
+}
+
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void MovieClip_fields(MovieClip *self)
 {
 	self->enabled = true;
+	self->nativeIsMovie = false;
 	self->_playing = true;
 	self->_frame = 1;
 	self->_frames = 1;
@@ -986,6 +996,7 @@ void MovieClip_static_init(void)
 		return;
 	MovieClip_inited = true;
 	Sprite_static_init();
+	MovieClip_MOVIE_HEARS = LIST(any_str("mouseDown"), any_str("mouseUp"), any_str("mouseOver"), any_str("mouseOut"));
 	MovieClip__moving = List_new();
 	MovieClip__offStage = List_new();
 	MovieClip__due = List_new();

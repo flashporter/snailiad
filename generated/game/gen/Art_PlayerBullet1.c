@@ -67,6 +67,7 @@ static const GameVT Art_PlayerBullet1_gvt = {
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.EventDispatcher_nativeHears = (void *)EventDispatcher_nativeHears,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,

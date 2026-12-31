@@ -19,6 +19,7 @@ static const char *TextField__DisplayObject_get_blendMode(void *self);
 static bool TextField__InteractiveObject_get_doubleClickEnabled(void *self);
 static Rectangle *TextField__DisplayObject_get_scrollRect(void *self);
 
+As3List *TextField_OWN;
 int32_t TextField__made = 0;
 
 static const GameVT TextField_gvt = {
@@ -69,6 +70,7 @@ static const GameVT TextField_gvt = {
 	.DisplayObject_get_transform = (void *)DisplayObject_get_transform,
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.EventDispatcher_nativeHears = (void *)TextField_nativeHears,
 	.InteractiveObject_tabByItself = (void *)TextField_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
@@ -177,6 +179,13 @@ void TextField_ctor(TextField *self)
 	V_EventDispatcher_addEventListener(self, MouseEvent_MOUSE_DOWN, any_fn(self, (void *)TextField_mouseDown), false, 0, false);
 	V_EventDispatcher_addEventListener(self, MouseEvent_MOUSE_MOVE, any_fn(self, (void *)TextField_mouseMove), false, 0, false);
 	V_EventDispatcher_addEventListener(self, MouseEvent_MOUSE_UP, any_fn(self, (void *)TextField_mouseUp), false, 0, false);
+}
+
+const char *TextField_nativeHears(TextField *self, As3List *own)
+{
+	AS3_SELF(self);
+	return (as3_streq(self->type, "input") ? "text" : SUPER(EventDispatcher_nativeHears((EventDispatcher *)self, TextField_OWN)));
+	return NULL;
 }
 
 /* SwfTimeline.textField: this new field is as `t`, one of the same character that nobody else has: the text is not */
@@ -2580,6 +2589,7 @@ void TextField_static_init(void)
 		return;
 	TextField_inited = true;
 	InteractiveObject_static_init();
+	TextField_OWN = LIST(any_str("keyDown"), any_str("mouseDown"), any_str("mouseMove"), any_str("mouseUp"));
 }
 
 static Number TextField__DisplayObject_get_x(void *self)

@@ -108,6 +108,7 @@ static const GameVT SystemManager_gvt = {
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)SystemManager_get_numChildren,
+	.EventDispatcher_nativeHears = (void *)MovieClip_nativeHears,
 	.DisplayObjectContainer_mouseArea = (void *)Sprite_mouseArea,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)SystemManager_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)SystemManager_addChild,

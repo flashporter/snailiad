@@ -73,6 +73,7 @@ static const GameVT Stage_gvt = {
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
+	.EventDispatcher_nativeHears = (void *)DisplayObjectContainer_nativeHears,
 	.DisplayObjectContainer_mouseArea = (void *)DisplayObjectContainer_mouseArea,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
@@ -256,6 +257,19 @@ bool Stage_holdsMethodsWeakly(Stage *self)
 	AS3_SELF(self);
 	return true;
 	return false;
+}
+
+/* could the player do something now that the program would notice: a listener or a button on the stage, or the program */
+/* has asked for the pointer since the last question. null: it goes on in the same way whatever the player does, so */
+/* it may be made ahead of the screen (platform/3ds/framelead.h) */
+const char *Stage_nativeHearsInput(Stage *self)
+{
+	bool read = false;
+	AS3_SELF(self);
+	read = DisplayObject_pointerRead;
+	DisplayObject_pointerRead = false;
+	return (read ? "pointer" : V_EventDispatcher_nativeHears(self, NULL));
+	return NULL;
 }
 
 void Stage_enterFrame(Stage *self)

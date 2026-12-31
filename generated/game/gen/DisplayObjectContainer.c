@@ -69,6 +69,7 @@ static const GameVT DisplayObjectContainer_gvt = {
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
+	.EventDispatcher_nativeHears = (void *)DisplayObjectContainer_nativeHears,
 	.DisplayObjectContainer_mouseArea = (void *)DisplayObjectContainer_mouseArea,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
@@ -191,6 +192,24 @@ bool DisplayObjectContainer_hitTestLocal(DisplayObjectContainer *self, Number lx
 	}
 	return V_DisplayObject_contentHitTest(self, lx, ly);
 	return false;
+}
+
+/* ... or something in it (EventDispatcher.nativeHears) */
+const char *DisplayObjectContainer_nativeHears(DisplayObjectContainer *self, As3List *own)
+{
+	const char *what = NULL;
+	int32_t i = 0;
+	DisplayObject *c = NULL;
+	AS3_SELF(self);
+	what = SUPER(EventDispatcher_nativeHears((EventDispatcher *)self, own));
+	for (i = 0; (what == NULL) && ((int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->_children)))); i++) {
+		c = AS3_AS(any_to_inst(List_get(self->_children, i)), DisplayObject);
+		if (AS3_NN(DisplayObject *, c)->visible) {
+			what = V_EventDispatcher_nativeHears(c, NULL);
+		}
+	}
+	return what;
+	return NULL;
 }
 
 /* Sprite.hitArea */
