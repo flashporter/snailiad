@@ -1489,7 +1489,7 @@ As3List *Cipher_createBlocks(const char *param1)
 		_t1 = _loc2_, _t2 = AS3_SAR(_loc5_, 5), _t3 = (AS3_INT(List_getNum(_loc2_, AS3_SAR(_loc5_, 5))) | ((int32_t)((uint32_t)((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((Number)_loc5_ / 8))) & _loc4_)) << (AS3_INT(as3_mod(_loc5_, 32)) & 31)))), List_setNum(_t1, _t2, _t3);
 		_loc5_ += 8;
 	}
-	List_set(_loc2_, AS3_SAR(_loc3_, 5), any_num((AS3_INT(List_getNum(_loc2_, AS3_SAR(_loc3_, 5))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(_loc3_, 32)) & 31))))));
+	List_setNum(_loc2_, AS3_SAR(_loc3_, 5), (AS3_INT(List_getNum(_loc2_, AS3_SAR(_loc3_, 5))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(_loc3_, 32)) & 31)))));
 	List_setN(_loc2_, (Number)(((int64_t)(((int32_t)((uint32_t)(int32_t)(AS3_SHR((int32_t)(uint32_t)(((int64_t)_loc3_ + 64)), 9)) << (4 & 31)))) + 14)), any_num(_loc3_));
 	return _loc2_;
 	return NULL;

@@ -419,9 +419,9 @@ void CompoundTransform_translateBy(CompoundTransform *self, Number param1, Numbe
 	}
 	if (((int32_t)(self->_flags) & (int32_t)(CompoundTransform_MATRIX3D_VALID)) != 0) {
 		_loc4_ = Matrix3D_get_rawData(self->_matrix3D);
-		List_set(_loc4_, 12, any_num((List_getNum(_loc4_, 12) + param1)));
-		List_set(_loc4_, 13, any_num((List_getNum(_loc4_, 13) + param2)));
-		List_set(_loc4_, 14, any_num((List_getNum(_loc4_, 14) + param3)));
+		List_setNum(_loc4_, 12, (List_getNum(_loc4_, 12) + param1));
+		List_setNum(_loc4_, 13, (List_getNum(_loc4_, 13) + param2));
+		List_setNum(_loc4_, 14, (List_getNum(_loc4_, 14) + param3));
 		Matrix3D_set_rawData(self->_matrix3D, _loc4_);
 	}
 	CompoundTransform_invalidate((CompoundTransform *)self, CompoundTransform_INVALIDATE_FROM_NONE, (param3 != 0));

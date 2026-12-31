@@ -16,6 +16,7 @@ static bool DisplayObjectContainer__InteractiveObject_get_doubleClickEnabled(voi
 static Rectangle *DisplayObjectContainer__DisplayObject_get_scrollRect(void *self);
 
 Any DisplayObjectContainer_takesMouse = {.tag = ANY_T_NULL};
+Any DisplayObjectContainer_areaOf = {.tag = ANY_T_NULL};
 int32_t DisplayObjectContainer_STILL_LEAST = 6;
 int32_t DisplayObjectContainer_STILL_TURNS = 240;
 
@@ -68,6 +69,7 @@ static const GameVT DisplayObjectContainer_gvt = {
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
+	.DisplayObjectContainer_mouseArea = (void *)DisplayObjectContainer_mouseArea,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
 	.DisplayObjectContainer_addChildAt = (void *)DisplayObjectContainer_addChildAt,
@@ -191,8 +193,19 @@ bool DisplayObjectContainer_hitTestLocal(DisplayObjectContainer *self, Number lx
 	return false;
 }
 
+/* Sprite.hitArea */
+DisplayObject *DisplayObjectContainer_mouseArea(DisplayObjectContainer *self)
+{
+	AS3_SELF(self);
+	return (any_is_null(DisplayObjectContainer_areaOf) ? NULL : AS3_AS(any_to_inst(any_callv(DisplayObjectContainer_areaOf, 1, (Any[]){any_obj(self)})), DisplayObject));
+	return NULL;
+}
+
 InteractiveObject *DisplayObjectContainer_mouseTargetAt(DisplayObjectContainer *self, Number x, Number y)
 {
+	DisplayObject *area = NULL;
+	int32_t k = 0;
+	InteractiveObject *inside = NULL;
 	bool interactiveFirst = false;
 	bool later = false;
 	InteractiveObject *hit = NULL;
@@ -206,6 +219,21 @@ InteractiveObject *DisplayObjectContainer_mouseTargetAt(DisplayObjectContainer *
 	Number _t5;
 	Number _t6;
 	AS3_SELF(self);
+	/* with a hit area its shape, seen or not, stands for the object's own drawing and pictures (T_HitArea). The interactive */
+	/* children keep their own mouse; in an AS2 movie what is inside a clip that acts as a button gets none */
+	area = V_DisplayObjectContainer_mouseArea(self);
+	if (area != NULL) {
+		if (self->mouseChildren && any_is_null(DisplayObjectContainer_takesMouse)) {
+			for (k = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_children))) - 1)); k >= 0; k--) {
+				inside = (as3_is(any_to_inst(List_get(self->_children, k)), &InteractiveObject_class) ? DisplayObjectContainer_pickChild((DisplayObjectContainer *)self, AS3_ITEM_TO(DisplayObject *, List_get(self->_children, k), List_getObj(self->_children, k), &DisplayObject_class), x, y) : NULL);
+				if (inside != NULL) {
+					return inside;
+				}
+			}
+		}
+		self->passedUp = DisplayObject_hitShapeAt((DisplayObject *)area, x, y);
+		return (InteractiveObject *)((self->passedUp && self->mouseEnabled) ? self : NULL);
+	}
 	/* ActionScript 3 asks the interactive children first and the shapes and bitmaps after them, whatever their depths */
 	/* (Ruffle's mouse_pick_avm2): a picture that lies over a button does not take its click (Burrito Bison's menu). In */
 	/* ActionScript 1 (takesMouse) the depths alone count */
@@ -991,6 +1019,7 @@ void DisplayObjectContainer_static_init(void)
 	DisplayObjectContainer_inited = true;
 	InteractiveObject_static_init();
 	DisplayObjectContainer_takesMouse = any_obj(NULL);
+	DisplayObjectContainer_areaOf = any_obj(NULL);
 }
 
 static Number DisplayObjectContainer__DisplayObject_get_x(void *self)

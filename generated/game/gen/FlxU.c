@@ -281,9 +281,9 @@ As3List *FlxU_getRGBA(uint32_t param1, As3List *param2)
 	if (param2 == NULL) {
 		param2 = List_new();
 	}
-	List_set(param2, 0, any_num((AS3_SAR((int32_t)(param1), 16) & 0xFF)));
-	List_set(param2, 1, any_num((AS3_SAR((int32_t)(param1), 8) & 0xFF)));
-	List_set(param2, 2, any_num(((int32_t)(param1) & 0xFF)));
+	List_setNum(param2, 0, (AS3_SAR((int32_t)(param1), 16) & 0xFF));
+	List_setNum(param2, 1, (AS3_SAR((int32_t)(param1), 8) & 0xFF));
+	List_setNum(param2, 2, ((int32_t)(param1) & 0xFF));
 	_t1 = param2, _t2 = ((Number)(AS3_SAR((int32_t)(param1), 24) & 0xFF) / 255), List_setNum(_t1, 3, _t2);
 	return param2;
 	return NULL;
@@ -312,20 +312,20 @@ As3List *FlxU_getHSB(uint32_t param1, As3List *param2)
 	_loc8_ = ((_loc6_ > _loc5_) ? _loc5_ : _loc6_);
 	_loc9_ = (_loc7_ - _loc8_);
 	List_setNum(param2, 2, _loc7_);
-	List_set(param2, 1, any_num(0));
-	List_set(param2, 0, any_num(0));
+	List_setNum(param2, 1, 0);
+	List_setNum(param2, 0, 0);
 	if (_loc7_ != 0) {
-		List_set(param2, 1, any_num(((Number)_loc9_ / _loc7_)));
+		List_setNum(param2, 1, ((Number)_loc9_ / _loc7_));
 	}
 	if (!any_eq(List_get(param2, 1), any_num(0))) {
 		if (_loc3_ == _loc7_) {
-			List_set(param2, 0, any_num(((Number)((_loc4_ - _loc5_)) / _loc9_)));
+			List_setNum(param2, 0, ((Number)((_loc4_ - _loc5_)) / _loc9_));
 		} else if (_loc4_ == _loc7_) {
-			List_set(param2, 0, any_num((2 + ((Number)((_loc5_ - _loc3_)) / _loc9_))));
+			List_setNum(param2, 0, (2 + ((Number)((_loc5_ - _loc3_)) / _loc9_)));
 		} else if (_loc5_ == _loc7_) {
-			List_set(param2, 0, any_num((4 + ((Number)((_loc3_ - _loc4_)) / _loc9_))));
+			List_setNum(param2, 0, (4 + ((Number)((_loc3_ - _loc4_)) / _loc9_)));
 		}
-		List_set(param2, 0, any_num((List_getNum(param2, 0) * 60)));
+		List_setNum(param2, 0, (List_getNum(param2, 0) * 60));
 		if (List_getNum(param2, 0) < 0) {
 			List_set(param2, 0, any_add(List_get(param2, 0), any_num(360)));
 		}

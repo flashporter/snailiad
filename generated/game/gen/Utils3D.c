@@ -49,7 +49,7 @@ void Utils3D_projectVectors(Matrix3D *m, As3List *verts, As3List *projectedVerts
 			while ((int64_t)(AS3_NN(As3List *, uvts)->length) < (int64_t)((int64_t)i + 3)) {
 				List_push(AS3_NN(As3List *, uvts), any_num(0));
 			}
-			List_set(uvts, (int32_t)(uint32_t)(((int64_t)i + 2)), any_num(((Number)1 / (AS3_NN(Vector3D *, p)->w))));
+			List_setNum(uvts, (int32_t)(uint32_t)(((int64_t)i + 2)), ((Number)1 / (AS3_NN(Vector3D *, p)->w)));
 		}
 	}
 }

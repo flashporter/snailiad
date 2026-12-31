@@ -180,8 +180,8 @@ void ControlHelp_createAndAddSingleLetter(ControlHelp *self, int32_t param1, int
 	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc4_ = NULL;
-	List_set(self->textX, param1, any_num((((Number)param2 * ControlHelp_TEXTPOS_SPACING) + ControlHelp_TEXTPOS_BASE)));
-	List_set(self->textY, param1, any_num((((Number)param3 * ControlHelp_TEXTPOS_SPACING) + ControlHelp_TEXTPOS_BASE)));
+	List_setNum(self->textX, param1, (((Number)param2 * ControlHelp_TEXTPOS_SPACING) + ControlHelp_TEXTPOS_BASE));
+	List_setNum(self->textY, param1, (((Number)param3 * ControlHelp_TEXTPOS_SPACING) + ControlHelp_TEXTPOS_BASE));
 	_loc4_ = FlxSprite_new(0, 0, NULL);
 	FlxSprite_loadGraphic((FlxSprite *)_loc4_, (*((Art_inited ? (void)0 : Art_static_init()), &Art_ControlHelpLetters_)), false, false, AS3_UINT(ControlHelp_IMG_LETTER_WIDTH), AS3_UINT(ControlHelp_IMG_LETTER_HEIGHT), false);
 	AS3_NN(FlxSprite *, _loc4_)->width = ControlHelp_IMG_WIDTH;

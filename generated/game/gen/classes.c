@@ -2432,6 +2432,7 @@ static const As3StaticInfo statics[] = {
 	{"DisplayObject._shownAll", &DisplayObject__shownAll, sizeof(DisplayObject__shownAll)},
 	{"DisplayObjectContainer.<inited>", &DisplayObjectContainer_inited, sizeof(DisplayObjectContainer_inited)},
 	{"DisplayObjectContainer.takesMouse", &DisplayObjectContainer_takesMouse, sizeof(DisplayObjectContainer_takesMouse)},
+	{"DisplayObjectContainer.areaOf", &DisplayObjectContainer_areaOf, sizeof(DisplayObjectContainer_areaOf)},
 	{"DisplayObjectContainer.STILL_LEAST", &DisplayObjectContainer_STILL_LEAST, sizeof(DisplayObjectContainer_STILL_LEAST)},
 	{"DisplayObjectContainer.STILL_TURNS", &DisplayObjectContainer_STILL_TURNS, sizeof(DisplayObjectContainer_STILL_TURNS)},
 	{"DisplayObjectSharingMode.OWNS_UNSHARED_OBJECT", &DisplayObjectSharingMode_OWNS_UNSHARED_OBJECT, sizeof(DisplayObjectSharingMode_OWNS_UNSHARED_OBJECT)},
@@ -3517,6 +3518,7 @@ static const As3StaticInfo statics[] = {
 	{"GradientType.RADIAL", &GradientType_RADIAL, sizeof(GradientType_RADIAL)},
 	{"GraphicElement.<inited>", &GraphicElement_inited, sizeof(GraphicElement_inited)},
 	{"Graphics.<inited>", &Graphics_inited, sizeof(Graphics_inited)},
+	{"Graphics._made", &Graphics__made, sizeof(Graphics__made)},
 	{"Graphics._scratchPts", &Graphics__scratchPts, sizeof(Graphics__scratchPts)},
 	{"Graphics.IDENTITY", &Graphics_IDENTITY, sizeof(Graphics_IDENTITY)},
 	{"Graphics.SOLID", &Graphics_SOLID, sizeof(Graphics_SOLID)},
@@ -4749,6 +4751,7 @@ static const As3StaticInfo statics[] = {
 	{"SwfClip._read", &SwfClip__read, sizeof(SwfClip__read)},
 	{"SwfClip._states", &SwfClip__states, sizeof(SwfClip__states)},
 	{"SwfClip.AHEAD", &SwfClip_AHEAD, sizeof(SwfClip_AHEAD)},
+	{"SwfClip.LOOK_BATCH", &SwfClip_LOOK_BATCH, sizeof(SwfClip_LOOK_BATCH)},
 	{"SwfFrames.HEAD", &SwfFrames_HEAD, sizeof(SwfFrames_HEAD)},
 	{"SwfPlace.made", &SwfPlace_made, sizeof(SwfPlace_made)},
 	{"SwfShape.<inited>", &SwfShape_inited, sizeof(SwfShape_inited)},
@@ -4803,6 +4806,7 @@ static const As3StaticInfo statics[] = {
 	{"TextEvent.LINK", &TextEvent_LINK, sizeof(TextEvent_LINK)},
 	{"TextEvent.TEXT_INPUT", &TextEvent_TEXT_INPUT, sizeof(TextEvent_TEXT_INPUT)},
 	{"TextField.<inited>", &TextField_inited, sizeof(TextField_inited)},
+	{"TextField._made", &TextField__made, sizeof(TextField__made)},
 	{"TextFieldAutoSize.CENTER", &TextFieldAutoSize_CENTER, sizeof(TextFieldAutoSize_CENTER)},
 	{"TextFieldAutoSize.LEFT", &TextFieldAutoSize_LEFT, sizeof(TextFieldAutoSize_LEFT)},
 	{"TextFieldAutoSize.NONE", &TextFieldAutoSize_NONE, sizeof(TextFieldAutoSize_NONE)},
@@ -5028,9 +5032,11 @@ static const As3StaticInfo statics[] = {
 
 /* static initialisers of every class (AS3 runs them when a class is first used) */
 extern const As3ClassInfo As3_reflect[]; /* reflect.c */
+extern void As3_pbjAotInit(void); /* pbj_aot.c */
 void As3_gameTablesInit(void)
 {
 	As3_reflectTable = As3_reflect;
 	As3_staticTable = statics;
 	As3_interfaceTable = interfaces;
+	As3_pbjAotInit();
 }

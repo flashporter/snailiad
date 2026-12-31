@@ -86,11 +86,34 @@ DisplayObject *DisplayLayer_addDisplayObject(DisplayLayer *self, DisplayObject *
 		_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(DisplayLayer *, _t2), AS3_NN(DisplayLayer *, _t2)->_objects, Vector_make(List_new(), false));
 	} else {
 		_loc4_ = (int32_t)(AS3_NN(As3List *, self->_depth)->length);
-		while (_loc3_ < _loc4_) {
-			if (param2 < List_getNum(self->_depth, _loc3_)) {
-				break;
+		{
+			const As3NumRo _nr0 = List_numRo(self->_depth);
+			if (_nr0.compact == 5) {
+				const float *_nf0 = (const float *)_nr0.items;
+				const uint32_t _nl0 = _nr0.length;
+				while (_loc3_ < _loc4_) {
+					if (param2 < List_f32Get(_nf0, _nl0, self->_depth, _loc3_)) {
+						break;
+					}
+					_loc3_++;
+				}
+			} else if (_nr0.compact == 2) {
+				const double *_nd0 = (const double *)_nr0.items;
+				const uint32_t _nl0 = _nr0.length;
+				while (_loc3_ < _loc4_) {
+					if (param2 < List_f64Get(_nd0, _nl0, self->_depth, _loc3_)) {
+						break;
+					}
+					_loc3_++;
+				}
+			} else {
+				while (_loc3_ < _loc4_) {
+					if (param2 < List_getNum(self->_depth, _loc3_)) {
+						break;
+					}
+					_loc3_++;
+				}
 			}
-			_loc3_++;
 		}
 	}
 	List_spliceDrop(AS3_NN(As3List *, self->_depth), _loc3_, 0, LIST(any_num(param2)));

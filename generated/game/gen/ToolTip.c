@@ -65,6 +65,7 @@ static const GameVT ToolTip_gvt = {
 	.DisplayObject_set_transform = (void *)UIComponent_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
+	.DisplayObjectContainer_mouseArea = (void *)Sprite_mouseArea,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)UIComponent_addChild,
 	.DisplayObjectContainer_addChildAt = (void *)UIComponent_addChildAt,

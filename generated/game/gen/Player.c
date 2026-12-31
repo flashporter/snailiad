@@ -505,9 +505,9 @@ void Player_ctor(Player *self, PlayerBulletGroups *param1)
 		Player_setInsaneMode((Player *)self, SaveData_isVarTrue((SaveData *)_loc2_, "insaneMode"));
 		self->_slugMode = (self->_hardMode && !self->_insaneMode);
 		if (self->_slugMode) {
-			List_set(self->WEAPON_TIMEOUTS, 0, any_num(0.046));
-			List_set(self->WEAPON_TIMEOUTS, 1, any_num(0.23));
-			List_set(self->WEAPON_TIMEOUTS, 2, any_num(0.13));
+			List_setNum(self->WEAPON_TIMEOUTS, 0, 0.046);
+			List_setNum(self->WEAPON_TIMEOUTS, 1, 0.23);
+			List_setNum(self->WEAPON_TIMEOUTS, 2, 0.13);
 		}
 		if (!(SaveData_isVarSet((SaveData *)_loc2_, "maxHp"))) {
 			_t40 = _loc3_, Xml_setChild(Xml_first(_t40), "maxHp", any_num((_t41 = Player_STARTING_MAX_HEARTS, ((Number)_t41 * (Player_hpPerHeart((Player *)self))))));
@@ -740,9 +740,9 @@ void Player_checkInput_handleSlugCheat(Player *self)
 		_t3 = self->_maxHp, CipherInt_set_value(_t3, AS3_INT((_t4 = CipherInt_get_value(self->_maxHp), ((Number)_t4 * (Player_hpPerHeart((Player *)self))))));
 		Player_setMaxHp((Player *)self, Player_getMaxHp((Player *)self));
 		Player_setCurHp((Player *)self, 999999999);
-		List_set(self->WEAPON_TIMEOUTS, 0, any_num(0.046));
-		List_set(self->WEAPON_TIMEOUTS, 1, any_num(0.23));
-		List_set(self->WEAPON_TIMEOUTS, 2, any_num(0.13));
+		List_setNum(self->WEAPON_TIMEOUTS, 0, 0.046);
+		List_setNum(self->WEAPON_TIMEOUTS, 1, 0.23);
+		List_setNum(self->WEAPON_TIMEOUTS, 2, 0.13);
 		AS3_STORE_FIELD(As3List *, self, self->_animations, List_new());
 		_loc1_ = 0;
 		while (_loc1_ < 4) {

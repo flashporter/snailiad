@@ -87,9 +87,9 @@ void Base64Encoder_encode(Base64Encoder *self, const char *param1, uint32_t para
 		if ((self->_count == List_length(AS3_NN(As3List *, self->_work))) || (((int64_t)_loc5_ - _loc4_) == 1)) {
 			Base64Encoder_encodeBlock((Base64Encoder *)self);
 			self->_count = 0;
-			List_set(self->_work, 0, any_num(0));
-			List_set(self->_work, 1, any_num(0));
-			List_set(self->_work, 2, any_num(0));
+			List_setNum(self->_work, 0, 0);
+			List_setNum(self->_work, 1, 0);
+			List_setNum(self->_work, 2, 0);
 		}
 		_loc4_++;
 	}
@@ -127,9 +127,9 @@ void Base64Encoder_encodeBytes(Base64Encoder *self, As3Bytes *param1, uint32_t p
 		if ((self->_count == List_length(AS3_NN(As3List *, self->_work))) || (((int64_t)_loc6_ - _loc5_) == 1)) {
 			Base64Encoder_encodeBlock((Base64Encoder *)self);
 			self->_count = 0;
-			List_set(self->_work, 0, any_num(0));
-			List_set(self->_work, 1, any_num(0));
-			List_set(self->_work, 2, any_num(0));
+			List_setNum(self->_work, 0, 0);
+			List_setNum(self->_work, 1, 0);
+			List_setNum(self->_work, 2, 0);
 		}
 		_loc5_++;
 	}
@@ -156,9 +156,9 @@ void Base64Encoder_reset(Base64Encoder *self)
 	List_push(AS3_NN(As3List *, self->_buffers), any_obj(List_new()));
 	self->_count = 0;
 	self->_line = 0;
-	List_set(self->_work, 0, any_num(0));
-	List_set(self->_work, 1, any_num(0));
-	List_set(self->_work, 2, any_num(0));
+	List_setNum(self->_work, 0, 0);
+	List_setNum(self->_work, 1, 0);
+	List_setNum(self->_work, 2, 0);
 }
 
 const char *Base64Encoder_toString(Base64Encoder *self)

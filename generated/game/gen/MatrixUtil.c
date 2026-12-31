@@ -100,15 +100,15 @@ void MatrixUtil_decomposeMatrix(As3List *param1, Matrix *param2, Number param3, 
 	_t3 = param1, _t4 = Math_sqrt(((_loc7_ * _loc7_) + (_loc8_ * _loc8_))), List_setNum(_t3, 4, _t4);
 	_loc9_ = ((_loc5_ * _loc8_) - (_loc6_ * _loc7_));
 	if (_loc9_ < 0) {
-		List_set(param1, 4, any_num((-(List_getNum(param1, 4)))));
+		List_setNum(param1, 4, (-(List_getNum(param1, 4))));
 		_loc7_ = (-_loc7_);
 		_loc8_ = (-_loc8_);
 	}
 	_t5 = param1, _t6 = ((Number)(Math_atan2(_loc6_, _loc5_)) / MatrixUtil_RADIANS_PER_DEGREES), List_setNum(_t5, 2, _t6);
 	if ((param3 != 0) || (param4 != 0)) {
 		_loc10_ = Matrix_transformPoint((Matrix *)param2, (const Point *)Point_alloc(param3, param4));
-		List_set(param1, 0, any_num((_loc10_->x - param3)));
-		List_set(param1, 1, any_num((_loc10_->y - param4)));
+		List_setNum(param1, 0, (_loc10_->x - param3));
+		List_setNum(param1, 1, (_loc10_->y - param4));
 	} else {
 		List_setNum(param1, 0, param2->tx);
 		List_setNum(param1, 1, param2->ty);

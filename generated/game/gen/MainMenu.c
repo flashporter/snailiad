@@ -615,7 +615,7 @@ void MainMenu_centerMenu(MainMenu *self)
 	}
 	_loc2_ = 0;
 	while (_loc2_ < self->optionNum) {
-		List_set(self->optionTextY, _loc2_, any_num((_loc1_ + ((Number)20 * _loc2_))));
+		List_setNum(self->optionTextY, _loc2_, (_loc1_ + ((Number)20 * _loc2_)));
 		dyn_set_site(&_dx10, &MainMenu_class, List_get(self->optionText, _loc2_), "y", List_get(self->optionTextY, _loc2_));
 		_loc2_++;
 	}

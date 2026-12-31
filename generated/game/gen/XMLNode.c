@@ -50,6 +50,42 @@ XMLNode *XMLNode_get_lastChild(XMLNode *self)
 	return NULL;
 }
 
+/* ADAPTATION: in Flash these are plain variables, and a program that sets one makes the node's children by it: the children are a */
+/* list here, so the node takes the place of the first (last) one, or of all of them when it is null (T_XmlNodeFirst) */
+void XMLNode_set_firstChild(XMLNode *self, XMLNode *node)
+{
+	AS3_SELF(self);
+	XMLNode_setEnd((XMLNode *)self, node, 0);
+}
+
+/* ADAPTATION: in Flash these are plain variables, and a program that sets one makes the node's children by it: the children are a */
+/* list here, so the node takes the place of the first (last) one, or of all of them when it is null (T_XmlNodeFirst) */
+void XMLNode_set_lastChild(XMLNode *self, XMLNode *node)
+{
+	AS3_SELF(self);
+	XMLNode_setEnd((XMLNode *)self, node, (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->childNodes))) - 1)));
+}
+
+void XMLNode_setEnd(XMLNode *self, XMLNode *node, int32_t at)
+{
+	XMLNode *old = NULL;
+	AS3_SELF(self);
+	if (node == NULL) {
+		while ((int64_t)(List_length(AS3_NN(As3List *, self->childNodes))) > (int64_t)0) {
+			XMLNode_removeNode((XMLNode *)(AS3_AS(any_to_inst(List_get(self->childNodes, 0)), XMLNode)));
+		}
+		return;
+	}
+	old = AS3_ANY_TO(XMLNode *, (((int64_t)(List_length(AS3_NN(As3List *, self->childNodes))) > (int64_t)0) ? List_get(self->childNodes, at) : any_obj(NULL)), &XMLNode_class);
+	if (old == node) {
+		return;
+	}
+	XMLNode_insertBefore((XMLNode *)self, node, old);
+	if (old != NULL) {
+		XMLNode_removeNode((XMLNode *)old);
+	}
+}
+
 /* a node that is in a tree leaves its place there */
 void XMLNode_appendChild(XMLNode *self, XMLNode *node)
 {
@@ -60,11 +96,18 @@ void XMLNode_appendChild(XMLNode *self, XMLNode *node)
 /* before: a child of this node (another one: nothing happens), null: at the end */
 void XMLNode_insertBefore(XMLNode *self, XMLNode *node, XMLNode *before)
 {
+	XMLNode *up = NULL;
 	XMLNode *last = NULL;
 	AS3_SELF(self);
 	if (((before != NULL) && (AS3_NN(XMLNode *, before)->parentNode != self)) || (node == before)) {
 		return;
 	}
+	for (up = self; up != NULL; up = AS3_NN(XMLNode *, up)->parentNode) {
+		if (up == node) {
+			return;
+		}
+	}
+	/* a node does not go into itself */
 	XMLNode_removeNode((XMLNode *)node);
 	last = ((before != NULL) ? AS3_NN(XMLNode *, before)->previousSibling : XMLNode_get_lastChild(self));
 	List_spliceDrop(AS3_NN(As3List *, self->childNodes), AS3_INT(((before != NULL) ? List_indexOf(AS3_NN(As3List *, self->childNodes), any_obj(before)) : (Number)(List_length(AS3_NN(As3List *, self->childNodes))))), 0, LIST(any_obj(node)));

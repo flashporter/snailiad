@@ -177,8 +177,8 @@ void Boss1_ctor(Boss1 *self, int32_t param1, int32_t param2)
 	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Boss1 *, _t3), AS3_NN(Boss1 *, _t3)->_handThetaSpeed, List_new());
 	_loc3_ = 0;
 	while (_loc3_ < self->HAND_NUM) {
-		List_set(self->_handThetaCur, _loc3_, any_num(((Number)(2 * Math_PI) / self->HAND_NUM)));
-		List_set(self->_handThetaSpeed, _loc3_, any_num((2.5 + (_loc3_ * 0.75))));
+		List_setNum(self->_handThetaCur, _loc3_, ((Number)(2 * Math_PI) / self->HAND_NUM));
+		List_setNum(self->_handThetaSpeed, _loc3_, (2.5 + (_loc3_ * 0.75)));
 		_t4 = self->_hand, _t5 = _loc3_, _t6 = Boss1Hand_new(AS3_INT(self->x), AS3_INT(self->y)), List_set(_t4, _t5, any_obj(_t6));
 		FlxGroup_add((FlxGroup *)PlayState_enemies, AS3_ITEM_TO(FlxObject *, List_get(self->_hand, _loc3_), List_getObj(self->_hand, _loc3_), &FlxObject_class), false);
 		_loc3_++;

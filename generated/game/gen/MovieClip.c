@@ -85,6 +85,7 @@ static const GameVT MovieClip_gvt = {
 	.DisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
 	.DisplayObjectContainer_get_numChildren = (void *)DisplayObjectContainer_get_numChildren,
+	.DisplayObjectContainer_mouseArea = (void *)Sprite_mouseArea,
 	.DisplayObjectContainer_getObjectsUnderPoint = (void *)DisplayObjectContainer_getObjectsUnderPoint,
 	.DisplayObjectContainer_addChild = (void *)DisplayObjectContainer_addChild,
 	.DisplayObjectContainer_addChildAt = (void *)DisplayObjectContainer_addChildAt,
@@ -448,8 +449,25 @@ int32_t MovieClip_sceneAt(MovieClip *self)
 	int32_t s = 0;
 	AS3_SELF(self);
 	s = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_sceneFrom))) - 1));
-	while ((s > 0) && (List_getNum(self->_sceneFrom, s) > self->_frame)) {
-		s--;
+	{
+		const As3NumRo _nr0 = List_numRo(self->_sceneFrom);
+		if (_nr0.compact == 5) {
+			const float *_nf0 = (const float *)_nr0.items;
+			const uint32_t _nl0 = _nr0.length;
+			while ((s > 0) && (List_f32Get(_nf0, _nl0, self->_sceneFrom, s) > self->_frame)) {
+				s--;
+			}
+		} else if (_nr0.compact == 2) {
+			const double *_nd0 = (const double *)_nr0.items;
+			const uint32_t _nl0 = _nr0.length;
+			while ((s > 0) && (List_f64Get(_nd0, _nl0, self->_sceneFrom, s) > self->_frame)) {
+				s--;
+			}
+		} else {
+			while ((s > 0) && (List_getNum(self->_sceneFrom, s) > self->_frame)) {
+				s--;
+			}
+		}
 	}
 	return s;
 	return 0;
