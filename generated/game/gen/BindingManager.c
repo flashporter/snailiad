@@ -84,14 +84,17 @@ void BindingManager_executeBindings(Any param1, const char *param2, Any param3)
 		return;
 	}
 	if (((any_to_bool(param1) && ((as3_is_IBindingClient(any_to_inst(param1)) || dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("_bindingsByDestination"))))) && dyn_bool_site(&_dx8, &BindingManager_class, param1, "_bindingsByDestination")) && any_to_bool((_t1 = dyn_get_site(&_dx9, &BindingManager_class, param1, "_bindingsBeginWithWord"), _t2 = BindingManager_getFirstWord(param2), dyn_index_in(&BindingManager_class, _t1, any_str(_t2))))) {
-		for (_o3 = dyn_get_site(&_dx10, &BindingManager_class, param1, "_bindingsByDestination"), _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
-			if (any_key_gone(_o3, _l3, _i3, _d3)) {
-				continue;
-			}
-			_loc4_ = any_coerce_str(List_get(_l3, _i3));
-			if (as3_streq(as3_str_charAt(AS3_NN(const char *, _loc4_), 0), as3_str_charAt(AS3_NN(const char *, param2), 0))) {
-				if (((as3_str_indexOf(AS3_NN(const char *, _loc4_), AS3_CAT(param2, "."), 0) == 0) || (as3_str_indexOf(AS3_NN(const char *, _loc4_), AS3_CAT(param2, "["), 0) == 0)) || as3_streq(_loc4_, param2)) {
-					dyn_callv_site(&_dx12, &BindingManager_class, dyn_index_in(&BindingManager_class, dyn_get_site(&_dx11, &BindingManager_class, param1, "_bindingsByDestination"), any_str(_loc4_)), "execute", 1, (Any[]){param3});
+		{
+			As3Text _tx1 = {param2, -1, false, 0, 0, 0};
+			for (_o3 = dyn_get_site(&_dx10, &BindingManager_class, param1, "_bindingsByDestination"), _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+				if (any_key_gone(_o3, _l3, _i3, _d3)) {
+					continue;
+				}
+				_loc4_ = any_coerce_str(List_get(_l3, _i3));
+				if (as3_streq(as3_str_charAt(AS3_NN(const char *, _loc4_), 0), Text_atNN(&_tx1, 0))) {
+					if (((as3_str_indexOf(AS3_NN(const char *, _loc4_), AS3_CAT(param2, "."), 0) == 0) || (as3_str_indexOf(AS3_NN(const char *, _loc4_), AS3_CAT(param2, "["), 0) == 0)) || as3_streq(_loc4_, param2)) {
+						dyn_callv_site(&_dx12, &BindingManager_class, dyn_index_in(&BindingManager_class, dyn_get_site(&_dx11, &BindingManager_class, param1, "_bindingsByDestination"), any_str(_loc4_)), "execute", 1, (Any[]){param3});
+					}
 				}
 			}
 		}

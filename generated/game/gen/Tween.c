@@ -289,10 +289,10 @@ Any Tween_getCurrentValue(Tween *self, Number param1)
 	}
 	if (self->arrayMode) {
 		_loc2_ = List_new();
-		_loc3_ = AS3_INT(any_to_num(dyn_get_site(&_dx3, &Tween_class, self->startValue, "length")));
+		_loc3_ = AS3_INT(dyn_length_num(&_dx3, &Tween_class, self->startValue));
 		_loc4_ = 0;
 		while (_loc4_ < _loc3_) {
-			_t1 = _loc2_, _t2 = _loc4_, _t3 = any_callv(self->userEquation, 4, (Any[]){any_num(param1), dyn_index_in(&Tween_class, self->startValue, any_num(_loc4_)), any_num((any_to_num(dyn_index_in(&Tween_class, self->endValue, any_num(_loc4_))) - any_to_num(dyn_index_in(&Tween_class, self->startValue, any_num(_loc4_))))), any_num(self->duration)}), List_set(_t1, _t2, _t3);
+			_t1 = _loc2_, _t2 = _loc4_, _t3 = any_callv(self->userEquation, 4, (Any[]){any_num(param1), dyn_index_n(&Tween_class, self->startValue, _loc4_), any_num((dyn_index_num(&Tween_class, self->endValue, _loc4_) - dyn_index_num(&Tween_class, self->startValue, _loc4_))), any_num(self->duration)}), List_set(_t1, _t2, _t3);
 			_loc4_++;
 		}
 		return any_obj(_loc2_);

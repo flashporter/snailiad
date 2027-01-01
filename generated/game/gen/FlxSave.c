@@ -156,11 +156,14 @@ As3List *FlxSave_readArray(FlxSave *self, const char *param1)
 	_loc3_ = any_String(_loc2_);
 	_loc4_ = List_new();
 	_loc5_ = 0;
-	while (_loc5_ < as3_strlen(AS3_NN(const char *, _loc3_))) {
-		if (!as3_streq(as3_str_charAt(AS3_NN(const char *, _loc3_), _loc5_), ",")) {
-			List_push(AS3_NN(As3List *, _loc4_), any_str(as3_str_charAt(AS3_NN(const char *, _loc3_), _loc5_)));
+	{
+		As3Text _tx1 = {_loc3_, -1, false, 0, 0, 0};
+		while (_loc5_ < Text_lengthNN(&_tx1)) {
+			if (!as3_streq(Text_atNN(&_tx1, _loc5_), ",")) {
+				List_push(AS3_NN(As3List *, _loc4_), any_str(Text_atNN(&_tx1, _loc5_)));
+			}
+			_loc5_++;
 		}
-		_loc5_++;
 	}
 	return _loc4_;
 	return NULL;

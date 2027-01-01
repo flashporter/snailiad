@@ -79,17 +79,17 @@ SaveGroup *SaveGroup_createFromObject(Any param1)
 	uint32_t _loc3_ = 0;
 	_loc4_ = any_obj(NULL);
 	_loc5_ = any_obj(NULL);
-	_loc2_ = SaveGroup_new(AS3_UINT(any_to_num(dyn_get_site(&_dx1, &SaveGroup_class, param1, "group_id"))), any_coerce_str(dyn_get_site(&_dx2, &SaveGroup_class, param1, "group_name")), AS3_UINT(any_to_num(dyn_get_site(&_dx3, &SaveGroup_class, param1, "group_type"))));
+	_loc2_ = SaveGroup_new(AS3_UINT(dyn_num_site(&_dx1, &SaveGroup_class, param1, "group_id")), any_coerce_str(dyn_get_site(&_dx2, &SaveGroup_class, param1, "group_name")), AS3_UINT(dyn_num_site(&_dx3, &SaveGroup_class, param1, "group_type")));
 	_loc3_ = 0;
-	while (_loc3_ < any_to_num(dyn_get_site(&_dx5, &SaveGroup_class, dyn_get_site(&_dx4, &SaveGroup_class, param1, "keys"), "length"))) {
-		_loc4_ = dyn_index_in(&SaveGroup_class, dyn_get_site(&_dx6, &SaveGroup_class, param1, "keys"), any_num(_loc3_));
-		SaveGroup_addKey((SaveGroup *)_loc2_, SaveKey_new(AS3_UINT(any_to_num(dyn_get_site(&_dx7, &SaveGroup_class, _loc4_, "id"))), any_coerce_str(dyn_get_site(&_dx8, &SaveGroup_class, _loc4_, "name")), AS3_UINT(any_to_num(dyn_get_site(&_dx9, &SaveGroup_class, _loc4_, "type")))));
+	while (_loc3_ < dyn_length_num(&_dx5, &SaveGroup_class, dyn_get_site(&_dx4, &SaveGroup_class, param1, "keys"))) {
+		_loc4_ = dyn_index_n(&SaveGroup_class, dyn_get_site(&_dx6, &SaveGroup_class, param1, "keys"), _loc3_);
+		SaveGroup_addKey((SaveGroup *)_loc2_, SaveKey_new(AS3_UINT(dyn_num_site(&_dx7, &SaveGroup_class, _loc4_, "id")), any_coerce_str(dyn_get_site(&_dx8, &SaveGroup_class, _loc4_, "name")), AS3_UINT(dyn_num_site(&_dx9, &SaveGroup_class, _loc4_, "type"))));
 		_loc3_++;
 	}
 	_loc3_ = 0;
-	while (_loc3_ < any_to_num(dyn_get_site(&_dx11, &SaveGroup_class, dyn_get_site(&_dx10, &SaveGroup_class, param1, "ratings"), "length"))) {
-		_loc5_ = dyn_index_in(&SaveGroup_class, dyn_get_site(&_dx12, &SaveGroup_class, param1, "ratings"), any_num(_loc3_));
-		SaveGroup_addRating((SaveGroup *)_loc2_, SaveRating_new(AS3_UINT(any_to_num(dyn_get_site(&_dx13, &SaveGroup_class, _loc5_, "id"))), any_coerce_str(dyn_get_site(&_dx14, &SaveGroup_class, _loc5_, "name")), dyn_bool_site(&_dx15, &SaveGroup_class, _loc5_, "float"), any_to_num(dyn_get_site(&_dx16, &SaveGroup_class, _loc5_, "min")), any_to_num(dyn_get_site(&_dx17, &SaveGroup_class, _loc5_, "max"))));
+	while (_loc3_ < dyn_length_num(&_dx11, &SaveGroup_class, dyn_get_site(&_dx10, &SaveGroup_class, param1, "ratings"))) {
+		_loc5_ = dyn_index_n(&SaveGroup_class, dyn_get_site(&_dx12, &SaveGroup_class, param1, "ratings"), _loc3_);
+		SaveGroup_addRating((SaveGroup *)_loc2_, SaveRating_new(AS3_UINT(dyn_num_site(&_dx13, &SaveGroup_class, _loc5_, "id")), any_coerce_str(dyn_get_site(&_dx14, &SaveGroup_class, _loc5_, "name")), dyn_bool_site(&_dx15, &SaveGroup_class, _loc5_, "float"), dyn_num_site(&_dx16, &SaveGroup_class, _loc5_, "min"), dyn_num_site(&_dx17, &SaveGroup_class, _loc5_, "max")));
 		_loc3_++;
 	}
 	return _loc2_;
@@ -268,7 +268,7 @@ SaveKey *SaveGroup_getKeyName(SaveGroup *self, const char *param1)
 bool SaveGroup_isType(SaveGroup *self, const char *param1)
 {
 	AS3_SELF(self);
-	return as3_streq(any_to_str(dyn_index_in(&SaveGroup_class, SaveGroup_TYPES, any_num(self->_type))), param1);
+	return as3_streq(any_to_str(dyn_index_n(&SaveGroup_class, SaveGroup_TYPES, self->_type)), param1);
 	return false;
 }
 

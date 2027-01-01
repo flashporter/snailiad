@@ -378,8 +378,8 @@ void mx_preloaders_Preloader_timerHandler(mx_preloaders_Preloader *self, TimerEv
 		return;
 	}
 	_loc2_ = mx_preloaders_Preloader_getByteValues((mx_preloaders_Preloader *)self);
-	_loc3_ = AS3_INT(any_to_num(dyn_get_site(&_dx1, &mx_preloaders_Preloader_class, _loc2_, "loaded")));
-	_loc4_ = AS3_INT(any_to_num(dyn_get_site(&_dx2, &mx_preloaders_Preloader_class, _loc2_, "total")));
+	_loc3_ = AS3_INT(dyn_num_site(&_dx1, &mx_preloaders_Preloader_class, _loc2_, "loaded"));
+	_loc4_ = AS3_INT(dyn_num_site(&_dx2, &mx_preloaders_Preloader_class, _loc2_, "total"));
 	V_EventDispatcher_dispatchEvent(self, (Event *)ProgressEvent_new(ProgressEvent_PROGRESS, false, false, _loc3_, _loc4_));
 	if (self->waitingToLoadResourceModules) {
 		if (ApplicationDomain_hasDefinition((ApplicationDomain *)self->applicationDomain, "mx.resources::ResourceManager")) {

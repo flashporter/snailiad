@@ -138,7 +138,7 @@ bool WorldMap_enemySolidAt(WorldMap *self, int32_t param1, int32_t param2)
 	if (PlayState_doors != NULL) {
 		_loc3_ = 0;
 		while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, PlayState_doors)))) {
-			if ((((dyn_bool_site(&_dx1, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > any_to_num(dyn_get_site(&_dx2, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x")))) && (param1 < any_to_num(any_add(dyn_get_site(&_dx3, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_dx4, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > any_to_num(dyn_get_site(&_dx5, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y")))) && (param2 < any_to_num(any_add(dyn_get_site(&_dx6, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_dx7, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
+			if ((((dyn_bool_site(&_dx1, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > dyn_num_site(&_dx2, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"))) && (param1 < any_to_num(any_add(dyn_get_site(&_dx3, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_dx4, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > dyn_num_site(&_dx5, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"))) && (param2 < any_to_num(any_add(dyn_get_site(&_dx6, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_dx7, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
 				return true;
 			}
 			_loc3_++;
@@ -156,7 +156,7 @@ bool WorldMap_solidAt(WorldMap *self, int32_t param1, int32_t param2)
 	if (PlayState_doors != NULL) {
 		_loc3_ = 0;
 		while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, PlayState_doors)))) {
-			if ((((dyn_bool_site(&_dx8, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > any_to_num(dyn_get_site(&_dx9, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x")))) && (param1 < any_to_num(any_add(dyn_get_site(&_dx10, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_dx11, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > any_to_num(dyn_get_site(&_dx12, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y")))) && (param2 < any_to_num(any_add(dyn_get_site(&_dx13, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_dx14, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
+			if ((((dyn_bool_site(&_dx8, &WorldMap_class, List_get(PlayState_doors, _loc3_), "solid") && (param1 > dyn_num_site(&_dx9, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"))) && (param1 < any_to_num(any_add(dyn_get_site(&_dx10, &WorldMap_class, List_get(PlayState_doors, _loc3_), "x"), dyn_get_site(&_dx11, &WorldMap_class, List_get(PlayState_doors, _loc3_), "width"))))) && (param2 > dyn_num_site(&_dx12, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"))) && (param2 < any_to_num(any_add(dyn_get_site(&_dx13, &WorldMap_class, List_get(PlayState_doors, _loc3_), "y"), dyn_get_site(&_dx14, &WorldMap_class, List_get(PlayState_doors, _loc3_), "height"))))) {
 				return true;
 			}
 			_loc3_++;

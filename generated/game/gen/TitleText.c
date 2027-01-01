@@ -180,9 +180,9 @@ void TitleText_update(TitleText *self)
 			_loc3_ = (((-(sin(((-_loc2_) * Math_PI)))) * _loc2_) * TitleText_X_SCALE);
 			dyn_set_site(&_dx11, &TitleText_class, List_get(self->_letters, _loc1_), "x", any_add(dyn_get_site(&_dx10, &TitleText_class, List_get(self->_letters, _loc1_), "targetX"), any_num(_loc3_)));
 		} else {
-			_t1 = List_get(self->_letters, _loc1_), dyn_set_site(&_dx14, &TitleText_class, _t1, "x", any_num(Utility_integrate(any_to_num(dyn_get_site(&_dx12, &TitleText_class, List_get(self->_letters, _loc1_), "x")), any_to_num(dyn_get_site(&_dx13, &TitleText_class, List_get(self->_letters, _loc1_), "targetX")), 4, FlxG_elapsed, 0.1)));
+			_t1 = List_get(self->_letters, _loc1_), dyn_set_site(&_dx14, &TitleText_class, _t1, "x", any_num(Utility_integrate(dyn_num_site(&_dx12, &TitleText_class, List_get(self->_letters, _loc1_), "x"), dyn_num_site(&_dx13, &TitleText_class, List_get(self->_letters, _loc1_), "targetX"), 4, FlxG_elapsed, 0.1)));
 		}
-		_t2 = List_get(self->_letters, _loc1_), dyn_set_site(&_dx16, &TitleText_class, _t2, "y", any_num(Utility_integrate(any_to_num(dyn_get_site(&_dx15, &TitleText_class, List_get(self->_letters, _loc1_), "y")), self->_targetY, 4, FlxG_elapsed, 0.1)));
+		_t2 = List_get(self->_letters, _loc1_), dyn_set_site(&_dx16, &TitleText_class, _t2, "y", any_num(Utility_integrate(dyn_num_site(&_dx15, &TitleText_class, List_get(self->_letters, _loc1_), "y"), self->_targetY, 4, FlxG_elapsed, 0.1)));
 		_loc1_++;
 	}
 	SUPER(FlxGroup_update((FlxGroup *)self));

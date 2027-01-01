@@ -86,30 +86,33 @@ void Base64Decoder_decode(Base64Decoder *self, const char *param1)
 	AS3_SELF(self);
 	_loc3_ = NAN;
 	_loc2_ = 0;
-	for (; (int64_t)_loc2_ < (int64_t)(as3_strlen(AS3_NN(const char *, param1))); _loc2_++) {
-		_loc3_ = as3_str_charCodeAt(AS3_NN(const char *, param1), (Number)(_loc2_));
-		if (_loc3_ == Base64Decoder_ESCAPE_CHAR_CODE) {
-			_t1 = self->work, _t2 = _loc4_ = self->count++, _t3 = (-1), List_setN(_t1, _t2, any_num(_t3));
-		} else {
-			if (any_eq(List_getN(Base64Decoder_inverse, _loc3_), any_num(64))) {
-				continue;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		for (; (int64_t)_loc2_ < (int64_t)(Text_lengthNN(&_tx1)); _loc2_++) {
+			_loc3_ = Text_codeNN(&_tx1, (Number)(_loc2_));
+			if (_loc3_ == Base64Decoder_ESCAPE_CHAR_CODE) {
+				_t1 = self->work, _t2 = _loc4_ = self->count++, _t3 = (-1), List_setN(_t1, _t2, any_num(_t3));
+			} else {
+				if (any_eq(List_getN(Base64Decoder_inverse, _loc3_), any_num(64))) {
+					continue;
+				}
+				_t4 = self->work, _t5 = _loc4_ = self->count++, _t6 = List_getN(Base64Decoder_inverse, _loc3_), List_setN(_t4, _t5, _t6);
 			}
-			_t4 = self->work, _t5 = _loc4_ = self->count++, _t6 = List_getN(Base64Decoder_inverse, _loc3_), List_setN(_t4, _t5, _t6);
-		}
-		if (self->count == 4) {
-			self->count = 0;
-			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 0))) << (2 & 31))) | AS3_SAR(((AS3_INT(List_getNum(self->work, 1)) & 0xFF)), 4)));
-			++self->filled;
-			if (any_eq(List_get(self->work, 2), any_num((-1)))) {
-				break;
+			if (self->count == 4) {
+				self->count = 0;
+				As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 0))) << (2 & 31))) | AS3_SAR(((AS3_INT(List_getNum(self->work, 1)) & 0xFF)), 4)));
+				++self->filled;
+				if (any_eq(List_get(self->work, 2), any_num((-1)))) {
+					break;
+				}
+				As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 1))) << (4 & 31))) | AS3_SAR(((AS3_INT(List_getNum(self->work, 2)) & 0xFF)), 2)));
+				++self->filled;
+				if (any_eq(List_get(self->work, 3), any_num((-1)))) {
+					break;
+				}
+				As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 2))) << (6 & 31))) | AS3_INT(List_getNum(self->work, 3))));
+				++self->filled;
 			}
-			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 1))) << (4 & 31))) | AS3_SAR(((AS3_INT(List_getNum(self->work, 2)) & 0xFF)), 2)));
-			++self->filled;
-			if (any_eq(List_get(self->work, 3), any_num((-1)))) {
-				break;
-			}
-			As3Bytes_writeByte(self->data, (((int32_t)((uint32_t)(AS3_INT(List_getNum(self->work, 2))) << (6 & 31))) | AS3_INT(List_getNum(self->work, 3))));
-			++self->filled;
 		}
 	}
 }

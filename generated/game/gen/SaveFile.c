@@ -526,13 +526,13 @@ const char *SaveFile_toString(SaveFile *self)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = List_get(_l1, _i1);
-		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT("  ", SaveKey_get_name(SaveGroup_getKeyID((SaveGroup *)self->_group, AS3_UINT(any_to_num(dyn_get_site(&_dx1, &SaveFile_class, _loc2_, "id"))))), ": ", any_to_str(dyn_get_site(&_dx2, &SaveFile_class, _loc2_, "val")), "\n"));
+		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT("  ", SaveKey_get_name(SaveGroup_getKeyID((SaveGroup *)self->_group, AS3_UINT(dyn_num_site(&_dx1, &SaveFile_class, _loc2_, "id")))), ": ", any_to_str(dyn_get_site(&_dx2, &SaveFile_class, _loc2_, "val")), "\n"));
 	}
 	for (_l2 = any_values(any_obj(self->_ratings)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		_loc3_ = List_get(_l2, _i2);
-		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT("  ", SaveRating_get_name(SaveGroup_getRatingID((SaveGroup *)self->_group, AS3_UINT(any_to_num(dyn_get_site(&_dx3, &SaveFile_class, _loc3_, "id"))))), "\n    Score: ", any_to_str(dyn_get_site(&_dx4, &SaveFile_class, _loc3_, "score")), " Votes: ", any_to_str(dyn_get_site(&_dx5, &SaveFile_class, _loc3_, "votes")), "\n"));
+		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT("  ", SaveRating_get_name(SaveGroup_getRatingID((SaveGroup *)self->_group, AS3_UINT(dyn_num_site(&_dx3, &SaveFile_class, _loc3_, "id")))), "\n    Score: ", any_to_str(dyn_get_site(&_dx4, &SaveFile_class, _loc3_, "score")), " Votes: ", any_to_str(dyn_get_site(&_dx5, &SaveFile_class, _loc3_, "votes")), "\n"));
 	}
 	return _loc1_;
 	return NULL;
@@ -618,7 +618,7 @@ Any SaveFile_loadAuthorPage(SaveFile *self)
 void SaveFile_fileSaved(SaveFile *self, Any param1)
 {
 	AS3_SELF(self);
-	self->_id = AS3_UINT(any_to_num(dyn_get_site(&_dx13, &SaveFile_class, param1, "save_id")));
+	self->_id = AS3_UINT(dyn_num_site(&_dx13, &SaveFile_class, param1, "save_id"));
 	AS3_STORE_FIELD(const char *, self, self->_thumbnailUrl, any_coerce_str(dyn_get_site(&_dx14, &SaveFile_class, param1, "thumbnail")));
 	AS3_STORE_FIELD(const char *, self, self->_fileUrl, any_coerce_str(dyn_get_site(&_dx15, &SaveFile_class, param1, "file_url")));
 }

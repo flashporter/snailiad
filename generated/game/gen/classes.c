@@ -2436,6 +2436,7 @@ static const As3StaticInfo statics[] = {
 	{"DisplayObjectContainer.<inited>", &DisplayObjectContainer_inited, sizeof(DisplayObjectContainer_inited)},
 	{"DisplayObjectContainer.takesMouse", &DisplayObjectContainer_takesMouse, sizeof(DisplayObjectContainer_takesMouse)},
 	{"DisplayObjectContainer.areaOf", &DisplayObjectContainer_areaOf, sizeof(DisplayObjectContainer_areaOf)},
+	{"DisplayObjectContainer.arriving", &DisplayObjectContainer_arriving, sizeof(DisplayObjectContainer_arriving)},
 	{"DisplayObjectContainer.STILL_LEAST", &DisplayObjectContainer_STILL_LEAST, sizeof(DisplayObjectContainer_STILL_LEAST)},
 	{"DisplayObjectContainer.STILL_TURNS", &DisplayObjectContainer_STILL_TURNS, sizeof(DisplayObjectContainer_STILL_TURNS)},
 	{"DisplayObjectSharingMode.OWNS_UNSHARED_OBJECT", &DisplayObjectSharingMode_OWNS_UNSHARED_OBJECT, sizeof(DisplayObjectSharingMode_OWNS_UNSHARED_OBJECT)},

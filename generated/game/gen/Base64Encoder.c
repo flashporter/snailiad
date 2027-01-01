@@ -81,17 +81,20 @@ void Base64Encoder_encode(Base64Encoder *self, const char *param1, uint32_t para
 	if ((int64_t)_loc5_ > (int64_t)(as3_strlen(AS3_NN(const char *, param1)))) {
 		_loc5_ = AS3_UINT(as3_strlen(AS3_NN(const char *, param1)));
 	}
-	while (_loc4_ < _loc5_) {
-		_t1 = self->_work, _t2 = self->_count, _t3 = as3_str_charCodeAt(AS3_NN(const char *, param1), (Number)(_loc4_)), List_setU(_t1, _t2, any_num(_t3));
-		++self->_count;
-		if ((self->_count == List_length(AS3_NN(As3List *, self->_work))) || (((int64_t)_loc5_ - _loc4_) == 1)) {
-			Base64Encoder_encodeBlock((Base64Encoder *)self);
-			self->_count = 0;
-			List_setNum(self->_work, 0, 0);
-			List_setNum(self->_work, 1, 0);
-			List_setNum(self->_work, 2, 0);
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc4_ < _loc5_) {
+			_t1 = self->_work, _t2 = self->_count, _t3 = Text_codeNN(&_tx1, (Number)(_loc4_)), List_setU(_t1, _t2, any_num(_t3));
+			++self->_count;
+			if ((self->_count == List_length(AS3_NN(As3List *, self->_work))) || (((int64_t)_loc5_ - _loc4_) == 1)) {
+				Base64Encoder_encodeBlock((Base64Encoder *)self);
+				self->_count = 0;
+				List_setNum(self->_work, 0, 0);
+				List_setNum(self->_work, 1, 0);
+				List_setNum(self->_work, 2, 0);
+			}
+			_loc4_++;
 		}
-		_loc4_++;
 	}
 }
 

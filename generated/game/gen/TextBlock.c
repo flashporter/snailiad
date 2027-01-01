@@ -277,10 +277,10 @@ TextLine *TextBlock_make(TextBlock *self, TextLine *line, TextLine *previousLine
 	w = List_new();
 	AS3_STORE_FIELD(const char *, self, self->_result, TextLineCreationResult_SUCCESS);
 	for (i = from; i < as3_strlen(AS3_NN(const char *, self->_text)); i++) {
-		while (any_to_num(dyn_index_in(&TextBlock_class, List_get(self->_leaves, leaf), any_num(1))) <= i) {
+		while (dyn_index_num(&TextBlock_class, List_get(self->_leaves, leaf), 1) <= i) {
 			leaf++;
 		}
-		e = AS3_ANY_TO(ContentElement *, dyn_index_in(&TextBlock_class, List_get(self->_leaves, leaf), any_num(0)), &ContentElement_class);
+		e = AS3_ANY_TO(ContentElement *, dyn_index_n(&TextBlock_class, List_get(self->_leaves, leaf), 0), &ContentElement_class);
 		code = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, self->_text), i));
 		wide = ((code == 9) ? TextBlock_tab((TextBlock *)self, (at + lineOffset), i) : (TextBlock_isBreak(code) ? 0 : (_t1 = e, ((TextLine_inited ? (void)0 : TextLine_static_init()), TextLine_widthOf(_t1, as3_str_charAt(AS3_NN(const char *, self->_text), i))))));
 		if ((((at + wide) > width) && !(TextBlock_isSpace(code))) && !(TextBlock_isBreak(code))) {
@@ -373,10 +373,10 @@ Number TextBlock_tab(TextBlock *self, Number at, int32_t index_)
 		after = 0;
 		leaf = 0;
 		for (k = (int32_t)(uint32_t)(((int64_t)index_ + 1)); ((k < as3_strlen(AS3_NN(const char *, self->_text))) && (as3_str_charCodeAt(AS3_NN(const char *, self->_text), k) != 9)) && !(TextBlock_isBreak(AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, self->_text), k)))); k++) {
-			while (any_to_num(dyn_index_in(&TextBlock_class, List_get(self->_leaves, leaf), any_num(1))) <= k) {
+			while (dyn_index_num(&TextBlock_class, List_get(self->_leaves, leaf), 1) <= k) {
 				leaf++;
 			}
-			after += (_t1 = AS3_ANY_TO(ContentElement *, dyn_index_in(&TextBlock_class, List_get(self->_leaves, leaf), any_num(0)), &ContentElement_class), ((TextLine_inited ? (void)0 : TextLine_static_init()), TextLine_widthOf(_t1, as3_str_charAt(AS3_NN(const char *, self->_text), k))));
+			after += (_t1 = AS3_ANY_TO(ContentElement *, dyn_index_n(&TextBlock_class, List_get(self->_leaves, leaf), 0), &ContentElement_class), ((TextLine_inited ? (void)0 : TextLine_static_init()), TextLine_widthOf(_t1, as3_str_charAt(AS3_NN(const char *, self->_text), k))));
 		}
 		return Math_max(0, ((AS3_NN(TabStop *, stop)->position - at) - ((as3_streq(AS3_NN(TabStop *, stop)->alignment, TabAlignment_CENTER) ? ((Number)after / 2) : after))));
 	}

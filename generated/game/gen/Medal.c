@@ -89,7 +89,7 @@ void Medal_ctor(Medal *self, uint32_t volatile param1, const char *volatile para
 
 Medal *Medal_createFromObject(Any param1)
 {
-	return Medal_new(AS3_UINT(any_to_num(dyn_get_site(&_dx1, &Medal_class, param1, "medal_id"))), any_coerce_str(dyn_get_site(&_dx2, &Medal_class, param1, "medal_name")), AS3_UINT(any_to_num(dyn_get_site(&_dx3, &Medal_class, param1, "medal_value"))), AS3_UINT(any_to_num(dyn_get_site(&_dx4, &Medal_class, param1, "medal_difficulty"))), dyn_bool_site(&_dx5, &Medal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_dx6, &Medal_class, param1, "medal_icon")));
+	return Medal_new(AS3_UINT(dyn_num_site(&_dx1, &Medal_class, param1, "medal_id")), any_coerce_str(dyn_get_site(&_dx2, &Medal_class, param1, "medal_name")), AS3_UINT(dyn_num_site(&_dx3, &Medal_class, param1, "medal_value")), AS3_UINT(dyn_num_site(&_dx4, &Medal_class, param1, "medal_difficulty")), dyn_bool_site(&_dx5, &Medal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_dx6, &Medal_class, param1, "medal_icon")));
 	return NULL;
 }
 

@@ -542,7 +542,7 @@ void ToolTipManagerImpl_positionTip(ToolTipManagerImpl *self)
 				_loc10_ = ((_loc5_ - _loc3_) - 4);
 			}
 			if (!(isnan((Number)_loc10_))) {
-				_loc11_ = any_to_num(dyn_get_site(&_dx1, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth"));
+				_loc11_ = dyn_num_site(&_dx1, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth");
 				dyn_set_site(&_dx2, &ToolTipManagerImpl_class, any_classref(ToolTipManagerImpl_get_toolTipClass(self)), "maxWidth", any_num(_loc10_));
 				if (as3_is_IStyleClient(ToolTipManagerImpl_get_currentToolTip(self))) {
 					V_IStyleClient_setStyle((_t2 = ToolTipManagerImpl_get_currentToolTip(self), _t2 == NULL || as3_is_IStyleClient(_t2) ? (IStyleClient *)_t2 : (IStyleClient *)as3_cast_fail(any_obj(_t2), "IStyleClient")), "borderStyle", any_str("errorTipAbove"));

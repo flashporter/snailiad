@@ -102,7 +102,7 @@ void EnemyBulletPool_ctor(EnemyBulletPool *self)
 		_loc2_ = 0;
 		while (_loc2_ < List_getNum(self->MAX_BULLET, _loc1_)) {
 			_t7 = List_get(self->bulletLists, _loc1_), _t8 = _loc2_, _t9 = EnemyBulletPool_makeBullet((EnemyBulletPool *)self, _loc1_), dyn_index_set_in(&EnemyBulletPool_class, _t7, any_num(_t8), any_obj(_t9));
-			dyn_callv_site(&_dx1, &EnemyBulletPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_in(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_))});
+			dyn_callv_site(&_dx1, &EnemyBulletPool_class, List_get(self->groups, _loc1_), "add", 1, (Any[]){dyn_index_n(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), _loc2_)});
 			_loc2_++;
 		}
 		FlxGroup_add((FlxGroup *)self, AS3_ITEM_TO(FlxObject *, List_get(self->groups, _loc1_), List_getObj(self->groups, _loc1_), &FlxObject_class), false);
@@ -152,7 +152,7 @@ void EnemyBulletPool_destroyAll(EnemyBulletPool *self)
 	while (_loc1_ < self->MAX_WEAPON) {
 		_loc2_ = 0;
 		while (_loc2_ < List_getNum(self->MAX_BULLET, _loc1_)) {
-			dyn_callv_site(&_dx2, &EnemyBulletPool_class, dyn_index_in(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), any_num(_loc2_)), "kill", 0, NULL);
+			dyn_callv_site(&_dx2, &EnemyBulletPool_class, dyn_index_n(&EnemyBulletPool_class, List_get(self->bulletLists, _loc1_), _loc2_), "kill", 0, NULL);
 			_loc2_++;
 		}
 		_loc1_++;

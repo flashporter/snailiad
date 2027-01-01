@@ -39,7 +39,7 @@ void LuminosityMaskShader_ctor(LuminosityMaskShader *self)
 int32_t LuminosityMaskShader_get_mode(LuminosityMaskShader *self)
 {
 	AS3_SELF(self);
-	return AS3_INT(any_to_num(dyn_get_site(&_dx2, &LuminosityMaskShader_class, dyn_get_site(&_dx1, &LuminosityMaskShader_class, any_obj(self->data), "mode"), "value")));
+	return AS3_INT(dyn_num_site(&_dx2, &LuminosityMaskShader_class, dyn_get_site(&_dx1, &LuminosityMaskShader_class, any_obj(self->data), "mode"), "value"));
 	return 0;
 }
 

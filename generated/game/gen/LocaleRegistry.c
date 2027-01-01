@@ -81,7 +81,7 @@ const char *LocaleRegistry_getDefaultRegionForLangAndScript(const char *param1, 
 	if (any_is_null(_loc3_) || any_is_null(_loc4_)) {
 		return "";
 	}
-	return any_coerce_str(((_t3 = (_t1 = _loc3_, _t2 = AS3_INT(any_to_num(_loc4_)), dyn_index_in(&LocaleRegistry_class, _t1, any_num(_t2)))), any_to_bool(_t3) ? _t3 : any_str("")));
+	return any_coerce_str(((_t3 = (_t1 = _loc3_, _t2 = AS3_INT(any_to_num(_loc4_)), dyn_index_n(&LocaleRegistry_class, _t1, _t2))), any_to_bool(_t3) ? _t3 : any_str("")));
 	return NULL;
 }
 

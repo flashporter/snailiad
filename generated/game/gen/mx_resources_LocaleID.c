@@ -157,7 +157,7 @@ void mx_resources_LocaleID_canonicalize(mx_resources_LocaleID *self)
 		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, self->extensions, any_str(_loc1_))) {
-			if (any_eq(dyn_get_site(&_dx2, &mx_resources_LocaleID_class, dyn_index_in(&mx_resources_LocaleID_class, self->extensions, any_str(_loc1_)), "length"), any_num(0))) {
+			if (any_eq(dyn_length(&_dx2, &mx_resources_LocaleID_class, dyn_index_in(&mx_resources_LocaleID_class, self->extensions, any_str(_loc1_))), any_num(0))) {
 				dyn_delete(self->extensions, any_str(_loc1_));
 			} else {
 				_t2 = self->extensions, _t3 = _loc1_, _t4 = dyn_callv_site(&_dx3, &mx_resources_LocaleID_class, dyn_index_in(&mx_resources_LocaleID_class, self->extensions, any_str(_loc1_)), "sort", 0, NULL), dyn_index_set_in(&mx_resources_LocaleID_class, _t2, any_str(_t3), _t4);

@@ -89,9 +89,12 @@ const char *UIDUtil_createUID(void)
 	_loc5_ = Date_getTime((Date *)(Date_new(ANY_UNDEF, ANY_UNDEF, 1, 0, 0, 0, 0)));
 	_loc6_ = as3_str_substr(AS3_NN(const char *, (AS3_CAT("0000000", as3_str_toUpperCase(AS3_NN(const char *, as3_num_toString(_loc5_, 16)))))), (-8), 0x7fffffff);
 	_loc3_ = 0;
-	while (_loc3_ < 8) {
-		_t15 = _loc1_, _t16 = _loc8_ = _loc2_++, _t17 = as3_str_charCodeAt(AS3_NN(const char *, _loc6_), _loc3_), List_setN(_t15, _t16, any_num(_t17));
-		_loc3_++;
+	{
+		As3Text _tx1 = {_loc6_, -1, false, 0, 0, 0};
+		while (_loc3_ < 8) {
+			_t15 = _loc1_, _t16 = _loc8_ = _loc2_++, _t17 = Text_codeNN(&_tx1, _loc3_), List_setN(_t15, _t16, any_num(_t17));
+			_loc3_++;
+		}
 	}
 	_loc3_ = 0;
 	while (_loc3_ < 4) {
@@ -149,16 +152,19 @@ bool UIDUtil_isUID(const char *param1)
 	_loc3_ = NAN;
 	if ((param1 != NULL) && (as3_strlen(AS3_NN(const char *, param1)) == 36)) {
 		_loc2_ = 0;
-		while ((int64_t)_loc2_ < (int64_t)36) {
-			_loc3_ = as3_str_charCodeAt(AS3_NN(const char *, param1), (Number)(_loc2_));
-			if (((((int64_t)_loc2_ == (int64_t)8) || ((int64_t)_loc2_ == (int64_t)13)) || ((int64_t)_loc2_ == (int64_t)18)) || ((int64_t)_loc2_ == (int64_t)23)) {
-				if (_loc3_ != 45) {
+		{
+			As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+			while ((int64_t)_loc2_ < (int64_t)36) {
+				_loc3_ = Text_codeNN(&_tx1, (Number)(_loc2_));
+				if (((((int64_t)_loc2_ == (int64_t)8) || ((int64_t)_loc2_ == (int64_t)13)) || ((int64_t)_loc2_ == (int64_t)18)) || ((int64_t)_loc2_ == (int64_t)23)) {
+					if (_loc3_ != 45) {
+						return false;
+					}
+				} else if (((_loc3_ < 48) || (_loc3_ > 70)) || ((_loc3_ > 57) && (_loc3_ < 65))) {
 					return false;
 				}
-			} else if (((_loc3_ < 48) || (_loc3_ > 70)) || ((_loc3_ > 57) && (_loc3_ < 65))) {
-				return false;
+				_loc2_++;
 			}
-			_loc2_++;
 		}
 		return true;
 	}
@@ -181,15 +187,18 @@ As3Bytes *UIDUtil_toByteArray(const char *param1)
 	if (UIDUtil_isUID(param1)) {
 		_loc2_ = As3Bytes_new();
 		_loc3_ = 0;
-		while ((int64_t)_loc3_ < (int64_t)(as3_strlen(AS3_NN(const char *, param1)))) {
-			_loc4_ = as3_str_charAt(AS3_NN(const char *, param1), (Number)(_loc3_));
-			if (!as3_streq(_loc4_, "-")) {
-				_loc5_ = UIDUtil_getDigit(_loc4_);
+		{
+			As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+			while ((int64_t)_loc3_ < (int64_t)(Text_lengthNN(&_tx1))) {
+				_loc4_ = Text_atNN(&_tx1, (Number)(_loc3_));
+				if (!as3_streq(_loc4_, "-")) {
+					_loc5_ = UIDUtil_getDigit(_loc4_);
+					_loc3_++;
+					_loc6_ = UIDUtil_getDigit(Text_atNN(&_tx1, (Number)(_loc3_)));
+					As3Bytes_writeByte(_loc2_, (((((int32_t)((uint32_t)(int32_t)(_loc5_) << (4 & 31))) | (int32_t)(_loc6_))) & 0xFF));
+				}
 				_loc3_++;
-				_loc6_ = UIDUtil_getDigit(as3_str_charAt(AS3_NN(const char *, param1), (Number)(_loc3_)));
-				As3Bytes_writeByte(_loc2_, (((((int32_t)((uint32_t)(int32_t)(_loc5_) << (4 & 31))) | (int32_t)(_loc6_))) & 0xFF));
 			}
-			_loc3_++;
 		}
 		AS3_NN(As3Bytes *, _loc2_)->position = 0;
 		return _loc2_;
@@ -241,8 +250,8 @@ const char *UIDUtil_getUID(Any volatile param1)
 			bool _try5_pass = false;
 			as3_try_enter(&_try5);
 			if (setjmp(_try5.jb) == 0) {
-				if (as3_is(any_to_inst(item), &As3List_class) && any_eq(dyn_get_site(&_dx3, &UIDUtil_class, item, "length"), any_num(1))) {
-					item = dyn_index_in(&UIDUtil_class, item, any_num(0));
+				if (as3_is(any_to_inst(item), &As3List_class) && any_eq(dyn_length(&_dx3, &UIDUtil_class, item), any_num(1))) {
+					item = dyn_index_n(&UIDUtil_class, item, 0);
 				}
 				if (as3_is(any_to_inst(item), &As3Xml_class)) {
 					xitem = Xml_convert(item);

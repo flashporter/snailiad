@@ -33,12 +33,18 @@ const char *StringUtil_trim(const char *param1)
 		return "";
 	}
 	_loc2_ = 0;
-	while (StringUtil_isWhitespace(as3_str_charAt(AS3_NN(const char *, param1), _loc2_))) {
-		_loc2_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (StringUtil_isWhitespace(Text_atNN(&_tx1, _loc2_))) {
+			_loc2_++;
+		}
 	}
 	_loc3_ = (int32_t)(uint32_t)(((int64_t)(as3_strlen(AS3_NN(const char *, param1))) - 1));
-	while (StringUtil_isWhitespace(as3_str_charAt(AS3_NN(const char *, param1), _loc3_))) {
-		_loc3_--;
+	{
+		As3Text _tx2 = {param1, -1, false, 0, 0, 0};
+		while (StringUtil_isWhitespace(Text_atNN(&_tx2, _loc3_))) {
+			_loc3_--;
+		}
 	}
 	if (_loc3_ >= _loc2_) {
 		return as3_str_slice(AS3_NN(const char *, param1), _loc2_, (_loc3_ + 1));
@@ -155,12 +161,15 @@ const char *StringUtil_restrict(const char *param1, const char *param2)
 	_loc3_ = List_new();
 	_loc4_ = as3_strlen(AS3_NN(const char *, param1));
 	_loc5_ = 0;
-	while (_loc5_ < _loc4_) {
-		_loc6_ = AS3_UINT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc5_));
-		if (StringUtil_testCharacter(_loc6_, param2)) {
-			List_push(AS3_NN(As3List *, _loc3_), any_num(_loc6_));
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc5_ < _loc4_) {
+			_loc6_ = AS3_UINT(Text_codeNN(&_tx1, _loc5_));
+			if (StringUtil_testCharacter(_loc6_, param2)) {
+				List_push(AS3_NN(As3List *, _loc3_), any_num(_loc6_));
+			}
+			_loc5_++;
 		}
-		_loc5_++;
 	}
 	return any_coerce_str(dyn_callv_site(&_dx1, &StringUtil_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(_loc3_)}));
 	return NULL;
@@ -192,38 +201,41 @@ bool StringUtil_testCharacter(uint32_t param1, const char *param2)
 		}
 	}
 	_loc10_ = 0;
-	while (_loc10_ < _loc8_) {
-		_loc9_ = AS3_UINT(as3_str_charCodeAt(AS3_NN(const char *, param2), _loc10_));
-		_loc11_ = false;
-		if (!_loc4_) {
-			if ((int64_t)_loc9_ == (int64_t)45) {
-				_loc5_ = true;
-			} else if ((int64_t)_loc9_ == (int64_t)94) {
-				_loc6_ = !_loc6_;
-			} else if ((int64_t)_loc9_ == (int64_t)92) {
-				_loc4_ = true;
+	{
+		As3Text _tx1 = {param2, -1, false, 0, 0, 0};
+		while (_loc10_ < _loc8_) {
+			_loc9_ = AS3_UINT(Text_codeNN(&_tx1, _loc10_));
+			_loc11_ = false;
+			if (!_loc4_) {
+				if ((int64_t)_loc9_ == (int64_t)45) {
+					_loc5_ = true;
+				} else if ((int64_t)_loc9_ == (int64_t)94) {
+					_loc6_ = !_loc6_;
+				} else if ((int64_t)_loc9_ == (int64_t)92) {
+					_loc4_ = true;
+				} else {
+					_loc11_ = true;
+				}
 			} else {
 				_loc11_ = true;
+				_loc4_ = false;
 			}
-		} else {
-			_loc11_ = true;
-			_loc4_ = false;
-		}
-		if (_loc11_) {
-			if (_loc5_) {
-				if ((_loc7_ <= param1) && (param1 <= _loc9_)) {
-					_loc3_ = _loc6_;
+			if (_loc11_) {
+				if (_loc5_) {
+					if ((_loc7_ <= param1) && (param1 <= _loc9_)) {
+						_loc3_ = _loc6_;
+					}
+					_loc5_ = false;
+					_loc7_ = 0;
+				} else {
+					if (param1 == _loc9_) {
+						_loc3_ = _loc6_;
+					}
+					_loc7_ = _loc9_;
 				}
-				_loc5_ = false;
-				_loc7_ = 0;
-			} else {
-				if (param1 == _loc9_) {
-					_loc3_ = _loc6_;
-				}
-				_loc7_ = _loc9_;
 			}
+			_loc10_++;
 		}
-		_loc10_++;
 	}
 	return _loc3_;
 	return false;

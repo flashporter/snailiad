@@ -420,8 +420,8 @@ void MainMenu_setOption(MainMenu *self, int32_t param1, bool param2)
 		self->curOption = AS3_INT(as3_mod((((int64_t)self->curOption + 1)), self->optionNum));
 	}
 	self->curOption = param1;
-	MainMenuCursor_moveTo((MainMenuCursor *)self->cursorL, any_to_num(any_add(any_num((((((Number)FlxG_width / 2) - ((Number)(List_getNum(self->optionTextWidth, self->curOption)) / 2)) - AS3_NN(MainMenuCursor *, self->cursorL)->width) - 4)), dyn_get_site(&_dx6, &MainMenu_class, List_get(self->optionText, self->curOption), "x"))), any_to_num(dyn_get_site(&_dx7, &MainMenu_class, List_get(self->optionText, self->curOption), "y")), param2);
-	MainMenuCursor_moveTo((MainMenuCursor *)self->cursorR, any_to_num(any_add(any_num(((((Number)FlxG_width / 2) + ((Number)(List_getNum(self->optionTextWidth, self->curOption)) / 2)) + 4)), dyn_get_site(&_dx8, &MainMenu_class, List_get(self->optionText, self->curOption), "x"))), any_to_num(dyn_get_site(&_dx9, &MainMenu_class, List_get(self->optionText, self->curOption), "y")), param2);
+	MainMenuCursor_moveTo((MainMenuCursor *)self->cursorL, any_to_num(any_add(any_num((((((Number)FlxG_width / 2) - ((Number)(List_getNum(self->optionTextWidth, self->curOption)) / 2)) - AS3_NN(MainMenuCursor *, self->cursorL)->width) - 4)), dyn_get_site(&_dx6, &MainMenu_class, List_get(self->optionText, self->curOption), "x"))), dyn_num_site(&_dx7, &MainMenu_class, List_get(self->optionText, self->curOption), "y"), param2);
+	MainMenuCursor_moveTo((MainMenuCursor *)self->cursorR, any_to_num(any_add(any_num(((((Number)FlxG_width / 2) + ((Number)(List_getNum(self->optionTextWidth, self->curOption)) / 2)) + 4)), dyn_get_site(&_dx8, &MainMenu_class, List_get(self->optionText, self->curOption), "x"))), dyn_num_site(&_dx9, &MainMenu_class, List_get(self->optionText, self->curOption), "y"), param2);
 }
 
 void MainMenu_moveOption(MainMenu *self, int32_t param1)
@@ -1723,7 +1723,7 @@ void MainMenu_miniGame_pickRandomTarget(MainMenu *self)
 	} else {
 		self->miniGame_targetX = AS3_INT(((((Number)FlxG_width / 2) - ((Number)(List_getNum(self->optionTextWidth, self->miniGame_targetNum)) / 2)) - AS3_NN(MainMenuCursor *, self->cursorL)->width));
 	}
-	self->miniGame_targetY = AS3_INT((any_to_num(any_add(dyn_get_site(&_dx16, &MainMenu_class, List_get(self->optionText, self->miniGame_targetNum), "y"), any_num(((Number)(any_to_num(dyn_get_site(&_dx17, &MainMenu_class, List_get(self->optionText, self->miniGame_targetNum), "height"))) / 2)))) - 1));
+	self->miniGame_targetY = AS3_INT((any_to_num(any_add(dyn_get_site(&_dx16, &MainMenu_class, List_get(self->optionText, self->miniGame_targetNum), "y"), any_num(((Number)(dyn_num_site(&_dx17, &MainMenu_class, List_get(self->optionText, self->miniGame_targetNum), "height")) / 2)))) - 1));
 }
 
 void MainMenu_miniGame_destroyBall(MainMenu *self)
@@ -2129,7 +2129,7 @@ void MainMenu_update(MainMenu *self)
 		while (_loc1_ < self->optionNum) {
 			if (!any_is_null(List_get(self->actions, _loc1_))) {
 				_loc2_ = AS3_INT(any_to_num(any_add(any_num((((Number)FlxG_width / 2) - ((Number)(List_getNum(self->optionTextWidth, _loc1_)) / 2))), dyn_get_site(&_dx19, &MainMenu_class, List_get(self->optionText, _loc1_), "x"))));
-				if ((((AS3_NN(FlxMouse *, FlxG_mouse)->screenX > _loc2_) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenX < any_to_num(any_add(any_num(_loc2_), List_get(self->optionTextWidth, _loc1_))))) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenY > any_to_num(dyn_get_site(&_dx20, &MainMenu_class, List_get(self->optionText, _loc1_), "y")))) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenY < (any_to_num(any_add(dyn_get_site(&_dx21, &MainMenu_class, List_get(self->optionText, _loc1_), "y"), dyn_get_site(&_dx22, &MainMenu_class, List_get(self->optionText, _loc1_), "height"))) - 2))) {
+				if ((((AS3_NN(FlxMouse *, FlxG_mouse)->screenX > _loc2_) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenX < any_to_num(any_add(any_num(_loc2_), List_get(self->optionTextWidth, _loc1_))))) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenY > dyn_num_site(&_dx20, &MainMenu_class, List_get(self->optionText, _loc1_), "y"))) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenY < (any_to_num(any_add(dyn_get_site(&_dx21, &MainMenu_class, List_get(self->optionText, _loc1_), "y"), dyn_get_site(&_dx22, &MainMenu_class, List_get(self->optionText, _loc1_), "height"))) - 2))) {
 					MainMenu_doOption((MainMenu *)self, _loc1_);
 					break;
 				}
@@ -2143,7 +2143,7 @@ void MainMenu_update(MainMenu *self)
 			if (!any_is_null(List_get(self->actions, _loc1_))) {
 				if (_loc1_ != self->curOption) {
 					_loc2_ = AS3_INT(any_to_num(any_add(any_num((((Number)FlxG_width / 2) - ((Number)(List_getNum(self->optionTextWidth, _loc1_)) / 2))), dyn_get_site(&_dx23, &MainMenu_class, List_get(self->optionText, _loc1_), "x"))));
-					if ((((AS3_NN(FlxMouse *, FlxG_mouse)->screenX > _loc2_) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenX < any_to_num(any_add(any_num(_loc2_), List_get(self->optionTextWidth, _loc1_))))) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenY > any_to_num(dyn_get_site(&_dx24, &MainMenu_class, List_get(self->optionText, _loc1_), "y")))) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenY < (any_to_num(any_add(dyn_get_site(&_dx25, &MainMenu_class, List_get(self->optionText, _loc1_), "y"), dyn_get_site(&_dx26, &MainMenu_class, List_get(self->optionText, _loc1_), "height"))) - 2))) {
+					if ((((AS3_NN(FlxMouse *, FlxG_mouse)->screenX > _loc2_) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenX < any_to_num(any_add(any_num(_loc2_), List_get(self->optionTextWidth, _loc1_))))) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenY > dyn_num_site(&_dx24, &MainMenu_class, List_get(self->optionText, _loc1_), "y"))) && (AS3_NN(FlxMouse *, FlxG_mouse)->screenY < (any_to_num(any_add(dyn_get_site(&_dx25, &MainMenu_class, List_get(self->optionText, _loc1_), "y"), dyn_get_site(&_dx26, &MainMenu_class, List_get(self->optionText, _loc1_), "height"))) - 2))) {
 						MainMenu_setOption((MainMenu *)self, _loc1_, false);
 						Sfx_playMenuBeep1();
 						break;

@@ -147,7 +147,7 @@ void FlxInput_handleKeyDown(FlxInput *self, KeyboardEvent *param1)
 	if (any_is_null(_loc2_)) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_dx14, &FlxInput_class, _loc2_, "current")) > 0) {
+	if (dyn_num_site(&_dx14, &FlxInput_class, _loc2_, "current") > 0) {
 		dyn_set_site(&_dx15, &FlxInput_class, _loc2_, "current", any_num(1));
 	} else {
 		dyn_set_site(&_dx16, &FlxInput_class, _loc2_, "current", any_num(2));
@@ -178,7 +178,7 @@ void FlxInput_handleKeyUp(FlxInput *self, KeyboardEvent *param1)
 	if (any_is_null(_loc2_)) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_dx19, &FlxInput_class, _loc2_, "current")) > 0) {
+	if (dyn_num_site(&_dx19, &FlxInput_class, _loc2_, "current") > 0) {
 		dyn_set_site(&_dx20, &FlxInput_class, _loc2_, "current", any_num((-1)));
 	} else {
 		dyn_set_site(&_dx21, &FlxInput_class, _loc2_, "current", any_num(0));

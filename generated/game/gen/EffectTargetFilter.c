@@ -43,7 +43,7 @@ void EffectTargetFilter_ctor(EffectTargetFilter *self)
 bool EffectTargetFilter_filterInstance(EffectTargetFilter *self, As3List *param1, void *param2, Any param3)
 {
 	AS3_SELF(self);
-	if (any_eq(dyn_get_site(&_dx1, NULL, self->filterFunction, "length"), any_num(2))) {
+	if (any_eq(dyn_length(&_dx1, NULL, self->filterFunction), any_num(2))) {
 		return any_to_bool(any_callv(self->filterFunction, 2, (Any[]){any_obj(param1), param3}));
 	}
 	return any_to_bool(any_callv(self->filterFunction, 3, (Any[]){any_obj(param1), any_obj(param2), param3}));

@@ -184,7 +184,7 @@ void ScoreBoard_setScores(ScoreBoard *self, As3List *param1, const char *param2,
 	while (_loc6_ < List_length(AS3_NN(As3List *, param1))) {
 		_loc7_ = AS3_UINT(((((Number)self->_num_results * (((int64_t)self->_page - 1))) + 1) + _loc6_));
 		if (!(self->_desiredNumResults != 0) || ((_loc7_ >= self->_startRank) && (_loc7_ <= self->_endRank))) {
-			List_push(AS3_NN(As3List *, self->_scores), any_obj(Score_new(self, (Number)(_loc7_), any_coerce_str(dyn_get_site(&_dx1, &ScoreBoard_class, List_getU(param1, _loc6_), "username")), any_coerce_str(dyn_get_site(&_dx2, &ScoreBoard_class, List_getU(param1, _loc6_), "value")), AS3_UINT(any_to_num(dyn_get_site(&_dx3, &ScoreBoard_class, List_getU(param1, _loc6_), "numeric_value"))), any_coerce_str(dyn_get_site(&_dx4, &ScoreBoard_class, List_getU(param1, _loc6_), "tag")))));
+			List_push(AS3_NN(As3List *, self->_scores), any_obj(Score_new(self, (Number)(_loc7_), any_coerce_str(dyn_get_site(&_dx1, &ScoreBoard_class, List_getU(param1, _loc6_), "username")), any_coerce_str(dyn_get_site(&_dx2, &ScoreBoard_class, List_getU(param1, _loc6_), "value")), AS3_UINT(dyn_num_site(&_dx3, &ScoreBoard_class, List_getU(param1, _loc6_), "numeric_value")), any_coerce_str(dyn_get_site(&_dx4, &ScoreBoard_class, List_getU(param1, _loc6_), "tag")))));
 		}
 		_loc6_++;
 	}

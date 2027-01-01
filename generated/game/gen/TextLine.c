@@ -221,32 +221,38 @@ void TextLine_build(TextLine *self, TextBlock *block, int32_t begin, const char 
 	AS3_STORE_FIELD(As3List *, self, self->_regions, NULL);
 	AS3_STORE_FIELD(TextLineMirrorRegion *, self, self->_under, NULL);
 	letters = TextLineLetters_new();
-	for (i = 0; i < as3_strlen(AS3_NN(const char *, chars)); i++) {
-		self->_ascent = Math_max(self->_ascent, (_t1 = TextLine_up((TextLine *)self, i), (_t1 - TextLine_shift((TextLine *)self, i))));
-		self->_descent = Math_max(self->_descent, (_t2 = TextLine_down((TextLine *)self, i), (_t2 + TextLine_shift((TextLine *)self, i))));
+	{
+		As3Text _tx1 = {chars, -1, false, 0, 0, 0};
+		for (i = 0; i < Text_lengthNN(&_tx1); i++) {
+			self->_ascent = Math_max(self->_ascent, (_t1 = TextLine_up((TextLine *)self, i), (_t1 - TextLine_shift((TextLine *)self, i))));
+			self->_descent = Math_max(self->_descent, (_t2 = TextLine_down((TextLine *)self, i), (_t2 + TextLine_shift((TextLine *)self, i))));
+		}
 	}
 	zero = TextLine_place((TextLine *)self, AS3_NN(TextBlock *, block)->baselineZero);
 	self->_ascent += zero;
 	self->_descent -= zero;
-	for (i = 0; i < shown; ) {
-		e = AS3_ITEM_TO(ContentElement *, List_get(elements, i), List_getObj(elements, i), &ContentElement_class);
-		to = (int32_t)(uint32_t)(((int64_t)i + 1));
-		if (as3_is((void *)e, &GraphicElement_class)) {
-			g = GraphicElement_get_graphic((AS3_AS((void *)e, GraphicElement)));
-			if (g != NULL) {
-				as3_shown_num(&AS3_NN(DisplayObject *, g)->x, offsetof(DisplayObject, x), List_getNum(x, i));
-				_t3 = g, as3_shown_num(&AS3_NN(DisplayObject *, _t3)->y, offsetof(DisplayObject, y), ((TextLine_shift((TextLine *)self, i) - GraphicElement_get_elementHeight((AS3_AS((void *)e, GraphicElement)))) - zero));
-				V_DisplayObjectContainer_addChild(self, g);
+	{
+		As3Text _tx2 = {chars, -1, false, 0, 0, 0};
+		for (i = 0; i < shown; ) {
+			e = AS3_ITEM_TO(ContentElement *, List_get(elements, i), List_getObj(elements, i), &ContentElement_class);
+			to = (int32_t)(uint32_t)(((int64_t)i + 1));
+			if (as3_is((void *)e, &GraphicElement_class)) {
+				g = GraphicElement_get_graphic((AS3_AS((void *)e, GraphicElement)));
+				if (g != NULL) {
+					as3_shown_num(&AS3_NN(DisplayObject *, g)->x, offsetof(DisplayObject, x), List_getNum(x, i));
+					_t3 = g, as3_shown_num(&AS3_NN(DisplayObject *, _t3)->y, offsetof(DisplayObject, y), ((TextLine_shift((TextLine *)self, i) - GraphicElement_get_elementHeight((AS3_AS((void *)e, GraphicElement)))) - zero));
+					V_DisplayObjectContainer_addChild(self, g);
+				}
+			} else {
+				/* letters that follow each other without a gap (justified: from space to space) are drawn together */
+				tracked = ((ElementFormat_get_trackingLeft(ContentElement_get_elementFormat(e)) != 0) || (ElementFormat_get_trackingRight(ContentElement_get_elementFormat(e)) != 0));
+				while ((((to < shown) && any_eq(List_get(elements, to), any_obj(e))) && !tracked) && (Math_abs((_t4 = (List_getNum(x, to) - any_to_num(List_getN(x, (Number)(((int64_t)to - 1))))), (_t4 - (_t5 = e, TextLine_widthOf(_t5, Text_atNN(&_tx2, (Number)(((int64_t)to - 1)))))))) < 0.01)) {
+					to++;
+				}
+				List_push(AS3_NN(As3List *, AS3_NN(TextLineLetters *, letters)->parts), any_obj((_t7 = any_str(ElementFormat_cased((ElementFormat *)(ContentElement_get_elementFormat(e)), as3_str_substring(AS3_NN(const char *, chars), i, to))), _t8 = any_obj(ContentElement_get_elementFormat(e)), _t9 = any_add(List_get(x, i), any_num(ElementFormat_get_trackingLeft(ContentElement_get_elementFormat(e)))), LIST(_t7, _t8, _t9, any_num(((_t6 = TextLine_shift((TextLine *)self, i), (_t6 - TextLine_up((TextLine *)self, i))) - zero))))));
 			}
-		} else {
-			/* letters that follow each other without a gap (justified: from space to space) are drawn together */
-			tracked = ((ElementFormat_get_trackingLeft(ContentElement_get_elementFormat(e)) != 0) || (ElementFormat_get_trackingRight(ContentElement_get_elementFormat(e)) != 0));
-			while ((((to < shown) && any_eq(List_get(elements, to), any_obj(e))) && !tracked) && (Math_abs((_t4 = (List_getNum(x, to) - any_to_num(List_getN(x, (Number)(((int64_t)to - 1))))), (_t4 - (_t5 = e, TextLine_widthOf(_t5, as3_str_charAt(AS3_NN(const char *, chars), (Number)(((int64_t)to - 1)))))))) < 0.01)) {
-				to++;
-			}
-			List_push(AS3_NN(As3List *, AS3_NN(TextLineLetters *, letters)->parts), any_obj((_t7 = any_str(ElementFormat_cased((ElementFormat *)(ContentElement_get_elementFormat(e)), as3_str_substring(AS3_NN(const char *, chars), i, to))), _t8 = any_obj(ContentElement_get_elementFormat(e)), _t9 = any_add(List_get(x, i), any_num(ElementFormat_get_trackingLeft(ContentElement_get_elementFormat(e)))), LIST(_t7, _t8, _t9, any_num(((_t6 = TextLine_shift((TextLine *)self, i), (_t6 - TextLine_up((TextLine *)self, i))) - zero))))));
+			i = to;
 		}
-		i = to;
 	}
 	if ((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(TextLineLetters *, letters)->parts))) > (int64_t)0) {
 		as3_shown_num(&AS3_NN(TextLineLetters *, letters)->right, offsetof(TextLineLetters, right) - 1, self->_width);

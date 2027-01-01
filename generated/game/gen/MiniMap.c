@@ -434,10 +434,10 @@ void MiniMap_updateMiniMapPos(MiniMap *self)
 	while (_loc3_ < MiniMap_MAX_MAP_ROWS) {
 		_loc8_ = 0;
 		while (_loc8_ < MiniMap_MAX_MAP_COLS) {
-			dyn_set_site(&_dx1, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_display, _loc3_), any_num(_loc8_)), "x", any_num((_loc1_ + ((Number)_loc8_ * MiniMap_TILE_WIDTH))));
-			dyn_set_site(&_dx2, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_display, _loc3_), any_num(_loc8_)), "y", any_num((_loc2_ + ((Number)_loc3_ * MiniMap_TILE_HEIGHT))));
-			dyn_set_site(&_dx3, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_specialDisplay, _loc3_), any_num(_loc8_)), "x", any_num((_loc1_ + ((Number)_loc8_ * MiniMap_TILE_WIDTH))));
-			dyn_set_site(&_dx4, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_specialDisplay, _loc3_), any_num(_loc8_)), "y", any_num((_loc2_ + ((Number)_loc3_ * MiniMap_TILE_HEIGHT))));
+			dyn_set_site(&_dx1, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_display, _loc3_), _loc8_), "x", any_num((_loc1_ + ((Number)_loc8_ * MiniMap_TILE_WIDTH))));
+			dyn_set_site(&_dx2, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_display, _loc3_), _loc8_), "y", any_num((_loc2_ + ((Number)_loc3_ * MiniMap_TILE_HEIGHT))));
+			dyn_set_site(&_dx3, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_specialDisplay, _loc3_), _loc8_), "x", any_num((_loc1_ + ((Number)_loc8_ * MiniMap_TILE_WIDTH))));
+			dyn_set_site(&_dx4, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_specialDisplay, _loc3_), _loc8_), "y", any_num((_loc2_ + ((Number)_loc3_ * MiniMap_TILE_HEIGHT))));
 			_loc8_++;
 		}
 		_loc3_++;
@@ -475,12 +475,12 @@ void MiniMap_resizeMiniMap(MiniMap *self, int32_t param1, int32_t param2, int32_
 	while (_loc6_ < MiniMap_MAX_MAP_ROWS) {
 		_loc11_ = 0;
 		while (_loc11_ < MiniMap_MAX_MAP_COLS) {
-			dyn_set_site(&_dx5, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_display, _loc6_), any_num(_loc11_)), "visible", any_bool(((_loc6_ < param2) && (_loc11_ < param1))));
-			dyn_set_site(&_dx6, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_display, _loc6_), any_num(_loc11_)), "x", any_num((_loc4_ + ((Number)_loc11_ * MiniMap_TILE_WIDTH))));
-			dyn_set_site(&_dx7, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_display, _loc6_), any_num(_loc11_)), "y", any_num((_loc5_ + ((Number)_loc6_ * MiniMap_TILE_HEIGHT))));
-			dyn_set_site(&_dx8, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_specialDisplay, _loc6_), any_num(_loc11_)), "visible", any_bool(((_loc6_ < param2) && (_loc11_ < param1))));
-			dyn_set_site(&_dx9, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_specialDisplay, _loc6_), any_num(_loc11_)), "x", any_num((_loc4_ + ((Number)_loc11_ * MiniMap_TILE_WIDTH))));
-			dyn_set_site(&_dx10, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_specialDisplay, _loc6_), any_num(_loc11_)), "y", any_num((_loc5_ + ((Number)_loc6_ * MiniMap_TILE_HEIGHT))));
+			dyn_set_site(&_dx5, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_display, _loc6_), _loc11_), "visible", any_bool(((_loc6_ < param2) && (_loc11_ < param1))));
+			dyn_set_site(&_dx6, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_display, _loc6_), _loc11_), "x", any_num((_loc4_ + ((Number)_loc11_ * MiniMap_TILE_WIDTH))));
+			dyn_set_site(&_dx7, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_display, _loc6_), _loc11_), "y", any_num((_loc5_ + ((Number)_loc6_ * MiniMap_TILE_HEIGHT))));
+			dyn_set_site(&_dx8, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_specialDisplay, _loc6_), _loc11_), "visible", any_bool(((_loc6_ < param2) && (_loc11_ < param1))));
+			dyn_set_site(&_dx9, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_specialDisplay, _loc6_), _loc11_), "x", any_num((_loc4_ + ((Number)_loc11_ * MiniMap_TILE_WIDTH))));
+			dyn_set_site(&_dx10, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_specialDisplay, _loc6_), _loc11_), "y", any_num((_loc5_ + ((Number)_loc6_ * MiniMap_TILE_HEIGHT))));
 			_loc11_++;
 		}
 		_loc6_++;
@@ -540,14 +540,14 @@ void MiniMap_updateMiniMap(MiniMap *self, bool param1)
 		while (_loc12_ < self->mapCols) {
 			_loc13_ = (_loc4_ ? _loc12_ : (int32_t)(uint32_t)(((int64_t)((int64_t)_loc2_ + _loc12_) + _loc7_)));
 			_loc14_ = (_loc4_ ? _loc11_ : (int32_t)(uint32_t)(((int64_t)((int64_t)_loc3_ + _loc11_) + _loc8_)));
-			if ((((((_loc14_ < 0) || (_loc13_ < 0)) || (_loc14_ >= MiniMap_SIZE_Y)) || (_loc13_ >= MiniMap_SIZE_X)) || (any_to_num(dyn_index_in(&MiniMap_class, List_get(self->_map, _loc14_), any_num(_loc13_))) < 0)) || !(any_to_bool(dyn_index_in(&MiniMap_class, List_get(self->_known, _loc14_), any_num(_loc13_))))) {
-				dyn_callv_site(&_dx11, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_display, _loc11_), any_num(_loc12_)), "play", 1, (Any[]){any_str(MiniMap_BLANK_TILE)});
-				dyn_callv_site(&_dx12, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_specialDisplay, _loc11_), any_num(_loc12_)), "play", 1, (Any[]){any_str("0")});
+			if ((((((_loc14_ < 0) || (_loc13_ < 0)) || (_loc14_ >= MiniMap_SIZE_Y)) || (_loc13_ >= MiniMap_SIZE_X)) || (dyn_index_num(&MiniMap_class, List_get(self->_map, _loc14_), _loc13_) < 0)) || !(any_to_bool(dyn_index_n(&MiniMap_class, List_get(self->_known, _loc14_), _loc13_)))) {
+				dyn_callv_site(&_dx11, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_display, _loc11_), _loc12_), "play", 1, (Any[]){any_str(MiniMap_BLANK_TILE)});
+				dyn_callv_site(&_dx12, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_specialDisplay, _loc11_), _loc12_), "play", 1, (Any[]){any_str("0")});
 			} else {
-				dyn_callv_site(&_dx13, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_display, _loc11_), any_num(_loc12_)), "play", 1, (Any[]){any_str(any_to_str(dyn_index_in(&MiniMap_class, List_get(self->_map, _loc14_), any_num(_loc13_))))});
-				dyn_callv_site(&_dx14, &MiniMap_class, dyn_index_in(&MiniMap_class, List_get(self->_specialDisplay, _loc11_), any_num(_loc12_)), "play", 1, (Any[]){any_str(any_to_str(dyn_index_in(&MiniMap_class, List_get(self->_special, _loc14_), any_num(_loc13_))))});
+				dyn_callv_site(&_dx13, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_display, _loc11_), _loc12_), "play", 1, (Any[]){any_str(any_to_str(dyn_index_n(&MiniMap_class, List_get(self->_map, _loc14_), _loc13_)))});
+				dyn_callv_site(&_dx14, &MiniMap_class, dyn_index_n(&MiniMap_class, List_get(self->_specialDisplay, _loc11_), _loc12_), "play", 1, (Any[]){any_str(any_to_str(dyn_index_n(&MiniMap_class, List_get(self->_special, _loc14_), _loc13_)))});
 				if ((_loc11_ == _loc6_) && (_loc12_ == _loc5_)) {
-					if (any_eq(dyn_index_in(&MiniMap_class, List_get(self->_special, _loc14_), any_num(_loc13_)), any_num(self->SPECIAL_NONE))) {
+					if (any_eq(dyn_index_n(&MiniMap_class, List_get(self->_special, _loc14_), _loc13_), any_num(self->SPECIAL_NONE))) {
 						FlxSprite_play((FlxSprite *)self->_center, "normal", false);
 					} else {
 						FlxSprite_play((FlxSprite *)self->_center, "special", false);
@@ -582,7 +582,7 @@ void MiniMap_setKnown(MiniMap *self, int32_t param1, int32_t param2, bool param3
 	AS3_SELF(self);
 	_loc4_ = AS3_INT(((Number)((Number)param1 / 16) / MiniMap_ROOM_WIDTH));
 	_loc5_ = AS3_INT(((Number)((Number)param2 / 16) / MiniMap_ROOM_HEIGHT));
-	if (((((_loc4_ != 0) || (_loc5_ != 0))) && !(any_to_bool(dyn_index_in(&MiniMap_class, List_get(self->_known, _loc5_), any_num(_loc4_))))) && (any_to_num(dyn_index_in(&MiniMap_class, List_get(self->_map, _loc5_), any_num(_loc4_))) >= 0)) {
+	if (((((_loc4_ != 0) || (_loc5_ != 0))) && !(any_to_bool(dyn_index_n(&MiniMap_class, List_get(self->_known, _loc5_), _loc4_)))) && (dyn_index_num(&MiniMap_class, List_get(self->_map, _loc5_), _loc4_) >= 0)) {
 		++self->_totalKnown;
 		_t1 = self->totalKnownText, FlxText_set_text(_t1, (_t2 = AS3_CAT(as3_num_toString(self->_totalKnown, 10), NativeText_lang("MiniMap.setKnown#1", " ROOMS"))));
 		MapRate_setRate((MapRate *)self->mapRate, ((Number)self->_totalKnown / MiniMap_MAX_KNOWN));
@@ -611,8 +611,8 @@ void MiniMap_saveAll(MiniMap *self)
 	_loc1_ = Xml_parse("<mapData/>");
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)(List_length(AS3_NN(As3List *, self->knownList)))) {
-		_loc3_ = AS3_INT(any_to_num(dyn_get_site(&_dx17, &MiniMap_class, List_get(self->knownList, _loc2_), "x")));
-		_loc4_ = AS3_INT(any_to_num(dyn_get_site(&_dx18, &MiniMap_class, List_get(self->knownList, _loc2_), "y")));
+		_loc3_ = AS3_INT(dyn_num_site(&_dx17, &MiniMap_class, List_get(self->knownList, _loc2_), "x"));
+		_loc4_ = AS3_INT(dyn_num_site(&_dx18, &MiniMap_class, List_get(self->knownList, _loc2_), "y"));
 		_loc5_ = AS3_INT(((Number)((Number)_loc3_ / 16) / MiniMap_ROOM_WIDTH));
 		_loc6_ = AS3_INT(((Number)((Number)_loc4_ / 16) / MiniMap_ROOM_HEIGHT));
 		_loc7_ = Xml_parse("<k/>");
@@ -620,8 +620,8 @@ void MiniMap_saveAll(MiniMap *self)
 		Xml_setAttr(_loc7_, "y", as3_num_str(_loc4_));
 		Xml_setAttr(_loc7_, "i", as3_num_str(_loc5_));
 		Xml_setAttr(_loc7_, "j", as3_num_str(_loc6_));
-		Xml_setAttr(_loc7_, "k", any_to_str(dyn_index_in(&MiniMap_class, List_get(self->_map, _loc6_), any_num(_loc5_))));
-		Xml_setAttr(_loc7_, "l", any_to_str(dyn_index_in(&MiniMap_class, List_get(self->_special, _loc6_), any_num(_loc5_))));
+		Xml_setAttr(_loc7_, "k", any_to_str(dyn_index_n(&MiniMap_class, List_get(self->_map, _loc6_), _loc5_)));
+		Xml_setAttr(_loc7_, "l", any_to_str(dyn_index_n(&MiniMap_class, List_get(self->_special, _loc6_), _loc5_)));
 		Xml_appendChild(_loc1_, any_obj(_loc7_));
 		_loc2_++;
 	}

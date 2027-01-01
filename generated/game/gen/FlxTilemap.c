@@ -579,8 +579,8 @@ bool FlxTilemap_overlaps(FlxTilemap *self, FlxObject *param1)
 	_loc12_ = false;
 	_loc13_ = 0;
 	while (_loc13_ < _loc11_) {
-		AS3_NN(FlxObject *, self->_block)->x = any_to_num(dyn_get_site(&_dx2, &FlxTilemap_class, List_getU(_loc4_, _loc13_), "x"));
-		_t1 = self->_block, AS3_NN(FlxObject *, _t1)->y = any_to_num(dyn_get_site(&_dx3, &FlxTilemap_class, (_t2 = _loc4_, _t3 = _loc13_++, List_getU(_t2, _t3)), "y"));
+		AS3_NN(FlxObject *, self->_block)->x = dyn_num_site(&_dx2, &FlxTilemap_class, List_getU(_loc4_, _loc13_), "x");
+		_t1 = self->_block, AS3_NN(FlxObject *, _t1)->y = dyn_num_site(&_dx3, &FlxTilemap_class, (_t2 = _loc4_, _t3 = _loc13_++, List_getU(_t2, _t3)), "y");
 		if (V_FlxObject_overlaps(self->_block, param1)) {
 			return true;
 		}

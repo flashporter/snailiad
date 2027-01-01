@@ -734,10 +734,10 @@ void GroupBase_set_layout(GroupBase *self, LayoutBase *param1)
 				LayoutBase_set_clipAndEnableScrolling(param1, dyn_bool_site(&_dx2, &GroupBase_class, self->_layoutProperties, "clipAndEnableScrolling"));
 			}
 			if (!any_strict_eq(dyn_get_site(&_dx3, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"), ANY_UNDEF)) {
-				LayoutBase_set_verticalScrollPosition(param1, any_to_num(dyn_get_site(&_dx4, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition")));
+				LayoutBase_set_verticalScrollPosition(param1, dyn_num_site(&_dx4, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"));
 			}
 			if (!any_strict_eq(dyn_get_site(&_dx5, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"), ANY_UNDEF)) {
-				LayoutBase_set_horizontalScrollPosition(param1, any_to_num(dyn_get_site(&_dx6, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition")));
+				LayoutBase_set_horizontalScrollPosition(param1, dyn_num_site(&_dx6, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"));
 			}
 			AS3_STORE_WB_ANY(self->_layoutProperties, any_obj(NULL));
 		}
@@ -772,7 +772,7 @@ Number GroupBase_get_horizontalScrollPosition(GroupBase *self)
 		return LayoutBase_get_horizontalScrollPosition(self->_layout);
 	}
 	if (any_to_bool(self->_layoutProperties) && !any_strict_eq(dyn_get_site(&_dx7, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"), ANY_UNDEF)) {
-		return any_to_num(dyn_get_site(&_dx8, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition"));
+		return dyn_num_site(&_dx8, &GroupBase_class, self->_layoutProperties, "horizontalScrollPosition");
 	}
 	return 0;
 	return NAN;
@@ -797,7 +797,7 @@ Number GroupBase_get_verticalScrollPosition(GroupBase *self)
 		return LayoutBase_get_verticalScrollPosition(self->_layout);
 	}
 	if (any_to_bool(self->_layoutProperties) && !any_strict_eq(dyn_get_site(&_dx10, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"), ANY_UNDEF)) {
-		return any_to_num(dyn_get_site(&_dx11, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition"));
+		return dyn_num_site(&_dx11, &GroupBase_class, self->_layoutProperties, "verticalScrollPosition");
 	}
 	return 0;
 	return NAN;

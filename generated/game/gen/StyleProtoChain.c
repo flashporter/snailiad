@@ -680,7 +680,7 @@ As3List *StyleProtoChain_sortOnSpecificity(As3List *param1)
 	while (_loc4_ < _loc2_) {
 		_loc5_ = _loc4_;
 		while (_loc5_ > 0) {
-			if (any_to_num(dyn_get_site(&_dx12, &StyleProtoChain_class, List_getN(param1, _loc5_), "specificity")) >= any_to_num(dyn_get_site(&_dx13, &StyleProtoChain_class, List_getN(param1, (_loc5_ - 1)), "specificity"))) {
+			if (dyn_num_site(&_dx12, &StyleProtoChain_class, List_getN(param1, _loc5_), "specificity") >= dyn_num_site(&_dx13, &StyleProtoChain_class, List_getN(param1, (_loc5_ - 1)), "specificity")) {
 				break;
 			}
 			_loc3_ = AS3_ANY_TO(CSSStyleDeclaration *, List_getN(param1, _loc5_), &CSSStyleDeclaration_class);

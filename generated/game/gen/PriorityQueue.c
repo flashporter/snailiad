@@ -66,7 +66,7 @@ void PriorityQueue_addObject(PriorityQueue *self, Any param1, int32_t param2)
 	}
 	if (any_is_null(dyn_index_in(&PriorityQueue_class, dyn_get_site(&_dx3, &PriorityQueue_class, List_get(self->arrayOfDictionaries, param2), "items"), param1))) {
 		dyn_index_set_in(&PriorityQueue_class, dyn_get_site(&_dx4, &PriorityQueue_class, List_get(self->arrayOfDictionaries, param2), "items"), param1, any_bool(true));
-		dyn_set_site(&_dx5, &PriorityQueue_class, List_get(self->arrayOfDictionaries, param2), "length", any_num(((+(any_to_num(dyn_get_site(&_dx5, &PriorityQueue_class, List_get(self->arrayOfDictionaries, param2), "length")))) + 1)));
+		dyn_set_site(&_dx5, &PriorityQueue_class, List_get(self->arrayOfDictionaries, param2), "length", any_num(((+(dyn_length_num(&_dx5, &PriorityQueue_class, List_get(self->arrayOfDictionaries, param2)))) + 1)));
 	}
 	if (self->maxPriority < self->minPriority) {
 		_t5 = self, AS3_NN(PriorityQueue *, _t5)->minPriority = (self->maxPriority = param2);
@@ -97,7 +97,7 @@ Any PriorityQueue_removeLargest(PriorityQueue *self)
 	_loc2_ = any_obj(NULL);
 	_loc1_ = any_obj(NULL);
 	if (self->minPriority <= self->maxPriority) {
-		while (!(any_to_bool(List_get(self->arrayOfDictionaries, self->maxPriority))) || any_eq(dyn_get_site(&_dx6, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->maxPriority), "length"), any_num(0))) {
+		while (!(any_to_bool(List_get(self->arrayOfDictionaries, self->maxPriority))) || any_eq(dyn_length(&_dx6, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->maxPriority)), any_num(0))) {
 			--self->maxPriority;
 			if (self->maxPriority < self->minPriority) {
 				return any_obj(NULL);
@@ -113,7 +113,7 @@ Any PriorityQueue_removeLargest(PriorityQueue *self)
 			_loc1_ = _loc2_;
 			_t3 = (void *)(_t2 = ((void *)any_to_obj(_loc2_)), _t2 == NULL || as3_is_ILayoutManagerClient(_t2) ? (ILayoutManagerClient *)_t2 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t2), "ILayoutManagerClient")), PriorityQueue_removeChild((PriorityQueue *)self, _t3, self->maxPriority);
 		}
-		while (!(any_to_bool(List_get(self->arrayOfDictionaries, self->maxPriority))) || any_eq(dyn_get_site(&_dx8, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->maxPriority), "length"), any_num(0))) {
+		while (!(any_to_bool(List_get(self->arrayOfDictionaries, self->maxPriority))) || any_eq(dyn_length(&_dx8, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->maxPriority)), any_num(0))) {
 			--self->maxPriority;
 			if (self->maxPriority < self->minPriority) {
 				break;
@@ -144,7 +144,7 @@ Any PriorityQueue_removeLargestChild(PriorityQueue *self, void *param1)
 	_loc2_ = any_num(self->maxPriority);
 	_loc3_ = V_ILayoutManagerClient_get_nestLevel(param1);
 	while (_loc3_ <= any_to_num(_loc2_)) {
-		if (any_to_bool(List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_)) && (any_to_num(dyn_get_site(&_dx9, &PriorityQueue_class, List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_), "length")) > 0)) {
+		if (any_to_bool(List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_)) && (dyn_length_num(&_dx9, &PriorityQueue_class, List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_)) > 0)) {
 			if (any_eq(_loc2_, any_num(V_ILayoutManagerClient_get_nestLevel(param1)))) {
 				if (any_to_bool(dyn_index_in(&PriorityQueue_class, dyn_get_site(&_dx10, &PriorityQueue_class, List_index_in(&PriorityQueue_class, self->arrayOfDictionaries, _loc2_), "items"), any_obj(param1)))) {
 					_t1 = (void *)((ILayoutManagerClient *)param1), PriorityQueue_removeChild((PriorityQueue *)self, _t1, AS3_INT(any_to_num(_loc2_)));
@@ -193,7 +193,7 @@ Any PriorityQueue_removeSmallest(PriorityQueue *self)
 	_loc2_ = any_obj(NULL);
 	_loc1_ = any_obj(NULL);
 	if (self->minPriority <= self->maxPriority) {
-		while (!(any_to_bool(List_get(self->arrayOfDictionaries, self->minPriority))) || any_eq(dyn_get_site(&_dx12, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->minPriority), "length"), any_num(0))) {
+		while (!(any_to_bool(List_get(self->arrayOfDictionaries, self->minPriority))) || any_eq(dyn_length(&_dx12, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->minPriority)), any_num(0))) {
 			++self->minPriority;
 			if (self->minPriority > self->maxPriority) {
 				return any_obj(NULL);
@@ -209,7 +209,7 @@ Any PriorityQueue_removeSmallest(PriorityQueue *self)
 			_loc1_ = _loc2_;
 			_t3 = (void *)(_t2 = ((void *)any_to_obj(_loc2_)), _t2 == NULL || as3_is_ILayoutManagerClient(_t2) ? (ILayoutManagerClient *)_t2 : (ILayoutManagerClient *)as3_cast_fail(any_obj(_t2), "ILayoutManagerClient")), PriorityQueue_removeChild((PriorityQueue *)self, _t3, self->minPriority);
 		}
-		while (!(any_to_bool(List_get(self->arrayOfDictionaries, self->minPriority))) || any_eq(dyn_get_site(&_dx14, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->minPriority), "length"), any_num(0))) {
+		while (!(any_to_bool(List_get(self->arrayOfDictionaries, self->minPriority))) || any_eq(dyn_length(&_dx14, &PriorityQueue_class, List_get(self->arrayOfDictionaries, self->minPriority)), any_num(0))) {
 			++self->minPriority;
 			if (self->minPriority > self->maxPriority) {
 				break;
@@ -236,7 +236,7 @@ Any PriorityQueue_removeSmallestChild(PriorityQueue *self, void *param1)
 	_loc3_ = any_obj(NULL);
 	_loc2_ = V_ILayoutManagerClient_get_nestLevel(param1);
 	while (_loc2_ <= self->maxPriority) {
-		if (any_to_bool(List_get(self->arrayOfDictionaries, _loc2_)) && (any_to_num(dyn_get_site(&_dx15, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc2_), "length")) > 0)) {
+		if (any_to_bool(List_get(self->arrayOfDictionaries, _loc2_)) && (dyn_length_num(&_dx15, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc2_)) > 0)) {
 			if (_loc2_ == V_ILayoutManagerClient_get_nestLevel(param1)) {
 				if (any_to_bool(dyn_index_in(&PriorityQueue_class, dyn_get_site(&_dx16, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc2_), "items"), any_obj(param1)))) {
 					_t1 = (void *)((ILayoutManagerClient *)param1), PriorityQueue_removeChild((PriorityQueue *)self, _t1, _loc2_);
@@ -275,7 +275,7 @@ Any PriorityQueue_removeChild(PriorityQueue *self, void *param1, int32_t param2)
 	_loc3_ = ((param2 >= 0) ? param2 : V_ILayoutManagerClient_get_nestLevel(param1));
 	if (any_to_bool(List_get(self->arrayOfDictionaries, _loc3_)) && !any_is_null(dyn_index_in(&PriorityQueue_class, dyn_get_site(&_dx18, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc3_), "items"), any_obj(param1)))) {
 		dyn_delete(dyn_get_site(&_dx19, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc3_), "items"), any_obj(param1));
-		dyn_set_site(&_dx20, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc3_), "length", any_num(((+(any_to_num(dyn_get_site(&_dx20, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc3_), "length")))) - 1)));
+		dyn_set_site(&_dx20, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc3_), "length", any_num(((+(dyn_length_num(&_dx20, &PriorityQueue_class, List_get(self->arrayOfDictionaries, _loc3_)))) - 1)));
 		++self->generation;
 		return any_obj(param1);
 	}
